@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-19 19:19+0000\n"
-"PO-Revision-Date: 2025-10-20 07:48+0800\n"
+"POT-Creation-Date: 2025-11-04 16:55+0000\n"
+"PO-Revision-Date: 2025-11-05 07:42+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -223,20 +223,20 @@ msgstr "神奇天鹅彩屏"
 #: src/display/controls-preview.vala:23 src/display/controls-preview.vala:152
 #: src/display/controls-preview.vala:160
 #: src/platforms/nintendo-64/nintendo-64-properties.vala:57
-#: src/preferences/preferences-controller-row.vala:24
+#: src/preferences/input/preferences-controller-row.vala:24
 #, c-format
 msgid "Player %u"
 msgstr "玩家 %u"
 
 #: src/display/controls-preview.vala:96 src/input/controller-manager.vala:46
-#: src/preferences/preferences-controller-row.vala:59
+#: src/preferences/input/preferences-controller-row.vala:59
 msgid "Keyboard"
 msgstr "键盘"
 
 #: src/display/controls-preview.vala:105 src/input/controller-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:42
-#: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.blp:44
+#: src/preferences/input/preferences-controller-row.vala:60
+#: src/preferences/input/preferences-input-page.blp:44
 msgid "Touchscreen"
 msgstr "触摸屏"
 
@@ -253,7 +253,7 @@ msgstr "游戏库"
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:794 src/library/library-page.vala:797
+#: src/library/library-page.vala:807 src/library/library-page.vala:810
 msgid "Back"
 msgstr "返回"
 
@@ -294,118 +294,118 @@ msgid "_Properties"
 msgstr "属性(_P)"
 
 #: src/display/display-page.blp:335 src/display/display-page.blp:389
-#: src/library/library-page.blp:285 src/properties/properties-main-page.blp:137
-#: src/standalone-window.blp:83
+#: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:91
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.blp:382 src/library/library-page.blp:271
+#: src/display/display-page.blp:382 src/library/library-page.blp:272
 msgid "_Open Game…"
 msgstr "打开游戏(_O)…"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:290
-#: src/standalone-window.blp:88
+#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/standalone-window.blp:96
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:295
-#: src/standalone-window.blp:93
+#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/standalone-window.blp:101
 msgid "_Help"
 msgstr "帮助(_H)"
 
-#: src/display/display-page.blp:404 src/library/library-page.blp:300
-#: src/standalone-window.blp:98
+#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/standalone-window.blp:106
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:340
+#: src/display/display-page.vala:347
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:354
+#: src/display/display-page.vala:361
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:515
+#: src/display/display-page.vala:514
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:562
+#: src/display/display-page.vala:561
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:564
+#: src/display/display-page.vala:563
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
 
-#: src/display/display-page.vala:572
+#: src/display/display-page.vala:571
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "安装下列固件以运行游戏：%s"
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:577
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:579
+#: src/display/display-page.vala:580
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:585 src/standalone-window.vala:72
+#: src/display/display-page.vala:586 src/standalone-window.vala:72
 #: src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:586
+#: src/display/display-page.vala:587
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:646
+#: src/display/display-page.vala:654
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:677 src/display/display-page.vala:691
+#: src/display/display-page.vala:685 src/display/display-page.vala:699
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:678
+#: src/display/display-page.vala:686
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:680
+#: src/display/display-page.vala:688
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:692
+#: src/display/display-page.vala:700
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:711 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:719 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:772
+#: src/display/display-page.vala:781
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:856 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:858 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:882 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -413,34 +413,34 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:914
+#: src/display/display-page.vala:923
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1081
+#: src/display/display-page.vala:1091
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1095
 msgid "Click to View Controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1113
+#: src/display/display-page.vala:1123
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1131
 msgid "Screenshot saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1122
+#: src/display/display-page.vala:1132
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1174
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -478,7 +478,7 @@ msgstr "随后可随时从菜单查看控制按键"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:790
+#: src/library/library-page.vala:803
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:26
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:34
@@ -502,7 +502,7 @@ msgstr "不是固件"
 
 #: src/input/controller-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:58
+#: src/preferences/input/preferences-controller-row.vala:58
 msgid "None"
 msgstr "无"
 
@@ -1087,11 +1087,11 @@ msgstr "反转导航"
 msgid "Swap select and cancel buttons"
 msgstr "交换选择和取消按钮"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:53
+#: src/input/gamepad/gamepad-preferences-view.blp:55
 msgid "Click on the controls to remap them"
 msgstr "点击控制来重新映射它们"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:63
+#: src/input/gamepad/gamepad-preferences-view.blp:65
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
 
@@ -1107,7 +1107,7 @@ msgstr "搜索手柄类型"
 msgid "No Types Found"
 msgstr "未找到类型"
 
-#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:229
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:230
 msgid "Try a different search"
 msgstr "尝试不同的搜索"
 
@@ -1150,6 +1150,14 @@ msgstr "Page Up"
 msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
+
+#: src/input/rotary-direction.vala:42
+msgid "↺"
+msgstr "↺"
+
+#: src/input/rotary-direction.vala:44
+msgid "↻"
+msgstr "↻"
 
 #: src/library/game-loader.vala:142
 #, c-format
@@ -1199,7 +1207,7 @@ msgstr "移至回收站(_M)"
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:992
+#: src/library/library-page.blp:65 src/library/library-page.vala:1005
 #: src/properties/properties-main-page.vala:54
 #: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1218,16 +1226,16 @@ msgstr "搜索"
 msgid "Search games"
 msgstr "搜索游戏"
 
-#: src/library/library-page.blp:205
+#: src/library/library-page.blp:206
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.blp:228 src/library/library-page.vala:626
+#: src/library/library-page.blp:229 src/library/library-page.vala:626
 #: src/library/library-page.vala:656
 msgid "No Games Found"
 msgstr "未找到游戏"
 
-#: src/library/library-page.blp:278
+#: src/library/library-page.blp:279
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
@@ -1283,62 +1291,62 @@ msgstr "无收藏游戏"
 msgid "Starred games will appear here"
 msgstr "已收藏的游戏会出现在这里"
 
-#: src/library/library-page.vala:796
+#: src/library/library-page.vala:809
 msgid "Run"
 msgstr "运行"
 
-#: src/library/library-page.vala:880
+#: src/library/library-page.vala:893
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "已从最近列表移除“%s”"
 
-#: src/library/library-page.vala:883
+#: src/library/library-page.vala:896
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "已将“%s”移至回收站"
 
-#: src/library/library-page.vala:886
+#: src/library/library-page.vala:899
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "已取消收藏“%s”"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:907
 msgid "_Undo"
 msgstr "撤消(_U)"
 
-#: src/library/library-page.vala:905
+#: src/library/library-page.vala:918
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "已从最近列表移除 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:912
+#: src/library/library-page.vala:925
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "已将 <span font_features='tnum=1'>%d</span> 个游戏移至回收站"
 
-#: src/library/library-page.vala:919
+#: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "已取消收藏 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:973
+#: src/library/library-page.vala:986
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "移至回收站失败：%s"
 
-#: src/library/library-page.vala:988
+#: src/library/library-page.vala:1001
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "删除“%s”吗？"
 
-#: src/library/library-page.vala:989
+#: src/library/library-page.vala:1002
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
-#: src/library/library-page.vala:993 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:1006 src/snapshot/snapshot-row.blp:75
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -1436,7 +1444,7 @@ msgid "Switches"
 msgstr "开关"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Color"
 msgstr "彩色"
 
@@ -1505,7 +1513,7 @@ msgstr "暂停"
 msgid "Reset"
 msgstr "重置"
 
-#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:9
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
 msgid "Lynx boot ROM"
 msgstr "Lynx 启动 ROM"
 
@@ -1551,7 +1559,7 @@ msgstr "选项 1"
 msgid "Option 2"
 msgstr "选项 2"
 
-#: src/platforms/fds/fds-firmware-list.vala:9
+#: src/platforms/fds/fds-firmware-list.vala:11
 msgid "Famicom Disk System BIOS"
 msgstr "红白机磁盘系统 BIOS"
 
@@ -1654,15 +1662,15 @@ msgstr "光线枪"
 msgid "FM Audio"
 msgstr "FM 音频"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:9
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:11
 msgid "Sega CD BIOS (US)"
 msgstr "世嘉 CD BIOS（美国）"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:87
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:90
 msgid "Mega-CD BIOS (Japan)"
 msgstr "世嘉 Mega-CD BIOS（日本）"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:172
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:176
 msgid "Mega-CD BIOS (Europe)"
 msgstr "世嘉 Mega-CD BIOS（欧洲）"
 
@@ -1759,20 +1767,20 @@ msgid "Control Stick"
 msgstr "摇杆"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:36
-msgid "Up C Button"
-msgstr "上 C 按钮"
+msgid "C (↑) Button"
+msgstr "C（↑）按钮"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:37
-msgid "Down C Button"
-msgstr "下 C 按钮"
+msgid "C (↓) Button"
+msgstr "C（↓）按钮"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:38
-msgid "Left C Button"
-msgstr "左 C 按钮"
+msgid "C (←) Button"
+msgstr "C（←）按钮"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:39
-msgid "Right C Button"
-msgstr "右 C 按钮"
+msgid "C (→) Button"
+msgstr "C（→）按钮"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:46
 msgid "Z Button"
@@ -1940,7 +1948,7 @@ msgstr "按钮 VI"
 msgid "Use 6 Button Controller"
 msgstr "使用 6 按钮控制器"
 
-#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:9
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
 msgid "System Card 3.0 ROM"
 msgstr "系统卡 3.0 ROM"
 
@@ -2024,15 +2032,15 @@ msgstr "L3 按钮"
 msgid "R3 Button"
 msgstr "R3 按钮"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:9
+#: src/platforms/playstation/playstation-firmware-list.vala:11
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS（日本）"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:66
+#: src/platforms/playstation/playstation-firmware-list.vala:69
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS（北美）"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:117
+#: src/platforms/playstation/playstation-firmware-list.vala:121
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS（欧洲）"
 
@@ -2080,11 +2088,11 @@ msgstr "左扳机"
 msgid "Right Trigger"
 msgstr "右扳机"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:9
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:11
 msgid "Sega Saturn BIOS (Japan)"
 msgstr "世嘉土星 BIOS（日本）"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:36
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:39
 msgid "Sega Saturn BIOS (US, Europe)"
 msgstr "世嘉土星 BIOS（欧美）"
 
@@ -2092,11 +2100,11 @@ msgstr "世嘉土星 BIOS（欧美）"
 msgid "SG-1000 Joystick"
 msgstr "SG-1000 摇杆"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:9
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
 msgid "Super Game Boy ROM"
 msgstr "Super Game Boy ROM"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:42
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:46
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
@@ -2201,6 +2209,145 @@ msgstr "旋转为横向"
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "旋转为竖向"
+
+#: src/preferences/input/preferences-controller-row.vala:57
+msgid "Auto"
+msgstr "自动"
+
+#: src/preferences/input/preferences-input-page.blp:7
+#: src/preferences/preferences-dialog.blp:60
+msgid "Input"
+msgstr "输入"
+
+#: src/preferences/input/preferences-input-page.blp:16
+msgid "Controllers"
+msgstr "控制器"
+
+#: src/preferences/input/preferences-input-page.blp:20
+#: src/preferences/input/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "游戏手柄"
+
+#: src/preferences/input/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "无游戏手柄"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "屏显游戏手柄"
+
+#: src/preferences/input/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "触觉反馈"
+
+#: src/preferences/input/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "已连接"
+
+#: src/preferences/input/preferences-gamepad-page.blp:11
+msgid "_Reset"
+msgstr "重置(_R)"
+
+#: src/preferences/input/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "忘记(_F)"
+
+#: src/preferences/performance/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
+msgstr "仅在游戏性能下降时更改这些首选项"
+
+#: src/preferences/video/preferences-video-page.blp:11
+#: src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:77
+#: src/properties/properties-preferences-page.vala:80
+msgid "Video"
+msgstr "视频"
+
+#: src/preferences/video/preferences-video-page.blp:20
+msgid "Console"
+msgstr "主机"
+
+#: src/preferences/video/preferences-video-page.blp:23
+#: src/preferences/video/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "滤镜"
+
+#: src/preferences/video/preferences-video-page.blp:41
+#: src/preferences/video/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "设置"
+
+#: src/preferences/video/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr "去交错"
+
+#: src/preferences/video/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr "剪裁过扫描"
+
+#: src/preferences/video/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr "掌机"
+
+#: src/preferences/video/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr "色彩校正"
+
+#: src/preferences/video/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "无障碍"
+
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "混合帧(_B)"
+
+#: src/preferences/video/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "模拟屏幕重影以减少闪烁"
+
+#: src/preferences/video/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "TV 设置"
+
+#: src/preferences/video/tv-settings-page.blp:16
+msgid "Use Defaults"
+msgstr "使用默认值"
+
+#: src/preferences/video/tv-settings-page.blp:25
+msgid "Signal"
+msgstr "信号"
+
+#: src/preferences/video/tv-settings-page.blp:39
+msgid "Brightness"
+msgstr "亮度"
+
+#: src/preferences/video/tv-settings-page.blp:52
+msgid "Contrast"
+msgstr "对比度"
+
+#: src/preferences/video/tv-settings-page.blp:65
+msgid "Sharpness"
+msgstr "锐度"
+
+#: src/preferences/video/tv-settings-page.blp:93
+msgid "Tint"
+msgstr "色调"
+
+#: src/preferences/video/tv-settings-page.blp:94
+msgid "Only applies to NTSC games"
+msgstr "仅应用于 NTSC 游戏"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2323,25 +2470,9 @@ msgstr "在文件管理器中显示"
 msgid "Extracting Firmware Backup"
 msgstr "正在提取固件备份"
 
-#: src/preferences/preferences-controller-row.vala:57
-msgid "Auto"
-msgstr "自动"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "常规"
-
-#: src/preferences/preferences-dialog.blp:52
-#: src/preferences/preferences-video-page.blp:11
-#: src/properties/properties-preferences-page.vala:77
-#: src/properties/properties-preferences-page.vala:80
-msgid "Video"
-msgstr "视频"
-
-#: src/preferences/preferences-dialog.blp:60
-#: src/preferences/preferences-input-page.blp:7
-msgid "Input"
-msgstr "输入"
 
 #: src/preferences/preferences-dialog.blp:76
 msgid "Backup & Restore"
@@ -2363,26 +2494,18 @@ msgstr "已安装"
 msgid "Missing"
 msgstr "缺失"
 
-#: src/preferences/preferences-firmware-page.vala:103
+#: src/preferences/preferences-firmware-page.vala:101
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/preferences-firmware-page.vala:126
+#: src/preferences/preferences-firmware-page.vala:124
 msgid "Replaced existing firmware"
 msgstr "替换现有固件"
 
-#: src/preferences/preferences-firmware-page.vala:129
+#: src/preferences/preferences-firmware-page.vala:127
 #, c-format
 msgid "Error installing: %s"
 msgstr "安装出错：%s"
-
-#: src/preferences/preferences-gamepad-page.blp:11
-msgid "_Reset"
-msgstr "重置(_R)"
-
-#: src/preferences/preferences-gamepad-page.blp:23
-msgid "_Forget"
-msgstr "忘记(_F)"
 
 #: src/preferences/preferences-general-page.blp:14
 msgid "Library Folder"
@@ -2431,125 +2554,6 @@ msgstr "选择游戏库文件夹"
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
-
-#: src/preferences/preferences-input-page.blp:16
-msgid "Controllers"
-msgstr "控制器"
-
-#: src/preferences/preferences-input-page.blp:20
-#: src/preferences/preferences-input-page.blp:24
-#: src/welcome/welcome-gamepads-page.blp:11
-msgid "Gamepads"
-msgstr "游戏手柄"
-
-#: src/preferences/preferences-input-page.blp:31
-msgid "No Gamepads"
-msgstr "无游戏手柄"
-
-#: src/preferences/preferences-input-page.blp:47
-msgid "On-Screen Gamepad"
-msgstr "屏显游戏手柄"
-
-#: src/preferences/preferences-input-page.blp:52
-msgid "Haptic Feedback"
-msgstr "触觉反馈"
-
-#: src/preferences/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "已连接"
-
-#: src/preferences/preferences-performance-page.blp:11
-msgid "Change these preferences if games slow down otherwise"
-msgstr "仅在游戏性能下降时更改这些首选项"
-
-#: src/preferences/preferences-video-page.blp:20
-msgid "Console"
-msgstr "主机"
-
-#: src/preferences/preferences-video-page.blp:23
-#: src/preferences/preferences-video-page.blp:78
-#: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:107
-msgid "Filter"
-msgstr "滤镜"
-
-#: src/preferences/preferences-video-page.blp:41
-#: src/preferences/preferences-video-page.blp:96
-#: src/properties/properties-preferences-page.blp:69
-#: src/properties/properties-preferences-page.blp:128
-msgid "Settings"
-msgstr "设置"
-
-#: src/preferences/preferences-video-page.blp:51
-#: src/properties/properties-preferences-page.blp:79
-msgid "Deinterlacing"
-msgstr "去交错"
-
-#: src/preferences/preferences-video-page.blp:69
-#: src/properties/properties-preferences-page.blp:99
-msgid "Crop Overscan"
-msgstr "剪裁过扫描"
-
-#: src/preferences/preferences-video-page.blp:75
-msgid "Handheld"
-msgstr "掌机"
-
-#: src/preferences/preferences-video-page.blp:106
-#: src/properties/properties-preferences-page.blp:138
-#: src/properties/properties-preferences-page.blp:145
-msgid "Color Correction"
-msgstr "色彩校正"
-
-#: src/preferences/preferences-video-page.blp:112
-#: src/properties/properties-preferences-page.blp:149
-msgid "Accessibility"
-msgstr "无障碍"
-
-#: src/preferences/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:152
-msgid "_Blend Frames"
-msgstr "混合帧(_B)"
-
-#: src/preferences/preferences-video-page.blp:117
-#: src/properties/properties-preferences-page.blp:154
-msgid "Simulate screen ghosting to reduce flicker"
-msgstr "模拟屏幕重影以减少闪烁"
-
-#: src/preferences/tv-settings-page.blp:5
-msgid "TV Settings"
-msgstr "TV 设置"
-
-#: src/preferences/tv-settings-page.blp:16
-msgid "Use Defaults"
-msgstr "使用默认值"
-
-#: src/preferences/tv-settings-page.blp:25
-msgid "Signal"
-msgstr "信号"
-
-#: src/preferences/tv-settings-page.blp:40
-msgid "Brightness"
-msgstr "亮度"
-
-#: src/preferences/tv-settings-page.blp:53
-msgid "Contrast"
-msgstr "对比度"
-
-#: src/preferences/tv-settings-page.blp:66
-msgid "Sharpness"
-msgstr "锐度"
-
-#: src/preferences/tv-settings-page.blp:92
-msgid "Tint"
-msgstr "色调"
-
-#: src/preferences/tv-settings-page.blp:93
-msgid "Only applies to NTSC games"
-msgstr "仅应用于 NTSC 游戏"
-
-#: src/preferences/tv-settings-page.blp:114
-msgid "Unavailable when using RGB"
-msgstr "使用 RGB 时不可用"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2656,12 +2660,12 @@ msgstr "保存快照以开始"
 msgid "_New Snapshot"
 msgstr "新建快照(_N)"
 
-#: src/snapshot/snapshot-manager.vala:226 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:230 src/snapshot/snapshot-row.vala:94
 msgid "Autosave"
 msgstr "自动保存"
 
-#: src/snapshot/snapshot-manager.vala:244
-#: src/snapshot/snapshot-manager.vala:276
+#: src/snapshot/snapshot-manager.vala:248
+#: src/snapshot/snapshot-manager.vala:280
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -2762,6 +2766,22 @@ msgstr "上"
 #: src/utils/input-direction.vala:43
 msgid "Down"
 msgstr "下"
+
+#: src/utils/input-direction.vala:56
+msgid "↑"
+msgstr "↑"
+
+#: src/utils/input-direction.vala:58
+msgid "↓"
+msgstr "↓"
+
+#: src/utils/input-direction.vala:60
+msgid "←"
+msgstr "←"
+
+#: src/utils/input-direction.vala:62
+msgid "→"
+msgstr "→"
 
 #: src/video-filter/deinterlacing-mode.vala:38
 msgid "Bob"
@@ -2915,15 +2935,15 @@ msgstr "打开游戏"
 msgid "_Add Files"
 msgstr "添加文件(_A)"
 
-#: src/application.vala:411
+#: src/application.vala:410
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:412
+#: src/application.vala:411
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:419
+#: src/application.vala:418
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -2931,21 +2951,21 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2025."
 
-#: src/application.vala:424
+#: src/application.vala:423
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:442
+#: src/application.vala:447
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:457
+#: src/application.vala:462
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
-#: src/application.vala:463
+#: src/application.vala:468
 msgid "LCD Color Correction Shaders"
 msgstr "LCD 色彩校正着色器"
 
@@ -2989,7 +3009,7 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "退出应用"
 
-#: src/standalone-window.blp:76
+#: src/standalone-window.blp:84
 msgid "_Open Game"
 msgstr "打开游戏(_O)"
 
@@ -3001,6 +3021,21 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Up C Button"
+#~ msgstr "上 C 按钮"
+
+#~ msgid "Down C Button"
+#~ msgstr "下 C 按钮"
+
+#~ msgid "Left C Button"
+#~ msgstr "左 C 按钮"
+
+#~ msgid "Right C Button"
+#~ msgstr "右 C 按钮"
+
+#~ msgid "Unavailable when using RGB"
+#~ msgstr "使用 RGB 时不可用"
 
 #~ msgid "Sega Saturn BIOS (International)"
 #~ msgstr "世嘉土星 BIOS（国际）"
