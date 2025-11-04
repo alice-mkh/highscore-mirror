@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.ControlsPreviewPage : Adw.Bin {
-    public unowned Runner runner { get; construct; }
+    public Runner runner { get; construct; }
     public uint player { get; construct; }
     public string? controller_type { get; set; }
 
@@ -126,7 +126,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
 [GtkTemplate (ui = "/app/drey/Highscore/display/controls-preview.ui")]
 public class Highscore.ControlsPreview : Adw.Bin {
     public GamepadController controller { get; construct; }
-    public unowned Runner runner { get; construct; }
+    public Runner runner { get; construct; }
 
     [GtkChild]
     private unowned Gtk.Label buttons_placeholder_label;
@@ -180,7 +180,9 @@ public class Highscore.ControlsPreview : Adw.Bin {
         var manager = ControllerManager.get_instance ();
 
         manager.controller_changed.disconnect (controller_changed_cb);
-        runner.controller_type_changed.disconnect (controller_type_changed_cb);
+
+        if (runner != null)
+            runner.controller_type_changed.disconnect (controller_type_changed_cb);
     }
 
     static construct {

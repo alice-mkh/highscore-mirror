@@ -4,7 +4,7 @@
 public class Highscore.KeyboardMappingPreview : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
-    public unowned Runner? runner { get; construct; }
+    public Runner? runner { get; construct; }
     public uint player { get; construct; }
     public string? controller_type { get; set; }
 

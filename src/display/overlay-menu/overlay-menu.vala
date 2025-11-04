@@ -25,6 +25,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
     private GamepadController controller;
 
+    private List<OverlayMenuPage> open_pages;
+
     construct {
         settings = new Settings ("app.drey.Highscore");
 
@@ -48,6 +50,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
         controller.cancel.connect (cancel);
         controller.left_page.connect (left_page);
         controller.right_page.connect (right_page);
+
+        open_pages = new List<OverlayMenuPage> ();
     }
 
     static construct {
@@ -148,22 +152,10 @@ public class Highscore.OverlayMenu : Adw.Bin {
         else
             page = new OverlayMenuPageMenu (controller, title, model);
 
-        var prev_page = current_page;
+        open_pages.prepend (current_page);
 
         page.open_submenu.connect (open_submenu);
-        page.close.connect (() => {
-            disconnect_page (current_page);
-
-            prev_page.add_css_class ("slide-left");
-
-            current_page = prev_page;
-            page_stack.visible_child = current_page;
-
-            page.add_css_class ("slide-right");
-            prev_page.remove_css_class ("slide-left");
-
-            connect_page (prev_page);
-        });
+        page.close.connect (page_closed_cb);
 
         disconnect_page (current_page);
 
@@ -177,6 +169,26 @@ public class Highscore.OverlayMenu : Adw.Bin {
         page.remove_css_class ("slide-right");
 
         connect_page (page);
+    }
+
+    private void page_closed_cb (OverlayMenuPage page) {
+        disconnect_page (page);
+
+        page.open_submenu.disconnect (open_submenu);
+        page.close.disconnect (page_closed_cb);
+
+        var prev_page = open_pages.data;
+        open_pages.remove_link (open_pages);
+
+        prev_page.add_css_class ("slide-left");
+
+        current_page = prev_page;
+        page_stack.visible_child = current_page;
+
+        page.add_css_class ("slide-right");
+        prev_page.remove_css_class ("slide-left");
+
+        connect_page (prev_page);
     }
 
     public void setup_menu () {

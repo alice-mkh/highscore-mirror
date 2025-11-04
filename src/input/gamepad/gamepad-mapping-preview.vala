@@ -17,7 +17,7 @@ public enum Highscore.GamepadMappingPreviewSectionType {
 }
 
 public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
-    public unowned Runner? runner { get; set; }
+    public Runner? runner { get; set; }
     public uint player { get; set; }
     public Game? game { get; set; }
     public Gamepad gamepad { get; set; }
@@ -712,7 +712,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
 public class Highscore.GamepadMappingPreview : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
-    public unowned Runner? runner { get; construct; }
+    public Runner? runner { get; construct; }
     public uint player { get; construct; }
     public Gamepad gamepad { get; construct; }
     public string controller_type { get; set; }

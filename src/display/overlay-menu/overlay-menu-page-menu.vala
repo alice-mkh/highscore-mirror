@@ -12,7 +12,7 @@ public class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
     private Gtk.ListBoxRow[] real_section_starts;
     private int n_rows;
 
-    private OverlayMenuAddin? platform_addin;
+    private unowned OverlayMenuAddin? platform_addin;
 
     private GenericSet<string> state_actions;
 
