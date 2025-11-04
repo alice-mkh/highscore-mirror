@@ -172,7 +172,6 @@ public class Highscore.ControlsPreview : Adw.Bin {
 
         sync_actions ();
 
-        print ("Create2\n");
         manager.controller_changed.connect (controller_changed_cb);
         runner.controller_type_changed.connect (controller_type_changed_cb);
     }
@@ -180,7 +179,6 @@ public class Highscore.ControlsPreview : Adw.Bin {
     ~ControlsPreview () {
         var manager = ControllerManager.get_instance ();
 
-        print ("Dispose2\n");
         manager.controller_changed.disconnect (controller_changed_cb);
         runner.controller_type_changed.disconnect (controller_type_changed_cb);
     }

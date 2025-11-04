@@ -270,10 +270,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         filter_platform = UNKNOWN;
     }
 
-    ~GLDisplay () {
-        print ("GL gone\n");
-    }
-
     private void update_dmabuf () {
         dmabuf_changed = true;
 
