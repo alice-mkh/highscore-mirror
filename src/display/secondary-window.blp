@@ -3,11 +3,15 @@ using Adw 1;
 
 template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
   styles [
-    "display",
+    "display-window",
   ]
 
   content: Stack stack {
     transition-type: crossfade;
+
+    styles [
+      "display",
+    ]
 
     StackPage {
       name: "game";
