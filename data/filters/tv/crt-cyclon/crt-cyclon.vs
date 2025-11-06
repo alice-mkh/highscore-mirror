@@ -22,7 +22,13 @@ void hs_main() {
     letterboxingScale *= 1.0 - (u_overscan.xy + u_overscan.zw) * u_originalSize.zw;
 
   float range = MASK_OPACITY_MAX_HEIGHT - MASK_OPACITY_MIN_HEIGHT;
-  maskOpacity = clamp((u_viewportSize.y - MASK_OPACITY_MIN_HEIGHT) / range, 0.0, 1.0);
+  float effectiveOverscanLines = 0.0;
+
+  if (u_cropOverscan)
+    effectiveOverscanLines = u_overscan.y + u_overscan.w;
+
+  float effectiveHeight = u_viewportSize.y * (u_sourceSize.y - effectiveOverscanLines) * u_sourceSize.w;
+  maskOpacity = clamp((effectiveHeight - MASK_OPACITY_MIN_HEIGHT) / range, 0.0, 1.0);
 
   maskSize = min(
     MaskSize * u_scaleFactor,
