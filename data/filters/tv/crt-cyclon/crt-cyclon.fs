@@ -48,6 +48,7 @@ uniform float BlendStrength;
 
 in vec2 letterboxingScale;
 in float maskSize;
+in float maskOpacity;
 
 #define pi 3.1415926535897932384626433
 
@@ -209,6 +210,8 @@ vec4 hs_main() {
     l = field.w;
   }
 
+  vec3 orig = res;
+
   // Masks
   vec2 xy = v_texCoord*u_outputSize.xy/maskSize;
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
@@ -216,6 +219,9 @@ vec4 hs_main() {
 
   // Apply slot mask on top of Trinitron-like mask
   if (SlotMask) res *= mix(slot(xy/2.0),vec3(1.0),CGWG);
+
+  if (maskOpacity < 0.995)
+    res = mix(orig * 2.0 / 3.0, res, maskOpacity);
 
   if (!PotatoBoost) res = inv_gamma(res,pwr);
   else {res = sqrt(res); res *= mix(1.3,1.1,l);}

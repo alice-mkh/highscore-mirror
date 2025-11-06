@@ -3,6 +3,10 @@ uniform float MaskSize;              // 1.0, goes from 1.0 to 2.0
 
 out vec2 letterboxingScale;
 out float maskSize;
+out float maskOpacity;
+
+#define MAX_OPACITY_MIN_HEIGHT 725.0
+#define MAX_OPACITY_MAX_HEIGHT 1200.0
 
 void hs_main() {
   v_texCoord *= 1.0001;
@@ -16,6 +20,9 @@ void hs_main() {
 
   if (u_cropOverscan)
     letterboxingScale *= 1.0 - (u_overscan.xy + u_overscan.zw) * u_originalSize.zw;
+
+  float range = MAX_OPACITY_MAX_HEIGHT - MAX_OPACITY_MIN_HEIGHT;
+  maskOpacity = clamp((u_viewportSize.y - MAX_OPACITY_MIN_HEIGHT) / range, 0.0, 1.0);
 
   maskSize = min(
     MaskSize * u_scaleFactor,

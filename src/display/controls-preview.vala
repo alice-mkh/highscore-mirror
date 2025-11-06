@@ -11,6 +11,8 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
 
     private Gamepad? gamepad;
 
+    private string? physical_name;
+
     public ControlsPreviewPage (Runner runner, uint player) {
         Object (runner: runner, player: player);
     }
@@ -31,7 +33,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         title.add_css_class ("numeric");
         box.append (title);
 
-        subtitle = new Gtk.Label (title_str) {
+        subtitle = new Gtk.Label (null) {
             ellipsize = MIDDLE,
             margin_start = 12,
             margin_end = 12,
@@ -56,13 +58,33 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
 
     private void clear_gamepad () {
         if (gamepad != null) {
-            gamepad.notify["name"].disconnect (notify_gamepad_name_cb);
+            gamepad.notify["name"].disconnect (update_subtitle);
             gamepad = null;
         }
     }
 
     private void notify_gamepad_name_cb () {
-        subtitle.label = gamepad.name;
+        physical_name = gamepad.name;
+        update_subtitle ();
+    }
+
+    private void update_subtitle () {
+        string? virtual_name = null;
+
+        var controls = runner.platform.create_controls ();
+        var controller = controls.get_controller (controller_type);
+
+        if (controller != null)
+            virtual_name = controller.name;
+
+        if (physical_name != null && virtual_name != null)
+            subtitle.label = "%s · %s".printf (virtual_name, physical_name);
+        else if (physical_name != null)
+            subtitle.label = physical_name;
+        else if (virtual_name != null)
+            subtitle.label = virtual_name;
+        else
+            subtitle.label = "";
     }
 
     public void show_gamepad (Gamepad gamepad) {
@@ -77,7 +99,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         );
         bind_property ("controller-type", preview, "controller-type", SYNC_CREATE);
 
-        subtitle.label = gamepad.name;
+        notify_gamepad_name_cb ();
 
         if (gamepad != null)
             gamepad.notify["name"].connect (notify_gamepad_name_cb);
@@ -93,7 +115,8 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         );
         bind_property ("controller-type", preview, "controller-type", SYNC_CREATE);
 
-        subtitle.label = _("Keyboard");
+        physical_name = _("Keyboard");
+        update_subtitle ();
 
         preview_bin.child = preview;
     }
@@ -103,10 +126,13 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
 
         var page = new Adw.StatusPage () {
             title = _("Touchscreen"),
+            description = _("Use on-screen controls to control the game"),
             icon_name = "touchscreen-symbolic",
         };
 
-        subtitle.label = null;
+        physical_name = _("Touchscreen");
+        update_subtitle ();
+
         preview_bin.child = page;
     }
 
