@@ -6,7 +6,7 @@ out float maskSize;
 out float maskOpacity;
 
 #define MASK_OPACITY_MIN_HEIGHT 800.0
-#define MASK_OPACITY_MAX_HEIGHT 1200.0
+#define MASK_OPACITY_MAX_HEIGHT 1050.0
 
 void hs_main() {
   v_texCoord *= 1.0001;
