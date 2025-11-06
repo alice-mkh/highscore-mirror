@@ -52,6 +52,22 @@ in float maskOpacity;
 
 #define pi 3.1415926535897932384626433
 
+vec3 from_srgb(vec3 col) {
+  vec3 cutoff = step(vec3(0.04045), col);
+  vec3 higher = pow((col + vec3(0.055)) / vec3(1.055), vec3(2.4));
+  vec3 lower = col / vec3(12.92);
+
+  return mix(lower, higher, cutoff);
+}
+
+vec3 to_srgb(vec3 col) {
+  vec3 cutoff = step(vec3(0.0031308), col);
+  vec3 higher = vec3(1.055) * pow(col, vec3(1.0 / 2.4)) - vec3(0.055);
+  vec3 lower = col * vec3(12.92);
+
+  return mix(lower, higher, cutoff);
+}
+
 vec3 Mask(vec2 pos, float CGWG) {
   vec3 mask = vec3(CGWG);
 
@@ -103,9 +119,9 @@ float scanlineWeights(float distance, vec3 color, float x) {
 #define pwr vec3(1.0/((-1.0*ScanlineWeight+1.0)*(-0.8*CGWG+1.0))-1.2)
 // Returns gamma corrected output, compensated for scanline+mask embedded gamma
 vec3 inv_gamma(vec3 col, vec3 power) {
-  vec3 cir  = col-1.0;
-       cir *= cir;
-       col  = mix(sqrt(col),sqrt(1.0-cir),power);
+  vec3 cir  = 1.0 - col;
+       cir  = from_srgb(cir);
+       col  = mix(to_srgb(col),to_srgb(1.0-cir),power);
   return col;
 }
 
@@ -170,7 +186,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
-  res *= res;
+  res = from_srgb(res);
   res = mix(vec3(0.0), res, vec3(bounds));
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
@@ -220,7 +236,7 @@ vec4 hs_main() {
   // Apply slot mask on top of Trinitron-like mask
   if (SlotMask) res *= mix(slot(xy/2.0),vec3(1.0),CGWG);
 
-  if (maskOpacity < 0.995)
+  if (MaskType == 0 || MaskType == 1)
     res = mix(orig * 2.0 / 3.0, res, maskOpacity);
 
   if (!PotatoBoost) res = inv_gamma(res,pwr);
