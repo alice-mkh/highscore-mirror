@@ -16,17 +16,10 @@ Uniform Padding=1.0
 
 # CRT uniforms
 Uniform ScanlineWeight=0.3
-Uniform MaskType=1
-Uniform MaskSize=1.0
-Uniform SlotMask=false
-Uniform SlotMaskWidth=3.0
-Uniform SubpixelBGR=false
 Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.75
 Uniform Warp=vec2(0.0, 0.02)
-Uniform Vignette=true
 Uniform ScanMaskBrightnessDep=0.3
-Uniform PotatoBoost=false
 Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.5
 

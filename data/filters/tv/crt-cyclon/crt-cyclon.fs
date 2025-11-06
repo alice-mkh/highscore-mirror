@@ -23,26 +23,19 @@ any later version.
 
 */
 
-/* Modified to remove the bezel since we don't support external textures */
+/* Modified to trim down features and support highscore features like overscan crop */
 
 uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
 
 // Mask
-uniform int MaskType;                // -1: None, 0: CGWG, 1: RGB
-uniform bool SlotMask;               // Enable slot mask, default: true
-uniform float SlotMaskWidth;         // 3.0, goes between 2.0 and 3.0
-uniform bool SubpixelBGR;            // Swap subpixel order, default: fa;se
 uniform float MaskBrightnessDark;    // 0.3, goes from 0.0 to 1.0
 uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
 
 // Geometry
 uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
-uniform bool Vignette;               // Enable vignette, default: true
 
 // Color
 uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
-
-uniform bool PotatoBoost;            // Simple gamma, adjust mask, default: false
 
 uniform float BlendStrength;
 
@@ -71,33 +64,15 @@ vec3 to_srgb(vec3 col) {
 vec3 Mask(vec2 pos, float CGWG) {
   vec3 mask = vec3(CGWG);
 
-  if (MaskType == 0) {
-    if (PotatoBoost)
-      return vec3( (1.0-CGWG)*sin(pos.x*pi)+CGWG);
-    else {
-      float m = fract(pos.x*0.5);
+  float m = fract(pos.x*0.3333);
 
-      if (m<0.5) mask.rb = vec2(1.0);
-      else mask.g = 1.0;
-
-      return mask;
-    }
-  }
-
-  if (MaskType == 1){
-    if (PotatoBoost)
-      return vec3( (1.0-CGWG)*sin(pos.x*pi*0.6667)+CGWG);
-    else {
-      float m = fract(pos.x*0.3333);
-
-      if (m<0.3333) mask.rgb = (!SubpixelBGR) ? vec3(mask.r, mask.g, 1.0) : vec3(1.0, mask.g, mask.b);
-      else if (m<0.6666)         mask.g = 1.0;
-      else          mask.rgb = (!SubpixelBGR) ? vec3(1.0, mask.g, mask.b) : vec3(mask.r, mask.g, 1.0);
-      return mask;
-    }
-  }
-
-  else return vec3(1.0);
+  if (m<0.3333)
+    mask.rgb = vec3(mask.r, mask.g, 1.0);
+  else if (m<0.6666)
+    mask.g = 1.0;
+  else
+    mask.rgb = vec3(1.0, mask.g, mask.b);
+  return mask;
 }
 
 float scanlineWeights(float distance, vec3 color, float x) {
@@ -123,22 +98,6 @@ vec3 inv_gamma(vec3 col, vec3 power) {
        cir  = from_srgb(cir);
        col  = mix(to_srgb(col),to_srgb(1.0-cir),power);
   return col;
-}
-
-vec3 slot(vec2 pos) {
-  float h = fract(pos.x/SlotMaskWidth);
-  float v = fract(pos.y);
-
-  float odd;
-  if (v<0.5) odd = 0.0; else odd = 1.0;
-
-  if (odd == 0.0) {
-    if (h<0.5) return vec3(0.5);
-    else return vec3(1.5);
-  } else if (odd == 1.0) {
-    if (h<0.5) return vec3(1.5);
-    else return vec3(0.5);
-  }
 }
 
 vec2 warp(vec2 pos) {
@@ -177,11 +136,8 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   vec3 res = texture(u_source,pos).rgb;
 
   // Vignette
-  float x = 0.0;
-  if (Vignette) {
-    x = v_texCoord.x-0.5;
-    x = x*x;
-  }
+  float x = v_texCoord.x-0.5;
+  x = x*x;
 
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
@@ -233,14 +189,8 @@ vec4 hs_main() {
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
   res *= Mask(xy, CGWG);
 
-  // Apply slot mask on top of Trinitron-like mask
-  if (SlotMask) res *= mix(slot(xy/2.0),vec3(1.0),CGWG);
-
-  if (MaskType == 0 || MaskType == 1)
-    res = mix(orig * 2.0 / 3.0, res, maskOpacity);
-
-  if (!PotatoBoost) res = inv_gamma(res,pwr);
-  else {res = sqrt(res); res *= mix(1.3,1.1,l);}
+  res = mix(orig * 2.0 / 3.0, res, maskOpacity);
+  res = inv_gamma(res,pwr);
 
   return vec4(res,1.0);
 }
