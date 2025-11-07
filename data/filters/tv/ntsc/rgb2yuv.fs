@@ -27,6 +27,9 @@ vec3 get_rgb(vec2 uv) {
     rgb = texture(u_texturePCELut, lut_uv).rgb;
   }
 
+  if (u_platform == PLATFORM_MEGA_DRIVE)
+    rgb *= 255.0 / 239.0;
+
   return rgb;
 }
 
