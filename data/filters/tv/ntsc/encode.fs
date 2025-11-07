@@ -14,11 +14,10 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
 }
 
 bool useLinearFilter() {
-  return u_region == REGION_NTSC &&
-         (u_platform == PLATFORM_ATARI_7800 ||
-          u_platform == PLATFORM_MEGA_DRIVE ||
-          u_platform == PLATFORM_MEGA_DRIVE_32X ||
-          u_platform == PLATFORM_SEGA_SATURN);
+  return (u_platform == PLATFORM_ATARI_7800 && u_region == REGION_NTSC) ||
+         u_platform == PLATFORM_MEGA_DRIVE ||
+         u_platform == PLATFORM_MEGA_DRIVE_32X ||
+         u_platform == PLATFORM_SEGA_SATURN;
 }
 
 vec4 hs_main() {
