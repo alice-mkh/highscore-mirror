@@ -1084,13 +1084,20 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var base_platform = PlatformRegister.get_instance ().get_platform (
-            runner.platform.platform.get_base_platform ()
-        );
+        var base_platform = runner.platform.platform;
+        while (true) {
+            var p = base_platform.get_base_platform ();
+            if (p == base_platform)
+                break;
+
+            base_platform = p;
+        }
+
+        var platform = PlatformRegister.get_instance ().get_platform (base_platform);
 
         var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (
-            controller.icon_name ?? base_platform.icon_name,
+            controller.icon_name ?? platform.icon_name,
             title,
             _("Click to View Controls")
         );
