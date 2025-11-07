@@ -42,6 +42,7 @@ uniform float BlendStrength;
 in vec2 letterboxingScale;
 in float maskSize;
 in float maskOpacity;
+in float scanlineOpacity;
 
 #define pi 3.1415926535897932384626433
 
@@ -123,15 +124,13 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   vec2 ps = u_originalSize.zw;
   vec2 dx = vec2(ps.x,0.0);
 
-  bool has_scanlines = u_originalSize.y < 300.0 || u_interlaced;
+  // Quilez
+  vec2 ogl2 = pos*u_originalSize.xy;
+  vec2 i = floor(pos*u_originalSize.xy) + 0.5;
+  float f = ogl2.y - i.y;
+  float y = (i.y + 4.0*f*f*f)*ps.y; // smooth
 
-  if (has_scanlines) {
-    // Quilez
-    vec2 ogl2 = pos*u_originalSize.xy;
-    vec2 i = floor(pos*u_originalSize.xy) + 0.5;
-    float f = ogl2.y - i.y;
-    pos.y = (i.y + 4.0*f*f*f)*ps.y; // smooth
-  }
+  pos.y = mix(pos.y, y, scanlineOpacity);
 
   vec3 res = texture(u_source,pos).rgb;
 
@@ -147,15 +146,17 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
 
-  if (has_scanlines) {
-    // Calculate CRT-Geom scanlines weight and apply
-    float weight  = scanlineWeights(s, res, x);
-    float weight2 = scanlineWeights(1.0-s, res, x);
-    res *= weight + weight2;
-  } else {
-    // Darken the image a bit, so that it's consistent with interlaced video
-    res *= 2.0 / 3.0;
-  }
+  vec3 orig = res;
+
+  // Calculate CRT-Geom scanlines weight and apply
+  float weight  = scanlineWeights(s, res, x);
+  float weight2 = scanlineWeights(1.0-s, res, x);
+  res *= weight + weight2;
+
+  // Darken the image a bit, so that it's consistent with interlaced video
+  orig *= 2.0 / 3.0;
+
+  res = mix(orig, res, scanlineOpacity);
 
   return vec4(res, l);
 }
