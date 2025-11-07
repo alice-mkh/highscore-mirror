@@ -36,6 +36,8 @@ public class Highscore.MegaDrive.Parser : GameParser {
                 if (magic[MAGIC_SEGA.length + i] != ((uint8[]) MAGIC_32X)[i])
                     return false;
             }
+
+            return true;
         }
 
         bool is_genesis = true, is_mega_drive = true;
