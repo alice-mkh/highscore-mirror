@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 Grayscale=false
 Deinterlace=false
-Passes=10
+Passes=11
 
 # NTSC uniforms
 Uniform Padding=1.0
@@ -137,5 +137,13 @@ Filter=nearest
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
 [Pass 10]
+Width=100%
+Height=100%
+Filter=nearest
+Fragment=../shared/gaussian-blur/gaussian-horizontal.fs
+Uniform Size=3.0
+Uniform Sigma=1.75
+
+[Pass 11]
 Vertex=crt-cyclon/crt-cyclon.vs
 Fragment=crt-cyclon/crt-cyclon.fs
