@@ -63,7 +63,7 @@ public class Highscore.RumbleIndicator : Adw.Bin {
 
         for (int i = 0; i < runner.n_rumble_indicators; i++) {
             var indicator = new Gtk.Image.from_icon_name (
-                "preferences-input-symbolic"
+                "gamepad-rumble-symbolic"
             );
 
             indicator.opacity = 0;
