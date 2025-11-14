@@ -13,10 +13,11 @@ Uniform ScanlineWeight=0.3
 Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.75
 Uniform Warp=vec2(0.0, 0.02)
-Uniform ScanMaskBrightnessDep=0.25
+Uniform ScanMaskBrightnessDep=0.3
 Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.5
 
 [Pass 1]
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs
+Uniform ExternalGamma=false

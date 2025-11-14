@@ -4,6 +4,8 @@ uniform float Brightness;
 uniform float Contrast;
 uniform float Saturation;
 
+uniform bool Linearize;
+
 #include "yuv.inc"
 
 vec4 hs_main() {
@@ -26,6 +28,9 @@ vec4 hs_main() {
   }
 
   rgb = clamp(rgb, 0.0, 1.0);
+
+  if (Linearize)
+    rgb *= rgb;
 
   return vec4(rgb, 0.0);
 }

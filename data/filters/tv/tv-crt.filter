@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 Grayscale=false
 Deinterlace=false
-Passes=11
+Passes=10
 
 # NTSC uniforms
 Uniform Padding=1.0
@@ -19,7 +19,7 @@ Uniform ScanlineWeight=0.3
 Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.75
 Uniform Warp=vec2(0.0, 0.02)
-Uniform ScanMaskBrightnessDep=0.25
+Uniform ScanMaskBrightnessDep=0.3
 Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.5
 
@@ -126,24 +126,21 @@ Fragment=ntsc/decode-luma.fs
 
 [Pass 8]
 Name=Finalize
+Width=100%
 Height=100%
+Format=rgba16f
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
+Uniform Linearize=true
 
 [Pass 9]
 Width=100%
 Height=100%
+Format=rgba16f
 Filter=nearest
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
 [Pass 10]
-Width=100%
-Height=100%
-Filter=nearest
-Fragment=../shared/gaussian-blur/gaussian-horizontal.fs
-Uniform Size=3.0
-Uniform Sigma=1.75
-
-[Pass 11]
 Vertex=crt-cyclon/crt-cyclon.vs
 Fragment=crt-cyclon/crt-cyclon.fs
+Uniform ExternalGamma=true

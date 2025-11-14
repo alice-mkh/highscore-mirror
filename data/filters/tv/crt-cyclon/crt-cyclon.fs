@@ -39,28 +39,14 @@ uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
 
 uniform float BlendStrength;
 
+uniform bool ExternalGamma;
+
 in vec2 letterboxingScale;
 in float maskSize;
 in float maskOpacity;
 in float scanlineOpacity;
 
 #define pi 3.1415926535897932384626433
-
-vec3 from_srgb(vec3 col) {
-  vec3 cutoff = step(vec3(0.04045), col);
-  vec3 higher = pow((col + vec3(0.055)) / vec3(1.055), vec3(2.4));
-  vec3 lower = col / vec3(12.92);
-
-  return mix(lower, higher, cutoff);
-}
-
-vec3 to_srgb(vec3 col) {
-  vec3 cutoff = step(vec3(0.0031308), col);
-  vec3 higher = vec3(1.055) * pow(col, vec3(1.0 / 2.4)) - vec3(0.055);
-  vec3 lower = col * vec3(12.92);
-
-  return mix(lower, higher, cutoff);
-}
 
 vec3 Mask(vec2 pos, float CGWG) {
   vec3 mask = vec3(CGWG);
@@ -96,8 +82,8 @@ float scanlineWeights(float distance, vec3 color, float x) {
 // Returns gamma corrected output, compensated for scanline+mask embedded gamma
 vec3 inv_gamma(vec3 col, vec3 power) {
   vec3 cir  = 1.0 - col;
-       cir  = from_srgb(cir);
-       col  = mix(to_srgb(col),to_srgb(1.0-cir),power);
+       cir  *= cir;
+       col  = mix(sqrt(col),sqrt(1.0-cir),power);
   return col;
 }
 
@@ -141,7 +127,8 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float l = dot(vec3(ScanMaskBrightnessDep),res);
 
   // Color Spaces
-  res = from_srgb(res);
+  if (!ExternalGamma)
+    res *= res;
   res = mix(vec3(0.0), res, vec3(bounds));
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
