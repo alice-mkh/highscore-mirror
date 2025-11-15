@@ -20,4 +20,3 @@ Uniform BlendStrength=0.5
 [Pass 1]
 Vertex=crt-cyclon.vs
 Fragment=crt-cyclon.fs
-Uniform ExternalGamma=false

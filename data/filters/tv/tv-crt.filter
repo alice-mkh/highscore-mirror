@@ -131,7 +131,6 @@ Height=100%
 Format=rgba16f
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
-Uniform Linearize=true
 
 [Pass 9]
 Width=100%
@@ -143,4 +142,3 @@ Fragment=../shared/blank-overscan/blank-overscan.fs
 [Pass 10]
 Vertex=crt-cyclon/crt-cyclon.vs
 Fragment=crt-cyclon/crt-cyclon.fs
-Uniform ExternalGamma=true
