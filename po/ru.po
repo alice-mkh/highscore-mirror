@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-21 02:16+0000\n"
-"PO-Revision-Date: 2025-10-21 21:17+1000\n"
+"POT-Creation-Date: 2025-11-09 01:08+0000\n"
+"PO-Revision-Date: 2025-11-10 21:21+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -136,7 +136,6 @@ msgstr "Neo Geo Pocket"
 
 #: search-provider/platform-list.vala:23
 #: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
-#| msgid "Neo Geo Pocket"
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
@@ -218,31 +217,35 @@ msgstr "WonderSwan"
 
 #: search-provider/platform-list.vala:36
 #: src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
-#| msgid "WonderSwan"
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
-#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:152
-#: src/display/controls-preview.vala:160
+#: src/display/controls-preview.vala:25 src/display/controls-preview.vala:178
+#: src/display/controls-preview.vala:186
 #: src/platforms/nintendo-64/nintendo-64-properties.vala:57
-#: src/preferences/preferences-controller-row.vala:24
+#: src/preferences/input/preferences-controller-row.vala:24
 #, c-format
 msgid "Player %u"
 msgstr "Игрок %u"
 
-#: src/display/controls-preview.vala:96 src/input/controller-manager.vala:46
-#: src/preferences/preferences-controller-row.vala:59
+#: src/display/controls-preview.vala:118 src/input/controller-manager.vala:46
+#: src/preferences/input/preferences-controller-row.vala:59
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: src/display/controls-preview.vala:105 src/input/controller-manager.vala:48
+#: src/display/controls-preview.vala:128 src/display/controls-preview.vala:133
+#: src/input/controller-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:42
-#: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.blp:44
+#: src/preferences/input/preferences-controller-row.vala:60
+#: src/preferences/input/preferences-input-page.blp:44
 msgid "Touchscreen"
 msgstr "Сенсорный экран"
 
-#: src/display/controls-preview.vala:117
+#: src/display/controls-preview.vala:129
+msgid "Use on-screen controls to control the game"
+msgstr "Использовать экранные элементы управления для управления игрой"
+
+#: src/display/controls-preview.vala:143
 msgid "No Controller"
 msgstr "Нет контроллеров"
 
@@ -255,7 +258,7 @@ msgstr "Библиотека"
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:794 src/library/library-page.vala:797
+#: src/library/library-page.vala:807 src/library/library-page.vala:810
 msgid "Back"
 msgstr "Назад"
 
@@ -264,12 +267,12 @@ msgid "_Add to Library"
 msgstr "_Добавить в библиотеку"
 
 #: src/display/display-page.blp:113 src/display/display-page.blp:182
-#: src/display/secondary-window.blp:37 src/display/secondary-window.blp:68
+#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
 msgid "Restore"
 msgstr "Восстановить"
 
 #: src/display/display-page.blp:133 src/display/display-page.blp:204
-#: src/display/secondary-window.blp:45 src/display/secondary-window.blp:76
+#: src/display/secondary-window.blp:49 src/display/secondary-window.blp:80
 msgid "Fullscreen"
 msgstr "Во весь экран"
 
@@ -296,118 +299,118 @@ msgid "_Properties"
 msgstr "_Свойства"
 
 #: src/display/display-page.blp:335 src/display/display-page.blp:389
-#: src/library/library-page.blp:285 src/properties/properties-main-page.blp:137
-#: src/standalone-window.blp:83
+#: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Параметры"
 
-#: src/display/display-page.blp:382 src/library/library-page.blp:271
+#: src/display/display-page.blp:382 src/library/library-page.blp:272
 msgid "_Open Game…"
 msgstr "_Открыть игру…"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:290
-#: src/standalone-window.blp:88
+#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:295
-#: src/standalone-window.blp:93
+#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "_Справка"
 
-#: src/display/display-page.blp:404 src/library/library-page.blp:300
-#: src/standalone-window.blp:98
+#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "_О приложении"
 
-#: src/display/display-page.vala:340
+#: src/display/display-page.vala:347
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Не удалось сохранить игру: %s"
 
-#: src/display/display-page.vala:354
+#: src/display/display-page.vala:361
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Не удалось сохранить до загрузки: %s"
 
-#: src/display/display-page.vala:515
+#: src/display/display-page.vala:514
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не удалось открыть URI: %s"
 
-#: src/display/display-page.vala:562
+#: src/display/display-page.vala:561
 msgid "Install firmware to run the game"
 msgstr "Установите прошивку, чтобы начать игру"
 
-#: src/display/display-page.vala:564
+#: src/display/display-page.vala:563
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Установите %s, чтобы начать игру"
 
-#: src/display/display-page.vala:572
+#: src/display/display-page.vala:571
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Установите прошивку для запуска игры: %s"
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:577
 msgid "Missing Firmware"
 msgstr "Прошивка отсутствует"
 
-#: src/display/display-page.vala:579
+#: src/display/display-page.vala:580
 msgid "Install _Firmware"
 msgstr "Установить _прошивку"
 
-#: src/display/display-page.vala:585 src/standalone-window.vala:72
+#: src/display/display-page.vala:586 src/standalone-window.vala:72
 #: src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Не удалось запустить игру"
 
-#: src/display/display-page.vala:586
+#: src/display/display-page.vala:587
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не удалось запустить игру: %s"
 
-#: src/display/display-page.vala:646
+#: src/display/display-page.vala:654
 msgid "Unable to stop core"
 msgstr "Не удалось остановить ядро"
 
-#: src/display/display-page.vala:677 src/display/display-page.vala:691
+#: src/display/display-page.vala:685 src/display/display-page.vala:699
 msgid "Missing Core"
 msgstr "Отсутствует ядро"
 
-#: src/display/display-page.vala:678
+#: src/display/display-page.vala:686
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Установите расширение %s, чтобы начать игру"
 
-#: src/display/display-page.vala:680
+#: src/display/display-page.vala:688
 msgid "Install _Extension"
 msgstr "Установить _расширение"
 
-#: src/display/display-page.vala:692
+#: src/display/display-page.vala:700
 #, c-format
 msgid "No %s core found"
 msgstr "Не найдено ядро %s"
 
-#: src/display/display-page.vala:711 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:719 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Игра завершила работу аварийно"
 
-#: src/display/display-page.vala:772
+#: src/display/display-page.vala:781
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не удалось загрузить снимок состояния: %s"
 
-#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:856 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Приостановлена"
 
-#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:858 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:882 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -415,34 +418,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:914
+#: src/display/display-page.vala:923
 #, c-format
 msgid "Playing %s"
 msgstr "Играем в %s"
 
-#: src/display/display-page.vala:1081
+#: src/display/display-page.vala:1098
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1102
 msgid "Click to View Controls"
 msgstr "Нажмите для просмотра средств управления"
 
-#: src/display/display-page.vala:1113
+#: src/display/display-page.vala:1130
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не удалось открыть снимок экрана: %s"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1138
 msgid "Screenshot saved"
 msgstr "Снимок экрана сохранён"
 
-#: src/display/display-page.vala:1122
+#: src/display/display-page.vala:1139
 msgid "Click to open"
 msgstr "Нажмите для открытия"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1181
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не удалось сохранить снимок экрана: %s"
@@ -481,7 +484,7 @@ msgstr ""
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:790
+#: src/library/library-page.vala:803
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:26
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:34
@@ -505,7 +508,7 @@ msgstr "Не прошивка"
 
 #: src/input/controller-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:58
+#: src/preferences/input/preferences-controller-row.vala:58
 msgid "None"
 msgstr "Отсутствует"
 
@@ -1110,7 +1113,7 @@ msgstr "Поиск типов геймпадов"
 msgid "No Types Found"
 msgstr "Типы не найдены"
 
-#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:229
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:230
 msgid "Try a different search"
 msgstr "Попробуйте изменить поисковой запрос"
 
@@ -1153,6 +1156,14 @@ msgstr "Page Up"
 msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
+
+#: src/input/rotary-direction.vala:42
+msgid "↺"
+msgstr "↺"
+
+#: src/input/rotary-direction.vala:44
+msgid "↻"
+msgstr "↻"
 
 #: src/library/game-loader.vala:142
 #, c-format
@@ -1202,7 +1213,7 @@ msgstr "_Переместить в корзину"
 msgid "Scanning…"
 msgstr "Сканирование…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:992
+#: src/library/library-page.blp:65 src/library/library-page.vala:1005
 #: src/properties/properties-main-page.vala:54
 #: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1221,16 +1232,16 @@ msgstr "Поиск"
 msgid "Search games"
 msgstr "Поиск игр"
 
-#: src/library/library-page.blp:205
+#: src/library/library-page.blp:206
 msgid "Open Library Folder"
 msgstr "Открыть папку библиотеки"
 
-#: src/library/library-page.blp:228 src/library/library-page.vala:626
+#: src/library/library-page.blp:229 src/library/library-page.vala:626
 #: src/library/library-page.vala:656
 msgid "No Games Found"
 msgstr "Игры не найдены"
 
-#: src/library/library-page.blp:278
+#: src/library/library-page.blp:279
 msgid "_Rescan Library"
 msgstr "_Пересканировать библиотеку"
 
@@ -1288,30 +1299,30 @@ msgstr "Отсутствуют отмеченные звёздочкой игр�
 msgid "Starred games will appear here"
 msgstr "Здесь будут показаны отмеченные звёздочкой игры"
 
-#: src/library/library-page.vala:796
+#: src/library/library-page.vala:809
 msgid "Run"
 msgstr "Запустить"
 
-#: src/library/library-page.vala:880
+#: src/library/library-page.vala:893
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "«%s» удалена из недавних"
 
-#: src/library/library-page.vala:883
+#: src/library/library-page.vala:896
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "«%s» перемещена в корзину"
 
-#: src/library/library-page.vala:886
+#: src/library/library-page.vala:899
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "«%s» - звездочка снята"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:907
 msgid "_Undo"
 msgstr "_Отменить"
 
-#: src/library/library-page.vala:905
+#: src/library/library-page.vala:918
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
@@ -1319,7 +1330,7 @@ msgstr[0] "<span font_features='tnum=1'>%d</span> игра удалена из �
 msgstr[1] "<span font_features='tnum=1'>%d</span> игры удалено из недавних"
 msgstr[2] "<span font_features='tnum=1'>%d</span> игр удалено из недавних"
 
-#: src/library/library-page.vala:912
+#: src/library/library-page.vala:925
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1327,7 +1338,7 @@ msgstr[0] "<span font_features='tnum=1'>%d</span> игра перемещена 
 msgstr[1] "<span font_features='tnum=1'>%d</span> игры перемещено в корзину"
 msgstr[2] "<span font_features='tnum=1'>%d</span> игр перемещено в корзину"
 
-#: src/library/library-page.vala:919
+#: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
@@ -1335,23 +1346,23 @@ msgstr[0] "С <span font_features='tnum=1'>%d</span> игры снята звё�
 msgstr[1] "С <span font_features='tnum=1'>%d</span> игр снята звёздочка"
 msgstr[2] "С <span font_features='tnum=1'>%d</span> игр снята звёздочка"
 
-#: src/library/library-page.vala:973
+#: src/library/library-page.vala:986
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Не удалось переместить в корзину: %s"
 
-#: src/library/library-page.vala:988
+#: src/library/library-page.vala:1001
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Удалить «%s»?"
 
-#: src/library/library-page.vala:989
+#: src/library/library-page.vala:1002
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Эту игру нельзя переместить в корзину. Следует ли вместо этого удалить её "
 "полностью?"
 
-#: src/library/library-page.vala:993 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:1006 src/snapshot/snapshot-row.blp:75
 msgid "_Delete"
 msgstr "_Удалить"
 
@@ -1449,7 +1460,7 @@ msgid "Switches"
 msgstr "Переключатели"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Color"
 msgstr "Цветной"
 
@@ -1518,7 +1529,7 @@ msgstr "Пауза"
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:9
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
 msgid "Lynx boot ROM"
 msgstr "ROM загрузки Lynx"
 
@@ -1564,7 +1575,7 @@ msgstr "Параметр 1"
 msgid "Option 2"
 msgstr "Параметр 2"
 
-#: src/platforms/fds/fds-firmware-list.vala:9
+#: src/platforms/fds/fds-firmware-list.vala:11
 msgid "Famicom Disk System BIOS"
 msgstr "BIOS системного диска Famicom"
 
@@ -1667,15 +1678,15 @@ msgstr "Световой пистолет"
 msgid "FM Audio"
 msgstr "FM Audio"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:9
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:11
 msgid "Sega CD BIOS (US)"
 msgstr "Sega CD BIOS (США)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:87
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:90
 msgid "Mega-CD BIOS (Japan)"
 msgstr "Mega-CD BIOS (Япония)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:172
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:176
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Европа)"
 
@@ -1772,20 +1783,20 @@ msgid "Control Stick"
 msgstr "Ручка управления"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:36
-msgid "Up C Button"
-msgstr "Верхняя кнопка «С»"
+msgid "C (↑) Button"
+msgstr "Кнопка «C (↑)»"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:37
-msgid "Down C Button"
-msgstr "Нижняя кнопка «С»"
+msgid "C (↓) Button"
+msgstr "Кнопка «C (↓)»"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:38
-msgid "Left C Button"
-msgstr "Левая кнопка «С»"
+msgid "C (←) Button"
+msgstr "Кнопка «C (←)»"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:39
-msgid "Right C Button"
-msgstr "Правая кнопка «С»"
+msgid "C (→) Button"
+msgstr "Кнопка «C (→)»"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:46
 msgid "Z Button"
@@ -1955,7 +1966,7 @@ msgstr "Кнопка VI"
 msgid "Use 6 Button Controller"
 msgstr "Использовать 6-кнопочный контроллер"
 
-#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:9
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
 msgid "System Card 3.0 ROM"
 msgstr "System Card 3.0 ROM"
 
@@ -2039,15 +2050,15 @@ msgstr "Кнопка «L3»"
 msgid "R3 Button"
 msgstr "Кнопка «R3»"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:9
+#: src/platforms/playstation/playstation-firmware-list.vala:11
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS (Япония)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:66
+#: src/platforms/playstation/playstation-firmware-list.vala:69
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS (Северная Америка)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:117
+#: src/platforms/playstation/playstation-firmware-list.vala:121
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Европа)"
 
@@ -2095,11 +2106,11 @@ msgstr "Левый триггер"
 msgid "Right Trigger"
 msgstr "Правый триггер"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:9
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:11
 msgid "Sega Saturn BIOS (Japan)"
 msgstr "Sega Saturn BIOS (Япония)"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:36
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:39
 msgid "Sega Saturn BIOS (US, Europe)"
 msgstr "Sega Saturn BIOS (США, Европа)"
 
@@ -2107,11 +2118,11 @@ msgstr "Sega Saturn BIOS (США, Европа)"
 msgid "SG-1000 Joystick"
 msgstr "Джойстик SG-1000"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:9
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
 msgid "Super Game Boy ROM"
 msgstr "Super Game Boy ROM"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:42
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:46
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
@@ -2216,6 +2227,147 @@ msgstr "Повернуть в ландшафтную ориентацию"
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "Повернуть в портретную ориентацию"
+
+#: src/preferences/input/preferences-controller-row.vala:57
+msgid "Auto"
+msgstr "Автоматически"
+
+#: src/preferences/input/preferences-input-page.blp:7
+#: src/preferences/preferences-dialog.blp:60
+msgid "Input"
+msgstr "Ввод"
+
+#: src/preferences/input/preferences-input-page.blp:16
+msgid "Controllers"
+msgstr "Контроллеры"
+
+#: src/preferences/input/preferences-input-page.blp:20
+#: src/preferences/input/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Геймпады"
+
+#: src/preferences/input/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "Нет геймпадов"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "Экранный гэймпад"
+
+#: src/preferences/input/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "Тактильный обратный отзыв"
+
+#: src/preferences/input/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Подключено"
+
+#: src/preferences/input/preferences-gamepad-page.blp:11
+msgid "_Reset"
+msgstr "_Сбросить"
+
+#: src/preferences/input/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "_Забыть"
+
+#: src/preferences/performance/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
+msgstr ""
+"Изменяйте эти настройки только в том случае, если игры начинают "
+"притормаживать"
+
+#: src/preferences/video/preferences-video-page.blp:11
+#: src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:77
+#: src/properties/properties-preferences-page.vala:80
+msgid "Video"
+msgstr "Видео"
+
+#: src/preferences/video/preferences-video-page.blp:20
+msgid "Console"
+msgstr "Консоль"
+
+#: src/preferences/video/preferences-video-page.blp:23
+#: src/preferences/video/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "Фильтр"
+
+#: src/preferences/video/preferences-video-page.blp:41
+#: src/preferences/video/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "Настройки"
+
+#: src/preferences/video/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr "Устранение чересстрочности"
+
+#: src/preferences/video/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr "Обрезать края"
+
+#: src/preferences/video/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr "Портативная игровая консоль"
+
+#: src/preferences/video/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr "Цветокоррекция"
+
+#: src/preferences/video/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "Специальные возможности"
+
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "_Смешать кадры"
+
+#: src/preferences/video/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Имитировать удвоение изображения для уменьшения мигания"
+
+#: src/preferences/video/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "Настройки ТВ"
+
+#: src/preferences/video/tv-settings-page.blp:16
+msgid "Use Defaults"
+msgstr "Использовать по умолчанию"
+
+#: src/preferences/video/tv-settings-page.blp:25
+msgid "Signal"
+msgstr "Сигнал"
+
+#: src/preferences/video/tv-settings-page.blp:39
+msgid "Brightness"
+msgstr "Яркость"
+
+#: src/preferences/video/tv-settings-page.blp:52
+msgid "Contrast"
+msgstr "Контраст"
+
+#: src/preferences/video/tv-settings-page.blp:65
+msgid "Sharpness"
+msgstr "Резкость"
+
+#: src/preferences/video/tv-settings-page.blp:93
+msgid "Tint"
+msgstr "Цветовой баланс"
+
+#: src/preferences/video/tv-settings-page.blp:94
+msgid "Only applies to NTSC games"
+msgstr "Применимо только к играм NTSC"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2344,25 +2496,9 @@ msgstr "Показать в приложении «Файлы»"
 msgid "Extracting Firmware Backup"
 msgstr "Извлечение резервной копии прошивки"
 
-#: src/preferences/preferences-controller-row.vala:57
-msgid "Auto"
-msgstr "Автоматически"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Общее"
-
-#: src/preferences/preferences-dialog.blp:52
-#: src/preferences/preferences-video-page.blp:11
-#: src/properties/properties-preferences-page.vala:77
-#: src/properties/properties-preferences-page.vala:80
-msgid "Video"
-msgstr "Видео"
-
-#: src/preferences/preferences-dialog.blp:60
-#: src/preferences/preferences-input-page.blp:7
-msgid "Input"
-msgstr "Ввод"
 
 #: src/preferences/preferences-dialog.blp:76
 msgid "Backup & Restore"
@@ -2384,26 +2520,18 @@ msgstr "Установлено"
 msgid "Missing"
 msgstr "Отсутствует"
 
-#: src/preferences/preferences-firmware-page.vala:103
+#: src/preferences/preferences-firmware-page.vala:101
 msgid "Select Firmware"
 msgstr "Выбрать прошивку"
 
-#: src/preferences/preferences-firmware-page.vala:126
+#: src/preferences/preferences-firmware-page.vala:124
 msgid "Replaced existing firmware"
 msgstr "Заменена существующая прошивка"
 
-#: src/preferences/preferences-firmware-page.vala:129
+#: src/preferences/preferences-firmware-page.vala:127
 #, c-format
 msgid "Error installing: %s"
 msgstr "Ошибка установки: %s"
-
-#: src/preferences/preferences-gamepad-page.blp:11
-msgid "_Reset"
-msgstr "_Сбросить"
-
-#: src/preferences/preferences-gamepad-page.blp:23
-msgid "_Forget"
-msgstr "_Забыть"
 
 #: src/preferences/preferences-general-page.blp:14
 msgid "Library Folder"
@@ -2452,127 +2580,6 @@ msgstr "Выбрать папку библиотеки"
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не удалось выбрать папку библиотеки: %s"
-
-#: src/preferences/preferences-input-page.blp:16
-msgid "Controllers"
-msgstr "Контроллеры"
-
-#: src/preferences/preferences-input-page.blp:20
-#: src/preferences/preferences-input-page.blp:24
-#: src/welcome/welcome-gamepads-page.blp:11
-msgid "Gamepads"
-msgstr "Геймпады"
-
-#: src/preferences/preferences-input-page.blp:31
-msgid "No Gamepads"
-msgstr "Нет геймпадов"
-
-#: src/preferences/preferences-input-page.blp:47
-msgid "On-Screen Gamepad"
-msgstr "Экранный гэймпад"
-
-#: src/preferences/preferences-input-page.blp:52
-msgid "Haptic Feedback"
-msgstr "Тактильный обратный отзыв"
-
-#: src/preferences/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "Подключено"
-
-#: src/preferences/preferences-performance-page.blp:11
-msgid "Change these preferences if games slow down otherwise"
-msgstr ""
-"Изменяйте эти настройки только в том случае, если игры начинают "
-"притормаживать"
-
-#: src/preferences/preferences-video-page.blp:20
-msgid "Console"
-msgstr "Консоль"
-
-#: src/preferences/preferences-video-page.blp:23
-#: src/preferences/preferences-video-page.blp:78
-#: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:107
-msgid "Filter"
-msgstr "Фильтр"
-
-#: src/preferences/preferences-video-page.blp:41
-#: src/preferences/preferences-video-page.blp:96
-#: src/properties/properties-preferences-page.blp:69
-#: src/properties/properties-preferences-page.blp:128
-msgid "Settings"
-msgstr "Настройки"
-
-#: src/preferences/preferences-video-page.blp:51
-#: src/properties/properties-preferences-page.blp:79
-msgid "Deinterlacing"
-msgstr "Устранение чересстрочности"
-
-#: src/preferences/preferences-video-page.blp:69
-#: src/properties/properties-preferences-page.blp:99
-msgid "Crop Overscan"
-msgstr "Обрезать края"
-
-#: src/preferences/preferences-video-page.blp:75
-msgid "Handheld"
-msgstr "Портативная игровая консоль"
-
-#: src/preferences/preferences-video-page.blp:106
-#: src/properties/properties-preferences-page.blp:138
-#: src/properties/properties-preferences-page.blp:145
-msgid "Color Correction"
-msgstr "Цветокоррекция"
-
-#: src/preferences/preferences-video-page.blp:112
-#: src/properties/properties-preferences-page.blp:149
-msgid "Accessibility"
-msgstr "Специальные возможности"
-
-#: src/preferences/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:152
-msgid "_Blend Frames"
-msgstr "_Смешать кадры"
-
-#: src/preferences/preferences-video-page.blp:117
-#: src/properties/properties-preferences-page.blp:154
-msgid "Simulate screen ghosting to reduce flicker"
-msgstr "Имитировать удвоение изображения для уменьшения мигания"
-
-#: src/preferences/tv-settings-page.blp:5
-msgid "TV Settings"
-msgstr "Настройки ТВ"
-
-#: src/preferences/tv-settings-page.blp:16
-msgid "Use Defaults"
-msgstr "Использовать по умолчанию"
-
-#: src/preferences/tv-settings-page.blp:25
-msgid "Signal"
-msgstr "Сигнал"
-
-#: src/preferences/tv-settings-page.blp:40
-msgid "Brightness"
-msgstr "Яркость"
-
-#: src/preferences/tv-settings-page.blp:53
-msgid "Contrast"
-msgstr "Контраст"
-
-#: src/preferences/tv-settings-page.blp:66
-msgid "Sharpness"
-msgstr "Резкость"
-
-#: src/preferences/tv-settings-page.blp:92
-msgid "Tint"
-msgstr "Цветовой баланс"
-
-#: src/preferences/tv-settings-page.blp:93
-msgid "Only applies to NTSC games"
-msgstr "Применимо только к играм NTSC"
-
-#: src/preferences/tv-settings-page.blp:114
-msgid "Unavailable when using RGB"
-msgstr "Недоступно при использовании RGB"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2679,12 +2686,12 @@ msgstr "Сохранить снимок состояния для последу
 msgid "_New Snapshot"
 msgstr "_Новый снимок состояния"
 
-#: src/snapshot/snapshot-manager.vala:226 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:230 src/snapshot/snapshot-row.vala:94
 msgid "Autosave"
 msgstr "Автосохранение"
 
-#: src/snapshot/snapshot-manager.vala:244
-#: src/snapshot/snapshot-manager.vala:276
+#: src/snapshot/snapshot-manager.vala:248
+#: src/snapshot/snapshot-manager.vala:280
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новый снимок состояния %s"
@@ -2788,6 +2795,22 @@ msgstr "Вверх"
 #: src/utils/input-direction.vala:43
 msgid "Down"
 msgstr "Вниз"
+
+#: src/utils/input-direction.vala:56
+msgid "↑"
+msgstr "↑"
+
+#: src/utils/input-direction.vala:58
+msgid "↓"
+msgstr "↓"
+
+#: src/utils/input-direction.vala:60
+msgid "←"
+msgstr "←"
+
+#: src/utils/input-direction.vala:62
+msgid "→"
+msgstr "→"
 
 #: src/video-filter/deinterlacing-mode.vala:38
 msgid "Bob"
@@ -2941,33 +2964,33 @@ msgstr "Открыть игру"
 msgid "_Add Files"
 msgstr "_Добавить файлы"
 
-#: src/application.vala:411
+#: src/application.vala:410
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:412
+#: src/application.vala:411
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:419
+#: src/application.vala:418
 msgid "translator-credits"
 msgstr "Ser82-png <asvmail.as@gmail.com>, 2024-2025"
 
-#: src/application.vala:424
+#: src/application.vala:423
 msgid "_Chat"
 msgstr "_Чат"
 
-#: src/application.vala:442
+#: src/application.vala:447
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:457
+#: src/application.vala:462
 #, c-format
 msgid "By %s"
 msgstr "Автор %s"
 
-#: src/application.vala:463
+#: src/application.vala:468
 msgid "LCD Color Correction Shaders"
 msgstr "Шейдеры цветокоррекции LCD"
 
@@ -3011,7 +3034,7 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Закрыть приложение"
 
-#: src/standalone-window.blp:76
+#: src/standalone-window.blp:88
 msgid "_Open Game"
 msgstr "_Открыть игру"
 
@@ -3023,6 +3046,21 @@ msgstr "Не удалось добавить игру: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Игра добавлена"
+
+#~ msgid "Up C Button"
+#~ msgstr "Верхняя кнопка «С»"
+
+#~ msgid "Down C Button"
+#~ msgstr "Нижняя кнопка «С»"
+
+#~ msgid "Left C Button"
+#~ msgstr "Левая кнопка «С»"
+
+#~ msgid "Right C Button"
+#~ msgstr "Правая кнопка «С»"
+
+#~ msgid "Unavailable when using RGB"
+#~ msgstr "Недоступно при использовании RGB"
 
 #~ msgctxt "keyboard label"
 #~ msgid "Meta"
