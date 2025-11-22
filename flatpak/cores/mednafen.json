@@ -1,5 +1,5 @@
 {
-    "name" : "mednafen",
+    "name" : "mednafen-highscore",
     "buildsystem" : "meson",
     "subdir" : "highscore",
     "config-opts": [

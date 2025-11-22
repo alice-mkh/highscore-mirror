@@ -1,5 +1,5 @@
 {
-    "name" : "stella",
+    "name" : "stella-highscore",
     "buildsystem" : "meson",
     "subdir" : "src/os/highscore",
     "config-opts": [

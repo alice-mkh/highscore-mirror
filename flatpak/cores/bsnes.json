@@ -1,5 +1,5 @@
 {
-    "name" : "bsnes",
+    "name" : "bsnes-highscore",
     "buildsystem" : "simple",
     "subdir" : "bsnes",
     "build-commands" : [

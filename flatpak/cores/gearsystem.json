@@ -1,5 +1,5 @@
 {
-    "name" : "gearsystem",
+    "name" : "gearsystem-highscore",
     "buildsystem" : "meson",
     "subdir" : "platforms/highscore",
     "config-opts": [

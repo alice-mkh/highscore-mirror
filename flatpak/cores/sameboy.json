@@ -1,5 +1,5 @@
 {
-    "name" : "sameboy",
+    "name" : "sameboy-highscore",
     "buildsystem" : "meson",
     "subdir" : "highscore",
     "config-opts": [

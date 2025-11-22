@@ -1,5 +1,5 @@
 {
-    "name" : "melonds",
+    "name" : "melonds-highscore",
     "buildsystem" : "cmake-ninja",
     "builddir" : true,
     "config-opts": [

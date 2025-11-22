@@ -1,5 +1,5 @@
 {
-    "name" : "prosystem",
+    "name" : "prosystem-highscore",
     "buildsystem" : "meson",
     "subdir" : "highscore",
     "config-opts": [

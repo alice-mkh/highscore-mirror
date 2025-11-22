@@ -1,5 +1,5 @@
 {
-    "name" : "mupen64plus",
+    "name" : "mupen64plus-highscore",
     "buildsystem" : "meson",
     "sources" : [
         {

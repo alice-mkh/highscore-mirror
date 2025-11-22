@@ -1,5 +1,5 @@
 {
-    "name" : "genesis-plus-gx",
+    "name" : "genesis-plus-gx-highscore",
     "buildsystem" : "meson",
     "subdir" : "highscore",
     "config-opts": [

@@ -1,5 +1,5 @@
 {
-    "name" : "mgba",
+    "name" : "mgba-highscore",
     "buildsystem" : "cmake-ninja",
     "config-opts": [
         "-DENABLE_DEBUGGERS=OFF",

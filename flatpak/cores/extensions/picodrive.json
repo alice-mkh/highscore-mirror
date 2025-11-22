@@ -1,5 +1,5 @@
 {
-    "name" : "picodrive",
+    "name" : "picodrive-highscore",
     "buildsystem" : "meson",
     "subdir" : "platform/highscore",
     "config-opts": [
