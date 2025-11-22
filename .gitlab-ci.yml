@@ -58,6 +58,14 @@ blueprint-format:
   script:
     - blueprint-compiler format **/*.blp
 
+blueprint-lint:
+  image: fedora:latest
+  before_script:
+    - dnf install -y blueprint-compiler
+    - shopt -s globstar
+  script:
+    - blueprint-compiler lint **/*.blp
+
 potfiles:
   image: fedora:latest
   script:
