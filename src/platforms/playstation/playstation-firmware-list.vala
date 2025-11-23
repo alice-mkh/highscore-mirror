@@ -84,14 +84,6 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
             "6fb786f2bc77c29a52999d23f85d3ebf8dc0a23e849ab4ec5cd3c7cca42055332004263f674152846fc0cb1500f67d52a1ec244a8224b59e48b245c6adb4d5fb"
         );
 
-        // BIOS v3.0 (North America)
-        // Actually closer to v3.5
-        us_firmware.add_version (
-            "v3.0-alt",
-            "490f666e1afb15b7362b406ed1cea246",
-            "6fb786f2bc77c29a52999d23f85d3ebf8dc0a23e849ab4ec5cd3c7cca42055332004263f674152846fc0cb1500f67d52a1ec244a8224b59e48b245c6adb4d5fb"
-        );
-
         // BIOS v4.0 (North America)
         us_firmware.add_version (
             "v4.0",
