@@ -201,9 +201,7 @@ public class Highscore.CoverLoader : Object {
 
             var creator = new Gly.Creator ("image/png");
             creator.add_frame (
-                texture.width, texture.height,
-                Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED,
-                bytes
+                texture.width, texture.height, B8G8R8A8_PREMULTIPLIED, bytes
             );
 
             var image = creator.create ();

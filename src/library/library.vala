@@ -208,7 +208,7 @@ public class Highscore.Library : Object {
                 try {
                     var enumerator = cache_dir.enumerate_children (
                         FileAttribute.STANDARD_NAME,
-                        FileQueryInfoFlags.NONE,
+                        NONE,
                         cancellable
                     );
 
@@ -385,7 +385,7 @@ public class Highscore.Library : Object {
             return;
 
         var enumerator = yield cache_dir.enumerate_children_async (
-            FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+            FileAttribute.STANDARD_NAME, NONE
         );
 
         for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
@@ -408,7 +408,7 @@ public class Highscore.Library : Object {
             return;
 
         var enumerator = cache_dir.enumerate_children (
-            FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+            FileAttribute.STANDARD_NAME, NONE
         );
 
         for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {

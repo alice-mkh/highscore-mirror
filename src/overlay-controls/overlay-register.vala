@@ -46,7 +46,7 @@ public class Highscore.OverlayRegister : Object {
         while ((info = enumerator.next_file ()) != null) {
             var name = info.get_name ();
 
-            if (info.get_file_type () == FileType.DIRECTORY) {
+            if (info.get_file_type () == DIRECTORY) {
                 enumerate_dir (dir.get_child (name));
 
                 continue;

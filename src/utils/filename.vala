@@ -6,7 +6,7 @@ namespace Highscore.Filename {
     public string get_title (File file) throws Error {
         var file_info = file.query_info (
             FileAttribute.STANDARD_DISPLAY_NAME,
-            FileQueryInfoFlags.NONE,
+            NONE,
             null
         );
         var name = file_info.get_display_name ();

@@ -144,12 +144,12 @@ public class Highscore.SearchProvider : Gtk.Application {
 
             var enumerator = yield cache_dir.enumerate_children_async (
                 FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE,
-                FileQueryInfoFlags.NONE
+                NONE
             );
 
             FileInfo info;
             while ((info = enumerator.next_file (null)) != null) {
-                if (info.get_file_type () != FileType.DIRECTORY)
+                if (info.get_file_type () != DIRECTORY)
                     continue;
 
                 sizes += info.get_name ();

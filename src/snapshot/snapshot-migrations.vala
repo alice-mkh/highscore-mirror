@@ -91,7 +91,7 @@ namespace Highscore.SnapshotMigrations {
             try {
                 // We also have to change platform in all of the metadata
                 var enumerator = yield new_dir.enumerate_children_async (
-                    FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+                    FileAttribute.STANDARD_NAME, NONE
                 );
 
                 for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {

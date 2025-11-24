@@ -12,7 +12,7 @@ public class Highscore.VirtualBoy.Parser : GameParser {
     public override bool parse () throws Error {
         FileInputStream stream = file.read ();
 
-        var info = file.query_info (FileAttribute.STANDARD_SIZE, FileQueryInfoFlags.NONE);
+        var info = file.query_info (FileAttribute.STANDARD_SIZE, NONE);
         int64 size = info.get_size ();
 
         ssize_t read = 0;

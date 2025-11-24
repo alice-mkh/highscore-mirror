@@ -136,7 +136,7 @@ namespace Highscore.FileUtils {
     public void delete_recursively_sync (File file) throws Error {
         var src_type = file.query_file_type (NONE);
 
-        if (src_type == FileType.DIRECTORY) {
+        if (src_type == DIRECTORY) {
             var enumerator = file.enumerate_children (
                 FileAttribute.STANDARD_NAME, NONE
             );

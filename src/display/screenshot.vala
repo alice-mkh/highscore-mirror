@@ -63,8 +63,8 @@ public class Highscore.Screenshot : Object {
             file_basename = @"$file_basename.png";
 
         if (parent.query_exists ()) {
-            var file_type = parent.query_file_type (FileQueryInfoFlags.NOFOLLOW_SYMLINKS);
-            if (file_type != FileType.DIRECTORY) {
+            var file_type = parent.query_file_type (NOFOLLOW_SYMLINKS);
+            if (file_type != DIRECTORY) {
                 throw new ScreenshotError.NOT_A_DIRECTORY (
                     "Destination is not a folder"
                 );
