@@ -45,6 +45,8 @@ public class Highscore.Snapshot : Object {
     private bool block_metadata_writes;
     private ControllerData[] controllers;
 
+    private Gdk.Texture? screenshot = null;
+
     public Snapshot (SnapshotManager manager, File dir) {
         Object (manager: manager, dir: dir);
     }
@@ -132,12 +134,18 @@ public class Highscore.Snapshot : Object {
     }
 
     public Gdk.Texture get_screenshot () throws Error {
-        var file = get_screenshot_file ();
+        if (screenshot == null) {
+            var file = get_screenshot_file ();
 
-        return Gdk.Texture.from_file (file);
+            screenshot = Gdk.Texture.from_file (file);
+        }
+
+        return screenshot;
     }
 
     public async void save_screenshot (Gdk.Texture texture) throws Error {
+        screenshot = texture;
+
         // FIXME: Work around a bug with corrupted textures
         // Try saving state in NFS3 or Silent Hill on PSX without this code
         if (true) {
@@ -153,6 +161,7 @@ public class Highscore.Snapshot : Object {
                 bytes,
                 texture.width * 4
             );
+
 
             texture = texture2;
         }
@@ -479,6 +488,8 @@ public class Highscore.Snapshot : Object {
 
     public async void delete_files () throws Error {
         yield FileUtils.delete_recursively (dir);
+
+        screenshot = null;
     }
 
     public static int compare (Snapshot s1, Snapshot s2) {
