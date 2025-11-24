@@ -794,6 +794,10 @@ public class Highscore.Library : Object {
     private async void trash_game (Game game) throws Error {
         uint position;
 
+        var settings = new Settings ("app.drey.Highscore");
+        var library_path = settings.get_string ("library-dir");
+        var library_dir = File.new_for_path (library_path);
+
         assert (games.find_with_equal_func (game, (EqualFunc<Game>) Game.equal, out position));
         games.remove (position);
 
@@ -801,8 +805,14 @@ public class Highscore.Library : Object {
         database.remove_game (game, true);
 
         var files = game.get_all_files ();
-        foreach (var file in files)
-            yield file.trash_async ();
+        var parent = yield FileUtils.find_common_parent (files, library_dir);
+
+        if (parent != null) {
+            yield parent.trash_async ();
+        } else {
+            foreach (var file in files)
+                yield file.trash_async ();
+        }
 
         model.items_changed (position, 1, 0);
     }

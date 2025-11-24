@@ -151,4 +151,54 @@ namespace Highscore.FileUtils {
 
         file.delete ();
     }
+
+    public async File? find_common_parent (File[] files, File limit) throws Error {
+        File? candidate = null;
+
+        foreach (var file in files) {
+            var parent = file.get_parent ();
+
+            if (candidate == null)
+                candidate = parent;
+
+            // Files are scattered across different dirs. We are missing the
+            // case like: dir1 [ dir2 [ file1 file2 ] file3 ], but oh well
+            if (candidate != null && !candidate.equal (parent))
+                return null;
+        }
+
+        if (candidate == null)
+            return null;
+
+        // Check if this parent is inside another dir with only that file and
+        // nothing else, recursively
+        while (true) {
+            var parent = candidate.get_parent ();
+            if (parent == null || parent == limit)
+                break;
+
+            var enumerator = yield parent.enumerate_children_async (
+                FileAttribute.STANDARD_NAME, NONE
+            );
+
+            bool is_empty_otherwise = true;
+
+            for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+                var child_name = info.get_name ();
+                var child = parent.get_child (child_name);
+
+                if (!child.equal (candidate)) {
+                    is_empty_otherwise = false;
+                    break;
+                }
+            }
+
+            if (!is_empty_otherwise)
+                break;
+
+            candidate = parent;
+        }
+
+        return candidate;
+    }
 }
