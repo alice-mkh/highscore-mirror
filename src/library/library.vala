@@ -543,6 +543,8 @@ public class Highscore.Library : Object {
             imported_media += new Media (media.uid, dest, extra_paths);
         }
 
+        File? imported_cover = null;
+
         if (needs_copy && game.cover != null) {
             var info = game.cover.query_info (
                 FileAttribute.STANDARD_CONTENT_TYPE,
@@ -558,6 +560,10 @@ public class Highscore.Library : Object {
             );
 
             yield game.cover.copy_async (dest, TARGET_DEFAULT_PERMS);
+
+            imported_cover = dest;
+        } else {
+            imported_cover = game.cover;
         }
 
         var imported_game = new Game (
@@ -571,7 +577,7 @@ public class Highscore.Library : Object {
             game.starred
         );
 
-        imported_game.cover = game.cover;
+        imported_game.cover = imported_cover;
 
         database.add_game (imported_game);
 
