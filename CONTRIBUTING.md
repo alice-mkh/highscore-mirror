@@ -74,6 +74,8 @@ Build libchdr. Highscore itself won't use it, but some of the cores depend on it
 ```sh
 git clone https://github.com/rtissera/libchdr
 cd libchdr
+mkdir build
+cd build
 cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DWITH_SYSTEM_ZLIB=ON
 cmake --build . --parallel
 sudo cmake --install .
