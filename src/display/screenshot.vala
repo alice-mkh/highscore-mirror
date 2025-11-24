@@ -9,7 +9,41 @@ public enum Highscore.ScreenshotType {
     FILTERED,
 }
 
-namespace Highscore.Screenshot {
+public class Highscore.Screenshot : Object {
+    public Game game { get; construct; }
+    public ScreenshotType screenshot_type { get; construct; }
+
+    private struct ScreenshotData {
+        Gsk.RenderNode node;
+        string name;
+        Gsk.Renderer renderer;
+    }
+
+    private ScreenshotProvider[] providers;
+    private ScreenshotData[] screenshots;
+    private DateTime current_time;
+    private Thread<void> thread;
+
+    public Screenshot (Game game, ScreenshotType type) {
+        Object (game: game, screenshot_type: type);
+    }
+
+    construct {
+        providers = {};
+        screenshots = {};
+    }
+
+    ~Screenshot () {
+        if (thread != null) {
+            thread.join ();
+            thread = null;
+        }
+    }
+
+    public void add_provider (ScreenshotProvider provider) {
+        providers += provider;
+    }
+
     private File select_destination (
         DateTime current_time,
         Game game,
@@ -42,76 +76,111 @@ namespace Highscore.Screenshot {
         return FileUtils.get_file_with_unique_name (parent, file_basename);
     }
 
-    private async File take_screenshot (Game game, ScreenshotProvider[] providers, ScreenshotType type) throws Error {
-        Gsk.RenderNode[] nodes = {};
-        Gdk.Texture[] textures = {};
-        var current_time = new DateTime.now_local ();
+    public void capture () {
+        screenshots = {};
 
-        // Take screenshots immediately, we'll process them once everything is here
-        foreach (var provider in providers)
-            nodes += provider.take_screenshot (type);
+        foreach (var provider in providers) {
+            var node = provider.take_screenshot (screenshot_type);
+            var name = provider.get_screenshot_name ();
+            var renderer = provider.get_native ().get_renderer ();
 
-        for (int i = 0; i < providers.length; i++) {
-            if (nodes[i] == null) {
-                textures += null;
-                continue;
-            }
+            ScreenshotData data = { node, name, renderer };
 
-            var renderer = providers[i].get_native ().get_renderer ();
-            var texture = renderer.render_texture (nodes[i], nodes[i].get_bounds ());
-
-            textures += texture;
+            screenshots += data;
         }
 
-        var screenshot_dir_path = Path.build_filename (
-            Environment.get_user_special_dir (PICTURES),
-            "Highscore",
-            _("Screenshots")
-        );
-        var screenshot_dir = File.new_for_path (screenshot_dir_path);
+        current_time = new DateTime.now_local ();
+    }
 
-        var file = select_destination (
-            current_time, game, screenshot_dir, providers.length > 1, null
-        );
+    public async File save () throws Error {
+        File? ret = null;
+        Error? error = null;
 
-        for (int i = 0; i < providers.length; i++) {
-            var name = providers[i].get_screenshot_name ();
-            var texture = textures[i];
+        thread = new Thread<void> (null, () => {
+            Gdk.Texture[] textures = {};
 
-            uint8[] data = new uint8[texture.width * texture.height * 4];
-            texture.download (data, texture.width * 4);
-            var bytes = new Bytes.take (data);
+            foreach (var data in screenshots) {
+                if (data.node == null) {
+                    textures += null;
+                    continue;
+                }
 
-            var creator = new Gly.Creator ("image/png");
-            creator.add_frame (
-                texture.width, texture.height,
-                Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED,
-                bytes
-            );
+                var node = data.node;
+                var renderer = data.renderer;
 
-            var image = creator.create ();
-            bytes = image.get_data ();
-
-            File output;
-
-            if (providers.length > 1) {
-                output = select_destination (
-                    current_time, game, file, false, name
+                var texture = renderer.render_texture (
+                    node, node.get_bounds ()
                 );
-            } else {
-                output = file;
+
+                textures += texture;
             }
 
-            yield output.replace_contents_bytes_async (
-                bytes, null, false, REPLACE_DESTINATION, null, null
+            var screenshot_dir_path = Path.build_filename (
+                Environment.get_user_special_dir (PICTURES),
+                "Highscore",
+                _("Screenshots")
             );
-        }
+            var screenshot_dir = File.new_for_path (screenshot_dir_path);
 
-        // Ignore secondary screen here; it's fine most of the time and
-        // it's better than not having anything at all
-        var clipboard = Gdk.Display.get_default ().get_clipboard ();
-        clipboard.set_texture (textures[0]);
+            try {
+                var file = select_destination (
+                    current_time, game, screenshot_dir, screenshots.length > 1, null
+                );
 
-        return file;
+                for (int i = 0; i < screenshots.length; i++) {
+                    var name = screenshots[i].name;
+                    var texture = textures[i];
+
+                    uint8[] data = new uint8[texture.width * texture.height * 4];
+                    texture.download (data, texture.width * 4);
+                    var bytes = new Bytes.take (data);
+
+                    var creator = new Gly.Creator ("image/png");
+                    creator.add_frame (
+                        texture.width, texture.height,
+                        B8G8R8A8_PREMULTIPLIED, bytes
+                    );
+
+                    var image = creator.create ();
+                    bytes = image.get_data ();
+
+                    File output;
+
+                    if (screenshots.length > 1) {
+                        output = select_destination (
+                            current_time, game, file, false, name
+                        );
+                    } else {
+                        output = file;
+                    }
+
+                    output.replace_contents (
+                        bytes.get_data (), null, false,
+                        REPLACE_DESTINATION, null, null
+                    );
+                }
+
+                // Ignore secondary screen here; it's fine most of the time and
+                // it's better than not having anything at all
+                var clipboard = Gdk.Display.get_default ().get_clipboard ();
+                clipboard.set_texture (textures[0]);
+
+                ret = file;
+            } catch (Error e) {
+                error = e.copy ();
+                ret = null;
+            }
+
+            save.callback ();
+        });
+
+        yield;
+
+        thread = null;
+
+        if (error != null)
+            throw error;
+
+        return ret;
     }
 }

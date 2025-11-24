@@ -1168,16 +1168,16 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private async void do_take_screenshot () {
         try {
-            ScreenshotProvider[] providers = {};
+            var screenshot = new Screenshot (game, FILTERED);
 
-            providers += this;
+            screenshot.add_provider (this);
 
             if (secondary_window != null)
-                providers += secondary_window;
+                screenshot.add_provider (secondary_window);
 
-            var file = yield Screenshot.take_screenshot (
-                game, providers, FILTERED
-            );
+            screenshot.capture ();
+
+            var file = yield screenshot.save ();
 
             show_screenshot_notification (file);
         } catch (Error e) {
