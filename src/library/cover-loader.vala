@@ -194,15 +194,17 @@ public class Highscore.CoverLoader : Object {
             if (!dir.query_exists ())
                 dir.make_directory_with_parents ();
 
-            var creator = new Gly.Creator ("image/png");
-
             uint8[] data = new uint8[texture.width * texture.height * 4];
             texture.download (data, texture.width * 4);
 
             var bytes = new Bytes.take (data);
 
-            var format = ImageUtils.gly_memory_format_from_gdk (texture.get_format ());
-            creator.add_frame (texture.width, texture.height, format, bytes);
+            var creator = new Gly.Creator ("image/png");
+            creator.add_frame (
+                texture.width, texture.height,
+                Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED,
+                bytes
+            );
 
             var image = creator.create ();
             bytes = image.get_data ();

@@ -14,63 +14,6 @@ namespace ImageUtils {
         return GlyGtk4.frame_get_texture (frame);
     }
 
-    public Gly.MemoryFormat gly_memory_format_from_gdk (Gdk.MemoryFormat format) {
-        switch (format) {
-            case B8G8R8A8_PREMULTIPLIED:
-                return Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED;
-            case A8R8G8B8_PREMULTIPLIED:
-                return Gly.MemoryFormat.A8R8G8B8_PREMULTIPLIED;
-            case R8G8B8A8_PREMULTIPLIED:
-                return Gly.MemoryFormat.R8G8B8A8_PREMULTIPLIED;
-            case B8G8R8A8:
-            case B8G8R8X8:
-                return Gly.MemoryFormat.B8G8R8A8;
-            case A8R8G8B8:
-            case X8R8G8B8:
-                return Gly.MemoryFormat.A8R8G8B8;
-            case R8G8B8A8:
-            case R8G8B8X8:
-                return Gly.MemoryFormat.R8G8B8A8;
-            case A8B8G8R8:
-            case X8B8G8R8:
-                return Gly.MemoryFormat.A8B8G8R8;
-            case R8G8B8:
-                return Gly.MemoryFormat.R8G8B8;
-            case B8G8R8:
-                return Gly.MemoryFormat.B8G8R8;
-            case R16G16B16:
-                return Gly.MemoryFormat.R16G16B16;
-            case R16G16B16A16_PREMULTIPLIED:
-                return Gly.MemoryFormat.R16G16B16A16_PREMULTIPLIED;
-            case R16G16B16A16:
-                return Gly.MemoryFormat.R16G16B16A16;
-            case R16G16B16_FLOAT:
-                return Gly.MemoryFormat.R16G16B16_FLOAT;
-            case R16G16B16A16_FLOAT:
-                return Gly.MemoryFormat.R16G16B16A16_FLOAT;
-            case R32G32B32_FLOAT:
-                return Gly.MemoryFormat.R32G32B32_FLOAT;
-            case R32G32B32A32_FLOAT_PREMULTIPLIED:
-                return Gly.MemoryFormat.R32G32B32A32_FLOAT_PREMULTIPLIED;
-            case R32G32B32A32_FLOAT:
-                return Gly.MemoryFormat.R32G32B32A32_FLOAT;
-            case G8A8_PREMULTIPLIED:
-                return Gly.MemoryFormat.G8A8_PREMULTIPLIED;
-            case G8A8:
-                return Gly.MemoryFormat.G8A8;
-            case G8:
-                return Gly.MemoryFormat.G8;
-            case G16A16_PREMULTIPLIED:
-                return Gly.MemoryFormat.G16A16_PREMULTIPLIED;
-            case G16A16:
-                return Gly.MemoryFormat.G16A16;
-            case G16:
-                return Gly.MemoryFormat.G16;
-            default:
-                assert_not_reached ();
-        }
-    }
-
     public void init_glycin () {
         if (mime_types == null)
             mime_types = Gly.Loader.get_mime_types ();

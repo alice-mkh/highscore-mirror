@@ -66,16 +66,16 @@ namespace Highscore.Screenshot {
             var name = providers[i].get_screenshot_name ();
             var texture = textures[i];
 
-            var creator = new Gly.Creator ("image/png");
-
             uint8[] data = new uint8[texture.width * texture.height * 4];
             texture.download (data, texture.width * 4);
             var bytes = new Bytes.take (data);
 
-            // FIXME: we get R8G8B8A8_PREMULTIPLIED instead of B8G8R8A8_PREMULTIPLIED
-            // var format = ImageUtils.gly_memory_format_from_gdk (texture.get_format ());
-            var format = Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED;
-            creator.add_frame (texture.width, texture.height, format, bytes);
+            var creator = new Gly.Creator ("image/png");
+            creator.add_frame (
+                texture.width, texture.height,
+                Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED,
+                bytes
+            );
 
             var image = creator.create ();
             bytes = image.get_data ();
