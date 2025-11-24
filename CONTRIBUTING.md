@@ -13,16 +13,18 @@ First, install [Toolbx (toolbox)](https://containertoolbx.org/) or
 [Distrobox](https://distrobox.it/).
 
 Create a container with reasonably new system. The rest of the guide will assume
-Fedora 42, but use whatever you're comfortable with.
+Fedora 43, but use whatever you're comfortable with.
 
 Install dependencies:
 
 ```sh
 sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
-    intltool bison rgbds nasm ccache "pkgconfig(gee-0.8)" "pkgconfig(sqlite3)" \
-    "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" "pkgconfig(flac)" \
-    "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" "pkgconfig(libfeedback-0.0)" \
-    "pkgconfig(sdl2)" "pkgconfig(libarchive)" "pkgconfig(libzstd)" \
+    intltool bison rgbds nasm ccache "pkgconfig(gee-0.8)" \
+    "pkgconfig(libadwaita-1)" "pkgconfig(glycin-2)" "pkgconfig(glycin-gtk4-2)" \
+    "pkgconfig(sqlite3)" "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" \
+    "pkgconfig(flac)" "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" \
+    "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" "pkgconfig(libarchive)" \
+    "pkgconfig(libzstd)" "pkgconfig(glycin-2)" "pkgconfig(glycin-gtk4-2)" \
     desktop-file-utils itstool ducktype yelp blueprint-compiler
 ```
 
@@ -55,27 +57,6 @@ meson setup build --prefix=/usr
 ninja -C build
 sudo ninja -C build install
 ```
-
-### libadwaita
-
-Build or install libadwaita. Fedora 43 has new enough version, so just install it:
-
-```sh
-sudo dnf install "pkgconfig(libadwaita-1)"
-```
-
-For 42 you'll have to build it:
-
-```sh
-sudo dnf build-dep libadwaita
-git clone https://gitlab.gnome.org/GNOME/libadwaita.git
-cd libadwaita
-meson setup build --prefix=/usr -Dtests=false -Dexamples=false
-ninja -C build
-sudo ninja -C build install
-```
-
-(in some cases you may have to build GTK as well)
 
 ### libhighscore
 
