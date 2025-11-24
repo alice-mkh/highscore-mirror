@@ -144,7 +144,6 @@ public class Highscore.Snapshot : Object {
     }
 
     public async void save_screenshot (Gdk.Texture texture) throws Error {
-
         uint8[] data = new uint8[texture.width * texture.height * 4];
         texture.download (data, texture.width * 4);
         var bytes = new Bytes.take (data);
@@ -156,7 +155,7 @@ public class Highscore.Snapshot : Object {
             bytes
         );
 
-        var image = creator.create ();
+        var image = yield creator.create_async (null);
         bytes = image.get_data ();
 
         var file = get_screenshot_file ();
