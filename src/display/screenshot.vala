@@ -5,7 +5,6 @@ public errordomain Highscore.ScreenshotError {
 }
 
 public enum Highscore.ScreenshotType {
-    RAW,
     UNSCALED,
     FILTERED,
 }
@@ -44,12 +43,25 @@ namespace Highscore.Screenshot {
     }
 
     private async File take_screenshot (Game game, ScreenshotProvider[] providers, ScreenshotType type) throws Error {
+        Gsk.RenderNode[] nodes = {};
         Gdk.Texture[] textures = {};
         var current_time = new DateTime.now_local ();
 
-        // Take screenshots immediately, we'll process them once everything is there
+        // Take screenshots immediately, we'll process them once everything is here
         foreach (var provider in providers)
-            textures += provider.take_screenshot (type);
+            nodes += provider.take_screenshot (type);
+
+        for (int i = 0; i < providers.length; i++) {
+            if (nodes[i] == null) {
+                textures += null;
+                continue;
+            }
+
+            var renderer = providers[i].get_native ().get_renderer ();
+            var texture = renderer.render_texture (nodes[i], nodes[i].get_bounds ());
+
+            textures += texture;
+        }
 
         var screenshot_dir_path = Path.build_filename (
             Environment.get_user_special_dir (PICTURES),

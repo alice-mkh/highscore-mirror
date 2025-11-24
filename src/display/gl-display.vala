@@ -1539,7 +1539,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return builder.build (null, null);
     }
 
-    private Gdk.Texture? take_raw_screenshot () {
+    public Gdk.Texture? get_raw_texture () {
         if (runner != null && runner.texture != null)
             return runner.texture;
 
@@ -1557,7 +1557,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return next_texture;
     }
 
-    private Gdk.Texture? take_unscaled_screenshot () {
+    private Gsk.RenderNode? take_unscaled_screenshot () {
         if (current_frame == null)
             return null;
 
@@ -1649,25 +1649,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             snapshot.restore ();
         }
 
-        var node = snapshot.free_to_node ();
-
-        var renderer = new Gsk.CairoRenderer ();
-        try {
-            renderer.realize_for_display (get_display ());
-        } catch (Error e) {
-            error ("Failed to realize screenshot renderer: %s", e.message);
-        }
-
-        var ret = renderer.render_texture (
-            node, {{ 0, 0 }, { screenshot_width, screenshot_height }}
-        );
-
-        renderer.unrealize ();
-
-        return ret;
+        return snapshot.free_to_node ();
     }
 
-    private Gdk.Texture? take_filtered_screenshot () {
+    private Gsk.RenderNode? take_filtered_screenshot () {
         if (current_frame == null)
             return null;
 
@@ -1742,22 +1727,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return null;
 
         bounds = bounds.round_extents ();
-
+        snapshot.push_clip (bounds);
         this.snapshot (snapshot);
-        var node = snapshot.free_to_node ();
+        snapshot.pop ();
 
-        var renderer = get_native ().get_renderer ();
-        var ret = renderer.render_texture (
-            node, bounds
-        );
-
-        return ret;
+        return snapshot.free_to_node ();
     }
 
-    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+    public Gsk.RenderNode? take_screenshot (ScreenshotType type) {
         switch (type) {
-            case RAW:
-                return take_raw_screenshot ();
             case UNSCALED:
                 return take_unscaled_screenshot ();
             case FILTERED:

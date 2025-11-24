@@ -589,7 +589,11 @@ public class Highscore.GameView : Adw.Bin {
         display.clear ();
     }
 
-    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+    public Gdk.Texture? get_raw_texture () {
+        return display.get_raw_texture ();
+    }
+
+    public Gsk.RenderNode? take_screenshot (ScreenshotType type) {
         return display.take_screenshot (type);
     }
 

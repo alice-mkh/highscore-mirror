@@ -242,7 +242,11 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view.grab_focus ();
     }
 
-    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+    public Gdk.Texture? get_raw_texture () {
+        return view.get_raw_texture ();
+    }
+
+    public Gsk.RenderNode? take_screenshot (ScreenshotType type) {
         return view.take_screenshot (type);
     }
 

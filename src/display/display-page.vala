@@ -1151,7 +1151,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         popup.start_timer ();
     }
 
-    public Gdk.Texture? take_screenshot (ScreenshotType type) {
+    public Gdk.Texture? get_raw_texture () {
+        return view.get_raw_texture ();
+    }
+
+    public Gsk.RenderNode? take_screenshot (ScreenshotType type) {
         return view.take_screenshot (type);
     }
 
