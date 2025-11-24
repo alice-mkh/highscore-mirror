@@ -42,6 +42,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         if (detector != null)
             detector.register (this);
 
+        var group = new Gtk.WindowGroup ();
+        group.add_window (this);
+
         settings = new Settings ("app.drey.Highscore.state");
 
         settings.bind ("secondary-window-maximized",  this, "maximized",      GET | SET | GET_NO_CHANGES);

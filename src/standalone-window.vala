@@ -44,6 +44,9 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         var detector = TouchDetector.get_instance ();
         if (detector != null)
             detector.register (this);
+
+        var group = new Gtk.WindowGroup ();
+        group.add_window (this);
     }
 
     static construct {
