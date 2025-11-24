@@ -92,12 +92,18 @@ public class Highscore.SnapshotManager : Object {
 
         try {
             var enumerator = yield save_dir.enumerate_children_async (
-                FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE
+                FileAttribute.STANDARD_NAME, NONE
+            );
+
+            var register = CoreRegister.get_instance ();
+            var cores = register.find_cores_for_platform_or_adapters (
+                game.platform
             );
 
             var manager = FirmwareManager.get_instance ();
-            var cores = CoreRegister.get_instance ().find_cores_for_platform_or_adapters (game.platform);
-            var firmware = manager.list_firmware_for_platform_and_adapters (game.platform);
+            var firmware = manager.list_firmware_for_platform_and_adapters (
+                game.platform
+            );
 
             for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
                 var name = info.get_name ();
