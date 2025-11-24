@@ -54,8 +54,8 @@ sudo dnf install "pkgconfig(hidapi-hidraw)" "pkgconfig(libevdev)" "pkgconfig(gud
 git clone https://gitlab.gnome.org/GNOME/libmanette.git
 cd libmanette
 meson setup build --prefix=/usr
-ninja -C build
-sudo ninja -C build install
+meson compile -C build
+sudo meson install -C build
 ```
 
 ### libhighscore
@@ -63,8 +63,8 @@ sudo ninja -C build install
 ```sh
 git clone https://gitlab.gnome.org/alicem/libhighscore.git
 meson setup build --prefix=/usr
-ninja -C build
-sudo ninja -C build install
+meson compile -C build
+sudo meson install -C build
 ```
 
 ### libchdr
@@ -87,8 +87,8 @@ Assuming the project is already cloned, switch to its directory, then run:
 
 ```sh
 meson setup build --prefix=/usr
-ninja -C build
-sudo ninja -C build install
+meson compile -C build
+sudo meson install -C build
 ```
 
 ### Cores
@@ -185,7 +185,7 @@ rm -rf obj out
 Incremental build + install (run from `platforms/highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### Genesis Plus GX
@@ -193,7 +193,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### Mednafen
@@ -201,7 +201,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 Note: Mednafen does not have an upstream repository. The latest release is
@@ -236,7 +236,7 @@ cmake --build build && sudo cmake --install build
 Incremental build + install (rjun from the root dir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 Mupen64Plus core is just glue code, it requires Mupen64Plus-Core, as well as
@@ -261,7 +261,7 @@ the `cmake --build . --parallel` line in the GLideN64 section.
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### PicoDrive
@@ -269,7 +269,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `platform/highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### ProSystem JG
@@ -277,7 +277,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### SameBoy
@@ -285,7 +285,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### Stella
@@ -293,7 +293,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `src/os/highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ## Extra cores
@@ -303,7 +303,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 Notes: BlastEm's upstream repository uses hg instead of git, so the fork has a
@@ -322,7 +322,7 @@ versions because of that.
 Incremental build + install (run from `highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 ### DeSmuME
@@ -330,7 +330,7 @@ ninja -C build && sudo ninja -C build install
 Incremental build + install (run from `desmume/src/frontend/highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 Note: DeSmuME uses three renderers: OpenGL 3.2, legacy OpenGL and software, used
@@ -342,7 +342,7 @@ them when making changes to the rendering.
 Incremental build + install (run from `yabause/src/highscore` subdir):
 
 ```sh
-ninja -C build && sudo ninja -C build install
+meson compile -C build && sudo meson install -C build
 ```
 
 Note: this port is very barebones and doesn't have input, save or savestate
