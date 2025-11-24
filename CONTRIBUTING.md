@@ -35,7 +35,7 @@ Switch to a directory you'll use for the dependencies.
 Build or install libmirage. Fedora doesn't have it, so we need to build it:
 
 ```sh
-git clone https://github.com/cdemu/cdemu -b libmirage-3.2.8
+git clone https://github.com/cdemu/cdemu
 cd cdemu/libmirage
 mkdir build
 cd build
