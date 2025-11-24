@@ -13,12 +13,16 @@ namespace ImageUtils {
             case R8G8B8A8_PREMULTIPLIED:
                 return Gly.MemoryFormat.R8G8B8A8_PREMULTIPLIED;
             case B8G8R8A8:
+            case B8G8R8X8:
                 return Gly.MemoryFormat.B8G8R8A8;
             case A8R8G8B8:
+            case X8R8G8B8:
                 return Gly.MemoryFormat.A8R8G8B8;
             case R8G8B8A8:
+            case R8G8B8X8:
                 return Gly.MemoryFormat.R8G8B8A8;
             case A8B8G8R8:
+            case X8B8G8R8:
                 return Gly.MemoryFormat.A8B8G8R8;
             case R8G8B8:
                 return Gly.MemoryFormat.R8G8B8;
