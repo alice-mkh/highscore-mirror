@@ -133,12 +133,10 @@ namespace Highscore.LibraryUtils {
                 basename == "folder") {
                 var content_type = info.get_content_type ();
                 var mime_type = ContentType.get_mime_type (content_type);
+                var image_mime_types = ImageUtils.get_mime_types ();
 
-                if (mime_type != "image/png" &&
-                    mime_type != "image/jpeg" &&
-                    mime_type != "image/tiff") {
+                if (!(mime_type in image_mime_types))
                     continue;
-                }
 
                 covers += parent.get_child (name);
             }

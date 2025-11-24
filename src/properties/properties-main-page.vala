@@ -124,9 +124,11 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
 
         var filter = new Gtk.FileFilter ();
         filter.name = _("Image Files");
-        filter.add_mime_type ("image/png");
-        filter.add_mime_type ("image/jpeg");
-        filter.add_mime_type ("image/tiff");
+
+        var mime_types = ImageUtils.get_mime_types ();
+        foreach (var mime_type in mime_types)
+            filter.add_mime_type (mime_type);
+
         filters.append (filter);
 
         dialog.filters = filters;
@@ -146,6 +148,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         try {
             yield Library.get_instance ().override_cover (game, file);
         } catch (Error e) {
+            warning ("Failed to set custom cover: %s", e.message);
             add_toast (new Adw.Toast.format (
                 _("Failed to set custom cover: %s"), e.message
             ));
@@ -158,6 +161,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         try {
             yield Library.get_instance ().remove_cover_override (game);
         } catch (Error e) {
+            warning ("Failed to remove custom cover: %s", e.message);
             add_toast (new Adw.Toast.format (
                 _("Failed to remove custom cover: %s"), e.message
             ));

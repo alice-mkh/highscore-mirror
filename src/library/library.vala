@@ -426,20 +426,6 @@ public class Highscore.Library : Object {
     }
 
     public async void override_cover (Game game, File file) throws Error {
-        var info = file.query_info (
-            FileAttribute.STANDARD_CONTENT_TYPE,
-            NONE
-        );
-
-        var content_type = info.get_content_type ();
-        var mime_type = ContentType.get_mime_type (content_type);
-
-        if (mime_type != "image/png" &&
-            mime_type != "image/jpeg" &&
-            mime_type != "image/tiff") {
-            throw new LibraryError.INVALID_COVER_FORMAT ("Invalid cover format");
-        }
-
         var override_file = LibraryUtils.get_cover_override (game);
 
         var parent = override_file.get_parent ();
@@ -565,16 +551,7 @@ public class Highscore.Library : Object {
 
             var content_type = info.get_content_type ();
             var mime_type = ContentType.get_mime_type (content_type);
-            string cover_extension;
-
-            if (mime_type == "image/png")
-                cover_extension = "png";
-            else if (mime_type == "image/jpeg")
-                cover_extension = "jpg";
-            else if (mime_type == "image/tiff")
-                cover_extension = "tif";
-            else
-                assert_not_reached ();
+            var cover_extension = ImageUtils.get_extension_for_mime_type (mime_type) ?? "cover";
 
             var dest = FileUtils.replace_extension (
                 imported_media[0].file, cover_extension
@@ -842,6 +819,5 @@ public class Highscore.Library : Object {
 }
 
 private errordomain Highscore.LibraryError {
-    INVALID_COVER_FORMAT,
     RESCAN_FAILED
 }

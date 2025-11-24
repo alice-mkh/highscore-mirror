@@ -78,6 +78,8 @@ egl = dependency('egl')
 gl = dependency('gl')
 vulkan = dependency('vulkan')
 pulse = dependency('libpulse-simple')
+glycin = dependency('glycin-2')
+glycin_gtk = dependency('glycin-gtk4-2')
 
 # FIXME: Remove this once meson is fixed
 add_global_arguments('-w', language: 'c')

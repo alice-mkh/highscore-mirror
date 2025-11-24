@@ -73,13 +73,23 @@ public class Highscore.CoverLoader : Object {
         return File.new_for_path (cache_path);
     }
 
+    private Gdk.Texture? load_from_file (File file) throws Error {
+        var loader = new Gly.Loader (file);
+        var image = loader.load ();
+        var frame = image.next_frame ();
+        if (frame == null)
+            return null;
+
+        return GlyGtk4.frame_get_texture (frame);
+    }
+
     private Gdk.Texture? get_cached_cover (CoverRequest request) {
         var file = get_cache_file (request);
         if (!file.query_exists ())
             return null;
 
         try {
-            return Gdk.Texture.from_file (file);
+            return load_from_file (file);
         } catch (Error e) {
             critical (
                 "Failed to load texture for %s from cache: %s",
@@ -95,7 +105,7 @@ public class Highscore.CoverLoader : Object {
             return null;
 
         try {
-            return Gdk.Texture.from_file (file);
+            return load_from_file (file);
         } catch (Error e) {
             critical (
                 "Failed to load texture for %s from overrides: %s",
@@ -111,7 +121,7 @@ public class Highscore.CoverLoader : Object {
             return null;
 
         try {
-            return Gdk.Texture.from_file (cover_file);
+            return load_from_file (cover_file);
         } catch (Error e) {
             critical (
                 "Failed to load texture for %s from %s: %s",
@@ -193,12 +203,27 @@ public class Highscore.CoverLoader : Object {
             var dir = file.get_parent ();
             if (!dir.query_exists ())
                 dir.make_directory_with_parents ();
+
+            var creator = new Gly.Creator ("image/png");
+
+            uint8[] data = new uint8[texture.width * texture.height * 4];
+            texture.download (data, texture.width * 4);
+
+            var bytes = new Bytes.take (data);
+
+            var format = ImageUtils.gly_memory_format_from_gdk (texture.get_format ());
+            creator.add_frame (texture.width, texture.height, format, bytes);
+
+            var image = creator.create ();
+            bytes = image.get_data ();
+
+            file.replace_contents (
+                bytes.get_data (), null, false, NONE, null, null
+            );
         } catch (Error e) {
             critical ("Failed to create cover cache: %s", e.message);
             return texture;
         }
-
-        texture.save_to_png (file.get_path ());
 
         return texture;
     }
