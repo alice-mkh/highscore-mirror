@@ -1122,7 +1122,7 @@ public class Highscore.VideoFilterDescription : Object {
     public Gdk.Texture read_texture (string file_path) throws Error {
         var file = get_file (file_path);
 
-        return Gdk.Texture.from_file (file);
+        return ImageUtils.load_from_file (file);
     }
 
     public string read_file (string file_path) throws Error {
