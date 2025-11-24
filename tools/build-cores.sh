@@ -19,8 +19,8 @@ if [ -d 'Gearsystem' ]; then
   echo 'Building Gearsystem...'
   pushd Gearsystem/platforms/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -29,8 +29,8 @@ if [ -d 'Genesis-Plus-GX' ]; then
   echo 'Building Genesis Plus GX...'
   pushd Genesis-Plus-GX/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -39,8 +39,8 @@ if [ -d 'mednafen-highscore' ]; then
   echo 'Building Mednafen...'
   pushd mednafen-highscore/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -75,8 +75,8 @@ if [ -d 'mupen64plus-highscore' ]; then
   pushd mupen64plus-highscore
   ./build-deps.sh
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -85,8 +85,8 @@ if [ -d 'nestopia' ]; then
   echo 'Building Nestopia JG...'
   pushd nestopia/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -95,8 +95,8 @@ if [ -d 'picodrive' ]; then
   echo 'Building PicoDrive...'
   pushd picodrive/platform/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -105,8 +105,8 @@ if [ -d 'prosystem' ]; then
   echo 'Building ProSystem JG...'
   pushd prosystem/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
   echo
 fi
@@ -115,8 +115,8 @@ if [ -d 'SameBoy' ]; then
   echo 'Building SameBoy...'
   pushd SameBoy/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
 fi
 
@@ -124,8 +124,8 @@ if [ -d 'stella' ]; then
   echo 'Building Stella...'
   pushd stella/src/os/highscore
   meson setup build --prefix=/usr --optimization=2
-  ninja -C build
-  sudo ninja -C build install
+  meson compile -C build
+  sudo meson install -C build
   popd
 fi
 
