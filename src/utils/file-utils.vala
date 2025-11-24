@@ -3,7 +3,7 @@
 namespace Highscore.FileUtils {
     private const string HOST_PATH_ATTR = "xattr::document-portal.host-path";
 
-    public File get_directory_safely (File parent, string initial_name) {
+    public File get_directory_safely (File parent, string initial_name, bool allow_existing) {
         int i = 0;
 
         while (true) {
@@ -16,10 +16,11 @@ namespace Highscore.FileUtils {
 
             var child = parent.get_child (name);
 
-            if (!child.query_exists () ||
-                child.query_file_type (NONE) == DIRECTORY) {
+            if (!child.query_exists ())
                 return child;
-            }
+
+            if (allow_existing && child.query_file_type (NONE) == DIRECTORY)
+                return child;
 
             i++;
         }

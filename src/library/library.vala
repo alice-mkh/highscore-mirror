@@ -497,15 +497,15 @@ public class Highscore.Library : Object {
         File dest_dir = null;
 
         if (needs_copy) {
-            var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports");
-            var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name);
+            var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports", true);
+            var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name, true);
 
             var media = game.get_media ();
 
             if (media.length > 1 || media[0].extra_paths != null || game.cover != null) {
                 var name = LibraryUtils.get_common_name (media) ?? game.title;
 
-                dest_dir = FileUtils.get_directory_safely (platform_dir, name);
+                dest_dir = FileUtils.get_directory_safely (platform_dir, name, false);
             } else {
                 dest_dir = platform_dir;
             }
