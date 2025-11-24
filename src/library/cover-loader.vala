@@ -73,23 +73,13 @@ public class Highscore.CoverLoader : Object {
         return File.new_for_path (cache_path);
     }
 
-    private Gdk.Texture? load_from_file (File file) throws Error {
-        var loader = new Gly.Loader (file);
-        var image = loader.load ();
-        var frame = image.next_frame ();
-        if (frame == null)
-            return null;
-
-        return GlyGtk4.frame_get_texture (frame);
-    }
-
     private Gdk.Texture? get_cached_cover (CoverRequest request) {
         var file = get_cache_file (request);
         if (!file.query_exists ())
             return null;
 
         try {
-            return load_from_file (file);
+            return ImageUtils.load_from_file (file);
         } catch (Error e) {
             critical (
                 "Failed to load texture for %s from cache: %s",
@@ -105,7 +95,7 @@ public class Highscore.CoverLoader : Object {
             return null;
 
         try {
-            return load_from_file (file);
+            return ImageUtils.load_from_file (file);
         } catch (Error e) {
             critical (
                 "Failed to load texture for %s from overrides: %s",
@@ -121,7 +111,7 @@ public class Highscore.CoverLoader : Object {
             return null;
 
         try {
-            return load_from_file (cover_file);
+            return ImageUtils.load_from_file (cover_file);
         } catch (Error e) {
             critical (
                 "Failed to load texture for %s from %s: %s",

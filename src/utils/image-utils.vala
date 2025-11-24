@@ -4,6 +4,16 @@ namespace ImageUtils {
     private static string[]? mime_types = null;
     private static HashTable<string, string>? extensions = null;
 
+    public Gdk.Texture? load_from_file (File file) throws Error {
+        var loader = new Gly.Loader (file);
+        var image = loader.load ();
+        var frame = image.next_frame ();
+        if (frame == null)
+            return null;
+
+        return GlyGtk4.frame_get_texture (frame);
+    }
+
     public Gly.MemoryFormat gly_memory_format_from_gdk (Gdk.MemoryFormat format) {
         switch (format) {
             case B8G8R8A8_PREMULTIPLIED:

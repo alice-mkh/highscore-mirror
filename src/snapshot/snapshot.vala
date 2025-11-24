@@ -137,41 +137,31 @@ public class Highscore.Snapshot : Object {
         if (screenshot == null) {
             var file = get_screenshot_file ();
 
-            screenshot = Gdk.Texture.from_file (file);
+            screenshot = ImageUtils.load_from_file (file);
         }
 
         return screenshot;
     }
 
     public async void save_screenshot (Gdk.Texture texture) throws Error {
-        screenshot = texture;
+        var creator = new Gly.Creator ("image/png");
 
-        // FIXME: Work around a bug with corrupted textures
-        // Try saving state in NFS3 or Silent Hill on PSX without this code
-        if (true) {
-            uint8[] data = new uint8[texture.width * texture.height * 4];
-            texture.download (data, texture.width * 4);
+        uint8[] data = new uint8[texture.width * texture.height * 4];
+        texture.download (data, texture.width * 4);
+        var bytes = new Bytes.take (data);
 
-            var bytes = new Bytes.take (data);
+        var format = ImageUtils.gly_memory_format_from_gdk (texture.get_format ());
+        creator.add_frame (texture.width, texture.height, format, bytes);
 
-            var texture2 = new Gdk.MemoryTexture (
-                texture.width,
-                texture.height,
-                B8G8R8A8,
-                bytes,
-                texture.width * 4
-            );
+        var image = creator.create ();
+        bytes = image.get_data ();
 
-
-            texture = texture2;
-        }
-
-        var bytes = texture.save_to_png_bytes ();
         var file = get_screenshot_file ();
-
         yield file.replace_contents_bytes_async (
             bytes, null, false, REPLACE_DESTINATION, null, null
         );
+
+        screenshot = texture;
     }
 
     public void load_metadata () throws Error {
