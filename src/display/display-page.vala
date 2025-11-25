@@ -508,6 +508,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             yield launcher.launch (root as Gtk.Window, null);
         } catch (Error e) {
+            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
+                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
+                return;
+            }
+
             critical ("Failed to launch URI %s: %s", uri, e.message);
 
             add_toast (new Adw.Toast.format (
@@ -1126,6 +1131,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             yield launcher.launch (root, null);
         } catch (Error e) {
+            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
+                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
+                return;
+            }
+
             add_toast (new Adw.Toast.format (
                 _("Failed to open screenshot: %s"), e.message)
             );

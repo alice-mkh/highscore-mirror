@@ -280,6 +280,11 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
         try {
             yield launcher.open_containing_folder (window, null);
         } catch (Error e) {
+            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
+                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
+                return;
+            }
+
             critical ("Failed to show in Files: %s", e.message);
 
             show_toast (new Adw.Toast.format (

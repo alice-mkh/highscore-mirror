@@ -420,7 +420,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     static construct {
         install_action ("library.open-folder", null, widget => {
             var self = widget as LibraryPage;
-            self.open_library_folder ();
+            self.open_library_folder.begin ();
         });
 
         install_action ("library.rescan", null, widget => {
@@ -477,7 +477,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         game_activated (game);
     }
 
-    private void open_library_folder () {
+    private async void open_library_folder () {
         var settings = new Settings ("app.drey.Highscore");
 
         var library_path = settings.get_string ("library-dir");
@@ -492,7 +492,20 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         var launcher = new Gtk.FileLauncher (library_file);
 
-        launcher.launch.begin (window, null);
+        try {
+            yield launcher.launch (window, null);
+        } catch (Error e) {
+            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
+                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
+                return;
+            }
+
+            critical ("Failed to show in Files: %s", e.message);
+
+            add_toast (new Adw.Toast.format (
+                _("Failed to show in Files: %s"), e.message
+            ));
+        }
     }
 
     private void update_scan_progress (uint n_games, double scan_progress) {
