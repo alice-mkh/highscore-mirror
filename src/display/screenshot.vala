@@ -16,13 +16,16 @@ public class Highscore.Screenshot : Object {
     private struct ScreenshotData {
         Gsk.RenderNode node;
         string name;
-        Gsk.Renderer renderer;
     }
 
     private ScreenshotProvider[] providers;
+    private Thread<void> thread;
+    private Gsk.Renderer renderer;
+
     private ScreenshotData[] screenshots;
     private DateTime current_time;
-    private Thread<void> thread;
+    private string game_title;
+    private string platform_name;
 
     public Screenshot (Game game, ScreenshotType type) {
         Object (game: game, screenshot_type: type);
@@ -31,6 +34,14 @@ public class Highscore.Screenshot : Object {
     construct {
         providers = {};
         screenshots = {};
+
+        renderer = new Gsk.CairoRenderer ();
+
+        try {
+            renderer.realize_for_display (Gdk.Display.get_default ());
+        } catch (Error e) {
+            error ("Failed to realize cover thumbnail renderer: %s", e.message);
+        }
     }
 
     ~Screenshot () {
@@ -38,21 +49,15 @@ public class Highscore.Screenshot : Object {
             thread.join ();
             thread = null;
         }
+
+        renderer.unrealize ();
     }
 
     public void add_provider (ScreenshotProvider provider) {
         providers += provider;
     }
 
-    private File select_destination (
-        DateTime current_time,
-        Game game,
-        File parent,
-        bool is_dir,
-        string? variant
-    ) throws Error {
-        var game_title = game.title;
-        var platform_name = game.platform.name;
+    private File select_destination (File parent, bool is_dir, string? variant) throws Error {
         var time_string = current_time.format ("%Y-%m-%d-%H-%M-%S");
         var file_basename = @"$game_title - $platform_name - $time_string";
 
@@ -82,14 +87,15 @@ public class Highscore.Screenshot : Object {
         foreach (var provider in providers) {
             var node = provider.take_screenshot (screenshot_type);
             var name = provider.get_screenshot_name ();
-            var renderer = provider.get_native ().get_renderer ();
 
-            ScreenshotData data = { node, name, renderer };
+            ScreenshotData data = { node, name };
 
             screenshots += data;
         }
 
         current_time = new DateTime.now_local ();
+        game_title = game.title;
+        platform_name = game.platform.name;
     }
 
     public async File save () throws Error {
@@ -106,7 +112,6 @@ public class Highscore.Screenshot : Object {
                 }
 
                 var node = data.node;
-                var renderer = data.renderer;
 
                 var texture = renderer.render_texture (
                     node, node.get_bounds ()
@@ -124,7 +129,7 @@ public class Highscore.Screenshot : Object {
 
             try {
                 var file = select_destination (
-                    current_time, game, screenshot_dir, screenshots.length > 1, null
+                    screenshot_dir, screenshots.length > 1, null
                 );
 
                 for (int i = 0; i < screenshots.length; i++) {
@@ -147,9 +152,7 @@ public class Highscore.Screenshot : Object {
                     File output;
 
                     if (screenshots.length > 1) {
-                        output = select_destination (
-                            current_time, game, file, false, name
-                        );
+                        output = select_destination (file, false, name);
                     } else {
                         output = file;
                     }
