@@ -575,6 +575,9 @@ public class Highscore.GameView : Adw.Bin {
         display.show_snapshot (snapshot);
 
         set_screen_set (ScreenSet.create (DISPLAY, null, snapshot));
+
+        if (touch_overlay != null)
+            touch_overlay.refresh_enabled ();
     }
 
     public void clear_snapshot (bool now) {
@@ -583,6 +586,9 @@ public class Highscore.GameView : Adw.Bin {
         display.clear_snapshot (now);
 
         set_screen_set (runner.screen_set);
+
+        if (touch_overlay != null)
+            touch_overlay.refresh_enabled ();
     }
 
     public void clear () {
