@@ -473,7 +473,7 @@ public class Highscore.GameView : Adw.Bin {
             if (previewed_snapshot != null) {
                 var disabled_controls = previewed_snapshot.get_disabled_controls (player);
 
-                return control in disabled_controls;
+                return !(control in disabled_controls);
             }
 
             return runner.get_control_enabled (player, control);
