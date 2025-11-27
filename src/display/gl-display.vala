@@ -1665,6 +1665,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             overscan, current_frame.texture.width, current_frame.texture.height
         );
 
+        float top = top_inset * scale;
+        float bottom = bottom_inset * scale;
+        float left = left_inset * scale;
+        float right = right_inset * scale;
+
         var layout_result = ScreenLayout.interpolate (
             prev_screen_layout,
             screen_layout,
@@ -1672,10 +1677,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             {
                 widget_width,
                 widget_height,
-                top_inset * scale,
-                bottom_inset * scale,
-                left_inset * scale,
-                right_inset * scale,
+                top,
+                bottom,
+                left,
+                right,
             },
             (float) aspect_ratio,
             normalized_overscan,
@@ -1684,11 +1689,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         );
 
         Graphene.Rect? bounds = null;
-
-        float top = top_inset * scale;
-        float bottom = bottom_inset * scale;
-        float left = left_inset * scale;
-        float right = right_inset * scale;
 
         var snapshot = new Gtk.Snapshot ();
 
@@ -1728,6 +1728,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         bounds = bounds.round_extents ();
         snapshot.push_clip (bounds);
+        snapshot.scale (scale, scale);
         this.snapshot (snapshot);
         snapshot.pop ();
 
