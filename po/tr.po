@@ -12,16 +12,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-10-19 19:19+0000\n"
-"PO-Revision-Date: 2025-10-21 08:00+0300\n"
-"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
+"POT-Creation-Date: 2025-11-06 03:13+0000\n"
+"PO-Revision-Date: 2025-11-06 15:20+0300\n"
+"Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Türkçe <takim@gnome.org.tr>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -224,27 +224,32 @@ msgstr "WonderSwan"
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
-#: src/display/controls-preview.vala:23 src/display/controls-preview.vala:152
-#: src/display/controls-preview.vala:160
+#: src/display/controls-preview.vala:25 src/display/controls-preview.vala:178
+#: src/display/controls-preview.vala:186
 #: src/platforms/nintendo-64/nintendo-64-properties.vala:57
-#: src/preferences/preferences-controller-row.vala:24
+#: src/preferences/input/preferences-controller-row.vala:24
 #, c-format
 msgid "Player %u"
 msgstr "Oyuncu %u"
 
-#: src/display/controls-preview.vala:96 src/input/controller-manager.vala:46
-#: src/preferences/preferences-controller-row.vala:59
+#: src/display/controls-preview.vala:118 src/input/controller-manager.vala:46
+#: src/preferences/input/preferences-controller-row.vala:59
 msgid "Keyboard"
 msgstr "Klavye"
 
-#: src/display/controls-preview.vala:105 src/input/controller-manager.vala:48
+#: src/display/controls-preview.vala:128 src/display/controls-preview.vala:133
+#: src/input/controller-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controls.vala:42
-#: src/preferences/preferences-controller-row.vala:60
-#: src/preferences/preferences-input-page.blp:44
+#: src/preferences/input/preferences-controller-row.vala:60
+#: src/preferences/input/preferences-input-page.blp:44
 msgid "Touchscreen"
 msgstr "Dokunmatik Ekran"
 
-#: src/display/controls-preview.vala:117
+#: src/display/controls-preview.vala:129
+msgid "Use on-screen controls to control the game"
+msgstr "Oyunu denetlemek için ekran üzerindeki denetimleri kullan"
+
+#: src/display/controls-preview.vala:143
 msgid "No Controller"
 msgstr "Denetçi Yok"
 
@@ -257,7 +262,7 @@ msgstr "Kitaplık"
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:794 src/library/library-page.vala:797
+#: src/library/library-page.vala:807 src/library/library-page.vala:810
 msgid "Back"
 msgstr "Geri"
 
@@ -266,12 +271,12 @@ msgid "_Add to Library"
 msgstr "Kitaplığa _Ekle"
 
 #: src/display/display-page.blp:113 src/display/display-page.blp:182
-#: src/display/secondary-window.blp:37 src/display/secondary-window.blp:68
+#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
 msgid "Restore"
 msgstr "Geri Yükle"
 
 #: src/display/display-page.blp:133 src/display/display-page.blp:204
-#: src/display/secondary-window.blp:45 src/display/secondary-window.blp:76
+#: src/display/secondary-window.blp:49 src/display/secondary-window.blp:80
 msgid "Fullscreen"
 msgstr "Tam Ekran"
 
@@ -298,118 +303,118 @@ msgid "_Properties"
 msgstr "_Özellikler"
 
 #: src/display/display-page.blp:335 src/display/display-page.blp:389
-#: src/library/library-page.blp:285 src/properties/properties-main-page.blp:137
-#: src/standalone-window.blp:83
+#: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Tercihler"
 
-#: src/display/display-page.blp:382 src/library/library-page.blp:271
+#: src/display/display-page.blp:382 src/library/library-page.blp:272
 msgid "_Open Game…"
 msgstr "Oyun _Aç…"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:290
-#: src/standalone-window.blp:88
+#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "Klavye _Kısayolları"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:295
-#: src/standalone-window.blp:93
+#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "_Yardım"
 
-#: src/display/display-page.blp:404 src/library/library-page.blp:300
-#: src/standalone-window.blp:98
+#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "Highscore _Hakkında"
 
-#: src/display/display-page.vala:340
+#: src/display/display-page.vala:347
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Oyun kaydedilemedi: %s"
 
-#: src/display/display-page.vala:354
+#: src/display/display-page.vala:361
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Yüklemeden önce kaydedilemedi: %s"
 
-#: src/display/display-page.vala:515
+#: src/display/display-page.vala:514
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "URI başlatılamadı: %s"
 
-#: src/display/display-page.vala:562
+#: src/display/display-page.vala:561
 msgid "Install firmware to run the game"
 msgstr "Oyunu çalıştırmak için donanım yazılımını kur"
 
-#: src/display/display-page.vala:564
+#: src/display/display-page.vala:563
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Oyunu çalıştırmak için %s kur"
 
-#: src/display/display-page.vala:572
+#: src/display/display-page.vala:571
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Oyunu çalıştırmak için şu donanım yazılımını kur: %s"
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:577
 msgid "Missing Firmware"
 msgstr "Eksik Donanım Yazılımı"
 
-#: src/display/display-page.vala:579
+#: src/display/display-page.vala:580
 msgid "Install _Firmware"
 msgstr "_Donanım Yazılımını Kur"
 
-#: src/display/display-page.vala:585 src/standalone-window.vala:72
+#: src/display/display-page.vala:586 src/standalone-window.vala:72
 #: src/standalone-window.vala:79
 msgid "Unable to run the game"
 msgstr "Oyun çalıştırılamadı"
 
-#: src/display/display-page.vala:586
+#: src/display/display-page.vala:587
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Oyun başlatılamadı: %s"
 
-#: src/display/display-page.vala:646
+#: src/display/display-page.vala:654
 msgid "Unable to stop core"
 msgstr "Çekirdek durdurulamadı"
 
-#: src/display/display-page.vala:677 src/display/display-page.vala:691
+#: src/display/display-page.vala:685 src/display/display-page.vala:699
 msgid "Missing Core"
 msgstr "Eksik Çekirdek"
 
-#: src/display/display-page.vala:678
+#: src/display/display-page.vala:686
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Oyunu çalıştırmak için %s uzantısını kur"
 
-#: src/display/display-page.vala:680
+#: src/display/display-page.vala:688
 msgid "Install _Extension"
 msgstr "_Uzantı Kur"
 
-#: src/display/display-page.vala:692
+#: src/display/display-page.vala:700
 #, c-format
 msgid "No %s core found"
 msgstr "%s çekirdeği bulunamadı"
 
-#: src/display/display-page.vala:711 src/display/secondary-window.vala:177
+#: src/display/display-page.vala:719 src/display/secondary-window.vala:177
 msgid "Game Crashed"
 msgstr "Oyun Çöktü"
 
-#: src/display/display-page.vala:772
+#: src/display/display-page.vala:781
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Anlık görüntü yüklenemedi: %s"
 
-#: src/display/display-page.vala:847 src/display/secondary-window.vala:143
+#: src/display/display-page.vala:856 src/display/secondary-window.vala:143
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Duraklatıldı"
 
-#: src/display/display-page.vala:849 src/display/secondary-window.vala:145
+#: src/display/display-page.vala:858 src/display/secondary-window.vala:145
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/display/display-page.vala:873 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:882 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -417,34 +422,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:914
+#: src/display/display-page.vala:923
 #, c-format
 msgid "Playing %s"
 msgstr "%s oynatılıyor"
 
-#: src/display/display-page.vala:1081
+#: src/display/display-page.vala:1091
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1085
+#: src/display/display-page.vala:1095
 msgid "Click to View Controls"
 msgstr "Denetimleri Görüntülemek İçin Tıkla"
 
-#: src/display/display-page.vala:1113
+#: src/display/display-page.vala:1123
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Ekran görüntüsü açılamadı: %s"
 
-#: src/display/display-page.vala:1121
+#: src/display/display-page.vala:1131
 msgid "Screenshot saved"
 msgstr "Ekran görüntüsü kaydedildi"
 
-#: src/display/display-page.vala:1122
+#: src/display/display-page.vala:1132
 msgid "Click to open"
 msgstr "Açmak için tıkla"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1174
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Ekran görüntüsü kaydedilemedi: %s"
@@ -482,7 +487,7 @@ msgstr "Denetimler her zaman menüden görüntülenebilir"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:790
+#: src/library/library-page.vala:803
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controls.vala:26
 #: src/platforms/game-boy-advance/game-boy-advance-controls.vala:34
@@ -506,7 +511,7 @@ msgstr "Donanım yazılımı değil"
 
 #: src/input/controller-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/preferences-controller-row.vala:58
+#: src/preferences/input/preferences-controller-row.vala:58
 msgid "None"
 msgstr "Hiçbiri"
 
@@ -1101,11 +1106,11 @@ msgstr "Gezinmeyi Ters Çevir"
 msgid "Swap select and cancel buttons"
 msgstr "Seç ve İptal düğmelerini yer değiştir"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:53
+#: src/input/gamepad/gamepad-preferences-view.blp:55
 msgid "Click on the controls to remap them"
 msgstr "Denetimleri yeniden eşleştirmek için üzerlerine tıkla"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:63
+#: src/input/gamepad/gamepad-preferences-view.blp:65
 msgid "Connect the gamepad to remap controls"
 msgstr "Denetimleri yeniden eşleştirmek için oyun kumandasını bağla"
 
@@ -1121,7 +1126,7 @@ msgstr "Oyun kumandası türü ara"
 msgid "No Types Found"
 msgstr "Tür Bulunamadı"
 
-#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:229
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:230
 msgid "Try a different search"
 msgstr "Başka arama dene"
 
@@ -1166,6 +1171,14 @@ msgstr "Page Up"
 msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
+
+#: src/input/rotary-direction.vala:42
+msgid "↺"
+msgstr "↺"
+
+#: src/input/rotary-direction.vala:44
+msgid "↻"
+msgstr "↻"
 
 #: src/library/game-loader.vala:142
 #, c-format
@@ -1215,7 +1228,7 @@ msgstr "Çöpe _Taşı"
 msgid "Scanning…"
 msgstr "Taranıyor…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:992
+#: src/library/library-page.blp:65 src/library/library-page.vala:1005
 #: src/properties/properties-main-page.vala:54
 #: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1234,16 +1247,16 @@ msgstr "Ara"
 msgid "Search games"
 msgstr "Oyunları ara"
 
-#: src/library/library-page.blp:205
+#: src/library/library-page.blp:206
 msgid "Open Library Folder"
 msgstr "Kitaplık Klasörünü Aç"
 
-#: src/library/library-page.blp:228 src/library/library-page.vala:626
+#: src/library/library-page.blp:229 src/library/library-page.vala:626
 #: src/library/library-page.vala:656
 msgid "No Games Found"
 msgstr "Oyun Bulunamadı"
 
-#: src/library/library-page.blp:278
+#: src/library/library-page.blp:279
 msgid "_Rescan Library"
 msgstr "Kitaplığı _Yeniden Tara"
 
@@ -1299,64 +1312,64 @@ msgstr "Yıldızlı Oyun Yok"
 msgid "Starred games will appear here"
 msgstr "Yıldızlı oyunlar burada görünecek"
 
-#: src/library/library-page.vala:796
+#: src/library/library-page.vala:809
 msgid "Run"
 msgstr "Çalıştır"
 
-#: src/library/library-page.vala:880
+#: src/library/library-page.vala:893
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "‘%s’ son kullanılanlardan kaldırıldı"
 
-#: src/library/library-page.vala:883
+#: src/library/library-page.vala:896
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "‘%s’ çöpe taşındı"
 
-#: src/library/library-page.vala:886
+#: src/library/library-page.vala:899
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "‘%s’ yıldızı kaldırıldı"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:907
 msgid "_Undo"
 msgstr "_Geri Al"
 
-#: src/library/library-page.vala:905
+#: src/library/library-page.vala:918
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] ""
 "<span font_features='tnum=1'>%d</span> oyun son kullanılanlardan kaldırıldı"
 
-#: src/library/library-page.vala:912
+#: src/library/library-page.vala:925
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "<span font_features='tnum=1'>%d</span> oyun çöpe taşındı"
 
-#: src/library/library-page.vala:919
+#: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "<span font_features='tnum=1'>%d</span> oyunun yıldızı kaldırıldı"
 
-#: src/library/library-page.vala:973
+#: src/library/library-page.vala:986
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Çöp kutusuna taşınamadı: %s"
 
-#: src/library/library-page.vala:988
+#: src/library/library-page.vala:1001
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "‘%s’ silinsin mi?"
 
-#: src/library/library-page.vala:989
+#: src/library/library-page.vala:1002
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Bu oyun çöp kutusuna taşınamaz. Bunun yerine kalıcı olarak silinsin mi?"
 
-#: src/library/library-page.vala:993 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:1006 src/snapshot/snapshot-row.blp:75
 msgid "_Delete"
 msgstr "_Sil"
 
@@ -1454,7 +1467,7 @@ msgid "Switches"
 msgstr "Geçişler"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Color"
 msgstr "Renk"
 
@@ -1524,7 +1537,7 @@ msgstr "Duraklat"
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:9
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
 msgid "Lynx boot ROM"
 msgstr "Lynx önyükleme ROMʼu"
 
@@ -1570,7 +1583,7 @@ msgstr "Seçenek 1"
 msgid "Option 2"
 msgstr "Seçenek 2"
 
-#: src/platforms/fds/fds-firmware-list.vala:9
+#: src/platforms/fds/fds-firmware-list.vala:11
 msgid "Famicom Disk System BIOS"
 msgstr "Famicom Disk Sistemi BIOS"
 
@@ -1673,15 +1686,15 @@ msgstr "Işık Fazörü"
 msgid "FM Audio"
 msgstr "FM Ses"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:9
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:11
 msgid "Sega CD BIOS (US)"
 msgstr "Sega CD BIOS (Amerika)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:87
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:90
 msgid "Mega-CD BIOS (Japan)"
 msgstr "Mega-CD BIOS (Japonya)"
 
-#: src/platforms/mega-cd/mega-cd-firmware-list.vala:172
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:176
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Avrupa)"
 
@@ -1780,20 +1793,24 @@ msgid "Control Stick"
 msgstr "Denetim Çubuğu"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:36
-msgid "Up C Button"
-msgstr "Yukarı C Düğmesi"
+#| msgid "C Buttons"
+msgid "C (↑) Button"
+msgstr "C (↑) Düğmesi"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:37
-msgid "Down C Button"
-msgstr "Aşağı C Düğmesi"
+#| msgid "C Buttons"
+msgid "C (↓) Button"
+msgstr "C (↓) Düğmesi"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:38
-msgid "Left C Button"
-msgstr "Sol C Düğmesi"
+#| msgid "C Buttons"
+msgid "C (←) Button"
+msgstr "C (←) Düğmesi"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:39
-msgid "Right C Button"
-msgstr "Sağ C Düğmesi"
+#| msgid "C Buttons"
+msgid "C (→) Button"
+msgstr "C (→) Düğmesi"
 
 #: src/platforms/nintendo-64/nintendo-64-controls.vala:46
 msgid "Z Button"
@@ -1961,7 +1978,7 @@ msgstr "Düğme VI"
 msgid "Use 6 Button Controller"
 msgstr "6 Düğmeli Denetçi Kullan"
 
-#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:9
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
 msgid "System Card 3.0 ROM"
 msgstr "System Card 3.0 ROM"
 
@@ -2045,15 +2062,15 @@ msgstr "L3 Düğmesi"
 msgid "R3 Button"
 msgstr "R3 Düğmesi"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:9
+#: src/platforms/playstation/playstation-firmware-list.vala:11
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS (Japonya)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:66
+#: src/platforms/playstation/playstation-firmware-list.vala:69
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS (Kuzey Amerika)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:117
+#: src/platforms/playstation/playstation-firmware-list.vala:121
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Avrupa)"
 
@@ -2101,11 +2118,11 @@ msgstr "Sol Tetik"
 msgid "Right Trigger"
 msgstr "Sağ Tetik"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:9
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:11
 msgid "Sega Saturn BIOS (Japan)"
 msgstr "Sega Saturn BIOS (Japonya)"
 
-#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:36
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:39
 msgid "Sega Saturn BIOS (US, Europe)"
 msgstr "Sega Saturn BIOS (ABD, Avrupa)"
 
@@ -2113,11 +2130,11 @@ msgstr "Sega Saturn BIOS (ABD, Avrupa)"
 msgid "SG-1000 Joystick"
 msgstr "SG-1000 Kumanda"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:9
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
 msgid "Super Game Boy ROM"
 msgstr "Super Game Boy ROM"
 
-#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:42
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:46
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
@@ -2223,6 +2240,145 @@ msgstr "Yataya Döndür"
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "Dikeye Döndür"
+
+#: src/preferences/input/preferences-controller-row.vala:57
+msgid "Auto"
+msgstr "Kendiliğinden"
+
+#: src/preferences/input/preferences-input-page.blp:7
+#: src/preferences/preferences-dialog.blp:60
+msgid "Input"
+msgstr "Girdi"
+
+#: src/preferences/input/preferences-input-page.blp:16
+msgid "Controllers"
+msgstr "Denetçiler"
+
+#: src/preferences/input/preferences-input-page.blp:20
+#: src/preferences/input/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Oyun Kumandaları"
+
+#: src/preferences/input/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "Oyun Kumandası Yok"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "Ekran Üstü Oyun Kumandası"
+
+#: src/preferences/input/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "Dokunsal Geri Bildirim"
+
+#: src/preferences/input/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Bağlı"
+
+#: src/preferences/input/preferences-gamepad-page.blp:11
+msgid "_Reset"
+msgstr "_Sıfırla"
+
+#: src/preferences/input/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "_Unut"
+
+#: src/preferences/performance/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
+msgstr "Oyunlar yavaşlarsa bu tercihleri değiştirin"
+
+#: src/preferences/video/preferences-video-page.blp:11
+#: src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:77
+#: src/properties/properties-preferences-page.vala:80
+msgid "Video"
+msgstr "Video"
+
+#: src/preferences/video/preferences-video-page.blp:20
+msgid "Console"
+msgstr "Konsol"
+
+#: src/preferences/video/preferences-video-page.blp:23
+#: src/preferences/video/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "Süz"
+
+#: src/preferences/video/preferences-video-page.blp:41
+#: src/preferences/video/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: src/preferences/video/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr "Görüntü Ayrıştırma"
+
+#: src/preferences/video/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr "Aşırı Taramaları Kırp"
+
+#: src/preferences/video/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr "Taşınabilir"
+
+#: src/preferences/video/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr "Renk Düzeltme"
+
+#: src/preferences/video/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "Kareleri _Harmanla"
+
+#: src/preferences/video/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Titremeyi azaltmak için ekran gölgelemesine öykün"
+
+#: src/preferences/video/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "TV Ayarları"
+
+#: src/preferences/video/tv-settings-page.blp:16
+msgid "Use Defaults"
+msgstr "Öntanımlıları Kullan"
+
+#: src/preferences/video/tv-settings-page.blp:25
+msgid "Signal"
+msgstr "Sinyal"
+
+#: src/preferences/video/tv-settings-page.blp:39
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#: src/preferences/video/tv-settings-page.blp:52
+msgid "Contrast"
+msgstr "Karşıtlık"
+
+#: src/preferences/video/tv-settings-page.blp:65
+msgid "Sharpness"
+msgstr "Keskinlik"
+
+#: src/preferences/video/tv-settings-page.blp:93
+msgid "Tint"
+msgstr "Ton"
+
+#: src/preferences/video/tv-settings-page.blp:94
+msgid "Only applies to NTSC games"
+msgstr "Yalnızca NTSC oyunları için geçerlidir"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2351,25 +2507,9 @@ msgstr "Dosyalarʼda Göster"
 msgid "Extracting Firmware Backup"
 msgstr "Donanım Yazılımı Yedeğini Çıkarılıyor"
 
-#: src/preferences/preferences-controller-row.vala:57
-msgid "Auto"
-msgstr "Kendiliğinden"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Genel"
-
-#: src/preferences/preferences-dialog.blp:52
-#: src/preferences/preferences-video-page.blp:11
-#: src/properties/properties-preferences-page.vala:77
-#: src/properties/properties-preferences-page.vala:80
-msgid "Video"
-msgstr "Video"
-
-#: src/preferences/preferences-dialog.blp:60
-#: src/preferences/preferences-input-page.blp:7
-msgid "Input"
-msgstr "Girdi"
 
 #: src/preferences/preferences-dialog.blp:76
 msgid "Backup & Restore"
@@ -2391,26 +2531,18 @@ msgstr "Kurulu"
 msgid "Missing"
 msgstr "Eksik"
 
-#: src/preferences/preferences-firmware-page.vala:103
+#: src/preferences/preferences-firmware-page.vala:101
 msgid "Select Firmware"
 msgstr "Donanım Yazılımı Seç"
 
-#: src/preferences/preferences-firmware-page.vala:126
+#: src/preferences/preferences-firmware-page.vala:124
 msgid "Replaced existing firmware"
 msgstr "Var olan donanım yazılımı değiştirildi"
 
-#: src/preferences/preferences-firmware-page.vala:129
+#: src/preferences/preferences-firmware-page.vala:127
 #, c-format
 msgid "Error installing: %s"
 msgstr "Kurulum hatası: %s"
-
-#: src/preferences/preferences-gamepad-page.blp:11
-msgid "_Reset"
-msgstr "_Sıfırla"
-
-#: src/preferences/preferences-gamepad-page.blp:23
-msgid "_Forget"
-msgstr "_Unut"
 
 #: src/preferences/preferences-general-page.blp:14
 msgid "Library Folder"
@@ -2459,125 +2591,6 @@ msgstr "Kitaplık Klasörü Seç"
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Kitaplık klasörü seçilemedi: %s"
-
-#: src/preferences/preferences-input-page.blp:16
-msgid "Controllers"
-msgstr "Denetçiler"
-
-#: src/preferences/preferences-input-page.blp:20
-#: src/preferences/preferences-input-page.blp:24
-#: src/welcome/welcome-gamepads-page.blp:11
-msgid "Gamepads"
-msgstr "Oyun Kumandaları"
-
-#: src/preferences/preferences-input-page.blp:31
-msgid "No Gamepads"
-msgstr "Oyun Kumandası Yok"
-
-#: src/preferences/preferences-input-page.blp:47
-msgid "On-Screen Gamepad"
-msgstr "Ekran Üstü Oyun Kumandası"
-
-#: src/preferences/preferences-input-page.blp:52
-msgid "Haptic Feedback"
-msgstr "Dokunsal Geri Bildirim"
-
-#: src/preferences/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "Bağlı"
-
-#: src/preferences/preferences-performance-page.blp:11
-msgid "Change these preferences if games slow down otherwise"
-msgstr "Oyunlar yavaşlarsa bu tercihleri değiştirin"
-
-#: src/preferences/preferences-video-page.blp:20
-msgid "Console"
-msgstr "Konsol"
-
-#: src/preferences/preferences-video-page.blp:23
-#: src/preferences/preferences-video-page.blp:78
-#: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:107
-msgid "Filter"
-msgstr "Süz"
-
-#: src/preferences/preferences-video-page.blp:41
-#: src/preferences/preferences-video-page.blp:96
-#: src/properties/properties-preferences-page.blp:69
-#: src/properties/properties-preferences-page.blp:128
-msgid "Settings"
-msgstr "Ayarlar"
-
-#: src/preferences/preferences-video-page.blp:51
-#: src/properties/properties-preferences-page.blp:79
-msgid "Deinterlacing"
-msgstr "Görüntü Ayrıştırma"
-
-#: src/preferences/preferences-video-page.blp:69
-#: src/properties/properties-preferences-page.blp:99
-msgid "Crop Overscan"
-msgstr "Aşırı Taramaları Kırp"
-
-#: src/preferences/preferences-video-page.blp:75
-msgid "Handheld"
-msgstr "Taşınabilir"
-
-#: src/preferences/preferences-video-page.blp:106
-#: src/properties/properties-preferences-page.blp:138
-#: src/properties/properties-preferences-page.blp:145
-msgid "Color Correction"
-msgstr "Renk Düzeltme"
-
-#: src/preferences/preferences-video-page.blp:112
-#: src/properties/properties-preferences-page.blp:149
-msgid "Accessibility"
-msgstr "Erişilebilirlik"
-
-#: src/preferences/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:152
-msgid "_Blend Frames"
-msgstr "Kareleri _Harmanla"
-
-#: src/preferences/preferences-video-page.blp:117
-#: src/properties/properties-preferences-page.blp:154
-msgid "Simulate screen ghosting to reduce flicker"
-msgstr "Titremeyi azaltmak için ekran gölgelemesine öykün"
-
-#: src/preferences/tv-settings-page.blp:5
-msgid "TV Settings"
-msgstr "TV Ayarları"
-
-#: src/preferences/tv-settings-page.blp:16
-msgid "Use Defaults"
-msgstr "Öntanımlıları Kullan"
-
-#: src/preferences/tv-settings-page.blp:25
-msgid "Signal"
-msgstr "Sinyal"
-
-#: src/preferences/tv-settings-page.blp:40
-msgid "Brightness"
-msgstr "Parlaklık"
-
-#: src/preferences/tv-settings-page.blp:53
-msgid "Contrast"
-msgstr "Karşıtlık"
-
-#: src/preferences/tv-settings-page.blp:66
-msgid "Sharpness"
-msgstr "Keskinlik"
-
-#: src/preferences/tv-settings-page.blp:92
-msgid "Tint"
-msgstr "Ton"
-
-#: src/preferences/tv-settings-page.blp:93
-msgid "Only applies to NTSC games"
-msgstr "Yalnızca NTSC oyunları için geçerlidir"
-
-#: src/preferences/tv-settings-page.blp:114
-msgid "Unavailable when using RGB"
-msgstr "RGB kullanılırken kullanılamaz"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2684,12 +2697,12 @@ msgstr "Başlamak için anlık görüntü kaydet"
 msgid "_New Snapshot"
 msgstr "_Yeni Anlık Görüntü"
 
-#: src/snapshot/snapshot-manager.vala:226 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:230 src/snapshot/snapshot-row.vala:94
 msgid "Autosave"
 msgstr "Kendiliğinden Kaydet"
 
-#: src/snapshot/snapshot-manager.vala:244
-#: src/snapshot/snapshot-manager.vala:276
+#: src/snapshot/snapshot-manager.vala:248
+#: src/snapshot/snapshot-manager.vala:280
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Yeni Anlık Görüntü %s"
@@ -2790,6 +2803,22 @@ msgstr "Yukarı"
 #: src/utils/input-direction.vala:43
 msgid "Down"
 msgstr "Aşağı"
+
+#: src/utils/input-direction.vala:56
+msgid "↑"
+msgstr "↑"
+
+#: src/utils/input-direction.vala:58
+msgid "↓"
+msgstr "↓"
+
+#: src/utils/input-direction.vala:60
+msgid "←"
+msgstr "←"
+
+#: src/utils/input-direction.vala:62
+msgid "→"
+msgstr "→"
 
 #: src/video-filter/deinterlacing-mode.vala:38
 msgid "Bob"
@@ -2943,36 +2972,36 @@ msgstr "Oyun Aç"
 msgid "_Add Files"
 msgstr "Dosya _Ekle"
 
-#: src/application.vala:411
+#: src/application.vala:410
 msgid "Alice Mikhaylenko"
 msgstr "Alice Mikhaylenko"
 
-#: src/application.vala:412
+#: src/application.vala:411
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
 # Header bilgisinden güncellemeyi unutmayın.
-#: src/application.vala:419
+#: src/application.vala:418
 msgid "translator-credits"
 msgstr ""
 "Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Sabri Ünal <yakushabb@gmail.com>"
 
-#: src/application.vala:424
+#: src/application.vala:423
 msgid "_Chat"
 msgstr "_Konuşma"
 
-#: src/application.vala:442
+#: src/application.vala:447
 #, c-format
 msgid "%s Shader"
 msgstr "%s Gölgelendirici"
 
-#: src/application.vala:457
+#: src/application.vala:462
 #, c-format
 msgid "By %s"
 msgstr "%s tarafından"
 
-#: src/application.vala:463
+#: src/application.vala:468
 msgid "LCD Color Correction Shaders"
 msgstr "LCD Renk Düzeltme Gölgelendiricileri"
 
@@ -3016,7 +3045,7 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Uygulamadan Çık"
 
-#: src/standalone-window.blp:76
+#: src/standalone-window.blp:88
 msgid "_Open Game"
 msgstr "Oyunu _Aç"
 
@@ -3028,6 +3057,21 @@ msgstr "Oyun eklenemedi: %s"
 #: src/standalone-window.vala:154
 msgid "Game Added"
 msgstr "Oyun Eklendi"
+
+#~ msgid "Up C Button"
+#~ msgstr "Yukarı C Düğmesi"
+
+#~ msgid "Down C Button"
+#~ msgstr "Aşağı C Düğmesi"
+
+#~ msgid "Left C Button"
+#~ msgstr "Sol C Düğmesi"
+
+#~ msgid "Right C Button"
+#~ msgstr "Sağ C Düğmesi"
+
+#~ msgid "Unavailable when using RGB"
+#~ msgstr "RGB kullanılırken kullanılamaz"
 
 #~ msgctxt "keyboard label"
 #~ msgid "Meta"
