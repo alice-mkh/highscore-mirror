@@ -12,7 +12,8 @@ controls-preview-page.slide-left:dir(rtl) {
   transform: translateX(150px);
 }
 
-controls-preview-gamepad {
+controls-preview-gamepad,
+controls-preview-keyboard {
   font-weight: bold;
   -gtk-icon-size: 24px;
 }
@@ -31,13 +32,8 @@ controls-preview-gamepad .button-ps5-options {
   margin: -4px;
 }
 
-controls-preview-keyboard {
-  font-weight: bold;
-}
-
 controls-preview-keyboard .pointer-icon {
   min-height: 32px;
-  -gtk-icon-size: 24px;
 }
 
 controls-preview-keyboard flowboxchild {
