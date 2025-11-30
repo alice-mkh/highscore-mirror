@@ -50,7 +50,7 @@ if [ -d 'melonDS' ]; then
   pushd melonDS
   mkdir -p build
   pushd build
-  cmake .. -G Ninja -DBUILD_QT_SDL=OFF -DBUILD_HIGHSCORE=ON -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DENABLE_JIT=ON
+  cmake .. -G Ninja -DBUILD_QT_SDL=OFF -DENABLE_GDBSTUB=OFF -DBUILD_HIGHSCORE=ON -DCMAKE_BUILD_TYPE=Release -DENABLE_JIT=ON -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib64 -DCMAKE_BUILD_TYPE=Release -DENABLE_JIT=ON
   cmake --build . --parallel
   sudo cmake --install .
   popd
