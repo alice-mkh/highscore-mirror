@@ -160,7 +160,7 @@
 
     <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview-gamepad.ui</file>
-    <file preprocess="xml-stripblanks">display/overlay-menu/controls/keyboard-mapping-preview.ui</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview-keyboard.ui</file>
     <file>display/overlay-menu/controls/controls.css</file>
 
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>

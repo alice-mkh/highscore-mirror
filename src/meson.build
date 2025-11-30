@@ -3,7 +3,7 @@ highscore_sources = [
 
   'display/overlay-menu/controls/controls-preview.vala',
   'display/overlay-menu/controls/controls-preview-gamepad.vala',
-  'display/overlay-menu/controls/keyboard-mapping-preview.vala',
+  'display/overlay-menu/controls/controls-preview-keyboard.vala',
 
   'display/overlay-menu/overlay-menu.vala',
   'display/overlay-menu/overlay-menu-addin.vala',
@@ -447,7 +447,7 @@ highscore_sources = [
 highscore_blueprints = [
   'display/overlay-menu/controls/controls-preview.blp',
   'display/overlay-menu/controls/controls-preview-gamepad.blp',
-  'display/overlay-menu/controls/keyboard-mapping-preview.blp',
+  'display/overlay-menu/controls/controls-preview-keyboard.blp',
 
   'display/overlay-menu/overlay-menu-page-controls.blp',
   'display/overlay-menu/overlay-menu-page-menu.blp',

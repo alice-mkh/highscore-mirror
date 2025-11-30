@@ -31,16 +31,16 @@ controls-preview-gamepad .button-ps5-options {
   margin: -4px;
 }
 
-keyboard-mapping-preview {
+controls-preview-keyboard {
   font-weight: bold;
 }
 
-keyboard-mapping-preview .pointer-icon {
+controls-preview-keyboard .pointer-icon {
   min-height: 32px;
   -gtk-icon-size: 24px;
 }
 
-keyboard-mapping-preview flowboxchild {
+controls-preview-keyboard flowboxchild {
   background: none;
   color: inherit;
   outline: none;

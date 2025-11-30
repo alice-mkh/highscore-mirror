@@ -94,7 +94,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         clear_gamepad ();
         this.gamepad = gamepad;
 
-        var preview = new GamepadMappingPreview (
+        var preview = new ControlsPreviewGamepad (
             runner.game, runner.platform, gamepad, runner, player
         );
         bind_property ("controller-type", preview, "controller-type", SYNC_CREATE);
@@ -110,7 +110,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
     public void show_keyboard () {
         clear_gamepad ();
 
-        var preview = new KeyboardMappingPreview (
+        var preview = new ControlsPreviewKeyboard (
             runner.game, runner.platform, runner, player
         );
         bind_property ("controller-type", preview, "controller-type", SYNC_CREATE);

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/keyboard-mapping-preview.ui")]
-public class Highscore.KeyboardMappingPreview : Adw.Bin {
+[GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/controls-preview-keyboard.ui")]
+public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }
@@ -16,7 +16,7 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
     [GtkChild]
     private unowned Gtk.FlowBox controls_box;
 
-    public KeyboardMappingPreview (Game? game, Platform platform, Runner? runner, uint player) {
+    public ControlsPreviewKeyboard (Game? game, Platform platform, Runner? runner, uint player) {
         Object (game: game, platform: platform, runner: runner, player: player);
     }
 
@@ -36,13 +36,13 @@ public class Highscore.KeyboardMappingPreview : Adw.Bin {
         update_ui ();
     }
 
-    ~KeyboardMappingPreview () {
+    ~ControlsPreviewKeyboard () {
         if (runner != null)
             runner.controls_enabled_changed.disconnect (update_ui);
     }
 
     static construct {
-        set_css_name ("keyboard-mapping-preview");
+        set_css_name ("controls-preview-keyboard");
     }
 
     private void update_ui () {
