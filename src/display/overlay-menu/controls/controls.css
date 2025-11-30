@@ -1,18 +1,32 @@
-gamepad-mapping-preview {
+controls-preview controls-preview-page {
+  transition: transform 200ms ease-out;
+}
+
+controls-preview-page.slide-left:dir(ltr),
+controls-preview-page.slide-right:dir(rtl) {
+  transform: translateX(-150px);
+}
+
+controls-preview-page.slide-right:dir(ltr),
+controls-preview-page.slide-left:dir(rtl) {
+  transform: translateX(150px);
+}
+
+controls-preview-gamepad {
   font-weight: bold;
   -gtk-icon-size: 24px;
 }
 
-gamepad-mapping-preview .button-select,
-gamepad-mapping-preview .button-start,
-gamepad-mapping-preview .button-8bitdo-select,
-gamepad-mapping-preview .button-8bitdo-start,
-gamepad-mapping-preview .button-steam-steam,
-gamepad-mapping-preview .button-steam-qam,
-gamepad-mapping-preview .button-ps4-share,
-gamepad-mapping-preview .button-ps4-options,
-gamepad-mapping-preview .button-ps5-share,
-gamepad-mapping-preview .button-ps5-options {
+controls-preview-gamepad .button-select,
+controls-preview-gamepad .button-start,
+controls-preview-gamepad .button-8bitdo-select,
+controls-preview-gamepad .button-8bitdo-start,
+controls-preview-gamepad .button-steam-steam,
+controls-preview-gamepad .button-steam-qam,
+controls-preview-gamepad .button-ps4-share,
+controls-preview-gamepad .button-ps4-options,
+controls-preview-gamepad .button-ps5-share,
+controls-preview-gamepad .button-ps5-options {
   -gtk-icon-size: 32px;
   margin: -4px;
 }

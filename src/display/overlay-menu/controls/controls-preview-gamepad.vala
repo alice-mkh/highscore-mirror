@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.GamepadMappingPreviewSectionType {
+public enum Highscore.ControlsPreviewGamepadSectionType {
     TOP_LEFT,
     TOP_RIGHT,
     FACE_TOP_LEFT,
@@ -16,7 +16,7 @@ public enum Highscore.GamepadMappingPreviewSectionType {
     POINTER,
 }
 
-public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
+public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     public Runner? runner { get; set; }
     public uint player { get; set; }
     public Game? game { get; set; }
@@ -25,7 +25,7 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     public PlatformControls controls { get; set; }
     public string controller_type { get; set; }
 
-    public GamepadMappingPreviewSectionType section_type { get; set; }
+    public ControlsPreviewGamepadSectionType section_type { get; set; }
     public Gtk.PackType align { get; set; default = START; }
     public bool autohide { get; set; default = true; }
 
@@ -708,8 +708,8 @@ public class Highscore.GamepadMappingPreviewSection : Gtk.Box {
     }
 }
 
-[GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/gamepad-mapping-preview.ui")]
-public class Highscore.GamepadMappingPreview : Adw.Bin {
+[GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/controls-preview-gamepad.ui")]
+public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }
@@ -722,34 +722,34 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     private unowned GamepadDiagram diagram;
 
     [GtkChild]
-    private unowned GamepadMappingPreviewSection top_left_section;
+    private unowned ControlsPreviewGamepadSection top_left_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection top_right_section;
+    private unowned ControlsPreviewGamepadSection top_right_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection face_top_left_section;
+    private unowned ControlsPreviewGamepadSection face_top_left_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection face_top_right_section;
+    private unowned ControlsPreviewGamepadSection face_top_right_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection face_bottom_left_section;
+    private unowned ControlsPreviewGamepadSection face_bottom_left_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection face_bottom_right_section;
+    private unowned ControlsPreviewGamepadSection face_bottom_right_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection system_top_left_section;
+    private unowned ControlsPreviewGamepadSection system_top_left_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection system_top_right_section;
+    private unowned ControlsPreviewGamepadSection system_top_right_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection system_bottom_left_section;
+    private unowned ControlsPreviewGamepadSection system_bottom_left_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection system_bottom_right_section;
+    private unowned ControlsPreviewGamepadSection system_bottom_right_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection back_left_section;
+    private unowned ControlsPreviewGamepadSection back_left_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection back_right_section;
+    private unowned ControlsPreviewGamepadSection back_right_section;
     [GtkChild]
-    private unowned GamepadMappingPreviewSection pointer_section;
+    private unowned ControlsPreviewGamepadSection pointer_section;
 
     private PlatformControls controls;
-    private GamepadMappingPreviewSection[] sections;
+    private ControlsPreviewGamepadSection[] sections;
 
     private class LayerData {
         public PlatformGamepadMapping mapping;
@@ -766,7 +766,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
 
     private LayerData[] layers;
 
-    public GamepadMappingPreview (Game? game, Platform platform, Gamepad gamepad, Runner? runner, uint player) {
+    public ControlsPreviewGamepad (Game? game, Platform platform, Gamepad gamepad, Runner? runner, uint player) {
         Object (game: game, platform: platform, gamepad: gamepad, runner: runner, player: player);
     }
 
@@ -832,7 +832,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
         update_ui ();
     }
 
-    ~GamepadMappingPreview () {
+    ~ControlsPreviewGamepad () {
         if (runner != null)
             runner.controls_enabled_changed.disconnect (update);
 
@@ -842,7 +842,7 @@ public class Highscore.GamepadMappingPreview : Adw.Bin {
     }
 
     static construct {
-        set_css_name ("gamepad-mapping-preview");
+        set_css_name ("controls-preview-gamepad");
     }
 
     private void update () {

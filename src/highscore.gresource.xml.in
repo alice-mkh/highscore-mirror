@@ -159,7 +159,7 @@
     <file>video-filter/shared.glsl</file>
 
     <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview.ui</file>
-    <file preprocess="xml-stripblanks">display/overlay-menu/controls/gamepad-mapping-preview.ui</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview-gamepad.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/controls/keyboard-mapping-preview.ui</file>
     <file>display/overlay-menu/controls/controls.css</file>
 

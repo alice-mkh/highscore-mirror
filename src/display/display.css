@@ -82,20 +82,6 @@ rumble-indicator {
   -gtk-icon-shadow: 0 0 3px black;
 }
 
-controls-preview controls-preview-page {
-  transition: transform 200ms ease-out;
-}
-
-controls-preview-page.slide-left:dir(ltr),
-controls-preview-page.slide-right:dir(rtl) {
-  transform: translateX(-150px);
-}
-
-controls-preview-page.slide-right:dir(ltr),
-controls-preview-page.slide-left:dir(rtl) {
-  transform: translateX(150px);
-}
-
 notification-popup > .card {
   background-color: var(--popover-bg-color);
   color: var(--popover-fg-color);

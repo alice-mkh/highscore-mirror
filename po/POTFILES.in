@@ -17,7 +17,7 @@ search-provider/platform-list.vala
 src/display/display-page.blp
 src/display/display-page.vala
 src/display/overlay-menu/controls/controls-preview.vala
-src/display/overlay-menu/controls/gamepad-mapping-preview.vala
+src/display/overlay-menu/controls/controls-preview-gamepad.vala
 src/display/overlay-menu/overlay-menu.vala
 src/display/overlay-menu/overlay-menu.blp
 src/display/overlay-menu/overlay-menu-page.vala
