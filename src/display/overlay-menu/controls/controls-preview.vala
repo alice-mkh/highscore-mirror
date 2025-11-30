@@ -149,7 +149,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
     }
 }
 
-[GtkTemplate (ui = "/app/drey/Highscore/display/controls-preview.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/controls-preview.ui")]
 public class Highscore.ControlsPreview : Adw.Bin {
     public GamepadController controller { get; construct; }
     public Runner runner { get; construct; }

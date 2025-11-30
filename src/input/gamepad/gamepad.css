@@ -22,25 +22,6 @@ gamepad-diagram:disabled {
   opacity: .3;
 }
 
-gamepad-mapping-preview {
-  font-weight: bold;
-  -gtk-icon-size: 24px;
-}
-
-gamepad-mapping-preview .button-select,
-gamepad-mapping-preview .button-start,
-gamepad-mapping-preview .button-8bitdo-select,
-gamepad-mapping-preview .button-8bitdo-start,
-gamepad-mapping-preview .button-steam-steam,
-gamepad-mapping-preview .button-steam-qam,
-gamepad-mapping-preview .button-ps4-share,
-gamepad-mapping-preview .button-ps4-options,
-gamepad-mapping-preview .button-ps5-share,
-gamepad-mapping-preview .button-ps5-options {
-  -gtk-icon-size: 32px;
-  margin: -4px;
-}
-
 .gamepad-type-grid gamepad-diagram {
   margin-left: 6px;
   margin-right: 6px;

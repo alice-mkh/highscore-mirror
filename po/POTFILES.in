@@ -14,9 +14,10 @@ data/app.drey.Highscore.desktop.in.in
 data/app.drey.Highscore.metainfo.xml.in.in
 runner/main.vala
 search-provider/platform-list.vala
-src/display/controls-preview.vala
 src/display/display-page.blp
 src/display/display-page.vala
+src/display/overlay-menu/controls/controls-preview.vala
+src/display/overlay-menu/controls/gamepad-mapping-preview.vala
 src/display/overlay-menu/overlay-menu.vala
 src/display/overlay-menu/overlay-menu.blp
 src/display/overlay-menu/overlay-menu-page.vala
@@ -42,7 +43,6 @@ src/input/gamepad/gamepad-map-dpad-popover.vala
 src/input/gamepad/gamepad-map-stick-popover.vala
 src/input/gamepad/gamepad-map-stick-section.vala
 src/input/gamepad/gamepad-map-trigger-popover.vala
-src/input/gamepad/gamepad-mapping-preview.vala
 src/input/gamepad/gamepad-preferences-view.blp
 src/input/gamepad/gamepad-type-page.blp
 src/input/keyboard/keyboard-utils.vala

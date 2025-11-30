@@ -1,0 +1,34 @@
+gamepad-mapping-preview {
+  font-weight: bold;
+  -gtk-icon-size: 24px;
+}
+
+gamepad-mapping-preview .button-select,
+gamepad-mapping-preview .button-start,
+gamepad-mapping-preview .button-8bitdo-select,
+gamepad-mapping-preview .button-8bitdo-start,
+gamepad-mapping-preview .button-steam-steam,
+gamepad-mapping-preview .button-steam-qam,
+gamepad-mapping-preview .button-ps4-share,
+gamepad-mapping-preview .button-ps4-options,
+gamepad-mapping-preview .button-ps5-share,
+gamepad-mapping-preview .button-ps5-options {
+  -gtk-icon-size: 32px;
+  margin: -4px;
+}
+
+keyboard-mapping-preview {
+  font-weight: bold;
+}
+
+keyboard-mapping-preview .pointer-icon {
+  min-height: 32px;
+  -gtk-icon-size: 24px;
+}
+
+keyboard-mapping-preview flowboxchild {
+  background: none;
+  color: inherit;
+  outline: none;
+  padding: 0;
+}

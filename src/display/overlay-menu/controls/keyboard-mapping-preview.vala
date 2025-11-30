@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/input/keyboard/keyboard-mapping-preview.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/keyboard-mapping-preview.ui")]
 public class Highscore.KeyboardMappingPreview : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }

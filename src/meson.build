@@ -1,6 +1,10 @@
 highscore_sources = [
   shared_sources,
 
+  'display/overlay-menu/controls/controls-preview.vala',
+  'display/overlay-menu/controls/gamepad-mapping-preview.vala',
+  'display/overlay-menu/controls/keyboard-mapping-preview.vala',
+
   'display/overlay-menu/overlay-menu.vala',
   'display/overlay-menu/overlay-menu-addin.vala',
   'display/overlay-menu/overlay-menu-media-switcher.vala',
@@ -10,7 +14,6 @@ highscore_sources = [
   'display/overlay-menu/overlay-menu-proxy.vala',
   'display/overlay-menu/overlay-menu-row.vala',
 
-  'display/controls-preview.vala',
   'display/display-page.vala',
   'display/fullscreen-view.vala',
   'display/error-page.vala',
@@ -57,7 +60,6 @@ highscore_sources = [
   'input/gamepad/gamepad-map-stick-popover.vala',
   'input/gamepad/gamepad-map-stick-section.vala',
   'input/gamepad/gamepad-mapping-editor.vala',
-  'input/gamepad/gamepad-mapping-preview.vala',
   'input/gamepad/gamepad-mapping-utils.vala',
   'input/gamepad/gamepad-preferences-view.vala',
   'input/gamepad/gamepad-type-page.vala',
@@ -66,7 +68,6 @@ highscore_sources = [
 
   'input/keyboard/keyboard-hint-bar.vala',
   'input/keyboard/keyboard-key.vala',
-  'input/keyboard/keyboard-mapping-preview.vala',
   'input/keyboard/keyboard-utils.vala',
   'input/keyboard/keycap-display.vala',
   'input/keyboard/linux-keycodes.vala',
@@ -444,23 +445,24 @@ highscore_sources = [
 ]
 
 highscore_blueprints = [
+  'display/overlay-menu/controls/controls-preview.blp',
+  'display/overlay-menu/controls/gamepad-mapping-preview.blp',
+  'display/overlay-menu/controls/keyboard-mapping-preview.blp',
+
   'display/overlay-menu/overlay-menu-page-controls.blp',
   'display/overlay-menu/overlay-menu-page-menu.blp',
   'display/overlay-menu/overlay-menu-page.blp',
   'display/overlay-menu/overlay-menu.blp',
 
-  'display/controls-preview.blp',
   'display/display-page.blp',
   'display/notification-popup.blp',
   'display/secondary-window.blp',
 
   'input/gamepad/gamepad-hint-bar.blp',
-  'input/gamepad/gamepad-mapping-preview.blp',
   'input/gamepad/gamepad-preferences-view.blp',
   'input/gamepad/gamepad-type-page.blp',
 
   'input/keyboard/keyboard-hint-bar.blp',
-  'input/keyboard/keyboard-mapping-preview.blp',
 
   'library/library-grid-item.blp',
   'library/library-page.blp',

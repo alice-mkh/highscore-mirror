@@ -158,13 +158,17 @@
     <file>video-filter/deinterlace.glsl</file>
     <file>video-filter/shared.glsl</file>
 
+    <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview.ui</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/controls/gamepad-mapping-preview.ui</file>
+    <file preprocess="xml-stripblanks">display/overlay-menu/controls/keyboard-mapping-preview.ui</file>
+    <file>display/overlay-menu/controls/controls.css</file>
+
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page-controls.ui</file>
     <file preprocess="xml-stripblanks">display/overlay-menu/overlay-menu-page-menu.ui</file>
     <file>display/overlay-menu/overlay-menu.css</file>
 
-    <file preprocess="xml-stripblanks">display/controls-preview.ui</file>
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/notification-popup.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
@@ -192,13 +196,11 @@
     <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-series-sx.svg</file>
 
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-hint-bar.ui</file>
-    <file preprocess="xml-stripblanks">input/gamepad/gamepad-mapping-preview.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-preferences-view.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-type-page.ui</file>
     <file>input/gamepad/gamepad.css</file>
 
     <file preprocess="xml-stripblanks">input/keyboard/keyboard-hint-bar.ui</file>
-    <file preprocess="xml-stripblanks">input/keyboard/keyboard-mapping-preview.ui</file>
     <file>input/keyboard/keyboard.css</file>
 
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
