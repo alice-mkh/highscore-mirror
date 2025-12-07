@@ -89,17 +89,17 @@ public class Highscore.PlatformController : Object {
         var mapping_set = new ControllerMappingSet (mapping_name);
 
         try {
-            var file = ControllerMappingSet.get_user_mapping_file (mapping_name);
+            var file = ControllerMappingSet.get_user_controls_file (mapping_name);
 
             if (file.query_exists ())
                 mapping_set.load_from_file (file);
         } catch (Error e) {
-            warning ("Invalid user mapping %s: %s", mapping_name, e.message);
+            warning ("Invalid user controls %s: %s", mapping_name, e.message);
         }
 
         if (game != null) {
             try {
-                var file = ControllerMappingSet.get_user_mapping_file_for_game (
+                var file = ControllerMappingSet.get_user_controls_file_for_game (
                     game, mapping_name
                 );
 

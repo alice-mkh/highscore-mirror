@@ -28,7 +28,7 @@ public class Highscore.ControllerMappingSet : Object {
 
     public void load_defaults () {
         var file = File.new_build_filename (
-            Config.DATA_DIR, "mappings", @"$name.mapping"
+            Config.DATA_DIR, "controls", @"$name.controls"
         );
 
         try {
@@ -37,7 +37,7 @@ public class Highscore.ControllerMappingSet : Object {
 
             loaded_defaults = true;
         } catch (Error e) {
-            error ("Invalid default mapping %s: %s", name, e.message);
+            error ("Invalid default controls for %s: %s", name, e.message);
         }
     }
 
@@ -69,7 +69,7 @@ public class Highscore.ControllerMappingSet : Object {
 
                     if (loaded_defaults && layout != null) {
                         throw new ControllerMappingError.INVALID_GAMEPAD (
-                            "User mappings cannot define mappings for gamepad types"
+                            "User controls cannot define mappings for gamepad types"
                         );
                     }
                 }
@@ -95,7 +95,7 @@ public class Highscore.ControllerMappingSet : Object {
 
                 if (!loaded_defaults) {
                     throw new ControllerMappingError.INVALID_GAMEPAD (
-                        "Default mappings cannot have mappings for specific gamepads"
+                        "Default controls cannot have mappings for specific gamepads"
                     );
                 }
 
@@ -227,31 +227,31 @@ public class Highscore.ControllerMappingSet : Object {
         return default_gamepad_mappings[GamepadLayout.STANDARD];
     }
 
-    public static File get_user_mapping_file (string id) {
+    public static File get_user_controls_file (string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
-            "mappings",
+            "controls",
             "global",
-            @"$id.mapping"
+            @"$id.controls"
         );
     }
 
-    public static File get_user_mapping_file_for_game (Game game, string id) {
+    public static File get_user_controls_file_for_game (Game game, string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
-            "mappings",
+            "controls",
             game.uid,
-            @"$id.mapping"
+            @"$id.controls"
         );
     }
 
-    public static File get_user_mapping_dir_for_game (Game game) {
+    public static File get_user_controls_dir_for_game (Game game) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
-            "mappings",
+            "controls",
             game.uid
         );
     }

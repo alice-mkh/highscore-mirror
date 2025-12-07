@@ -109,10 +109,10 @@ public class Highscore.Library : Object {
                         if (old_settings.query_exists () && !new_settings.query_exists ())
                             old_settings.move (new_settings, NONE);
 
-                        var old_mappings = ControllerMappingSet.get_user_mapping_dir_for_game (game);
-                        var new_mappings = ControllerMappingSet.get_user_mapping_dir_for_game (new_game);
-                        if (old_mappings.query_exists () && !new_mappings.query_exists ())
-                            old_mappings.move (new_mappings, NONE);
+                        var old_controls = ControllerMappingSet.get_user_controls_dir_for_game (game);
+                        var new_controls = ControllerMappingSet.get_user_controls_dir_for_game (new_game);
+                        if (old_controls.query_exists () && !new_controls.query_exists ())
+                            old_controls.move (new_controls, NONE);
                     } else {
                         database.update_game (new_game);
                     }
