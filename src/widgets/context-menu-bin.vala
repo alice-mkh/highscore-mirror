@@ -42,6 +42,7 @@ public class Highscore.ContextMenuBin : Adw.Bin {
         if (popover == null) {
             popover = new Gtk.PopoverMenu.from_model (menu_model) {
                 has_arrow = false,
+                halign = START,
             };
 
             popover.bind_property ("menu-model", this, "menu-model", DEFAULT);
@@ -57,11 +58,6 @@ public class Highscore.ContextMenuBin : Adw.Bin {
         }
 
         popover.set_pointing_to ({ (int) x, (int) y, 0, 0 });
-
-        if (get_direction () == RTL)
-            popover.halign = END;
-        else
-            popover.halign = START;
 
         setup_menu ();
 
