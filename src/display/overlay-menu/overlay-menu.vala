@@ -13,6 +13,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
     public unowned Runner runner { get; set; }
     public MenuModel menu_model { get; set; }
+    public bool compact { get; set; }
 
     private OverlayMenuPage current_page;
     private OverlayMenuPage? root_page;
@@ -52,6 +53,13 @@ public class Highscore.OverlayMenu : Adw.Bin {
         controller.right_page.connect (right_page);
 
         open_pages = new List<OverlayMenuPage> ();
+
+        notify["compact"].connect (() => {
+            if (compact)
+                add_css_class ("compact");
+            else
+                remove_css_class ("compact");
+        });
     }
 
     static construct {

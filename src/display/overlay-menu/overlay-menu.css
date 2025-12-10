@@ -7,6 +7,10 @@
   padding: 12px;
 }
 
+.overlay-menu.compact actionbar > revealer > box {
+  padding: 6px;
+}
+
 .overlay-menu page {
   transition: transform 200ms ease-out;
 }
@@ -45,6 +49,10 @@
   min-height: 24px;
 }
 
+.overlay-menu.compact page separator {
+  min-height: 12px;
+}
+
 .overlay-menu-row {
   padding: 0;
   font-weight: 700;
@@ -52,6 +60,13 @@
   border-radius: 12px;
   outline: none;
   -gtk-icon-size: 24px;
+  min-height: 57px;
+}
+
+.overlay-menu.compact .overlay-menu-row {
+  font-size: 14pt;
+  -gtk-icon-size: 16px;
+  min-height: 48px;
 }
 
 .overlay-menu-row:hover {
@@ -94,8 +109,14 @@
 }
 
 .overlay-menu-row > box {
-  padding: 12px;
+  padding-left: 12px;
+  padding-right: 12px;
   border-spacing: 6px;
+}
+
+.overlay-menu.compact .overlay-menu-row > box {
+  padding-left: 9px;
+  padding-right: 9px;
 }
 
 .overlay-menu-row > box > label {
@@ -108,6 +129,10 @@
 
 .overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(rtl) {
   padding-right: 42px; /* 12px + 24px + 6px */
+}
+
+.overlay-menu.compact page.has-header .overlay-menu-row:not(.header) > box:dir(ltr) {
+  padding-left: 31px; /* 9px + 16px + 6px */
 }
 
 .overlay-menu-row switch {
