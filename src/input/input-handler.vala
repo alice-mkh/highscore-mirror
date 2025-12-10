@@ -15,7 +15,7 @@ public class Highscore.InputHandler : Object {
 
     private Gee.HashSet<Keyboard.Key> pressed_keys;
 
-    private PlatformControls controls;
+    private PlatformControllerSet controller_set;
 
     private bool running;
 
@@ -55,7 +55,7 @@ public class Highscore.InputHandler : Object {
         for (int i = 0; i < player_data.length; i++)
             player_data[i] = new PlayerData ();
 
-        controls = runner.platform.create_controls ();
+        controller_set = runner.platform.create_controller_set ();
 
         var manager = ControllerManager.get_instance ();
 
@@ -73,7 +73,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void refresh_player (uint player, bool force) {
-        if (player >= controls.n_players)
+        if (player >= controller_set.n_players)
             return;
 
         var manager = ControllerManager.get_instance ();
@@ -157,7 +157,9 @@ public class Highscore.InputHandler : Object {
         if (type == null) {
             handler = null;
         } else {
-            handler = new PlayerHandler (this, controls, type, player, keyboard, pointer, touch, gamepad);
+            handler = new PlayerHandler (
+                this, controller_set, type, player, keyboard, pointer, touch, gamepad
+            );
 
             if (gamepad != null) {
                 gamepad_handlers[gamepad] = handler;
@@ -415,7 +417,7 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        var controller = controls.get_controller (type);
+        var controller = controller_set.get_controller (type);
 
         if (controller == null) {
             touch_overlay_name = null;
@@ -476,7 +478,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public uint get_max_players () {
-        return controls.n_players;
+        return controller_set.n_players;
     }
 
     public void freeze_controller_notify () {
@@ -522,7 +524,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void reset_controller (uint player) {
-        player_data[player].controller_type = controls.default_controller;
+        player_data[player].controller_type = controller_set.default_controller;
 
         if (freeze_controllers == 0)
             maybe_refresh_player (player);

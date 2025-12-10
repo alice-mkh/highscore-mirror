@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.VirtualBoy.Controls : PlatformControls {
+public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
     construct {
         platform = VIRTUAL_BOY;
 

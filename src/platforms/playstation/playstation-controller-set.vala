@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlayStation.Controls : PlatformControls {
+public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
     construct {
         platform = PLAYSTATION;
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;

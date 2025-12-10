@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SegaSaturn.Controls : PlatformControls {
+public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
     construct {
         platform = SEGA_SATURN;
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;

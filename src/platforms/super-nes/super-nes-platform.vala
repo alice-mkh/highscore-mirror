@@ -22,8 +22,8 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
         return { "sfc", "smc" };
     }
 
-    public override PlatformControls create_controls () {
-        return new Controls ();
+    public override PlatformControllerSet create_controller_set () {
+        return new ControllerSet ();
     }
 
     public override GameParser create_parser (File file) {

@@ -10,7 +10,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
 
     public bool compact { get; set; }
 
-    private PlatformControls controls;
+    private PlatformControllerSet controller_set;
     private HashTable<string, Gtk.Box> sections;
 
     [GtkChild]
@@ -21,9 +21,9 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     construct {
-        controls = platform.create_controls ();
+        controller_set = platform.create_controller_set ();
 
-        controller_type = controls.default_controller;
+        controller_type = controller_set.default_controller;
 
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);
 
@@ -46,10 +46,10 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     private void update_ui () {
-        var global_controller = controls.global_controller;
+        var global_controller = controller_set.global_controller;
         PlatformController controller = null;
         if (controller_type != null)
-            controller = controls.get_controller (controller_type);
+            controller = controller_set.get_controller (controller_type);
 
         PlatformKeyboardMapping? mapping, global_mapping;
 

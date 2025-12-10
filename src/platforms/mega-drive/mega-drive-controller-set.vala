@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.MegaDrive.Controls : PlatformControls {
+public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
     construct {
         platform = MEGA_DRIVE;
         n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;

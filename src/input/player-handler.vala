@@ -5,7 +5,7 @@ public class Highscore.PlayerHandler {
 
     private unowned InputHandler input_handler;
     private unowned Runner runner;
-    private PlatformControls controls;
+    private PlatformControllerSet controller_set;
     private string controller_type;
 
     public uint player { get; private set; }
@@ -80,7 +80,7 @@ public class Highscore.PlayerHandler {
 
     public PlayerHandler (
         InputHandler input_handler,
-        PlatformControls controls,
+        PlatformControllerSet controller_set,
         string controller_type,
         uint player,
         bool enable_keyboard,
@@ -90,7 +90,7 @@ public class Highscore.PlayerHandler {
     ) {
         this.input_handler = input_handler;
         this.runner = input_handler.runner;
-        this.controls = controls;
+        this.controller_set = controller_set;
         this.player = player;
         this.controller_type = controller_type;
 
@@ -122,7 +122,7 @@ public class Highscore.PlayerHandler {
         pointer_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
         touch_handlers = new HashTable<string, ControlHandler> (str_hash, str_equal);
 
-        var controller = controls.get_controller (controller_type);
+        var controller = controller_set.get_controller (controller_type);
 
         if (controller != null) {
             var keyboard_mapping = controller.get_keyboard_mapping (runner.game);
@@ -152,7 +152,7 @@ public class Highscore.PlayerHandler {
             }
         }
 
-        var global_controller = controls.global_controller;
+        var global_controller = controller_set.global_controller;
 
         if (global_controller != null) {
             var keyboard_mapping = global_controller.get_keyboard_mapping (runner.game);

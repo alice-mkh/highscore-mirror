@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Sg1000.Controls : PlatformControls {
+public class Highscore.Sg1000.ControllerSet : PlatformControllerSet {
     construct {
         platform = SG1000;
         n_players = Hs.SG1000_MAX_PLAYERS;

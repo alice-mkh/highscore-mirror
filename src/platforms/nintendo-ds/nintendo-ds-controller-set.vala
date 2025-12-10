@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NintendoDs.Controls : PlatformControls {
+public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
     construct {
         platform = NINTENDO_DS;
 

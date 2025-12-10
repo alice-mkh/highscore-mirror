@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SuperNes.Controls : PlatformControls {
+public class Highscore.SuperNes.ControllerSet : PlatformControllerSet {
     construct {
         platform = SUPER_NES;
         n_players = Hs.SUPER_NES_MAX_PLAYERS;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Atari7800.Controls : PlatformControls {
+public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
     construct {
         platform = ATARI_7800;
         n_players = Hs.ATARI_7800_MAX_PLAYERS;

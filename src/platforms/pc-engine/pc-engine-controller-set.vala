@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PcEngine.Controls : PlatformControls {
+public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
     construct {
         platform = PC_ENGINE;
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;

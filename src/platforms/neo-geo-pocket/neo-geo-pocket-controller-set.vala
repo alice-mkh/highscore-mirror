@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NeoGeoPocket.Controls : PlatformControls {
+public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
     construct {
         platform = NEO_GEO_POCKET;
         var controller = new PlatformController ("neo-geo-pocket", _("Neo Geo Pocket"));

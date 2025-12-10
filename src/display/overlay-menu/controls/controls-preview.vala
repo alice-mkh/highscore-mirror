@@ -71,8 +71,8 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
     private void update_subtitle () {
         string? virtual_name = null;
 
-        var controls = runner.platform.create_controls ();
-        var controller = controls.get_controller (controller_type);
+        var controller_set = runner.platform.create_controller_set ();
+        var controller = controller_set.get_controller (controller_type);
 
         if (controller != null)
             virtual_name = controller.name;

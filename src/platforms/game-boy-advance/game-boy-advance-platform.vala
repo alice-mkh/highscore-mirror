@@ -27,8 +27,8 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         return { "gba", "agb" };
     }
 
-    public override PlatformControls create_controls () {
-        return new Controls ();
+    public override PlatformControllerSet create_controller_set () {
+        return new ControllerSet ();
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {

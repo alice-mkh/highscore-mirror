@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.AtariLynx.Controls : PlatformControls {
+public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
     construct {
         platform = ATARI_LYNX;
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameBoyAdvance.Controls : PlatformControls {
+public class Highscore.GameBoyAdvance.ControllerSet : PlatformControllerSet {
     construct {
         platform = GAME_BOY_ADVANCE;
 

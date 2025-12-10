@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nintendo64.Controls : PlatformControls {
+public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
     construct {
         platform = NINTENDO_64;
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.MasterSystem.Controls : PlatformControls {
+public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
     construct {
         platform = MASTER_SYSTEM;
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameGear.Controls : PlatformControls {
+public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
     construct {
         platform = GAME_GEAR;
 

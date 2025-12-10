@@ -445,7 +445,7 @@ matching directory in `src/platforms`, add overrides for your platform there.
 
 The possible overrides:
 
-- `PlatformControls` - describes available controllers
+- `PlatformControllerSet` - describes available controllers
 - `GameParser` - runs when adding games to the library or opening them from a file.
   Parser decides what file is or isn't a game, how to combine multi-file games,
   and parses ROM metadata when available
@@ -548,4 +548,3 @@ encourage contributors to avoid them in favor of using
 [chats and forums](https://welcome.gnome.org). Since AI generated information is
 frequently misleading or false, we cannot supply support on anything referencing
 AI output.
-

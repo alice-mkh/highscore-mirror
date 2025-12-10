@@ -23,7 +23,7 @@ public abstract class Highscore.Platform : Object {
 
     public abstract string[] get_extensions ();
 
-    public abstract PlatformControls create_controls ();
+    public abstract PlatformControllerSet create_controller_set ();
 
     public virtual FirmwareList? create_firmware_list () {
         return null;

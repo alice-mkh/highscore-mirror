@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Atari2600.Controls : PlatformControls {
+public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
     construct {

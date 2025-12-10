@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nes.Controls : PlatformControls {
+public class Highscore.Nes.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
     construct {

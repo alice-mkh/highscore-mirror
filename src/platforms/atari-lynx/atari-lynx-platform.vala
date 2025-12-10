@@ -18,8 +18,8 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
         return { "lnx" };
     }
 
-    public override PlatformControls create_controls () {
-        return new Controls ();
+    public override PlatformControllerSet create_controller_set () {
+        return new ControllerSet ();
     }
 
     public override GameMetadata? create_metadata () {

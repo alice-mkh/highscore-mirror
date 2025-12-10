@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.WonderSwan.Controls : PlatformControls {
+public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
     construct {
         platform = WONDERSWAN;
 

@@ -27,8 +27,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         return { "gb", "sgb" };
     }
 
-    public override PlatformControls create_controls () {
-        return new Controls ();
+    public override PlatformControllerSet create_controller_set () {
+        return new ControllerSet ();
     }
 
     public override GameMetadata? create_metadata () {

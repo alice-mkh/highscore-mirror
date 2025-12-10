@@ -1076,12 +1076,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var controls = runner.platform.create_controls ();
+        var controller_set = runner.platform.create_controller_set ();
         var controller_type = runner.get_controller_type (0);
-        var controller = controls.get_controller (controller_type);
+        var controller = controller_set.get_controller (controller_type);
 
         if (last_controller_type != null) {
-            var last_controller = controls.get_controller (last_controller_type);
+            var last_controller = controller_set.get_controller (last_controller_type);
 
             if (last_controller != null) {
                 if (controller == last_controller)

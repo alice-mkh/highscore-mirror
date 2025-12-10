@@ -22,7 +22,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     public Game? game { get; set; }
     public Gamepad gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
-    public PlatformControls controls { get; set; }
+    public PlatformControllerSet controller_set { get; set; }
     public string controller_type { get; set; }
 
     public ControlsPreviewGamepadSectionType section_type { get; set; }
@@ -68,7 +68,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         notify["gamepad"].connect (rebuild_ui);
         notify["gamepad-type"].connect (rebuild_ui);
-        notify["controls"].connect (rebuild_ui);
+        notify["controller-set"].connect (rebuild_ui);
         notify["controller-type"].connect (rebuild_ui);
 
         notify["section-type"].connect (rebuild_ui);
@@ -220,7 +220,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     }
 
     public void rebuild_ui () {
-        if (gamepad == null || controls == null)
+        if (gamepad == null || controller_set == null)
             return;
 
         foreach (var control in control_widgets)
@@ -228,9 +228,9 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         control_widgets = {};
 
-        global_controller = controls.global_controller;
+        global_controller = controller_set.global_controller;
         if (controller_type != null)
-            controller = controls.get_controller (controller_type);
+            controller = controller_set.get_controller (controller_type);
 
         if (global_controller != null)
             global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
@@ -748,7 +748,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     [GtkChild]
     private unowned ControlsPreviewGamepadSection pointer_section;
 
-    private PlatformControls controls;
+    private PlatformControllerSet controller_set;
     private ControlsPreviewGamepadSection[] sections;
 
     private class LayerData {
@@ -796,9 +796,9 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             "gamepad-type", diagram, "gamepad-type", SYNC_CREATE
         );
 
-        controls = platform.create_controls ();
+        controller_set = platform.create_controller_set ();
 
-        controller_type = controls.default_controller;
+        controller_type = controller_set.default_controller;
 
         foreach (var section in sections) {
             section.game = game;
@@ -856,10 +856,10 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     private void update_layers () {
         layers = {};
 
-        var global_controller = controls.global_controller;
+        var global_controller = controller_set.global_controller;
         PlatformController controller = null;
         if (controller_type != null)
-            controller = controls.get_controller (controller_type);
+            controller = controller_set.get_controller (controller_type);
 
         PlatformGamepadMapping? mapping, global_mapping;
 
@@ -924,7 +924,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         update_dimming ();
 
         foreach (var section in sections) {
-            section.controls = controls;
+            section.controller_set = controller_set;
             section.controller_type = controller_type;
         }
     }
@@ -1003,13 +1003,13 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     }
 
     private void update_dimming () {
-        if (gamepad == null || controls == null)
+        if (gamepad == null || controller_set == null)
             return;
 
-        var global_controller = controls.global_controller;
+        var global_controller = controller_set.global_controller;
         PlatformController controller = null;
         if (controller_type != null)
-            controller = controls.get_controller (controller_type);
+            controller = controller_set.get_controller (controller_type);
 
         PlatformGamepadMapping? mapping, global_mapping;
 

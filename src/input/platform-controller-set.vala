@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlatformControls : Object {
+public class Highscore.PlatformControllerSet : Object {
     public Hs.Platform platform { get; protected set; }
     public uint n_players { get; protected set; default = 1; }
 
