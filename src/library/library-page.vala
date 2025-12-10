@@ -248,41 +248,27 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 return;
             }
 
-            uint selected = selection.selected;
+            var focus_dir = dir.get_focus_direction ();
 
-            if (selected == Gtk.INVALID_LIST_POSITION) {
-                grid_view.scroll_to (0, SELECT, null);
+            if (!grid_view.child_focus (focus_dir)) {
+                get_display ().beep ();
                 return;
             }
 
-            int columns = get_columns ();
-            int delta = 0;
+            var list_item = grid_view.get_focus_child ();
+            if (list_item == null)
+                return;
 
-            switch (dir) {
-                case UP:
-                    if (selected >= columns)
-                        delta = -columns;
-                    break;
-                case DOWN:
-                    if (selected + columns < selection.n_items)
-                        delta = columns;
-                    break;
-                case LEFT:
-                    if (selected > 0)
-                        delta = -1;
-                    break;
-                case RIGHT:
-                    if (selected < selection.n_items - 1)
-                        delta = 1;
-                    break;
-                default:
-                    assert_not_reached ();
-            }
+            var child = list_item.get_first_child ();
+            assert (child != null);
 
-            if (delta == 0)
-                get_display ().beep ();
-            else
-                grid_view.scroll_to (selected + delta, SELECT, null);
+            // Let's keep this a bit generic in case we use a listview/gridview
+            // elsewhere, will just have to remember to have a :position property
+            // on all of them
+            uint position;
+            child.get ("position", out position, null);
+
+            grid_view.scroll_to (position, SELECT, null);
         });
 
         controller.select.connect (() => {
@@ -796,19 +782,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             content_stack.visible_child_name = "empty";
 
         update_gamepad_hints ();
-    }
-
-    private int get_columns () {
-        var first_child = grid_view.get_first_child ();
-        if (first_child == null)
-            return 0;
-
-        int total_width = grid_view.get_width ();
-        int item_width = first_child.get_width ();
-
-        return (total_width / item_width).clamp (
-            (int) grid_view.min_columns, (int) grid_view.max_columns
-        );
     }
 
     private void update_gamepad_hints () {
