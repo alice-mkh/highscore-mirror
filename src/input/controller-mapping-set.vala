@@ -63,7 +63,7 @@ public class Highscore.ControllerMappingSet : Object {
                     layout = GamepadLayout.from_string (qualifier);
 
                     if (loaded_defaults && layout != null) {
-                        throw new MappingError.INVALID_GAMEPAD (
+                        throw new BindingError.INVALID_GAMEPAD (
                             "User controls cannot define bindings for gamepad types"
                         );
                     }
@@ -89,7 +89,7 @@ public class Highscore.ControllerMappingSet : Object {
                 }
 
                 if (!loaded_defaults) {
-                    throw new MappingError.INVALID_GAMEPAD (
+                    throw new BindingError.INVALID_GAMEPAD (
                         "Default controls cannot have bindings for specific gamepads"
                     );
                 }
@@ -178,7 +178,7 @@ public class Highscore.ControllerMappingSet : Object {
                 } else if (trigger != null) {
                     bindings.add_layer_for_trigger (trigger, layer_name, layer);
                 } else {
-                    throw new MappingError.INVALID_CONTROL (
+                    throw new BindingError.INVALID_CONTROL (
                         "Invalid control: %s", key
                     );
                 }
@@ -196,7 +196,7 @@ public class Highscore.ControllerMappingSet : Object {
                 continue;
             }
 
-            throw new MappingError.INVALID_CONTROL (
+            throw new BindingError.INVALID_CONTROL (
                 "Invalid control: %s", key
             );
         }

@@ -129,7 +129,7 @@ public class Highscore.PlayerHandler {
             if (keyboard_bindings != null) {
                 try {
                     load_keyboard_bindings (controller, keyboard_bindings);
-                } catch (MappingError e) {
+                } catch (BindingError e) {
                     warning ("Failed to load keyboard bindings: %s", e.message);
                 }
             }
@@ -139,7 +139,7 @@ public class Highscore.PlayerHandler {
                 if (gamepad_bindings != null) {
                     try {
                         load_gamepad_bindings (controller, gamepad_bindings, layers[0]);
-                    } catch (MappingError e) {
+                    } catch (BindingError e) {
                         warning ("Failed to load gamepad bindings: %s", e.message);
                     }
                 }
@@ -147,7 +147,7 @@ public class Highscore.PlayerHandler {
 
             try {
                 load_pointer_controls (controller);
-            } catch (MappingError e) {
+            } catch (BindingError e) {
                 warning ("Failed to load pointer controls: %s", e.message);
             }
         }
@@ -159,7 +159,7 @@ public class Highscore.PlayerHandler {
             if (keyboard_bindings != null) {
                 try {
                     load_keyboard_bindings (global_controller, keyboard_bindings);
-                } catch (MappingError e) {
+                } catch (BindingError e) {
                     warning ("Failed to load keyboard bindings: %s", e.message);
                 }
             }
@@ -169,7 +169,7 @@ public class Highscore.PlayerHandler {
                 if (gamepad_bindings != null) {
                     try {
                         load_gamepad_bindings (global_controller, gamepad_bindings, layers[0]);
-                    } catch (MappingError e) {
+                    } catch (BindingError e) {
                         warning ("Failed to load gamepad bindings: %s", e.message);
                     }
                 }
@@ -177,7 +177,7 @@ public class Highscore.PlayerHandler {
 
             try {
                 load_pointer_controls (global_controller);
-            } catch (MappingError e) {
+            } catch (BindingError e) {
                 warning ("Failed to load pointer controls: %s", e.message);
             }
         }
@@ -187,7 +187,7 @@ public class Highscore.PlayerHandler {
             if (overlay_name != null) {
                 try {
                     load_touch_controls (controller, global_controller, overlay_name);
-                } catch (MappingError e) {
+                } catch (BindingError e) {
                     warning ("Failed to load touch overlay: %s", e.message);
                 }
             }
@@ -214,7 +214,7 @@ public class Highscore.PlayerHandler {
     private void load_keyboard_bindings (
         PlatformController controller,
         KeyboardBindings bindings
-    ) throws MappingError {
+    ) throws BindingError {
         if (!enable_keyboard)
             return;
 
@@ -224,7 +224,7 @@ public class Highscore.PlayerHandler {
             if (key.key in key_handlers) {
                 var control1 = key_handlers[key.key].get_id ();
                 var control2 = parts[0];
-                throw new MappingError.DUPLICATE_MAPPING (
+                throw new BindingError.DUPLICATE_BINDING (
                     "Key %s cannot be bound to both '%s' and '%s'",
                     key.key.get_name (), control1, control2
                 );
@@ -237,7 +237,7 @@ public class Highscore.PlayerHandler {
                 continue;
 
             if (control == null) {
-                throw new MappingError.INVALID_CONTROL (
+                throw new BindingError.INVALID_CONTROL (
                     "No such control: '%s'", key.control
                 );
             }
@@ -245,11 +245,11 @@ public class Highscore.PlayerHandler {
             var handler = ensure_handler (control);
             if (!handler.add_key (key.key, qualifier)) {
                 if (qualifier == null) {
-                    throw new MappingError.INVALID_QUALIFIER (
+                    throw new BindingError.INVALID_QUALIFIER (
                         "'%s' needs a qualifier", handler.get_id ()
                     );
                 } else {
-                    throw new MappingError.INVALID_QUALIFIER (
+                    throw new BindingError.INVALID_QUALIFIER (
                         "Qualifier '%s' is not valid for '%s'",
                         qualifier, handler.get_id ()
                     );
@@ -264,7 +264,7 @@ public class Highscore.PlayerHandler {
         PlatformController controller,
         GamepadBindings bindings,
         LayerData layer
-    ) throws MappingError {
+    ) throws BindingError {
         if (gamepad == null)
             return;
 
@@ -279,7 +279,7 @@ public class Highscore.PlayerHandler {
                 var stick_id = binding.stick.get_id ();
                 var control1 = layer.stick_data[binding.stick].to_string ();
                 var control2 = binding.control;
-                throw new MappingError.DUPLICATE_MAPPING (
+                throw new BindingError.DUPLICATE_BINDING (
                     "Stick '%s' cannot be bound to both '%s' and '%s'",
                     stick_id, control1, control2
                 );
@@ -289,7 +289,7 @@ public class Highscore.PlayerHandler {
 
             if (parts.length != 1 && parts.length != InputDirection.N_DIRECTIONS) {
                 var stick_id = binding.stick.get_id ();
-                throw new MappingError.INVALID_MAPPING (
+                throw new BindingError.INVALID_BINDING (
                     "Stick %s can only be bound to a single stick, single d-pad or %d buttons",
                     stick_id, InputDirection.N_DIRECTIONS
                 );
@@ -303,7 +303,7 @@ public class Highscore.PlayerHandler {
 
         foreach (var l in bindings.list_layers ()) {
             if (layer.index != 0) {
-                throw new MappingError.INVALID_LAYER (
+                throw new BindingError.INVALID_LAYER (
                     "Non-default layers cannot contain other layers"
                 );
             }
@@ -319,7 +319,7 @@ public class Highscore.PlayerHandler {
         LayerData layer,
         Gamepad.Button button,
         string dest
-    ) throws MappingError {
+    ) throws BindingError {
         var parts = dest.split (":", 2);
 
         var control = controller.get_control (parts[0]);
@@ -329,7 +329,7 @@ public class Highscore.PlayerHandler {
             return;
 
         if (control == null) {
-            throw new MappingError.INVALID_CONTROL (
+            throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
             );
         }
@@ -337,11 +337,11 @@ public class Highscore.PlayerHandler {
         var handler = ensure_handler (control);
         if (!handler.add_button (button, qualifier)) {
             if (qualifier == null) {
-                throw new MappingError.INVALID_QUALIFIER (
+                throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
                 );
             } else {
-                throw new MappingError.INVALID_QUALIFIER (
+                throw new BindingError.INVALID_QUALIFIER (
                     "Qualifier '%s' is not valid for '%s'",
                     qualifier, handler.get_id ()
                 );
@@ -352,7 +352,7 @@ public class Highscore.PlayerHandler {
             var button_id = button.get_id ();
             var control1 = layer.button_handlers[button].get_id ();
             var control2 = handler.get_id ();
-            throw new MappingError.DUPLICATE_MAPPING (
+            throw new BindingError.DUPLICATE_BINDING (
                 "Button '%s' cannot be bound to both '%s' and '%s'",
                 button_id, control1, control2
             );
@@ -366,7 +366,7 @@ public class Highscore.PlayerHandler {
         LayerData layer,
         Gamepad.Trigger trigger,
         string dest
-    ) throws MappingError {
+    ) throws BindingError {
         var parts = dest.split (":", 2);
 
         var control = controller.get_control (parts[0]);
@@ -376,7 +376,7 @@ public class Highscore.PlayerHandler {
             return;
 
         if (control == null) {
-            throw new MappingError.INVALID_CONTROL (
+            throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
             );
         }
@@ -384,11 +384,11 @@ public class Highscore.PlayerHandler {
         var handler = ensure_handler (control);
         if (!handler.add_trigger (trigger, qualifier)) {
             if (qualifier == null) {
-                throw new MappingError.INVALID_QUALIFIER (
+                throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
                 );
             } else {
-                throw new MappingError.INVALID_QUALIFIER (
+                throw new BindingError.INVALID_QUALIFIER (
                     "Qualifier '%s' is not valid for '%s'",
                     qualifier, handler.get_id ()
                 );
@@ -399,7 +399,7 @@ public class Highscore.PlayerHandler {
             var trigger_id = trigger.get_id ();
             var control1 = layer.trigger_handlers[trigger].get_id ();
             var control2 = handler.get_id ();
-            throw new MappingError.DUPLICATE_MAPPING (
+            throw new BindingError.DUPLICATE_BINDING (
                 "Trigger '%s' cannot be bound to both '%s' and '%s'",
                 trigger_id, control1, control2
             );
@@ -413,7 +413,7 @@ public class Highscore.PlayerHandler {
         LayerData layer,
         Gamepad.Stick stick,
         string dest
-    ) throws MappingError {
+    ) throws BindingError {
         var parts = dest.split (":", 2);
 
         var control = controller.get_control (parts[0]);
@@ -423,14 +423,14 @@ public class Highscore.PlayerHandler {
             return;
 
         if (control == null) {
-            throw new MappingError.INVALID_CONTROL (
+            throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
             );
         }
 
         if (control.get_control_type () == BUTTON) {
             var stick_id = stick.get_id ();
-            throw new MappingError.INVALID_MAPPING (
+            throw new BindingError.INVALID_BINDING (
                 "Stick %s cannot be bound to a single button", stick_id
             );
         }
@@ -438,11 +438,11 @@ public class Highscore.PlayerHandler {
         var handler = ensure_handler (control);
         if (!handler.add_stick (stick, null, qualifier)) {
             if (qualifier == null) {
-                throw new MappingError.INVALID_QUALIFIER (
+                throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
                 );
             } else {
-                throw new MappingError.INVALID_QUALIFIER (
+                throw new BindingError.INVALID_QUALIFIER (
                     "Qualifier '%s' is not valid for '%s'",
                     qualifier, handler.get_id ()
                 );
@@ -460,7 +460,7 @@ public class Highscore.PlayerHandler {
         LayerData layer,
         Gamepad.Stick stick,
         string[] dest
-    ) throws MappingError {
+    ) throws BindingError {
         assert (dest.length == InputDirection.N_DIRECTIONS);
 
         StickData data = new StickData ();
@@ -480,7 +480,7 @@ public class Highscore.PlayerHandler {
                 continue;
 
             if (control == null) {
-                throw new MappingError.INVALID_CONTROL (
+                throw new BindingError.INVALID_CONTROL (
                     "No such control: '%s'", parts[0]
                 );
             }
@@ -488,11 +488,11 @@ public class Highscore.PlayerHandler {
             var handler = ensure_handler (control);
             if (!handler.add_stick (stick, i, qualifier)) {
                 if (qualifier == null) {
-                    throw new MappingError.INVALID_QUALIFIER (
+                    throw new BindingError.INVALID_QUALIFIER (
                         "'%s' needs a qualifier", handler.get_id ()
                     );
                 } else {
-                    throw new MappingError.INVALID_QUALIFIER (
+                    throw new BindingError.INVALID_QUALIFIER (
                         "Qualifier '%s' is not valid for '%s'",
                         qualifier, handler.get_id ()
                     );
@@ -509,7 +509,7 @@ public class Highscore.PlayerHandler {
         PlatformController controller,
         PlatformController? global_controller,
         string touch_overlay_name
-    ) throws MappingError {
+    ) throws BindingError {
         if (!enable_touch)
             return;
 
@@ -536,7 +536,7 @@ public class Highscore.PlayerHandler {
                     var qualifier = parts.length > 1 ? parts[1] : null;
 
                     if (control == null) {
-                        throw new MappingError.INVALID_CONTROL (
+                        throw new BindingError.INVALID_CONTROL (
                             "No such control: '%s'", parts[0]
                         );
                     }
@@ -551,11 +551,11 @@ public class Highscore.PlayerHandler {
 
                     if (!handler.add_touch (element, type, qualifier)) {
                         if (qualifier == null) {
-                            throw new MappingError.INVALID_QUALIFIER (
+                            throw new BindingError.INVALID_QUALIFIER (
                                 "'%s' needs a qualifier", handler.get_id ()
                             );
                         } else {
-                            throw new MappingError.INVALID_QUALIFIER (
+                            throw new BindingError.INVALID_QUALIFIER (
                                 "Qualifier '%s' is not valid for '%s'",
                                 qualifier, handler.get_id ()
                             );
@@ -568,7 +568,7 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    private void load_pointer_controls (PlatformController controller) throws MappingError {
+    private void load_pointer_controls (PlatformController controller) throws BindingError {
         var screens = controller.list_screens ();
         foreach (var screen in screens) {
             var control = controller.get_for_screen (screen);
@@ -577,7 +577,7 @@ public class Highscore.PlayerHandler {
                 continue;
 
             if (screen in pointer_handlers) {
-                throw new MappingError.DUPLICATE_MAPPING (
+                throw new BindingError.DUPLICATE_BINDING (
                     "Multiple pointer controls on the screen %d: %s and %s",
                     screen, pointer_handlers[screen].get_id (), control.id
                 );

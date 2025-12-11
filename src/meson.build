@@ -73,6 +73,7 @@ highscore_sources = [
   'input/keyboard/keycap-display.vala',
   'input/keyboard/linux-keycodes.vala',
 
+  'input/binding-error.vala',
   'input/button-control.vala',
   'input/button-handler.vala',
   'input/control.vala',
@@ -85,7 +86,6 @@ highscore_sources = [
   'input/dpad-handler.vala',
   'input/feedbackd-rumble.vala',
   'input/input-handler.vala',
-  'input/mapping-error.vala',
   'input/platform-controller.vala',
   'input/platform-controller-set.vala',
   'input/player-handler.vala',
