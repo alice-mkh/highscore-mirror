@@ -66,12 +66,12 @@ highscore_sources = [
   'input/gamepad/gamepad-type-register.vala',
   'input/gamepad/platform-gamepad-mapping.vala',
 
+  'input/keyboard/keyboard-bindings.vala',
   'input/keyboard/keyboard-hint-bar.vala',
   'input/keyboard/keyboard-key.vala',
   'input/keyboard/keyboard-utils.vala',
   'input/keyboard/keycap-display.vala',
   'input/keyboard/linux-keycodes.vala',
-  'input/keyboard/platform-keyboard-mapping.vala',
 
   'input/button-control.vala',
   'input/button-handler.vala',

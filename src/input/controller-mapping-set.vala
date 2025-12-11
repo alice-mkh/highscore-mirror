@@ -8,7 +8,7 @@ public errordomain Highscore.ControllerMappingError {
 public class Highscore.ControllerMappingSet : Object {
     public string name { get; construct; }
 
-    private PlatformKeyboardMapping? keyboard_mapping;
+    private KeyboardBindings? keyboard_bindings;
     private PlatformGamepadMapping? default_gamepad_mappings[GamepadLayout.N_LAYOUTS];
     private HashTable<string, PlatformGamepadMapping>? gamepad_mappings;
 
@@ -51,7 +51,7 @@ public class Highscore.ControllerMappingSet : Object {
         keyfile.load_from_file (path, NONE);
 
         if (keyfile.has_group ("Keyboard"))
-            keyboard_mapping = parse_keyboard (keyfile, "Keyboard");
+            keyboard_bindings = parse_keyboard (keyfile, "Keyboard");
 
         foreach (var group in keyfile.get_groups ()) {
             if (group.has_prefix ("Gamepad")) {
@@ -106,17 +106,17 @@ public class Highscore.ControllerMappingSet : Object {
         }
     }
 
-    private PlatformKeyboardMapping parse_keyboard (KeyFile keyfile, string group) throws Error {
-        var mapping = new PlatformKeyboardMapping ();
+    private KeyboardBindings parse_keyboard (KeyFile keyfile, string group) throws Error {
+        var bindings = new KeyboardBindings ();
 
         foreach (var key in keyfile.get_keys (group)) {
             var control = keyfile.get_string (group, key);
             var keyboard_key = Keyboard.Key.parse (key);
 
-            mapping.map (keyboard_key, control.strip ());
+            bindings.bind (keyboard_key, control.strip ());
         }
 
-        return mapping;
+        return bindings;
     }
 
     private string get_builtin_layer_name (string layer_id) {
@@ -209,8 +209,8 @@ public class Highscore.ControllerMappingSet : Object {
         return mapping;
     }
 
-    public PlatformKeyboardMapping? get_keyboard_mapping () {
-        return keyboard_mapping;
+    public KeyboardBindings? get_keyboard_bindings () {
+        return keyboard_bindings;
     }
 
     public PlatformGamepadMapping? get_mapping_for_gamepad (Gamepad gamepad) {

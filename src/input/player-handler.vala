@@ -125,12 +125,12 @@ public class Highscore.PlayerHandler {
         var controller = controller_set.get_controller (controller_type);
 
         if (controller != null) {
-            var keyboard_mapping = controller.get_keyboard_mapping (runner.game);
-            if (keyboard_mapping != null) {
+            var keyboard_bindings = controller.get_keyboard_bindings (runner.game);
+            if (keyboard_bindings != null) {
                 try {
-                    load_keyboard_mapping (controller, keyboard_mapping);
+                    load_keyboard_bindings (controller, keyboard_bindings);
                 } catch (MappingError e) {
-                    warning ("Failed to load keyboard mapping: %s", e.message);
+                    warning ("Failed to load keyboard bindings: %s", e.message);
                 }
             }
 
@@ -155,12 +155,12 @@ public class Highscore.PlayerHandler {
         var global_controller = controller_set.global_controller;
 
         if (global_controller != null) {
-            var keyboard_mapping = global_controller.get_keyboard_mapping (runner.game);
-            if (keyboard_mapping != null) {
+            var keyboard_bindings = global_controller.get_keyboard_bindings (runner.game);
+            if (keyboard_bindings != null) {
                 try {
-                    load_keyboard_mapping (global_controller, keyboard_mapping);
+                    load_keyboard_bindings (global_controller, keyboard_bindings);
                 } catch (MappingError e) {
-                    warning ("Failed to load keyboard mapping: %s", e.message);
+                    warning ("Failed to load keyboard bindings: %s", e.message);
                 }
             }
 
@@ -211,14 +211,14 @@ public class Highscore.PlayerHandler {
         return control_handlers[control];
     }
 
-    private void load_keyboard_mapping (
+    private void load_keyboard_bindings (
         PlatformController controller,
-        PlatformKeyboardMapping mapping
+        KeyboardBindings bindings
     ) throws MappingError {
         if (!enable_keyboard)
             return;
 
-        foreach (var key in mapping.list_key_mappings ()) {
+        foreach (var key in bindings.list_key_bindings ()) {
             var parts = key.control.split (":", 2);
 
             if (key.key in key_handlers) {

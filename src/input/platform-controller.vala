@@ -130,9 +130,9 @@ public class Highscore.PlatformController : Object {
         return default_mapping;
     }
 
-    public PlatformKeyboardMapping get_keyboard_mapping (Game? game) {
+    public KeyboardBindings get_keyboard_bindings (Game? game) {
         var mapping_set = get_mapping_set (game);
 
-        return mapping_set.get_keyboard_mapping ();
+        return mapping_set.get_keyboard_bindings ();
     }
 }

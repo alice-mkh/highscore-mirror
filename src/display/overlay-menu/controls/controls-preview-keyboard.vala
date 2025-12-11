@@ -51,17 +51,17 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         if (controller_type != null)
             controller = controller_set.get_controller (controller_type);
 
-        PlatformKeyboardMapping? mapping, global_mapping;
+        KeyboardBindings? bindings, global_bindings;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_keyboard_mapping (game);
+            global_bindings = global_controller.get_keyboard_bindings (game);
         else
-            global_mapping = null;
+            global_bindings = null;
 
         if (controller != null)
-            mapping = controller.get_keyboard_mapping (game);
+            bindings = controller.get_keyboard_bindings (game);
         else
-            mapping = null;
+            bindings = null;
 
         foreach (var section_widget in sections.get_values ())
             controls_box.remove (section_widget);
@@ -69,9 +69,9 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         sections.remove_all ();
 
         if (controller != null)
-            add_controls (controller, mapping);
+            add_controls (controller, bindings);
         if (global_controller != null)
-            add_controls (global_controller, global_mapping);
+            add_controls (global_controller, global_bindings);
 
         if (controller != null)
             add_pointer_controls (controller);
@@ -94,7 +94,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         }
     }
 
-    private void add_controls (PlatformController controller, PlatformKeyboardMapping? mapping) {
+    private void add_controls (PlatformController controller, KeyboardBindings? bindings) {
         foreach (var section in controller.list_sections ()) {
             if (runner != null) {
                 bool has_controls = false;
@@ -118,12 +118,12 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
 
             controls_box.append (box);
 
-            if (mapping == null)
+            if (bindings == null)
                 continue;
 
             foreach (var control in section.list_controls ()) {
                 if (control.get_control_type () != POINTER)
-                    add_control (control, mapping);
+                    add_control (control, bindings);
             }
         }
     }
@@ -139,36 +139,36 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         }
     }
 
-    private void add_control (Control control, PlatformKeyboardMapping? mapping) {
+    private void add_control (Control control, KeyboardBindings? bindings) {
         if (runner != null && !runner.get_control_enabled (player, control.id))
             return;
 
         switch (control.get_control_type ()) {
             case BUTTON:
             case TRIGGER:
-                add_control_with_qualifier (control, null, mapping);
+                add_control_with_qualifier (control, null, bindings);
                 break;
             case DPAD:
             case STICK:
-                add_control_with_qualifier (control, "up",    mapping);
-                add_control_with_qualifier (control, "left",  mapping);
-                add_control_with_qualifier (control, "right", mapping);
-                add_control_with_qualifier (control, "down",  mapping);
+                add_control_with_qualifier (control, "up",    bindings);
+                add_control_with_qualifier (control, "left",  bindings);
+                add_control_with_qualifier (control, "right", bindings);
+                add_control_with_qualifier (control, "down",  bindings);
                 break;
             case POINTER:
                 add_pointer_control (control);
                 break;
             case ROTARY:
-                add_control_with_qualifier (control, "left",  mapping);
-                add_control_with_qualifier (control, "right", mapping);
+                add_control_with_qualifier (control, "left",  bindings);
+                add_control_with_qualifier (control, "right", bindings);
                 break;
             default:
                 assert_not_reached ();
         }
     }
 
-    private void add_control_with_qualifier (Control control, string? qualifier, PlatformKeyboardMapping mapping) {
-        var keys = mapping.get_keys_for_control (control.id, qualifier);
+    private void add_control_with_qualifier (Control control, string? qualifier, KeyboardBindings bindings) {
+        var keys = bindings.get_keys_for_control (control.id, qualifier);
         if (keys.length == 0)
             return;
 
@@ -197,9 +197,9 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
 
         box.append (keycaps_box);
 
-        var mapping_label = new IconLabel (control_name);
-        mapping_label.add_css_class ("numeric");
-        box.append (mapping_label);
+        var binding_label = new IconLabel (control_name);
+        binding_label.add_css_class ("numeric");
+        box.append (binding_label);
 
         var section_box = sections[control.section.id];
         assert (section_box != null);

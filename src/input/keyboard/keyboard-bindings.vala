@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlatformKeyboardMapping : Object {
-    public struct Key {
+public class Highscore.KeyboardBindings : Object {
+    public struct KeyBinding {
         Keyboard.Key key;
         string control;
     }
 
-    private Key[] keys;
+    private KeyBinding[] keys;
     private HashTable<string, GenericSet<Keyboard.Key>?> control_to_keys;
 
     construct {
@@ -14,10 +14,10 @@ public class Highscore.PlatformKeyboardMapping : Object {
         control_to_keys = new HashTable<string, GenericSet<Keyboard.Key>?> (str_hash, str_equal);
     }
 
-    public void map (Keyboard.Key key, string control) {
-        Key mapping = { key, control };
+    public void bind (Keyboard.Key key, string control) {
+        KeyBinding binding = { key, control };
 
-        keys += mapping;
+        keys += binding;
 
         if (!(control in control_to_keys))
             control_to_keys[control] = new GenericSet<Keyboard.Key> (direct_hash, direct_equal);
@@ -25,7 +25,7 @@ public class Highscore.PlatformKeyboardMapping : Object {
         control_to_keys[control].add (key);
     }
 
-    public Key[] list_key_mappings () {
+    public KeyBinding[] list_key_bindings () {
         return keys;
     }
 
