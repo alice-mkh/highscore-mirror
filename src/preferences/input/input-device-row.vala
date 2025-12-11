@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PreferencesControllerRow : Adw.ActionRow {
+public class Highscore.InputDeviceRow : Adw.ActionRow {
     private const int N_BUILTIN = 4;
 
     public uint player { get; construct; }
@@ -16,7 +16,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
     private Gtk.ListBoxRow keyboard_row;
     private Gtk.ListBoxRow touchscreen_row;
 
-    public PreferencesControllerRow (uint player) {
+    public InputDeviceRow (uint player) {
         Object (player: player);
     }
 
@@ -104,7 +104,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         update_checkmarks ();
     }
 
-    ~PreferencesControllerRow () {
+    ~InputDeviceRow () {
         var gamepad_manager = GamepadManager.get_instance ();
         uint n = gamepad_manager.gamepads.n_items;
         for (uint i = 0; i < n; i++) {

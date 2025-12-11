@@ -317,7 +317,7 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
-  'preferences/input/preferences-controller-row.vala',
+  'preferences/input/input-device-row.vala',
   'preferences/input/preferences-gamepad-page.vala',
   'preferences/input/preferences-input-page.vala',
 

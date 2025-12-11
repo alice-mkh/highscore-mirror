@@ -138,7 +138,7 @@ src/platforms/wonderswan/wonderswan-controller-set.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/wonderswan/wonderswan-platform.vala
 src/platforms/wonderswan-color/wonderswan-color-platform.vala
-src/preferences/input/preferences-controller-row.vala
+src/preferences/input/input-device-row.vala
 src/preferences/input/preferences-input-page.blp
 src/preferences/input/preferences-input-page.vala
 src/preferences/input/preferences-gamepad-page.blp
