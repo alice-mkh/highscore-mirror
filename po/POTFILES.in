@@ -46,7 +46,6 @@ src/input/gamepad/gamepad-map-trigger-popover.vala
 src/input/gamepad/gamepad-preferences-view.blp
 src/input/gamepad/gamepad-type-page.blp
 src/input/keyboard/keyboard-utils.vala
-src/input/rotary-direction.vala
 src/library/game-loader.vala
 src/library/library.vala
 src/library/library-grid-item.blp
@@ -164,6 +163,7 @@ src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.blp
 src/snapshot/snapshot-row.vala
 src/utils/input-direction.vala
+src/utils/rotary-direction.vala
 src/video-filter/deinterlacing-mode.vala
 src/video-filter/tv-signal.vala
 src/video-filter/video-filter-model.vala

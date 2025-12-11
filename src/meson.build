@@ -98,7 +98,6 @@ highscore_sources = [
   'input/platform-controller.vala',
   'input/platform-controller-set.vala',
   'input/player-handler.vala',
-  'input/rotary-direction.vala',
   'input/touch-detector.vala',
 
   'library/cover-loader.vala',
@@ -403,6 +402,7 @@ highscore_sources = [
   'utils/license-utils.vala',
   'utils/placeholder-model.vala',
   'utils/resource-utils.vala',
+  'utils/rotary-direction.vala',
   'utils/widget-utils.vala',
 
   'video-filter/deinterlacing-mode.vala',
