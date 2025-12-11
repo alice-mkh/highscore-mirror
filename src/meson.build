@@ -97,7 +97,7 @@ highscore_sources = [
   'input/input-handler.vala',
   'input/platform-controller.vala',
   'input/platform-controller-set.vala',
-  'input/player-handler.vala',
+  'input/player-input-handler.vala',
   'input/touch-detector.vala',
 
   'library/cover-loader.vala',

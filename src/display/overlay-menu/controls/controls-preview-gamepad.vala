@@ -885,7 +885,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
 
                 if (l.trigger != null) {
                     double pressure = gamepad.get_trigger_pressure (l.trigger);
-                    layer_data.active |= pressure > PlayerHandler.TRIGGER_THRESHOLD;
+                    layer_data.active |= pressure > PlayerInputHandler.TRIGGER_THRESHOLD;
                 }
 
                 if (layer_data.active)
@@ -905,7 +905,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
 
                 if (l.trigger != null) {
                     double pressure = gamepad.get_trigger_pressure (l.trigger);
-                    layer_data.active |= pressure > PlayerHandler.TRIGGER_THRESHOLD;
+                    layer_data.active |= pressure > PlayerInputHandler.TRIGGER_THRESHOLD;
                 }
 
                 if (layer_data.active)
@@ -1265,7 +1265,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             return;
 
         var pressure = gamepad.get_trigger_pressure (trigger);
-        bool active = pressure > PlayerHandler.TRIGGER_THRESHOLD;
+        bool active = pressure > PlayerInputHandler.TRIGGER_THRESHOLD;
 
         if (active == layer.active)
             return;

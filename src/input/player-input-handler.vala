@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlayerHandler {
+public class Highscore.PlayerInputHandler {
     public const double TRIGGER_THRESHOLD = 0.8;
 
     private unowned InputHandler input_handler;
@@ -78,7 +78,7 @@ public class Highscore.PlayerHandler {
     private LayerData[] layers;
     private int active_screen;
 
-    public PlayerHandler (
+    public PlayerInputHandler (
         InputHandler input_handler,
         PlatformControllerSet controller_set,
         string controller_type,

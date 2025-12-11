@@ -20,7 +20,7 @@ public class Highscore.InputHandler : Object {
     private bool running;
 
     private class PlayerData {
-        public PlayerHandler? handler;
+        public PlayerInputHandler? handler;
         public string? controller_type;
         public string? frozen_type;
         public bool rumble_enabled;
@@ -33,11 +33,11 @@ public class Highscore.InputHandler : Object {
 
     private PlayerData player_data[ControllerManager.N_PLAYERS];
 
-    private HashTable<Gamepad, PlayerHandler> gamepad_handlers;
+    private HashTable<Gamepad, PlayerInputHandler> gamepad_handlers;
     private int keyboard_player;
     private int pointer_player;
 
-    private PlayerHandler[] needs_rumble_indicator;
+    private PlayerInputHandler[] needs_rumble_indicator;
 
     private int freeze_controllers;
 
@@ -45,7 +45,7 @@ public class Highscore.InputHandler : Object {
         Object (runner: runner);
 
         pressed_keys = new Gee.HashSet<Keyboard.Key> ();
-        gamepad_handlers = new HashTable<Gamepad, PlayerHandler> (
+        gamepad_handlers = new HashTable<Gamepad, PlayerInputHandler> (
             Gamepad.hash, Gamepad.equal
         );
         keyboard_player = -1;
@@ -157,7 +157,7 @@ public class Highscore.InputHandler : Object {
         if (type == null) {
             handler = null;
         } else {
-            handler = new PlayerHandler (
+            handler = new PlayerInputHandler (
                 this, controller_set, type, player, keyboard, pointer, touch, gamepad
             );
 
