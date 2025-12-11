@@ -12,28 +12,28 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         get { return paks[0]; }
         set {
             paks[0] = value;
-            controller_changed_cb (0);
+            update_controller (0);
         }
     }
     public Hs.Nintendo64Pak pak2 {
         get { return paks[1]; }
         set {
             paks[1] = value;
-            controller_changed_cb (1);
+            update_controller (1);
         }
     }
     public Hs.Nintendo64Pak pak3 {
         get { return paks[2]; }
         set {
             paks[2] = value;
-            controller_changed_cb (2);
+            update_controller (2);
         }
     }
     public Hs.Nintendo64Pak pak4 {
         get { return paks[3]; }
         set {
             paks[3] = value;
-            controller_changed_cb (3);
+            update_controller (3);
         }
     }
 
@@ -45,9 +45,9 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     construct {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.connect (controller_changed_cb);
+        manager.device_changed.connect (update_controller);
 
         settings = runner.game.platform.get_settings ();
         game_settings = new GameSettings (runner.game).get_platform (NINTENDO_64);
@@ -78,22 +78,22 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     ~RunnerDelegate () {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.disconnect (controller_changed_cb);
+        manager.device_changed.disconnect (update_controller);
 
         if (performance_toast != null)
             performance_toast.dismiss ();
     }
 
-    private void controller_changed_cb (uint player) {
+    private void update_controller (uint player) {
         if (player >= n_players || !runner.running)
             return;
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
         var proxy = runner.get_platform_proxy (NINTENDO_64) as Proxy;
 
-        var type = manager.get_controller_type (player);
+        var type = manager.get_device_type (player);
 
         if (type == NONE) {
             proxy.set_controller.begin (player, false, NONE);
@@ -115,14 +115,14 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void after_load () throws Error {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
         var proxy = runner.get_platform_proxy (NINTENDO_64) as Proxy;
 
         for (uint p = 0; p < Hs.NINTENDO_64_MAX_PLAYERS; p++) {
-            ControllerManager.ControllerType type;
+            InputDeviceManager.DeviceType type;
 
             if (p < n_players)
-                type = manager.get_controller_type (p);
+                type = manager.get_device_type (p);
             else
                 type = NONE;
 

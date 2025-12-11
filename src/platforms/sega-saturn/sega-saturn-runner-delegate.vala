@@ -11,9 +11,9 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     construct {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.connect (controller_changed_cb);
+        manager.device_changed.connect (device_changed_cb);
 
         settings = new GameSettings (runner.game).get_platform (SEGA_SATURN);
 
@@ -25,9 +25,9 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     ~RunnerDelegate () {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.disconnect (controller_changed_cb);
+        manager.device_changed.disconnect (device_changed_cb);
     }
 
     public override async void after_load () throws Error {
@@ -53,7 +53,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
         bool supports_3d_pad = metadata.supports_3d_control_pad ();
 
         if (supports_3d_pad) {
-            var manager = ControllerManager.get_instance ();
+            var manager = InputDeviceManager.get_instance ();
 
             yield proxy.set_controller (player, @3D_CONTROL_PAD);
 
@@ -94,7 +94,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
             yield update_controller_for_player (player);
     }
 
-    private void controller_changed_cb (uint player) {
+    private void device_changed_cb (uint player) {
         update_controller_for_player.begin (player);
     }
 

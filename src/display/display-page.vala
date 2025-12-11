@@ -1067,11 +1067,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void show_controller_notification () {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
         if (manager.touch_enabled) {
             for (uint i = 0; i < runner.get_n_players (); i++) {
-                if (manager.get_controller_type (i) == TOUCHSCREEN)
+                if (manager.get_device_type (i) == TOUCHSCREEN)
                     return;
             }
         }

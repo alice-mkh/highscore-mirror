@@ -85,7 +85,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
         gamepads_group.visible = gamepads.n_items > 0;
         no_gamepads_group.visible = gamepads.n_items == 0;
 
-        for (uint i = 0; i < ControllerManager.N_PLAYERS; i++)
+        for (uint i = 0; i < InputDeviceManager.N_PLAYERS; i++)
             controllers_group.add (new PreferencesControllerRow (i));
     }
 

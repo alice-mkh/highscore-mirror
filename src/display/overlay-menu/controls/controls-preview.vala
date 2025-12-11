@@ -191,21 +191,21 @@ public class Highscore.ControlsPreview : Adw.Bin {
             previews += preview;
         }
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
         for (uint i = 0; i < n_players; i++)
             set_page_for_player (i);
 
         sync_actions ();
 
-        manager.controller_changed.connect (controller_changed_cb);
+        manager.device_changed.connect (device_changed_cb);
         runner.controller_type_changed.connect (controller_type_changed_cb);
     }
 
     ~ControlsPreview () {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.disconnect (controller_changed_cb);
+        manager.device_changed.disconnect (device_changed_cb);
 
         if (runner != null)
             runner.controller_type_changed.disconnect (controller_type_changed_cb);
@@ -247,7 +247,7 @@ public class Highscore.ControlsPreview : Adw.Bin {
         stack.visible_child = previews[current_player + 1];
     }
 
-    private void controller_changed_cb (uint player) {
+    private void device_changed_cb (uint player) {
         if (player >= n_players)
             return;
 
@@ -267,11 +267,11 @@ public class Highscore.ControlsPreview : Adw.Bin {
     private void set_page_for_player (uint player) {
         assert (player < n_players);
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
         var preview = previews[player];
 
-        switch (manager.get_controller_type (player)) {
+        switch (manager.get_device_type (player)) {
             case GAMEPAD:
                 var gamepad = manager.get_gamepad (player);
                 preview.show_gamepad (gamepad);

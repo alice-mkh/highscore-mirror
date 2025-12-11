@@ -1,20 +1,20 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ControllerManager : Object {
+public class Highscore.InputDeviceManager : Object {
     public const uint N_PLAYERS = 5;
 
-    public signal void controller_changed (uint player);
+    public signal void device_changed (uint player);
 
-    public enum ControllerType {
+    public enum DeviceType {
         NONE,
         KEYBOARD,
         TOUCHSCREEN,
         GAMEPAD,
     }
 
-    private struct ControllerData {
+    private struct DeviceData {
         bool automatic;
-        ControllerType? type;
+        DeviceType? type;
         Gamepad? gamepad;
 
         public string to_string () {
@@ -61,16 +61,16 @@ public class Highscore.ControllerManager : Object {
         }
     }
 
-    private static ControllerManager instance;
+    private static InputDeviceManager instance;
 
     private Settings settings;
-    private ControllerData controller_data[N_PLAYERS];
+    private DeviceData device_data[N_PLAYERS];
 
     public bool touch_enabled { get; set; }
 
-    public static ControllerManager get_instance () {
+    public static InputDeviceManager get_instance () {
         if (instance == null)
-            instance = new ControllerManager ();
+            instance = new InputDeviceManager ();
 
         return instance;
     }
@@ -81,21 +81,21 @@ public class Highscore.ControllerManager : Object {
         settings.bind ("touch-controls", this, "touch-enabled", GET);
 
         var gamepad_manager = GamepadManager.get_instance ();
-        var controllers = settings.get_strv ("controllers");
+        var devices = settings.get_strv ("controllers");
 
         for (int i = 0; i < N_PLAYERS; i++) {
-            ControllerData data = {};
+            DeviceData data = {};
 
-            if (i >= controllers.length || controllers[i] == "auto") {
+            if (i >= devices.length || devices[i] == "auto") {
                 data.automatic = true;
-            } else if (controllers[i] == "none") {
+            } else if (devices[i] == "none") {
                 data.type = NONE;
-            } else if (controllers[i] == "keyboard") {
+            } else if (devices[i] == "keyboard") {
                 data.type = KEYBOARD;
-            } else if (controllers[i] == "touchscreen") {
+            } else if (devices[i] == "touchscreen") {
                 data.type = TOUCHSCREEN;
             } else {
-                var gamepad = gamepad_manager.find_gamepad (controllers[i]);
+                var gamepad = gamepad_manager.find_gamepad (devices[i]);
 
                 if (gamepad == null) {
                     data.automatic = true;
@@ -105,7 +105,7 @@ public class Highscore.ControllerManager : Object {
                 }
             }
 
-            controller_data[i] = data;
+            device_data[i] = data;
         }
 
         update_touch_cb ();
@@ -123,7 +123,7 @@ public class Highscore.ControllerManager : Object {
         gamepad_manager.gamepad_forgotten.connect (disconnect_from_gamepad);
     }
 
-    ~ControllerManager () {
+    ~InputDeviceManager () {
         var gamepad_manager = GamepadManager.get_instance ();
 
         gamepad_manager.gamepad_added.disconnect (connect_to_gamepad);
@@ -131,22 +131,22 @@ public class Highscore.ControllerManager : Object {
     }
 
     public bool get_automatic (uint player) {
-        return controller_data[player].automatic;
+        return device_data[player].automatic;
     }
 
-    public ControllerType get_controller_type (uint player) {
-        return controller_data[player].type;
+    public DeviceType get_device_type (uint player) {
+        return device_data[player].type;
     }
 
     public Gamepad? get_gamepad (uint player) {
-        return controller_data[player].gamepad;
+        return device_data[player].gamepad;
     }
 
     public string get_display_string (uint player) {
-        return controller_data[player].to_display_string ();
+        return device_data[player].to_display_string ();
     }
 
-    public void set_controller (uint player, bool automatic, ControllerType? type, Gamepad? gamepad) {
+    public void set_device (uint player, bool automatic, DeviceType? type, Gamepad? gamepad) {
         assert (player < N_PLAYERS);
 
         if (automatic) {
@@ -164,53 +164,53 @@ public class Highscore.ControllerManager : Object {
                 if (p == player)
                     continue;
 
-                if (get_controller_type (p) != type)
+                if (get_device_type (p) != type)
                     continue;
 
                 if (get_automatic (p) != automatic)
                     continue;
 
                 if (type != GAMEPAD || gamepad == get_gamepad (p)) {
-                    controller_data[p] = controller_data[player];
-                    controller_changed (p);
+                    device_data[p] = device_data[player];
+                    device_changed (p);
                     break;
                 }
             }
         }
 
-        controller_data[player] = { automatic, type, gamepad };
+        device_data[player] = { automatic, type, gamepad };
 
-        save_controllers ();
-        refresh_auto_controllers ();
+        save_settings ();
+        refresh_auto ();
 
-        controller_changed (player);
+        device_changed (player);
     }
 
-    private void save_controllers () {
-        string[] controllers = {};
+    private void save_settings () {
+        string[] devices = {};
 
-        foreach (var data in controller_data)
-            controllers += data.to_string ();
+        foreach (var data in device_data)
+            devices += data.to_string ();
 
-        settings.set_strv ("controllers", controllers);
+        settings.set_strv ("controllers", devices);
     }
 
     public void connect_to_gamepad (Gamepad gamepad) {
-        gamepad.notify["connected"].connect (refresh_auto_controllers);
-        gamepad.notify["enabled"].connect (update_controller_enabled);
+        gamepad.notify["connected"].connect (refresh_auto);
+        gamepad.notify["enabled"].connect (update_enabled);
     }
 
     public void disconnect_from_gamepad (Gamepad gamepad, uint index) {
-        gamepad.notify["connected"].disconnect (refresh_auto_controllers);
-        gamepad.notify["enabled"].disconnect (update_controller_enabled);
+        gamepad.notify["connected"].disconnect (refresh_auto);
+        gamepad.notify["enabled"].disconnect (update_enabled);
 
         for (uint p = 0; p < N_PLAYERS; p++) {
             if (get_gamepad (p) == gamepad)
-                set_controller (p, true, null, null);
+                set_device (p, true, null, null);
         }
     }
 
-    private void refresh_auto_controllers () {
+    private void refresh_auto () {
         var gamepad_manager = GamepadManager.get_instance ();
         Gamepad[] used_gamepads = {}, available_gamepads = {};
         bool keyboard_available = true;
@@ -220,7 +220,7 @@ public class Highscore.ControllerManager : Object {
             if (get_automatic (player))
                 continue;
 
-            var type = get_controller_type (player);
+            var type = get_device_type (player);
 
             if (type == KEYBOARD) {
                 keyboard_available = false;
@@ -254,7 +254,7 @@ public class Highscore.ControllerManager : Object {
             if (!get_automatic (player))
                 continue;
 
-            ControllerData data = {};
+            DeviceData data = {};
             data.automatic = true;
 
             if (touchscreen_available && available_gamepads.length == 0) {
@@ -270,27 +270,27 @@ public class Highscore.ControllerManager : Object {
                 data.type = NONE;
             }
 
-            var old_data = controller_data[player];
+            var old_data = device_data[player];
             if (data.type != old_data.type || data.gamepad != old_data.gamepad) {
-                controller_data[player] = data;
-                controller_changed (player);
+                device_data[player] = data;
+                device_changed (player);
             }
 
             index++;
         }
     }
 
-    private void update_controller_enabled (Object object, ParamSpec pspec) {
+    private void update_enabled (Object object, ParamSpec pspec) {
         var gamepad = object as Gamepad;
 
         if (!gamepad.enabled) {
             int player = find_gamepad_player (gamepad);
 
             if (player >= 0)
-                set_controller (player, true, null, null);
+                set_device (player, true, null, null);
         }
 
-        refresh_auto_controllers ();
+        refresh_auto ();
     }
 
     private void update_touch_cb () {
@@ -298,15 +298,15 @@ public class Highscore.ControllerManager : Object {
             int touch_player = find_touch_player ();
 
             if (touch_player >= 0)
-                set_controller (touch_player, true, null, null);
+                set_device (touch_player, true, null, null);
         }
 
-        refresh_auto_controllers ();
+        refresh_auto ();
     }
 
     public int find_keyboard_player () {
         for (int i = 0; i < N_PLAYERS; i++) {
-            if (controller_data[i].type == KEYBOARD)
+            if (device_data[i].type == KEYBOARD)
                 return i;
         }
 
@@ -315,7 +315,7 @@ public class Highscore.ControllerManager : Object {
 
     public int find_gamepad_player (Gamepad gamepad) {
         for (int i = 0; i < N_PLAYERS; i++) {
-            if (controller_data[i].gamepad == gamepad)
+            if (device_data[i].gamepad == gamepad)
                 return i;
         }
 
@@ -327,7 +327,7 @@ public class Highscore.ControllerManager : Object {
             return -1;
 
         for (int i = 0; i < N_PLAYERS; i++) {
-            if (controller_data[i].type == TOUCHSCREEN)
+            if (device_data[i].type == TOUCHSCREEN)
                 return i;
         }
 
@@ -335,7 +335,7 @@ public class Highscore.ControllerManager : Object {
     }
 
     public bool get_prefers_analog_sticks (uint player) {
-        var type = get_controller_type (player);
+        var type = get_device_type (player);
 
         switch (type) {
             case NONE:

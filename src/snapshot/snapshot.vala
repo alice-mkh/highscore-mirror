@@ -231,7 +231,7 @@ public class Highscore.Snapshot : Object {
         if (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls")) {
             ControllerData[] controllers = {};
 
-            for (int i = 0; i < ControllerManager.N_PLAYERS; i++) {
+            for (int i = 0; i < InputDeviceManager.N_PLAYERS; i++) {
                 var key_name = @"Player $(i + 1)";
 
                 ControllerData data = {};

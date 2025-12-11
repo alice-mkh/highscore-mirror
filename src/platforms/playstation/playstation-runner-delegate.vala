@@ -16,9 +16,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     construct {
         settings = new GameSettings (runner.game).get_platform (PLAYSTATION);
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.connect (controller_changed_cb);
+        manager.device_changed.connect (device_changed_cb);
 
         var metadata = runner.game.metadata as Metadata;
 
@@ -35,9 +35,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     ~RunnerDelegate () {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.disconnect (controller_changed_cb);
+        manager.device_changed.disconnect (device_changed_cb);
     }
 
     public override async void after_load () throws Error {
@@ -137,7 +137,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         bool is_analog = ANALOG in controller_flags;
         bool is_dualshock = DUALSHOCK in controller_flags;
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
         if (is_digital && (is_dualshock || is_analog)) {
             // User-configurable
@@ -185,7 +185,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         yield update_controller_for_player (player);
     }
 
-    private void controller_changed_cb (uint player) {
+    private void device_changed_cb (uint player) {
         try_update_controller_for_player.begin (player);
     }
 

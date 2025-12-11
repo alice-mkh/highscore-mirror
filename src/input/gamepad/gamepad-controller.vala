@@ -54,19 +54,19 @@ public class Highscore.GamepadController : Object {
         public double stick_y;
     }
 
-    private PlayerData player_data[ControllerManager.N_PLAYERS];
+    private PlayerData player_data[InputDeviceManager.N_PLAYERS];
 
     private bool input_enabled;
-    private ControllerManager manager;
+    private InputDeviceManager manager;
 
     public GamepadController (Gtk.Widget widget) {
         Object (widget: widget);
     }
 
     construct {
-        manager = ControllerManager.get_instance ();
+        manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.connect (controller_changed_cb);
+        manager.device_changed.connect (device_changed_cb);
 
         for (uint i = 0; i < player_data.length; i++) {
             player_data[i] = new PlayerData ();
@@ -104,7 +104,7 @@ public class Highscore.GamepadController : Object {
         widget.realize.disconnect (realize_cb);
         widget.unrealize.disconnect (unrealize_cb);
 
-        manager.controller_changed.disconnect (controller_changed_cb);
+        manager.device_changed.disconnect (device_changed_cb);
     }
 
     protected override void dispose () {
@@ -522,7 +522,7 @@ public class Highscore.GamepadController : Object {
         }
     }
 
-    private void controller_changed_cb (uint p) {
+    private void device_changed_cb (uint p) {
         set_gamepad (p, manager.get_gamepad (p));
 
         update_main_gamepad ();

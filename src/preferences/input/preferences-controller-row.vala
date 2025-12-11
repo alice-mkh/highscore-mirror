@@ -7,7 +7,7 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
 
     private Adw.Bin dropdown_bin;
 
-    private ControllerManager manager;
+    private InputDeviceManager manager;
     private Gtk.Popover popover;
     private Gtk.ListBox listbox;
 
@@ -31,10 +31,10 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         };
         add_suffix (dropdown_bin);
 
-        manager = ControllerManager.get_instance ();
+        manager = InputDeviceManager.get_instance ();
         subtitle = manager.get_display_string (player);
 
-        manager.controller_changed.connect (controller_changed);
+        manager.device_changed.connect (device_changed_cb);
 
         popover = new Gtk.Popover ();
         popover.add_css_class ("menu");
@@ -84,18 +84,18 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
 
         listbox.row_activated.connect (row => {
             if (row == auto_row) {
-                set_controller (true, null, null);
+                set_device (true, null, null);
             } else if (row == none_row) {
-                set_controller (false, NONE, null);
+                set_device (false, NONE, null);
             } else if (row == keyboard_row) {
-                set_controller (false, KEYBOARD, null);
+                set_device (false, KEYBOARD, null);
             } else if (row == touchscreen_row) {
-                set_controller (false, TOUCHSCREEN, null);
+                set_device (false, TOUCHSCREEN, null);
             } else {
                 var index = row.get_index () - N_BUILTIN;
                 var gamepad = gamepad_manager.gamepads.get_item (index) as Gamepad;
 
-                set_controller (false, GAMEPAD, gamepad);
+                set_device (false, GAMEPAD, gamepad);
             }
 
             popover.popdown ();
@@ -116,11 +116,11 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         gamepad_manager.gamepad_added.disconnect (gamepad_added);
         gamepad_manager.gamepad_forgotten.disconnect (gamepad_forgotten);
 
-        manager.controller_changed.disconnect (controller_changed);
+        manager.device_changed.disconnect (device_changed_cb);
         manager.notify["touch-enabled"].disconnect (update_touchscreen);
     }
 
-    private void controller_changed (uint p) {
+    private void device_changed_cb (uint p) {
         if (p != player)
             return;
 
@@ -175,14 +175,15 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
     private void update_checkmarks () {
         var gamepad_manager = GamepadManager.get_instance ();
         int selected_index = -1;
+        var type = manager.get_device_type (player);
 
         if (manager.get_automatic (player)) {
             selected_index = auto_row.get_index ();
-        } else if (manager.get_controller_type (player) == NONE) {
+        } else if (type == NONE) {
             selected_index = none_row.get_index ();
-        } else if (manager.get_controller_type (player) == KEYBOARD) {
+        } else if (type == KEYBOARD) {
             selected_index = keyboard_row.get_index ();
-        } else if (manager.get_controller_type (player) == TOUCHSCREEN) {
+        } else if (type == TOUCHSCREEN) {
             selected_index = touchscreen_row.get_index ();
         } else {
             var gamepad = manager.get_gamepad (player);
@@ -232,8 +233,8 @@ public class Highscore.PreferencesControllerRow : Adw.ActionRow {
         return row;
     }
 
-    private void set_controller (bool auto, ControllerManager.ControllerType? type, Gamepad? gamepad) {
-        manager.set_controller (player, auto, type, gamepad);
+    private void set_device (bool auto, InputDeviceManager.DeviceType? type, Gamepad? gamepad) {
+        manager.set_device (player, auto, type, gamepad);
     }
 
     protected override void dispose () {

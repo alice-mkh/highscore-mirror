@@ -28,7 +28,6 @@ src/display/screenshot.vala
 src/display/secondary-window.blp
 src/display/secondary-window.vala
 src/firmware/firmware-manager.vala
-src/input/controller-manager.vala
 src/input/controls-config.vala
 src/input/gamepad/types/gamepad-type-8bitdo.vala
 src/input/gamepad/types/gamepad-type-sony.vala
@@ -45,6 +44,7 @@ src/input/gamepad/gamepad-map-stick-section.vala
 src/input/gamepad/gamepad-map-trigger-popover.vala
 src/input/gamepad/gamepad-preferences-view.blp
 src/input/gamepad/gamepad-type-page.blp
+src/input/input-device-manager.vala
 src/input/keyboard/keyboard-utils.vala
 src/library/game-loader.vala
 src/library/library.vala

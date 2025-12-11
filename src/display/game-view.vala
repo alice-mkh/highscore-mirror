@@ -360,7 +360,7 @@ public class Highscore.GameView : Adw.Bin {
         if (runner != null)
             return runner.touch_player;
 
-        var controller_manager = ControllerManager.get_instance ();
+        var controller_manager = InputDeviceManager.get_instance ();
         if (!controller_manager.touch_enabled)
             return -1;
 

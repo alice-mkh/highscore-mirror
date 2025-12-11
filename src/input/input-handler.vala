@@ -31,7 +31,7 @@ public class Highscore.InputHandler : Object {
         }
     }
 
-    private PlayerData player_data[ControllerManager.N_PLAYERS];
+    private PlayerData player_data[InputDeviceManager.N_PLAYERS];
 
     private HashTable<Gamepad, PlayerInputHandler> gamepad_handlers;
     private int keyboard_player;
@@ -57,15 +57,15 @@ public class Highscore.InputHandler : Object {
 
         controller_set = runner.platform.create_controller_set ();
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.connect (maybe_refresh_player);
+        manager.device_changed.connect (maybe_refresh_player);
     }
 
     ~InputHandler () {
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
 
-        manager.controller_changed.disconnect (maybe_refresh_player);
+        manager.device_changed.disconnect (maybe_refresh_player);
     }
 
     private void maybe_refresh_player (uint player) {
@@ -76,12 +76,12 @@ public class Highscore.InputHandler : Object {
         if (player >= controller_set.n_players)
             return;
 
-        var manager = ControllerManager.get_instance ();
+        var manager = InputDeviceManager.get_instance ();
         bool pointer = player == 0;
 
         var type = player_data[player].controller_type;
 
-        switch (manager.get_controller_type (player)) {
+        switch (manager.get_device_type (player)) {
             case NONE:
                 setup_player (player, null, false, pointer, false, null, force);
                 break;
