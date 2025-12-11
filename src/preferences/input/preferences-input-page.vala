@@ -38,7 +38,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup no_gamepads_group;
     [GtkChild]
-    private unowned Adw.PreferencesGroup controllers_group;
+    private unowned Adw.PreferencesGroup devices_group;
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
 
@@ -86,7 +86,7 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
         no_gamepads_group.visible = gamepads.n_items == 0;
 
         for (uint i = 0; i < InputDeviceManager.N_PLAYERS; i++)
-            controllers_group.add (new InputDeviceRow (i));
+            devices_group.add (new InputDeviceRow (i));
     }
 
     public override void reset () {
