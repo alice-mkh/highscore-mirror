@@ -81,7 +81,7 @@ public class Highscore.InputDeviceManager : Object {
         settings.bind ("touch-controls", this, "touch-enabled", GET);
 
         var gamepad_manager = GamepadManager.get_instance ();
-        var devices = settings.get_strv ("controllers");
+        var devices = settings.get_strv ("input-devices");
 
         for (int i = 0; i < N_PLAYERS; i++) {
             DeviceData data = {};
@@ -192,7 +192,7 @@ public class Highscore.InputDeviceManager : Object {
         foreach (var data in device_data)
             devices += data.to_string ();
 
-        settings.set_strv ("controllers", devices);
+        settings.set_strv ("input-devices", devices);
     }
 
     public void connect_to_gamepad (Gamepad gamepad) {

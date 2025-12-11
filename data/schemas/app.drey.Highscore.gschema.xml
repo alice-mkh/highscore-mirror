@@ -84,7 +84,7 @@
     <key name="gamepads" type="as">
       <default>[]</default>
     </key>
-    <key name="controllers" type="as">
+    <key name="input-devices" type="as">
       <default>[]</default>
     </key>
   </schema>
