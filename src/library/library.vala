@@ -92,7 +92,7 @@ public class Highscore.Library : Object {
                     // need to update the metadata and so on. If it's different,
                     // we have to treat it as removing the old game and adding
                     // a new one, atomically. We also migrate cover, settings
-                    // and mappings
+                    // and controls
                     if (new_game.uid != game.uid) {
                         database.update_game_with_uid (game, new_game);
 

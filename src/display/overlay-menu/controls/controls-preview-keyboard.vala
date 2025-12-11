@@ -215,11 +215,11 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         var icon = new Gtk.Image.from_icon_name ("pointer-input-symbolic");
         icon.add_css_class ("pointer-icon");
 
-        var mapping_label = new IconLabel (control.name);
-        mapping_label.add_css_class ("numeric");
+        var binding_label = new IconLabel (control.name);
+        binding_label.add_css_class ("numeric");
 
         box.append (icon);
-        box.append (mapping_label);
+        box.append (binding_label);
 
         var section_box = sections[control.section.id];
         assert (section_box != null);

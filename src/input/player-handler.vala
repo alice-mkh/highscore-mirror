@@ -186,7 +186,7 @@ public class Highscore.PlayerHandler {
             var overlay_name = controller.touch_overlay_name;
             if (overlay_name != null) {
                 try {
-                    load_touch_mapping (controller, global_controller, overlay_name);
+                    load_touch_controls (controller, global_controller, overlay_name);
                 } catch (MappingError e) {
                     warning ("Failed to load touch overlay: %s", e.message);
                 }
@@ -505,7 +505,7 @@ public class Highscore.PlayerHandler {
         layer.stick_data[stick] = data;
     }
 
-    private void load_touch_mapping (
+    private void load_touch_controls (
         PlatformController controller,
         PlatformController? global_controller,
         string touch_overlay_name
