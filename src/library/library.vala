@@ -109,8 +109,8 @@ public class Highscore.Library : Object {
                         if (old_settings.query_exists () && !new_settings.query_exists ())
                             old_settings.move (new_settings, NONE);
 
-                        var old_controls = ControllerMappingSet.get_user_controls_dir_for_game (game);
-                        var new_controls = ControllerMappingSet.get_user_controls_dir_for_game (new_game);
+                        var old_controls = ControlsConfig.get_user_dir_for_game (game);
+                        var new_controls = ControlsConfig.get_user_dir_for_game (new_game);
                         if (old_controls.query_exists () && !new_controls.query_exists ())
                             old_controls.move (new_controls, NONE);
                     } else {

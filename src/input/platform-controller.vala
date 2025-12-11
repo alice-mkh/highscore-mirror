@@ -5,7 +5,7 @@ public class Highscore.PlatformController : Object {
     public string name { get; construct; }
     public string? icon_name { get; construct; }
     public string? touch_overlay_name { get; set; }
-    public string? mapping_name { get; set; }
+    public string? config_name { get; set; }
 
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
@@ -21,7 +21,7 @@ public class Highscore.PlatformController : Object {
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
 
         touch_overlay_name = id;
-        mapping_name = id;
+        config_name = id;
     }
 
     public void add_section (string id) requires (!(id in id_to_section)) {
@@ -85,52 +85,52 @@ public class Highscore.PlatformController : Object {
         pointer_controls[screen_id] = control;
     }
 
-    private ControllerMappingSet get_mapping_set (Game? game) {
-        var mapping_set = new ControllerMappingSet (mapping_name);
+    private ControlsConfig get_config (Game? game) {
+        var config = new ControlsConfig (config_name);
 
         try {
-            var file = ControllerMappingSet.get_user_controls_file (mapping_name);
+            var file = ControlsConfig.get_user_file (config_name);
 
             if (file.query_exists ())
-                mapping_set.load_from_file (file);
+                config.load_from_file (file);
         } catch (Error e) {
-            warning ("Invalid user controls %s: %s", mapping_name, e.message);
+            warning ("Invalid user controls %s: %s", config_name, e.message);
         }
 
         if (game != null) {
             try {
-                var file = ControllerMappingSet.get_user_controls_file_for_game (
-                    game, mapping_name
+                var file = ControlsConfig.get_user_file_for_game (
+                    game, config_name
                 );
 
                 if (file.query_exists ())
-                    mapping_set.load_from_file (file);
+                    config.load_from_file (file);
             } catch (Error e) {
                 warning (
-                    "Invalid user mapping %s for %s: %s",
-                    mapping_name, game.title, e.message
+                    "Invalid user controls %s for %s: %s",
+                    config_name, game.title, e.message
                 );
             }
         }
 
-        return mapping_set;
+        return config;
     }
 
     public GamepadBindings get_gamepad_bindings (Game? game, Gamepad gamepad) {
-        var mapping_set = get_mapping_set (game);
+        var config = get_config (game);
 
-        var bindings = mapping_set.get_bindings_for_gamepad (gamepad);
+        var bindings = config.get_bindings_for_gamepad (gamepad);
         if (bindings != null)
             return bindings;
 
-        return mapping_set.get_default_gamepad_bindings (
+        return config.get_default_gamepad_bindings (
             gamepad.gamepad_type.layout
         );
     }
 
     public KeyboardBindings get_keyboard_bindings (Game? game) {
-        var mapping_set = get_mapping_set (game);
+        var config = get_config (game);
 
-        return mapping_set.get_keyboard_bindings ();
+        return config.get_keyboard_bindings ();
     }
 }

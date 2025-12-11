@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ControllerMappingSet : Object {
+public class Highscore.ControlsConfig : Object {
     public string name { get; construct; }
 
     private KeyboardBindings? keyboard_bindings;
@@ -9,7 +9,7 @@ public class Highscore.ControllerMappingSet : Object {
 
     private bool loaded_defaults;
 
-    public ControllerMappingSet (string name) {
+    public ControlsConfig (string name) {
         Object (name: name);
     }
 
@@ -222,7 +222,7 @@ public class Highscore.ControllerMappingSet : Object {
         return default_gamepad_bindings[GamepadLayout.STANDARD];
     }
 
-    public static File get_user_controls_file (string id) {
+    public static File get_user_file (string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -232,7 +232,7 @@ public class Highscore.ControllerMappingSet : Object {
         );
     }
 
-    public static File get_user_controls_file_for_game (Game game, string id) {
+    public static File get_user_file_for_game (Game game, string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -242,7 +242,7 @@ public class Highscore.ControllerMappingSet : Object {
         );
     }
 
-    public static File get_user_controls_dir_for_game (Game game) {
+    public static File get_user_dir_for_game (Game game) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
