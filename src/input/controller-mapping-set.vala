@@ -1,10 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.ControllerMappingError {
-    INVALID_CONTROL,
-    INVALID_GAMEPAD,
-}
-
 public class Highscore.ControllerMappingSet : Object {
     public string name { get; construct; }
 
@@ -68,7 +63,7 @@ public class Highscore.ControllerMappingSet : Object {
                     layout = GamepadLayout.from_string (qualifier);
 
                     if (loaded_defaults && layout != null) {
-                        throw new ControllerMappingError.INVALID_GAMEPAD (
+                        throw new MappingError.INVALID_GAMEPAD (
                             "User controls cannot define bindings for gamepad types"
                         );
                     }
@@ -94,7 +89,7 @@ public class Highscore.ControllerMappingSet : Object {
                 }
 
                 if (!loaded_defaults) {
-                    throw new ControllerMappingError.INVALID_GAMEPAD (
+                    throw new MappingError.INVALID_GAMEPAD (
                         "Default controls cannot have bindings for specific gamepads"
                     );
                 }
@@ -183,7 +178,7 @@ public class Highscore.ControllerMappingSet : Object {
                 } else if (trigger != null) {
                     bindings.add_layer_for_trigger (trigger, layer_name, layer);
                 } else {
-                    throw new ControllerMappingError.INVALID_CONTROL (
+                    throw new MappingError.INVALID_CONTROL (
                         "Invalid control: %s", key
                     );
                 }
@@ -201,7 +196,7 @@ public class Highscore.ControllerMappingSet : Object {
                 continue;
             }
 
-            throw new ControllerMappingError.INVALID_CONTROL (
+            throw new MappingError.INVALID_CONTROL (
                 "Invalid control: %s", key
             );
         }

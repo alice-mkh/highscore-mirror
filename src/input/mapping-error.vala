@@ -6,4 +6,5 @@ public errordomain Highscore.MappingError {
     DUPLICATE_MAPPING,
     INVALID_MAPPING,
     INVALID_LAYER,
+    INVALID_GAMEPAD,
 }
