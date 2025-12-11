@@ -9,8 +9,8 @@ public class Highscore.ControllerMappingSet : Object {
     public string name { get; construct; }
 
     private KeyboardBindings? keyboard_bindings;
-    private PlatformGamepadMapping? default_gamepad_mappings[GamepadLayout.N_LAYOUTS];
-    private HashTable<string, PlatformGamepadMapping>? gamepad_mappings;
+    private GamepadBindings? default_gamepad_bindings[GamepadLayout.N_LAYOUTS];
+    private HashTable<string, GamepadBindings>? gamepad_bindings;
 
     private bool loaded_defaults;
 
@@ -19,7 +19,7 @@ public class Highscore.ControllerMappingSet : Object {
     }
 
     construct {
-        gamepad_mappings = new HashTable<string, PlatformGamepadMapping> (
+        gamepad_bindings = new HashTable<string, GamepadBindings> (
             str_hash, str_equal
         );
 
@@ -69,12 +69,12 @@ public class Highscore.ControllerMappingSet : Object {
 
                     if (loaded_defaults && layout != null) {
                         throw new ControllerMappingError.INVALID_GAMEPAD (
-                            "User controls cannot define mappings for gamepad types"
+                            "User controls cannot define bindings for gamepad types"
                         );
                     }
                 }
 
-                var mapping = parse_gamepad (
+                var bindings = parse_gamepad (
                     keyfile,
                     group,
                     layout ?? GamepadLayout.STANDARD,
@@ -83,25 +83,25 @@ public class Highscore.ControllerMappingSet : Object {
 
                 if (layout != null) {
                     if (loaded_defaults) {
-                        for (int i = 0; i < default_gamepad_mappings.length; i++) {
+                        for (int i = 0; i < default_gamepad_bindings.length; i++) {
                             if (i != GamepadLayout.STANDARD)
-                                default_gamepad_mappings[i] = null;
+                                default_gamepad_bindings[i] = null;
                         }
                     }
 
-                    default_gamepad_mappings[(GamepadLayout) layout] = mapping;
+                    default_gamepad_bindings[(GamepadLayout) layout] = bindings;
                     continue;
                 }
 
                 if (!loaded_defaults) {
                     throw new ControllerMappingError.INVALID_GAMEPAD (
-                        "Default controls cannot have mappings for specific gamepads"
+                        "Default controls cannot have bindings for specific gamepads"
                     );
                 }
 
                 // Interpret qualifier as a gamepad GUID
 
-                gamepad_mappings[qualifier] = mapping;
+                gamepad_bindings[qualifier] = bindings;
             }
         }
     }
@@ -135,13 +135,13 @@ public class Highscore.ControllerMappingSet : Object {
         return layer_id;
     }
 
-    private PlatformGamepadMapping parse_gamepad (
+    private GamepadBindings parse_gamepad (
         KeyFile keyfile,
         string group,
         GamepadLayout layout,
         bool is_layer
     ) throws Error {
-        var mapping = new PlatformGamepadMapping ();
+        var bindings = new GamepadBindings ();
 
         foreach (var key in keyfile.get_keys (group)) {
             var control = keyfile.get_string (group, key);
@@ -150,13 +150,13 @@ public class Highscore.ControllerMappingSet : Object {
                 continue;
 
             if (key == "dpad") {
-                mapping.map_dpad (control);
+                bindings.bind_dpad (control);
                 continue;
             }
 
             var stick = layout.parse_stick (key);
             if (stick != null) {
-                mapping.map_stick (stick, control);
+                bindings.bind_stick (stick, control);
                 continue;
             }
 
@@ -179,9 +179,9 @@ public class Highscore.ControllerMappingSet : Object {
                     layer_name = get_builtin_layer_name (layer_id);
 
                 if (button != null) {
-                    mapping.add_layer_for_button (button, layer_name, layer);
+                    bindings.add_layer_for_button (button, layer_name, layer);
                 } else if (trigger != null) {
-                    mapping.add_layer_for_trigger (trigger, layer_name, layer);
+                    bindings.add_layer_for_trigger (trigger, layer_name, layer);
                 } else {
                     throw new ControllerMappingError.INVALID_CONTROL (
                         "Invalid control: %s", key
@@ -192,12 +192,12 @@ public class Highscore.ControllerMappingSet : Object {
             }
 
             if (button != null) {
-                mapping.map_button (button, control);
+                bindings.bind_button (button, control);
                 continue;
             }
 
             if (trigger != null) {
-                mapping.map_trigger (trigger, control);
+                bindings.bind_trigger (trigger, control);
                 continue;
             }
 
@@ -206,25 +206,25 @@ public class Highscore.ControllerMappingSet : Object {
             );
         }
 
-        return mapping;
+        return bindings;
     }
 
     public KeyboardBindings? get_keyboard_bindings () {
         return keyboard_bindings;
     }
 
-    public PlatformGamepadMapping? get_mapping_for_gamepad (Gamepad gamepad) {
-        if (gamepad.guid in gamepad_mappings)
-            return gamepad_mappings[gamepad.guid];
+    public GamepadBindings? get_bindings_for_gamepad (Gamepad gamepad) {
+        if (gamepad.guid in gamepad_bindings)
+            return gamepad_bindings[gamepad.guid];
 
         return null;
     }
 
-    public PlatformGamepadMapping? get_default_gamepad_mapping (GamepadLayout layout) {
-        if (default_gamepad_mappings[layout] != null)
-            return default_gamepad_mappings[layout];
+    public GamepadBindings? get_default_gamepad_bindings (GamepadLayout layout) {
+        if (default_gamepad_bindings[layout] != null)
+            return default_gamepad_bindings[layout];
 
-        return default_gamepad_mappings[GamepadLayout.STANDARD];
+        return default_gamepad_bindings[GamepadLayout.STANDARD];
     }
 
     public static File get_user_controls_file (string id) {

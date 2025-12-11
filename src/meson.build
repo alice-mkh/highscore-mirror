@@ -47,6 +47,7 @@ highscore_sources = [
   'input/gamepad/types/gamepad-type-xbox.vala',
 
   'input/gamepad/gamepad.vala',
+  'input/gamepad/gamepad-bindings.vala',
   'input/gamepad/gamepad-controller.vala',
   'input/gamepad/gamepad-diagram.vala',
   'input/gamepad/gamepad-hint-bar.vala',
@@ -64,7 +65,6 @@ highscore_sources = [
   'input/gamepad/gamepad-preferences-view.vala',
   'input/gamepad/gamepad-type-page.vala',
   'input/gamepad/gamepad-type-register.vala',
-  'input/gamepad/platform-gamepad-mapping.vala',
 
   'input/keyboard/keyboard-bindings.vala',
   'input/keyboard/keyboard-hint-bar.vala',

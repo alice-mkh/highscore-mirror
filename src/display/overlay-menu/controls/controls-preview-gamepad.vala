@@ -36,15 +36,15 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     private PlatformController? controller;
     private PlatformController? global_controller;
 
-    private PlatformGamepadMapping? mapping;
-    private PlatformGamepadMapping? global_mapping;
+    private GamepadBindings? bindings;
+    private GamepadBindings? global_bindings;
 
     private class LayerData {
-        public PlatformGamepadMapping mapping;
+        public GamepadBindings bindings;
         public bool active;
 
-        public LayerData (PlatformGamepadMapping mapping) {
-            this.mapping = mapping;
+        public LayerData (GamepadBindings bindings) {
+            this.bindings = bindings;
         }
     }
 
@@ -233,14 +233,14 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             controller = controller_set.get_controller (controller_type);
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
+            global_bindings = global_controller.get_gamepad_bindings (game, gamepad);
         else
-            global_mapping = null;
+            global_bindings = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (game, gamepad);
+            bindings = controller.get_gamepad_bindings (game, gamepad);
         else
-            mapping = null;
+            bindings = null;
 
         heading.label = "";
         heading.visible = false;
@@ -327,7 +327,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         foreach (var control in controls) {
             foreach (var layer in layers) {
-                if (layer.mapping.has_mapping_for_control (control)) {
+                if (layer.bindings.has_binding_for_control (control)) {
                     max_from_layers++;
                     break;
                 }
@@ -367,9 +367,9 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             box.append (prefix);
 
         if (control_name != null) {
-            var mapping_label = new IconLabel (control_name);
-            mapping_label.add_css_class ("numeric");
-            box.append (mapping_label);
+            var binding_label = new IconLabel (control_name);
+            binding_label.add_css_class ("numeric");
+            box.append (binding_label);
         }
 
         if (align == END)
@@ -419,48 +419,48 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         if (!gamepad.has_button (button))
             return;
 
-        string? mapped_name = null;
+        string? control_name = null;
 
         if (button == HOME) {
-            mapped_name = _("Open Menu");
+            control_name = _("Open Menu");
         } else {
             foreach (var layer in layers) {
                 if (!layer.active)
                     continue;
 
-                string? id = layer.mapping.get_mapping_for_button (button);
+                string? id = layer.bindings.get_binding_for_button (button);
                 if (id != null) {
-                    mapped_name = get_control_name (controller, id);
+                    control_name = get_control_name (controller, id);
                     break;
                 }
             }
 
-            if (mapped_name == null && mapping != null) {
-                string? id = mapping.get_mapping_for_button (button);
+            if (control_name == null && bindings != null) {
+                string? id = bindings.get_binding_for_button (button);
                 if (id != null)
-                    mapped_name = get_control_name (controller, id);
+                    control_name = get_control_name (controller, id);
 
-                if (mapped_name == null)
-                    mapped_name = mapping.get_layer_name_for_button (button);
+                if (control_name == null)
+                    control_name = bindings.get_layer_name_for_button (button);
             }
 
-            if (mapped_name == null && global_mapping != null) {
-                string? id = global_mapping.get_mapping_for_button (button);
+            if (control_name == null && global_bindings != null) {
+                string? id = global_bindings.get_binding_for_button (button);
                 if (id != null)
-                    mapped_name = get_control_name (global_controller, id);
+                    control_name = get_control_name (global_controller, id);
 
-                if (mapped_name == null)
-                    mapped_name = global_mapping.get_layer_name_for_button (button);
+                if (control_name == null)
+                    control_name = global_bindings.get_layer_name_for_button (button);
             }
         }
 
         var icon_name = gamepad_type.get_button_icon_name (button);
         var name = gamepad_type.get_button_name (button);
 
-        if (mapped_name == null && hide_when_missing)
+        if (control_name == null && hide_when_missing)
             return;
 
-        add_control (icon_name, name, mapped_name);
+        add_control (icon_name, name, control_name);
     }
 
     private void try_add_system (GamepadType.SystemPosition pos) {
@@ -490,28 +490,28 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             if (!layer.active)
                 continue;
 
-            string? id = layer.mapping.get_mapping_for_dpad ();
+            string? id = layer.bindings.get_binding_for_dpad ();
             if (id != null) {
-                var mapped_name = get_control_name (controller, id);
-                add_control (dpad_icon, dpad_name, mapped_name);
+                var control_name = get_control_name (controller, id);
+                add_control (dpad_icon, dpad_name, control_name);
                 return;
             }
         }
 
-        if (mapping != null) {
-            string? id = mapping.get_mapping_for_dpad ();
+        if (bindings != null) {
+            string? id = bindings.get_binding_for_dpad ();
             if (id != null) {
-                var mapped_name = get_control_name (controller, id);
-                add_control (dpad_icon, dpad_name, mapped_name);
+                var control_name = get_control_name (controller, id);
+                add_control (dpad_icon, dpad_name, control_name);
                 return;
             }
         }
 
-        if (global_mapping != null) {
-            string? id = global_mapping.get_mapping_for_dpad ();
+        if (global_bindings != null) {
+            string? id = global_bindings.get_binding_for_dpad ();
             if (id != null) {
-                var mapped_name = get_control_name (global_controller, id);
-                add_control (dpad_icon, dpad_name, mapped_name);
+                var control_name = get_control_name (global_controller, id);
+                add_control (dpad_icon, dpad_name, control_name);
                 return;
             }
         }
@@ -566,41 +566,41 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         if (!gamepad.has_trigger (trigger))
             return;
 
-        string? mapped_name = null;
+        string? control_name = null;
 
         foreach (var layer in layers) {
             if (!layer.active)
                 continue;
 
-            string? id = layer.mapping.get_mapping_for_trigger (trigger);
+            string? id = layer.bindings.get_binding_for_trigger (trigger);
             if (id != null) {
-                mapped_name = get_control_name (controller, id);
+                control_name = get_control_name (controller, id);
                 break;
             }
         }
 
-        if (mapped_name == null && mapping != null) {
-            string? id = mapping.get_mapping_for_trigger (trigger);
+        if (control_name == null && bindings != null) {
+            string? id = bindings.get_binding_for_trigger (trigger);
             if (id != null)
-                mapped_name = get_control_name (controller, id);
+                control_name = get_control_name (controller, id);
 
-            if (mapped_name == null)
-                mapped_name = mapping.get_layer_name_for_trigger (trigger);
+            if (control_name == null)
+                control_name = bindings.get_layer_name_for_trigger (trigger);
         }
 
-        if (mapped_name == null && global_mapping != null) {
-            string? id = global_mapping.get_mapping_for_trigger (trigger);
+        if (control_name == null && global_bindings != null) {
+            string? id = global_bindings.get_binding_for_trigger (trigger);
             if (id != null)
-                mapped_name = get_control_name (global_controller, id);
+                control_name = get_control_name (global_controller, id);
 
-            if (mapped_name == null)
-                mapped_name = global_mapping.get_layer_name_for_trigger (trigger);
+            if (control_name == null)
+                control_name = global_bindings.get_layer_name_for_trigger (trigger);
         }
 
         var icon_name = gamepad_type.get_trigger_icon_name (trigger);
         var name = gamepad_type.get_trigger_name (trigger);
 
-        add_control (icon_name, name, mapped_name);
+        add_control (icon_name, name, control_name);
     }
 
     private void try_add_stick (Gamepad.Stick stick) {
@@ -616,7 +616,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             if (!layer.active)
                 continue;
 
-            string? id = layer.mapping.get_mapping_for_stick (stick);
+            string? id = layer.bindings.get_binding_for_stick (stick);
             if (id != null) {
                 try_add_stick_for_controller (stick, id, controller);
                 found_stick = true;
@@ -624,16 +624,16 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             }
         }
 
-        if (!found_stick && mapping != null) {
-            string? id = mapping.get_mapping_for_stick (stick);
+        if (!found_stick && bindings != null) {
+            string? id = bindings.get_binding_for_stick (stick);
             if (id != null) {
                 try_add_stick_for_controller (stick, id, controller);
                 found_stick = true;
             }
         }
 
-        if (!found_stick && global_mapping != null) {
-            string? id = global_mapping.get_mapping_for_stick (stick);
+        if (!found_stick && global_bindings != null) {
+            string? id = global_bindings.get_binding_for_stick (stick);
             if (id != null) {
                 try_add_stick_for_controller (stick, id, controller);
                 found_stick = true;
@@ -647,28 +647,28 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         var id_parts = id.split ("|");
 
         if (id_parts.length == 1) {
-            var mapped_name = get_control_name (controller, id);
-            if (mapped_name == null)
+            var control_name = get_control_name (controller, id);
+            if (control_name == null)
                 return;
 
             var icon_name = gamepad_type.get_stick_icon (stick);
             var name = gamepad_type.get_stick_name (stick);
 
-            add_control (icon_name, name, mapped_name);
+            add_control (icon_name, name, control_name);
         }
 
         if (id_parts.length == InputDirection.N_DIRECTIONS) {
             InputDirection[] dirs = { UP, LEFT, RIGHT, DOWN };
 
             foreach (var dir in dirs) {
-                var mapped_name = get_control_name (controller, id_parts[dir]);
-                if (mapped_name == null)
+                var control_name = get_control_name (controller, id_parts[dir]);
+                if (control_name == null)
                     continue;
 
                 var icon_name = gamepad_type.get_stick_icon_for_direction (stick, dir);
                 var name = dir.get_display_name ();
 
-                add_control (icon_name, name, mapped_name);
+                add_control (icon_name, name, control_name);
             }
         }
     }
@@ -687,7 +687,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         }
     }
 
-    public void set_layers (PlatformGamepadMapping[] layers, int[] active_layers) {
+    public void set_layers (GamepadBindings[] layers, int[] active_layers) {
         this.layers = {};
 
         for (int i = 0; i < layers.length; i++) {
@@ -752,13 +752,13 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     private ControlsPreviewGamepadSection[] sections;
 
     private class LayerData {
-        public PlatformGamepadMapping mapping;
+        public GamepadBindings bindings;
         public Gamepad.Button? button;
         public Gamepad.Trigger? trigger;
         public bool active;
 
-        public LayerData (PlatformGamepadMapping mapping, Gamepad.Button? button, Gamepad.Trigger? trigger) {
-            this.mapping = mapping;
+        public LayerData (GamepadBindings bindings, Gamepad.Button? button, Gamepad.Trigger? trigger) {
+            this.bindings = bindings;
             this.button = button;
             this.trigger = trigger;
         }
@@ -861,24 +861,24 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         if (controller_type != null)
             controller = controller_set.get_controller (controller_type);
 
-        PlatformGamepadMapping? mapping, global_mapping;
+        GamepadBindings? bindings, global_bindings;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
+            global_bindings = global_controller.get_gamepad_bindings (game, gamepad);
         else
-            global_mapping = null;
+            global_bindings = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (game, gamepad);
+            bindings = controller.get_gamepad_bindings (game, gamepad);
         else
-            mapping = null;
+            bindings = null;
 
-        PlatformGamepadMapping[] layer_mappings = {};
+        GamepadBindings[] layer_bindings = {};
         int[] active_layers = {};
 
-        if (mapping != null) {
-            foreach (var l in mapping.list_layers ()) {
-                var layer_data = new LayerData (l.mapping, l.button, l.trigger);
+        if (bindings != null) {
+            foreach (var l in bindings.list_layers ()) {
+                var layer_data = new LayerData (l.bindings, l.button, l.trigger);
 
                 if (l.button != null)
                     layer_data.active |= gamepad.get_button_pressed (l.button);
@@ -892,13 +892,13 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                     active_layers += layers.length;
 
                 layers += layer_data;
-                layer_mappings += l.mapping;
+                layer_bindings += l.bindings;
             }
         }
 
-        if (global_mapping != null) {
-            foreach (var l in global_mapping.list_layers ()) {
-                var layer_data = new LayerData (l.mapping, l.button, l.trigger);
+        if (global_bindings != null) {
+            foreach (var l in global_bindings.list_layers ()) {
+                var layer_data = new LayerData (l.bindings, l.button, l.trigger);
 
                 if (l.button != null)
                     layer_data.active |= gamepad.get_button_pressed (l.button);
@@ -912,12 +912,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                     active_layers += layers.length;
 
                 layers += layer_data;
-                layer_mappings += l.mapping;
+                layer_bindings += l.bindings;
             }
         }
 
         foreach (var section in sections)
-            section.set_layers (layer_mappings, active_layers);
+            section.set_layers (layer_bindings, active_layers);
     }
 
     private void update_ui () {
@@ -947,25 +947,25 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         return true;
     }
 
-    private bool has_dpad (PlatformController controller, PlatformGamepadMapping mapping) {
-        var dpad_mapping = mapping.get_mapping_for_dpad ();
-        if (has_control (controller, dpad_mapping))
+    private bool has_dpad (PlatformController controller, GamepadBindings bindings) {
+        var dpad_binding = bindings.get_binding_for_dpad ();
+        if (has_control (controller, dpad_binding))
             return true;
 
-        dpad_mapping = mapping.get_mapping_for_button (UP);
-        if (has_control (controller, dpad_mapping))
+        dpad_binding = bindings.get_binding_for_button (UP);
+        if (has_control (controller, dpad_binding))
             return true;
 
-        dpad_mapping = mapping.get_mapping_for_button (DOWN);
-        if (has_control (controller, dpad_mapping))
+        dpad_binding = bindings.get_binding_for_button (DOWN);
+        if (has_control (controller, dpad_binding))
             return true;
 
-        dpad_mapping = mapping.get_mapping_for_button (LEFT);
-        if (has_control (controller, dpad_mapping))
+        dpad_binding = bindings.get_binding_for_button (LEFT);
+        if (has_control (controller, dpad_binding))
             return true;
 
-        dpad_mapping = mapping.get_mapping_for_button (RIGHT);
-        if (has_control (controller, dpad_mapping))
+        dpad_binding = bindings.get_binding_for_button (RIGHT);
+        if (has_control (controller, dpad_binding))
             return true;
 
         return false;
@@ -973,16 +973,16 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
 
     private bool has_stick (
         PlatformController controller,
-        PlatformGamepadMapping mapping,
+        GamepadBindings bindings,
         Gamepad.Stick stick
     ) {
-        var stick_mapping = mapping.get_mapping_for_stick (stick);
-        if (stick_mapping == null)
+        var binding = bindings.get_binding_for_stick (stick);
+        if (binding == null)
             return false;
 
-        var parts = stick_mapping.split ("|");
+        var parts = binding.split ("|");
 
-        if (parts.length == 1 && has_control (controller, stick_mapping))
+        if (parts.length == 1 && has_control (controller, binding))
             return true;
 
         if (parts.length == InputDirection.N_DIRECTIONS) {
@@ -1011,28 +1011,28 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         if (controller_type != null)
             controller = controller_set.get_controller (controller_type);
 
-        PlatformGamepadMapping? mapping, global_mapping;
+        GamepadBindings? bindings, global_bindings;
 
         if (global_controller != null)
-            global_mapping = global_controller.get_gamepad_mapping (game, gamepad);
+            global_bindings = global_controller.get_gamepad_bindings (game, gamepad);
         else
-            global_mapping = null;
+            global_bindings = null;
 
         if (controller != null)
-            mapping = controller.get_gamepad_mapping (game, gamepad);
+            bindings = controller.get_gamepad_bindings (game, gamepad);
         else
-            mapping = null;
+            bindings = null;
 
         string[] dimmed_controls = {};
 
         {
             bool found_dpad = false;
 
-            if (mapping != null && has_dpad (controller, mapping))
+            if (bindings != null && has_dpad (controller, bindings))
                 found_dpad = true;
 
-            if (!found_dpad && global_mapping != null &&
-                has_dpad (global_controller, global_mapping)) {
+            if (!found_dpad && global_bindings != null &&
+                has_dpad (global_controller, global_bindings)) {
                 found_dpad = true;
             }
 
@@ -1043,12 +1043,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                     if (!layer.active)
                         continue;
 
-                    if (controller != null && has_dpad (controller, mapping)) {
+                    if (controller != null && has_dpad (controller, bindings)) {
                         found_dpad = true;
                         break;
                     }
 
-                    if (global_controller != null && has_dpad (global_controller, mapping)) {
+                    if (global_controller != null && has_dpad (global_controller, bindings)) {
                         found_dpad = true;
                         break;
                     }
@@ -1066,21 +1066,21 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             if (button == HOME)
                 continue;
 
-            if (mapping != null) {
-                var button_mapping = mapping.get_mapping_for_button (button);
-                if (has_control (controller, button_mapping))
+            if (bindings != null) {
+                var id = bindings.get_binding_for_button (button);
+                if (has_control (controller, id))
                     continue;
 
-                if (mapping.get_layer_for_button (button) != null)
+                if (bindings.get_layer_for_button (button) != null)
                     continue;
             }
 
-            if (global_mapping != null) {
-                var button_mapping = global_mapping.get_mapping_for_button (button);
-                if (has_control (global_controller, button_mapping))
+            if (global_bindings != null) {
+                var id = global_bindings.get_binding_for_button (button);
+                if (has_control (global_controller, id))
                     continue;
 
-                if (global_mapping.get_layer_for_button (button) != null)
+                if (global_bindings.get_layer_for_button (button) != null)
                     continue;
             }
 
@@ -1092,14 +1092,14 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                 if (!layer.active)
                     continue;
 
-                var button_mapping = layer.mapping.get_mapping_for_button (button);
+                var id = layer.bindings.get_binding_for_button (button);
 
-                if (controller != null && has_control (controller, button_mapping)) {
+                if (controller != null && has_control (controller, id)) {
                     found_button = true;
                     break;
                 }
 
-                if (global_controller != null && has_control (global_controller, button_mapping)) {
+                if (global_controller != null && has_control (global_controller, id)) {
                     found_button = true;
                     break;
                 }
@@ -1116,21 +1116,21 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         }
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
-            if (mapping != null) {
-                var trigger_mapping = mapping.get_mapping_for_trigger (trigger);
-                if (has_control (controller, trigger_mapping))
+            if (bindings != null) {
+                var id = bindings.get_binding_for_trigger (trigger);
+                if (has_control (controller, id))
                     continue;
 
-                if (mapping.get_layer_for_trigger (trigger) != null)
+                if (bindings.get_layer_for_trigger (trigger) != null)
                     continue;
             }
 
-            if (global_mapping != null) {
-                var trigger_mapping = global_mapping.get_mapping_for_trigger (trigger);
-                if (has_control (global_controller, trigger_mapping))
+            if (global_bindings != null) {
+                var id = global_bindings.get_binding_for_trigger (trigger);
+                if (has_control (global_controller, id))
                     continue;
 
-                if (global_mapping.get_layer_for_trigger (trigger) != null)
+                if (global_bindings.get_layer_for_trigger (trigger) != null)
                     continue;
             }
 
@@ -1142,14 +1142,14 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                 if (!layer.active)
                     continue;
 
-                var trigger_mapping = layer.mapping.get_mapping_for_trigger (trigger);
+                var id = layer.bindings.get_binding_for_trigger (trigger);
 
-                if (controller != null && has_control (controller, trigger_mapping)) {
+                if (controller != null && has_control (controller, id)) {
                     found_trigger = true;
                     break;
                 }
 
-                if (global_controller != null && has_control (global_controller, trigger_mapping)) {
+                if (global_controller != null && has_control (global_controller, id)) {
                     found_trigger = true;
                     break;
                 }
@@ -1166,10 +1166,10 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {
-            if (mapping != null && has_stick (controller, mapping, stick))
+            if (bindings != null && has_stick (controller, bindings, stick))
                 continue;
 
-            if (global_mapping != null && has_stick (global_controller, global_mapping, stick))
+            if (global_bindings != null && has_stick (global_controller, global_bindings, stick))
                 continue;
 
             bool found_stick = false;
@@ -1180,12 +1180,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                 if (!layer.active)
                     continue;
 
-                if (controller != null && has_stick (controller, layer.mapping, stick)) {
+                if (controller != null && has_stick (controller, layer.bindings, stick)) {
                     found_stick = true;
                     break;
                 }
 
-                if (global_controller != null && has_stick (global_controller, layer.mapping, stick)) {
+                if (global_controller != null && has_stick (global_controller, layer.bindings, stick)) {
                     found_stick = true;
                     break;
                 }

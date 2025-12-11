@@ -116,18 +116,16 @@ public class Highscore.PlatformController : Object {
         return mapping_set;
     }
 
-    public PlatformGamepadMapping get_gamepad_mapping (Game? game, Gamepad gamepad) {
+    public GamepadBindings get_gamepad_bindings (Game? game, Gamepad gamepad) {
         var mapping_set = get_mapping_set (game);
 
-        var mapping = mapping_set.get_mapping_for_gamepad (gamepad);
-        if (mapping != null)
-            return mapping;
+        var bindings = mapping_set.get_bindings_for_gamepad (gamepad);
+        if (bindings != null)
+            return bindings;
 
-        var default_mapping = mapping_set.get_default_gamepad_mapping (
+        return mapping_set.get_default_gamepad_bindings (
             gamepad.gamepad_type.layout
         );
-
-        return default_mapping;
     }
 
     public KeyboardBindings get_keyboard_bindings (Game? game) {

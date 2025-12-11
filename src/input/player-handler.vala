@@ -135,12 +135,12 @@ public class Highscore.PlayerHandler {
             }
 
             if (gamepad != null) {
-                var gamepad_mapping = controller.get_gamepad_mapping (runner.game, gamepad);
-                if (gamepad_mapping != null) {
+                var gamepad_bindings = controller.get_gamepad_bindings (runner.game, gamepad);
+                if (gamepad_bindings != null) {
                     try {
-                        load_gamepad_mapping (controller, gamepad_mapping, layers[0]);
+                        load_gamepad_bindings (controller, gamepad_bindings, layers[0]);
                     } catch (MappingError e) {
-                        warning ("Failed to load gamepad mapping: %s", e.message);
+                        warning ("Failed to load gamepad bindings: %s", e.message);
                     }
                 }
             }
@@ -165,12 +165,12 @@ public class Highscore.PlayerHandler {
             }
 
             if (gamepad != null) {
-                var gamepad_mapping = global_controller.get_gamepad_mapping (runner.game, gamepad);
-                if (gamepad_mapping != null) {
+                var gamepad_bindings = global_controller.get_gamepad_bindings (runner.game, gamepad);
+                if (gamepad_bindings != null) {
                     try {
-                        load_gamepad_mapping (global_controller, gamepad_mapping, layers[0]);
+                        load_gamepad_bindings (global_controller, gamepad_bindings, layers[0]);
                     } catch (MappingError e) {
-                        warning ("Failed to load gamepad mapping: %s", e.message);
+                        warning ("Failed to load gamepad bindings: %s", e.message);
                     }
                 }
             }
@@ -225,7 +225,7 @@ public class Highscore.PlayerHandler {
                 var control1 = key_handlers[key.key].get_id ();
                 var control2 = parts[0];
                 throw new MappingError.DUPLICATE_MAPPING (
-                    "Key %s cannot be mapped to both '%s' and '%s'",
+                    "Key %s cannot be bound to both '%s' and '%s'",
                     key.key.get_name (), control1, control2
                 );
             }
@@ -260,48 +260,48 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    private void load_gamepad_mapping (
+    private void load_gamepad_bindings (
         PlatformController controller,
-        PlatformGamepadMapping mapping,
+        GamepadBindings bindings,
         LayerData layer
     ) throws MappingError {
         if (gamepad == null)
             return;
 
-        foreach (var button in mapping.list_button_mappings ())
-            load_button_mapping (controller, layer, button.button, button.control);
+        foreach (var binding in bindings.list_button_bindings ())
+            load_button_binding (controller, layer, binding.button, binding.control);
 
-        foreach (var trigger in mapping.list_trigger_mappings ())
-            load_trigger_mapping (controller, layer, trigger.trigger, trigger.control);
+        foreach (var binding in bindings.list_trigger_bindings ())
+            load_trigger_binding (controller, layer, binding.trigger, binding.control);
 
-        foreach (var stick in mapping.list_stick_mappings ()) {
-            if (stick.stick in layer.stick_data) {
-                var stick_id = stick.stick.get_id ();
-                var control1 = layer.stick_data[stick.stick].to_string ();
-                var control2 = stick.control;
+        foreach (var binding in bindings.list_stick_bindings ()) {
+            if (binding.stick in layer.stick_data) {
+                var stick_id = binding.stick.get_id ();
+                var control1 = layer.stick_data[binding.stick].to_string ();
+                var control2 = binding.control;
                 throw new MappingError.DUPLICATE_MAPPING (
-                    "Stick '%s' cannot be mapped to both '%s' and '%s'",
+                    "Stick '%s' cannot be bound to both '%s' and '%s'",
                     stick_id, control1, control2
                 );
             }
 
-            var mapping_parts = stick.control.split ("|");
+            var parts = binding.control.split ("|");
 
-            if (mapping_parts.length != 1 && mapping_parts.length != InputDirection.N_DIRECTIONS) {
-                var stick_id = stick.stick.get_id ();
+            if (parts.length != 1 && parts.length != InputDirection.N_DIRECTIONS) {
+                var stick_id = binding.stick.get_id ();
                 throw new MappingError.INVALID_MAPPING (
-                    "Stick %s can only be mapped to a single stick, single d-pad or %d buttons",
+                    "Stick %s can only be bound to a single stick, single d-pad or %d buttons",
                     stick_id, InputDirection.N_DIRECTIONS
                 );
             }
 
-            if (mapping_parts.length == 1)
-                load_stick_to_single_control_mapping (controller, layer, stick.stick, mapping_parts[0]);
+            if (parts.length == 1)
+                load_stick_to_single_control_binding (controller, layer, binding.stick, parts[0]);
             else
-                load_stick_to_buttons_mapping (controller, layer, stick.stick, mapping_parts);
+                load_stick_to_buttons_binding (controller, layer, binding.stick, parts);
         }
 
-        foreach (var l in mapping.list_layers ()) {
+        foreach (var l in bindings.list_layers ()) {
             if (layer.index != 0) {
                 throw new MappingError.INVALID_LAYER (
                     "Non-default layers cannot contain other layers"
@@ -309,12 +309,12 @@ public class Highscore.PlayerHandler {
             }
 
             var layer_data = new LayerData (layers.length, l.button, l.trigger);
-            load_gamepad_mapping (controller, l.mapping, layer_data);
+            load_gamepad_bindings (controller, l.bindings, layer_data);
             layers += layer_data;
         }
     }
 
-    private void load_button_mapping (
+    private void load_button_binding (
         PlatformController controller,
         LayerData layer,
         Gamepad.Button button,
@@ -353,7 +353,7 @@ public class Highscore.PlayerHandler {
             var control1 = layer.button_handlers[button].get_id ();
             var control2 = handler.get_id ();
             throw new MappingError.DUPLICATE_MAPPING (
-                "Button '%s' cannot be mapped to both '%s' and '%s'",
+                "Button '%s' cannot be bound to both '%s' and '%s'",
                 button_id, control1, control2
             );
         } else {
@@ -361,7 +361,7 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    private void load_trigger_mapping (
+    private void load_trigger_binding (
         PlatformController controller,
         LayerData layer,
         Gamepad.Trigger trigger,
@@ -400,7 +400,7 @@ public class Highscore.PlayerHandler {
             var control1 = layer.trigger_handlers[trigger].get_id ();
             var control2 = handler.get_id ();
             throw new MappingError.DUPLICATE_MAPPING (
-                "Trigger '%s' cannot be mapped to both '%s' and '%s'",
+                "Trigger '%s' cannot be bound to both '%s' and '%s'",
                 trigger_id, control1, control2
             );
         } else {
@@ -408,7 +408,7 @@ public class Highscore.PlayerHandler {
         }
     }
 
-    private void load_stick_to_single_control_mapping (
+    private void load_stick_to_single_control_binding (
         PlatformController controller,
         LayerData layer,
         Gamepad.Stick stick,
@@ -431,7 +431,7 @@ public class Highscore.PlayerHandler {
         if (control.get_control_type () == BUTTON) {
             var stick_id = stick.get_id ();
             throw new MappingError.INVALID_MAPPING (
-                "Stick %s cannot be mapped to a single button", stick_id
+                "Stick %s cannot be bound to a single button", stick_id
             );
         }
 
@@ -455,7 +455,7 @@ public class Highscore.PlayerHandler {
         layer.stick_data[stick] = data;
     }
 
-    private void load_stick_to_buttons_mapping (
+    private void load_stick_to_buttons_binding (
         PlatformController controller,
         LayerData layer,
         Gamepad.Stick stick,
