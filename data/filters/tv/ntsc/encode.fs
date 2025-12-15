@@ -13,24 +13,58 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
-bool useLinearFilter() {
-  return (u_platform == PLATFORM_ATARI_7800 && u_region == REGION_NTSC) ||
-         u_platform == PLATFORM_MEGA_DRIVE ||
-         u_platform == PLATFORM_MEGA_DRIVE_32X ||
-         u_platform == PLATFORM_SEGA_SATURN;
+vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
+  vec2 dx = vec2(size.z * 0.5, 0.0);
+
+  // Leave a bit of rainbowing for MD, remove it entirely for 32X and Saturn
+  float strength = (u_platform == PLATFORM_MEGA_DRIVE) ? 0.6 : 0.5;
+
+  return mix(
+    getTexel(tex, size, uv - dx),
+    getTexel(tex, size, uv + dx),
+    strength
+  );
+}
+
+vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
+  if (SignalType == SIGNAL_COMPOSITE) {
+    // Reduce artifacting when using composite for some platforms. Some of them
+    // likely do some preprocessing, but for the large part this is just a
+    // workaround for imprecise Y/C separation resulting in more artifacting
+    // than it would be otherwise + some effects require a comb filter
+
+    // The first tower in Tower Toppler is grey, not yellow nor blue. See:
+    // - https://www.youtube.com/watch?v=qHfC0gwkW4k
+    // - https://www.youtube.com/watch?v=VhROjEIFWd0
+    // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
+    if (u_platform == PLATFORM_ATARI_7800)
+      return texture(u_passOutputYUV, v_texCoord);
+
+    // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
+    // and Saturn. Sources:
+    // Mega Drive:
+    // https://www.youtube.com/watch?v=j-G02cjXpZ0
+    // https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
+    // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
+    // 32X (??? Maybe it alternates phase between frames, but I don't know):
+    // https://www.youtube.com/watch?v=akqTMnm1v54
+    // Saturn (fixed properly with a comb filter):
+    // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
+    if (u_platform == PLATFORM_MEGA_DRIVE ||
+        u_platform == PLATFORM_MEGA_DRIVE_32X ||
+        u_platform == PLATFORM_SEGA_SATURN) {
+      return getBlend(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+    }
+  }
+
+  return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
 }
 
 vec4 hs_main() {
   if (SignalType == SIGNAL_RGB)
     return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
 
-  vec3 yuv;
-
-  if (useLinearFilter() && SignalType == SIGNAL_COMPOSITE)
-    yuv = texture(u_passOutputYUV, v_texCoord).xyz;
-  else
-    yuv = getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
-
+  vec3 yuv = getYUV(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
   vec2 colorburst = texture(u_passOutputColorburst, originalTexCoord).xy;
 
   if (SignalType == SIGNAL_COMPOSITE) {
