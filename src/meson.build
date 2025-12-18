@@ -221,7 +221,6 @@ highscore_sources = [
   'platforms/nintendo-64/nintendo-64-emulation-mode.vala',
   'platforms/nintendo-64/nintendo-64-game-data.vala',
   'platforms/nintendo-64/nintendo-64-metadata.vala',
-  'platforms/nintendo-64/nintendo-64-overrides.vala',
   'platforms/nintendo-64/nintendo-64-pak.vala',
   'platforms/nintendo-64/nintendo-64-parser.vala',
   'platforms/nintendo-64/nintendo-64-performance-group.vala',

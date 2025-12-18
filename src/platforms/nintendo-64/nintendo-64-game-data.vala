@@ -23,8 +23,61 @@ namespace Highscore.Nintendo64 {
             if (BIO_SENSOR in this)
                 strs += "bio-sensor";
 
-            return "[%s]".printf (string.joinv (" | ", strs));
+            return "%s".printf (string.joinv ("|", strs));
         }
+
+        private static SupportedPaks? from_string_single (string str) {
+            if (str == "memory-pak")
+                return MEMORY_PAK;
+
+            if (str == "rumble-pak")
+                return RUMBLE_PAK;
+
+            if (str == "transfer-pak")
+                return TRANSFER_PAK;
+
+            if (str == "bio-sensor")
+                return BIO_SENSOR;
+
+            return null;
+        }
+
+        public static SupportedPaks? from_string (string str) {
+            var parts = str.split ("|");
+
+            SupportedPaks ret = 0;
+
+            foreach (var part in parts) {
+                var pak = from_string_single (part.strip ());
+                if (pak == null)
+                    return null;
+
+                ret |= pak;
+            }
+
+            return ret;
+        }
+    }
+
+    private static Json.Object? crc_data = null;
+    private static Json.Object? md5_data = null;
+
+    private Json.Array? find_game_data_do (string md5, uint64 crc) {
+        if (crc_data == null)
+            crc_data = JsonUtils.read_database ("nintendo-64-game-data-crc").get_object ();
+
+        var crc_str = "%16llX".printf (crc);
+
+        if (crc_data.has_member (crc_str))
+            return crc_data.get_array_member (crc_str);
+
+        if (md5_data == null)
+            md5_data = JsonUtils.read_database ("nintendo-64-game-data-md5").get_object ();
+
+        if (md5_data.has_member (md5))
+            return md5_data.get_array_member (md5);
+
+        return null;
     }
 
     public struct GameData {
@@ -32,60 +85,18 @@ namespace Highscore.Nintendo64 {
         SupportedPaks paks;
     }
 
-    private inline Overrides.GameDataMD5? find_override_by_md5 (string md5) {
-        void *ret = Posix.bsearch (
-            md5,
-            Overrides.GAME_DATA_MD5,
-            Overrides.GAME_DATA_MD5.length,
-            sizeof (Overrides.GameDataMD5),
-            (a, b) => {
-                var needle = (string) a;
-                var override = (Overrides.GameDataMD5 *) b;
-                return strcmp (needle, override.md5);
-            }
-        );
-
-        if (ret == null)
-            return null;
-
-        return * ((Overrides.GameDataMD5 *) ret);
-    }
-
-    private inline Overrides.GameDataCRC? find_override_by_crc (uint64 crc) {
-        void *ret = Posix.bsearch (
-            (void *) crc,
-            Overrides.GAME_DATA_CRC,
-            Overrides.GAME_DATA_CRC.length,
-            sizeof (Overrides.GameDataCRC),
-            (a, b) => {
-                uint64 needle = (uint64) a;
-                var override = (Overrides.GameDataCRC *) b;
-
-                if (needle < override.crc)
-                    return -1;
-
-                if (needle > override.crc)
-                    return 1;
-
-                return 0;
-            }
-        );
-
-        if (ret == null)
-            return null;
-
-        return * ((Overrides.GameDataCRC *) ret);
-    }
-
     public GameData find_game_data (string md5, uint64 crc) {
-        var md5_override = find_override_by_md5 (md5);
-        if (md5_override != null)
-            return { md5_override.players, md5_override.paks };
+        var found_data = find_game_data_do (md5, crc);
+        if (found_data == null)
+            return { DEFAULT_PLAYERS, DEFAULT_PAKS };
 
-        var crc_override = find_override_by_crc (crc);
-        if (crc_override != null)
-            return { crc_override.players, crc_override.paks };
+        uint8 players = (uint8) found_data.get_int_element (0);
+        var paks_str = found_data.get_string_element (1);
+        var paks = SupportedPaks.from_string (paks_str);
 
-        return { DEFAULT_PLAYERS, DEFAULT_PAKS };
+        if (paks == null)
+            error ("Unknown paks: %s", paks_str);
+
+        return { players, paks };
     }
 }
