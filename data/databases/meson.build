@@ -1,4 +1,5 @@
 highscore_databases = [
+  'atari-lynx-rotation',
   'nintendo-ds-screen-gap',
 ]
 

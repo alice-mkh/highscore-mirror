@@ -1,0 +1,11 @@
+{
+    /* md5 -> "none", "left", "right" */
+    "13cb869b95c67c532efdd0e924e37299": "right", /* Centipede (USA) (Proto) */
+    "0b572c0dfb938849eeec39b2c9583547": "left",  /* Gauntlet - The Third Encounter (USA, Europe) */
+    "8815ea087af1aa89b4f7b65bd3cb8534": "left",  /* Gauntlet - The Third Encounter (USA, Europe) (Beta) (1990-06-04) */
+    "f96a0ddcc72c971226e8fdfd95607c88": "left",  /* Klax (USA, Europe) */
+    "57043e8e79588c067118a4d5f307cd76": "left",  /* Klax (USA, Europe) (Beta) */
+    "7ee41edaef283459c9df93366c5da267": "right", /* Lexis (USA) */
+    "276b9be28571189912f05d321fcb04ef": "right", /* NFL Football (USA, Europe) */
+    "abfd6ae93c31e8f59aa934ad922cb4dd": "right"  /* Raiden (USA) (Proto) */
+}
