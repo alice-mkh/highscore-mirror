@@ -8,5 +8,7 @@
     "SLES-00658": "analog-toggle-bug", /* Need for Speed II (Europe) */
     "SLUS-00276": "analog-toggle-bug", /* Need for Speed II (US) */
     "SLES-01154": "analog-toggle-bug", /* Need for Speed III — Hot Pursuit (Europe) */
-    "SLUS-00620": "analog-toggle-bug"  /* Need for Speed III — Hot Pursuit (US) */
+    "SLUS-00620": "analog-toggle-bug", /* Need for Speed III — Hot Pursuit (US) */
+    "SLPS-00895": "analog-toggle-bug", /* Over Drivin' II (Japan) */
+    "SLPS-01593": "analog-toggle-bug"  /* Over Drivin' III - Hot Pursuit (Japan) */
 }
