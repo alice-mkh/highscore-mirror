@@ -5,6 +5,7 @@ highscore_databases = [
   'nintendo-64-game-data-crc',
   'nintendo-64-game-data-md5',
   'nintendo-ds-screen-gap',
+  'playstation-missing-ids',
 ]
 
 strip_json = meson.project_source_root () / 'build-aux' / 'strip-json.py'
