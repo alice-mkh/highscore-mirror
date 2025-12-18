@@ -22,6 +22,14 @@ public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     }
 
     public bool supports_light_phaser () {
-        return Overrides.supports_light_phaser (id);
+        var db = JsonUtils.read_database ("master-system-controllers").get_object ();
+
+        var id_str = "%016llX".printf (id);
+        if (!db.has_member (id_str))
+            return false;
+
+        var controller_str = db.get_string_member (id_str);
+
+        return controller_str == "phaser";
     }
 }

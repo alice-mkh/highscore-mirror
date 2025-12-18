@@ -1,5 +1,6 @@
 highscore_databases = [
   'atari-lynx-rotation',
+  'master-system-controllers',
   'nintendo-ds-screen-gap',
 ]
 
