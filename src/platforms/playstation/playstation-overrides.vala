@@ -2,6 +2,7 @@
 
 namespace Highscore.PlayStation.Overrides {
     private static Json.Object? missing_id_db = null;
+    private static Json.Object? quirks_db = null;
     private static Json.Object? sbi_db = null;
 
     [Flags]
@@ -12,18 +13,34 @@ namespace Highscore.PlayStation.Overrides {
         DEFAULT = DIGITAL | ANALOG | DUALSHOCK,
     }
 
-    // These games misbehave when switching between the standard and DualShock controllers.
-    private const string[] CONTROLLER_SWITCH_PROBLEM_GAMES = {
-        "SLES-00658", // Need for Speed II [E][F][G][I][S][Se]
-        "SLES-00880", // NASCAR 98 [G]
-        "SLES-00905", // NASCAR 98 [E]
-        "SLES-01154", // Need for Speed III — Hot Pursuit [E][F][G][I][S][Se]
-        "SLPS-01295", // NASCAR 98 [J]
-        "SLUS-00276", // Need for Speed II [E][F][G][I][S][Se]
-        "SLUS-00521", // NASCAR 98 [E]
-        "SLUS-00620", // Need for Speed III — Hot Pursuit [E][F][G][I][S][Se]
-        "SLUS-00647", // NASCAR 98 — Collector's Edition [E]
-    };
+    [Flags]
+    public enum Quirks {
+        // These games misbehave when switching between the standard and DualShock controllers
+        ANALOG_TOGGLE_BUG;
+
+        private static Quirks? from_string_single (string str) {
+            if (str == "analog-toggle-bug")
+                return ANALOG_TOGGLE_BUG;
+
+            return null;
+        }
+
+        public static Quirks? from_string (string str) {
+            var parts = str.split ("|");
+
+            Quirks ret = 0;
+
+            foreach (var part in parts) {
+                var pak = from_string_single (part.strip ());
+                if (pak == null)
+                    return null;
+
+                ret |= pak;
+            }
+
+            return ret;
+        }
+    }
 
     public string? get_disc_id (string checksum) {
         if (missing_id_db == null)
@@ -35,28 +52,27 @@ namespace Highscore.PlayStation.Overrides {
         return missing_id_db.get_string_member (checksum);
     }
 
+    public Quirks get_quirks (string disc_id) {
+        if (quirks_db == null)
+            quirks_db = JsonUtils.read_database ("playstation-quirks").get_object ();
+
+        if (!sbi_db.has_member (disc_id))
+            return 0;
+
+        var str = sbi_db.get_string_member (disc_id);
+        var quirks = Quirks.from_string (str);
+
+        if (quirks == null)
+            error ("Invalid quirks: %s", str);
+
+        return quirks;
+    }
+
     public bool get_needs_sbi (string disc_id) {
         if (sbi_db == null)
             sbi_db = JsonUtils.read_database ("playstation-sbi-games").get_object ();
 
         return sbi_db.has_member (disc_id);
-    }
-
-    public bool should_avoid_switching_controller (string disc_id) {
-        void *ret = Posix.bsearch (
-            disc_id,
-            CONTROLLER_SWITCH_PROBLEM_GAMES,
-            CONTROLLER_SWITCH_PROBLEM_GAMES.length,
-            sizeof (string),
-            (a, b) => {
-                var needle = (string) a;
-                var hay_pointer = (string **) b;
-
-                return strcmp (needle, *hay_pointer);
-            }
-        );
-
-        return ret != null;
     }
 
     private inline GameInputEntry? get_game_entry (string disc_id) {

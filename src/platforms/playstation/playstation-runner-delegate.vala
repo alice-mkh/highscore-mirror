@@ -177,9 +177,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     // Check if the game misbehaves when changing controllers, and avoid updating controllers if so.
     private async void try_update_controller_for_player (uint player) throws Error {
         var metadata = runner.game.metadata as Metadata;
-        var avoid_switching = Overrides.should_avoid_switching_controller (metadata.disc_id);
+        var quirks = Overrides.get_quirks (metadata.disc_id);
 
-        if (avoid_switching)
+        if (ANALOG_TOGGLE_BUG in quirks)
             return;
 
         yield update_controller_for_player (player);

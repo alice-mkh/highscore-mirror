@@ -1,0 +1,12 @@
+{
+    /* disc id -> "analog-toggle-bug" */
+    "SLES-00880": "analog-toggle-bug", /* NASCAR 98 (Europe) */
+    "SLES-00905": "analog-toggle-bug", /* NASCAR 98 (Germany) */
+    "SLPS-01295": "analog-toggle-bug", /* NASCAR 98 (Japan) */
+    "SLUS-00521": "analog-toggle-bug", /* NASCAR 98 (US) */
+    "SLUS-00647": "analog-toggle-bug", /* NASCAR 98 — Collector's Edition (US) */
+    "SLES-00658": "analog-toggle-bug", /* Need for Speed II (Europe) */
+    "SLUS-00276": "analog-toggle-bug", /* Need for Speed II (US) */
+    "SLES-01154": "analog-toggle-bug", /* Need for Speed III — Hot Pursuit (Europe) */
+    "SLUS-00620": "analog-toggle-bug"  /* Need for Speed III — Hot Pursuit (US) */
+}
