@@ -238,7 +238,6 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-layout-mode.vala',
   'platforms/nintendo-ds/nintendo-ds-layout-switcher.vala',
   'platforms/nintendo-ds/nintendo-ds-overlay-menu.vala',
-  'platforms/nintendo-ds/nintendo-ds-overrides.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-platform.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',

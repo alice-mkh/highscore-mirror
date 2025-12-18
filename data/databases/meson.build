@@ -1,4 +1,5 @@
 highscore_databases = [
+  'nintendo-ds-screen-gap',
 ]
 
 strip_json = meson.project_source_root () / 'build-aux' / 'strip-json.py'
