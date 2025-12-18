@@ -59,6 +59,7 @@ confinc = include_directories('.')
 i18n = import('i18n')
 gnome = import('gnome')
 fs = import('fs')
+python = import('python')
 
 gee = dependency('gee-0.8')
 gio = dependency('gio-2.0', version: '>= 2.74')
@@ -80,6 +81,9 @@ vulkan = dependency('vulkan')
 pulse = dependency('libpulse-simple')
 glycin = dependency('glycin-2')
 glycin_gtk = dependency('glycin-gtk4-2')
+json_glib = dependency('json-glib-1.0')
+
+python3 = python.find_installation('python3')
 
 # FIXME: Remove this once meson is fixed
 add_global_arguments('-w', language: 'c')

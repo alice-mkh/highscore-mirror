@@ -45,7 +45,7 @@ insert_final_newline = false
 [*.{tmpl,desktop,desktop.in,service,service.in,conf,filter,controls,overlay}]
 insert_final_newline = false
 
-[*.json]
+[*.json, *.json.in]
 indent_size = 4
 tab_size = 4
 indent_style = space

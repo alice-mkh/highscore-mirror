@@ -88,5 +88,6 @@ install_subdir('overlays',
   install_dir: datadir / 'highscore'
 )
 
+subdir('databases')
 subdir('icons')
 subdir('schemas')

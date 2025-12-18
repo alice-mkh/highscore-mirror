@@ -536,6 +536,7 @@ highscore_deps = [
   glycin,
   glycin_gtk,
   gtk,
+  json_glib,
   libadwaita,
   libhighscore,
   libmanette,
