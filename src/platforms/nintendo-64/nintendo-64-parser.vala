@@ -107,6 +107,12 @@ public class Highscore.Nintendo64.Parser : GameParser {
         for (var i = 0; i < CRC_LENGTH; i++)
             crc |= (uint64) crc_buffer[i] << ((CRC_LENGTH - i - 1) * 8);
 
+        if (PARSERS in Debug.get_flags ()) {
+            parser_debug (
+                "Calculated CRC: %08X %08X", (uint32) (crc >> 32), (uint32) crc
+            );
+        }
+
         var md5 = get_md5 (stream);
 
         var data = find_game_data (md5, crc);
