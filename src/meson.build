@@ -399,6 +399,7 @@ highscore_sources = [
   'utils/flatpak-utils.vala',
   'utils/image-utils.vala',
   'utils/input-direction.vala',
+  'utils/json-utils.vala',
   'utils/license-utils.vala',
   'utils/placeholder-model.vala',
   'utils/resource-utils.vala',
