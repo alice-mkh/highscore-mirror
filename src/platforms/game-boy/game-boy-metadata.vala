@@ -66,7 +66,9 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         if (!supports_gbc)
             return false;
 
-        return Overrides.is_gba_enhanced (title);
+        var db = JsonUtils.read_database ("game-boy-gba-games").get_object ();
+
+        return db.has_member (title);
     }
 
     public Hs.GameBoyModel[] get_supported_models () {

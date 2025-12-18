@@ -156,7 +156,6 @@ highscore_sources = [
   'platforms/game-boy/game-boy-controller-set.vala',
   'platforms/game-boy/game-boy-metadata.vala',
   'platforms/game-boy/game-boy-model.vala',
-  'platforms/game-boy/game-boy-overrides.vala',
   'platforms/game-boy/game-boy-parser.vala',
   'platforms/game-boy/game-boy-platform.vala',
   'platforms/game-boy/game-boy-properties.vala',
