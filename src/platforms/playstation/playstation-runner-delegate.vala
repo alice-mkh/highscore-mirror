@@ -5,6 +5,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     public AnalogMode analog_mode { get; set; }
 
     private Overrides.ControllerFlags controller_flags;
+    private Overrides.Quirks quirks;
     private Hs.PlayStationDualShockMode ds_mode[Hs.PLAYSTATION_MAX_PLAYERS];
 
     private Settings settings;
@@ -23,6 +24,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         var metadata = runner.game.metadata as Metadata;
 
         controller_flags = Overrides.get_controllers (metadata.disc_id);
+        quirks = Overrides.get_quirks (metadata.disc_id);
 
         for (uint player = 0; player < Hs.PLAYSTATION_MAX_PLAYERS; player++)
             ds_mode[player] = ANALOG;
@@ -176,9 +178,6 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
 
     // Check if the game misbehaves when changing controllers, and avoid updating controllers if so.
     private async void try_update_controller_for_player (uint player) throws Error {
-        var metadata = runner.game.metadata as Metadata;
-        var quirks = Overrides.get_quirks (metadata.disc_id);
-
         if (ANALOG_TOGGLE_BUG in quirks)
             return;
 
