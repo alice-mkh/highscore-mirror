@@ -256,7 +256,6 @@ highscore_sources = [
   'platforms/playstation/playstation-firmware-list.vala',
   'platforms/playstation/playstation-metadata.vala',
   'platforms/playstation/playstation-overrides.vala',
-  'platforms/playstation/playstation-overrides-input.vala',
   'platforms/playstation/playstation-parser.vala',
   'platforms/playstation/playstation-platform.vala',
   'platforms/playstation/playstation-properties.vala',

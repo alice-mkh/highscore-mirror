@@ -5,6 +5,7 @@ highscore_databases = [
   'nintendo-64-game-data-crc',
   'nintendo-64-game-data-md5',
   'nintendo-ds-screen-gap',
+  'playstation-controllers',
   'playstation-disc-sets',
   'playstation-missing-ids',
   'playstation-quirks',

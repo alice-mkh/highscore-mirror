@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.PlayStation.Overrides {
+    private static Json.Object? controllers_db = null;
     private static Json.Object? disc_sets_db = null;
     private static Json.Object? missing_id_db = null;
     private static Json.Object? quirks_db = null;
@@ -11,7 +12,36 @@ namespace Highscore.PlayStation.Overrides {
         DIGITAL,
         ANALOG,
         DUALSHOCK,
-        DEFAULT = DIGITAL | ANALOG | DUALSHOCK,
+        DEFAULT = DIGITAL | ANALOG | DUALSHOCK;
+
+        private static ControllerFlags? from_string_single (string str) {
+            if (str == "digital")
+                return DIGITAL;
+
+            if (str == "analog")
+                return ANALOG;
+
+            if (str == "dualshock")
+                return DUALSHOCK;
+
+            return null;
+        }
+
+        public static ControllerFlags? from_string (string str) {
+            var parts = str.split ("|");
+
+            ControllerFlags ret = 0;
+
+            foreach (var part in parts) {
+                var pak = from_string_single (part.strip ());
+                if (pak == null)
+                    return null;
+
+                ret |= pak;
+            }
+
+            return ret;
+        }
     }
 
     [Flags]
@@ -92,32 +122,19 @@ namespace Highscore.PlayStation.Overrides {
         return sbi_db.has_member (disc_id);
     }
 
-    private inline GameInputEntry? get_game_entry (string disc_id) {
-        void *ret = Posix.bsearch (
-            disc_id,
-            GAME_INPUT_DATA,
-            GAME_INPUT_DATA.length,
-            sizeof (GameInputEntry),
-            (a, b) => {
-                var needle = (string) a;
-                var entry = (GameInputEntry *) b;
-
-                return strcmp (needle, entry.disc_id);
-            }
-        );
-
-        if (ret == null)
-            return null;
-
-        return * ((GameInputEntry *) ret);
-    }
-
     public ControllerFlags get_controllers (string disc_id) {
-        var entry = get_game_entry (disc_id);
+        if (controllers_db == null)
+            controllers_db = JsonUtils.read_database ("playstation-controllers").get_object ();
 
-        if (entry == null)
+        if (!controllers_db.has_member (disc_id))
             return DEFAULT;
 
-        return entry.controllers;
+        var str = controllers_db.get_string_member (disc_id);
+        var flags = ControllerFlags.from_string (str);
+
+        if (flags == null)
+            error ("Invalid controllers: %s", str);
+
+        return flags;
     }
 }
