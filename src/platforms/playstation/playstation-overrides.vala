@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.PlayStation.Overrides {
+    private static Json.Object? disc_sets_db = null;
     private static Json.Object? missing_id_db = null;
     private static Json.Object? quirks_db = null;
     private static Json.Object? sbi_db = null;
@@ -40,6 +41,22 @@ namespace Highscore.PlayStation.Overrides {
 
             return ret;
         }
+    }
+
+    public string[]? get_disc_set (string disc_id) {
+        if (disc_sets_db == null)
+            disc_sets_db = JsonUtils.read_database ("playstation-disc-sets").get_object ();
+
+        if (!disc_sets_db.has_member (disc_id))
+            return null;
+
+        var array = disc_sets_db.get_array_member (disc_id);
+        string[] ret = {};
+
+        for (uint i = 0; i < array.get_length (); i++)
+            ret += array.get_string_element (i);
+
+        return ret;
     }
 
     public string? get_disc_id (string checksum) {

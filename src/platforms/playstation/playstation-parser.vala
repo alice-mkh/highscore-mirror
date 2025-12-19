@@ -76,7 +76,7 @@ public class Highscore.PlayStation.Parser : GameParser {
         if (disc_id == null)
             return;
 
-        var disc_set = DiscSets.get_disc_set (disc_id);
+        var disc_set = Overrides.get_disc_set (disc_id);
         if (disc_set == null)
             return;
 

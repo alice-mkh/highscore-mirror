@@ -253,8 +253,6 @@ highscore_sources = [
 
   'platforms/playstation/playstation-analog-mode.vala',
   'platforms/playstation/playstation-controller-set.vala',
-  'platforms/playstation/playstation-disc-sets.vala',
-  'platforms/playstation/playstation-disc-sets-data.vala',
   'platforms/playstation/playstation-firmware-list.vala',
   'platforms/playstation/playstation-metadata.vala',
   'platforms/playstation/playstation-overrides.vala',
