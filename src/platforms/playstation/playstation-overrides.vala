@@ -73,10 +73,10 @@ namespace Highscore.PlayStation.Overrides {
         if (quirks_db == null)
             quirks_db = JsonUtils.read_database ("playstation-quirks").get_object ();
 
-        if (!sbi_db.has_member (disc_id))
+        if (!quirks_db.has_member (disc_id))
             return 0;
 
-        var str = sbi_db.get_string_member (disc_id);
+        var str = quirks_db.get_string_member (disc_id);
         var quirks = Quirks.from_string (str);
 
         if (quirks == null)
