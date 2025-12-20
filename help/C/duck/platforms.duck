@@ -51,7 +51,7 @@ Highscore allows to run games from the following platforms:
 * *.nds
 [tr]
 * Nintendo (NES)
-* *.nes, *.nez, *.unf, *.unif
+* *.nes, *.nez
 [tr]
 * PlayStation
 * *.bin + *.cue, *.bin + *.cue + *.sbi

@@ -22,7 +22,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
     }
 
     public override string[] get_extensions () {
-        return { "nes", "nez", "unf", "unif" };
+        return { "nes", "nez" };
     }
 
     public override PlatformControllerSet create_controller_set () {
