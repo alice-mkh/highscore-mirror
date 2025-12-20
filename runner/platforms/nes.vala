@@ -6,14 +6,4 @@ public class Highscore.Nes.Server : PlatformServer {
         var nes_core = core as Hs.NesCore;
         return nes_core.get_players ();
     }
-
-    public async bool get_has_mic () throws Error {
-        var nes_core = core as Hs.NesCore;
-        return nes_core.get_has_mic ();
-    }
-
-    public async Hs.NesAccessory get_accessory () throws Error {
-        var nes_core = core as Hs.NesCore;
-        return nes_core.get_accessory ();
-    }
 }

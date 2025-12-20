@@ -22,20 +22,32 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         n_players = yield proxy.get_players ();
 
-        var accessory = yield proxy.get_accessory ();
-        switch (accessory) {
+        var metadata = runner.game.metadata as Metadata;
+        var system = metadata.system;
+
+        if (NES_NTSC in system)
+            system = NES_NTSC;
+        else if (FAMICOM in system)
+            system = FAMICOM;
+        else if (NES_PAL in system)
+            system = NES_PAL;
+        else if (DENDY in system)
+            system = DENDY;
+
+        switch (metadata.accessory) {
             case ZAPPER:
                 runner.set_controller_type (0, "nes-zapper");
                 break;
-            case PADDLE:
+            case ARKANOID:
                 runner.set_controller_type (0, "nes-paddle");
                 break;
+            case FOUR_PLAYERS:
+                break;
             default:
-            case NONE:
                 break;
         }
 
-        bool has_mic = yield proxy.get_has_mic ();
+        bool has_mic = (system == FAMICOM);
 
         for (int i = 0; i < Hs.NES_MAX_PLAYERS; i++)
             runner.set_control_enabled (i, "toggle-mic", has_mic && i == 1);

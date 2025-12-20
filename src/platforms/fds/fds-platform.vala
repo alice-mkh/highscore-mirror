@@ -21,6 +21,10 @@ public class Highscore.Fds.Platform : Nes.Platform {
         return new FirmwareList ();
     }
 
+    public override GameParser create_parser (File file) {
+        return new Parser (this, file);
+    }
+
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
     }

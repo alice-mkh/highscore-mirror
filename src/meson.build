@@ -149,6 +149,7 @@ highscore_sources = [
   'platforms/atari-lynx/atari-lynx-screen-set.vala',
 
   'platforms/fds/fds-firmware-list.vala',
+  'platforms/fds/fds-parser.vala',
   'platforms/fds/fds-platform.vala',
   'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
@@ -211,10 +212,15 @@ highscore_sources = [
   'platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala',
   'platforms/neo-geo-pocket-color/neo-geo-pocket-color-screen-set.vala',
 
+  'platforms/nes/nes-accessory.vala',
   'platforms/nes/nes-controller-set.vala',
+  'platforms/nes/nes-game-data.vala',
+  'platforms/nes/nes-metadata.vala',
+  'platforms/nes/nes-parser.vala',
   'platforms/nes/nes-platform.vala',
   'platforms/nes/nes-proxy.vala',
   'platforms/nes/nes-runner-delegate.vala',
+  'platforms/nes/nes-system.vala',
 
   'platforms/nintendo-64/nintendo-64-controller-set.vala',
   'platforms/nintendo-64/nintendo-64-emulation-mode.vala',
