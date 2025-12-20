@@ -15,12 +15,11 @@ namespace Highscore.Nes {
         if (!db.has_record (sha1))
             return { FAMICOM, NONE };
 
-        var entry = db.get_string_array (sha1);
+        var system_str = db.get_array_string_element (sha1, 0);
+        var system = System.from_string (system_str) ?? System.ANY;
 
-        assert (entry.length == 2);
-
-        var system = System.from_string (entry[0]) ?? System.ANY;
-        var accessory = Accessory.from_string (entry[1]) ?? Accessory.NONE;
+        var accessory_str = db.get_array_string_element (sha1, 1);
+        var accessory = Accessory.from_string (accessory_str) ?? Accessory.NONE;
 
         return { system, accessory };
     }
