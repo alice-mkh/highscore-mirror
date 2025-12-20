@@ -5,8 +5,8 @@
 public class Highscore.Nes.Parser : GameParser {
     private const string MAGIC_NUMBER = "NES\x1a";
 
-    private size_t HEADER_SIZE = 0x10;
-    private size_t TRAINER_SIZE = 0x200;
+    private const size_t HEADER_SIZE = 0x10;
+    private const size_t TRAINER_SIZE = 0x200;
 
     private System system;
     private Accessory accessory;
