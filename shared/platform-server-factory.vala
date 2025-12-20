@@ -17,11 +17,6 @@ namespace Highscore {
                 return connection.register_object<Atari7800.Server> (
                     @"$path$name", server
                 );
-            case FAMICOM_DISK_SYSTEM:
-                var server = Object.new (typeof (Fds.Server), runner: runner, core: core, null) as Fds.Server;
-                return connection.register_object<Fds.Server> (
-                    @"$path$name", server
-                );
             case GAME_BOY:
                 var server = Object.new (typeof (GameBoy.Server), runner: runner, core: core, null) as GameBoy.Server;
                 return connection.register_object<GameBoy.Server> (
@@ -89,10 +84,6 @@ namespace Highscore {
                 );
             case ATARI_7800:
                 return yield connection.get_proxy<Atari7800.Proxy> (
-                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
-                );
-            case FAMICOM_DISK_SYSTEM:
-                return yield connection.get_proxy<Fds.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case GAME_BOY:

@@ -103,7 +103,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
-        var n_discs = runner.game.get_media ().length;
+        var n_discs = runner.media_length;
         if (n_discs < 2)
             return null;
 
@@ -124,7 +124,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override OverlayMenuAddin? create_overlay_menu () {
-        var n_discs = runner.game.get_media ().length;
+        var n_discs = runner.media_length;
         if (n_discs < 2)
             return null;
 

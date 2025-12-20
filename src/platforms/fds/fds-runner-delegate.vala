@@ -1,44 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
-    public uint n_sides { get; private set; }
-    public uint side { get; set; }
-
     public RunnerDelegate (Runner runner) {
         Object (runner: runner);
     }
 
-    construct {
-        notify["side"].connect (() => {
-            var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
-            proxy.set_side.begin (side);
-        });
-    }
-
-    public override async void after_load () throws Error {
-        yield base.after_load ();
-
-        var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
-
-        n_sides = yield proxy.get_n_sides ();
-    }
-
-    public override async void after_reset (bool hard) throws Error {
-        yield base.after_reset (hard);
-
-        if (hard)
-            side = 0;
-    }
-
-    public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
-        yield base.after_load_state (metadata);
-
-        var proxy = runner.get_platform_proxy (FAMICOM_DISK_SYSTEM) as Proxy;
-
-        side = yield proxy.get_side ();
-    }
-
     public override Gtk.Widget? create_header_widget (FullscreenView view) {
+        var n_sides = runner.media_length;
         if (n_sides < 2)
             return null;
 
@@ -50,12 +18,15 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
         switcher.track_fullscreen (view);
 
-        bind_property ("side", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL);
+        runner.bind_property (
+            "current-media", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL
+        );
 
         return switcher;
     }
 
     public override OverlayMenuAddin? create_overlay_menu () {
+        var n_sides = runner.media_length;
         if (n_sides < 2)
             return null;
 
@@ -65,7 +36,9 @@ public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
 
         var switcher = new OverlayMenuMediaSwitcher ("fds", _("Switch Disk Side"), sides);
 
-        bind_property ("side", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL);
+        runner.bind_property (
+            "current-media", switcher, "selected-media", SYNC_CREATE | BIDIRECTIONAL
+        );
 
         return switcher;
     }

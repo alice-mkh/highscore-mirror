@@ -151,7 +151,6 @@ highscore_sources = [
   'platforms/fds/fds-firmware-list.vala',
   'platforms/fds/fds-parser.vala',
   'platforms/fds/fds-platform.vala',
-  'platforms/fds/fds-proxy.vala',
   'platforms/fds/fds-runner-delegate.vala',
 
   'platforms/game-boy/game-boy-controller-set.vala',

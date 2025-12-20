@@ -18,6 +18,7 @@ public class Highscore.Runner : Object {
 
     private uint last_current_media;
     public uint current_media { get; set; }
+    public uint media_length { get; private set; }
 
     public unowned Hs.CoreDescriptor core { get; construct; }
     public Platform platform { get; construct; }
@@ -366,6 +367,8 @@ public class Highscore.Runner : Object {
 
         for (uint i = 0; i < get_max_players (); i++)
             input_handler.reset_controller (i);
+
+        media_length = yield proxy.get_media_length ();
 
         yield delegate.after_load ();
 

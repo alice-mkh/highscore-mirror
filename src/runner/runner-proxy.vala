@@ -23,6 +23,7 @@ public interface Highscore.RunnerProxy : Object {
 
     public abstract async Hs.Region get_region () throws Error;
 
+    public abstract async uint get_media_length () throws Error;
     public abstract async uint get_current_media () throws Error;
     public abstract async void set_current_media (uint media) throws Error;
 

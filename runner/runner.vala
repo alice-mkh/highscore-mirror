@@ -221,4 +221,8 @@ public class Highscore.Runner : Object {
     public bool get_firmware_used (uint id) {
         return core.get_firmware_used (id);
     }
+
+    public uint get_media_length () {
+        return core.get_media_length ();
+    }
 }

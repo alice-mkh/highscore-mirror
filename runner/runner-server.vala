@@ -145,6 +145,10 @@ public class Highscore.RunnerServer : Object {
         return runner.get_region ();
     }
 
+    public async uint get_media_length () throws Error {
+        return runner.get_media_length ();
+    }
+
     public async uint get_current_media () throws Error {
         return runner.current_media;
     }
