@@ -22,13 +22,13 @@ public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     }
 
     public bool supports_light_phaser () {
-        var db = JsonUtils.read_database ("master-system-controllers").get_object ();
+        var db = new GameDatabase ("master-system-controllers");
 
         var id_str = "%016llX".printf (id);
-        if (!db.has_member (id_str))
+        if (!db.has_record (id_str))
             return false;
 
-        var controller_str = db.get_string_member (id_str);
+        var controller_str = db.get_string (id_str);
 
         return controller_str == "phaser";
     }

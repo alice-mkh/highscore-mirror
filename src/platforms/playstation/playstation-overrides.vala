@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.PlayStation.Overrides {
-    private static Json.Object? controllers_db = null;
-    private static Json.Object? disc_sets_db = null;
-    private static Json.Object? missing_id_db = null;
-    private static Json.Object? quirks_db = null;
-    private static Json.Object? sbi_db = null;
+    private static GameDatabase? controllers_db;
+    private static GameDatabase? disc_sets_db;
+    private static GameDatabase? missing_id_db;
+    private static GameDatabase? quirks_db;
+    private static GameDatabase? sbi_db;
 
     [Flags]
     public enum ControllerFlags {
@@ -75,38 +75,32 @@ namespace Highscore.PlayStation.Overrides {
 
     public string[]? get_disc_set (string disc_id) {
         if (disc_sets_db == null)
-            disc_sets_db = JsonUtils.read_database ("playstation-disc-sets").get_object ();
+            disc_sets_db = new GameDatabase ("playstation-disc-sets");
 
-        if (!disc_sets_db.has_member (disc_id))
+        if (!disc_sets_db.has_record (disc_id))
             return null;
 
-        var array = disc_sets_db.get_array_member (disc_id);
-        string[] ret = {};
-
-        for (uint i = 0; i < array.get_length (); i++)
-            ret += array.get_string_element (i);
-
-        return ret;
+        return disc_sets_db.get_string_array (disc_id);
     }
 
     public string? get_disc_id (string checksum) {
         if (missing_id_db == null)
-            missing_id_db = JsonUtils.read_database ("playstation-missing-id").get_object ();
+            missing_id_db = new GameDatabase ("playstation-missing-id");
 
-        if (!missing_id_db.has_member (checksum))
+        if (!missing_id_db.has_record (checksum))
             return null;
 
-        return missing_id_db.get_string_member (checksum);
+        return missing_id_db.get_string (checksum);
     }
 
     public Quirks get_quirks (string disc_id) {
         if (quirks_db == null)
-            quirks_db = JsonUtils.read_database ("playstation-quirks").get_object ();
+            quirks_db = new GameDatabase ("playstation-quirks");
 
-        if (!quirks_db.has_member (disc_id))
+        if (!quirks_db.has_record (disc_id))
             return 0;
 
-        var str = quirks_db.get_string_member (disc_id);
+        var str = quirks_db.get_string (disc_id);
         var quirks = Quirks.from_string (str);
 
         if (quirks == null)
@@ -117,19 +111,19 @@ namespace Highscore.PlayStation.Overrides {
 
     public bool get_needs_sbi (string disc_id) {
         if (sbi_db == null)
-            sbi_db = JsonUtils.read_database ("playstation-sbi-games").get_object ();
+            sbi_db = new GameDatabase ("playstation-sbi-games");
 
-        return sbi_db.has_member (disc_id);
+        return sbi_db.has_record (disc_id);
     }
 
     public ControllerFlags get_controllers (string disc_id) {
         if (controllers_db == null)
-            controllers_db = JsonUtils.read_database ("playstation-controllers").get_object ();
+            controllers_db = new GameDatabase ("playstation-controllers");
 
-        if (!controllers_db.has_member (disc_id))
+        if (!controllers_db.has_record (disc_id))
             return DEFAULT;
 
-        var str = controllers_db.get_string_member (disc_id);
+        var str = controllers_db.get_string (disc_id);
         var flags = ControllerFlags.from_string (str);
 
         if (flags == null)

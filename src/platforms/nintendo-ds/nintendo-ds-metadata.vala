@@ -16,10 +16,13 @@ public class Highscore.NintendoDs.Metadata : Object, GameMetadata {
 
     public float get_screen_gap () {
         if (screen_gap < 0) {
-            var db = JsonUtils.read_database ("nintendo-ds-screen-gap").get_object ();
+            var db = new GameDatabase ("nintendo-ds-screen-gap");
             var code_prefix = game_code.substring (0, 3);
 
-            screen_gap = (int) db.get_int_member_with_default (code_prefix, DEFAULT_SCREEN_GAP);
+            if (db.has_record (code_prefix))
+                screen_gap = db.get_int (code_prefix);
+            else
+                screen_gap = DEFAULT_SCREEN_GAP;
         }
 
         return screen_gap / SCREEN_HEIGHT;

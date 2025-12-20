@@ -59,44 +59,40 @@ namespace Highscore.Nintendo64 {
         }
     }
 
-    private static Json.Object? crc_data = null;
-    private static Json.Object? md5_data = null;
-
-    private Json.Array? find_game_data_do (string md5, uint64 crc) {
-        if (crc_data == null)
-            crc_data = JsonUtils.read_database ("nintendo-64-game-data-crc").get_object ();
-
-        var crc_str = "%16llX".printf (crc);
-
-        if (crc_data.has_member (crc_str))
-            return crc_data.get_array_member (crc_str);
-
-        if (md5_data == null)
-            md5_data = JsonUtils.read_database ("nintendo-64-game-data-md5").get_object ();
-
-        if (md5_data.has_member (md5))
-            return md5_data.get_array_member (md5);
-
-        return null;
-    }
+    private static GameDatabase? crc_db;
+    private static GameDatabase? md5_db;
 
     public struct GameData {
         uint8 players;
         SupportedPaks paks;
     }
 
-    public GameData find_game_data (string md5, uint64 crc) {
-        var found_data = find_game_data_do (md5, crc);
-        if (found_data == null)
-            return { DEFAULT_PLAYERS, DEFAULT_PAKS };
-
-        uint8 players = (uint8) found_data.get_int_element (0);
-        var paks_str = found_data.get_string_element (1);
+    private GameData get_game_data_from_db (GameDatabase db, string key) {
+        uint8 players = (uint8) db.get_array_int_element (key, 0);
+        var paks_str = db.get_array_string_element (key, 1);
         var paks = SupportedPaks.from_string (paks_str);
 
         if (paks == null)
             error ("Unknown paks: %s", paks_str);
 
         return { players, paks };
+    }
+
+    public GameData find_game_data (string md5, uint64 crc) {
+        if (crc_db == null)
+            crc_db = new GameDatabase ("nintendo-64-game-data-crc");
+
+        var crc_str = "%16llX".printf (crc);
+
+        if (crc_db.has_record (crc_str))
+            return get_game_data_from_db (crc_db, crc_str);
+
+        if (md5_db == null)
+            md5_db = new GameDatabase ("nintendo-64-game-data-md5");
+
+        if (md5_db.has_record (md5))
+            return get_game_data_from_db (md5_db, md5);
+
+        return { DEFAULT_PLAYERS, DEFAULT_PAKS };
     }
 }

@@ -2,16 +2,16 @@
 
 // Reference: https://atarilynxvault.com/lynx
 namespace Highscore.AtariLynx.Overrides {
-    private static Json.Object? rotation_overrides = null;
+    private static GameDatabase? db;
 
     public Rotation? find_rotation_override (string md5) {
-        if (rotation_overrides == null)
-            rotation_overrides = JsonUtils.read_database ("atari-lynx-rotation").get_object ();
+        if (db == null)
+            db = new GameDatabase ("atari-lynx-rotation");
 
-        if (!rotation_overrides.has_member (md5))
+        if (!db.has_record (md5))
             return null;
 
-        var rotation_str = rotation_overrides.get_string_member (md5);
+        var rotation_str = db.get_string (md5);
         var rotation = Rotation.from_string (rotation_str);
         if (rotation == null)
             error ("Invalid rotation specified for %s: %s", md5, rotation_str);
