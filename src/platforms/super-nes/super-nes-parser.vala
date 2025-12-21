@@ -16,7 +16,6 @@ public class Highscore.SuperNes.Parser : GameParser {
     private const uint EXLOROM_OFFSET = 0x407FB0;
     private const uint EXHIROM_OFFSET = 0x40FFB0;
 
-    private string fingerprint;
     private string title;
 
     public Parser (Highscore.Platform platform, File file) {
@@ -164,25 +163,20 @@ public class Highscore.SuperNes.Parser : GameParser {
 
     public override bool parse () throws Error {
         title = get_internal_title ();
-        fingerprint = Fingerprint.get_uid (file, platform.id);
 
         if (PARSERS in Debug.get_flags ())
             parser_debug ("Found title in the header: '%s'", title);
 
-        var checksum = fingerprint.replace ("snes-", "");
+        if (title == "Super GAMEBOY" || title == "Super GAMEBOY2") {
+            if (PARSERS in Debug.get_flags ()) {
+                bool is_sgb2 = title.has_suffix ("2");
+                parser_debug ("Skipping SGB%s firmware", is_sgb2 ? "2" : "");
+            }
 
-        var sgb_platform = PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
-        var list = FirmwareManager.get_instance ().list_firmware_for_platform (sgb_platform);
-
-        // Super Game Boy ROMs are valid SNES ROMs, but we should skip them
-        if (list.matches (checksum, null))
             return false;
+        }
 
         return true;
-    }
-
-    public override string get_media_uid () throws Error {
-        return fingerprint;
     }
 
     public override GameMetadata? get_metadata () throws Error {
