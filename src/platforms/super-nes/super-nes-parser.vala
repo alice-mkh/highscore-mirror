@@ -164,14 +164,13 @@ public class Highscore.SuperNes.Parser : GameParser {
     public override bool parse () throws Error {
         title = get_internal_title ();
 
-        if (PARSERS in Debug.get_flags ())
-            parser_debug ("Found title in the header: '%s'", title);
+        parser_debug ("Found title in the header: '%s'", title);
 
         if (title == "Super GAMEBOY" || title == "Super GAMEBOY2") {
-            if (PARSERS in Debug.get_flags ()) {
-                bool is_sgb2 = title.has_suffix ("2");
-                parser_debug ("Skipping SGB%s firmware", is_sgb2 ? "2" : "");
-            }
+            parser_debug (
+                "Skipping SGB%s firmware",
+                title.has_suffix ("2") ? "2" : ""
+            );
 
             return false;
         }
