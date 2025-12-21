@@ -26,6 +26,10 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
         return new ControllerSet ();
     }
 
+    public override GameMetadata? create_metadata () {
+        return new Metadata.empty ();
+    }
+
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
     }
