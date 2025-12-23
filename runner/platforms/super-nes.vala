@@ -2,8 +2,8 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.SuperNes.Server : PlatformServer {
-    public async uint get_players () throws Error {
+    public async void set_accessory (Hs.SuperNesAccessory accessory) throws Error {
         var snes_core = core as Hs.SuperNesCore;
-        return snes_core.get_players ();
+        snes_core.set_accessory (accessory);
     }
 }

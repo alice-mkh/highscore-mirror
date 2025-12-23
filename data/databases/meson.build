@@ -11,6 +11,8 @@ highscore_databases = [
   'playstation-missing-ids',
   'playstation-quirks',
   'playstation-sbi-games',
+  'super-nes-multitap',
+  'super-nes-title-overrides',
 ]
 
 strip_json = meson.project_source_root () / 'build-aux' / 'strip-json.py'

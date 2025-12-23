@@ -17,6 +17,7 @@ public class Highscore.SuperNes.Parser : GameParser {
     private const uint EXHIROM_OFFSET = 0x40FFB0;
 
     private string title;
+    private string fingerprint;
 
     public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
@@ -163,8 +164,20 @@ public class Highscore.SuperNes.Parser : GameParser {
 
     public override bool parse () throws Error {
         title = get_internal_title ();
+        fingerprint = Fingerprint.get_uid (file, platform.id);
 
-        parser_debug ("Found title in the header: '%s'", title);
+        if (title != null)
+            parser_debug ("Found title in the header: '%s'", title);
+        else
+            parser_debug ("Missing header");
+
+        var md5 = fingerprint.replace ("snes-", "");
+        var title_override = Databases.get_title_override (md5);
+
+        if (title_override != null) {
+            title = title_override;
+            parser_debug ("Found title override: '%s'", title);
+        }
 
         if (title == "Super GAMEBOY" || title == "Super GAMEBOY2") {
             parser_debug (
@@ -176,6 +189,10 @@ public class Highscore.SuperNes.Parser : GameParser {
         }
 
         return true;
+    }
+
+    public override string get_media_uid () throws Error {
+        return fingerprint;
     }
 
     public override GameMetadata? get_metadata () throws Error {

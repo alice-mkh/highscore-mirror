@@ -287,6 +287,7 @@ highscore_sources = [
   'platforms/super-game-boy/super-game-boy-runner-delegate.vala',
 
   'platforms/super-nes/super-nes-controller-set.vala',
+  'platforms/super-nes/super-nes-databases.vala',
   'platforms/super-nes/super-nes-metadata.vala',
   'platforms/super-nes/super-nes-parser.vala',
   'platforms/super-nes/super-nes-platform.vala',

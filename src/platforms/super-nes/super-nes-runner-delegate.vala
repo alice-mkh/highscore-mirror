@@ -10,8 +10,14 @@ public class Highscore.SuperNes.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (SUPER_NES) as Proxy;
+        var metadata = runner.game.metadata as Metadata;
 
-        n_players = yield proxy.get_players ();
+        n_players = Databases.get_multitap_players (metadata.title);
+
+        if (n_players > Hs.SUPER_NES_DEFAULT_PLAYERS)
+            yield proxy.set_accessory (MULTITAP);
+        else
+            yield proxy.set_accessory (NONE);
     }
 
     public override uint get_n_players () {

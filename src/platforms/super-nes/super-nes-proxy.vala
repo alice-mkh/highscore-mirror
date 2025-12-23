@@ -2,5 +2,5 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 public interface Highscore.SuperNes.Proxy : Object {
-    public abstract async uint get_players () throws Error;
+    public abstract async void set_accessory (Hs.SuperNesAccessory accessory) throws Error;
 }
