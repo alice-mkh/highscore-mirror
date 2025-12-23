@@ -1,6 +1,5 @@
 {
   /* title -> players */
-  /* Reference: https://nintendo.fandom.com/wiki/SNES_Multi-Player_Adapter */
   "4ﾆﾝｼｮｳｷﾞ":               4, /* 4-nin Shougi (Japan) */
   "ｴｰｽｦﾈﾗｴ!":               4, /* Ace o Nerae! (Japan) */
   "ｱﾒﾘｶﾝﾊﾞﾄﾙﾄﾞｰﾑ":           4, /* American Battle Dome (Japan) */

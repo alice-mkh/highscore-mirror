@@ -11,6 +11,7 @@ highscore_databases = [
   'playstation-missing-ids',
   'playstation-quirks',
   'playstation-sbi-games',
+  'super-game-boy-multitap',
   'super-nes-multitap',
   'super-nes-title-overrides',
 ]

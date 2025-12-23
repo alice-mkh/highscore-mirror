@@ -282,6 +282,7 @@ highscore_sources = [
   'platforms/sg-1000/sg-1000-proxy.vala',
   'platforms/sg-1000/sg-1000-runner-delegate.vala',
 
+  'platforms/super-game-boy/super-game-boy-databases.vala',
   'platforms/super-game-boy/super-game-boy-firmware-list.vala',
   'platforms/super-game-boy/super-game-boy-platform.vala',
   'platforms/super-game-boy/super-game-boy-runner-delegate.vala',
