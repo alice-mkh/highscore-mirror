@@ -171,7 +171,7 @@ public class Highscore.PlayStation.Parser : GameParser {
         }
 
         if (boot_line != null) {
-            if (boot_line.up ().contains ("BOOT2")) {
+            if ("BOOT2" in boot_line.up ()) {
                 parser_debug ("This is a PS2 game, skipping");
                 return false;
             }

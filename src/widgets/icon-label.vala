@@ -18,7 +18,7 @@ public class Highscore.IconLabel : Adw.Bin {
     }
 
     private void rebuild_label () {
-        if (!label.contains ("@")) {
+        if (!("@" in label)) {
             child = new Gtk.Label (label) {
                 ellipsize = MIDDLE
             };

@@ -77,60 +77,56 @@ public class Highscore.GamepadTypeRegister : Object {
     public unowned GamepadType? detect (string name) {
         var lower = name.strip ().ascii_down ();
 
-        if (lower.contains ("xbox") || lower.contains ("x-box")) {
-            if (lower.contains ("360"))
+        if ("xbox" in lower || "x-box" in lower) {
+            if ("360" in lower)
                 return from_id ("xbox-360");
 
-            if (lower.contains ("one"))
+            if ("one" in lower)
                 return from_id ("xbox-one");
 
-            if (lower.contains ("series") ||
-                lower.contains ("xbox wireless controller")) {
+            if ("series" in lower || "xbox wireless controller" in lower)
                 return from_id ("xbox-series-sx");
-            }
 
             return from_id ("xbox-360");
         }
 
-        if (lower.contains ("8bitdo")) {
-            if (lower.contains ("64"))
+        if ("8bitdo" in lower) {
+            if ("64" in lower)
                 return from_id ("8bitdo-64");
 
-            if (lower.contains ("m30"))
+            if ("m30" in lower)
                 return from_id ("8bitdo-m30");
 
-            if (lower.contains ("neogeo"))
+            if ("neogeo" in lower)
                 return from_id ("8bitdo-neogeo");
 
-            if (lower.contains ("micro"))
+            if ("micro" in lower)
                 return from_id ("8bitdo-micro");
 
-            if (lower.contains ("pro 2"))
+            if ("pro 2" in lower)
                 return from_id ("8bitdo-pro-2");
 
-            if (lower.contains ("sn30")) {
-                if (lower.contains ("android"))
+            if ("sn30" in lower) {
+                if ("android" in lower)
                     return from_id ("8bitdo-sn30-pro-xbox");
             }
 
             return from_id ("8bitdo-sn30-pro");
         }
 
-        if (lower.contains ("nintendo"))
+        if ("nintendo" in lower)
             return from_id ("switch-pro");
 
-        if (lower.contains ("steam deck"))
+        if ("steam deck" in lower)
             return from_id ("steam-deck");
 
-        if (lower.contains ("dualsense"))
+        if ("dualsense" in lower)
             return from_id ("dualsense");
 
-        if (lower.contains ("dualshock") ||
-            lower.contains ("sony")) {
+        if ("dualshock" in lower || "sony" in lower)
             return from_id ("dualshock4");
-        }
 
-        if (lower.contains ("stadia"))
+        if ("stadia" in lower)
             return from_id ("stadia");
 
         return null;

@@ -233,7 +233,7 @@ public class Highscore.GamepadBindings : Object {
 
             bool has_separate_bindings = binding.control.split ("|").length == 4;
 
-            return (control.contains (":")) == has_separate_bindings;
+            return (":" in control) == has_separate_bindings;
         }
 
         return false;

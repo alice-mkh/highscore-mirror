@@ -11,7 +11,7 @@ namespace Highscore.GamepadMappingUtils {
         var parts = mapping.split (",");
 
         foreach (var part in parts) {
-            if (!part.contains (":"))
+            if (!(":" in part))
                 continue;
 
             var inner_parts = part.split (":");

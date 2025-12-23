@@ -34,6 +34,6 @@ public class Highscore.MegaDrive.Metadata : Object, GameMetadata {
     }
 
     public bool supports_6_button_pad () {
-        return devices == "" || devices.contains ("6");
+        return devices == "" || "6" in devices;
     }
 }

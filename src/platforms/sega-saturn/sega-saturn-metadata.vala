@@ -38,6 +38,6 @@ public class Highscore.SegaSaturn.Metadata : Object, GameMetadata {
     }
 
     public bool supports_3d_control_pad () {
-        return devices.contains ("E") || devices.contains ("A");
+        return "E" in devices || "A" in devices;
     }
 }
