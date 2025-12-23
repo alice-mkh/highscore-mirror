@@ -93,7 +93,7 @@ public class Highscore.SuperNes.Parser : GameParser {
         if (address == HIROM_OFFSET && map_mode == 0x21)
             score += 2;
 
-        return (uint) int.max(0, score);
+        return (uint) int.max (0, score);
     }
 
     private uint get_header_offset (uint8[] data) {
