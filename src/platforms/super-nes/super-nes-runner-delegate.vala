@@ -8,7 +8,7 @@ public class Highscore.SuperNes.RunnerDelegate : Highscore.RunnerDelegate {
         Object (runner: runner);
     }
 
-    public override async void before_load () throws Error {
+    public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (SUPER_NES) as Proxy;
         var metadata = runner.game.metadata as Metadata;
 

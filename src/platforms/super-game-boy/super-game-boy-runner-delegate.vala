@@ -11,9 +11,9 @@ public class Highscore.SuperGameBoy.RunnerDelegate : GameBoy.RunnerDelegate {
         snes_delegate = new SuperNes.RunnerDelegate (runner);
     }
 
-    public override async void before_load () throws Error {
-        yield base.before_load ();
-        yield snes_delegate.before_load ();
+    public override async void after_load () throws Error {
+        yield base.after_load ();
+        yield snes_delegate.after_load ();
     }
 
     public override uint get_n_players () {
