@@ -1,9 +1,9 @@
 {
-  /* title -> players */
-  "BOMCOL":           4, /* Bomber Man Collection (Japan) (SGB Enhanced) */
-  "BOMBERMAN GB":     4, /* Bomber Man GB (Japan) (SGB Enhanced) */
-  "BOMBER MAN GB 2":  4, /* Bomber Man GB 2 (Japan) (SGB Enhanced) */
-  "BOMBER MAN GB":    4, /* Bomberman GB (USA, Europe) (SGB Enhanced) */
-  "THE GAME OF LIFE": 4, /* Jinsei Game (Japan) (SGB Enhanced) */
-  "WARIO BLAST":      4  /* Wario Blast featuring Bomberman! (USA, Europe) (SGB Enhanced) */
+    /* title -> players */
+    "BOMCOL":           4, /* Bomber Man Collection (Japan) (SGB Enhanced) */
+    "BOMBERMAN GB":     4, /* Bomber Man GB (Japan) (SGB Enhanced) */
+    "BOMBER MAN GB 2":  4, /* Bomber Man GB 2 (Japan) (SGB Enhanced) */
+    "BOMBER MAN GB":    4, /* Bomberman GB (USA, Europe) (SGB Enhanced) */
+    "THE GAME OF LIFE": 4, /* Jinsei Game (Japan) (SGB Enhanced) */
+    "WARIO BLAST":      4  /* Wario Blast featuring Bomberman! (USA, Europe) (SGB Enhanced) */
 }

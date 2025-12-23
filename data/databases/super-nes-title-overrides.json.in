@@ -1,9 +1,9 @@
 {
-  /* Some games are missing their internal title, fill it in */
-  /* md5 -> title */
-  "43d7b44bd4655316c130c20b1c95a664": "CAPCOM'S SOCCER SHOOT", /* Capcom's Soccer Shootout (USA) (Beta) */
-  "8d594e0dd7e6c90e062d3f961d14c89f": "RS051 CHIBIMARUKOCHAN", /* Chibi Maruko-chan - Mezase! Minami no Island!! (Japan) (Sample) */
-  "b428007a4cc5344c18de547a5212ac22": "COLLEGE SLAM",          /* College Slam (USA) (Beta) */
-  "a72f10336ec1ac372b4a2ae7dc43d265": "FIRE_STRIKER...DTMC..", /* FireStriker (USA) (Beta) */
-  "22399656483ec9a37281d93ec538ff70": "HB'S TURBO TOONS"       /* Hanna Barbera's Turbo Toons (Atlus prototype) */
+    /* Some games are missing their internal title, fill it in */
+    /* md5 -> title */
+    "43d7b44bd4655316c130c20b1c95a664": "CAPCOM'S SOCCER SHOOT", /* Capcom's Soccer Shootout (USA) (Beta) */
+    "8d594e0dd7e6c90e062d3f961d14c89f": "RS051 CHIBIMARUKOCHAN", /* Chibi Maruko-chan - Mezase! Minami no Island!! (Japan) (Sample) */
+    "b428007a4cc5344c18de547a5212ac22": "COLLEGE SLAM",          /* College Slam (USA) (Beta) */
+    "a72f10336ec1ac372b4a2ae7dc43d265": "FIRE_STRIKER...DTMC..", /* FireStriker (USA) (Beta) */
+    "22399656483ec9a37281d93ec538ff70": "HB'S TURBO TOONS"       /* Hanna Barbera's Turbo Toons (Atlus prototype) */
 }

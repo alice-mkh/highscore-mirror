@@ -1,204 +1,204 @@
 {
-  /* title -> players */
-  "4ﾆﾝｼｮｳｷﾞ":               4, /* 4-nin Shougi (Japan) */
-  "ｴｰｽｦﾈﾗｴ!":               4, /* Ace o Nerae! (Japan) */
-  "ｱﾒﾘｶﾝﾊﾞﾄﾙﾄﾞｰﾑ":           4, /* American Battle Dome (Japan) */
-  "SUPER B-DAMAN":         4, /* Bakukyuu Renpatsu!! Super B-Daman (Japan) */
-  "BAKUTO! DOCHERS":       4, /* Bakutou Dochers - Bumps-jima wa Oosawagi (Japan) */
-  "BARKLEY":               4, /* Barkley Shut Up and Jam! (USA, Europe) */
-  "BARKLEY'S POWER DUNK":  4, /* Barkley no Power Dunk (Japan) */
-  "BATTLE CROSS":          5, /* Battle Cross (Japan) */
-  "BATTLE JOCKEY":         4, /* Battle Jockey (Japan) */
-  "Bill Walsh College FB": 5, /* Bill Walsh College Football (USA) */
-  "BOMBERMAN B-DAMAN":     4, /* Bomberman B-Daman (Japan) */
-  "CAPCOM'S SOCCER SHOOT": 4, /* Capcom's Soccer Shootout (USA) */
-  "CHIBIMARUKOCHAN":       4, /* Chibi Maruko-chan - Harikiri 365-nichi no Maki (Japan) */
-  "COLLEGE FOOTBALL 97":   5, /* College Football USA 97 (USA) */
-  "RS051 CHIBIMARUKOCHAN": 4, /* Chibi Maruko-chan - Mezase! Minami no Island!! (Japan) */
-  "COLLEGE SLAM":          4, /* College Slam (USA) */
-  "CORON LAND":            4, /* Coron Land (Japan) */
-  "CRYSTAL BEANS":         3, /* Crystal Beans from Dungeon Explorer (Japan) */
-  "JINSEI SEISYUNHEN":     4, /* Daibakushou Jinsei Gekijou - Dokidoki Seishun Hen */
-  "JINSEI OEDONIKKI":      4, /* Daibakushou Jinsei Gekijou - Ooedo Nikki (Japan) */
-  "JINSEI ｽﾞｯｺｹ ｻﾗﾘｰﾏﾝﾍﾝ":    4, /* Daibakushou Jinsei Gekijou - Zukkoke Salaryman Hen */
-  "ﾄﾞｶﾎﾟﾝﾗﾝﾄﾞ 321":          4, /* Dokapon 3-2-1 - Arashi o Yobu Yuujou (Japan) */
-  "DRAGON - Bruce Lee":    3, /* Dragon - The Bruce Lee Story (Europe) */
-  "DRAGON BRUCE LEE":      3, /* Dragon - The Bruce Lee Story (USA) */
-  "DREAM BASKETBALL D&H":  5, /* Dream Basketball - Dunk & Hoop (Japan) */
-  "DYNAMIC STADIUM":       4, /* Dynamic Stadium (Japan) */
-  "ELITE SOCCER":          5, /* Elite Soccer (USA) */
-  "ESPN Hockey Night":     5, /* ESPN National Hockey Night (USA) */
-  "FIFA: RTWC 98":         5, /* FIFA - Road to World Cup 98 (Europe, Brazil) (En,Fr,De,Es,It,Sv) */
-  "FIFA Soccer":           5, /* FIFA International Soccer (Japan, USA) */
-  "FIFA SOCCER":           5, /* FIFA International Soccer (Europe) */
-  "FIFA Soccer '96":       5, /* FIFA Soccer 96 (USA, Europe) (En,Fr,De,Es,It,Sv) */
-  "FIFA SOCCER 97":        5, /* FIFA Soccer 97 (USA) (En,Fr,De,Es,It,Sv) / FIFA 97 (Europe) (En,Fr,De,Es,It,Sv) */
-  "FEVER PITCH SOCCER":    5, /* Fever Pitch Soccer (Europe) (En,Fr,De,Es,It) */
-  "FIGHTERS HISTORY 2":    4, /* Fighter's History - Mizoguchi Kikiippatsu!! (Japan) */
-  "FINALSET":              4, /* Finalset (Japan) */
-  "FIRE_STRIKER...DTMC..": 4, /* FireStriker (USA) */
-  "SFC SLAM DUNK3SD":      5, /* From TV Animation Slam Dunk - SD Heat Up!! (Japan) */
-  "GAMBLING-HOUROUKI":     5, /* Gambling Hourouki (Japan) */
-  "goemon 4":              4, /* Ganbare Goemon Kirakira Douchuu - Boku ga Dancer ni Natta Wake (Japan) */
-  "ｹﾞｷﾄｳ ﾊﾞｰﾆﾝｸﾞﾌﾟﾛﾚｽ":        5, /* Gekitou Burning Pro Wres (Japan) */
-  "GO!GO!DODGE LEAGUE":    4, /* Go! Go! Dodge League (Japan) */
-  "HAMMER LOCK":           4, /* Hammer Lock Wrestling (USA) */
-  "ﾊﾗﾍﾟｺ ﾊﾞｯｶ":              4, /* Harapeko Bakka (Japan) */
-  "HAT TRICK HERO 2":      4, /* Hat Trick Hero 2 (Japan) */
-  "HEAD-ON SOCCER":        5, /* Head-On Soccer (USA) */
-  "HEBEREKE NO PUZZLE":    5, /* Hebereke no Oishii Puzzle wa Irimasenka (Japan) */
-  "HOLY_STRIKER..SHVC-AI": 4, /* Holy Striker (Japan) */
-  "HUMAN GRANDPRIX 3":     3, /* Human Grand Prix III - F1 Triple Battle (Japan) (En) */
-  "HUMAN GRANDPRIX 4":     3, /* Human Grand Prix IV - F1 Dream Battle (Japan) (En) */
-  "HUNGRY DINOSAURS":      4, /* Hungry Dinosaurs (Europe) */
-  "SUPER BEACHVOLLEY":     4, /* Inazuma Serve da! Super Beach Volley (Japan) */
-  "SUPERSTAR SOCCER 2":    4, /* International Superstar Soccer Deluxe (USA, Europe) */
-  "ITADAKI STREET 2":      4, /* Itadaki Street 2 - Neon Sign wa Barairo ni (Japan) */
-  "JITSUSEN KYOUTEI":      4, /* Jissen Kyoutei (Japan) */
-  "EXCITE STAGE 94":       4, /* J.League Excite Stage '94 (Japan) */
-  "EXCITE STAGE 95":       4, /* J.League Excite Stage '95 (Japan) */
-  "EXCITE STAGE 96":       4, /* J.League Excite Stage '96 (Japan) */
-  "J SUPER 95":            4, /* J.League Super Soccer '95 - Jikkyou Stadium (Japan) */
-  "THE LORD OF THE RINGS": 5, /* J.R.R. Tolkien's The Lord of the Rings - Volume 1 */
-  "JWPﾋﾟｭｱﾚｯｽﾙｸｲｰﾝｽﾞ":       5, /* JWP Joshi Pro Wres - Pure Wrestle Queens (Japan) */
-  "JIGSAW PARTY":          5, /* Jigsaw Party (Japan) */
-  "JIKKYOU-PROWRESTLING":  4, /* Jikkyou Power Pro Wrestling '96 - Max Voltage (Japan) */
-  "FIGHTING ELEVEN":       4, /* Jikkyou World Soccer 2 - Fighting Eleven (Japan) */
-  "JIMMY CONNORS TENNIS":  4, /* Jimmy Connors Pro Tennis Tour (Japan, but not other releases) */
-  "ｹｯｾﾝ ﾄﾞｶﾎﾟﾝﾗﾝﾄﾞ 4":        4, /* Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi (Japan) */
-  "ｷﾝｷﾞｮﾁｭｳｲﾎｳ! ﾄﾋﾞﾀﾞｾ":      3, /* Kingyo Chuuihou! - Tobidase! Game Gakuen (Japan) */
-  "ZENKI TENCHIMEIDOU":    4, /* Kishin Douji Zenki - Tenchi Meidou (Japan) */
-  "ｷﾃﾚﾂ ﾁｮｳｼﾞｸｳ ｽｺﾞﾛｸ":        5, /* Kiteretsu Daihyakka - Choujikuu Sugoroku (Japan) */
-  "ｺｳﾘｬｸ CASINO Bar":        3, /* Kouryaku Casino Bar (Japan) */
-  "KOUSHIEN3":             4, /* Koushien 3 (Japan) */
-  "KOHSHIEN4":             4, /* Koushien 4 (Japan) */
-  "ｸﾆｵｸﾝﾉ ﾄﾞｯｼﾞﾎﾞ-ﾙ":         4, /* Kunio-kun no Dodge Ball Da yo Zenin Shuugou! (Japan) */
-  "LAS VEGAS DREAM":       4, /* Las Vegas Dream in Golden Paradise (Japan) */
-  "LOONEY TUNES B-BALL":   4, /* Looney Tunes B-Ball (USA) / Looney Tunes Basketball (Europe) */
-  "Madden NFL '94":        5, /* Madden NFL '94 (USA, Europe) */
-  "Madden NFL '95":        5, /* Madden NFL 95 (USA, Europe) */
-  "Madden NFL 96":         5, /* Madden NFL 96 (USA) */
-  "Madden NFL 97":         5, /* Madden NFL 97 (USA) */
-  "Madden NFL 98":         5, /* Madden NFL 98 (USA) */
-  "MICRO MACHINES":        4, /* Micro Machines (USA, Europe) */
-  "MICRO MACHINES 2":      4, /* Micro Machines 2 - Turbo Tournament (Europe) */
-  "CASINO PARADISE":       4, /* Miracle Casino Paradise (Japan) */
-  "MIZUKISHIGERU YOUKAI":  4, /* Mizuki Shigeru no Youkai Hyakkiyakou (Japan) */
-  "MOMOTETSU HAPPY":       4, /* Momotarou Dentetsu Happy (Japan) */
-  "THE MONOPOLY GAME 2":   5, /* Monopoly Game 2, The (Japan) */
-  "MOTTEKE OODOROBOU":     4, /* Motteke Oh! Dorobou (Japan) */
-  "ﾏﾙﾁﾌﾟﾚｲﾊﾞﾚｰﾎﾞｰﾙ":          4, /* Multi Play Volleyball (Japan) */
-  "MUSCLE BOMBER":         4, /* Muscle Bomber - The Body Explosion (Japan) */
-  "NARUHODO_THE_WORLD":    4, /* Naruhodo! The World (Japan) */
-  "CHAMP WRESTLING":       4, /* Natsume Championship Wrestling (USA) */
-  "NBA Give n Go. EUROPE": 4, /* NBA Give 'n Go (Europe) */
-  "NBA Give n Go. USA":    4, /* NBA Give 'n Go (USA) */
-  "NBA Hangtime":          4, /* NBA Hang Time (USA, Europe) */
-  "NBA JAM":               4, /* NBA Jam (Japan, USA, Europe) */
-  "NBA JAM TE":            4, /* NBA Jam - Tournament Edition (Japan, Europe) */
-  "NBA JAM TOURNAMENT ED": 4, /* NBA Jam - Tournament Edition (USA) */
-  "NBA JAM         INEU":  4, /* NBA Jam - Tournament Edition (USA) (Beta) */
-  "NBA Jikkyo Basket.":    4, /* NBA Jikkyou Basket - Winning Dunk (Japan) */
-  "NBA Live '95":          5, /* NBA Live 95 (USA, Europe) */
-  "NBA LIVE 95":           5, /* NBA Live 95 (Japan) */
-  "NBA Live '96":          5, /* NBA Live 96 (USA, Europe) */
-  "NBA Live 97":           5, /* NBA Live 97 (USA, Europe) */
-  "NBA 98":                5, /* NBA Live 98 (USA) */
-  "NCAA Final Four":       5, /* NCAA Final Four Basketball (USA) */
-  "NCAA Football":         4, /* NCAA Football (USA) */
-  "NFL QUARTERBACK CLUB":  5, /* NFL Quarterback Club (USA, Europe) / NFL Quarterback Club '95 (Japan) (En) */
-  "NFL QB CLUB":           5, /* NFL Quarterback Club (USA) (Beta) */
-  "NFL QBC 96":            5, /* NFL Quarterback Club 96 (Japan, USA, Europe) */
-  "NHL '94":               5, /* NHL '94 (USA) / NHL Hockey '94 (Europe) */
-  "NHL PROHOCKEY'94":      5, /* NHL Pro Hockey '94 (Japan) */
-  "NHL HOCKEY 1998":       5, /* NHL 98 (USA) */
-  "NichibutsuCollection1": 4, /* Nichibutsu Collection 1 (Japan) */
-  "SUMMER OLYMPICS":       5, /* Olympic Summer Games (USA, Europe) */
-  "Atlanta olympics":      5, /* Olympic Summer Games (Europe) (Beta) */
-  "ｵﾄﾎﾞｹﾆﾝｼﾞｬｺﾛｼｱﾑ":          4, /* Otoboke Ninja Colosseum (Japan) */
-  "THE PEACE KEEPERS":     4, /* Peace Keepers, The (USA) */
-  "PIECES":                5, /* Pieces (USA) */
-  "PLANETS CHAMP TG3000":  4, /* Planet's Champ TG 3000, The (Japan) */
-  "Puzzle'n Desu!":        5, /* Puzzle'n Desu! (Japan) */
-  "RAPJAM, Volume 1":      5, /* Rap Jam - Volume One (USA) (En,Fr,Es) */
-  "RUSHING BEAT SYURA":    4, /* Rushing Beat Shura (Japan) */
-  "S.Night SLAM MASTERS":  4, /* Saturday Night Slam Masters (USA, Europe) */
-  "SAIKYO TAKADANOBUHIKO": 4, /* Saikyou - Takada Nobuhiko (Japan) */
-  "Secret of MANA":        3, /* Secret of Mana */
-  "SeikenDensetsu 2":      4, /* Seiken Densetsu 2 (Japan) */
-  "SeikenDensetsu3":       4, /* Seiken Densetsu 3 (Japan) */
-  "SeikenDensetsu3Sample": 4, /* Seiken Densetsu 3 (Japan) (Sample) */
-  "ﾁｮｳｾﾝｼinﾄｳｷｮｳﾄﾞｰﾑ":        4, /* Shin Nihon Pro Wrestling - Chou Senshi in Tokyo Dome - Fantastic Story (Japan) */
-  "BattleField TokyoDome": 4, /* Shin Nihon Pro Wrestling Kounin - '94 Battlefield in Tokyo Dome (Japan) */
-  "TokyoDome '95Battle 7": 4, /* Shin Nihon Pro Wrestling Kounin - '95 Tokyo Dome Battle 7 (Japan) */
-  "ｼｮｳﾆﾝﾖ､ﾀｲｼｦｲﾀﾞｹ!!":        4, /* Shounin yo, Taishi o Idake!! (Japan) */
-  "SMASH TENNIS":          4, /* Smash Tennis (Europe) */
-  "Smash Tennis":          4, /* Smash Tennis (Europe) (Beta) */
-  "SOCCER SHOOTOUT":       4, /* Soccer Shootout (Europe) */
-  "POWER BASEBALL":        4, /* Sporting News Baseball, The (USA) */
-  "STARDUST SUPLEX":       4, /* Stardust Suplex (Japan) */
-  "END 2 END":             5, /* Sterling Sharpe - End 2 End (USA) */
-  "Street Hockey '95":     4, /* Street Sports - Street Hockey '95 (USA) */
-  "STREET RACER":          4, /* Street Racer (Japan, USA, Europe) */
-  "SUGOI HEBEREKE":        4, /* Sugoi Hebereke (Japan) */
-  "Sugoro Quest++":        4, /* Sugoro Quest++ - Dicenics (Japan) */
-  "SUPER BOMBERMAN":       4, /* Super Bomberman (Japan, USA, Europe) */
-  "PANIC BOMBER WORLD":    4, /* Super Bomberman - Panic Bomber W (Japan) */
-  "SUPER BOMBERMAN2":      4, /* Super Bomberman 2 (Japan, USA, Europe) */
-  "SUPER BOMBER2 CARAVAN": 4, /* Super Bomberman 2 (Japan) (Caravan You Taikenban) */
-  "Hu SUPER BOMBERMAN 3":  5, /* Super Bomberman 3 (Japan) */
-  "SUPER BOMBERMAN 3 PAL": 5, /* Super Bomberman 3 (Europe) */
-  "SUPER BOMBERMAN 4":     5, /* Super Bomberman 4 (Japan) */
-  "Hu SUPER BOMBERMAN 5":  5, /* Super Bomberman 5 (Japan) */
-  "Hu SUPER BOMBERMAN 5G": 5, /* Super Bomberman 5 (Japan) (Caravan Event Ban) */
-  "SUPER CASINO 2":        4, /* Super Casino 2 (Japan) */
-  "ｽｰﾊﾟｰ ﾌｧﾐﾘｰ ﾃﾆｽ":          4, /* Super Family Tennis (Japan) */
-  "ｽｰﾊﾟｰ ﾌｧﾐｽﾀ 5":           4, /* Super Famista 5 (Japan) */
-  "SP FINAL MATCH TENNIS": 4, /* Super Final Match Tennis (Japan) */
-  "ｽｰﾊﾟｰﾌｧｲﾔｰﾌﾟﾛﾚｽﾘﾝｸﾞ2":     4, /* Super Fire Pro Wrestling 2 (Japan) */
-  "S FIRE PROWRES 3 EASY": 4, /* Super Fire Pro Wrestling III - Easy Type (Japan) */
-  "SUPER FIRE PROWRES 3":  4, /* Super Fire Pro Wrestling III - Final Bout (Japan) */
-  "FIRE PROWREST SPECIAL": 4, /* Super Fire Pro Wrestling Special (Japan) */
-  "FIRE PROWRESTLING X":   4, /* Super Fire Pro Wrestling X (Japan) */
-  "SFPX PREMIUM version":  4, /* Super Fire Pro Wrestling X Premium (Japan) */
-  "S F P QUEENS SPECIAL":  4, /* Super Fire Pro Wrestling - Queen's Special (Japan) */
-  "S FORMATION SOCCER 94": 4, /* Super Formation Soccer 94 - World Cup Edition (Japan) */
-  "S FORMATION SOCCER FD": 4, /* Super Formation Soccer 94 - World Cup Final Data (Japan) */
-  "S.F.S.95 della SerieA": 4, /* Super Formation Soccer 95 - della Serie A (Japan) */
-  "S.F.S.95 SerieA 4 UCC": 4, /* Super Formation Soccer 95 - della Serie A (Japan) (UCC Xaqua Version) */
-  "S.F.S.96 W.C.Edition":  4, /* Super Formation Soccer 96 - World Club Edition (Japan) */
-  "SUPERFORMATIONSOCCER2": 4, /* Super Formation Soccer II (Japan) */
-  "SUPER HOCKEY 94":       4, /* Super Hockey '94 (Japan) (En) */
-  "SUPER ICE HOCKEY":      4, /* Super Ice Hockey (Europe) */
-  "SUPER LIFE GAME":       4, /* Super Jinsei Game (Japan) */
-  "ｽｰﾊﾟｰｼﾞﾝｾｲｹﾞｰﾑ2":         4, /* Super Jinsei Game 2 (Japan) */
-  "SUPERｼﾞﾝｾｲｹﾞｰﾑ3":        4, /* Super Jinsei Game 3 (Japan) */
-  "KAZENOSYLPHID":         4, /* Super Kyousouba - Kaze no Sylphid (Japan) */
-  "MOMOTAROU DENTETSU DX": 4, /* Super Momotarou Dentetsu DX (Japan) */
-  "MOMOTETSU DX JR":       4, /* Super Momotarou Dentetsu DX (Japan) (JR Nishi-Nihon Presents) */
-  "S-MOMOTAROU DENTETSU3": 4, /* Super Momotarou Dentetsu III (Japan) */
-  "SUPER NAXAT OPEN GOLF": 4, /* Super Naxat Open - Golf de Shoubu da Dorabocchan (Japan) */
-  "ｵｸﾏﾝﾁｮｳｼﾞｬｹﾞｰﾑ":          4, /* Super Okumanchouja Game (Japan) */
-  "Super Power League":    4, /* Super Power League (Japan) */
-  "ｽｰﾊﾟｰﾌﾟﾖﾌﾟﾖﾂｳ":           5, /* Super Puyo Puyo Tsuu (Japan) */
-  "ｽｰﾊﾟｰﾌﾟﾖﾌﾟﾖﾂｳ ﾘﾐｯｸｽ":      5, /* Super Puyo Puyo Tsuu Remix (Japan) */
-  "ｽｰﾊﾟｰﾃｯｷｭｳﾌｧｲﾄ!":         4, /* Super Tekkyuu Fight! (Japan) */
-  "SUPER TETRIS 3":        4, /* Super Tetris 3 (Japan) (En) */
-  "SUPER WRESTLE ANGELS":  4, /* Super Wrestle Angels (Japan) */
-  "ﾀｹﾀﾞﾉｽｰﾊﾟｰﾘｰｸﾞｻｯｶｰ":       4, /* Takeda Nobuhiro no Super League Soccer (Japan) */
-  "ﾃﾝﾘｭｳｹﾞﾝｲﾁﾛｳﾉﾌﾟﾛﾚｽ":       4, /* Tenryuu Genichirou no Pro Wres Revolution (Japan) */
-  "Tiny Toon Sports":      4, /* Tiny Toon Adventures - Dotabata Daiundoukai (Japan) / Wacky Sports Challenge (USA) / Wild & Wacky Sports (Europe) */
-  "TOP GEAR 3000":         4, /* Top Gear 3000 (USA, Europe) */
-  "ﾀﾜｰﾄﾞﾘｰﾑ":               4, /* Tower Dream (Japan) */
-  "HB'S TURBO TOONS":      5, /* Turbo Toons (Europe) */
-  "VEGAS STAKES":          4, /* Vegas Stakes (USA, Europe) */
-  "VS.ｺﾚｸｼｮﾝ":              4, /* Vs. Collection (Japan) */
-  "WCW.SUPERBRAWL":        4, /* WCW Super Brawl Wrestling (USA) */
-  "WWF RAW":               4, /* WWF Raw (USA, Europe) */
-  "WEDDING PEACH SFC":     3, /* Wedding Peach (Japan) */
-  "WORLD CUP STRIKER":     5, /* World Cup Striker (Japan, Europe) */
-  "YM SANGOKUSHI BANGI":   4, /* Yokoyama Mitsuteru Sangokushi Bangi - Sugoroku Eiyuu-ki (Japan) */
-  "FURI-FURI GIRLS":       4, /* Yuujin no Furi Furi Girls (Japan) */
-  "ｾﾞﾛﾖﾝﾁｬﾝﾌﾟ ﾀﾞﾌﾞﾙｱｰﾙ":       4, /* Zero 4 Champ RR (Japan) */
-  "ｾﾞﾛﾖﾝﾁｬﾝﾌﾟRRZ":           4  /* Zero 4 Champ RR-Z (Japan) */
+    /* title -> players */
+    "4ﾆﾝｼｮｳｷﾞ":               4, /* 4-nin Shougi (Japan) */
+    "ｴｰｽｦﾈﾗｴ!":               4, /* Ace o Nerae! (Japan) */
+    "ｱﾒﾘｶﾝﾊﾞﾄﾙﾄﾞｰﾑ":           4, /* American Battle Dome (Japan) */
+    "SUPER B-DAMAN":         4, /* Bakukyuu Renpatsu!! Super B-Daman (Japan) */
+    "BAKUTO! DOCHERS":       4, /* Bakutou Dochers - Bumps-jima wa Oosawagi (Japan) */
+    "BARKLEY":               4, /* Barkley Shut Up and Jam! (USA, Europe) */
+    "BARKLEY'S POWER DUNK":  4, /* Barkley no Power Dunk (Japan) */
+    "BATTLE CROSS":          5, /* Battle Cross (Japan) */
+    "BATTLE JOCKEY":         4, /* Battle Jockey (Japan) */
+    "Bill Walsh College FB": 5, /* Bill Walsh College Football (USA) */
+    "BOMBERMAN B-DAMAN":     4, /* Bomberman B-Daman (Japan) */
+    "CAPCOM'S SOCCER SHOOT": 4, /* Capcom's Soccer Shootout (USA) */
+    "CHIBIMARUKOCHAN":       4, /* Chibi Maruko-chan - Harikiri 365-nichi no Maki (Japan) */
+    "COLLEGE FOOTBALL 97":   5, /* College Football USA 97 (USA) */
+    "RS051 CHIBIMARUKOCHAN": 4, /* Chibi Maruko-chan - Mezase! Minami no Island!! (Japan) */
+    "COLLEGE SLAM":          4, /* College Slam (USA) */
+    "CORON LAND":            4, /* Coron Land (Japan) */
+    "CRYSTAL BEANS":         3, /* Crystal Beans from Dungeon Explorer (Japan) */
+    "JINSEI SEISYUNHEN":     4, /* Daibakushou Jinsei Gekijou - Dokidoki Seishun Hen */
+    "JINSEI OEDONIKKI":      4, /* Daibakushou Jinsei Gekijou - Ooedo Nikki (Japan) */
+    "JINSEI ｽﾞｯｺｹ ｻﾗﾘｰﾏﾝﾍﾝ":    4, /* Daibakushou Jinsei Gekijou - Zukkoke Salaryman Hen */
+    "ﾄﾞｶﾎﾟﾝﾗﾝﾄﾞ 321":          4, /* Dokapon 3-2-1 - Arashi o Yobu Yuujou (Japan) */
+    "DRAGON - Bruce Lee":    3, /* Dragon - The Bruce Lee Story (Europe) */
+    "DRAGON BRUCE LEE":      3, /* Dragon - The Bruce Lee Story (USA) */
+    "DREAM BASKETBALL D&H":  5, /* Dream Basketball - Dunk & Hoop (Japan) */
+    "DYNAMIC STADIUM":       4, /* Dynamic Stadium (Japan) */
+    "ELITE SOCCER":          5, /* Elite Soccer (USA) */
+    "ESPN Hockey Night":     5, /* ESPN National Hockey Night (USA) */
+    "FIFA: RTWC 98":         5, /* FIFA - Road to World Cup 98 (Europe, Brazil) (En,Fr,De,Es,It,Sv) */
+    "FIFA Soccer":           5, /* FIFA International Soccer (Japan, USA) */
+    "FIFA SOCCER":           5, /* FIFA International Soccer (Europe) */
+    "FIFA Soccer '96":       5, /* FIFA Soccer 96 (USA, Europe) (En,Fr,De,Es,It,Sv) */
+    "FIFA SOCCER 97":        5, /* FIFA Soccer 97 (USA) (En,Fr,De,Es,It,Sv) / FIFA 97 (Europe) (En,Fr,De,Es,It,Sv) */
+    "FEVER PITCH SOCCER":    5, /* Fever Pitch Soccer (Europe) (En,Fr,De,Es,It) */
+    "FIGHTERS HISTORY 2":    4, /* Fighter's History - Mizoguchi Kikiippatsu!! (Japan) */
+    "FINALSET":              4, /* Finalset (Japan) */
+    "FIRE_STRIKER...DTMC..": 4, /* FireStriker (USA) */
+    "SFC SLAM DUNK3SD":      5, /* From TV Animation Slam Dunk - SD Heat Up!! (Japan) */
+    "GAMBLING-HOUROUKI":     5, /* Gambling Hourouki (Japan) */
+    "goemon 4":              4, /* Ganbare Goemon Kirakira Douchuu - Boku ga Dancer ni Natta Wake (Japan) */
+    "ｹﾞｷﾄｳ ﾊﾞｰﾆﾝｸﾞﾌﾟﾛﾚｽ":        5, /* Gekitou Burning Pro Wres (Japan) */
+    "GO!GO!DODGE LEAGUE":    4, /* Go! Go! Dodge League (Japan) */
+    "HAMMER LOCK":           4, /* Hammer Lock Wrestling (USA) */
+    "ﾊﾗﾍﾟｺ ﾊﾞｯｶ":              4, /* Harapeko Bakka (Japan) */
+    "HAT TRICK HERO 2":      4, /* Hat Trick Hero 2 (Japan) */
+    "HEAD-ON SOCCER":        5, /* Head-On Soccer (USA) */
+    "HEBEREKE NO PUZZLE":    5, /* Hebereke no Oishii Puzzle wa Irimasenka (Japan) */
+    "HOLY_STRIKER..SHVC-AI": 4, /* Holy Striker (Japan) */
+    "HUMAN GRANDPRIX 3":     3, /* Human Grand Prix III - F1 Triple Battle (Japan) (En) */
+    "HUMAN GRANDPRIX 4":     3, /* Human Grand Prix IV - F1 Dream Battle (Japan) (En) */
+    "HUNGRY DINOSAURS":      4, /* Hungry Dinosaurs (Europe) */
+    "SUPER BEACHVOLLEY":     4, /* Inazuma Serve da! Super Beach Volley (Japan) */
+    "SUPERSTAR SOCCER 2":    4, /* International Superstar Soccer Deluxe (USA, Europe) */
+    "ITADAKI STREET 2":      4, /* Itadaki Street 2 - Neon Sign wa Barairo ni (Japan) */
+    "JITSUSEN KYOUTEI":      4, /* Jissen Kyoutei (Japan) */
+    "EXCITE STAGE 94":       4, /* J.League Excite Stage '94 (Japan) */
+    "EXCITE STAGE 95":       4, /* J.League Excite Stage '95 (Japan) */
+    "EXCITE STAGE 96":       4, /* J.League Excite Stage '96 (Japan) */
+    "J SUPER 95":            4, /* J.League Super Soccer '95 - Jikkyou Stadium (Japan) */
+    "THE LORD OF THE RINGS": 5, /* J.R.R. Tolkien's The Lord of the Rings - Volume 1 */
+    "JWPﾋﾟｭｱﾚｯｽﾙｸｲｰﾝｽﾞ":       5, /* JWP Joshi Pro Wres - Pure Wrestle Queens (Japan) */
+    "JIGSAW PARTY":          5, /* Jigsaw Party (Japan) */
+    "JIKKYOU-PROWRESTLING":  4, /* Jikkyou Power Pro Wrestling '96 - Max Voltage (Japan) */
+    "FIGHTING ELEVEN":       4, /* Jikkyou World Soccer 2 - Fighting Eleven (Japan) */
+    "JIMMY CONNORS TENNIS":  4, /* Jimmy Connors Pro Tennis Tour (Japan, but not other releases) */
+    "ｹｯｾﾝ ﾄﾞｶﾎﾟﾝﾗﾝﾄﾞ 4":        4, /* Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi (Japan) */
+    "ｷﾝｷﾞｮﾁｭｳｲﾎｳ! ﾄﾋﾞﾀﾞｾ":      3, /* Kingyo Chuuihou! - Tobidase! Game Gakuen (Japan) */
+    "ZENKI TENCHIMEIDOU":    4, /* Kishin Douji Zenki - Tenchi Meidou (Japan) */
+    "ｷﾃﾚﾂ ﾁｮｳｼﾞｸｳ ｽｺﾞﾛｸ":        5, /* Kiteretsu Daihyakka - Choujikuu Sugoroku (Japan) */
+    "ｺｳﾘｬｸ CASINO Bar":        3, /* Kouryaku Casino Bar (Japan) */
+    "KOUSHIEN3":             4, /* Koushien 3 (Japan) */
+    "KOHSHIEN4":             4, /* Koushien 4 (Japan) */
+    "ｸﾆｵｸﾝﾉ ﾄﾞｯｼﾞﾎﾞ-ﾙ":         4, /* Kunio-kun no Dodge Ball Da yo Zenin Shuugou! (Japan) */
+    "LAS VEGAS DREAM":       4, /* Las Vegas Dream in Golden Paradise (Japan) */
+    "LOONEY TUNES B-BALL":   4, /* Looney Tunes B-Ball (USA) / Looney Tunes Basketball (Europe) */
+    "Madden NFL '94":        5, /* Madden NFL '94 (USA, Europe) */
+    "Madden NFL '95":        5, /* Madden NFL 95 (USA, Europe) */
+    "Madden NFL 96":         5, /* Madden NFL 96 (USA) */
+    "Madden NFL 97":         5, /* Madden NFL 97 (USA) */
+    "Madden NFL 98":         5, /* Madden NFL 98 (USA) */
+    "MICRO MACHINES":        4, /* Micro Machines (USA, Europe) */
+    "MICRO MACHINES 2":      4, /* Micro Machines 2 - Turbo Tournament (Europe) */
+    "CASINO PARADISE":       4, /* Miracle Casino Paradise (Japan) */
+    "MIZUKISHIGERU YOUKAI":  4, /* Mizuki Shigeru no Youkai Hyakkiyakou (Japan) */
+    "MOMOTETSU HAPPY":       4, /* Momotarou Dentetsu Happy (Japan) */
+    "THE MONOPOLY GAME 2":   5, /* Monopoly Game 2, The (Japan) */
+    "MOTTEKE OODOROBOU":     4, /* Motteke Oh! Dorobou (Japan) */
+    "ﾏﾙﾁﾌﾟﾚｲﾊﾞﾚｰﾎﾞｰﾙ":          4, /* Multi Play Volleyball (Japan) */
+    "MUSCLE BOMBER":         4, /* Muscle Bomber - The Body Explosion (Japan) */
+    "NARUHODO_THE_WORLD":    4, /* Naruhodo! The World (Japan) */
+    "CHAMP WRESTLING":       4, /* Natsume Championship Wrestling (USA) */
+    "NBA Give n Go. EUROPE": 4, /* NBA Give 'n Go (Europe) */
+    "NBA Give n Go. USA":    4, /* NBA Give 'n Go (USA) */
+    "NBA Hangtime":          4, /* NBA Hang Time (USA, Europe) */
+    "NBA JAM":               4, /* NBA Jam (Japan, USA, Europe) */
+    "NBA JAM TE":            4, /* NBA Jam - Tournament Edition (Japan, Europe) */
+    "NBA JAM TOURNAMENT ED": 4, /* NBA Jam - Tournament Edition (USA) */
+    "NBA JAM         INEU":  4, /* NBA Jam - Tournament Edition (USA) (Beta) */
+    "NBA Jikkyo Basket.":    4, /* NBA Jikkyou Basket - Winning Dunk (Japan) */
+    "NBA Live '95":          5, /* NBA Live 95 (USA, Europe) */
+    "NBA LIVE 95":           5, /* NBA Live 95 (Japan) */
+    "NBA Live '96":          5, /* NBA Live 96 (USA, Europe) */
+    "NBA Live 97":           5, /* NBA Live 97 (USA, Europe) */
+    "NBA 98":                5, /* NBA Live 98 (USA) */
+    "NCAA Final Four":       5, /* NCAA Final Four Basketball (USA) */
+    "NCAA Football":         4, /* NCAA Football (USA) */
+    "NFL QUARTERBACK CLUB":  5, /* NFL Quarterback Club (USA, Europe) / NFL Quarterback Club '95 (Japan) (En) */
+    "NFL QB CLUB":           5, /* NFL Quarterback Club (USA) (Beta) */
+    "NFL QBC 96":            5, /* NFL Quarterback Club 96 (Japan, USA, Europe) */
+    "NHL '94":               5, /* NHL '94 (USA) / NHL Hockey '94 (Europe) */
+    "NHL PROHOCKEY'94":      5, /* NHL Pro Hockey '94 (Japan) */
+    "NHL HOCKEY 1998":       5, /* NHL 98 (USA) */
+    "NichibutsuCollection1": 4, /* Nichibutsu Collection 1 (Japan) */
+    "SUMMER OLYMPICS":       5, /* Olympic Summer Games (USA, Europe) */
+    "Atlanta olympics":      5, /* Olympic Summer Games (Europe) (Beta) */
+    "ｵﾄﾎﾞｹﾆﾝｼﾞｬｺﾛｼｱﾑ":          4, /* Otoboke Ninja Colosseum (Japan) */
+    "THE PEACE KEEPERS":     4, /* Peace Keepers, The (USA) */
+    "PIECES":                5, /* Pieces (USA) */
+    "PLANETS CHAMP TG3000":  4, /* Planet's Champ TG 3000, The (Japan) */
+    "Puzzle'n Desu!":        5, /* Puzzle'n Desu! (Japan) */
+    "RAPJAM, Volume 1":      5, /* Rap Jam - Volume One (USA) (En,Fr,Es) */
+    "RUSHING BEAT SYURA":    4, /* Rushing Beat Shura (Japan) */
+    "S.Night SLAM MASTERS":  4, /* Saturday Night Slam Masters (USA, Europe) */
+    "SAIKYO TAKADANOBUHIKO": 4, /* Saikyou - Takada Nobuhiko (Japan) */
+    "Secret of MANA":        3, /* Secret of Mana */
+    "SeikenDensetsu 2":      4, /* Seiken Densetsu 2 (Japan) */
+    "SeikenDensetsu3":       4, /* Seiken Densetsu 3 (Japan) */
+    "SeikenDensetsu3Sample": 4, /* Seiken Densetsu 3 (Japan) (Sample) */
+    "ﾁｮｳｾﾝｼinﾄｳｷｮｳﾄﾞｰﾑ":        4, /* Shin Nihon Pro Wrestling - Chou Senshi in Tokyo Dome - Fantastic Story (Japan) */
+    "BattleField TokyoDome": 4, /* Shin Nihon Pro Wrestling Kounin - '94 Battlefield in Tokyo Dome (Japan) */
+    "TokyoDome '95Battle 7": 4, /* Shin Nihon Pro Wrestling Kounin - '95 Tokyo Dome Battle 7 (Japan) */
+    "ｼｮｳﾆﾝﾖ､ﾀｲｼｦｲﾀﾞｹ!!":        4, /* Shounin yo, Taishi o Idake!! (Japan) */
+    "SMASH TENNIS":          4, /* Smash Tennis (Europe) */
+    "Smash Tennis":          4, /* Smash Tennis (Europe) (Beta) */
+    "SOCCER SHOOTOUT":       4, /* Soccer Shootout (Europe) */
+    "POWER BASEBALL":        4, /* Sporting News Baseball, The (USA) */
+    "STARDUST SUPLEX":       4, /* Stardust Suplex (Japan) */
+    "END 2 END":             5, /* Sterling Sharpe - End 2 End (USA) */
+    "Street Hockey '95":     4, /* Street Sports - Street Hockey '95 (USA) */
+    "STREET RACER":          4, /* Street Racer (Japan, USA, Europe) */
+    "SUGOI HEBEREKE":        4, /* Sugoi Hebereke (Japan) */
+    "Sugoro Quest++":        4, /* Sugoro Quest++ - Dicenics (Japan) */
+    "SUPER BOMBERMAN":       4, /* Super Bomberman (Japan, USA, Europe) */
+    "PANIC BOMBER WORLD":    4, /* Super Bomberman - Panic Bomber W (Japan) */
+    "SUPER BOMBERMAN2":      4, /* Super Bomberman 2 (Japan, USA, Europe) */
+    "SUPER BOMBER2 CARAVAN": 4, /* Super Bomberman 2 (Japan) (Caravan You Taikenban) */
+    "Hu SUPER BOMBERMAN 3":  5, /* Super Bomberman 3 (Japan) */
+    "SUPER BOMBERMAN 3 PAL": 5, /* Super Bomberman 3 (Europe) */
+    "SUPER BOMBERMAN 4":     5, /* Super Bomberman 4 (Japan) */
+    "Hu SUPER BOMBERMAN 5":  5, /* Super Bomberman 5 (Japan) */
+    "Hu SUPER BOMBERMAN 5G": 5, /* Super Bomberman 5 (Japan) (Caravan Event Ban) */
+    "SUPER CASINO 2":        4, /* Super Casino 2 (Japan) */
+    "ｽｰﾊﾟｰ ﾌｧﾐﾘｰ ﾃﾆｽ":          4, /* Super Family Tennis (Japan) */
+    "ｽｰﾊﾟｰ ﾌｧﾐｽﾀ 5":           4, /* Super Famista 5 (Japan) */
+    "SP FINAL MATCH TENNIS": 4, /* Super Final Match Tennis (Japan) */
+    "ｽｰﾊﾟｰﾌｧｲﾔｰﾌﾟﾛﾚｽﾘﾝｸﾞ2":     4, /* Super Fire Pro Wrestling 2 (Japan) */
+    "S FIRE PROWRES 3 EASY": 4, /* Super Fire Pro Wrestling III - Easy Type (Japan) */
+    "SUPER FIRE PROWRES 3":  4, /* Super Fire Pro Wrestling III - Final Bout (Japan) */
+    "FIRE PROWREST SPECIAL": 4, /* Super Fire Pro Wrestling Special (Japan) */
+    "FIRE PROWRESTLING X":   4, /* Super Fire Pro Wrestling X (Japan) */
+    "SFPX PREMIUM version":  4, /* Super Fire Pro Wrestling X Premium (Japan) */
+    "S F P QUEENS SPECIAL":  4, /* Super Fire Pro Wrestling - Queen's Special (Japan) */
+    "S FORMATION SOCCER 94": 4, /* Super Formation Soccer 94 - World Cup Edition (Japan) */
+    "S FORMATION SOCCER FD": 4, /* Super Formation Soccer 94 - World Cup Final Data (Japan) */
+    "S.F.S.95 della SerieA": 4, /* Super Formation Soccer 95 - della Serie A (Japan) */
+    "S.F.S.95 SerieA 4 UCC": 4, /* Super Formation Soccer 95 - della Serie A (Japan) (UCC Xaqua Version) */
+    "S.F.S.96 W.C.Edition":  4, /* Super Formation Soccer 96 - World Club Edition (Japan) */
+    "SUPERFORMATIONSOCCER2": 4, /* Super Formation Soccer II (Japan) */
+    "SUPER HOCKEY 94":       4, /* Super Hockey '94 (Japan) (En) */
+    "SUPER ICE HOCKEY":      4, /* Super Ice Hockey (Europe) */
+    "SUPER LIFE GAME":       4, /* Super Jinsei Game (Japan) */
+    "ｽｰﾊﾟｰｼﾞﾝｾｲｹﾞｰﾑ2":         4, /* Super Jinsei Game 2 (Japan) */
+    "SUPERｼﾞﾝｾｲｹﾞｰﾑ3":        4, /* Super Jinsei Game 3 (Japan) */
+    "KAZENOSYLPHID":         4, /* Super Kyousouba - Kaze no Sylphid (Japan) */
+    "MOMOTAROU DENTETSU DX": 4, /* Super Momotarou Dentetsu DX (Japan) */
+    "MOMOTETSU DX JR":       4, /* Super Momotarou Dentetsu DX (Japan) (JR Nishi-Nihon Presents) */
+    "S-MOMOTAROU DENTETSU3": 4, /* Super Momotarou Dentetsu III (Japan) */
+    "SUPER NAXAT OPEN GOLF": 4, /* Super Naxat Open - Golf de Shoubu da Dorabocchan (Japan) */
+    "ｵｸﾏﾝﾁｮｳｼﾞｬｹﾞｰﾑ":          4, /* Super Okumanchouja Game (Japan) */
+    "Super Power League":    4, /* Super Power League (Japan) */
+    "ｽｰﾊﾟｰﾌﾟﾖﾌﾟﾖﾂｳ":           5, /* Super Puyo Puyo Tsuu (Japan) */
+    "ｽｰﾊﾟｰﾌﾟﾖﾌﾟﾖﾂｳ ﾘﾐｯｸｽ":      5, /* Super Puyo Puyo Tsuu Remix (Japan) */
+    "ｽｰﾊﾟｰﾃｯｷｭｳﾌｧｲﾄ!":         4, /* Super Tekkyuu Fight! (Japan) */
+    "SUPER TETRIS 3":        4, /* Super Tetris 3 (Japan) (En) */
+    "SUPER WRESTLE ANGELS":  4, /* Super Wrestle Angels (Japan) */
+    "ﾀｹﾀﾞﾉｽｰﾊﾟｰﾘｰｸﾞｻｯｶｰ":       4, /* Takeda Nobuhiro no Super League Soccer (Japan) */
+    "ﾃﾝﾘｭｳｹﾞﾝｲﾁﾛｳﾉﾌﾟﾛﾚｽ":       4, /* Tenryuu Genichirou no Pro Wres Revolution (Japan) */
+    "Tiny Toon Sports":      4, /* Tiny Toon Adventures - Dotabata Daiundoukai (Japan) / Wacky Sports Challenge (USA) / Wild & Wacky Sports (Europe) */
+    "TOP GEAR 3000":         4, /* Top Gear 3000 (USA, Europe) */
+    "ﾀﾜｰﾄﾞﾘｰﾑ":               4, /* Tower Dream (Japan) */
+    "HB'S TURBO TOONS":      5, /* Turbo Toons (Europe) */
+    "VEGAS STAKES":          4, /* Vegas Stakes (USA, Europe) */
+    "VS.ｺﾚｸｼｮﾝ":              4, /* Vs. Collection (Japan) */
+    "WCW.SUPERBRAWL":        4, /* WCW Super Brawl Wrestling (USA) */
+    "WWF RAW":               4, /* WWF Raw (USA, Europe) */
+    "WEDDING PEACH SFC":     3, /* Wedding Peach (Japan) */
+    "WORLD CUP STRIKER":     5, /* World Cup Striker (Japan, Europe) */
+    "YM SANGOKUSHI BANGI":   4, /* Yokoyama Mitsuteru Sangokushi Bangi - Sugoroku Eiyuu-ki (Japan) */
+    "FURI-FURI GIRLS":       4, /* Yuujin no Furi Furi Girls (Japan) */
+    "ｾﾞﾛﾖﾝﾁｬﾝﾌﾟ ﾀﾞﾌﾞﾙｱｰﾙ":       4, /* Zero 4 Champ RR (Japan) */
+    "ｾﾞﾛﾖﾝﾁｬﾝﾌﾟRRZ":           4  /* Zero 4 Champ RR-Z (Japan) */
 }
