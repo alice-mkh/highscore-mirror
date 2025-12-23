@@ -1,5 +1,4 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
-// vala-lint=skip-file
 
 // Partially adapted from MirageFragment
 /*
@@ -213,10 +212,16 @@ extern bool mirage_sector_feed_data (
     Mirage.Sector sector,
     int address,
     Mirage.SectorType type,
-    [CCode (type = "const guint8 *", array_length_cname = "main_data_length", array_length_type = "guint", array_length_pos = 4.5)]
+    [CCode (type = "const guint8 *",
+            array_length_cname = "main_data_length",
+            array_length_type = "guint",
+            array_length_pos = 4.5)]
     uint8[] main_data,
     Mirage.SectorSubchannelFormat subchannel_format,
-    [CCode (type = "const guint8 *", array_length_cname = "subchannel_data_length", array_length_type = "guint", array_length_pos = 6.5)]
+    [CCode (type = "const guint8 *",
+            array_length_cname = "subchannel_data_length",
+            array_length_type = "guint",
+            array_length_pos = 6.5)]
     uint8[]? subchannel_data,
     int ignore_data_mask
 ) throws Error;
