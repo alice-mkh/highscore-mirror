@@ -40,7 +40,6 @@ uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
 uniform float BlendStrength;
 
 in vec2 letterboxingScale;
-in float maskSize;
 in float maskOpacity;
 in float scanlineOpacity;
 
@@ -170,7 +169,7 @@ vec4 hs_main() {
   vec3 orig = res;
 
   // Masks
-  vec2 xy = v_texCoord*u_outputSize.xy/maskSize;
+  vec2 xy = v_texCoord*u_outputSize.xy;
   float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
   res *= Mask(xy, CGWG);
 

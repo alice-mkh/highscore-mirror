@@ -1,7 +1,6 @@
 uniform float TVAspectRatio;
 
 out vec2 letterboxingScale;
-out float maskSize;
 out float maskOpacity;
 out float scanlineOpacity;
 
@@ -35,11 +34,6 @@ void hs_main() {
 
   float effectiveHeight = u_viewportSize.y * (u_sourceSize.y - effectiveOverscanLines) * u_sourceSize.w;
   maskOpacity = clamp(REVERSE_LERP(effectiveHeight, MASK_OPACITY_MIN_HEIGHT, MASK_OPACITY_MAX_HEIGHT), 0.0, 1.0);
-
-  maskSize = min(
-    u_scaleFactor,
-    max(1.0, ceil(min(u_outputSize.x, u_outputSize.y) / u_scaleFactor / u_scaleFactor / 400.0))
-  );
 
   float lineHeight = u_outputSize.y * u_sourceSize.w;
 
