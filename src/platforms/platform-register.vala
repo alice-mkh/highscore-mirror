@@ -137,11 +137,18 @@ private class Highscore.PlatformRegister : Object {
         add_platform (new SegaSaturn.Platform ());
         add_platform (new Sg1000.Platform ());
         add_platform (new SuperNes.Platform ());
-        add_platform (new SuperGameBoy.Platform (
-            get_platform (GAME_BOY), get_platform (GAME_BOY_COLOR)
-        ));
+        add_platform (new SuperGameBoy.Platform ());
         add_platform (new VirtualBoy.Platform ());
         add_platform (new WonderSwan.Platform ());
         add_platform (new WonderSwanColor.Platform ());
+
+        // Register adapters for Super Game Boy
+
+        var gb_platform = get_platform (GAME_BOY);
+        var gbc_platform = get_platform (GAME_BOY_COLOR);
+        var sgb_platform = get_platform (SUPER_GAME_BOY);
+
+        gb_platform.add_adapter_platform (sgb_platform);
+        gbc_platform.add_adapter_platform (sgb_platform);
     }
 }
