@@ -1,6 +1,7 @@
 {
-    /* Provide missing disc IDs for games using PSX.EXE */
     /* md5 -> id */
+
+    /* Games using PSX.EXE */
     "c281d3cedabbbf0fe2f3c444f8b0f88a": "SLPS-00071", /* 3x3 Eyes - Kyuusei Koushu (Disc 1) */
     "c2e60f02a1736b1b2713ffdf19066723": "SLPS-00072", /* 3x3 Eyes - Kyuusei Koushu (Disc 2) */
     "4e9ab8c606910cf293c9240aebc07f4e": "SLPS-00061", /* Ace Combat (Japan) */
@@ -12,5 +13,8 @@
     "df18210b3f2ec7f3bfa21dbd180046c6": "SLPS-00135", /* D no Shokutaku - Complete Graphics (Disc 3) */
     "366db16c997cc26e83a465d55eee7bd1": "SLPS-00001", /* Ridge Racer (Japan) */
     "e33e347c179ebb14f0e5bfb5d21e8e49": "SLPS-00040", /* Tekken (Japan) */
-    "a4b4141958826cfbbad282e695f46a98": "SLPS-91020"  /* Tekken (Playstation the Best) (Japan) */
+    "a4b4141958826cfbbad282e695f46a98": "SLPS-91020", /* Tekken (Playstation the Best) (Japan) */
+
+    /* Prototypes */
+    "b18e08b50b066b1579a6c971c8bb8355": "SLUS-00077" /* Doom (Jul 14, 1995 prototype) */
 }
