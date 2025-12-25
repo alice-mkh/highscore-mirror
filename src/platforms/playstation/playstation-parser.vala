@@ -4,7 +4,7 @@ public class Highscore.PlayStation.Parser : GameParser {
     private static Regex? disc_id_regex;
 
     private string[] data_paths;
-    private string disc_id;
+    private string? disc_id;
     private string checksum;
 
     public Parser (Highscore.Platform platform, File file) {
@@ -84,6 +84,9 @@ public class Highscore.PlayStation.Parser : GameParser {
     }
 
     private void ensure_sbi () throws Error {
+        if (disc_id == null)
+            return;
+
         bool needs_sbi = Overrides.get_needs_sbi (disc_id);
         if (!needs_sbi)
             return;
@@ -254,6 +257,6 @@ public class Highscore.PlayStation.Parser : GameParser {
     }
 
     public override GameMetadata? get_metadata () throws Error {
-        return new Metadata (disc_id);
+        return new Metadata (disc_id ?? "");
     }
 }
