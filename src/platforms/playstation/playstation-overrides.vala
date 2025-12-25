@@ -85,7 +85,7 @@ namespace Highscore.PlayStation.Overrides {
 
     public string? get_disc_id (string checksum) {
         if (missing_id_db == null)
-            missing_id_db = new GameDatabase ("playstation-missing-id");
+            missing_id_db = new GameDatabase ("playstation-missing-ids");
 
         if (!missing_id_db.has_record (checksum))
             return null;
