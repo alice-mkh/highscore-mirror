@@ -1,7 +1,7 @@
 highscore_databases = [
   'atari-lynx-rotation',
   'game-boy-gba-games',
-  'master-system-controllers',
+  'master-system-accessories',
   'nes-game-data',
   'nintendo-64-game-data-crc',
   'nintendo-64-game-data-md5',

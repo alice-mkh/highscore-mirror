@@ -22,7 +22,7 @@ public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     }
 
     public Hs.MasterSystemAccessory get_accessory () {
-        var db = new GameDatabase ("master-system-controllers");
+        var db = new GameDatabase ("master-system-accessories");
 
         var id_str = "%016llX".printf (id);
         if (!db.has_record (id_str))
