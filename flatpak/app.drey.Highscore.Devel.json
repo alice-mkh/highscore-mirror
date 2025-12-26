@@ -65,7 +65,6 @@
         "libchdr.json",
         "libhighscore.json",
         "cores/bsnes.json",
-        "cores/gearsystem.json",
         "cores/mednafen.json",
         "cores/melonds.json",
         "cores/mgba.json",

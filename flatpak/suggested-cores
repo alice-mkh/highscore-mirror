@@ -1,3 +1,11 @@
+[GameGear]
+Extension=GenesisPlusGX
+Name=Genesis Plus GX
+
+[MasterSystem]
+Extension=GenesisPlusGX
+Name=Genesis Plus GX
+
 [MegaDrive]
 Extension=GenesisPlusGX
 Name=Genesis Plus GX
@@ -13,3 +21,7 @@ Name=Genesis Plus GX
 [MegaCD32X]
 Extension=PicoDrive
 Name=PicoDrive
+
+[SG1000]
+Extension=GenesisPlusGX
+Name=Genesis Plus GX
