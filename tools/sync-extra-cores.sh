@@ -54,9 +54,9 @@ if [ -d 'Gearsystem' ]; then
   echo
 fi
 
-if [ -d 'kronos' ]; then
+if [ -d 'Kronos' ]; then
   echo 'Syncing Kronos...'
-  pushd kronos
+  pushd Kronos
   git checkout extui-align
   git pull upstream extui-align
   git fetch upstream -t
