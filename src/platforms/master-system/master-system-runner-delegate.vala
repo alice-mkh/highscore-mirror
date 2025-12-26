@@ -8,12 +8,14 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         Object (runner: runner);
     }
 
+    public override async void before_load () throws Error {
+        yield reset_fm_audio ();
+    }
+
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (MASTER_SYSTEM) as Proxy;
 
         n_players = yield proxy.get_players ();
-
-        yield reset_fm_audio ();
 
         var metadata = runner.game.metadata as Metadata;
 
@@ -37,7 +39,7 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_enable_fm_audio (enable_fm_audio);
     }
 
-    public override async void after_load_state (SnapshotPlatformMetadata? metadata) throws Error {
+    public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
         var platform_metadata = metadata as SnapshotMetadata;
 
         enable_fm_audio = platform_metadata.enable_fm_audio;
