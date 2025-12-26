@@ -18,18 +18,6 @@ if [ -d 'bsnes' ]; then
   echo
 fi
 
-if [ -d 'Gearsystem' ]; then
-  echo 'Syncing Gearsystem...'
-  pushd Gearsystem
-  git checkout master
-  git pull upstream master
-  git fetch upstream -t
-  git checkout highscore
-  git merge master
-  popd
-  echo
-fi
-
 if [ -d 'Genesis-Plus-GX' ]; then
   echo 'Syncing Genesis Plus GX...'
   pushd Genesis-Plus-GX

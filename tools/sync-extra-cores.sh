@@ -42,6 +42,18 @@ if [ -d 'desmume' ]; then
   echo
 fi
 
+if [ -d 'Gearsystem' ]; then
+  echo 'Syncing Gearsystem...'
+  pushd Gearsystem
+  git checkout master
+  git pull upstream master
+  git fetch upstream -t
+  git checkout highscore
+  git merge master
+  popd
+  echo
+fi
+
 if [ -d 'kronos' ]; then
   echo 'Syncing Kronos...'
   pushd kronos

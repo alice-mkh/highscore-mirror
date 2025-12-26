@@ -12,7 +12,6 @@ if [ -d 'bsnes' ]; then
   popd
 fi
 
-rm -rf Gearsystem/platforms/highscore/build
 rm -rf Genesis-Plus-GX/highscore/build
 rm -rf mednafen-highscore/highscore/build
 rm -rf melonDS/build

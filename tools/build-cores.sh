@@ -15,16 +15,6 @@ if [ -d 'bsnes' ]; then
   echo
 fi
 
-if [ -d 'Gearsystem' ]; then
-  echo 'Building Gearsystem...'
-  pushd Gearsystem/platforms/highscore
-  meson setup build --prefix=/usr --optimization=2
-  meson compile -C build
-  sudo meson install -C build
-  popd
-  echo
-fi
-
 if [ -d 'Genesis-Plus-GX' ]; then
   echo 'Building Genesis Plus GX...'
   pushd Genesis-Plus-GX/highscore

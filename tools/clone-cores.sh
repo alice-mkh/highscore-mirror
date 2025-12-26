@@ -17,15 +17,6 @@ if [ ! -d 'bsnes' ]; then
   popd
 fi
 
-if [ ! -d 'Gearsystem' ]; then
-  echo 'Cloning Gearsystem...'
-  git clone https://github.com/highscore-emu/Gearsystem
-  pushd Gearsystem
-  git remote add upstream https://github.com/drhelius/Gearsystem
-  git fetch upstream
-  popd
-fi
-
 if [ ! -d 'Genesis-Plus-GX' ]; then
   echo 'Cloning Genesis Plus GX...'
   git clone https://github.com/highscore-emu/Genesis-Plus-GX

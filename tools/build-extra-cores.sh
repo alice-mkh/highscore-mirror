@@ -36,6 +36,16 @@ if [ -d 'desmume' ]; then
   echo
 fi
 
+if [ -d 'Gearsystem' ]; then
+  echo 'Building Gearsystem...'
+  pushd Gearsystem/platforms/highscore
+  meson setup build --prefix=/usr --optimization=2
+  meson compile -C build
+  sudo meson install -C build
+  popd
+  echo
+fi
+
 if [ -d 'Kronos' ]; then
   echo 'Building Kronos...'
   pushd Kronos/yabause/src/highscore

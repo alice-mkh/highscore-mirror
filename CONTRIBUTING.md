@@ -180,14 +180,6 @@ Cleaning build files:
 rm -rf obj out
 ```
 
-### Gearsystem
-
-Incremental build + install (run from `platforms/highscore` subdir):
-
-```sh
-meson compile -C build && sudo meson install -C build
-```
-
 ### Genesis Plus GX
 
 Incremental build + install (run from `highscore` subdir):
@@ -336,6 +328,14 @@ meson compile -C build && sudo meson install -C build
 Note: DeSmuME uses three renderers: OpenGL 3.2, legacy OpenGL and software, used
 depending on what's available on the current system. Make sure to test all of
 them when making changes to the rendering.
+
+### Gearsystem
+
+Incremental build + install (run from `platforms/highscore` subdir):
+
+```sh
+meson compile -C build && sudo meson install -C build
+```
 
 ### Kronos
 

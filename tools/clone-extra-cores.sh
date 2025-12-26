@@ -36,6 +36,15 @@ if [ ! -d 'desmume' ]; then
   popd
 fi
 
+if [ ! -d 'Gearsystem' ]; then
+  echo 'Cloning Gearsystem...'
+  git clone https://github.com/highscore-emu/Gearsystem
+  pushd Gearsystem
+  git remote add upstream https://github.com/drhelius/Gearsystem
+  git fetch upstream
+  popd
+fi
+
 if [ ! -d 'Kronos' ]; then
   echo 'Cloning Kronos...'
   git clone https://github.com/highscore-emu/Kronos
