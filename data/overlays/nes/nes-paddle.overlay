@@ -2,10 +2,7 @@
 Name=NES (Paddle)
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
-[Control a]
-Hitbox=round
-
-[Control b]
+[Control button]
 Hitbox=round
 
 
