@@ -3,7 +3,7 @@ include:
     file: 'flatpak/flatpak_ci_initiative.yml'
 
 variables:
-  MANIFEST_PATH: 'flatpak/app.drey.Highscore.Devel.json'
+  MANIFEST_PATH: 'build-aux/flatpak/app.drey.Highscore.Devel.json'
   RUNTIME_REPO: 'https://dl.flathub.org/repo/flathub.flatpakrepo'
   FLATPAK_MODULE: 'highscore'
   APP_ID: 'app.drey.Highscore.Devel'

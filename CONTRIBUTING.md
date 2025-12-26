@@ -119,8 +119,8 @@ If you want to hack on unstable cores (currently melonDS and Kronos), run:
 ## Builder method
 
 Find the module you want to hack on in the flatpak manifest
-(`app.drey.Highscore.Devel.json` as well as files in `flatpak/`), then clone
-that module manually.
+(`build-aux/flatpak/app.drey.Highscore.Devel.json` as well as other files in
+that directory), then clone that module manually.
 
 Change the source of the module you want to modify to `dir` type.
 For example, for `libhighscore, change the following:
