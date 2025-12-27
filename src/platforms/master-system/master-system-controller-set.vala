@@ -50,7 +50,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
 
         controller = new PlatformController (
             "master-system-paddle",
-            _("Paddle"),
+            _("Paddle Control"),
             "platform-master-system-paddle-symbolic"
         );
         controller.add_sections ("paddle", "buttons", null);
