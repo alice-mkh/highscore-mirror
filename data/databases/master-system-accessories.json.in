@@ -1,24 +1,26 @@
 {
-    /* id -> "phaser", "paddle" */
-    "000099760160014F": "phaser", /* [BIOS] Hang-On & Safari Hunt (USA, Europe) (v2.4) */
-    "FFFF125434700040": "phaser", /* Assault City (Europe) */
-    "FFFF9F7434700040": "phaser", /* Assault City (Europe) (Light Phaser) */
-    "19871BC97450004F": "phaser", /* Gangster Town (USA, Europe) */
-    "0000CEEE0160004F": "phaser", /* Hang-On & Safari Hunt (USA) */
-    "000044E90160004F": "phaser", /* Hang-On & Safari Hunt (USA) (Beta) */
-    "0000B75574700040": "phaser", /* Laser Ghost (Europe) */
-    "000057120360004F": "phaser", /* Marksman Shooting & Trap Shooting (USA) */
-    "0000E3328060004F": "phaser", /* Marksman Shooting & Trap Shooting & Safari Hunt (Europe) */
-    "414C154A0180004F": "phaser", /* Missile Defense 3-D (USA, Europe) */
-    "20200D1039700040": "phaser", /* Operation Wolf (Europe) */
-    "FFFF126D15700040": "phaser", /* Rambo III (USA, Europe) */
-    "2020FBD30651004F": "phaser", /* Rescue Mission (USA, Europe) */
-    "20208A3A7250004F": "phaser", /* Shooting Gallery (USA, Europe) */
-    "FFFF9D9910900040": "phaser", /* Space Gun (Europe) */
-    "FFFF90E8FFFFFF4F": "phaser", /* Wanted (USA, Europe) */
+    /* id -> accessories */
+    "000099760160014F": "light-phaser", /* [BIOS] Hang-On & Safari Hunt (USA, Europe) (v2.4) */
+    "FFFF125434700040": "light-phaser", /* Assault City (Europe) */
+    "FFFF9F7434700040": "light-phaser", /* Assault City (Europe) (Light Phaser) */
+    "19871BC97450004F": "light-phaser", /* Gangster Town (USA, Europe) */
+    "0000CEEE0160004F": "light-phaser", /* Hang-On & Safari Hunt (USA) */
+    "000044E90160004F": "light-phaser", /* Hang-On & Safari Hunt (USA) (Beta) */
+    "0000B75574700040": "light-phaser", /* Laser Ghost (Europe) */
+    "000057120360004F": "light-phaser", /* Marksman Shooting & Trap Shooting (USA) */
+    "0000E3328060004F": "light-phaser", /* Marksman Shooting & Trap Shooting & Safari Hunt (Europe) */
+    "414C154A0180004F": "light-phaser", /* Missile Defense 3-D (USA, Europe) */
+    "20200D1039700040": "light-phaser", /* Operation Wolf (Europe) */
+    "FFFF126D15700040": "light-phaser", /* Rambo III (USA, Europe) */
+    "2020FBD30651004F": "light-phaser", /* Rescue Mission (USA, Europe) */
+    "20208A3A7250004F": "light-phaser", /* Shooting Gallery (USA, Europe) */
+    "FFFF9D9910900040": "light-phaser", /* Space Gun (Europe) */
+    "FFFF90E8FFFFFF4F": "light-phaser", /* Wanted (USA, Europe) */
 
-    "FFFFCC037950004F": "paddle", /* Alex Kidd BMX Trial */
-    "4D57EB740451004C": "paddle", /* Galactic Protector */
-    "594D6A8E5913004F": "paddle", /* Megumi Rescue */
-    "FFFFB6EB0000004C": "paddle"  /* Woody Pop - Shinjinrui no Block Kuzushi */
+    "FFFFCC037950004F": "paddle",      /* Alex Kidd BMX Trial */
+    "4D57EB740451004C": "paddle",      /* Galactic Protector */
+    "594D6A8E5913004F": "paddle",      /* Megumi Rescue */
+    "FFFFF58403700040": "none|paddle", /* Out Run */
+    "1989435807800040": "none|paddle", /* Out Run 3-D */
+    "FFFFB6EB0000004C": "paddle"       /* Woody Pop - Shinjinrui no Block Kuzushi */
 }

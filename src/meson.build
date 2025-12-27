@@ -179,6 +179,7 @@ highscore_sources = [
   'platforms/game-gear/game-gear-screen-set.vala',
 
   'platforms/master-system/master-system-controller-set.vala',
+  'platforms/master-system/master-system-databases.vala',
   'platforms/master-system/master-system-metadata.vala',
   'platforms/master-system/master-system-parser.vala',
   'platforms/master-system/master-system-platform.vala',

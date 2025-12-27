@@ -22,20 +22,17 @@ public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     }
 
     public Hs.MasterSystemAccessory get_accessory () {
-        var db = new GameDatabase ("master-system-accessories");
+        var accessories = get_accessories (id);
 
-        var id_str = "%016llX".printf (id);
-        if (!db.has_record (id_str))
+        if (SupportedAccessories.NONE in accessories)
             return NONE;
 
-        var controller_str = db.get_string (id_str);
-
-        if (controller_str == "phaser")
+        if (SupportedAccessories.LIGHT_PHASER in accessories)
             return LIGHT_PHASER;
 
-        if (controller_str == "paddle")
+        if (SupportedAccessories.PADDLE in accessories)
             return PADDLE;
 
-        assert_not_reached ();
+        return NONE;
     }
 }
