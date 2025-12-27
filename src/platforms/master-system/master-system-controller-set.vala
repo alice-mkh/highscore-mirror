@@ -59,7 +59,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
         paddle.rotated.connect (paddle_rotated_cb);
         controller.add_control ("paddle", paddle);
 
-        var button = new ButtonControl ("button", _("Button"));
+        var button = new ButtonControl ("button", _("Fire Button"));
         button.activate.connect (paddle_button_cb);
         controller.add_control ("buttons", button);
 
