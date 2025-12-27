@@ -27,12 +27,12 @@
     <binary>highscore</binary>
   </provides>
 
-  <recommends>
+  <supports>
     <control>pointing</control>
     <control>keyboard</control>
     <control>touch</control>
     <control>gamepad</control>
-  </recommends>
+  </supports>
 
   <requires>
     <display_length compare="ge">360</display_length>
