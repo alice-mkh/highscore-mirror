@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-11 17:50+0000\n"
-"PO-Revision-Date: 2025-12-12 08:25+0800\n"
+"POT-Creation-Date: 2025-12-27 21:45+0000\n"
+"PO-Revision-Date: 2025-12-28 08:11+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -200,7 +200,7 @@ msgstr "超级任天堂（SNES）"
 
 #: search-provider/platform-list.vala:33
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:12
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -941,7 +941,7 @@ msgstr "Switch Pro 控制器"
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:14
-#: src/platforms/master-system/master-system-controller-set.vala:8
+#: src/platforms/master-system/master-system-controller-set.vala:10
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:8
 #: src/platforms/nes/nes-controller-set.vala:15
 #: src/platforms/nes/nes-controller-set.vala:53
@@ -1375,14 +1375,14 @@ msgstr "世嘉 Genesis 控制器"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:51
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:77
 #: src/platforms/game-gear/game-gear-controller-set.vala:20
-#: src/platforms/master-system/master-system-controller-set.vala:21
+#: src/platforms/master-system/master-system-controller-set.vala:23
 msgid "Button 1"
 msgstr "按钮 1"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:52
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:78
 #: src/platforms/game-gear/game-gear-controller-set.vala:21
-#: src/platforms/master-system/master-system-controller-set.vala:22
+#: src/platforms/master-system/master-system-controller-set.vala:24
 msgid "Button 2"
 msgstr "按钮 2"
 
@@ -1410,7 +1410,7 @@ msgstr "驾驶控制器"
 #. global
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:125
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:49
-#: src/platforms/master-system/master-system-controller-set.vala:49
+#: src/platforms/master-system/master-system-controller-set.vala:70
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:31
 msgid "Built-in"
 msgstr "内置"
@@ -1492,7 +1492,7 @@ msgid "Light Gun"
 msgstr "光线枪"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:60
-#: src/platforms/master-system/master-system-controller-set.vala:52
+#: src/platforms/master-system/master-system-controller-set.vala:73
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:34
 msgid "Pause Button"
 msgstr "暂停按钮"
@@ -1569,14 +1569,14 @@ msgstr "选项 2"
 msgid "Famicom Disk System BIOS"
 msgstr "红白机磁盘系统 BIOS"
 
-#: src/platforms/fds/fds-runner-delegate.vala:47
-#: src/platforms/fds/fds-runner-delegate.vala:64
+#: src/platforms/fds/fds-runner-delegate.vala:15
+#: src/platforms/fds/fds-runner-delegate.vala:35
 #, c-format
 msgid "Side %c"
 msgstr "%c 侧"
 
-#: src/platforms/fds/fds-runner-delegate.vala:49
-#: src/platforms/fds/fds-runner-delegate.vala:66
+#: src/platforms/fds/fds-runner-delegate.vala:17
+#: src/platforms/fds/fds-runner-delegate.vala:37
 msgid "Switch Disk Side"
 msgstr "切换光盘盘面"
 
@@ -1640,7 +1640,7 @@ msgid "Dark"
 msgstr "深色"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
-#: src/platforms/master-system/master-system-controller-set.vala:13
+#: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:47
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:16
@@ -1659,10 +1659,23 @@ msgstr "十字键"
 msgid "Start Button"
 msgstr "启动按钮"
 
-#: src/platforms/master-system/master-system-controller-set.vala:32
-#: src/platforms/master-system/master-system-controller-set.vala:37
+#: src/platforms/master-system/master-system-controller-set.vala:34
+#: src/platforms/master-system/master-system-controller-set.vala:39
 msgid "Light Phaser"
 msgstr "光线枪"
+
+#: src/platforms/master-system/master-system-controller-set.vala:53
+msgid "Paddle Control"
+msgstr "拨杆控制"
+
+#: src/platforms/master-system/master-system-controller-set.vala:58
+#: src/platforms/nes/nes-controller-set.vala:94
+msgid "Paddle"
+msgstr "拨杆"
+
+#: src/platforms/master-system/master-system-controller-set.vala:62
+msgid "Fire Button"
+msgstr "开火按钮"
 
 #: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
@@ -1751,10 +1764,6 @@ msgstr "光线枪"
 #: src/platforms/nes/nes-controller-set.vala:89
 msgid "Arkanoid Controller"
 msgstr "Arkanoid 控制器"
-
-#: src/platforms/nes/nes-controller-set.vala:94
-msgid "Paddle"
-msgstr "拨杆"
 
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
@@ -2055,16 +2064,16 @@ msgstr "PlayStation BIOS（欧洲）"
 msgid "Analog Mode"
 msgstr "模拟模式"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:80
-#: src/platforms/playstation/playstation-runner-delegate.vala:101
+#: src/platforms/playstation/playstation-runner-delegate.vala:82
+#: src/platforms/playstation/playstation-runner-delegate.vala:103
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:113
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:134
 #, c-format
 msgid "Disc %u"
 msgstr "光盘 %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:82
-#: src/platforms/playstation/playstation-runner-delegate.vala:103
+#: src/platforms/playstation/playstation-runner-delegate.vala:84
+#: src/platforms/playstation/playstation-runner-delegate.vala:105
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:115
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:136
 msgid "Switch Disc"
