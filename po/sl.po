@@ -9,18 +9,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-11 03:01+0000\n"
-"PO-Revision-Date: 2025-12-11 17:33+0100\n"
+"POT-Creation-Date: 2025-12-27 21:45+0000\n"
+"PO-Revision-Date: 2025-12-28 14:12+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 2.2.1\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -201,7 +201,7 @@ msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:33
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:12
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -942,7 +942,7 @@ msgstr "Krmilnik Switch Pro"
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:14
-#: src/platforms/master-system/master-system-controller-set.vala:8
+#: src/platforms/master-system/master-system-controller-set.vala:10
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:8
 #: src/platforms/nes/nes-controller-set.vala:15
 #: src/platforms/nes/nes-controller-set.vala:53
@@ -1390,14 +1390,14 @@ msgstr "Krmilnik Sega Genesis"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:51
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:77
 #: src/platforms/game-gear/game-gear-controller-set.vala:20
-#: src/platforms/master-system/master-system-controller-set.vala:21
+#: src/platforms/master-system/master-system-controller-set.vala:23
 msgid "Button 1"
 msgstr "Gumb 1"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:52
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:78
 #: src/platforms/game-gear/game-gear-controller-set.vala:21
-#: src/platforms/master-system/master-system-controller-set.vala:22
+#: src/platforms/master-system/master-system-controller-set.vala:24
 msgid "Button 2"
 msgstr "Gumb 2"
 
@@ -1425,7 +1425,7 @@ msgstr "Krmilnik vožnje"
 #. global
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:125
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:49
-#: src/platforms/master-system/master-system-controller-set.vala:49
+#: src/platforms/master-system/master-system-controller-set.vala:70
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:31
 msgid "Built-in"
 msgstr "Vgrajeno"
@@ -1507,7 +1507,7 @@ msgid "Light Gun"
 msgstr "Svetlobna pištola"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:60
-#: src/platforms/master-system/master-system-controller-set.vala:52
+#: src/platforms/master-system/master-system-controller-set.vala:73
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:34
 msgid "Pause Button"
 msgstr "Gumb »Ustavi«"
@@ -1584,14 +1584,14 @@ msgstr "Možnost 2"
 msgid "Famicom Disk System BIOS"
 msgstr "BIOS diskovnega sistema Famicom"
 
-#: src/platforms/fds/fds-runner-delegate.vala:47
-#: src/platforms/fds/fds-runner-delegate.vala:64
+#: src/platforms/fds/fds-runner-delegate.vala:15
+#: src/platforms/fds/fds-runner-delegate.vala:35
 #, c-format
 msgid "Side %c"
 msgstr "Stran %c"
 
-#: src/platforms/fds/fds-runner-delegate.vala:49
-#: src/platforms/fds/fds-runner-delegate.vala:66
+#: src/platforms/fds/fds-runner-delegate.vala:17
+#: src/platforms/fds/fds-runner-delegate.vala:37
 msgid "Switch Disk Side"
 msgstr "Preklopi stran diska"
 
@@ -1655,7 +1655,7 @@ msgid "Dark"
 msgstr "Temna"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
-#: src/platforms/master-system/master-system-controller-set.vala:13
+#: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:47
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:16
@@ -1674,10 +1674,23 @@ msgstr "Smerni gumb"
 msgid "Start Button"
 msgstr "Gumb za zagon"
 
-#: src/platforms/master-system/master-system-controller-set.vala:32
-#: src/platforms/master-system/master-system-controller-set.vala:37
+#: src/platforms/master-system/master-system-controller-set.vala:34
+#: src/platforms/master-system/master-system-controller-set.vala:39
 msgid "Light Phaser"
 msgstr "Svetlobni faznik"
+
+#: src/platforms/master-system/master-system-controller-set.vala:53
+msgid "Paddle Control"
+msgstr "Krmilo vesla"
+
+#: src/platforms/master-system/master-system-controller-set.vala:58
+#: src/platforms/nes/nes-controller-set.vala:94
+msgid "Paddle"
+msgstr "Veslo"
+
+#: src/platforms/master-system/master-system-controller-set.vala:62
+msgid "Fire Button"
+msgstr "Strelni gumb"
 
 #: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
@@ -1766,10 +1779,6 @@ msgstr "Zapper"
 #: src/platforms/nes/nes-controller-set.vala:89
 msgid "Arkanoid Controller"
 msgstr "Krmilnik Arkanoid"
-
-#: src/platforms/nes/nes-controller-set.vala:94
-msgid "Paddle"
-msgstr "Veslo"
 
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
@@ -2070,16 +2079,16 @@ msgstr "PlayStation BIOS (Evropa)"
 msgid "Analog Mode"
 msgstr "Analogni način"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:80
-#: src/platforms/playstation/playstation-runner-delegate.vala:101
+#: src/platforms/playstation/playstation-runner-delegate.vala:82
+#: src/platforms/playstation/playstation-runner-delegate.vala:103
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:113
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:134
 #, c-format
 msgid "Disc %u"
 msgstr "Disk %u"
 
-#: src/platforms/playstation/playstation-runner-delegate.vala:82
-#: src/platforms/playstation/playstation-runner-delegate.vala:103
+#: src/platforms/playstation/playstation-runner-delegate.vala:84
+#: src/platforms/playstation/playstation-runner-delegate.vala:105
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:115
 #: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:136
 msgid "Switch Disc"
