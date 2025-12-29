@@ -43,10 +43,10 @@ public class Highscore.Nes.Parser : GameParser {
         // NES 2.0
         if ((byte_7 & 0x0C) == 0x08) {
             uint8 prg_lsb = header[4];
-            uint8 prg_msb = header[6] & 0xF;
+            uint8 prg_msb = header[9] & 0xF;
 
             uint8 chr_lsb = header[5];
-            uint8 chr_msb = (header[6] & 0xF0) >> 4;
+            uint8 chr_msb = (header[9] & 0xF0) >> 4;
 
             if (prg_msb == 0xF) {
                 // Exponent-multiplier notation
