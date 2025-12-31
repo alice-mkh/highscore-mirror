@@ -199,6 +199,8 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
         // Restore settings where we can
         while (iter.next ("{sv}", out key, out val)) {
             var setting = description.get_setting (key);
+            if (setting == null)
+                continue;
 
             leftover_settings.remove (setting.uniform);
 

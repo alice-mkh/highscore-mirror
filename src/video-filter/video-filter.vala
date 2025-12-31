@@ -826,6 +826,9 @@ public class Highscore.VideoFilter : Object {
 
         while (iter.next ("{sv}", out key, out val)) {
             var setting = description.get_setting (key);
+            if (setting == null)
+                continue;
+
             VideoFilterUniform uniform;
 
             switch (setting.setting_type) {
