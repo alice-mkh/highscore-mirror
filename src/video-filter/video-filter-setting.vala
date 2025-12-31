@@ -40,8 +40,8 @@ public abstract class Highscore.VideoFilterSetting : Object {
     }
 
     public SettingType setting_type { get; construct; }
-    public string name { get; construct; }
     public string uniform { get; construct; }
+    public string name { get; construct; }
 
     public abstract VideoFilterUniform get_default ();
 }
@@ -49,11 +49,11 @@ public abstract class Highscore.VideoFilterSetting : Object {
 public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
     public bool default_value { get; construct; }
 
-    public VideoFilterSettingBool (string name, string uniform, bool default_value) {
+    public VideoFilterSettingBool (string uniform, string name, bool default_value) {
         Object (
             setting_type: SettingType.BOOL,
-            name: name,
             uniform: uniform,
+            name: name,
             default_value: default_value
         );
     }
@@ -70,8 +70,8 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
     public int increment { get; construct; }
 
     public VideoFilterSettingInt (
-        string name,
         string uniform,
+        string name,
         int default_value,
         int minimum,
         int maximum,
@@ -79,8 +79,8 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
     ) {
         Object (
             setting_type: SettingType.INT,
-            name: name,
             uniform: uniform,
+            name: name,
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
@@ -100,8 +100,8 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
     public float increment { get; construct; }
 
     public VideoFilterSettingFloat (
-        string name,
         string uniform,
+        string name,
         float default_value,
         float minimum,
         float maximum,
@@ -109,8 +109,8 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
     ) {
         Object (
             setting_type: SettingType.FLOAT,
-            name: name,
             uniform: uniform,
+            name: name,
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
@@ -128,15 +128,15 @@ public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
     public string[] values { get; construct; }
 
     public VideoFilterSettingEnum (
-        string name,
         string uniform,
+        string name,
         int default_value,
         string[] values
     ) {
         Object (
             setting_type: SettingType.ENUM,
-            name: name,
             uniform: uniform,
+            name: name,
             default_value: default_value,
             values: values
         );

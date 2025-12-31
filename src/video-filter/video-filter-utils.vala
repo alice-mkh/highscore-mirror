@@ -41,45 +41,39 @@ namespace Highscore.VideoFilterUtils {
     ) {
         var desc = filter.description;
 
-        var setting = desc.get_setting ("signal");
+        var setting = desc.get_setting ("SignalType");
         assert (setting != null);
         filter.set_setting (
-            setting.name,
             new VideoFilterUniform.int (setting.uniform, signal_type)
         );
 
-        setting = desc.get_setting ("brightness");
+        setting = desc.get_setting ("Brightness");
         assert (setting != null);
         filter.set_setting (
-            setting.name,
             new VideoFilterUniform.float (setting.uniform, (float) brightness)
         );
 
-        setting = desc.get_setting ("contrast");
+        setting = desc.get_setting ("Contrast");
         assert (setting != null);
         filter.set_setting (
-            setting.name,
             new VideoFilterUniform.float (setting.uniform, (float) contrast)
         );
 
-        setting = desc.get_setting ("saturation");
+        setting = desc.get_setting ("Saturation");
         assert (setting != null);
         filter.set_setting (
-            setting.name,
             new VideoFilterUniform.float (setting.uniform, (float) saturation)
         );
 
-        setting = desc.get_setting ("sharpness");
+        setting = desc.get_setting ("Sharpness");
         assert (setting != null);
         filter.set_setting (
-            setting.name,
             new VideoFilterUniform.float (setting.uniform, (float) sharpness)
         );
 
-        setting = desc.get_setting ("tint");
+        setting = desc.get_setting ("Tint");
         assert (setting != null);
         filter.set_setting (
-            setting.name,
             new VideoFilterUniform.float (setting.uniform, (float) tint)
         );
     }

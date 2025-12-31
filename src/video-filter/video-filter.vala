@@ -816,10 +816,11 @@ public class Highscore.VideoFilter : Object {
         return setting_values[name];
     }
 
-    public void set_setting (string name, VideoFilterUniform uniform) {
+    public void set_setting (VideoFilterUniform uniform) {
         if (setting_values == null)
             setting_values = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
 
+        var name = uniform.get_name ();
         var setting = description.get_setting (name);
         if (setting == null) {
             critical ("Nonexistent setting: %s", name);
