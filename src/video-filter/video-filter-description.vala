@@ -101,7 +101,7 @@ public class Highscore.VideoFilterDescription : Object {
             keyfile.load_from_file (path, KeyFileFlags.NONE);
 
             if (keyfile.has_key ("Metadata", "Name"))
-                display_name = keyfile.get_string ("Metadata", "Name");
+                display_name = keyfile.get_locale_string ("Metadata", "Name");
             else
                 throw new VideoFilterError.MISSING_NAME ("Filter must have a name");
 
@@ -111,7 +111,7 @@ public class Highscore.VideoFilterDescription : Object {
                 is_internal = false;
 
             if (keyfile.has_key ("Metadata", "InternalName"))
-                internal_name = keyfile.get_string ("Metadata", "InternalName");
+                internal_name = keyfile.get_locale_string ("Metadata", "InternalName");
             else
                 internal_name = null;
 

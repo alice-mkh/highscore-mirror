@@ -6,14 +6,14 @@
 
 [Metadata]
 
-# Filter name
+# Filter name (translatable)
 Name=Example
 
 # Set to true if this shader is internal and shouldn't be shown in the UI, other than about dialog
 # Custom filters should not use this
 # Internal=false
 
-# An internal name, shown in about dialog
+# An internal name, shown in about dialog (translatable)
 # If multiple filters have the same name, only one will be shown i
 # InternalName=Example
 
