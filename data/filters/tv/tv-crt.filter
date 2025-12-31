@@ -32,6 +32,7 @@ ValueNames=Composite;S-Video;RGB;
 
 [Setting Brightness]
 Name=Brightness
+StartsSection=true
 Type=float
 Default=1.0
 Minimum=0.0

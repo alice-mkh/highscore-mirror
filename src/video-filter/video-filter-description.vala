@@ -666,9 +666,14 @@ public class Highscore.VideoFilterDescription : Object {
         string name;
         string description;
         VideoFilterSetting.SettingType type;
+        bool starts_section;
+        string? section_title;
     }
 
-    private VideoFilterSetting try_parse_setting (KeyFile keyfile, string uniform) throws KeyFileError, VideoFilterError {
+    private VideoFilterSetting try_parse_setting (
+        KeyFile keyfile,
+        string uniform
+    ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
 
         SharedSettingData data = {};
@@ -685,6 +690,16 @@ public class Highscore.VideoFilterDescription : Object {
             data.description = keyfile.get_locale_string (group_name, "Description");
         else
             data.description = "";
+
+        if (keyfile.has_key (group_name, "StartsSection"))
+            data.starts_section = keyfile.get_boolean (group_name, "StartsSection");
+        else
+            data.starts_section = false;
+
+        if (keyfile.has_key (group_name, "SectionTitle"))
+            data.section_title = keyfile.get_locale_string (group_name, "SectionTitle");
+        else
+            data.section_title = null;
 
         if (keyfile.has_key (group_name, "Type")) {
             string type_str = keyfile.get_string (group_name, "Type");
@@ -732,7 +747,9 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingBool (
-            uniform, data.name, data.description, default_value
+            uniform, data.name, data.description,
+            data.starts_section, data.section_title,
+            default_value
         );
     }
 
@@ -795,8 +812,9 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingInt (
-            uniform, data.name, data.description, default_value,
-            minimum, maximum, step
+            uniform, data.name, data.description,
+            data.starts_section, data.section_title,
+            default_value, minimum, maximum, step
         );
     }
 
@@ -859,8 +877,9 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingFloat (
-            uniform, data.name, data.description, default_value,
-            minimum, maximum, step
+            uniform, data.name, data.description,
+            data.starts_section, data.section_title,
+            default_value, minimum, maximum, step
         );
     }
 
@@ -933,7 +952,9 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingEnum (
-            uniform, data.name, data.description, index, values, value_names
+            uniform, data.name, data.description,
+            data.starts_section, data.section_title,
+            index, values, value_names
         );
     }
 

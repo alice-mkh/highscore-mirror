@@ -43,6 +43,8 @@ public abstract class Highscore.VideoFilterSetting : Object {
     public string uniform { get; construct; }
     public string name { get; construct; }
     public string description { get; construct; }
+    public bool starts_section { get; construct; }
+    public string? section_title { get; construct; }
 
     public abstract VideoFilterUniform get_default ();
 }
@@ -54,6 +56,8 @@ public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
         string uniform,
         string name,
         string description,
+        bool starts_section,
+        string? section_title,
         bool default_value
     ) {
         Object (
@@ -61,6 +65,8 @@ public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
             uniform: uniform,
             name: name,
             description: description,
+            starts_section: starts_section,
+            section_title: section_title,
             default_value: default_value
         );
     }
@@ -80,6 +86,8 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
         string uniform,
         string name,
         string description,
+        bool starts_section,
+        string? section_title,
         int default_value,
         int minimum,
         int maximum,
@@ -90,6 +98,8 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
             uniform: uniform,
             name: name,
             description: description,
+            starts_section: starts_section,
+            section_title: section_title,
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
@@ -112,6 +122,8 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
         string uniform,
         string name,
         string description,
+        bool starts_section,
+        string? section_title,
         float default_value,
         float minimum,
         float maximum,
@@ -122,6 +134,8 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
             uniform: uniform,
             name: name,
             description: description,
+            starts_section: starts_section,
+            section_title: section_title,
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
@@ -143,6 +157,8 @@ public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
         string uniform,
         string name,
         string description,
+        bool starts_section,
+        string? section_title,
         int default_value,
         string[] values,
         string[] value_names
@@ -152,6 +168,8 @@ public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
             uniform: uniform,
             name: name,
             description: description,
+            starts_section: starts_section,
+            section_title: section_title,
             default_value: default_value,
             values: values,
             value_names: value_names

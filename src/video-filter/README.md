@@ -171,6 +171,7 @@ Path=example.png
 [Setting Invert]
 Name=Invert
 Description=Description of the "invert" setting
+SectionTitle=First Section
 Type=bool
 Default=false
 
@@ -186,6 +187,8 @@ Step=0.1
 [Setting Size]
 Name=Size
 Description=Description of the "size" setting
+StartsSection=true
+SectionTitle=Second Section
 Type=int
 Default=200
 Minimum=100

@@ -47,16 +47,22 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
         if (show_use_default)
             settings.bind ("defaults", this, "use-defaults", DEFAULT);
 
-        var group = new Adw.PreferencesGroup ();
-
-        bind_property (
-            "use-defaults", group, "sensitive", SYNC_CREATE | INVERT_BOOLEAN
-        );
-
-        contents.add (group);
+        Adw.PreferencesGroup? group = null;
 
         foreach (var setting in description.get_settings ()) {
             assert (setting != null);
+
+            if (group == null || setting.starts_section) {
+                group = new Adw.PreferencesGroup () {
+                    title = setting.section_title,
+                };
+
+                bind_property (
+                    "use-defaults", group, "sensitive", SYNC_CREATE | INVERT_BOOLEAN
+                );
+
+                contents.add (group);
+            }
 
             Adw.PreferencesRow row;
 
