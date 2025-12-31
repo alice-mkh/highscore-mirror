@@ -56,4 +56,13 @@
       <default>0.0</default>
     </key>
   </schema>
+
+  <schema id="app.drey.Highscore.game.video-filter">
+    <key name="defaults" type="b">
+      <default>true</default>
+    </key>
+    <key name="settings" type="a{sv}">
+      <default>{}</default>
+    </key>
+  </schema>
 </schemalist>

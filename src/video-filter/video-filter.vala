@@ -814,6 +814,45 @@ public class Highscore.VideoFilter : Object {
         return setting_values[name];
     }
 
+    public void apply_settings (Variant values) {
+        if (setting_values == null)
+            setting_values = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
+        else
+            setting_values.remove_all ();
+
+        var iter = values.iterator ();
+        string? key = null;
+        Variant? val = null;
+
+        while (iter.next ("{sv}", out key, out val)) {
+            var setting = description.get_setting (key);
+            VideoFilterUniform uniform;
+
+            switch (setting.setting_type) {
+                case BOOL:
+                    uniform = new VideoFilterUniform.bool (setting.uniform, val.get_boolean ());
+                    break;
+                case FLOAT:
+                    uniform = new VideoFilterUniform.float (setting.uniform, (float) val.get_double ());
+                    break;
+                case INT:
+                    uniform = new VideoFilterUniform.int (setting.uniform, val.get_int32 ());
+                    break;
+                case ENUM:
+                    var enum_setting = setting as VideoFilterSettingEnum;
+                    int index = enum_setting.find_value_index (val.get_string ());
+                    if (index < 0)
+                        index = enum_setting.default_value;
+                    uniform = new VideoFilterUniform.int (setting.uniform, index);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            set_setting (uniform);
+        }
+    }
+
     public void set_setting (VideoFilterUniform uniform) {
         if (setting_values == null)
             setting_values = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);

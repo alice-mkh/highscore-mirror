@@ -105,8 +105,8 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         );
         deinterlacing_row.selected = deinterlacing_model.find_position ((int) deinterlacing);
 
-        console_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (console_video_filter);
-        handheld_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (handheld_video_filter);
+        console_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (console_video_filter);
+        handheld_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (handheld_video_filter);
 
         var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
 
@@ -132,11 +132,14 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
     }
 
     private void show_settings_page (VideoFilterModel.Item item) {
-        bool is_tv = VideoFilterUtils.is_tv_filter (item.id);
+        Adw.NavigationPage page;
 
-        assert (is_tv);
+        if (VideoFilterUtils.is_tv_filter (item.id))
+            page = new TVSettingsPage (settings, false);
+        else
+            page = new VideoFilterSettingsPage (item.id, null);
 
-        nav_view.push (new TVSettingsPage (settings, false));
+        nav_view.push (page);
     }
 
     [GtkCallback]

@@ -146,6 +146,8 @@ src/preferences/performance/preferences-performance-page.blp
 src/preferences/video/preferences-video-page.blp
 src/preferences/video/preferences-video-page.vala
 src/preferences/video/tv-settings-page.blp
+src/preferences/video/video-filter-settings-page.blp
+src/preferences/video/video-filter-settings-page.vala
 src/preferences/preferences-backup-restore-page.blp
 src/preferences/preferences-backup-restore-page.vala
 src/preferences/preferences-dialog.blp

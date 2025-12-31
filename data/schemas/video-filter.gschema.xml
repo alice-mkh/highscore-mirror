@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="highscore">
+  <schema id="app.drey.Highscore.video-filter">
+    <key name="settings" type="a{sv}">
+      <default>{}</default>
+    </key>
+  </schema>
+</schemalist>

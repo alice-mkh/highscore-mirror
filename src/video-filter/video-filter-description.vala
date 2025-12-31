@@ -1134,6 +1134,13 @@ public class Highscore.VideoFilterDescription : Object {
         return settings;
     }
 
+    public Settings create_gsettings () {
+        return new Settings.with_path (
+            "app.drey.Highscore.video-filter",
+            @"/app/drey/Highscore/video-filter/$name/"
+        );
+    }
+
     public bool has_settings () {
         return settings.length > 0;
     }

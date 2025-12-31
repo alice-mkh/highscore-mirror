@@ -183,10 +183,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private GameSettings settings;
 
+    private ulong filter_settings_changed_cb_id;
+
     private bool filter_changed;
     private bool prepare_filter_changed;
     private bool prepare_filter_recreated;
-    private bool tv_filter_changed;
+    private bool filter_settings_changed;
 
     private bool blending_changed;
 
@@ -231,8 +233,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("tv-saturation", this, "tv-saturation", SYNC_CREATE);
         settings.bind_property ("tv-tint", this, "tv-tint", SYNC_CREATE);
 
-        notify["console-video-filter-name"].connect (update_filter);
-        notify["handheld-video-filter-name"].connect (update_filter);
+        notify["console-video-filter-name"].connect (update_filter_name);
+        notify["handheld-video-filter-name"].connect (update_filter_name);
         notify["deinterlacing"].connect (queue_render);
         notify["color-correction"].connect (queue_render);
         notify["tv-signal"].connect (update_tv_filter);
@@ -266,20 +268,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         enable_frame_history = true;
 
         filter_platform = UNKNOWN;
+
+        var effective = get_effective_filter ();
+        if (effective != null) {
+            filter_settings_changed_cb_id =
+                settings.filter_changed[effective].connect (filter_settings_changed_cb);
+        }
     }
 
     private void update_dmabuf () {
         dmabuf_changed = true;
 
         queue_render ();
-    }
-
-    private bool get_is_tv () {
-        var effective = get_effective_filter ();
-        if (effective == null)
-            return false;
-
-        return VideoFilterUtils.is_tv_filter (effective);
     }
 
     private bool get_is_crt () {
@@ -321,11 +321,42 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return new VideoFilter (desc);
     }
 
-    private inline void apply_tv_settings () {
-        VideoFilterUtils.apply_tv_settings (
-            video_filter, tv_signal, tv_brightness, tv_contrast,
-            tv_saturation, tv_sharpness, tv_tint
-        );
+    private inline void apply_filter_settings () {
+        var effective = get_effective_filter ();
+        if (effective == null)
+            return;
+
+        Variant values;
+
+        if (VideoFilterUtils.is_tv_filter (effective)) {
+            values = VideoFilterUtils.create_tv_settings (
+                tv_signal, tv_brightness, tv_contrast,
+                tv_saturation, tv_sharpness, tv_tint
+            );
+        } else {
+            values = settings.get_filter_settings_values (effective);
+        }
+
+        video_filter.apply_settings (values);
+    }
+
+    private void filter_settings_changed_cb () {
+        filter_settings_changed = true;
+        update_filter ();
+    }
+
+    private void update_filter_name () {
+        var effective = get_effective_filter () ?? "nearest";
+
+        if (filter_settings_changed_cb_id > 0) {
+            settings.disconnect (filter_settings_changed_cb_id);
+            filter_settings_changed_cb_id = 0;
+        }
+
+        filter_settings_changed_cb_id =
+            settings.filter_changed[effective].connect (filter_settings_changed_cb);
+
+        update_filter ();
     }
 
     private void update_filter () {
@@ -336,9 +367,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var new_name = get_effective_filter () ?? "nearest";
 
         if (current_name == new_name && video_filter != null) {
-            if (get_is_tv () && tv_filter_changed) {
-                apply_tv_settings ();
-                tv_filter_changed = false;
+            if (filter_settings_changed) {
+                apply_filter_settings ();
+                filter_settings_changed = false;
                 queue_render ();
             }
 
@@ -348,12 +379,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         last_filter = video_filter;
         video_filter = create_filter (new_name);
 
-        if (get_is_tv ())
-            apply_tv_settings ();
+        apply_filter_settings ();
 
         filter_changed = true;
         prepare_filter_changed = true;
-        tv_filter_changed = false;
+        filter_settings_changed = false;
 
         update_history ();
 
@@ -361,7 +391,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void update_tv_filter () {
-        tv_filter_changed = true;
+        var effective = get_effective_filter ();
+
+        if (effective == null || !VideoFilterUtils.is_tv_filter (effective))
+            return;
+
+        filter_settings_changed = true;
         update_filter ();
     }
 

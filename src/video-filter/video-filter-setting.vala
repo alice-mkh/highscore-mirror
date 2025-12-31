@@ -142,6 +142,15 @@ public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
         );
     }
 
+    public int find_value_index (string value) {
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == value)
+                return i;
+        }
+
+        return -1;
+    }
+
     public override VideoFilterUniform get_default () {
         return new VideoFilterUniform.int (uniform, default_value);
     }

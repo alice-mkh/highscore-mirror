@@ -4,6 +4,9 @@ public class Highscore.GameSettings : Object {
     [Signal (detailed=true)]
     public signal void changed (string key);
 
+    [Signal (detailed=true)]
+    public signal void filter_changed (string filter);
+
     public Game game { get; construct; }
 
     private SettingsBackend backend;
@@ -12,6 +15,8 @@ public class Highscore.GameSettings : Object {
     private Settings game_settings;
     private HashTable<Hs.Platform, Settings> platform_settings;
     private HashTable<Hs.Platform, Settings> platform_game_settings;
+    private HashTable<string, Settings> filter_settings;
+    private HashTable<string, Settings> filter_game_settings;
 
     private enum SettingType {
         BOOLEAN,
@@ -151,6 +156,9 @@ public class Highscore.GameSettings : Object {
 
         platform_settings = new HashTable<Hs.Platform, Settings> (direct_hash, direct_equal);
         platform_game_settings = new HashTable<Hs.Platform, Settings> (direct_hash, direct_equal);
+
+        filter_settings = new HashTable<string, Settings> (str_hash, str_equal);
+        filter_game_settings = new HashTable<string, Settings> (str_hash, str_equal);
 
         try {
             if (!settings_dir.query_exists ())
@@ -389,7 +397,63 @@ public class Highscore.GameSettings : Object {
         get_game_settings_for_key (key).reset (key);
     }
 
+    public Variant get_filter_settings_values (string filter) {
+        ensure_filter (filter);
+
+        if (!filter_game_settings[filter].get_boolean ("defaults"))
+            return filter_game_settings[filter].get_value ("settings");
+
+        return filter_settings[filter].get_value ("settings");
+    }
+
+    private void ensure_filter (string filter) {
+        if (!(filter in filter_settings)) {
+            var settings = new Settings.with_path (
+                "app.drey.Highscore.video-filter",
+                @"/app/drey/Highscore/video-filter/$filter/"
+            );
+
+            settings.changed["settings"].connect (() => {
+                notify_filter_changed (filter);
+            });
+
+            filter_settings[filter] = settings;
+
+            notify_filter_changed (filter);
+        }
+
+        if (!(filter in filter_game_settings)) {
+            var settings = new Settings.with_backend_and_path (
+                "app.drey.Highscore.game.video-filter",
+                backend,
+                @"/app/drey/Highscore/game/video-filter/$filter/"
+            );
+
+            settings.changed["settings"].connect (() => {
+                notify_filter_changed (filter);
+            });
+
+            settings.changed["defaults"].connect (() => {
+                notify_filter_changed (filter);
+            });
+
+            filter_game_settings[filter] = settings;
+
+            notify_filter_changed (filter);
+        }
+    }
+
+    private void notify_filter_changed (string filter) {
+        filter_changed[filter] (filter);
+    }
+
     public Settings get_game_settings () {
         return game_settings;
+    }
+
+    public Settings get_filter_settings (string filter) {
+        ensure_filter (filter);
+
+        return filter_game_settings[filter];
     }
 }

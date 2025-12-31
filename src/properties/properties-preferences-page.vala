@@ -131,8 +131,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             handheld_video_filter, filter_find_func
         );
 
-        console_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (console_video_filter);
-        handheld_video_filter_settings.visible = VideoFilterUtils.is_tv_filter (handheld_video_filter);
+        console_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (console_video_filter);
+        handheld_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (handheld_video_filter);
 
         if (color_correction_rows != null) {
             bool supports_color_correction = false;
@@ -235,11 +235,13 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     }
 
     private void show_settings_page (VideoFilterModel.Item item) {
-        bool is_tv = VideoFilterUtils.is_tv_filter (item.id);
+        var settings = game_settings.get_game_settings ();
+        Adw.NavigationPage page;
 
-        assert (is_tv);
-
-        var page = new TVSettingsPage (game_settings.get_game_settings (), true);
+        if (VideoFilterUtils.is_tv_filter (item.id))
+            page = new TVSettingsPage (settings, true);
+        else
+            page = new VideoFilterSettingsPage (item.id, game);
 
         push_page (page);
     }

@@ -3,6 +3,7 @@ schemas = [
   'gamepad',
   'platform',
   'state',
+  'video-filter',
 ]
 
 platform_schemas = [
