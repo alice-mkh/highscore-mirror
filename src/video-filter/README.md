@@ -198,6 +198,7 @@ Description=Description of the "signal type" setting
 Type=enum
 Default=composite
 Values=composite;svideo;component;
+ValueNames=Composite;S-Video;Component;
 ```
 
 # Preprocessor

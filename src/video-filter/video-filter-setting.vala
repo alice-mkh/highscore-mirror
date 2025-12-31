@@ -137,13 +137,15 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
 public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
     public int default_value { get; construct; }
     public string[] values { get; construct; }
+    public string[] value_names { get; construct; }
 
     public VideoFilterSettingEnum (
         string uniform,
         string name,
         string description,
         int default_value,
-        string[] values
+        string[] values,
+        string[] value_names
     ) {
         Object (
             setting_type: SettingType.ENUM,
@@ -151,7 +153,8 @@ public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
             name: name,
             description: description,
             default_value: default_value,
-            values: values
+            values: values,
+            value_names: value_names
         );
     }
 

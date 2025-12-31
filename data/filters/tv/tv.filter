@@ -18,6 +18,7 @@ Name=Signal Type
 Type=enum
 Default=composite
 Values=composite;svideo;rgb;
+ValueNames=Composite;S-Video;RGB;
 
 [Setting Brightness]
 Name=Brightness

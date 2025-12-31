@@ -97,7 +97,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                     break;
                 case ENUM:
                     var enum_setting = setting as VideoFilterSettingEnum;
-                    var model = new Gtk.StringList (enum_setting.values);
+                    var model = new Gtk.StringList (enum_setting.value_names);
 
                     row = new Adw.ComboRow () {
                         model = model,

@@ -872,6 +872,7 @@ public class Highscore.VideoFilterDescription : Object {
         var group_name = @"Setting $(uniform)";
         string default_value;
         string[] values;
+        string[] value_names;
 
         if (keyfile.has_key (group_name, "Default")) {
             default_value = keyfile.get_string (group_name, "Default");
@@ -889,6 +890,14 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
+        if (keyfile.has_key (group_name, "ValueNames")) {
+            value_names = keyfile.get_string_list (group_name, "ValueNames");
+        } else {
+            throw new VideoFilterError.INVALID_SETTING (
+                "Missing enum value names for setting %s", uniform
+            );
+        }
+
         var value_set = new GenericSet<string> (str_hash, str_equal);
 
         foreach (var value in values) {
@@ -899,6 +908,13 @@ public class Highscore.VideoFilterDescription : Object {
             }
 
             value_set.add (value);
+        }
+
+        if (values.length != value_names.length) {
+            throw new VideoFilterError.INVALID_SETTING (
+                "The number of values and value names doesn't match for setting %s",
+                uniform
+            );
         }
 
         int index = -1;
@@ -917,7 +933,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingEnum (
-            uniform, data.name, data.description, index, values
+            uniform, data.name, data.description, index, values, value_names
         );
     }
 
