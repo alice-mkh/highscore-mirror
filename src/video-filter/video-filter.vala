@@ -674,17 +674,15 @@ public class Highscore.VideoFilter : Object {
         }
 
         var settings = description.get_settings ();
-        if (settings != null) {
-            foreach (unowned var setting_name in settings) {
-                if (setting_values != null && setting_name in setting_values) {
-                    unowned var uniform = setting_values[setting_name];
-                    uniform.apply (shader);
-                    continue;
-                }
-
-                var uniform = description.get_setting (setting_name).get_default ();
+        foreach (unowned var setting in settings) {
+            if (setting_values != null && setting.uniform in setting_values) {
+                unowned var uniform = setting_values[setting.uniform];
                 uniform.apply (shader);
+                continue;
             }
+
+            var uniform = description.get_setting (setting.uniform).get_default ();
+            uniform.apply (shader);
         }
 
         if (desc.uniforms != null) {

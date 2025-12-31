@@ -58,8 +58,8 @@ public class Highscore.VideoFilterDescription : Object {
 
     private Pass[] passes;
     private Texture[] textures;
-    private HashTable<string, VideoFilterSetting>? settings;
-    private string[] setting_uniforms;
+    private HashTable<string, VideoFilterSetting> uniform_to_setting;
+    private VideoFilterSetting[] settings;
     private File dir;
     private VideoFilterUniform[]? uniforms;
 
@@ -296,7 +296,8 @@ public class Highscore.VideoFilterDescription : Object {
             var groups = keyfile.get_groups ();
             var texture_names = new GenericSet<string> (str_hash, str_equal);
 
-            setting_uniforms = {};
+            settings = {};
+            uniform_to_setting = new HashTable<string, VideoFilterSetting> (str_hash, str_equal);
 
             foreach (var group in groups) {
                 if (group.has_prefix ("Texture ")) {
@@ -315,18 +316,16 @@ public class Highscore.VideoFilterDescription : Object {
                 if (group.has_prefix ("Setting ")) {
                     var uniform = group.substring (7).strip ();
 
-                    if (settings != null && uniform in settings) {
+                    if (uniform in uniform_to_setting) {
                         throw new VideoFilterError.DUPLICATE_SETTING (
                             "Duplicate setting: %s", uniform
                         );
                     }
 
-                    setting_uniforms += uniform;
+                    var setting = try_parse_setting (keyfile, uniform);
 
-                    if (settings == null)
-                        settings = new HashTable<string, VideoFilterSetting> (str_hash, str_equal);
-
-                    settings[uniform] = try_parse_setting (keyfile, uniform);
+                    settings += setting;
+                    uniform_to_setting[uniform] = setting;
                 }
             }
 
@@ -1128,18 +1127,15 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     public VideoFilterSetting? get_setting (string uniform) {
-        if (settings == null)
-            return null;
-
-        return settings[uniform];
+        return uniform_to_setting[uniform];
     }
 
-    public string[] get_settings () {
-        return setting_uniforms;
+    public VideoFilterSetting[] get_settings () {
+        return settings;
     }
 
     public bool has_settings () {
-        return setting_uniforms.length > 0;
+        return settings.length > 0;
     }
 
     public static int compare (VideoFilterDescription a, VideoFilterDescription b) {
