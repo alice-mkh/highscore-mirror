@@ -110,6 +110,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
             }
 
             row.title = setting.name;
+            row.@set ("subtitle", setting.description, null);
 
             group.add (row);
 

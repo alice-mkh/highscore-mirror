@@ -662,19 +662,30 @@ public class Highscore.VideoFilterDescription : Object {
         return ret;
     }
 
+    private struct SharedSettingData {
+        string name;
+        string description;
+        VideoFilterSetting.SettingType type;
+    }
+
     private VideoFilterSetting try_parse_setting (KeyFile keyfile, string uniform) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
 
-        string name;
+        SharedSettingData data = {};
+
         if (keyfile.has_key (group_name, "Name")) {
-            name = keyfile.get_string (group_name, "Name");
+            data.name = keyfile.get_string (group_name, "Name");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
                 "Name not specified for setting %s", uniform
             );
         }
 
-        VideoFilterSetting.SettingType type;
+        if (keyfile.has_key (group_name, "Description"))
+            data.description = keyfile.get_string (group_name, "Description");
+        else
+            data.description = "";
+
         if (keyfile.has_key (group_name, "Type")) {
             string type_str = keyfile.get_string (group_name, "Type");
             var setting_type = VideoFilterSetting.SettingType.from_string (type_str);
@@ -683,22 +694,22 @@ public class Highscore.VideoFilterDescription : Object {
                     "Setting %s has invalid type %s", uniform, type_str
                 );
             }
-            type = setting_type;
+            data.type = setting_type;
         } else {
             throw new VideoFilterError.INVALID_SETTING (
                 "Missing setting type for setting %s", uniform
             );
         }
 
-        switch (type) {
+        switch (data.type) {
             case BOOL:
-                return try_parse_bool_setting (keyfile, uniform, name);
+                return try_parse_bool_setting (keyfile, uniform, data);
             case INT:
-                return try_parse_int_setting (keyfile, uniform, name);
+                return try_parse_int_setting (keyfile, uniform, data);
             case FLOAT:
-                return try_parse_float_setting (keyfile, uniform, name);
+                return try_parse_float_setting (keyfile, uniform, data);
             case ENUM:
-                return try_parse_enum_setting (keyfile, uniform, name);
+                return try_parse_enum_setting (keyfile, uniform, data);
             default:
                 assert_not_reached ();
         }
@@ -707,7 +718,7 @@ public class Highscore.VideoFilterDescription : Object {
     private VideoFilterSetting try_parse_bool_setting (
         KeyFile keyfile,
         string uniform,
-        string name
+        SharedSettingData data
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
         bool default_value;
@@ -720,13 +731,15 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        return new VideoFilterSettingBool (uniform, name, default_value);
+        return new VideoFilterSettingBool (
+            uniform, data.name, data.description, default_value
+        );
     }
 
     private VideoFilterSetting try_parse_int_setting (
         KeyFile keyfile,
         string uniform,
-        string name
+        SharedSettingData data
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
         int default_value, minimum, maximum, step;
@@ -782,14 +795,15 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingInt (
-            uniform, name, default_value, minimum, maximum, step
+            uniform, data.name, data.description, default_value,
+            minimum, maximum, step
         );
     }
 
     private VideoFilterSetting try_parse_float_setting (
         KeyFile keyfile,
         string uniform,
-        string name
+        SharedSettingData data
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
         float default_value, minimum, maximum, step;
@@ -845,14 +859,15 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingFloat (
-            uniform, name, default_value, minimum, maximum, step
+            uniform, data.name, data.description, default_value,
+            minimum, maximum, step
         );
     }
 
     private VideoFilterSetting try_parse_enum_setting (
         KeyFile keyfile,
         string uniform,
-        string name
+        SharedSettingData data
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
         string default_value;
@@ -901,7 +916,9 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        return new VideoFilterSettingEnum (uniform, name, index, values);
+        return new VideoFilterSettingEnum (
+            uniform, data.name, data.description, index, values
+        );
     }
 
     private float parse_dimension (
@@ -1156,4 +1173,3 @@ public class Highscore.VideoFilterDescription : Object {
         return a_name.collate (b_name);
     }
 }
-

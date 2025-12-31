@@ -44,7 +44,7 @@ Maximum=2.0
 Step=0.1
 
 [Setting Saturation]
-Name=Saturation
+Name=Color
 Type=float
 Default=1.0
 Minimum=0.0
@@ -53,6 +53,7 @@ Step=0.1
 
 [Setting Tint]
 Name=Tint
+Description=Only applies to NTSC games
 Type=float
 Default=0.0
 Minimum=-30.0

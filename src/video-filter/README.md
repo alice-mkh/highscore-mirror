@@ -170,11 +170,13 @@ Path=example.png
 # Settings examples (WIP)
 [Setting Invert]
 Name=Invert
+Description=Description of the "invert" setting
 Type=bool
 Default=false
 
 [Setting Sharpness]
 Name=Sharpness
+Description=Description of the "sharpness" setting
 Type=float
 Default=0.0
 Minimum=-1.0
@@ -183,6 +185,7 @@ Step=0.1
 
 [Setting Size]
 Name=Size
+Description=Description of the "size" setting
 Type=int
 Default=200
 Minimum=100
@@ -191,6 +194,7 @@ Step=10
 
 [Setting SignalType]
 Name=Signal Type
+Description=Description of the "signal type" setting
 Type=enum
 Default=composite
 Values=composite;svideo;component;
