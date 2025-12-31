@@ -674,7 +674,7 @@ public class Highscore.VideoFilterDescription : Object {
         SharedSettingData data = {};
 
         if (keyfile.has_key (group_name, "Name")) {
-            data.name = keyfile.get_string (group_name, "Name");
+            data.name = keyfile.get_locale_string (group_name, "Name");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
                 "Name not specified for setting %s", uniform
@@ -682,7 +682,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         if (keyfile.has_key (group_name, "Description"))
-            data.description = keyfile.get_string (group_name, "Description");
+            data.description = keyfile.get_locale_string (group_name, "Description");
         else
             data.description = "";
 
@@ -891,7 +891,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         if (keyfile.has_key (group_name, "ValueNames")) {
-            value_names = keyfile.get_string_list (group_name, "ValueNames");
+            value_names = keyfile.get_locale_string_list (group_name, "ValueNames");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
                 "Missing enum value names for setting %s", uniform
