@@ -71,8 +71,8 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                         float_setting.default_value,
                         float_setting.minimum,
                         float_setting.maximum,
-                        float_setting.increment,
-                        float_setting.increment * 10,
+                        float_setting.step,
+                        float_setting.step * 10,
                         0
                     );
 
@@ -90,7 +90,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                     row = new Adw.SpinRow.with_range (
                         int_setting.minimum,
                         int_setting.maximum,
-                        int_setting.increment
+                        int_setting.step
                     );
 
                     row.notify["value"].connect (save_settings);

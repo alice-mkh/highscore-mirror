@@ -25,7 +25,7 @@ Type=float
 Default=1.0
 Minimum=0.0
 Maximum=2.0
-Increment=0.1
+Step=0.1
 
 [Setting Contrast]
 Name=Contrast
@@ -33,7 +33,7 @@ Type=float
 Default=1.0
 Minimum=0.0
 Maximum=2.0
-Increment=0.1
+Step=0.1
 
 [Setting Sharpness]
 Name=Sharpness
@@ -41,7 +41,7 @@ Type=float
 Default=1.0
 Minimum=0.0
 Maximum=2.0
-Increment=0.1
+Step=0.1
 
 [Setting Saturation]
 Name=Saturation
@@ -49,7 +49,7 @@ Type=float
 Default=1.0
 Minimum=0.0
 Maximum=2.0
-Increment=0.1
+Step=0.1
 
 [Setting Tint]
 Name=Tint
@@ -57,7 +57,7 @@ Type=float
 Default=0.0
 Minimum=-30.0
 Maximum=30.0
-Increment=3
+Step=3
 
 [Texture PCELut]
 Path=ntsc/pce-lut.png

@@ -179,7 +179,7 @@ Type=float
 Default=0.0
 Minimum=-1.0
 Maximum=1.0
-Increment=0.1
+Step=0.1
 
 [Setting Size]
 Name=Size
@@ -187,7 +187,7 @@ Type=int
 Default=200
 Minimum=100
 Maximum=500
-Increment=10
+Step=10
 
 [Setting SignalType]
 Name=Signal Type

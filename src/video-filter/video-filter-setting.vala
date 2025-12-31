@@ -67,7 +67,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
     public int default_value { get; construct; }
     public int minimum { get; construct; }
     public int maximum { get; construct; }
-    public int increment { get; construct; }
+    public int step { get; construct; }
 
     public VideoFilterSettingInt (
         string uniform,
@@ -75,7 +75,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
         int default_value,
         int minimum,
         int maximum,
-        int increment
+        int step
     ) {
         Object (
             setting_type: SettingType.INT,
@@ -84,7 +84,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
-            increment: increment
+            step: step
         );
     }
 
@@ -97,7 +97,7 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
     public float default_value { get; construct; }
     public float minimum { get; construct; }
     public float maximum { get; construct; }
-    public float increment { get; construct; }
+    public float step { get; construct; }
 
     public VideoFilterSettingFloat (
         string uniform,
@@ -105,7 +105,7 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
         float default_value,
         float minimum,
         float maximum,
-        float increment
+        float step
     ) {
         Object (
             setting_type: SettingType.FLOAT,
@@ -114,7 +114,7 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
-            increment: increment
+            step: step
         );
     }
 

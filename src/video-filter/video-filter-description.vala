@@ -729,7 +729,7 @@ public class Highscore.VideoFilterDescription : Object {
         string name
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
-        int default_value, minimum, maximum, increment;
+        int default_value, minimum, maximum, step;
 
         if (keyfile.has_key (group_name, "Default")) {
             default_value = keyfile.get_integer (group_name, "Default");
@@ -755,11 +755,11 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Increment")) {
-            increment = keyfile.get_integer (group_name, "Increment");
+        if (keyfile.has_key (group_name, "Step")) {
+            step = keyfile.get_integer (group_name, "Step");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
-                "Missing increment value for setting %s", uniform
+                "Missing step value for setting %s", uniform
             );
         }
 
@@ -782,7 +782,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingInt (
-            uniform, name, default_value, minimum, maximum, increment
+            uniform, name, default_value, minimum, maximum, step
         );
     }
 
@@ -792,7 +792,7 @@ public class Highscore.VideoFilterDescription : Object {
         string name
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
-        float default_value, minimum, maximum, increment;
+        float default_value, minimum, maximum, step;
 
         if (keyfile.has_key (group_name, "Default")) {
             default_value = (float) keyfile.get_double (group_name, "Default");
@@ -818,11 +818,11 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Increment")) {
-            increment = (float) keyfile.get_double (group_name, "Increment");
+        if (keyfile.has_key (group_name, "Step")) {
+            step = (float) keyfile.get_double (group_name, "Step");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
-                "Missing increment value for setting %s", uniform
+                "Missing step value for setting %s", uniform
             );
         }
 
@@ -845,7 +845,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         return new VideoFilterSettingFloat (
-            uniform, name, default_value, minimum, maximum, increment
+            uniform, name, default_value, minimum, maximum, step
         );
     }
 
@@ -1156,3 +1156,4 @@ public class Highscore.VideoFilterDescription : Object {
         return a_name.collate (b_name);
     }
 }
+
