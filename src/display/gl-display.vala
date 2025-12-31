@@ -182,7 +182,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private ulong screen_platform_changed_id;
 
     private GameSettings settings;
-    private Settings global_settings;
 
     private bool filter_changed;
     private bool prepare_filter_changed;
@@ -218,7 +217,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     construct {
         settings = new GameSettings (game);
-        global_settings = new Settings ("app.drey.Highscore");
 
         settings.bind_property ("console-video-filter", this, "console-video-filter-name", SYNC_CREATE);
         settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
