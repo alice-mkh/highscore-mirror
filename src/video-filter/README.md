@@ -2,7 +2,7 @@
 
 ```ini
 # An example filter description. Every filter must have the [Metadata] group,
-# 1 or more pass groups, and 0 or more texture groups.
+# 1 or more pass groups, 0 or more texture groups and 0 or more settings groups
 
 [Metadata]
 
@@ -167,41 +167,78 @@ Path=example.png
 # Wrap=border
 
 
-# Settings examples (WIP)
-[Setting Invert]
-Name=Invert
-Description=Description of the "invert" setting
-SectionTitle=First Section
+# Data for a setting for the uniform BoolExample
+[Setting BoolExample]
+
+# Setting name (translatable)
+Name=Example Boolean Setting
+
+# Setting description (translatable)
+Description=This setting will be presented as a switch
+
+# Whether the setting starts a section. Always true for the first setting
+# StartsSection=false
+
+# The title to use for the section (translatable). Ignored if the setting doesn't start a section
+SectionTitle=Example Section 1
+
+# Type of the setting. Possible types: bool, float, int, enum
 Type=bool
+
+# Default value for a boolean setting
 Default=false
 
-[Setting Sharpness]
-Name=Sharpness
-Description=Description of the "sharpness" setting
+
+# Data for a setting for the uniform FloatExample
+[Setting FloatExample]
+Name=Example Float Setting
+Description=This setting will be presented as a slider
 Type=float
+
+# Default value
 Default=0.0
+
+# Minimum and maximum values
 Minimum=-1.0
 Maximum=1.0
+
+# Step increment value
 Step=0.1
 
-[Setting Size]
-Name=Size
-Description=Description of the "size" setting
+
+# Data for a setting for the uniform IntExample
+[Setting IntExample]
+Name=Example Int Setting
+Description=This setting will be presented as a spin button
 StartsSection=true
-SectionTitle=Second Section
+SectionTitle=Example Section 2
 Type=int
+
+# Default value
 Default=200
+
+# Minimum and maximum values
 Minimum=100
 Maximum=500
+
+# Step increment value
 Step=10
 
-[Setting SignalType]
-Name=Signal Type
-Description=Description of the "signal type" setting
+
+# Data for a setting for the uniform EnumExample
+[Setting EnumExample]
+Name=Example Enum Setting
+Description=This setting will be presented as a dropdown
 Type=enum
-Default=composite
-Values=composite;svideo;component;
-ValueNames=Composite;S-Video;Component;
+
+# Default value
+Default=foo
+
+# List of values corresponding uniform values [0, 1, 2], separated with semicolons
+Values=foo;bar;baz;
+
+# Human-readable name for each value, separated with semicolons (translatable)
+ValueNames=Foo;Bar;Baz;
 ```
 
 # Preprocessor
