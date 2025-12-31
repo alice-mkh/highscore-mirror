@@ -275,23 +275,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private bool get_is_tv () {
-        if (screen_set == null)
+        var effective = get_effective_filter ();
+        if (effective == null)
             return false;
 
-        if (filter_platform.get_category () != CONSOLE)
-            return false;
-
-        return VideoFilterUtils.is_tv_filter (console_video_filter_name);
+        return VideoFilterUtils.is_tv_filter (effective);
     }
 
     private bool get_is_crt () {
-        if (screen_set == null)
+        var effective = get_effective_filter ();
+        if (effective == null)
             return false;
 
-        if (filter_platform.get_category () != CONSOLE)
-            return false;
-
-        return VideoFilterUtils.is_crt_filter (console_video_filter_name);
+        return VideoFilterUtils.is_crt_filter (effective);
     }
 
     private string? get_effective_filter () {
