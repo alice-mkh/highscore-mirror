@@ -6,7 +6,20 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
 
   child: Adw.ToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Adw.HeaderBar {
+      [end]
+      Gtk.Button {
+        tooltip-text: _("Reset to Defaults");
+        action-name: "filter.reset";
+
+        child: Adw.ButtonContent {
+          icon-name: "document-revert-symbolic";
+          label: _("_Reset");
+          use-underline: true;
+          can-shrink: true;
+        };
+      }
+    }
 
     content: Adw.PreferencesPage {
       Adw.PreferencesGroup {

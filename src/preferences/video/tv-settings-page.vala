@@ -32,12 +32,40 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.bind ("tv-defaults", this, "use-defaults", DEFAULT);
 
         notify["signal-type"].connect (update);
+        notify["brightness"].connect (update);
+        notify["contrast"].connect (update);
+        notify["sharpness"].connect (update);
+        notify["saturation"].connect (update);
+        notify["tint"].connect (update);
 
         update ();
     }
 
+    static construct {
+        install_action ("filter.reset", null, widget => {
+            var self = widget as TVSettingsPage;
+
+            self.settings.reset ("tv-signal");
+            self.settings.reset ("tv-brightness");
+            self.settings.reset ("tv-contrast");
+            self.settings.reset ("tv-sharpness");
+            self.settings.reset ("tv-saturation");
+            self.settings.reset ("tv-tint");
+        });
+    }
+
     private void update () {
         is_rgb = signal_type == TVSignal.RGB;
+
+        action_set_enabled (
+            "filter.reset",
+            settings.get_user_value ("tv-signal") != null ||
+            settings.get_user_value ("tv-brightness") != null ||
+            settings.get_user_value ("tv-contrast") != null ||
+            settings.get_user_value ("tv-sharpness") != null ||
+            settings.get_user_value ("tv-saturation") != null ||
+            settings.get_user_value ("tv-tint") != null
+        );
     }
 
     [GtkCallback]
