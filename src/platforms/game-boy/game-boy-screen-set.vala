@@ -103,13 +103,17 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
 
         game_settings = new GameSettings (game);
 
-        game_settings.changed["color-correction-mode"].connect (() => {
-            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
+        game_settings.changed["game-boy:color-correction-mode"].connect (() => {
+            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
+                "color-correction-mode", GAME_BOY
+            );
             filter_changed ();
             filter_platform_changed ();
         });
 
-        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
+        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
+            "color-correction-mode", GAME_BOY
+        );
 
         if (snapshot != null) {
             var metadata = snapshot.platform_metadata as SnapshotMetadata;

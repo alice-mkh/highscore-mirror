@@ -112,13 +112,17 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
 
-        game_settings.changed["color-correction-mode"].connect (() => {
-            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
+        game_settings.changed["nintendo-ds:color-correction-mode"].connect (() => {
+            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
+                "color-correction-mode", NINTENDO_DS
+            );
             filter_changed ();
             filter_platform_changed ();
         });
 
-        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum ("color-correction-mode");
+        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
+            "color-correction-mode", NINTENDO_DS
+        );
     }
 
     private void update_layout (bool animate) {

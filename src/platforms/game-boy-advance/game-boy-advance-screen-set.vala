@@ -96,13 +96,17 @@ public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     construct {
         settings = new GameSettings (game);
 
-        settings.changed["color-correction-mode"].connect (() => {
-            color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
+        settings.changed["game-boy-advance:color-correction-mode"].connect (() => {
+            color_correction_mode = (ColorCorrectionMode) settings.get_enum (
+                "color-correction-mode", GAME_BOY_ADVANCE
+            );
             filter_changed ();
             filter_platform_changed ();
         });
 
-        color_correction_mode = (ColorCorrectionMode) settings.get_enum ("color-correction-mode");
+        color_correction_mode = (ColorCorrectionMode) settings.get_enum (
+            "color-correction-mode", GAME_BOY_ADVANCE
+        );
     }
 
     public override string get_filter_path () {

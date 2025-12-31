@@ -25,7 +25,6 @@ public class Highscore.GameSettings : Object {
     }
 
     private struct SettingData {
-        Hs.Platform? platform;
         SettingType type;
     }
 
@@ -225,10 +224,18 @@ public class Highscore.GameSettings : Object {
         }
     }
 
+    private string get_prefixed_key (string key, Hs.Platform? platform) {
+        if (platform == null)
+            return key;
+
+        var platform_id = PlatformRegister.get_instance ().get_platform (platform).id;
+        return @"$platform_id:$key";
+    }
+
     private void register_boolean_setting (string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { null, BOOLEAN };
+        settings_data[key] = { BOOLEAN };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -239,7 +246,7 @@ public class Highscore.GameSettings : Object {
     private void register_enum_setting (string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { null, ENUM };
+        settings_data[key] = { ENUM };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -250,7 +257,7 @@ public class Highscore.GameSettings : Object {
     private void register_double_setting (string key) {
         assert (!(key in settings_data));
 
-        settings_data[key] = { null, DOUBLE };
+        settings_data[key] = { DOUBLE };
 
         settings.changed[key].connect (update_setting);
         game_settings.changed[key].connect (update_setting);
@@ -259,14 +266,19 @@ public class Highscore.GameSettings : Object {
     }
 
     private void register_platform_enum_setting (Hs.Platform platform, string key) {
-        assert (!(key in settings_data));
+        var prefixed_key = get_prefixed_key (key, platform);
+        assert (!(prefixed_key in settings_data));
 
-        settings_data[key] = { platform, ENUM };
+        settings_data[prefixed_key] = { ENUM };
 
-        platform_settings[platform].changed[key].connect (update_platform_setting);
-        platform_game_settings[platform].changed[key].connect (update_platform_setting);
+        platform_settings[platform].changed[key].connect (() => {
+            update_platform_setting (platform, key);
+        });
+        platform_game_settings[platform].changed[key].connect (() => {
+            update_platform_setting (platform, key);
+        });
 
-        update_platform_setting (key);
+        update_platform_setting (platform, key);
     }
 
     private void setup_tv () {
@@ -288,8 +300,10 @@ public class Highscore.GameSettings : Object {
         notify_property (key);
     }
 
-    private void update_platform_setting (string key) {
-        changed[key] (key);
+    private void update_platform_setting (Hs.Platform platform, string key) {
+        var prefixed_key = get_prefixed_key (key, platform);
+
+        changed[prefixed_key] (prefixed_key);
     }
 
     public static File get_settings_dir () {
@@ -314,87 +328,91 @@ public class Highscore.GameSettings : Object {
         notify_property ("handheld-video-filter");
     }
 
-    private inline Settings get_settings (string key) {
-        var platform = settings_data[key].platform;
+    private inline Settings get_settings (string key, Hs.Platform? platform) {
         if (platform != null)
             return platform_settings[platform];
 
         return settings;
     }
 
-    private inline Settings get_game_settings_for_key (string key) {
-        var platform = settings_data[key].platform;
+    private inline Settings get_game_settings_for_key (string key, Hs.Platform? platform) {
         if (platform != null)
             return platform_game_settings[platform];
 
         return game_settings;
     }
 
-    public bool get_boolean (
-        string key
-    ) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
-        if (get_modified (key))
-            return get_game_settings_for_key (key).get_boolean (key);
+    private inline SettingType? get_setting_type (string key, Hs.Platform? platform) {
+        var prefixed_key = get_prefixed_key (key, platform);
 
-        return get_settings (key).get_boolean (key);
-    }
-
-    public void set_boolean (
-        string key,
-        bool value
-    ) requires (key in settings_data && settings_data[key].type == BOOLEAN) {
-        get_game_settings_for_key (key).set_boolean (key, value);
-    }
-
-    public int? get_enum_local (
-        string key
-    ) requires (key in settings_data && settings_data[key].type == ENUM) {
-        if (get_modified (key))
-            return get_game_settings_for_key (key).get_enum (key);
+        if (prefixed_key in settings_data)
+            return settings_data[prefixed_key].type;
 
         return null;
     }
 
-    public int get_enum (
-        string key
-    ) requires (key in settings_data && settings_data[key].type == ENUM) {
-        var mode = get_enum_local (key);
+    public bool get_boolean (string key, Hs.Platform? platform = null) {
+        return_val_if_fail (get_setting_type (key, platform) == BOOLEAN, false);
 
-        if (mode == null)
-            return get_settings (key).get_enum (key);
+        if (get_modified (key, platform))
+            return get_game_settings_for_key (key, platform).get_boolean (key);
+
+        return get_settings (key, platform).get_boolean (key);
+    }
+
+    public void set_boolean (string key, bool value, Hs.Platform? platform = null) {
+        return_if_fail (get_setting_type (key, platform) == BOOLEAN);
+
+        get_game_settings_for_key (key, platform).set_boolean (key, value);
+    }
+
+    public double get_double (string key, Hs.Platform? platform = null) {
+        return_val_if_fail (get_setting_type (key, platform) == DOUBLE, 0.0);
+
+        if (get_modified (key, platform))
+            return get_game_settings_for_key (key, platform).get_double (key);
+
+        return get_settings (key, platform).get_double (key);
+    }
+
+    public void set_double (string key, double value, Hs.Platform? platform = null) {
+        return_if_fail (get_setting_type (key, platform) == DOUBLE);
+
+        get_game_settings_for_key (key, platform).set_double (key, value);
+    }
+
+    public int? get_enum_local (string key, Hs.Platform? platform = null) {
+        return_val_if_fail (get_setting_type (key, platform) == ENUM, null);
+
+        if (get_modified (key, platform))
+            return get_game_settings_for_key (key, platform).get_enum (key);
+
+        return null;
+    }
+
+    public int get_enum (string key, Hs.Platform? platform = null) {
+        return_val_if_fail (get_setting_type (key, platform) == ENUM, 0);
+
+        var local = get_enum_local (key, platform);
+
+        if (local == null)
+            return get_settings (key, platform).get_enum (key);
         else
-            return mode;
+            return local;
     }
 
-    public double get_double (
-        string key
-    ) requires (key in settings_data && settings_data[key].type == DOUBLE) {
-        if (get_modified (key))
-            return get_game_settings_for_key (key).get_double (key);
+    public void set_enum (string key, int value, Hs.Platform? platform = null) {
+        return_if_fail (get_setting_type (key, platform) == ENUM);
 
-        return get_settings (key).get_double (key);
+        get_game_settings_for_key (key, platform).set_enum (key, value);
     }
 
-    public void set_double (
-        string key,
-        double value
-    ) requires (key in settings_data && settings_data[key].type == DOUBLE) {
-        get_game_settings_for_key (key).set_double (key, value);
+    public bool get_modified (string key, Hs.Platform? platform = null) {
+        return get_game_settings_for_key (key, platform).get_user_value (key) != null;
     }
 
-    public void set_enum (
-        string key,
-        int value
-    ) requires (key in settings_data && settings_data[key].type == ENUM) {
-        get_game_settings_for_key (key).set_enum (key, value);
-    }
-
-    public bool get_modified (string key) requires (key in settings_data) {
-        return get_game_settings_for_key (key).get_user_value (key) != null;
-    }
-
-    public void reset (string key) requires (key in settings_data) {
-        get_game_settings_for_key (key).reset (key);
+    public void reset (string key, Hs.Platform? platform = null) {
+        get_game_settings_for_key (key, platform).reset (key);
     }
 
     public Variant get_filter_settings_values (string filter) {

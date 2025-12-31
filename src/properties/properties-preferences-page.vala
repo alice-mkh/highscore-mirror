@@ -97,7 +97,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
                 model = new PlaceholderModel (new Adw.EnumListModel (pref.value_type)),
             };
 
-            bind_enum_setting (row, pref.key);
+            bind_platform_enum_setting (row, pref.platform, pref.key);
 
             color_correction_rows += row;
 
@@ -230,6 +230,44 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
                 var enum_item = item.object as Adw.EnumListItem;
 
                 game_settings.set_enum (key, enum_item.value);
+            }
+        });
+    }
+
+    private void bind_platform_enum_setting (Adw.ComboRow row, Hs.Platform platform, string key) {
+        int? value = game_settings.get_enum_local (key, platform);
+        if (value == null)
+            row.selected = 0;
+        else
+            row.selected = 1 + (int) value;
+
+        var platform_id = PlatformRegister.get_instance ().get_platform (platform).id;
+        var prefixed_key = @"$platform_id:$key";
+
+        game_settings.changed[prefixed_key].connect (() => {
+            block_changes = true;
+
+            int? v = game_settings.get_enum_local (key, platform);
+            if (v == null)
+                row.selected = 0;
+            else
+                row.selected = 1 + (int) v;
+
+            block_changes = false;
+        });
+
+        row.notify["selected"].connect (() => {
+            if (block_changes)
+                return;
+
+            var item = row.selected_item as PlaceholderModel.Item;
+
+            if (item.is_placeholder) {
+                game_settings.reset (key, platform);
+            } else {
+                var enum_item = item.object as Adw.EnumListItem;
+
+                game_settings.set_enum (key, enum_item.value, platform);
             }
         });
     }
