@@ -781,7 +781,7 @@ public class Highscore.VideoFilterDescription : Object {
             maximum = keyfile.get_integer (group_name, "Maximum");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
-                "Missing minimum value for setting %s", uniform
+                "Missing maximum value for setting %s", uniform
             );
         }
 
@@ -846,7 +846,7 @@ public class Highscore.VideoFilterDescription : Object {
             maximum = (float) keyfile.get_double (group_name, "Maximum");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
-                "Missing minimum value for setting %s", uniform
+                "Missing maximum value for setting %s", uniform
             );
         }
 
