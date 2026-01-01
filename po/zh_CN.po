@@ -4,14 +4,14 @@
 # Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.
 # Damned <damnedlies@163.com>, 2020.
 # Dingzhong Chen <wsxy162@gmail.com>, 2020.
-# lumingzh <lumingzh@qq.com>, 2022-2025.
+# lumingzh <lumingzh@qq.com>, 2022-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-27 21:45+0000\n"
-"PO-Revision-Date: 2025-12-28 08:11+0800\n"
+"POT-Creation-Date: 2026-01-01 00:07+0000\n"
+"PO-Revision-Date: 2026-01-01 08:10+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -88,6 +88,7 @@ msgstr "Game Boy Color"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:16
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
@@ -1450,7 +1451,7 @@ msgid "Switches"
 msgstr "开关"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Color"
 msgstr "彩色"
 
@@ -2261,6 +2262,8 @@ msgid "Connected"
 msgstr "已连接"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "重置(_R)"
 
@@ -2336,33 +2339,48 @@ msgstr "模拟屏幕重影以减少闪烁"
 msgid "TV Settings"
 msgstr "TV 设置"
 
-#: src/preferences/video/tv-settings-page.blp:16
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "重置为默认值"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
 msgstr "使用默认值"
 
-#: src/preferences/video/tv-settings-page.blp:25
+#: src/preferences/video/tv-settings-page.blp:38
 msgid "Signal"
 msgstr "信号"
 
-#: src/preferences/video/tv-settings-page.blp:39
+#: src/preferences/video/tv-settings-page.blp:52
 msgid "Brightness"
 msgstr "亮度"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:65
 msgid "Contrast"
 msgstr "对比度"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:78
 msgid "Sharpness"
 msgstr "锐度"
 
-#: src/preferences/video/tv-settings-page.blp:93
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Tint"
 msgstr "色调"
 
-#: src/preferences/video/tv-settings-page.blp:94
+#: src/preferences/video/tv-settings-page.blp:107
 msgid "Only applies to NTSC games"
 msgstr "仅应用于 NTSC 游戏"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "滤镜设置"
+
+#: src/preferences/video/video-filter-settings-page.vala:41
+#, c-format
+msgid "%s Settings"
+msgstr "%s 设置"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
