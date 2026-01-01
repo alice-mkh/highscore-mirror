@@ -3,6 +3,9 @@
 public class Highscore.GameBoyColor.ScreenSet : Highscore.ScreenSet {
     public Hs.GameBoyModel model { get; set; }
 
+    private GameBoyAdvance.ColorCorrectionMode gba_color_correction_mode;
+    private GameSettings settings;
+
     public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
         Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
     }
@@ -27,6 +30,20 @@ public class Highscore.GameBoyColor.ScreenSet : Highscore.ScreenSet {
 
             delegate.bind_property ("model", this, "model", SYNC_CREATE);
         }
+
+        settings = new GameSettings (game);
+
+        settings.changed["game-boy-advance:color-correction-mode"].connect (() => {
+            gba_color_correction_mode = (GameBoyAdvance.ColorCorrectionMode) settings.get_enum (
+                "color-correction-mode", GAME_BOY_ADVANCE
+            );
+            filter_changed ();
+            filter_platform_changed ();
+        });
+
+        gba_color_correction_mode = (GameBoyAdvance.ColorCorrectionMode) settings.get_enum (
+            "color-correction-mode", GAME_BOY_ADVANCE
+        );
     }
 
     public override string get_filter_path () {
@@ -35,11 +52,22 @@ public class Highscore.GameBoyColor.ScreenSet : Highscore.ScreenSet {
 
     public override void setup_filter (GLShader shader, int screen_id) {
         shader.set_uniform_bool ("u_isGBA", model == GAME_BOY_ADVANCE);
+        shader.set_uniform_int ("u_gbaColorCorrectionMode", gba_color_correction_mode);
     }
 
     public override VideoFilterPlatform get_filter_platform () {
-        if (model == GAME_BOY_ADVANCE)
-            return GAME_BOY_ADVANCE;
+        if (model == GAME_BOY_ADVANCE) {
+            switch (gba_color_correction_mode) {
+                case AGS101:
+                    return GAME_BOY_ADVANCE_AGS101;
+                case ORIGINAL:
+                    return GAME_BOY_ADVANCE;
+                case DARK:
+                    return GAME_BOY_ADVANCE_DARK;
+                default:
+                    assert_not_reached ();
+            }
+        }
 
         return GAME_BOY_COLOR;
     }
