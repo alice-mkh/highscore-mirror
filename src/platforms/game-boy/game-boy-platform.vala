@@ -16,6 +16,16 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+
+        // Copy of the GBA setting for games that can run in GBA mode
+        add_color_correction_preference (new ColorCorrectionPreference (
+            GAME_BOY_ADVANCE,
+            "color-correction-mode",
+            _("Game Boy Advance"),
+            typeof (GameBoyAdvance.ColorCorrectionMode),
+            value => ((GameBoyAdvance.ColorCorrectionMode) value).get_display_name (),
+            GameBoyAdvance.ColorCorrectionMode.bind_settings
+        ));
     }
 
     public override string[] get_mime_types () {
@@ -50,6 +60,22 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         var metadata = game.metadata as Metadata;
 
         return metadata.get_effective_filter_categories ();
+    }
+
+    public override ColorCorrectionPreference[] get_effective_color_correction_preferences (Game game) {
+        var metadata = game.metadata as Metadata;
+        var models = metadata.get_supported_models ();
+        ColorCorrectionPreference[] ret = {};
+
+        if (Hs.GameBoyModel.GAME_BOY in models ||
+            Hs.GameBoyModel.GAME_BOY_POCKET in models) {
+            ret += get_color_correction_preference (GAME_BOY, "color-correction-mode");
+        }
+
+        if (Hs.GameBoyModel.GAME_BOY_ADVANCE in models)
+            ret += get_color_correction_preference (GAME_BOY_ADVANCE, "color-correction-mode");
+
+        return ret;
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {

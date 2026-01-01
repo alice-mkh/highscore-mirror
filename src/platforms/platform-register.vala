@@ -97,7 +97,7 @@ private class Highscore.PlatformRegister : Object {
         var result = new List<ColorCorrectionPreference> ();
 
         foreach (var platform in values) {
-            var prefs = platform.get_color_correction_preferences ();
+            var prefs = platform.get_all_color_correction_preferences ();
             if (prefs == null)
                 continue;
 

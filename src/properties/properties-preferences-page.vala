@@ -81,7 +81,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
             console_video_group.visible = false;
         }
 
-        var color_correction_prefs = game.platform.get_color_correction_preferences ();
+        var color_correction_prefs = game.platform.get_color_correction_preferences (game);
         bool only_one_pref = color_correction_prefs.length () == 1;
 
         foreach (var pref in color_correction_prefs) {

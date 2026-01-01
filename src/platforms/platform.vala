@@ -74,13 +74,35 @@ public abstract class Highscore.Platform : Object {
         color_correction_preferences += pref;
     }
 
-    public List<ColorCorrectionPreference> get_color_correction_preferences () {
+    protected ColorCorrectionPreference? get_color_correction_preference (Hs.Platform platform, string key) {
+        foreach (var pref in color_correction_preferences) {
+            if (pref.platform == platform && pref.key == key)
+                return pref;
+        }
+
+        return null;
+    }
+
+    public virtual ColorCorrectionPreference[] get_effective_color_correction_preferences (Game game) {
+        return color_correction_preferences;
+    }
+
+    public List<ColorCorrectionPreference> get_all_color_correction_preferences () {
         var result = new List<ColorCorrectionPreference> ();
 
-        if (color_correction_preferences == null)
-            return result;
-
         foreach (var pref in color_correction_preferences)
+            result.prepend (pref);
+
+        result.sort (ColorCorrectionPreference.compare);
+
+        return result;
+    }
+
+    public List<ColorCorrectionPreference> get_color_correction_preferences (Game game) {
+        var result = new List<ColorCorrectionPreference> ();
+        var prefs = get_effective_color_correction_preferences (game);
+
+        foreach (var pref in prefs)
             result.prepend (pref);
 
         result.sort (ColorCorrectionPreference.compare);
