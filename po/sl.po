@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-27 21:45+0000\n"
-"PO-Revision-Date: 2025-12-28 14:12+0100\n"
+"POT-Creation-Date: 2026-01-01 02:43+0000\n"
+"PO-Revision-Date: 2026-01-01 14:32+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -72,7 +72,7 @@ msgstr "Sistem Famicom"
 #: src/platforms/game-boy/game-boy-controller-set.vala:7
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:15
+#: src/platforms/game-boy/game-boy-platform.vala:14
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -86,6 +86,7 @@ msgstr "Game Boy Color"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
@@ -1465,7 +1466,7 @@ msgid "Switches"
 msgstr "Stikala"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Color"
 msgstr "Barva"
 
@@ -2276,6 +2277,8 @@ msgid "Connected"
 msgstr "Povezano"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "Po_nastavi"
 
@@ -2353,33 +2356,48 @@ msgstr ""
 msgid "TV Settings"
 msgstr "Nastavitve televizorja"
 
-#: src/preferences/video/tv-settings-page.blp:16
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Ponastavi na privzeto"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
 msgstr "Uporabi privzete nastavitve"
 
-#: src/preferences/video/tv-settings-page.blp:25
+#: src/preferences/video/tv-settings-page.blp:38
 msgid "Signal"
 msgstr "Signal"
 
-#: src/preferences/video/tv-settings-page.blp:39
+#: src/preferences/video/tv-settings-page.blp:52
 msgid "Brightness"
 msgstr "Svetlost"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:65
 msgid "Contrast"
 msgstr "Kontrast"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:78
 msgid "Sharpness"
 msgstr "Ostrina"
 
-#: src/preferences/video/tv-settings-page.blp:93
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Tint"
 msgstr "Obarvanost"
 
-#: src/preferences/video/tv-settings-page.blp:94
+#: src/preferences/video/tv-settings-page.blp:107
 msgid "Only applies to NTSC games"
 msgstr "Velja samo za igre NTSC"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "Nastavitve filtra"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+msgid "%s Settings"
+msgstr "Nastavitve %s"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2667,13 +2685,13 @@ msgstr "Videoposnetek iz roke"
 msgid "Override preferences for %s"
 msgstr "Preglasi nastavitve za %s"
 
-#: src/properties/properties-preferences-page.vala:92
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "Način korekcije barv"
 
-#: src/properties/properties-preferences-page.vala:117
-#: src/properties/properties-preferences-page.vala:165
+#: src/properties/properties-preferences-page.vala:123
 #: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
 msgid "Use Default"
 msgstr "Uporabi privzeto"
 
