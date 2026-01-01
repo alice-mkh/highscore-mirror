@@ -89,4 +89,15 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
 
         return models;
     }
+
+    public VideoFilterCategory get_effective_filter_categories () {
+        var models = get_supported_models ();
+
+        if (Hs.GameBoyModel.SUPER_GAME_BOY in models ||
+            Hs.GameBoyModel.SUPER_GAME_BOY_2 in models) {
+            return CONSOLE | HANDHELD;
+        }
+
+        return HANDHELD;
+    }
 }

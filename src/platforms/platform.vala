@@ -66,6 +66,10 @@ public abstract class Highscore.Platform : Object {
         return game.platform;
     }
 
+    public virtual VideoFilterCategory get_effective_filter_categories (Game game) {
+        return filter_categories;
+    }
+
     protected void add_color_correction_preference (ColorCorrectionPreference pref) {
         color_correction_preferences += pref;
     }

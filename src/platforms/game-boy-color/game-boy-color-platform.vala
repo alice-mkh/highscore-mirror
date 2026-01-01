@@ -6,7 +6,6 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         id = "game-boy-color";
         name = _("Game Boy Color");
         icon_name = "platform-game-boy-color-symbolic";
-        filter_categories = HANDHELD | CONSOLE;
         filter_platform = VideoFilterPlatform.GAME_BOY_COLOR;
 
         // Copy of the GBA setting for games that can run in GBA mode

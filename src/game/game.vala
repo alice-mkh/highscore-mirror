@@ -88,6 +88,10 @@ public class Highscore.Game : Object {
         return platform.get_effective_platform (this);
     }
 
+    public VideoFilterCategory get_filter_categories () {
+        return platform.get_effective_filter_categories (this);
+    }
+
     public static uint hash (Game key) {
         return str_hash (key.uid);
     }

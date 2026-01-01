@@ -6,7 +6,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         id = "game-boy";
         name = _("Game Boy");
         icon_name = "platform-game-boy-symbolic";
-        filter_categories = HANDHELD | CONSOLE;
         filter_platform = VideoFilterPlatform.GAME_BOY;
 
         add_color_correction_preference (new ColorCorrectionPreference (
@@ -45,6 +44,12 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 
     public override Highscore.Platform get_effective_platform (Game game) {
         return Model.get_effective_platform (game);
+    }
+
+    public override VideoFilterCategory get_effective_filter_categories (Game game) {
+        var metadata = game.metadata as Metadata;
+
+        return metadata.get_effective_filter_categories ();
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
