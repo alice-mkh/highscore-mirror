@@ -45,6 +45,17 @@ in float scanlineOpacity;
 
 #define pi 3.1415926535897932384626433
 
+// Copied from zfast_crt_geo
+// Copyright (C) 2023 Jose Linares (Dogway)
+// License: GPL-2.0-or-later
+// NTSC-J (D93) -> Rec709 D65 Joint Matrix (with D93 simulation)
+// This is compensated for a linearization hack (RGB*RGB and then sqrt())
+const mat3 P22D93 = mat3(
+   1.00000, 0.00000, -0.06173,
+   0.07111, 0.96887, -0.01136,
+   0.00000, 0.08197,  1.07280
+);
+
 vec3 Mask(vec2 pos, float CGWG) {
   vec3 mask = vec3(CGWG);
 
@@ -174,6 +185,7 @@ vec4 hs_main() {
   res *= Mask(xy, CGWG);
 
   res = mix(orig * 2.0 / 3.0, res, maskOpacity);
+  res *= P22D93;
   res = inv_gamma(res,pwr);
 
   return vec4(res,1.0);
