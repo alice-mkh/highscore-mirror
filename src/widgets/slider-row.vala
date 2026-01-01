@@ -6,6 +6,7 @@ public class Highscore.SliderRow : Adw.PreferencesRow {
     public Gtk.Adjustment adjustment { get; set; }
     public bool show_mark { get; set; }
     public double mark { get; set; }
+    public int digits { get; set; }
 
     [GtkChild]
     private unowned Gtk.Scale scale;

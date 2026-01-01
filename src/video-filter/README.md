@@ -195,6 +195,9 @@ Name=Example Float Setting
 Description=This setting will be presented as a slider
 Type=float
 
+# Presentation of this setting. Can be 'slider' or 'spin-button', defaults to slider
+# Presentation=slider
+
 # Default value
 Default=0.0
 
@@ -213,6 +216,9 @@ Description=This setting will be presented as a spin button
 StartsSection=true
 SectionTitle=Example Section 2
 Type=int
+
+# Presentation of this setting. Can be 'slider' or 'spin-button', defaults to slider
+Presentation=spin-button
 
 # Default value
 Default=200

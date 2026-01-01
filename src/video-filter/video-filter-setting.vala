@@ -76,7 +76,37 @@ public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
     }
 }
 
-public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
+public abstract class Highscore.VideoFilterSettingNumeric : VideoFilterSetting {
+    public enum Presentation {
+        SLIDER,
+        SPIN_BUTTON;
+
+        public string to_string () {
+            switch (this) {
+                case SLIDER:
+                    return "slider";
+                case SPIN_BUTTON:
+                    return "spin-button";
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        public static Presentation? from_string (string value) {
+            if (value == "slider")
+                return SLIDER;
+
+            if (value == "spin-button")
+                return SPIN_BUTTON;
+
+            return null;
+        }
+    }
+
+    public Presentation presentation { get; construct; }
+}
+
+public class Highscore.VideoFilterSettingInt : VideoFilterSettingNumeric {
     public int default_value { get; construct; }
     public int minimum { get; construct; }
     public int maximum { get; construct; }
@@ -88,6 +118,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
         string description,
         bool starts_section,
         string? section_title,
+        VideoFilterSettingNumeric.Presentation presentation,
         int default_value,
         int minimum,
         int maximum,
@@ -100,6 +131,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
             description: description,
             starts_section: starts_section,
             section_title: section_title,
+            presentation: presentation,
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,
@@ -112,7 +144,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSetting {
     }
 }
 
-public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
+public class Highscore.VideoFilterSettingFloat : VideoFilterSettingNumeric {
     public float default_value { get; construct; }
     public float minimum { get; construct; }
     public float maximum { get; construct; }
@@ -124,6 +156,7 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
         string description,
         bool starts_section,
         string? section_title,
+        VideoFilterSettingNumeric.Presentation presentation,
         float default_value,
         float minimum,
         float maximum,
@@ -136,6 +169,7 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSetting {
             description: description,
             starts_section: starts_section,
             section_title: section_title,
+            presentation: presentation,
             default_value: default_value,
             minimum: minimum,
             maximum: maximum,

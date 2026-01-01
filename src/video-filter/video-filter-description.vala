@@ -760,6 +760,23 @@ public class Highscore.VideoFilterDescription : Object {
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
         int default_value, minimum, maximum, step;
+        VideoFilterSettingNumeric.Presentation presentation;
+
+        if (keyfile.has_key (group_name, "Presentation")) {
+            var presentation_str = keyfile.get_string (group_name, "Presentation");
+            var pr = VideoFilterSettingNumeric.Presentation.from_string (presentation_str);
+
+            if (pr == null) {
+                throw new VideoFilterError.INVALID_SETTING (
+                    "Invalid presentation %s for setting %s",
+                    presentation_str, uniform
+                );
+            }
+
+            presentation = pr;
+        } else {
+            presentation = SLIDER;
+        }
 
         if (keyfile.has_key (group_name, "Default")) {
             default_value = keyfile.get_integer (group_name, "Default");
@@ -814,7 +831,7 @@ public class Highscore.VideoFilterDescription : Object {
         return new VideoFilterSettingInt (
             uniform, data.name, data.description,
             data.starts_section, data.section_title,
-            default_value, minimum, maximum, step
+            presentation, default_value, minimum, maximum, step
         );
     }
 
@@ -825,6 +842,23 @@ public class Highscore.VideoFilterDescription : Object {
     ) throws KeyFileError, VideoFilterError {
         var group_name = @"Setting $(uniform)";
         float default_value, minimum, maximum, step;
+        VideoFilterSettingNumeric.Presentation presentation;
+
+        if (keyfile.has_key (group_name, "Presentation")) {
+            var presentation_str = keyfile.get_string (group_name, "Presentation");
+            var pr = VideoFilterSettingNumeric.Presentation.from_string (presentation_str);
+
+            if (pr == null) {
+                throw new VideoFilterError.INVALID_SETTING (
+                    "Invalid presentation %s for setting %s",
+                    presentation_str, uniform
+                );
+            }
+
+            presentation = pr;
+        } else {
+            presentation = SLIDER;
+        }
 
         if (keyfile.has_key (group_name, "Default")) {
             default_value = (float) keyfile.get_double (group_name, "Default");
@@ -879,7 +913,7 @@ public class Highscore.VideoFilterDescription : Object {
         return new VideoFilterSettingFloat (
             uniform, data.name, data.description,
             data.starts_section, data.section_title,
-            default_value, minimum, maximum, step
+            presentation, default_value, minimum, maximum, step
         );
     }
 

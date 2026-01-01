@@ -2,6 +2,8 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/video/video-filter-settings-page.ui")]
 public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
+    private const int MAX_DIGITS = 20;
+
     public string id { get; construct; }
     public Game? game { get; construct; }
 
@@ -82,24 +84,64 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                         0
                     );
 
-                    row = new SliderRow () {
-                        adjustment = adjustment,
-                        show_mark = true,
-                        mark = float_setting.default_value,
-                    };
+                    int digits = get_digits (adjustment);
+
+                    switch (float_setting.presentation) {
+                        case SLIDER:
+                            row = new SliderRow () {
+                                adjustment = adjustment,
+                                digits = digits,
+                                show_mark = true,
+                                mark = adjustment.value,
+                            };
+                            break;
+                        case SPIN_BUTTON:
+                            row = new Adw.SpinRow (
+                                adjustment,
+                                adjustment.step_increment,
+                                digits
+                            );
+                            break;
+                        default:
+                            assert_not_reached ();
+                    }
 
                     adjustment.notify["value"].connect (save_settings);
                     break;
                 case INT:
                     var int_setting = setting as VideoFilterSettingInt;
-
-                    row = new Adw.SpinRow.with_range (
+                    var adjustment = new Gtk.Adjustment (
+                        int_setting.default_value,
                         int_setting.minimum,
                         int_setting.maximum,
-                        int_setting.step
+                        int_setting.step,
+                        int_setting.step * 10,
+                        0
                     );
 
-                    row.notify["value"].connect (save_settings);
+                    int digits = get_digits (adjustment);
+
+                    switch (int_setting.presentation) {
+                        case SLIDER:
+                            row = new SliderRow () {
+                                adjustment = adjustment,
+                                digits = digits,
+                                show_mark = true,
+                                mark = adjustment.value,
+                            };
+                            break;
+                        case SPIN_BUTTON:
+                            row = new Adw.SpinRow (
+                                adjustment,
+                                adjustment.step_increment,
+                                digits
+                            );
+                            break;
+                        default:
+                            assert_not_reached ();
+                    }
+
+                    adjustment.notify["value"].connect (save_settings);
                     break;
                 case ENUM:
                     var enum_setting = setting as VideoFilterSettingEnum;
@@ -136,6 +178,19 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
         });
     }
 
+    private int get_digits (Gtk.Adjustment adjustment) {
+        double step = adjustment.step_increment;
+        if (Math.fabs (step) >= 1)
+            return 0;
+
+        int digits = ((int) Math.floor (Math.log10 (Math.fabs (step)))).abs ();
+
+        if (digits > MAX_DIGITS)
+            return MAX_DIGITS;
+
+        return digits;
+    }
+
     private void update () {
         deserialize (settings.get_value ("settings"));
 
@@ -167,12 +222,14 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                     value = new Variant.boolean (row.active);
                     break;
                 case FLOAT:
-                    var row = rows[setting.uniform] as SliderRow;
-                    value = new Variant.double (row.adjustment.value);
+                    Gtk.Adjustment adjustment;
+                    rows[setting.uniform].get ("adjustment", out adjustment, null);
+                    value = new Variant.double (adjustment.value);
                     break;
                 case INT:
-                    var row = rows[setting.uniform] as Adw.SpinRow;
-                    value = new Variant.int32 ((int) row.adjustment.value);
+                    Gtk.Adjustment adjustment;
+                    rows[setting.uniform].get ("adjustment", out adjustment, null);
+                    value = new Variant.int32 ((int) adjustment.value);
                     break;
                 case ENUM:
                     var row = rows[setting.uniform] as Adw.ComboRow;
@@ -216,12 +273,14 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                     row.active = val.get_boolean ();
                     break;
                 case FLOAT:
-                    var row = rows[setting.uniform] as SliderRow;
-                    row.adjustment.value = val.get_double ();
+                    Gtk.Adjustment adjustment;
+                    rows[setting.uniform].get ("adjustment", out adjustment, null);
+                    adjustment.value = val.get_double ();
                     break;
                 case INT:
-                    var row = rows[setting.uniform] as Adw.SpinRow;
-                    row.value = val.get_int32 ();
+                    Gtk.Adjustment adjustment;
+                    rows[setting.uniform].get ("adjustment", out adjustment, null);
+                    adjustment.value = val.get_int32 ();
                     break;
                 case ENUM:
                     var row = rows[setting.uniform] as Adw.ComboRow;
@@ -248,14 +307,16 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                     row.active = bool_setting.default_value;
                     break;
                 case FLOAT:
-                    var row = rows[setting.uniform] as SliderRow;
+                    Gtk.Adjustment adjustment;
+                    rows[setting.uniform].get ("adjustment", out adjustment, null);
                     var float_setting = setting as VideoFilterSettingFloat;
-                    row.adjustment.value = float_setting.default_value;
+                    adjustment.value = float_setting.default_value;
                     break;
                 case INT:
-                    var row = rows[setting.uniform] as Adw.SpinRow;
+                    Gtk.Adjustment adjustment;
+                    rows[setting.uniform].get ("adjustment", out adjustment, null);
                     var int_setting = setting as VideoFilterSettingInt;
-                    row.value = int_setting.default_value;
+                    adjustment.value = int_setting.default_value;
                     break;
                 case ENUM:
                     var row = rows[setting.uniform] as Adw.ComboRow;
