@@ -89,13 +89,19 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
                 color_correction_rows = {};
 
             var row = new Adw.ComboRow () {
-                title = only_one_pref ? _("Color Correction Mode") : pref.title,
                 expression = new Gtk.CClosureExpression (
                     typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
                 ),
                 header_factory = WidgetUtils.create_separator_header_factory (),
                 model = new PlaceholderModel (new Adw.EnumListModel (pref.value_type)),
             };
+
+            if (only_one_pref) {
+                row.title = _("Color Correction Mode");
+                row.subtitle = pref.title;
+            } else {
+                row.title = pref.title;
+            }
 
             bind_platform_enum_setting (row, pref.platform, pref.key);
 
