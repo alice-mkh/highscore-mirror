@@ -4,7 +4,7 @@ project('highscore', ['c', 'vala'],
   default_options: [ 'warning_level=2', 'werror=false', ],
 )
 
-vcs_tag = run_command('git', 'rev-parse', '--short', 'HEAD').stdout().strip()
+vcs_tag = run_command('git', 'rev-parse', '--short', 'HEAD', check: false).stdout().strip()
 
 if get_option('profile') == 'development'
   profile = 'Devel'
