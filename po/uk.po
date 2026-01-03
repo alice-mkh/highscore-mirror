@@ -2,13 +2,13 @@
 # Copyright (C) 2020 gnome-games's COPYRIGHT HOLDER
 # This file is distributed under the same license as the gnome-games package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2022, 2024, 2025.
+# Yuri Chornoivan <yurchor@ukr.net>, 2020, 2022, 2024, 2025, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-27 02:35+0000\n"
-"PO-Revision-Date: 2025-12-27 10:17+0200\n"
+"POT-Creation-Date: 2026-01-01 02:43+0000\n"
+"PO-Revision-Date: 2026-01-03 21:32+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -71,7 +71,7 @@ msgstr "Famicom Disk System"
 #: src/platforms/game-boy/game-boy-controller-set.vala:7
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:15
+#: src/platforms/game-boy/game-boy-platform.vala:14
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -85,6 +85,7 @@ msgstr "Game Boy Color"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
@@ -1469,7 +1470,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -1684,7 +1685,6 @@ msgid "Light Phaser"
 msgstr "Світловий пістолет"
 
 #: src/platforms/master-system/master-system-controller-set.vala:53
-#| msgid "Paddle Controller"
 msgid "Paddle Control"
 msgstr "Падл-контрол"
 
@@ -1694,7 +1694,6 @@ msgid "Paddle"
 msgstr "Лопатка"
 
 #: src/platforms/master-system/master-system-controller-set.vala:62
-#| msgid "Face Buttons"
 msgid "Fire Button"
 msgstr "Кнопка «Вогонь»"
 
@@ -2282,6 +2281,8 @@ msgid "Connected"
 msgstr "З'єднано"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "С_кинути"
 
@@ -2357,33 +2358,51 @@ msgstr "Імітувати подвоєння зображення для зме
 msgid "TV Settings"
 msgstr "Параметри ТБ"
 
-#: src/preferences/video/tv-settings-page.blp:16
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+#| msgid "Use Defaults"
+msgid "Reset to Defaults"
+msgstr "Повернути типові значення"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
 msgstr "Типові значення"
 
-#: src/preferences/video/tv-settings-page.blp:25
+#: src/preferences/video/tv-settings-page.blp:38
 msgid "Signal"
 msgstr "Сигнал"
 
-#: src/preferences/video/tv-settings-page.blp:39
+#: src/preferences/video/tv-settings-page.blp:52
 msgid "Brightness"
 msgstr "Яскравість"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:65
 msgid "Contrast"
 msgstr "Контрастність"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:78
 msgid "Sharpness"
 msgstr "Різкість"
 
-#: src/preferences/video/tv-settings-page.blp:93
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Tint"
 msgstr "Зміна відтінку"
 
-#: src/preferences/video/tv-settings-page.blp:94
+#: src/preferences/video/tv-settings-page.blp:107
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+#| msgid "Settings"
+msgid "Filter Settings"
+msgstr "Параметри фільтрування"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+#| msgid "Settings"
+msgid "%s Settings"
+msgstr "Параметри %s"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2671,13 +2690,13 @@ msgstr "Відео кишенькового пристрою"
 msgid "Override preferences for %s"
 msgstr "Перевизначити налаштування для %s"
 
-#: src/properties/properties-preferences-page.vala:92
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "Режим виправлення кольорів"
 
-#: src/properties/properties-preferences-page.vala:117
-#: src/properties/properties-preferences-page.vala:165
+#: src/properties/properties-preferences-page.vala:123
 #: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
 msgid "Use Default"
 msgstr "Використати типові"
 
