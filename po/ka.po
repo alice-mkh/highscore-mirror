@@ -1,14 +1,14 @@
 # Georgian translation for highscore.
 # Copyright (C) 2025 highscore's authors
 # This file is distributed under the same license as the highscore package.
-# Ekaterine Papava <papava.e@gtu.ge>,  2025.
+# Ekaterine Papava <papava.e@gtu.ge>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-27 21:45+0000\n"
-"PO-Revision-Date: 2025-12-29 07:52+0100\n"
+"POT-Creation-Date: 2026-01-01 02:43+0000\n"
+"PO-Revision-Date: 2026-01-03 04:11+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -68,7 +68,7 @@ msgstr ""
 #: src/platforms/game-boy/game-boy-controller-set.vala:7
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:15
+#: src/platforms/game-boy/game-boy-platform.vala:14
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -82,6 +82,7 @@ msgstr "Game Boy Color"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
@@ -674,7 +675,7 @@ msgstr "მ"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
 msgid "-Select"
-msgstr "-არცევა"
+msgstr "-არჩევა"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:99
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
@@ -1415,7 +1416,7 @@ msgstr "ჩაშენებული"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:128
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
 msgid "TV Type"
-msgstr ""
+msgstr "ტელევიზორის ტიპი"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:132
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
@@ -1447,7 +1448,7 @@ msgid "Switches"
 msgstr "გადამრთველები"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Color"
 msgstr "ფერი"
 
@@ -2233,7 +2234,7 @@ msgstr "შეყვანა"
 
 #: src/preferences/input/preferences-input-page.blp:16
 msgid "Input Devices"
-msgstr ""
+msgstr "შეტანის მოწყობილობები"
 
 #: src/preferences/input/preferences-input-page.blp:20
 #: src/preferences/input/preferences-input-page.blp:24
@@ -2258,6 +2259,8 @@ msgid "Connected"
 msgstr "დაკავშირებულია"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "ჩამოყ_რა"
 
@@ -2333,33 +2336,48 @@ msgstr ""
 msgid "TV Settings"
 msgstr ""
 
-#: src/preferences/video/tv-settings-page.blp:16
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "ნაგულისხმევზე ჩამოყრა"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
 msgstr "&ნაგულისხმები პარამეტრები"
 
-#: src/preferences/video/tv-settings-page.blp:25
+#: src/preferences/video/tv-settings-page.blp:38
 msgid "Signal"
 msgstr "სიგნალი"
 
-#: src/preferences/video/tv-settings-page.blp:39
+#: src/preferences/video/tv-settings-page.blp:52
 msgid "Brightness"
 msgstr "სიკაშკაშე"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:65
 msgid "Contrast"
 msgstr "კონტრასტი"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:78
 msgid "Sharpness"
 msgstr "სიმკვეთრე"
 
-#: src/preferences/video/tv-settings-page.blp:93
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Tint"
 msgstr "ტონი"
 
-#: src/preferences/video/tv-settings-page.blp:94
+#: src/preferences/video/tv-settings-page.blp:107
 msgid "Only applies to NTSC games"
 msgstr ""
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "ფილტრის მორგება"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+msgid "%s Settings"
+msgstr "%s-ის მორგება"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2641,13 +2659,13 @@ msgstr ""
 msgid "Override preferences for %s"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:92
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:117
-#: src/properties/properties-preferences-page.vala:165
+#: src/properties/properties-preferences-page.vala:123
 #: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
 msgid "Use Default"
 msgstr "ნაგულისხმების გამოყენება"
 
