@@ -20,6 +20,7 @@
         "-DBUILD_SDL=OFF",
         "-DBUILD_HIGHSCORE=ON",
         "-DSKIP_LIBRARY=ON",
+        "-DM_CORE_GB=OFF",
         "-DCMAKE_BUILD_TYPE=Release"
     ],
     "cleanup" : [
