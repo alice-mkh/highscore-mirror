@@ -17,7 +17,8 @@
         {
             "type" : "git",
             "url" : "https://github.com/highscore-emu/picodrive",
-            "branch" : "highscore"
+            "branch" : "highscore",
+            "disable-submodules": true
         },
         {
             "type" : "file",
