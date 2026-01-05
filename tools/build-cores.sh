@@ -9,8 +9,20 @@ pushd cores
 if [ -d 'bsnes' ]; then
   echo 'Building bsnes...'
   pushd bsnes/bsnes
-  make -j 4 target=highscore binary=library build=performance local=false platform=linux
-  sudo make target=highscore binary=library build=performance libdir=/usr/lib64 install local=false platform=linux
+  make -j 4 \
+      target=highscore \
+      binary=library \
+      build=performance \
+      local=false \
+      platform=linux
+  sudo make -j 4 \
+      target=highscore \
+      binary=library \
+      build=performance \
+      libdir=/usr/lib64 \
+      install \
+      local=false \
+      platform=linux
   popd
   echo
 fi
@@ -40,7 +52,14 @@ if [ -d 'melonDS' ]; then
   pushd melonDS
   mkdir -p build
   pushd build
-  cmake .. -G Ninja -DBUILD_QT_SDL=OFF -DENABLE_GDBSTUB=OFF -DBUILD_HIGHSCORE=ON -DCMAKE_BUILD_TYPE=Release -DENABLE_JIT=ON -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib64 -DCMAKE_BUILD_TYPE=Release -DENABLE_JIT=ON
+  cmake .. -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_INSTALL_PREFIX=/usr \
+      -DCMAKE_INSTALL_LIBDIR=/usr/lib64 \
+      -DBUILD_QT_SDL=OFF \
+      -DENABLE_GDBSTUB=OFF \
+      -DBUILD_HIGHSCORE=ON \
+      -DENABLE_JIT=ON
   cmake --build . --parallel
   sudo cmake --install .
   popd
@@ -52,7 +71,28 @@ if [ -d 'mgba' ]; then
   pushd mgba
   mkdir -p build
   pushd build
-  cmake .. -G Ninja -DENABLE_DEBUGGERS=OFF -DUSE_EDITLINE=OFF -DENABLE_GDB_STUB=OFF -DUSE_ZLIB=OFF -DUSE_MINIZIP=OFF -DUSE_PNG=OFF -DUSE_LIBZIP=OFF -DUSE_SQLITE3=OFF -DUSE_ELF=OFF -DUSE_LUA=OFF -DUSE_JSON_C=OFF -DUSE_LZMA=OFF -DUSE_DISCORD_RPC=OFF -DENABLE_SCRIPTING=OFF -DBUILD_QT=OFF -DBUILD_SDL=OFF -DBUILD_HIGHSCORE=ON -DSKIP_LIBRARY=ON -DM_CORE_GB=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake .. -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_INSTALL_PREFIX=/usr \
+      -DENABLE_DEBUGGERS=OFF \
+      -DUSE_EDITLINE=OFF \
+      -DENABLE_GDB_STUB=OFF \
+      -DUSE_ZLIB=OFF \
+      -DUSE_MINIZIP=OFF \
+      -DUSE_PNG=OFF \
+      -DUSE_LIBZIP=OFF \
+      -DUSE_SQLITE3=OFF \
+      -DUSE_ELF=OFF \
+      -DUSE_LUA=OFF \
+      -DUSE_JSON_C=OFF \
+      -DUSE_LZMA=OFF \
+      -DUSE_DISCORD_RPC=OFF \
+      -DENABLE_SCRIPTING=OFF \
+      -DBUILD_QT=OFF \
+      -DBUILD_SDL=OFF \
+      -DBUILD_HIGHSCORE=ON \
+      -DSKIP_LIBRARY=ON \
+      -DM_CORE_GB=OFF
   cmake --build . --parallel
   sudo cmake --install .
   popd
