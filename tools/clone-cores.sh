@@ -68,9 +68,9 @@ fi
 
 if [ ! -d 'picodrive' ]; then
   echo 'Cloning PicoDrive...'
-  git clone https://gitlab.com/highscore-emu/picodrive.git
+  git clone https://github.com/highscore-emu/picodrive
   pushd picodrive
-  git remote add upstream https://github.com/irixxxx/picodrive.git
+  git remote add upstream https://github.com/irixxxx/picodrive
   git fetch upstream
   popd
 fi
