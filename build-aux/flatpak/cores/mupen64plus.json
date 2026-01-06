@@ -11,11 +11,17 @@
     "modules": [
         {
             "name" : "mupen64plus-core",
-            "buildsystem" : "simple",
+            "buildsystem" : "autotools",
             "subdir" : "projects/unix",
-            "build-commands" : [
-                "make all -j $FLATPAK_BUILDER_N_JOBS OSD=0 NEW_DYNAREC=1",
-                "make PREFIX=/app OSD=0 NEW_DYNAREC=1 install"
+            "no-autogen": true,
+            "make-args": [
+                "OSD=0",
+                "NEW_DYNAREC=1"
+            ],
+            "make-install-args": [
+                "OSD=0",
+                "NEW_DYNAREC=1",
+                "PREFIX=${FLATPAK_DEST}"
             ],
             "sources" : [
                 {
@@ -55,11 +61,15 @@
         },
         {
             "name" : "mupen64plus-rsp-hle",
-            "buildsystem" : "simple",
+            "buildsystem" : "autotools",
             "subdir" : "projects/unix",
-            "build-commands" : [
-                "make all -j $FLATPAK_BUILDER_N_JOBS APIDIR=/app/include/mupen64plus",
-                "make PREFIX=/app install APIDIR=/app/include/mupen64plus"
+            "no-autogen": true,
+            "make-args": [
+                "APIDIR=${FLATPAK_DEST}/include/mupen64plus"
+            ],
+            "make-install-args": [
+                "PREFIX=${FLATPAK_DEST}",
+                "APIDIR=${FLATPAK_DEST}/include/mupen64plus"
             ],
             "sources" : [
                 {
