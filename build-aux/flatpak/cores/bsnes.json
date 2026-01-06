@@ -16,7 +16,7 @@
         "build=performance",
         "local=false",
         "platform=linux",
-        "libdir=$FLATPAK_DEST/lib"
+        "libdir=${FLATPAK_DEST}/lib"
     ],
     "sources" : [
         {
