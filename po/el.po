@@ -1,0 +1,3066 @@
+# Greek translation for highscore.
+# Copyright (C) 2026 highscore's COPYRIGHT HOLDER
+# This file is distributed under the same license as the highscore package.
+# Efstathios Iosifidis <eiosifidis@gnome.org>,  2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: highscore main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2026-01-01 02:43+0000\n"
+"PO-Revision-Date: 2026-01-01 02:43+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Greek <Greek>\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/app.drey.Highscore.desktop.in.in:2
+#: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
+#: src/library/library-page.blp:114 src/main-window.blp:5
+#: src/main-window.vala:80 src/standalone-window.blp:5
+msgid "Highscore"
+msgstr "Highscore"
+
+#: data/app.drey.Highscore.desktop.in.in:3
+msgid "Retro game player"
+msgstr "Πρόγραμμα αναπαραγωγής ρετρό παιχνιδιών"
+
+#: data/app.drey.Highscore.desktop.in.in:4
+#: data/app.drey.Highscore.metainfo.xml.in.in:13
+msgid "Play retro games"
+msgstr "Παίξτε ρετρό παιχνίδια"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/app.drey.Highscore.desktop.in.in:6
+msgid "game;videogame;video game;player;retro;"
+msgstr "παιχνίδι;βιντεοπαιχνίδι;video game;αναπαραγωγή;ρετρό;"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:16
+msgid "No description"
+msgstr "Χωρίς περιγραφή"
+
+#: search-provider/platform-list.vala:9
+#: src/platforms/atari-2600/atari-2600-platform.vala:7
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
+#: search-provider/platform-list.vala:10
+#: src/platforms/atari-7800/atari-7800-platform.vala:7
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
+#: search-provider/platform-list.vala:11
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:7
+#: src/platforms/atari-lynx/atari-lynx-platform.vala:7
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12 src/platforms/fds/fds-platform.vala:8
+msgid "Famicom Disk System"
+msgstr "Famicom Disk System"
+
+#: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controller-set.vala:7
+#: src/platforms/game-boy/game-boy-model.vala:44
+#: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:14
+#: src/platforms/game-boy/game-boy-properties.blp:6
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
+msgid "Game Boy"
+msgstr "Game Boy"
+
+#: search-provider/platform-list.vala:14
+#: src/platforms/game-boy/game-boy-model.vala:48
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:7
+msgid "Game Boy Color"
+msgstr "Game Boy Color"
+
+#: search-provider/platform-list.vala:15
+#: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: search-provider/platform-list.vala:16
+#: src/platforms/game-gear/game-gear-controller-set.vala:7
+#: src/platforms/game-gear/game-gear-platform.vala:7
+msgid "Game Gear"
+msgstr "Game Gear"
+
+#. translators: also known as "Sega Mark III" in eastern Asia
+#: search-provider/platform-list.vala:17
+#: src/platforms/master-system/master-system-platform.vala:8
+#: src/platforms/master-system/master-system-properties.blp:6
+msgid "Master System"
+msgstr "Master System"
+
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:18
+#: src/platforms/mega-drive/mega-drive-platform.vala:8
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
+#: search-provider/platform-list.vala:19
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:8
+msgid "Sega 32X"
+msgstr "Sega 32X"
+
+#. translators: known as "Mega-CD" in most of the world
+#: search-provider/platform-list.vala:20
+#: src/platforms/mega-cd/mega-cd-platform.vala:8
+msgid "Sega CD"
+msgstr "Sega CD"
+
+#. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
+#: search-provider/platform-list.vala:21
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:8
+msgid "Sega CD 32X"
+msgstr "Sega CD 32X"
+
+#: search-provider/platform-list.vala:22
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:6
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:7
+msgid "Neo Geo Pocket"
+msgstr "Neo Geo Pocket"
+
+#: search-provider/platform-list.vala:23
+#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
+msgid "Neo Geo Pocket Color"
+msgstr "Neo Geo Pocket Color"
+
+#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+#. is used instead of "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:10
+msgid "Nintendo (NES)"
+msgstr "Nintendo (NES)"
+
+#: search-provider/platform-list.vala:25
+#: src/platforms/nintendo-64/nintendo-64-platform.vala:7
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:7
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:7
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:15
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
+
+#. translators: known as "PC Engine" in eastern Asia and France
+#: search-provider/platform-list.vala:27
+#: src/platforms/pc-engine/pc-engine-platform.vala:8
+#: src/platforms/pc-engine/pc-engine-properties.blp:6
+msgid "TurboGrafx-16"
+msgstr "TurboGrafx-16"
+
+#. translators: known as "CD-ROM²" in eastern Asia and France
+#: search-provider/platform-list.vala:28
+#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:8
+msgid "TurboGrafx-CD"
+msgstr "TurboGrafx-CD"
+
+#: search-provider/platform-list.vala:29
+#: src/input/gamepad/types/gamepad-type-sony.vala:51
+#: src/platforms/playstation/playstation-platform.vala:7
+#: src/platforms/playstation/playstation-properties.blp:9
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: search-provider/platform-list.vala:30
+#: src/platforms/sega-saturn/sega-saturn-platform.vala:7
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
+#: search-provider/platform-list.vala:31
+#: src/platforms/sg-1000/sg-1000-platform.vala:7
+msgid "SG-1000"
+msgstr "SG-1000"
+
+#. translators: known as "Super Famicom" in eastern Asia.
+#. "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: search-provider/platform-list.vala:32
+#: src/platforms/super-nes/super-nes-platform.vala:11
+msgid "Super Nintendo (SNES)"
+msgstr "Super Nintendo (SNES)"
+
+#: search-provider/platform-list.vala:33
+#: src/platforms/game-boy/game-boy-model.vala:52
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
+msgid "Super Game Boy"
+msgstr "Super Game Boy"
+
+#: search-provider/platform-list.vala:34
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:7
+#: src/platforms/virtual-boy/virtual-boy-platform.vala:7
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
+
+#: search-provider/platform-list.vala:35
+#: src/platforms/wonderswan/wonderswan-platform.vala:7
+msgid "WonderSwan"
+msgstr "WonderSwan"
+
+#: search-provider/platform-list.vala:36
+#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
+msgid "WonderSwan Color"
+msgstr "WonderSwan Color"
+
+#: src/display/display-page.blp:88 src/display/display-page.blp:152
+#: src/library/library-page.blp:5
+#: src/preferences/preferences-general-page.blp:11
+msgid "Library"
+msgstr "Βιβλιοθήκη"
+
+#: src/display/display-page.blp:92 src/display/display-page.blp:156
+#: src/display/overlay-menu/overlay-menu-page.vala:9
+#: src/input/gamepad/types/gamepad-type-xbox.vala:45
+#: src/library/library-page.vala:793 src/library/library-page.vala:796
+msgid "Back"
+msgstr "Πίσω"
+
+#: src/display/display-page.blp:103 src/display/display-page.blp:167
+msgid "_Add to Library"
+msgstr "_Προσθήκη στη Βιβλιοθήκη"
+
+#: src/display/display-page.blp:113 src/display/display-page.blp:182
+#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
+msgid "Restore"
+msgstr "Επαναφορά"
+
+#: src/display/display-page.blp:133 src/display/display-page.blp:204
+#: src/display/secondary-window.blp:49 src/display/secondary-window.blp:80
+msgid "Fullscreen"
+msgstr "Πλήρης οθόνη"
+
+#: src/display/display-page.blp:297 src/display/display-page.blp:344
+msgid "_Restart"
+msgstr "Επα_νεκκίνηση"
+
+#: src/display/display-page.blp:303 src/display/display-page.blp:350
+msgid "_Snapshots"
+msgstr "_Στιγμιότυπα"
+
+#: src/display/display-page.blp:311 src/display/display-page.blp:358
+#: src/display/overlay-menu/overlay-menu.blp:80
+msgid "Show Con_trols"
+msgstr "Εμφάνιση _Χειριστηρίων"
+
+#: src/display/display-page.blp:319 src/display/display-page.blp:366
+msgid "_Screenshot"
+msgstr "_Στιγμιότυπο οθόνης"
+
+#: src/display/display-page.blp:327 src/display/display-page.blp:374
+#: src/library/library-grid-item.blp:74
+msgid "_Properties"
+msgstr "_Ιδιότητες"
+
+#: src/display/display-page.blp:335 src/display/display-page.blp:389
+#: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:95
+msgid "_Preferences"
+msgstr "_Προτιμήσεις"
+
+#: src/display/display-page.blp:382 src/library/library-page.blp:272
+msgid "_Open Game…"
+msgstr "_Άνοιγμα παιχνιδιού…"
+
+#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/standalone-window.blp:100
+msgid "_Keyboard Shortcuts"
+msgstr "_Συντομεύσεις πληκτρολογίου"
+
+#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/standalone-window.blp:105
+msgid "_Help"
+msgstr "_Βοήθεια"
+
+#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/standalone-window.blp:110
+msgid "_About Highscore"
+msgstr "_Περί Highscore"
+
+#: src/display/display-page.vala:347
+#, c-format
+msgid "Failed to save the game: %s"
+msgstr "Αποτυχία αποθήκευσης του παιχνιδιού: %s"
+
+#: src/display/display-page.vala:361
+#, c-format
+msgid "Failed to save before loading: %s"
+msgstr "Αποτυχία αποθήκευσης πριν τη φόρτωση: %s"
+
+#: src/display/display-page.vala:519
+#, c-format
+msgid "Failed to launch URI: %s"
+msgstr "Αποτυχία εκκίνησης URI: %s"
+
+#: src/display/display-page.vala:566
+msgid "Install firmware to run the game"
+msgstr "Εγκατάσταση υλικολογισμικού για την εκτέλεση του παιχνιδιού"
+
+#: src/display/display-page.vala:568
+#, c-format
+msgid "Install %s to run the game"
+msgstr "Εγκατάσταση %s για την εκτέλεση του παιχνιδιού"
+
+#: src/display/display-page.vala:576
+#, c-format
+msgid "Install the following firmware to run the game: %s"
+msgstr "Εγκαταστήστε το ακόλουθο υλικολογισμικό για την εκτέλεση του παιχνιδιού: %s"
+
+#: src/display/display-page.vala:582
+msgid "Missing Firmware"
+msgstr "Λείπει το Υλικολογισμικό"
+
+#: src/display/display-page.vala:585
+msgid "Install _Firmware"
+msgstr "Εγκατάσταση _Υλικολογισμικού"
+
+#: src/display/display-page.vala:591 src/standalone-window.vala:75
+#: src/standalone-window.vala:82
+msgid "Unable to run the game"
+msgstr "Αδυναμία εκτέλεσης του παιχνιδιού"
+
+#: src/display/display-page.vala:592
+#, c-format
+msgid "Failed to start the game: %s"
+msgstr "Αποτυχία εκκίνησης του παιχνιδιού: %s"
+
+#: src/display/display-page.vala:659
+msgid "Unable to stop core"
+msgstr "Αδυναμία διακοπής του πυρήνα"
+
+#: src/display/display-page.vala:690 src/display/display-page.vala:704
+msgid "Missing Core"
+msgstr "Λείπει ο Πυρήνας"
+
+#: src/display/display-page.vala:691
+#, c-format
+msgid "Install %s extension to run the game"
+msgstr "Εγκαταστήστε την επέκταση %s για την εκτέλεση του παιχνιδιού"
+
+#: src/display/display-page.vala:693
+msgid "Install _Extension"
+msgstr "Εγκατάσταση _Επέκτασης"
+
+#: src/display/display-page.vala:705
+#, c-format
+msgid "No %s core found"
+msgstr "Δεν βρέθηκε πυρήνας %s"
+
+#: src/display/display-page.vala:724 src/display/secondary-window.vala:180
+msgid "Game Crashed"
+msgstr "Το παιχνίδι κατέρρευσε"
+
+#: src/display/display-page.vala:786
+#, c-format
+msgid "Failed to load snapshot: %s"
+msgstr "Αποτυχία φόρτωσης στιγμιότυπου: %s"
+
+#: src/display/display-page.vala:861 src/display/secondary-window.vala:146
+#, c-format
+msgid "%s – Paused"
+msgstr "%s – Σε παύση"
+
+#: src/display/display-page.vala:863 src/display/secondary-window.vala:148
+msgid "Paused"
+msgstr "Σε παύση"
+
+#: src/display/display-page.vala:887 src/display/secondary-window.vala:160
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#. Translators: This is displayed if the user tries to log out,
+#. * shutdown, or reboot while a game is running, %s is the game's
+#. * title
+#: src/display/display-page.vala:928
+#, c-format
+msgid "Playing %s"
+msgstr "Παίζεται το %s"
+
+#: src/display/display-page.vala:1103
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#: src/display/display-page.vala:1107
+msgid "Click to View Controls"
+msgstr "Κάντε κλικ για προβολή χειριστηρίων"
+
+#: src/display/display-page.vala:1140
+#, c-format
+msgid "Failed to open screenshot: %s"
+msgstr "Αποτυχία ανοίγματος στιγμιότυπου οθόνης: %s"
+
+#: src/display/display-page.vala:1148
+msgid "Screenshot saved"
+msgstr "Το στιγμιότυπο οθόνης αποθηκεύτηκε"
+
+#: src/display/display-page.vala:1149
+msgid "Click to open"
+msgstr "Κλικ για άνοιγμα"
+
+#: src/display/display-page.vala:1195
+#, c-format
+msgid "Failed to save screenshot: %s"
+msgstr "Αποτυχία αποθήκευσης στιγμιότυπου οθόνης: %s"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:25
+#: src/display/overlay-menu/controls/controls-preview.vala:178
+#: src/display/overlay-menu/controls/controls-preview.vala:186
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:57
+#: src/preferences/input/input-device-row.vala:24
+#, c-format
+msgid "Player %u"
+msgstr "Παίκτης %u"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:118
+#: src/input/input-device-manager.vala:46
+#: src/preferences/input/input-device-row.vala:59
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:128
+#: src/display/overlay-menu/controls/controls-preview.vala:133
+#: src/input/input-device-manager.vala:48
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:42
+#: src/preferences/input/input-device-row.vala:60
+#: src/preferences/input/preferences-input-page.blp:44
+msgid "Touchscreen"
+msgstr "Οθόνη αφής"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:129
+msgid "Use on-screen controls to control the game"
+msgstr "Χρήση χειριστηρίων επί της οθόνης για τον έλεγχο του παιχνιδιού"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:143
+msgid "No Controller"
+msgstr "Χωρίς χειριστήριο"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:425
+msgid "Open Menu"
+msgstr "Άνοιγμα Μενού"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:526
+msgid "Face Buttons"
+msgstr "Κουμπιά πρόσοψης"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:554
+#: src/input/controls-config.vala:119
+msgid "C Buttons"
+msgstr "Κουμπιά C"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:677
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:686
+msgid "Pointer"
+msgstr "Δείκτης"
+
+#: src/display/overlay-menu/overlay-menu.blp:52
+msgid "_Resume"
+msgstr "_Συνέχιση"
+
+#: src/display/overlay-menu/overlay-menu.blp:57
+msgid "R_estart"
+msgstr "Επανε_κκίνηση"
+
+#: src/display/overlay-menu/overlay-menu.blp:64
+msgid "_Save"
+msgstr "Απο_θήκευση"
+
+#: src/display/overlay-menu/overlay-menu.blp:69
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "_Φόρτωση"
+
+#: src/display/overlay-menu/overlay-menu.blp:87
+#: src/welcome/welcome-finish-page.blp:11
+msgid "_Close"
+msgstr "_Κλείσιμο"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.vala:24
+msgid "Continue"
+msgstr "Συνέχεια"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.blp:22
+msgid "Controls can be viewed from menu at any time later"
+msgstr "Τα χειριστήρια μπορούν να προβληθούν από το μενού ανά πάσα στιγμή αργότερα"
+
+#: src/display/overlay-menu/overlay-menu-page-menu.vala:31
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-unknown.vala:18
+#: src/library/library-page.vala:789
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
+#: src/platforms/game-boy/game-boy-controller-set.vala:26
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:34
+#: src/platforms/nes/nes-controller-set.vala:29
+#: src/platforms/nes/nes-controller-set.vala:67
+#: src/platforms/nes/nes-controller-set.vala:104
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:37
+#: src/platforms/super-nes/super-nes-controller-set.vala:37
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:42
+#: src/preferences/preferences-backup-restore-page.vala:37
+msgid "Select"
+msgstr "Select"
+
+#: src/display/screenshot.vala:126
+msgid "Screenshots"
+msgstr "Στιγμιότυπα οθόνης"
+
+#: src/firmware/firmware-manager.vala:121
+msgid "Not a firmware"
+msgstr "Δεν είναι υλικολογισμικό"
+
+#: src/input/controls-config.vala:122
+msgid "Control Pad and L"
+msgstr "Σταυρός κατεύθυνσης και L"
+
+#: src/input/controls-config.vala:125
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
+#: src/input/gamepad/types/gamepad-type-sony.vala:54
+#: src/input/gamepad/types/gamepad-type-stadia.vala:36
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:28
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:33
+#: src/input/gamepad/types/gamepad-type-unknown.vala:28
+#: src/input/gamepad/types/gamepad-type-unknown.vala:33
+#: src/input/gamepad/types/gamepad-type-xbox.vala:76
+#: src/platforms/playstation/playstation-controller-set.vala:75
+msgid "Right Stick"
+msgstr "Δεξιός μοχλός"
+
+#: src/input/controls-config.vala:128
+#: src/input/gamepad/types/gamepad-type-sony.vala:27
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
+#: src/input/gamepad/types/gamepad-type-xbox.vala:37
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:67
+msgid "Directional Pad"
+msgstr "Σταυρός κατεύθυνσης"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:22
+msgid "8BitDo"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:27
+msgid "8BitDo M30"
+msgstr "8BitDo M30"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:31
+msgid "8BitDo Micro"
+msgstr "8BitDo Micro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:35
+msgid "8BitDo SN30 Pro"
+msgstr "8BitDo SN30 Pro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:39
+msgid "8BitDo SN30 Pro Xbox"
+msgstr "8BitDo SN30 Pro Xbox"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:43
+msgid "8BitDo Pro 2"
+msgstr "8BitDo Pro 2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:47
+msgid "8BitDo 64 Controller"
+msgstr "8BitDo 64 Controller"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:51
+msgid "8BitDo NEOGEO"
+msgstr "8BitDo NEOGEO"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:159
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:17
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:43
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:69
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:13
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:13
+msgid "Joystick"
+msgstr "Joystick"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
+#: src/input/gamepad/types/gamepad-type-unknown.vala:11
+msgid "D-Pad"
+msgstr "D-Pad"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:67
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:74
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:81
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:87
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:91
+#: src/input/gamepad/types/gamepad-type-stadia.vala:13
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:13
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:13
+#: src/input/gamepad/types/gamepad-type-xbox.vala:39
+msgid "A"
+msgstr "A"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:68
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:75
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:82
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:86
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:92
+#: src/input/gamepad/types/gamepad-type-stadia.vala:14
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:14
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:14
+#: src/input/gamepad/types/gamepad-type-xbox.vala:40
+msgid "B"
+msgstr "B"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:69
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:83
+msgid "C"
+msgstr "C"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:70
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:93
+#: src/input/gamepad/types/gamepad-type-stadia.vala:15
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:15
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:15
+#: src/input/gamepad/types/gamepad-type-xbox.vala:41
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:71
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:88
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:94
+#: src/input/gamepad/types/gamepad-type-stadia.vala:16
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:16
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:16
+#: src/input/gamepad/types/gamepad-type-xbox.vala:42
+msgid "Y"
+msgstr "Y"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:72
+msgid "Z"
+msgstr "Z"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:76
+msgid "Up C"
+msgstr "Πάνω C"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:77
+msgid "Down C"
+msgstr "Κάτω C"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:78
+msgid "Left C"
+msgstr "Αριστερό C"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:79
+msgid "Right C"
+msgstr "Δεξί C"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:84
+msgid "D"
+msgstr "D"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
+msgid "-Select"
+msgstr "-Select"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:99
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:111
+msgid "+Start"
+msgstr "+Start"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
+#: src/input/gamepad/types/gamepad-type-unknown.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:46
+#: src/platforms/game-boy/game-boy-controller-set.vala:27
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:35
+#: src/platforms/nes/nes-controller-set.vala:30
+#: src/platforms/nes/nes-controller-set.vala:68
+#: src/platforms/nes/nes-controller-set.vala:105
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:51
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:38
+#: src/platforms/super-nes/super-nes-controller-set.vala:38
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:43
+msgid "Start"
+msgstr "Start"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:48
+msgid "View"
+msgstr "View"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
+#: src/input/gamepad/types/gamepad-type-stadia.vala:19
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:49
+msgid "Menu"
+msgstr "Menu"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:115
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:124
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:21
+#: src/input/gamepad/types/gamepad-type-xbox.vala:59
+msgid "L"
+msgstr "L"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:116
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:125
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:22
+#: src/input/gamepad/types/gamepad-type-xbox.vala:60
+msgid "R"
+msgstr "R"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:118
+#: src/input/gamepad/types/gamepad-type-xbox.vala:52
+msgid "LB"
+msgstr "LB"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:119
+#: src/input/gamepad/types/gamepad-type-xbox.vala:53
+msgid "RB"
+msgstr "RB"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:121
+#: src/input/gamepad/types/gamepad-type-xbox.vala:55
+msgid "LT"
+msgstr "LT"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:122
+#: src/input/gamepad/types/gamepad-type-xbox.vala:56
+msgid "RT"
+msgstr "RT"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
+msgid "Z (Left)"
+msgstr "Z (Αριστερό)"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
+msgid "Z (Right)"
+msgstr "Z (Δεξί)"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
+#: src/input/gamepad/types/gamepad-type-sony.vala:45
+#: src/input/gamepad/types/gamepad-type-stadia.vala:24
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:24
+msgid "L2"
+msgstr "L2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:132
+#: src/input/gamepad/types/gamepad-type-sony.vala:46
+#: src/input/gamepad/types/gamepad-type-stadia.vala:25
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:25
+msgid "R2"
+msgstr "R2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:137
+#: src/input/gamepad/types/gamepad-type-xbox.vala:62
+msgid "LS"
+msgstr "LS"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:138
+#: src/input/gamepad/types/gamepad-type-xbox.vala:63
+msgid "RS"
+msgstr "RS"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:140
+#: src/input/gamepad/types/gamepad-type-sony.vala:48
+#: src/input/gamepad/types/gamepad-type-stadia.vala:27
+msgid "L3"
+msgstr "L3"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:143
+#: src/input/gamepad/types/gamepad-type-sony.vala:49
+#: src/input/gamepad/types/gamepad-type-stadia.vala:28
+msgid "R3"
+msgstr "R3"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:147
+msgid "P2"
+msgstr "P2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:148
+msgid "P1"
+msgstr "P1"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
+#: src/input/gamepad/types/gamepad-type-xbox.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:67
+msgid "Xbox"
+msgstr "Xbox"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:154
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
+#: src/input/gamepad/types/gamepad-type-unknown.vala:30
+msgid "Home"
+msgstr "Home"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:161
+#: src/input/gamepad/types/gamepad-type-sony.vala:53
+#: src/input/gamepad/types/gamepad-type-stadia.vala:35
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:32
+#: src/input/gamepad/types/gamepad-type-unknown.vala:27
+#: src/input/gamepad/types/gamepad-type-unknown.vala:32
+#: src/input/gamepad/types/gamepad-type-xbox.vala:75
+#: src/platforms/playstation/playstation-controller-set.vala:70
+msgid "Left Stick"
+msgstr "Αριστερός μοχλός"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:17
+msgid "Sony"
+msgstr "Sony"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:21
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:24
+msgid "DualSense"
+msgstr "DualSense"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:35
+#: src/input/gamepad/types/gamepad-type-sony.vala:38
+#: src/input/gamepad/types/gamepad-type-xbox.vala:71
+msgid "Share"
+msgstr "Share"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:36
+#: src/input/gamepad/types/gamepad-type-sony.vala:39
+#: src/input/gamepad/types/gamepad-type-stadia.vala:18
+msgid "Options"
+msgstr "Options"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:42
+#: src/input/gamepad/types/gamepad-type-stadia.vala:21
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:21
+msgid "L1"
+msgstr "L1"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:43
+#: src/input/gamepad/types/gamepad-type-stadia.vala:22
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:22
+msgid "R1"
+msgstr "R1"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/input/gamepad/types/gamepad-type-sony.vala:65
+msgid "cross"
+msgstr "cross"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:6
+#: src/input/gamepad/types/gamepad-type-stadia.vala:30
+msgid "Stadia"
+msgstr "Stadia"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:9
+msgid "Stadia Controller"
+msgstr "Χειριστήριο Stadia"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:11
+msgid "Direction Pad"
+msgstr "Σταυρός κατεύθυνσης"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:32
+msgid "Assistant"
+msgstr "Assistant"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:33
+msgid "Capture"
+msgstr "Capture"
+
+#. Translators: Steam button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:6
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:36
+msgid "Steam"
+msgstr "Steam"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:9
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:27
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:41
+msgid "Left Joystick"
+msgstr "Αριστερός μοχλός"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:28
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:42
+msgid "Right Joystick"
+msgstr "Δεξιός μοχλός"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:30
+msgid "L4"
+msgstr "L4"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:31
+msgid "R4"
+msgstr "R4"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:32
+msgid "L5"
+msgstr "L5"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:33
+msgid "R5"
+msgstr "R5"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
+msgid "QAM"
+msgstr "QAM"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
+msgid "Nintendo"
+msgstr "Nintendo"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:9
+msgid "Switch Pro Controller"
+msgstr "Switch Pro Controller"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
+#: src/platforms/game-boy/game-boy-controller-set.vala:12
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:14
+#: src/platforms/master-system/master-system-controller-set.vala:10
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:8
+#: src/platforms/nes/nes-controller-set.vala:15
+#: src/platforms/nes/nes-controller-set.vala:53
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:22
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:15
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:8
+#: src/platforms/super-nes/super-nes-controller-set.vala:15
+msgid "Control Pad"
+msgstr "Σταυρός κατεύθυνσης"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:18
+msgid "-"
+msgstr "-"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:19
+msgid "+"
+msgstr "+"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
+msgid "ZL"
+msgstr "ZL"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
+msgid "ZR"
+msgstr "ZR"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:6
+msgid "Generic"
+msgstr "Γενικό"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:9
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:13
+msgid "Top"
+msgstr "Πάνω"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:14
+msgid "Bottom"
+msgstr "Κάτω"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:15
+#: src/input/gamepad/types/gamepad-type-unknown.vala:24
+#: src/utils/input-direction.vala:45 src/utils/rotary-direction.vala:31
+msgid "Left"
+msgstr "Αριστερά"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:16
+#: src/input/gamepad/types/gamepad-type-unknown.vala:25
+#: src/utils/input-direction.vala:47 src/utils/rotary-direction.vala:33
+msgid "Right"
+msgstr "Δεξιά"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:21
+msgid "Left Shoulder"
+msgstr "Κουμπί αριστερού ώμου"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:22
+msgid "Right Shoulder"
+msgstr "Κουμπί δεξιού ώμου"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:23
+msgid "Xbox 360"
+msgstr "Xbox 360"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:27
+msgid "Xbox One"
+msgstr "Xbox One"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:31
+msgid "Xbox Series S|X"
+msgstr "Xbox Series S|X"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:67
+msgid "Xbox Guide"
+msgstr "Xbox Guide"
+
+#: src/input/gamepad/gamepad-map-button-popover.vala:15
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:31
+#, c-format
+msgid "Press the %s button"
+msgstr "Πατήστε το κουμπί %s"
+
+#: src/input/gamepad/gamepad-map-button-section.vala:42
+#: src/input/gamepad/gamepad-map-stick-section.vala:47
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:39
+msgid "_Unset"
+msgstr "_Κατάργηση ρύθμισης"
+
+#: src/input/gamepad/gamepad-map-dpad-popover.vala:15
+#, c-format
+msgid "Move %s"
+msgstr "Μετακίνηση %s"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Horizontal"
+msgstr "Οριζόντια"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Move the stick horizontally"
+msgstr "Μετακινήστε τον μοχλό οριζόντια"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:16
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:10
+msgid "Vertical"
+msgstr "Κάθετα"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press"
+msgstr "Πάτημα"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press the stick"
+msgstr "Πατήστε τον μοχλό"
+
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
+#, c-format
+msgid "Press the %s trigger"
+msgstr "Πατήστε τη σκανδάλη %s"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:8
+msgid "Enabled"
+msgstr "Ενεργοποιημένο"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:12
+msgid "Name"
+msgstr "Όνομα"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:18
+msgid "Type"
+msgstr "Τύπος"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:30
+msgid "Invert Navigation"
+msgstr "Αντιστροφή Πλοήγησης"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:31
+msgid "Swap select and cancel buttons"
+msgstr "Εναλλαγή κουμπιών επιλογής και ακύρωσης"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:55
+msgid "Click on the controls to remap them"
+msgstr "Κάντε κλικ στα χειριστήρια για να τα επαναχαρτογραφήσετε"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:65
+msgid "Connect the gamepad to remap controls"
+msgstr "Συνδέστε το χειριστήριο για επαναχαρτογράφηση χειριστηρίων"
+
+#: src/input/gamepad/gamepad-type-page.blp:5
+msgid "Select Gamepad Type"
+msgstr "Επιλογή Τύπου Χειριστηρίου"
+
+#: src/input/gamepad/gamepad-type-page.blp:32
+msgid "Search gamepad types"
+msgstr "Αναζήτηση τύπων χειριστηρίου"
+
+#: src/input/gamepad/gamepad-type-page.blp:75
+msgid "No Types Found"
+msgstr "Δεν Βρέθηκαν Τύποι"
+
+#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:230
+msgid "Try a different search"
+msgstr "Δοκιμάστε μια διαφορετική αναζήτηση"
+
+#: src/input/input-device-manager.vala:44
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/input/input-device-row.vala:58
+msgid "None"
+msgstr "Κανένα"
+
+#: src/input/input-device-manager.vala:58
+#, c-format
+msgid "Auto (%s)"
+msgstr "Αυτόματο (%s)"
+
+#: src/input/keyboard/keyboard-utils.vala:10
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/input/keyboard/keyboard-utils.vala:14
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/input/keyboard/keyboard-utils.vala:18
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/input/keyboard/keyboard-utils.vala:22
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:33
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "L"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "R"
+
+#: src/input/keyboard/keyboard-utils.vala:72
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/input/keyboard/keyboard-utils.vala:74
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Page Down"
+
+#: src/library/game-loader.vala:142
+#, c-format
+msgid "disc %d"
+msgstr "δίσκος %d"
+
+#: src/library/game-loader.vala:149
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Λείπουν τα ακόλουθα μέσα: %s"
+
+#: src/library/game-loader.vala:157
+msgid "Unsupported format"
+msgstr "Μη υποστηριζόμενη μορφή"
+
+#: src/library/library.vala:769
+#, c-format
+msgid "Failed to move '%s' to trash: %s"
+msgstr "Αποτυχία μετακίνησης του '%s' στα απορρίμματα: %s"
+
+#: src/library/library.vala:784
+#, c-format
+msgid "Failed to unstar '%s': %s"
+msgstr "Αποτυχία αφαίρεσης αστεριού από το '%s': %s"
+
+#: src/library/library-grid-item.blp:42
+msgid "_Open in New Window"
+msgstr "Άν_οιγμα σε Νέο Παράθυρο"
+
+#: src/library/library-grid-item.blp:49
+msgid "_Star"
+msgstr "_Αστέρι"
+
+#: src/library/library-grid-item.blp:55
+msgid "_Unstar"
+msgstr "Α_φαίρεση αστεριού"
+
+#: src/library/library-grid-item.blp:61
+msgid "_Remove from Recent"
+msgstr "Α_φαίρεση από τα Πρόσφατα"
+
+#: src/library/library-grid-item.blp:67
+msgid "_Move to Trash"
+msgstr "_Μετακίνηση στα Απορρίμματα"
+
+#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:60
+msgid "Scanning…"
+msgstr "Σάρωση…"
+
+#: src/library/library-page.blp:65 src/library/library-page.vala:991
+#: src/properties/properties-main-page.vala:54
+#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
+#: src/widgets/progress-dialog.blp:23
+msgid "_Cancel"
+msgstr "_Ακύρωση"
+
+#: src/library/library-page.blp:145
+msgid "Show Sidebar"
+msgstr "Εμφάνιση Πλευρικής Στήλης"
+
+#: src/library/library-page.blp:162
+msgid "Search"
+msgstr "Αναζήτηση"
+
+#: src/library/library-page.blp:176
+msgid "Search games"
+msgstr "Αναζήτηση παιχνιδιών"
+
+#: src/library/library-page.blp:206
+msgid "Open Library Folder"
+msgstr "Άνοιγμα Φακέλου Βιβλιοθήκης"
+
+#: src/library/library-page.blp:229 src/library/library-page.vala:625
+#: src/library/library-page.vala:655
+msgid "No Games Found"
+msgstr "Δεν Βρέθηκαν Παιχνίδια"
+
+#: src/library/library-page.blp:279
+msgid "_Rescan Library"
+msgstr "Επανα_σάρωση Βιβλιοθήκης"
+
+#: src/library/library-page.vala:29 src/library/library-page.vala:623
+#: src/application.vala:202
+msgid "All Games"
+msgstr "Όλα τα Παιχνίδια"
+
+#: src/library/library-page.vala:33 src/library/library-page.vala:633
+msgid "Recently Played"
+msgstr "Πρόσφατα Παιγμένα"
+
+#: src/library/library-page.vala:37 src/library/library-page.vala:643
+msgid "Starred"
+msgstr "Με Αστέρι"
+
+#: src/library/library-page.vala:87
+msgid "Firmware Missing"
+msgstr "Λείπει το Υλικολογισμικό"
+
+#: src/library/library-page.vala:492
+#: src/preferences/preferences-backup-restore-page.vala:291
+#, c-format
+msgid "Failed to show in Files: %s"
+msgstr "Αποτυχία εμφάνισης στα Αρχεία: %s"
+
+#: src/library/library-page.vala:502 src/welcome/welcome-library-page.vala:97
+#, c-format
+msgid "Found %u game"
+msgid_plural "Found %u games"
+msgstr[0] "Βρέθηκε %u παιχνίδι"
+msgstr[1] "Βρέθηκαν %u παιχνίδια"
+
+#: src/library/library-page.vala:551 src/welcome/welcome-library-page.vala:89
+msgid "Cancelling…"
+msgstr "Ακύρωση…"
+
+#: src/library/library-page.vala:605
+#, c-format
+msgid "Game file extensions: %s"
+msgstr "Επεκτάσεις αρχείων παιχνιδιών: %s"
+
+#: src/library/library-page.vala:626 src/library/library-page.vala:656
+msgid "Add some games to your library"
+msgstr "Προσθέστε μερικά παιχνίδια στη βιβλιοθήκη σας"
+
+#: src/library/library-page.vala:635
+msgid "No Recent Games"
+msgstr "Δεν υπάρχουν Πρόσφατα Παιχνίδια"
+
+#: src/library/library-page.vala:636
+msgid "Games will appear here if you play them"
+msgstr "Τα παιχνίδια θα εμφανιστούν εδώ αν τα παίξετε"
+
+#: src/library/library-page.vala:645
+msgid "No Starred Games"
+msgstr "Δεν υπάρχουν Παιχνίδια με Αστέρι"
+
+#: src/library/library-page.vala:646
+msgid "Starred games will appear here"
+msgstr "Τα παιχνίδια με αστέρι θα εμφανιστούν εδώ"
+
+#: src/library/library-page.vala:795
+msgid "Run"
+msgstr "Εκτέλεση"
+
+#: src/library/library-page.vala:879
+#, c-format
+msgid "‘%s’ removed from recent"
+msgstr "Το ‘%s’ αφαιρέθηκε από τα πρόσφατα"
+
+#: src/library/library-page.vala:882
+#, c-format
+msgid "‘%s’ moved to trash"
+msgstr "Το ‘%s’ μετακινήθηκε στα απορρίμματα"
+
+#: src/library/library-page.vala:885
+#, c-format
+msgid "‘%s’ unstarred"
+msgstr "Αφαιρέθηκε το αστέρι από το ‘%s’"
+
+#: src/library/library-page.vala:893
+msgid "_Undo"
+msgstr "Α_ναίρεση"
+
+#: src/library/library-page.vala:904
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgstr[0] "<span font_features='tnum=1'>%d</span> παιχνίδι αφαιρέθηκε από τα πρόσφατα"
+msgstr[1] "<span font_features='tnum=1'>%d</span> παιχνίδια αφαιρέθηκαν από τα πρόσφατα"
+
+#: src/library/library-page.vala:911
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgstr[0] "<span font_features='tnum=1'>%d</span> παιχνίδι μετακινήθηκε στα απορρίμματα"
+msgstr[1] "<span font_features='tnum=1'>%d</span> παιχνίδια μετακινήθηκαν στα απορρίμματα"
+
+#: src/library/library-page.vala:918
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game unstarred"
+msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
+msgstr[0] "Αφαιρέθηκε το αστέρι από <span font_features='tnum=1'>%d</span> παιχνίδι"
+msgstr[1] "Αφαιρέθηκε το αστέρι από <span font_features='tnum=1'>%d</span> παιχνίδια"
+
+#: src/library/library-page.vala:972
+#, c-format
+msgid "Failed to move to trash: %s"
+msgstr "Αποτυχία μετακίνησης στα απορρίμματα: %s"
+
+#: src/library/library-page.vala:987
+#, c-format
+msgid "Delete ‘%s’?"
+msgstr "Διαγραφή ‘%s’;"
+
+#: src/library/library-page.vala:988
+msgid "This game cannot be moved to trash. Permanently delete it instead?"
+msgstr "Αυτό το παιχνίδι δεν μπορεί να μετακινηθεί στα απορρίμματα. Να διαγραφεί μόνιμα;"
+
+#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:75
+msgid "_Delete"
+msgstr "_Διαγραφή"
+
+#. There are two paddles for each slot, so there are twice as many players
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:12
+msgid "Joystick Controller"
+msgstr "Χειριστήριο Joystick"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:25
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:98
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:117
+#: src/platforms/nes/nes-controller-set.vala:98
+msgid "Button"
+msgstr "Κουμπί"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:36
+msgid "Sega Genesis Controller"
+msgstr "Χειριστήριο Sega Genesis"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:51
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:77
+#: src/platforms/game-gear/game-gear-controller-set.vala:20
+#: src/platforms/master-system/master-system-controller-set.vala:23
+msgid "Button 1"
+msgstr "Κουμπί 1"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:52
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:78
+#: src/platforms/game-gear/game-gear-controller-set.vala:21
+#: src/platforms/master-system/master-system-controller-set.vala:24
+msgid "Button 2"
+msgstr "Κουμπί 2"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:62
+msgid "Three-Button Joystick"
+msgstr "Joystick Τριών Κουμπιών"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:79
+msgid "Button 3"
+msgstr "Κουμπί 3"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:89
+msgid "Paddle Controller"
+msgstr "Χειριστήριο Paddle"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:94
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:113
+msgid "Knob"
+msgstr "Περιστροφικό κουμπί"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:108
+msgid "Driving Controller"
+msgstr "Χειριστήριο Οδήγησης"
+
+#. global
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:125
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:49
+#: src/platforms/master-system/master-system-controller-set.vala:70
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:31
+msgid "Built-in"
+msgstr "Ενσωματωμένο"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:128
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
+msgid "TV Type"
+msgstr "Τύπος Τηλεόρασης"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:132
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:52
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
+msgid "Left Difficulty"
+msgstr "Δυσκολία Αριστερά"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:136
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:55
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:56
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
+msgid "Right Difficulty"
+msgstr "Δυσκολία Δεξιά"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:140
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
+msgid "Game Select"
+msgstr "Επιλογή Παιχνιδιού"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:144
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
+msgid "Game Reset"
+msgstr "Επαναφορά Παιχνιδιού"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:12
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:12
+msgid "Switches"
+msgstr "Διακόπτες"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
+#: src/preferences/video/tv-settings-page.blp:92
+msgid "Color"
+msgstr "Χρώμα"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:32
+msgid "Black & White"
+msgstr "Ασπρόμαυρο"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:42
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:58
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:32
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:48
+msgid "Advanced"
+msgstr "Προχωρημένο"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:48
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:64
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:26
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:42
+msgid "Beginner"
+msgstr "Αρχάριος"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:8
+msgid "Pro-Line Joystick"
+msgstr "Joystick Pro-Line"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:21
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:21
+msgid "Left Button"
+msgstr "Αριστερό Κουμπί"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:22
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:22
+msgid "Right Button"
+msgstr "Δεξί Κουμπί"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:32
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:37
+msgid "Light Gun"
+msgstr "Πιστόλι Φωτός"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:60
+#: src/platforms/master-system/master-system-controller-set.vala:73
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:34
+msgid "Pause Button"
+msgstr "Κουμπί Παύσης"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:64
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:28
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:64
+#: src/platforms/playstation/playstation-controller-set.vala:43
+#: src/platforms/playstation/playstation-controller-set.vala:100
+msgid "Select Button"
+msgstr "Κουμπί Select"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:68
+msgid "Reset Button"
+msgstr "Κουμπί Reset"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:56
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:24
+msgid "Pause"
+msgstr "Παύση"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
+#: src/widgets/reset-switch-row.vala:12
+msgid "Reset"
+msgstr "Επαναφορά"
+
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
+msgid "Lynx boot ROM"
+msgstr "ROM εκκίνησης Lynx"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:10
+msgid "Joypad"
+msgstr "Χειριστήριο Joypad"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:16
+#: src/platforms/game-boy/game-boy-controller-set.vala:20
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:22
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:19
+#: src/platforms/nes/nes-controller-set.vala:23
+#: src/platforms/nes/nes-controller-set.vala:61
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:30
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:23
+#: src/platforms/super-nes/super-nes-controller-set.vala:23
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:30
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:69
+msgid "A Button"
+msgstr "Κουμπί A"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:17
+#: src/platforms/game-boy/game-boy-controller-set.vala:21
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:23
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:20
+#: src/platforms/nes/nes-controller-set.vala:24
+#: src/platforms/nes/nes-controller-set.vala:62
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:31
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:24
+#: src/platforms/super-nes/super-nes-controller-set.vala:24
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:31
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:70
+msgid "B Button"
+msgstr "Κουμπί B"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:22
+msgid "Option 1"
+msgstr "Επιλογή 1"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:23
+msgid "Option 2"
+msgstr "Επιλογή 2"
+
+#: src/platforms/fds/fds-firmware-list.vala:11
+msgid "Famicom Disk System BIOS"
+msgstr "BIOS Famicom Disk System"
+
+#: src/platforms/fds/fds-runner-delegate.vala:15
+#: src/platforms/fds/fds-runner-delegate.vala:35
+#, c-format
+msgid "Side %c"
+msgstr "Πλευρά %c"
+
+#: src/platforms/fds/fds-runner-delegate.vala:17
+#: src/platforms/fds/fds-runner-delegate.vala:37
+msgid "Switch Disk Side"
+msgstr "Αλλαγή Πλευράς Δίσκου"
+
+#: src/platforms/game-boy/game-boy-model.vala:46
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
+msgid "Game Boy Pocket"
+msgstr "Game Boy Pocket"
+
+#: src/platforms/game-boy/game-boy-model.vala:54
+msgid "Super Game Boy 2"
+msgstr "Super Game Boy 2"
+
+#: src/platforms/game-boy/game-boy-properties.blp:9
+msgid "Model"
+msgstr "Μοντέλο"
+
+#: src/platforms/game-boy/game-boy-properties.blp:29
+#: src/platforms/master-system/master-system-properties.blp:15
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
+msgid "Requires restart"
+msgstr "Απαιτεί επανεκκίνηση"
+
+#. Translators: the %s will be either "Super Game Boy ROM"
+#. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
+#: src/platforms/game-boy/game-boy-properties.vala:124
+#, c-format
+msgid "Requires %s"
+msgstr "Απαιτεί %s"
+
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
+msgid "Game Boy Light"
+msgstr "Game Boy Light"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:31
+#: src/platforms/super-nes/super-nes-controller-set.vala:31
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:36
+msgid "L Button"
+msgstr "Κουμπί L"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:32
+#: src/platforms/super-nes/super-nes-controller-set.vala:32
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:37
+msgid "R Button"
+msgstr "Κουμπί R"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
+msgid "GBA SP 101"
+msgstr "GBA SP 101"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
+msgid "Original"
+msgstr "Αρχικό"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
+msgid "Dark"
+msgstr "Σκοτεινό"
+
+#: src/platforms/game-gear/game-gear-controller-set.vala:12
+#: src/platforms/master-system/master-system-controller-set.vala:15
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:13
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:47
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:16
+msgid "Directional Button"
+msgstr "Κουμπί Κατεύθυνσης"
+
+#: src/platforms/game-gear/game-gear-controller-set.vala:26
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:28
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
+#: src/platforms/playstation/playstation-controller-set.vala:44
+#: src/platforms/playstation/playstation-controller-set.vala:101
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:44
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:98
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:36
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:75
+msgid "Start Button"
+msgstr "Κουμπί Start"
+
+#: src/platforms/master-system/master-system-controller-set.vala:34
+#: src/platforms/master-system/master-system-controller-set.vala:39
+msgid "Light Phaser"
+msgstr "Light Phaser"
+
+#: src/platforms/master-system/master-system-controller-set.vala:53
+msgid "Paddle Control"
+msgstr "Χειριστήριο Paddle"
+
+#: src/platforms/master-system/master-system-controller-set.vala:58
+#: src/platforms/nes/nes-controller-set.vala:94
+msgid "Paddle"
+msgstr "Paddle"
+
+#: src/platforms/master-system/master-system-controller-set.vala:62
+msgid "Fire Button"
+msgstr "Κουμπί Πυρός"
+
+#: src/platforms/master-system/master-system-properties.blp:9
+msgid "FM Audio"
+msgstr "Ήχος FM"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:11
+msgid "Sega CD BIOS (US)"
+msgstr "BIOS Sega CD (ΗΠΑ)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:90
+msgid "Mega-CD BIOS (Japan)"
+msgstr "BIOS Mega-CD (Ιαπωνία)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:176
+msgid "Mega-CD BIOS (Europe)"
+msgstr "BIOS Mega-CD (Ευρώπη)"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:21
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:55
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:24
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:75
+msgid "Button A"
+msgstr "Κουμπί A"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:22
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:56
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:25
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
+msgid "Button B"
+msgstr "Κουμπί B"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:23
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:57
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:26
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:77
+msgid "Button C"
+msgstr "Κουμπί C"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:38
+msgid "Control Pad (6-Button)"
+msgstr "Σταυρός κατεύθυνσης (6 κουμπιών)"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:82
+msgid "Button X"
+msgstr "Κουμπί X"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:63
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:83
+msgid "Button Y"
+msgstr "Κουμπί Y"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:64
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:33
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:84
+msgid "Button Z"
+msgstr "Κουμπί Z"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:69
+msgid "Mode Button"
+msgstr "Κουμπί Mode"
+
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
+msgid "Option Button"
+msgstr "Κουμπί Option"
+
+#: src/platforms/nes/nes-controller-set.vala:10
+msgid "NES Controller"
+msgstr "Χειριστήριο NES"
+
+#: src/platforms/nes/nes-controller-set.vala:34
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:63
+msgid "Toggle Mic"
+msgstr "Εναλλαγή Μικροφώνου"
+
+#: src/platforms/nes/nes-controller-set.vala:46
+msgid "NES Zapper"
+msgstr "NES Zapper"
+
+#: src/platforms/nes/nes-controller-set.vala:72
+msgid "Zapper"
+msgstr "Zapper"
+
+#: src/platforms/nes/nes-controller-set.vala:89
+msgid "Arkanoid Controller"
+msgstr "Χειριστήριο Arkanoid"
+
+#. translators: "NES" is known as "Famicom" in eastern Asia. This string
+#. must be *exactly* "nes" or "famicom" depending on which name you use
+#. elsewhere. This string selects an icon and only those two values are
+#. allowed.
+#: src/platforms/nes/nes-platform.vala:15
+msgid "nes"
+msgstr "nes"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:9
+msgid "Nintendo 64 Controller"
+msgstr "Χειριστήριο Nintendo 64"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:18
+msgid "Control Stick"
+msgstr "Μοχλός Ελέγχου"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
+msgid "C (↑) Button"
+msgstr "Κουμπί C (↑)"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
+msgid "C (↓) Button"
+msgstr "Κουμπί C (↓)"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:38
+msgid "C (←) Button"
+msgstr "Κουμπί C (←)"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:39
+msgid "C (→) Button"
+msgstr "Κουμπί C (→)"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46
+msgid "Z Button"
+msgstr "Κουμπί Z"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Απόδοση"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+msgid "Accuracy"
+msgstr "Ακρίβεια"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "Controller Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:6
+msgid "Emulation Mode"
+msgstr "Λειτουργία Εξομοίωσης"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:28
+msgid "Accurate mode is unavailable on this device"
+msgstr "Η λειτουργία ακρίβειας δεν είναι διαθέσιμη σε αυτήν τη συσκευή"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.blp:8
+msgid "Accessories"
+msgstr "Αξεσουάρ"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:145
+msgid "The game is slowing down, consider switching to performance mode"
+msgstr "Το παιχνίδι καθυστερεί, σκεφτείτε να μεταβείτε σε λειτουργία απόδοσης"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:25
+#: src/platforms/super-nes/super-nes-controller-set.vala:25
+msgid "X Button"
+msgstr "Κουμπί X"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:26
+#: src/platforms/super-nes/super-nes-controller-set.vala:26
+msgid "Y Button"
+msgstr "Κουμπί Y"
+
+#. global
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:56
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:85
+msgid "Shortcuts"
+msgstr "Συντομεύσεις"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:59
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
+msgid "Swap Screens"
+msgstr "Εναλλαγή Οθονών"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:8
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:6
+msgid "Screen Layout"
+msgstr "Διάταξη Οθόνης"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:22
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:16
+msgid "Book"
+msgstr "Βιβλίο"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:28
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:34
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:40
+msgid "Side by Side"
+msgstr "Πλάι-Πλάι"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:34
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:28
+msgid "Single Screen"
+msgstr "Μονή Οθόνη"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:40
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:34
+msgid "Separate Windows"
+msgstr "Ξεχωριστά Παράθυρα"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:54
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:42
+msgid "Flip"
+msgstr "Αναστροφή"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:60
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:54
+msgid "Change Screen"
+msgstr "Αλλαγή Οθόνης"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+msgid "Bottom Screen"
+msgstr "Κάτω Οθόνη"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+msgid "Top Screen"
+msgstr "Πάνω Οθόνη"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
+msgid "DS Lite"
+msgstr "DS Lite"
+
+#. 2 button controller
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:9
+msgid "Turbo Pad"
+msgstr "Turbo Pad"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:14
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:46
+msgid "Direction Key"
+msgstr "Πλήκτρο Κατεύθυνσης"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:22
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:54
+msgid "Button I"
+msgstr "Κουμπί I"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:23
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:55
+msgid "Button II"
+msgstr "Κουμπί II"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:29
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:65
+msgid "Run Button"
+msgstr "Κουμπί Run"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:39
+msgid "Arcade Pad 6"
+msgstr "Arcade Pad 6"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:56
+msgid "Button III"
+msgstr "Κουμπί III"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:57
+msgid "Button IV"
+msgstr "Κουμπί IV"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:58
+msgid "Button V"
+msgstr "Κουμπί V"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:59
+msgid "Button VI"
+msgstr "Κουμπί VI"
+
+#: src/platforms/pc-engine/pc-engine-properties.blp:9
+msgid "Use 6 Button Controller"
+msgstr "Χρήση Χειριστηρίου 6 Κουμπιών"
+
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
+msgid "System Card 3.0 ROM"
+msgstr "System Card 3.0 ROM"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:34
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+msgid "Automatic"
+msgstr "Αυτόματο"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:36
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+msgid "Digital"
+msgstr "Ψηφιακό"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:38
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+msgid "Analog"
+msgstr "Αναλογικό"
+
+#: src/platforms/playstation/playstation-controller-set.vala:8
+msgid "PlayStation Controller"
+msgstr "Χειριστήριο PlayStation"
+
+#: src/platforms/playstation/playstation-controller-set.vala:15
+#: src/platforms/playstation/playstation-controller-set.vala:62
+msgid "Directional Buttons"
+msgstr "Κουμπιά Κατεύθυνσης"
+
+#. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:24
+#: src/platforms/playstation/playstation-controller-set.vala:81
+msgid "@PS_TRIANGLE@ Button"
+msgstr "Κουμπί @PS_TRIANGLE@"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:26
+#: src/platforms/playstation/playstation-controller-set.vala:83
+msgid "@PS_SQUARE@ Button"
+msgstr "Κουμπί @PS_SQUARE@"
+
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:28
+#: src/platforms/playstation/playstation-controller-set.vala:85
+msgid "@PS_CIRCLE@ Button"
+msgstr "Κουμπί @PS_CIRCLE@"
+
+#. Translators: @PS_X@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:30
+#: src/platforms/playstation/playstation-controller-set.vala:87
+msgid "@PS_X@ Button"
+msgstr "Κουμπί @PS_X@"
+
+#: src/platforms/playstation/playstation-controller-set.vala:35
+#: src/platforms/playstation/playstation-controller-set.vala:92
+msgid "L1 Button"
+msgstr "Κουμπί L1"
+
+#: src/platforms/playstation/playstation-controller-set.vala:36
+#: src/platforms/playstation/playstation-controller-set.vala:93
+msgid "L2 Button"
+msgstr "Κουμπί L2"
+
+#: src/platforms/playstation/playstation-controller-set.vala:37
+#: src/platforms/playstation/playstation-controller-set.vala:94
+msgid "R1 Button"
+msgstr "Κουμπί R1"
+
+#: src/platforms/playstation/playstation-controller-set.vala:38
+#: src/platforms/playstation/playstation-controller-set.vala:95
+msgid "R2 Button"
+msgstr "Κουμπί R2"
+
+#: src/platforms/playstation/playstation-controller-set.vala:52
+msgid "DualShock"
+msgstr "DualShock"
+
+#: src/platforms/playstation/playstation-controller-set.vala:71
+msgid "L3 Button"
+msgstr "Κουμπί L3"
+
+#: src/platforms/playstation/playstation-controller-set.vala:76
+msgid "R3 Button"
+msgstr "Κουμπί R3"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:11
+msgid "PlayStation BIOS (Japan)"
+msgstr "BIOS PlayStation (Ιαπωνία)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:69
+msgid "PlayStation BIOS (North America)"
+msgstr "BIOS PlayStation (Βόρεια Αμερική)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:113
+msgid "PlayStation BIOS (Europe)"
+msgstr "BIOS PlayStation (Ευρώπη)"
+
+#: src/platforms/playstation/playstation-properties.blp:12
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:12
+msgid "Analog Mode"
+msgstr "Αναλογική Λειτουργία"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:82
+#: src/platforms/playstation/playstation-runner-delegate.vala:103
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:113
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:134
+#, c-format
+msgid "Disc %u"
+msgstr "Δίσκος %u"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:84
+#: src/platforms/playstation/playstation-runner-delegate.vala:105
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:115
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:136
+msgid "Switch Disc"
+msgstr "Αλλαγή Δίσκου"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:38
+msgid "Button L"
+msgstr "Κουμπί L"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:39
+msgid "Button R"
+msgstr "Κουμπί R"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:52
+msgid "3D Control Pad"
+msgstr "Σταυρός κατεύθυνσης 3D"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:63
+msgid "3D Directional Pad"
+msgstr "Σταυρός κατεύθυνσης 3D"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:88
+msgid "Left Trigger"
+msgstr "Αριστερή Σκανδάλη"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:92
+msgid "Right Trigger"
+msgstr "Δεξιά Σκανδάλη"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:11
+msgid "Sega Saturn BIOS (Japan)"
+msgstr "BIOS Sega Saturn (Ιαπωνία)"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:39
+msgid "Sega Saturn BIOS (US, Europe)"
+msgstr "BIOS Sega Saturn (ΗΠΑ, Ευρώπη)"
+
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:8
+msgid "SG-1000 Joystick"
+msgstr "Joystick SG-1000"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
+msgid "Super Game Boy ROM"
+msgstr "Super Game Boy ROM"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:46
+msgid "Super Game Boy 2 ROM"
+msgstr "Super Game Boy 2 ROM"
+
+#: src/platforms/super-nes/super-nes-controller-set.vala:8
+msgid "Super NES Controller"
+msgstr "Χειριστήριο Super NES"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:14
+msgid "Left Control Pad"
+msgstr "Αριστερός Σταυρός Κατεύθυνσης"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:22
+msgid "Right Control Pad"
+msgstr "Δεξιός Σταυρός Κατεύθυνσης"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:6
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:8
+msgid "Stereoscopic Mode"
+msgstr "Στερεοσκοπική Λειτουργία"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:10
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:16
+msgid "Left Only"
+msgstr "Μόνο Αριστερά"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:16
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:22
+msgid "Right Only"
+msgstr "Μόνο Δεξιά"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:28
+msgid "Red & Blue"
+msgstr "Κόκκινο & Μπλε"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:28
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:34
+msgid "Red & Cyan"
+msgstr "Κόκκινο & Κυανό"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:42
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:48
+msgid "Gray Colors"
+msgstr "Γκρι Χρώματα"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:8
+msgid "WonderSwan (Landscape)"
+msgstr "WonderSwan (Οριζόντια)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:14
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:53
+msgid "X1 Button"
+msgstr "Κουμπί X1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:15
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:54
+msgid "X2 Button"
+msgstr "Κουμπί X2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:16
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:55
+msgid "X3 Button"
+msgstr "Κουμπί X3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:17
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:56
+msgid "X4 Button"
+msgstr "Κουμπί X4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:61
+msgid "Y1 Button"
+msgstr "Κουμπί Y1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:62
+msgid "Y2 Button"
+msgstr "Κουμπί Y2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:63
+msgid "Y3 Button"
+msgstr "Κουμπί Y3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:25
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:64
+msgid "Y4 Button"
+msgstr "Κουμπί Y4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:46
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (Κάθετα)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:88
+msgid "Rotate Screen"
+msgstr "Περιστροφή Οθόνης"
+
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
+msgid "Rotate to Landscape"
+msgstr "Περιστροφή σε Οριζόντια"
+
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
+msgid "Rotate to Portrait"
+msgstr "Περιστροφή σε Κάθετη"
+
+#: src/preferences/input/input-device-row.vala:57
+msgid "Auto"
+msgstr "Αυτόματο"
+
+#: src/preferences/input/preferences-input-page.blp:7
+#: src/preferences/preferences-dialog.blp:60
+msgid "Input"
+msgstr "Είσοδος"
+
+#: src/preferences/input/preferences-input-page.blp:16
+msgid "Input Devices"
+msgstr "Συσκευές Εισόδου"
+
+#: src/preferences/input/preferences-input-page.blp:20
+#: src/preferences/input/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Χειριστήρια"
+
+#: src/preferences/input/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "Χωρίς Χειριστήρια"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "Χειριστήριο Επί της Οθόνης"
+
+#: src/preferences/input/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "Απτική Ανάδραση"
+
+#: src/preferences/input/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Συνδέθηκε"
+
+#: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
+msgid "_Reset"
+msgstr "_Επαναφορά"
+
+#: src/preferences/input/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "_Διαγραφή"
+
+#: src/preferences/performance/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
+msgstr "Αλλάξτε αυτές τις προτιμήσεις αν τα παιχνίδια καθυστερούν"
+
+#: src/preferences/video/preferences-video-page.blp:11
+#: src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:77
+#: src/properties/properties-preferences-page.vala:80
+msgid "Video"
+msgstr "Βίντεο"
+
+#: src/preferences/video/preferences-video-page.blp:20
+msgid "Console"
+msgstr "Κονσόλα"
+
+#: src/preferences/video/preferences-video-page.blp:23
+#: src/preferences/video/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "Φίλτρο"
+
+#: src/preferences/video/preferences-video-page.blp:41
+#: src/preferences/video/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#: src/preferences/video/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr "Αποσυμπλοκή"
+
+#: src/preferences/video/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr "Περικοπή Υπερσάρωσης"
+
+#: src/preferences/video/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr "Φορητή"
+
+#: src/preferences/video/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr "Διόρθωση Χρώματος"
+
+#: src/preferences/video/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "Προσβασιμότητα"
+
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "_Ανάμειξη Καρέ"
+
+#: src/preferences/video/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Προσομοίωση ειδώλου οθόνης για μείωση τρεμοπαίγματος"
+
+#: src/preferences/video/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "Ρυθμίσεις Τηλεόρασης"
+
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Επαναφορά στις Προεπιλογές"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
+msgid "Use Defaults"
+msgstr "Χρήση Προεπιλογών"
+
+#: src/preferences/video/tv-settings-page.blp:38
+msgid "Signal"
+msgstr "Σήμα"
+
+#: src/preferences/video/tv-settings-page.blp:52
+msgid "Brightness"
+msgstr "Φωτεινότητα"
+
+#: src/preferences/video/tv-settings-page.blp:65
+msgid "Contrast"
+msgstr "Αντίθεση"
+
+#: src/preferences/video/tv-settings-page.blp:78
+msgid "Sharpness"
+msgstr "Οξύτητα"
+
+#: src/preferences/video/tv-settings-page.blp:106
+msgid "Tint"
+msgstr "Απόχρωση"
+
+#: src/preferences/video/tv-settings-page.blp:107
+msgid "Only applies to NTSC games"
+msgstr "Ισχύει μόνο για παιχνίδια NTSC"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "Ρυθμίσεις Φίλτρου"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+msgid "%s Settings"
+msgstr "Ρυθμίσεις %s"
+
+#: src/preferences/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Στιγμιότυπα"
+
+#: src/preferences/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+"Τα αντίγραφα ασφαλείας στιγμιότυπων επιτρέπουν τη συνέχιση αποθηκευμένων "
+"παιχνιδιών στο Highscore σε άλλη συσκευή"
+
+#: src/preferences/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Δημιουργία Αντιγράφου Ασφαλείας Στιγμιότυπων"
+
+#: src/preferences/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Επαναφορά Αντιγράφου Ασφαλείας Στιγμιότυπων"
+
+#: src/preferences/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:68
+msgid "Firmware"
+msgstr "Υλικολογισμικό"
+
+#: src/preferences/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Κάντε το υλικολογισμικό που εγκαταστήσατε εδώ διαθέσιμο στο Highscore σε "
+"άλλη συσκευή"
+
+#: src/preferences/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Δημιουργία Αντιγράφου Ασφαλείας Υλικολογισμικού"
+
+#: src/preferences/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Επαναφορά Αντιγράφου Ασφαλείας Υλικολογισμικού"
+
+#: src/preferences/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Αποθήκευση Αντιγράφου Ασφαλείας"
+
+#: src/preferences/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Επιλογή Αντιγράφου Ασφαλείας"
+
+#: src/preferences/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Δεν υπάρχουν στιγμιότυπα για δημιουργία αντιγράφου ασφαλείας"
+
+#: src/preferences/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Στιγμιότυπα Highscore"
+
+#: src/preferences/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Δημιουργία Αντιγράφου Ασφαλείας Στιγμιότυπων"
+
+#: src/preferences/preferences-backup-restore-page.vala:98
+#: src/preferences/preferences-backup-restore-page.vala:320
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Η δημιουργία αντιγράφου ασφαλείας απέτυχε: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Αντικατάσταση Υπαρχόντων Στιγμιότυπων;"
+
+#: src/preferences/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"Η επαναφορά ενός αντιγράφου ασφαλείας θα διαγράψει όλα τα υπάρχοντα "
+"στιγμιότυπα και δεν μπορεί να αναιρεθεί. Συνέχεια;"
+
+#: src/preferences/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "_Διατήρηση Υπαρχόντων Στιγμιότυπων"
+
+#: src/preferences/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "_Αντικατάσταση Στιγμιότυπων"
+
+#: src/preferences/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Επαναφορά Αντιγράφου Ασφαλείας Στιγμιότυπων"
+
+#: src/preferences/preferences-backup-restore-page.vala:234
+#: src/preferences/preferences-backup-restore-page.vala:383
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Η επαναφορά απέτυχε: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:248
+msgid "No firmware to back up"
+msgstr "Δεν υπάρχει υλικολογισμικό για δημιουργία αντιγράφου ασφαλείας"
+
+#: src/preferences/preferences-backup-restore-page.vala:253
+msgid "Highscore Firmware"
+msgstr "Υλικολογισμικό Highscore"
+
+#: src/preferences/preferences-backup-restore-page.vala:263
+msgid "Creating Firmware Backup"
+msgstr "Δημιουργία Αντιγράφου Ασφαλείας Υλικολογισμικού"
+
+#: src/preferences/preferences-backup-restore-page.vala:297
+msgid "Backup Created"
+msgstr "Το Αντίγραφο Ασφαλείας Δημιουργήθηκε"
+
+#: src/preferences/preferences-backup-restore-page.vala:298
+msgid "Show in Files"
+msgstr "Εμφάνιση στα Αρχεία"
+
+#: src/preferences/preferences-backup-restore-page.vala:337
+msgid "Extracting Firmware Backup"
+msgstr "Εξαγωγή Αντιγράφου Ασφαλείας Υλικολογισμικού"
+
+#: src/preferences/preferences-dialog.blp:44
+msgid "General"
+msgstr "Γενικά"
+
+#: src/preferences/preferences-dialog.blp:76
+msgid "Backup & Restore"
+msgstr "Αντίγραφα Ασφαλείας & Επαναφορά"
+
+#: src/preferences/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Αποθέστε Υλικολογισμικό για Εγκατάσταση"
+
+#: src/preferences/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "_Εγκατάσταση Υλικολογισμικού"
+
+#: src/preferences/preferences-firmware-page.vala:29
+msgid "Installed"
+msgstr "Εγκατεστημένο"
+
+#: src/preferences/preferences-firmware-page.vala:33
+msgid "Missing"
+msgstr "Λείπει"
+
+#: src/preferences/preferences-firmware-page.vala:101
+msgid "Select Firmware"
+msgstr "Επιλογή Υλικολογισμικού"
+
+#: src/preferences/preferences-firmware-page.vala:124
+msgid "Replaced existing firmware"
+msgstr "Αντικαταστάθηκε το υπάρχον υλικολογισμικό"
+
+#: src/preferences/preferences-firmware-page.vala:127
+#, c-format
+msgid "Error installing: %s"
+msgstr "Σφάλμα εγκατάστασης: %s"
+
+#: src/preferences/preferences-general-page.blp:14
+msgid "Library Folder"
+msgstr "Φάκελος Βιβλιοθήκης"
+
+#: src/preferences/preferences-general-page.blp:15
+msgid "Browse…"
+msgstr "Περιήγηση…"
+
+#: src/preferences/preferences-general-page.blp:31
+msgid "Show Empty Platforms"
+msgstr "Εμφάνιση Κενών Πλατφορμών"
+
+#: src/preferences/preferences-general-page.blp:36
+msgid "Always Use Dark Style"
+msgstr "Χρήση Σκοτεινού Θέματος Πάντα"
+
+#: src/preferences/preferences-general-page.blp:42
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Παιχνίδι"
+
+#: src/preferences/preferences-general-page.blp:45
+msgid "Pause When Inactive"
+msgstr "Παύση όταν είναι Ανενεργό"
+
+#: src/preferences/preferences-general-page.blp:50
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Φόρτωση Κατάστασης κατά την Εκκίνηση"
+
+#: src/preferences/preferences-general-page.blp:55
+msgid "Automatic Saving"
+msgstr "Αυτόματη Αποθήκευση"
+
+#: src/preferences/preferences-general-page.blp:56
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Λήψη στιγμιότυπου κάθε 5 λεπτά κατά την εκτέλεση του παιχνιδιού"
+
+#: src/preferences/preferences-general-page.vala:42
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Επιλογή Φακέλου Βιβλιοθήκης"
+
+#: src/preferences/preferences-general-page.vala:54
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Αποτυχία επιλογής φακέλου βιβλιοθήκης: %s"
+
+#: src/properties/properties-dialog.blp:5
+#: src/properties/properties-main-page.blp:5
+msgid "Properties"
+msgstr "Ιδιότητες"
+
+#: src/properties/properties-main-page.blp:48
+msgid "Remove Custom Cover"
+msgstr "Αφαίρεση Προσαρμοσμένου Εξωφύλλου"
+
+#: src/properties/properties-main-page.blp:69
+msgid "Set Custom Cover…"
+msgstr "Ορισμός Προσαρμοσμένου Εξωφύλλου…"
+
+#: src/properties/properties-main-page.blp:101
+msgid "Edit Title…"
+msgstr "Επεξεργασία Τίτλου…"
+
+#: src/properties/properties-main-page.blp:126
+msgid "_Controls"
+msgstr "_Χειριστήρια"
+
+#: src/properties/properties-main-page.vala:50
+msgid "Edit Title"
+msgstr "Επεξεργασία Τίτλου"
+
+#: src/properties/properties-main-page.vala:51
+msgid "Enter a new title for this game"
+msgstr "Εισάγετε νέο τίτλο για αυτό το παιχνίδι"
+
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
+#: src/snapshot/snapshot-row.vala:40
+msgid "_Rename"
+msgstr "_Μετονομασία"
+
+#: src/properties/properties-main-page.vala:65
+#: src/snapshot/snapshot-row.vala:49
+msgid "Enter Name"
+msgstr "Εισάγετε Όνομα"
+
+#: src/properties/properties-main-page.vala:71
+msgid "Reset title"
+msgstr "Επαναφορά τίτλου"
+
+#: src/properties/properties-main-page.vala:110
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "Αποτυχία μετονομασίας παιχνιδιού: %s"
+
+#: src/properties/properties-main-page.vala:121
+msgid "Select Cover"
+msgstr "Επιλογή Εξωφύλλου"
+
+#: src/properties/properties-main-page.vala:126
+msgid "Image Files"
+msgstr "Αρχεία Εικόνας"
+
+#: src/properties/properties-main-page.vala:153
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "Αποτυχία ορισμού προσαρμοσμένου εξωφύλλου: %s"
+
+#: src/properties/properties-main-page.vala:166
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "Αποτυχία αφαίρεσης προσαρμοσμένου εξωφύλλου: %s"
+
+#: src/properties/properties-preferences-page.blp:45
+msgid "Console Video"
+msgstr "Βίντεο Κονσόλας"
+
+#: src/properties/properties-preferences-page.blp:104
+msgid "Handheld Video"
+msgstr "Βίντεο Φορητής"
+
+#: src/properties/properties-preferences-page.vala:49
+#, c-format
+msgid "Override preferences for %s"
+msgstr "Παράκαμψη προτιμήσεων για %s"
+
+#: src/properties/properties-preferences-page.vala:100
+msgid "Color Correction Mode"
+msgstr "Λειτουργία Διόρθωσης Χρώματος"
+
+#: src/properties/properties-preferences-page.vala:123
+#: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
+msgid "Use Default"
+msgstr "Χρήση Προεπιλογής"
+
+#: src/snapshot/snapshot-list.blp:15
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: src/snapshot/snapshot-list.blp:30
+msgid "No Snapshots"
+msgstr "Χωρίς Στιγμιότυπα"
+
+#: src/snapshot/snapshot-list.blp:31
+msgid "Save a snapshot to start"
+msgstr "Αποθηκεύστε ένα στιγμιότυπο για να ξεκινήσετε"
+
+#: src/snapshot/snapshot-list.blp:35
+msgid "_New Snapshot"
+msgstr "_Νέο Στιγμιότυπο"
+
+#: src/snapshot/snapshot-manager.vala:236 src/snapshot/snapshot-row.vala:94
+msgid "Autosave"
+msgstr "Αυτόματη Αποθήκευση"
+
+#: src/snapshot/snapshot-manager.vala:254
+#: src/snapshot/snapshot-manager.vala:286
+#, c-format
+msgid "New Snapshot %s"
+msgstr "Νέο Στιγμιότυπο %s"
+
+#: src/snapshot/snapshot-row.blp:54
+msgid "More"
+msgstr "Περισσότερα"
+
+#: src/snapshot/snapshot-row.vala:33
+msgid "Enter a name for this snapshot"
+msgstr "Εισάγετε όνομα για αυτό το στιγμιότυπο"
+
+#: src/snapshot/snapshot-row.vala:35
+#, c-format
+msgid "Enter new name for %s"
+msgstr "Εισάγετε νέο όνομα για %s"
+
+#: src/snapshot/snapshot-row.vala:37
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: src/snapshot/snapshot-row.vala:111
+msgid "This snapshot was created with a different core"
+msgstr "Αυτό το στιγμιότυπο δημιουργήθηκε με διαφορετικό πυρήνα"
+
+#: src/snapshot/snapshot-row.vala:114
+msgid "This snapshot was created with an older core version"
+msgstr "Αυτό το στιγμιότυπο δημιουργήθηκε με παλαιότερη έκδοση πυρήνα"
+
+#: src/snapshot/snapshot-row.vala:117
+msgid "This snapshot was created with different firmware"
+msgstr "Αυτό το στιγμιότυπο δημιουργήθηκε με διαφορετικό υλικολογισμικό"
+
+#: src/snapshot/snapshot-row.vala:120
+msgid "This snapshot was created with firmware that is missing"
+msgstr "Αυτό το στιγμιότυπο δημιουργήθηκε με υλικολογισμικό που λείπει"
+
+#: src/snapshot/snapshot-row.vala:125
+msgid "Different core"
+msgstr "Διαφορετικός πυρήνας"
+
+#: src/snapshot/snapshot-row.vala:127
+msgid "Older core version"
+msgstr "Παλαιότερη έκδοση πυρήνα"
+
+#: src/snapshot/snapshot-row.vala:129
+msgid "Different firmware"
+msgstr "Διαφορετικό υλικολογισμικό"
+
+#: src/snapshot/snapshot-row.vala:131
+msgid "Missing firmware"
+msgstr "Υλικολογισμικό που λείπει"
+
+#: src/snapshot/snapshot-row.vala:135
+msgid "This snapshot is incompatible:"
+msgstr "Αυτό το στιγμιότυπο δεν είναι συμβατό:"
+
+#. Translators: Time in locale format
+#: src/snapshot/snapshot-row.vala:164
+#, no-c-format
+msgid "%X"
+msgstr "%X"
+
+#. Translators: this is the word Yesterday followed by
+#. * a time in locale format. i.e. "Yesterday 23:04:35"
+#: src/snapshot/snapshot-row.vala:170
+#, no-c-format
+msgid "Yesterday %X"
+msgstr "Χθες %X"
+
+#. Translators: this is the abbreviated name of the week day followed by
+#. * a time in locale format. i.e. "Monday 23:04:35"
+#: src/snapshot/snapshot-row.vala:176
+#, no-c-format
+msgid "%a %X"
+msgstr "%a %X"
+
+#. Translators: this is the day of the month followed
+#. * by the abbreviated month name followed by a time in
+#. * locale format i.e. "3 Feb 23:04:35"
+#: src/snapshot/snapshot-row.vala:183
+#, no-c-format
+msgid "%-e %b %X"
+msgstr "%-e %b %X"
+
+#. Translators: this is the day number followed
+#. * by the abbreviated month name followed by the year followed
+#. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
+#: src/snapshot/snapshot-row.vala:190
+#, no-c-format
+msgid "%-e %b %Y %X"
+msgstr "%-e %b %Y %X"
+
+#: src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "Πάνω"
+
+#: src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "Κάτω"
+
+#: src/utils/input-direction.vala:56
+msgid "↑"
+msgstr "↑"
+
+#: src/utils/input-direction.vala:58
+msgid "↓"
+msgstr "↓"
+
+#: src/utils/input-direction.vala:60
+msgid "←"
+msgstr "←"
+
+#: src/utils/input-direction.vala:62
+msgid "→"
+msgstr "→"
+
+#: src/utils/rotary-direction.vala:42
+msgid "↺"
+msgstr "↺"
+
+#: src/utils/rotary-direction.vala:44
+msgid "↻"
+msgstr "↻"
+
+#: src/video-filter/deinterlacing-mode.vala:38
+msgid "Bob"
+msgstr "Bob"
+
+#: src/video-filter/deinterlacing-mode.vala:40
+msgid "Weave"
+msgstr "Weave"
+
+#: src/video-filter/deinterlacing-mode.vala:42
+msgid "Blend"
+msgstr "Blend"
+
+#: src/video-filter/tv-signal.vala:38
+msgid "Composite"
+msgstr "Σύνθετο"
+
+#: src/video-filter/tv-signal.vala:40
+msgid "S-Video"
+msgstr "S-Video"
+
+#: src/video-filter/tv-signal.vala:42
+msgid "RGB"
+msgstr "RGB"
+
+#: src/video-filter/video-filter-model.vala:40
+msgid "Anti-Aliased"
+msgstr "Εξομαλυσμένο"
+
+#: src/video-filter/video-filter-model.vala:41
+msgid "Sharp"
+msgstr "Οξύ"
+
+#: src/video-filter/video-filter-model.vala:42
+msgid "Blurry"
+msgstr "Θολό"
+
+#: src/video-filter/video-filter-model.vala:43
+msgid "Smooth"
+msgstr "Απαλό"
+
+#: src/video-filter/video-filter-model.vala:46
+msgid "LCD"
+msgstr "LCD"
+
+#: src/video-filter/video-filter-model.vala:49
+msgid "TV"
+msgstr "Τηλεόραση"
+
+#: src/video-filter/video-filter-model.vala:50
+msgid "TV (CRT)"
+msgstr "Τηλεόραση (CRT)"
+
+#: src/welcome/welcome-dialog.blp:21
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+#: src/welcome/welcome-finish-page.blp:7
+msgid "All Done"
+msgstr "Όλα Έτοιμα"
+
+#: src/welcome/welcome-gamepads-page.blp:12
+msgid "Connect your gamepads"
+msgstr "Συνδέστε τα χειριστήριά σας"
+
+#: src/welcome/welcome-gamepads-page.blp:34
+msgid "_Skip"
+msgstr "_Παράλειψη"
+
+#: src/welcome/welcome-gamepads-page.blp:46
+#: src/welcome/welcome-library-page.blp:109
+#: src/welcome/welcome-start-page.blp:9
+msgid "_Continue"
+msgstr "_Συνέχεια"
+
+#: src/welcome/welcome-library-page.blp:13
+msgid "Set Library Folder"
+msgstr "Ορισμός Φακέλου Βιβλιοθήκης"
+
+#: src/welcome/welcome-library-page.blp:14
+msgid "Select a library folder to continue"
+msgstr "Επιλέξτε ένα φάκελο βιβλιοθήκης για συνέχεια"
+
+#: src/welcome/welcome-library-page.blp:22
+msgid "_Select"
+msgstr "_Επιλογή"
+
+#: src/welcome/welcome-library-page.blp:43
+msgid "Supported _Platforms…"
+msgstr "Υποστηριζόμενες _Πλατφόρμες…"
+
+#: src/welcome/welcome-library-page.blp:101
+msgid "Library Scanned"
+msgstr "Η Βιβλιοθήκη Σαρώθηκε"
+
+#: src/welcome/welcome-library-page.blp:120
+msgid "_Change Folder"
+msgstr "_Αλλαγή Φακέλου"
+
+#: src/welcome/welcome-library-page.vala:74
+#, c-format
+msgid "Found %u games"
+msgstr "Βρέθηκαν %u παιχνίδια"
+
+#: src/welcome/welcome-start-page.blp:6
+msgid "Welcome to Highscore"
+msgstr "Καλώς ήλθατε στο Highscore"
+
+#: src/widgets/icon-label.vala:57
+msgid "Triangle"
+msgstr "Τρίγωνο"
+
+#: src/widgets/icon-label.vala:60
+msgid "Square"
+msgstr "Τετράγωνο"
+
+#: src/widgets/icon-label.vala:63
+msgid "Circle"
+msgstr "Κύκλος"
+
+#: src/widgets/progress-dialog.vala:43
+msgid "%.01lf%% complete"
+msgstr "%.01lf%% ολοκληρώθηκε"
+
+#: src/application.vala:30
+msgid "Launch the game with specified uid"
+msgstr "Εκκίνηση του παιχνιδιού με καθορισμένο uid"
+
+#: src/application.vala:31
+msgid "Show games with the given filter"
+msgstr "Εμφάνιση παιχνιδιών με το δοσμένο φίλτρο"
+
+#: src/application.vala:32
+msgid "Show the current version of Highscore"
+msgstr "Εμφάνιση της τρέχουσας έκδοσης του Highscore"
+
+#: src/application.vala:33
+msgid "[FILE…]"
+msgstr "[ΑΡΧΕΙΟ…]"
+
+#: src/application.vala:189 src/application.vala:279
+#, c-format
+msgid "Failed to open file: %s"
+msgstr "Αποτυχία ανοίγματος αρχείου: %s"
+
+#: src/application.vala:221
+msgid "Open Game"
+msgstr "Άνοιγμα Παιχνιδιού"
+
+#: src/application.vala:325
+msgid "_Add Files"
+msgstr "_Προσθήκη Αρχείων"
+
+#: src/application.vala:411
+msgid "Alice Mikhaylenko"
+msgstr "Alice Mikhaylenko"
+
+#: src/application.vala:412
+msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
+msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
+
+#: src/application.vala:419
+msgid "translator-credits"
+msgstr ""
+"Ελληνική μεταφραστική ομάδα GNOME\n"
+" Ευστάθιος Ιωσηφίδης <iosifidis@opensuse.org>\n"
+"\n"
+"Για περισσότερες πληροφορίες, επισκεφθείτε τη σελίδα\n"
+"https://gr.gnome.org/"
+
+#: src/application.vala:424
+msgid "_Chat"
+msgstr "_Συνομιλία"
+
+#: src/application.vala:448
+#, c-format
+msgid "%s Shader"
+msgstr "Σκίαση %s"
+
+#: src/application.vala:463
+#, c-format
+msgid "By %s"
+msgstr "Από %s"
+
+#: src/application.vala:469
+msgid "LCD Color Correction Shaders"
+msgstr "Σκιάσεις Διόρθωσης Χρώματος LCD"
+
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Γενικά"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Άνοιγμα Μενού"
+
+#: src/shortcuts-dialog.blp:16
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Άνοιγμα Παιχνιδιού"
+
+#: src/shortcuts-dialog.blp:23
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Εμφάνιση Προτιμήσεων"
+
+#: src/shortcuts-dialog.blp:28
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Εμφάνιση Συντομεύσεων"
+
+#: src/shortcuts-dialog.blp:33
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Εμφάνιση Βοήθειας"
+
+#: src/shortcuts-dialog.blp:40
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Κλείσιμο Τρέχοντος Παραθύρου"
+
+#: src/shortcuts-dialog.blp:45
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Έξοδος από την Εφαρμογή"
+
+#: src/standalone-window.blp:88
+msgid "_Open Game"
+msgstr "_Άνοιγμα Παιχνιδιού"
+
+#: src/standalone-window.vala:150
+#, c-format
+msgid "Failed to add game: %s"
+msgstr "Αποτυχία προσθήκης παιχνιδιού: %s"
+
+#: src/standalone-window.vala:157
+msgid "Game Added"
+msgstr "Προστέθηκε Παιχνίδι"
