@@ -5,24 +5,24 @@
 #
 # Ertan Kurt <ertank@gmail.com>, 2016.
 # Serdar Sağlam <teknomobil@yandex.com>, 2019.
-# Sabri Ünal <yakushabb@gmail.com>, 2019-2020, 2024, 2025.
-# Emin Tufan Çetin <etcetin@gmail.com>, 2018-2025.
 # Muhammet Kara <muhammetk@gmail.com>, 2025.
+# Sabri Ünal <yakushabb@gmail.com>, 2019-2020, 2024, 2025.
+# Emin Tufan Çetin <etcetin@gmail.com>, 2018-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2025-12-21 12:41+0000\n"
-"PO-Revision-Date: 2025-12-22 03:28+0300\n"
-"Last-Translator: Muhammet Kara <muhammetk@gmail.com>\n"
+"POT-Creation-Date: 2026-01-01 02:43+0000\n"
+"PO-Revision-Date: 2026-01-19 08:00+0300\n"
+"Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Gtranslator 49.0\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -76,7 +76,7 @@ msgstr "Famicom Disk Sistemi"
 #: src/platforms/game-boy/game-boy-controller-set.vala:7
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:15
+#: src/platforms/game-boy/game-boy-platform.vala:14
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -90,6 +90,7 @@ msgstr "Game Boy Color"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
@@ -205,7 +206,7 @@ msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:33
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:12
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -956,7 +957,7 @@ msgstr "Switch Pro Denetçi"
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:14
-#: src/platforms/master-system/master-system-controller-set.vala:8
+#: src/platforms/master-system/master-system-controller-set.vala:10
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:8
 #: src/platforms/nes/nes-controller-set.vala:15
 #: src/platforms/nes/nes-controller-set.vala:53
@@ -1394,14 +1395,14 @@ msgstr "Sega Genesis Denetçisi"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:51
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:77
 #: src/platforms/game-gear/game-gear-controller-set.vala:20
-#: src/platforms/master-system/master-system-controller-set.vala:21
+#: src/platforms/master-system/master-system-controller-set.vala:23
 msgid "Button 1"
 msgstr "1. Düğme"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:52
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:78
 #: src/platforms/game-gear/game-gear-controller-set.vala:21
-#: src/platforms/master-system/master-system-controller-set.vala:22
+#: src/platforms/master-system/master-system-controller-set.vala:24
 msgid "Button 2"
 msgstr "2. Düğme"
 
@@ -1415,7 +1416,7 @@ msgstr "3. Düğme"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:89
 msgid "Paddle Controller"
-msgstr "Pedal Denetçisi"
+msgstr "Tokaç Denetçisi"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:94
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:113
@@ -1429,7 +1430,7 @@ msgstr "Sürüş Denetçisi"
 #. global
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:125
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:49
-#: src/platforms/master-system/master-system-controller-set.vala:49
+#: src/platforms/master-system/master-system-controller-set.vala:70
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:31
 msgid "Built-in"
 msgstr "Yerleşik"
@@ -1469,7 +1470,7 @@ msgid "Switches"
 msgstr "Geçişler"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:79
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Color"
 msgstr "Renk"
 
@@ -1512,7 +1513,7 @@ msgid "Light Gun"
 msgstr "Hafif Silah"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:60
-#: src/platforms/master-system/master-system-controller-set.vala:52
+#: src/platforms/master-system/master-system-controller-set.vala:73
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:34
 msgid "Pause Button"
 msgstr "Duraklat Düğmesi"
@@ -1660,7 +1661,7 @@ msgid "Dark"
 msgstr "Koyu"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
-#: src/platforms/master-system/master-system-controller-set.vala:13
+#: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:47
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:16
@@ -1679,10 +1680,23 @@ msgstr "Yön Düğmesi"
 msgid "Start Button"
 msgstr "Başlat Düğmesi"
 
-#: src/platforms/master-system/master-system-controller-set.vala:32
-#: src/platforms/master-system/master-system-controller-set.vala:37
+#: src/platforms/master-system/master-system-controller-set.vala:34
+#: src/platforms/master-system/master-system-controller-set.vala:39
 msgid "Light Phaser"
 msgstr "Işık Fazörü"
+
+#: src/platforms/master-system/master-system-controller-set.vala:53
+msgid "Paddle Control"
+msgstr "Tokaç Denetimi"
+
+#: src/platforms/master-system/master-system-controller-set.vala:58
+#: src/platforms/nes/nes-controller-set.vala:94
+msgid "Paddle"
+msgstr "Tokaç"
+
+#: src/platforms/master-system/master-system-controller-set.vala:62
+msgid "Fire Button"
+msgstr "Ateş Düğmesi"
 
 #: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
@@ -1773,10 +1787,6 @@ msgstr "Zapper"
 #: src/platforms/nes/nes-controller-set.vala:89
 msgid "Arkanoid Controller"
 msgstr "Arkanoid Denetçisi"
-
-#: src/platforms/nes/nes-controller-set.vala:94
-msgid "Paddle"
-msgstr "Kürek"
 
 #. translators: "NES" is known as "Famicom" in eastern Asia. This string
 #. must be *exactly* "nes" or "famicom" depending on which name you use
@@ -2275,6 +2285,8 @@ msgid "Connected"
 msgstr "Bağlı"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "_Sıfırla"
 
@@ -2350,33 +2362,48 @@ msgstr "Titremeyi azaltmak için ekran gölgelemesine öykün"
 msgid "TV Settings"
 msgstr "TV Ayarları"
 
-#: src/preferences/video/tv-settings-page.blp:16
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Öntanımlılara Sıfırla"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
 msgstr "Öntanımlıları Kullan"
 
-#: src/preferences/video/tv-settings-page.blp:25
+#: src/preferences/video/tv-settings-page.blp:38
 msgid "Signal"
 msgstr "Sinyal"
 
-#: src/preferences/video/tv-settings-page.blp:39
+#: src/preferences/video/tv-settings-page.blp:52
 msgid "Brightness"
 msgstr "Parlaklık"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:65
 msgid "Contrast"
 msgstr "Karşıtlık"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:78
 msgid "Sharpness"
 msgstr "Keskinlik"
 
-#: src/preferences/video/tv-settings-page.blp:93
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Tint"
 msgstr "Ton"
 
-#: src/preferences/video/tv-settings-page.blp:94
+#: src/preferences/video/tv-settings-page.blp:107
 msgid "Only applies to NTSC games"
 msgstr "Yalnızca NTSC oyunları için geçerlidir"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "Süzgeç Ayarları"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+msgid "%s Settings"
+msgstr "%s Ayarları"
 
 #: src/preferences/preferences-backup-restore-page.blp:11
 #: src/snapshot/snapshot-list.blp:20
@@ -2664,13 +2691,13 @@ msgstr "Taşınabilir Video"
 msgid "Override preferences for %s"
 msgstr "%s için tercihleri geçersiz kıl"
 
-#: src/properties/properties-preferences-page.vala:92
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "Renk Düzeltme Kipi"
 
-#: src/properties/properties-preferences-page.vala:117
-#: src/properties/properties-preferences-page.vala:165
+#: src/properties/properties-preferences-page.vala:123
 #: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
 msgid "Use Default"
 msgstr "Öntanımlıyı Kullan"
 
@@ -3058,32 +3085,3 @@ msgstr "Oyun eklenemedi: %s"
 #: src/standalone-window.vala:157
 msgid "Game Added"
 msgstr "Oyun Eklendi"
-
-#~ msgid "Controllers"
-#~ msgstr "Denetçiler"
-
-#~ msgid "Up C Button"
-#~ msgstr "Yukarı C Düğmesi"
-
-#~ msgid "Down C Button"
-#~ msgstr "Aşağı C Düğmesi"
-
-#~ msgid "Left C Button"
-#~ msgstr "Sol C Düğmesi"
-
-#~ msgid "Right C Button"
-#~ msgstr "Sağ C Düğmesi"
-
-#~ msgid "Unavailable when using RGB"
-#~ msgstr "RGB kullanılırken kullanılamaz"
-
-#~ msgctxt "keyboard label"
-#~ msgid "Meta"
-#~ msgstr "Meta"
-
-#~ msgctxt "keyboard label"
-#~ msgid "Hyper"
-#~ msgstr "Hyper"
-
-#~ msgid "Sega Saturn BIOS (International)"
-#~ msgstr "Sega Saturn BIOS (Uluslararası)"
