@@ -7,8 +7,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-games/issues\n"
-"POT-Creation-Date: 2020-12-29 12:43+0000\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2021-03-22 07:29+0000\n"
 "PO-Revision-Date: 2020-12-30 16:42-0300\n"
 "Last-Translator: Enrico Nicoletto <liverig@gmail.com>\n"
 "Language-Team: Brazilian Portuguese <gnome-pt_br-list@gnome.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "X-Project-Style: gnome\n"
 
 #: data/org.gnome.Games.appdata.xml.in.in:7
-#: data/org.gnome.Games.desktop.in.in:3 src/ui/application.vala:49
+#: data/org.gnome.Games.desktop.in.in:2 src/ui/application.vala:49
 #: src/ui/collection-view.ui:82 src/ui/collection-view.ui:452
 msgid "Games"
 msgstr "Jogos"
@@ -73,20 +73,20 @@ msgstr "Rodar seus jogos"
 msgid "Resume your game to where you left it"
 msgstr "Continuar seu jogo de onde você parou"
 
-#: data/org.gnome.Games.appdata.xml.in.in:368
+#: data/org.gnome.Games.appdata.xml.in.in:262
 msgid "The GNOME Project"
 msgstr "O Projeto GNOME"
 
-#: data/org.gnome.Games.desktop.in.in:4
+#: data/org.gnome.Games.desktop.in.in:3
 msgid "Video game player"
 msgstr "Executor de vídeo game"
 
-#: data/org.gnome.Games.desktop.in.in:5
+#: data/org.gnome.Games.desktop.in.in:4
 msgid "View and play your video games collection"
 msgstr "Veja e rode sua coleção de jogos eletrônicos"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Games.desktop.in.in:7
+#: data/org.gnome.Games.desktop.in.in:6
 msgid "game;videogame;video game;player;"
 msgstr "jogo;jogos;game;videogame;video game;player;executor;vídeo game;"
 
@@ -107,9 +107,8 @@ msgid ""
 "Filter for the game video output. Allowed values are: “smooth” (blurry "
 "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
 msgstr ""
-"Filtro para a saída de vídeo do jogo. Valores permitidos são: "
-"“smooth” (pixels embaçados), “sharp” (pixels em blocos), “crt” (emulação de "
-"CRT)."
+"Filtro para a saída de vídeo do jogo. Valores permitidos são: “smooth” "
+"(pixels embaçados), “sharp” (pixels em blocos), “crt” (emulação de CRT)."
 
 #: data/org.gnome.Games.gschema.xml:20
 msgid "Window maximized"
@@ -426,6 +425,14 @@ msgctxt "Confirm controller configuration factory reset"
 msgid "_Reset"
 msgstr "_Redefinir"
 
+#: src/preferences/preferences-subpage-keyboard.ui:22
+msgid "Testing Keyboard"
+msgstr "Testando teclado"
+
+#: src/preferences/preferences-subpage-keyboard.ui:97
+msgid "Configuring Keyboard"
+msgstr "Configurando teclado"
+
 #: src/preferences/preferences-window.ui:5
 #: src/preferences/preferences-window.ui:21
 msgid "Preferences"
@@ -447,17 +454,17 @@ msgstr "Plataformas"
 msgid "Import & Export"
 msgstr "Importar & exportar"
 
-#: src/retro/retro-runner.vala:124
+#: src/retro/retro-runner.vala:125
 #, c-format
 msgid "The system “%s” isn’t supported yet, but full support is planned."
 msgstr ""
 "Não há suporte ao sistema “%s” ainda, mas suporte complete está nos planos."
 
-#: src/retro/retro-runner.vala:126
+#: src/retro/retro-runner.vala:127
 msgid "The system isn’t supported yet, but full support is planned."
 msgstr "Não há suporte ao sistema ainda, mas suporte completo está nos planos."
 
-#: src/retro/retro-runner.vala:485
+#: src/retro/retro-runner.vala:503
 msgid "Unknown platform"
 msgstr "Plataforma desconhecida"
 
@@ -823,11 +830,11 @@ msgstr "Restaurar"
 msgid "_Load"
 msgstr "_Carregar"
 
-#: src/ui/display-view.ui:240
+#: src/ui/display-view.ui:244
 msgid "_Restart"
 msgstr "_Reiniciar"
 
-#: src/ui/display-view.ui:246
+#: src/ui/display-view.ui:250
 msgid "_Snapshots"
 msgstr "_Snapshots"
 
@@ -835,40 +842,40 @@ msgstr "_Snapshots"
 msgid "Oops! The game crashed unexpectedly"
 msgstr "Ops! O jogo foi encerrado inesperadamente"
 
-#: src/ui/display-view.vala:427
+#: src/ui/display-view.vala:429
 msgid "Oops! Unable to run the game"
 msgstr "Ops! Não foi possível jogar o jogo"
 
-#: src/ui/display-view.vala:447 src/ui/display-view.vala:497
+#: src/ui/display-view.vala:449 src/ui/display-view.vala:499
 msgid "Resume last game?"
 msgstr "Continuar último jogo?"
 
-#: src/ui/display-view.vala:450 src/ui/display-view.vala:711
+#: src/ui/display-view.vala:452 src/ui/display-view.vala:713
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: src/ui/display-view.vala:451
+#: src/ui/display-view.vala:453
 msgid "Resume"
 msgstr "Continuar"
 
-#: src/ui/display-view.vala:500
+#: src/ui/display-view.vala:502
 msgctxt "Resuming a game failed dialog"
 msgid "Reset"
 msgstr "Reiniciar"
 
-#: src/ui/display-view.vala:579
+#: src/ui/display-view.vala:581
 msgid "Are you sure you want to quit?"
 msgstr "Você tem certeza de que deseja sair?"
 
-#: src/ui/display-view.vala:582 src/ui/display-view.vala:709
+#: src/ui/display-view.vala:584 src/ui/display-view.vala:711
 msgid "All unsaved progress will be lost."
 msgstr "Todo o progresso não salvo será perdido."
 
-#: src/ui/display-view.vala:584
+#: src/ui/display-view.vala:586
 msgid "Quit"
 msgstr "Sair"
 
-#: src/ui/display-view.vala:706
+#: src/ui/display-view.vala:708
 msgid "Are you sure you want to restart?"
 msgstr "Você tem certeza de que deseja reiniciar?"
 
@@ -1371,12 +1378,6 @@ msgstr "Erro de escrita “%s”: %s (%d)"
 
 #~ msgid "No runner found"
 #~ msgstr "Nenhum runner encontrado"
-
-#~ msgid "Testing Keyboard"
-#~ msgstr "Testando teclado"
-
-#~ msgid "Configuring Keyboard"
-#~ msgstr "Configurando teclado"
 
 #~ msgid "“%s” doesn’t have a track for index %u."
 #~ msgstr "“%s” não possui uma trilha para o índice %u."
