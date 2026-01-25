@@ -62,6 +62,7 @@ sudo meson install -C build
 
 ```sh
 git clone https://gitlab.gnome.org/alicem/libhighscore.git
+cd libhighscore
 meson setup build --prefix=/usr
 meson compile -C build
 sudo meson install -C build
