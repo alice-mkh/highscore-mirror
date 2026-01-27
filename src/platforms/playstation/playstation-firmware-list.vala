@@ -150,5 +150,15 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (eu_firmware);
+
+        // Region-free BIOS
+        foreach (var firmware in list_firmware ()) {
+            // SCPH-7000W "10 million model" BIOS v4.1 (Japan)
+            firmware.add_version (
+                "v4.1w",
+                "b84be139db3ee6cbd075630aa20a6553",
+                "e52f5e93992f65a9c9df18e2eb0907f291fa1bb9ceb3336a7c271cc0ab06aaabd19f18d52d38bedfb6c029a37fe228682efa5560ccccd19f0c1e2a42091aa466"
+            );
+        }
     }
 }
