@@ -200,6 +200,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public DeinterlacingMode deinterlacing { get; set; }
     public bool color_correction { get; set; }
     public bool interframe_blending { get; set; }
+    public bool lcd_blur { get; set; }
     public TVSignal tv_signal { get; set; }
     public double tv_brightness { get; set; }
     public double tv_contrast { get; set; }
@@ -232,6 +233,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("tv-sharpness", this, "tv-sharpness", SYNC_CREATE);
         settings.bind_property ("tv-saturation", this, "tv-saturation", SYNC_CREATE);
         settings.bind_property ("tv-tint", this, "tv-tint", SYNC_CREATE);
+        settings.bind_property ("lcd-blur", this, "lcd-blur", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter_name);
         notify["handheld-video-filter-name"].connect (update_filter_name);
@@ -243,6 +245,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["tv-saturation"].connect (update_tv_filter);
         notify["tv-sharpness"].connect (update_tv_filter);
         notify["tv-tint"].connect (update_tv_filter);
+        notify["lcd-blur"].connect (update_lcd_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             queue_render ();
@@ -333,6 +336,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 tv_signal, tv_brightness, tv_contrast,
                 tv_saturation, tv_sharpness, tv_tint
             );
+        } else if (VideoFilterUtils.is_lcd_filter (effective)) {
+            values = VideoFilterUtils.create_lcd_settings (lcd_blur);
         } else {
             values = settings.get_filter_settings_values (effective);
         }
@@ -388,6 +393,16 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         update_history ();
 
         queue_render ();
+    }
+
+    private void update_lcd_filter () {
+        var effective = get_effective_filter ();
+
+        if (effective == null || !VideoFilterUtils.is_lcd_filter (effective))
+            return;
+
+        filter_settings_changed = true;
+        update_filter ();
     }
 
     private void update_tv_filter () {

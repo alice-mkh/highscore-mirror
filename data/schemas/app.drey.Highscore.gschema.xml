@@ -70,6 +70,9 @@
     <key name="tv-tint" type="d">
       <default>0.0</default>
     </key>
+    <key name="lcd-blur" type="b">
+      <default>true</default>
+    </key>
 
     <!-- Input -->
     <key name="touch-controls" type="b">

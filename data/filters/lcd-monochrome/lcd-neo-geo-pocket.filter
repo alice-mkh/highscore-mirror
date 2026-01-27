@@ -20,6 +20,12 @@ Uniform BackgroundColor=vec3(0.16470588235294117, 0.16470588235294117, 0.1490196
 Uniform ForegroundColor=vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)
 Uniform OutputGamma=1.0
 
+[Setting Blur]
+Name=Blur
+Description=Blur frames to simulate LCD response time
+Type=bool
+Default=true
+
 [Pass 1]
 Width=100%
 Height=100%

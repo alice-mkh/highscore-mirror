@@ -25,6 +25,9 @@ namespace Highscore.VideoFilterUtils {
         if (effective == null)
             return false;
 
+        if (is_lcd_filter (filter))
+            effective = "lcd-dummy";
+
         var desc = VideoFilterRegister.get_instance ().get_filter (effective);
         if (desc == null)
             return false;
@@ -39,6 +42,23 @@ namespace Highscore.VideoFilterUtils {
     public bool is_crt_filter (string name) {
         // TODO make this more generic
         return name == "tv-crt" || name == "crt-cyclon";
+    }
+
+    public bool is_lcd_filter (string name) {
+        switch (name) {
+        case "lcd":
+        case "lcd+unknown":
+        case "lcd-game-boy-dmg":
+        case "lcd-game-boy-pocket":
+        case "lcd-game-boy-light":
+        case "lcd-neo-geo-pocket":
+        case "lcd-wonderswan":
+        case "lcd-color":
+        case "lcd-game-gear":
+            return true;
+        default:
+            return false;
+        }
     }
 
     public Variant create_tv_settings (
@@ -57,6 +77,16 @@ namespace Highscore.VideoFilterUtils {
         builder.add ("{sv}", "Saturation", new Variant.double (saturation));
         builder.add ("{sv}", "Sharpness",  new Variant.double (sharpness));
         builder.add ("{sv}", "Tint",       new Variant.double (tint));
+
+        return builder.end ();
+    }
+
+    public Variant create_lcd_settings (
+        bool blur
+    ) {
+        var builder = new VariantBuilder (new VariantType ("a{sv}"));
+
+        builder.add ("{sv}", "Blur", new Variant.boolean (blur));
 
         return builder.end ();
     }

@@ -14,6 +14,12 @@ Uniform ResponseTime=0.333
 Uniform BlackLevel=0.0
 Uniform Ambient=0.0
 
+[Setting Blur]
+Name=Blur
+Description=Blur frames to simulate LCD response time
+Type=bool
+Default=true
+
 [Pass 1]
 Width=100%
 Height=100%

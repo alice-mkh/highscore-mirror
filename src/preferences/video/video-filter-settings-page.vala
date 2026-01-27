@@ -32,6 +32,8 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
     construct {
         var effective = VideoFilterUtils.get_effective_filter (UNKNOWN, id);
         assert (effective != null);
+        if (VideoFilterUtils.is_lcd_filter (id))
+            effective = "lcd-dummy";
 
         description = VideoFilterRegister.get_instance ().get_filter (effective);
 

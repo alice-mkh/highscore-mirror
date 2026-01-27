@@ -146,6 +146,19 @@ public class Highscore.GameSettings : Object {
         }
     }
 
+    public bool lcd_defaults {
+        get { return game_settings.get_boolean ("lcd-defaults"); }
+    }
+
+    public bool lcd_blur {
+        get {
+            if (local_handheld_video_filter != "" && !lcd_defaults)
+                return game_settings.get_boolean ("lcd-blur");
+
+            return settings.get_boolean ("lcd-blur");
+        }
+    }
+
     public GameSettings (Game game) {
         Object (game: game);
     }
@@ -204,9 +217,13 @@ public class Highscore.GameSettings : Object {
         register_double_setting ("tv-saturation");
         register_double_setting ("tv-tint");
 
+        register_boolean_setting ("lcd-blur");
+
         setup_tv ();
+        setup_lcd ();
 
         notify["console-video-filter"].connect (update_tv);
+        notify["handheld-video-filter"].connect (update_lcd);
 
         var color_correction_prefs = game.platform.get_all_color_correction_preferences ();
 
@@ -293,6 +310,15 @@ public class Highscore.GameSettings : Object {
         update_setting ("tv-sharpness");
         update_setting ("tv-saturation");
         update_setting ("tv-tint");
+    }
+
+    private void setup_lcd () {
+        game_settings.changed["lcd-defaults"].connect (update_lcd);
+        update_lcd ();
+    }
+
+    private void update_lcd () {
+        update_setting ("lcd-blur");
     }
 
     private void update_setting (string key) {
