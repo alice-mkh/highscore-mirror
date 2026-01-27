@@ -25,7 +25,8 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     "pkgconfig(flac)" "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" \
     "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" "pkgconfig(libarchive)" \
     "pkgconfig(libzstd)" "pkgconfig(glycin-2)" "pkgconfig(glycin-gtk4-2)" \
-    desktop-file-utils itstool ducktype yelp blueprint-compiler
+    "pkgconfig(libenet)" desktop-file-utils itstool ducktype yelp \
+    blueprint-compiler
 ```
 
 Switch to a directory you'll use for the dependencies.
