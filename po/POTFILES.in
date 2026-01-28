@@ -145,6 +145,7 @@ src/preferences/input/preferences-gamepad-page.blp
 src/preferences/performance/preferences-performance-page.blp
 src/preferences/video/preferences-video-page.blp
 src/preferences/video/preferences-video-page.vala
+src/preferences/video/lcd-settings-page.blp
 src/preferences/video/tv-settings-page.blp
 src/preferences/video/video-filter-settings-page.blp
 src/preferences/video/video-filter-settings-page.vala
