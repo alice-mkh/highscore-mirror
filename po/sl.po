@@ -9,18 +9,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-28 15:05+0000\n"
-"PO-Revision-Date: 2026-01-28 17:21+0100\n"
+"POT-Creation-Date: 2026-01-28 16:28+0000\n"
+"PO-Revision-Date: 2026-01-28 17:37+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
-"n%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
+"%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 2.2.1\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -375,12 +375,11 @@ msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka ni uspelo: %s"
 
 #: src/display/display-page.vala:847
-#, fuzzy, c-format
+#, c-format
 msgid "Failed to save data and stop: %s"
-msgstr "Shranjevanje podatkov in ustavitev nista bila uspešna: %s"
+msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
 #: src/display/display-page.vala:852
-#, fuzzy
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
@@ -2729,12 +2728,12 @@ msgstr "Shrani posnetek za začetek"
 msgid "_New Snapshot"
 msgstr "_Nov posnetek stanja"
 
-#: src/snapshot/snapshot-manager.vala:242 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:237 src/snapshot/snapshot-row.vala:100
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: src/snapshot/snapshot-manager.vala:260
-#: src/snapshot/snapshot-manager.vala:292
+#: src/snapshot/snapshot-manager.vala:255
+#: src/snapshot/snapshot-manager.vala:287
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
@@ -2756,58 +2755,66 @@ msgstr "Vnesite novo ime za %s"
 msgid "Rename"
 msgstr "Preimenuj"
 
-#: src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-row.vala:120
 msgid "This snapshot was created with a different core"
 msgstr "Ta posnetek je bil ustvarjen z drugačnim jedrom"
 
-#: src/snapshot/snapshot-row.vala:114
+#: src/snapshot/snapshot-row.vala:123
 msgid "This snapshot was created with an older core version"
 msgstr "Ta posnetek je bil ustvarjen s starejšo različico jedra"
 
-#: src/snapshot/snapshot-row.vala:117
+#: src/snapshot/snapshot-row.vala:126
 msgid "This snapshot was created with different firmware"
 msgstr "Ta posnetek je bil ustvarjen z drugačno vdelano programsko opremo"
 
-#: src/snapshot/snapshot-row.vala:120
+#: src/snapshot/snapshot-row.vala:129
 msgid "This snapshot was created with firmware that is missing"
 msgstr "Ta posnetek je bil ustvarjen z manjkajočo vdelano programsko opremo"
 
-#: src/snapshot/snapshot-row.vala:125
+#: src/snapshot/snapshot-row.vala:132
+msgid "This snapshot only contains save data, but not a save state"
+msgstr "Ta posnetek vsebuje le shranjene podatke, ne pa shranjenega stanja"
+
+#: src/snapshot/snapshot-row.vala:137
 msgid "Different core"
 msgstr "Drugačno jedro"
 
-#: src/snapshot/snapshot-row.vala:127
+#: src/snapshot/snapshot-row.vala:139
 msgid "Older core version"
 msgstr "Starejša različica jedra"
 
-#: src/snapshot/snapshot-row.vala:129
+#: src/snapshot/snapshot-row.vala:141
 msgid "Different firmware"
 msgstr "Različna strojna prog. oprema"
 
-#: src/snapshot/snapshot-row.vala:131
+#: src/snapshot/snapshot-row.vala:143
 msgid "Missing firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:145
+msgid "Missing save state"
+msgstr "Manjka shranjeno stanje"
+
+#: src/snapshot/snapshot-row.vala:149
 msgid "This snapshot is incompatible:"
 msgstr "Ta posnetek zaslona ni združljiv:"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:164
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:170
+#: src/snapshot/snapshot-row.vala:184
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Včeraj, %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:176
+#: src/snapshot/snapshot-row.vala:190
 #, no-c-format
 msgid "%a %X"
 msgstr "%a, %X"
@@ -2815,7 +2822,7 @@ msgstr "%a, %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:183
+#: src/snapshot/snapshot-row.vala:197
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e. %b %X"
@@ -2823,7 +2830,7 @@ msgstr "%-e. %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:190
+#: src/snapshot/snapshot-row.vala:204
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e. %b %Y %X"
