@@ -10,7 +10,7 @@ HistoryFrames=15
 Passes=4
 ColorCorrection=false
 
-Uniform ResponseTime=0.33
+Uniform ResponseTime=0.333
 Uniform MinInputLuminance=0.066666667
 Uniform MaxInputLuminance=1.0
 Uniform Gamma=1.0
