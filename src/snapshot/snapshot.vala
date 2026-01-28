@@ -90,16 +90,17 @@ public class Highscore.Snapshot : Object {
         if (!dir.query_exists ())
             return false;
 
-        if (!get_savestate_file ().query_exists ())
-            return false;
-
-        if (!get_screenshot_file ().query_exists ())
-            return false;
-
         if (!get_metadata_file ().query_exists ())
             return false;
 
+        if (has_state () && !get_screenshot_file ().query_exists ())
+            return false;
+
         return true;
+    }
+
+    public bool has_state () {
+        return get_savestate_file ().query_exists ();
     }
 
     public void ensure_dir () throws Error {

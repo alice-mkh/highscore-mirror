@@ -78,4 +78,8 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
 
         log_structured (runner.core.descriptor.name, flags, "MESSAGE", message);
     }
+
+    public void power_off () {
+        runner.power_off ();
+    }
 }

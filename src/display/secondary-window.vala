@@ -93,7 +93,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
             loading_revealer.visible = true;
             loading_revealer.reveal_child = true;
 
-            if (snapshot.is_valid () && snapshot.is_compatible () && load_state)
+            if (snapshot.has_state () && snapshot.is_compatible () && load_state)
                 view.show_snapshot (snapshot);
 
             page.notify["loading"].connect (() => {
@@ -189,6 +189,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         runner.stopped.disconnect (game_stopped);
 
         view.runner = null;
+        runner = null;
     }
 
     private void remember_monitor () {

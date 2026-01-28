@@ -7,6 +7,7 @@ public class Highscore.Runner : Object {
     public signal void set_dmabuf (Dmabuf? dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void underrun ();
+    public signal void power_off ();
 
     public Hs.Core core { get; construct; }
     public SharedVideoBuffer video_buffer { get; construct; }

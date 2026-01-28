@@ -7,6 +7,7 @@ public class Highscore.RunnerServer : Object {
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void current_media_changed (uint media);
     public signal void underrun ();
+    public signal void power_off ();
 
     private Runner runner;
     private SharedVideoBuffer video_buffer;
@@ -45,6 +46,10 @@ public class Highscore.RunnerServer : Object {
 
         runner.underrun.connect (() => {
             underrun ();
+        });
+
+        runner.power_off.connect (() => {
+            power_off ();
         });
 
         runner.notify["current-media"].connect (() => {

@@ -13,6 +13,7 @@ public class Highscore.Runner : Object {
     public signal void controller_type_changed (uint player);
     public signal void controls_enabled_changed (uint player);
     public signal void show_toast (Adw.Toast toast);
+    public signal void power_off ();
 
     public signal void home_pressed ();
 
@@ -89,7 +90,9 @@ public class Highscore.Runner : Object {
 
         process.stopped.connect (error => {
             running = false;
-            stopped (error);
+
+            if (error != null)
+                stopped (error);
         });
 
         input_handler = new InputHandler (this);
@@ -216,6 +219,10 @@ public class Highscore.Runner : Object {
 
         proxy.underrun.connect (() => {
             delegate.underrun.begin ();
+        });
+
+        proxy.power_off.connect (() => {
+            power_off ();
         });
 
         last_current_media = current_media = yield proxy.get_current_media ();
@@ -437,7 +444,7 @@ public class Highscore.Runner : Object {
         Snapshot snapshot,
         bool reload_data
     ) throws Error requires (running) {
-        if (!snapshot.is_valid ())
+        if (!snapshot.is_valid () || !snapshot.has_state ())
             return false;
 
         try {
@@ -477,19 +484,23 @@ public class Highscore.Runner : Object {
     public async void save_into_snapshot (
         Snapshot snapshot,
         string? name,
-        ScreenshotProvider provider
-    ) throws Error requires (running) {
+        ScreenshotProvider provider,
+        bool skip_state
+    ) throws Error requires (running || skip_state) {
         // Save
-        yield proxy.sync_save ();
+        if (running)
+            yield proxy.sync_save ();
         yield snapshot.save_data (save_location);
 
-        // Savestate
-        var savestate_path = snapshot.get_savestate_path ();
-        yield proxy.save_state (savestate_path);
+        if (!skip_state) {
+            // Savestate
+            var savestate_path = snapshot.get_savestate_path ();
+            yield proxy.save_state (savestate_path);
 
-        // Screenshot
-        var screenshot = provider.get_raw_texture ();
-        yield snapshot.save_screenshot (screenshot);
+            // Screenshot
+            var screenshot = provider.get_raw_texture ();
+            yield snapshot.save_screenshot (screenshot);
+        }
 
         // Metadata
         Snapshot.ControllerData[] controllers = {};
@@ -541,7 +552,7 @@ public class Highscore.Runner : Object {
         return ret;
     }
 
-    public double get_aspect_ratio () requires (running) {
+    public double get_aspect_ratio () {
         return aspect_ratio;
     }
 

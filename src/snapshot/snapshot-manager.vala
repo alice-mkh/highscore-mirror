@@ -7,6 +7,7 @@ public class Highscore.SnapshotManager : Object {
     public enum SaveFlags {
         AUTOMATIC,
         MARK_AS_AUTOLOAD,
+        NO_STATE,
     }
 
     public Game game { get; construct; }
@@ -173,7 +174,9 @@ public class Highscore.SnapshotManager : Object {
         if (!(AUTOMATIC in flags))
             name = make_name ();
 
-        yield runner.save_into_snapshot (snapshot, name, provider);
+        yield runner.save_into_snapshot (
+            snapshot, name, provider, NO_STATE in flags
+        );
 
         snapshots.insert_sorted (
             snapshot, (CompareDataFunc<Object>) Snapshot.compare
@@ -181,6 +184,8 @@ public class Highscore.SnapshotManager : Object {
 
         if (MARK_AS_AUTOLOAD in flags)
             autoload_snapshot = snapshot;
+
+        print ("SAved\n");
 
         return snapshot;
     }

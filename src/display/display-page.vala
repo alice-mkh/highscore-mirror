@@ -59,7 +59,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private uint inhibit_cookie;
     private Gtk.ApplicationInhibitFlags inhibit_flags;
 
-    private SnapshotManager snapshot_manager;
+    private SnapshotManager? snapshot_manager;
 
     private bool loading_snapshot;
 
@@ -483,6 +483,13 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             self.install_firmware_and_start ();
         });
 
+        install_action ("game.start-after-poweroff", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.set_page ("game");
+            self.start_game.begin ();
+        });
+
         install_action ("game.install-extension", "s", (widget, action_name, param) => {
             var self = widget as DisplayPage;
 
@@ -632,7 +639,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var snapshot = snapshot_manager.get_latest (true);
         Platform platform = game.platform;
 
-        if (snapshot != null && snapshot.is_compatible ()) {
+        if (snapshot != null && snapshot.has_state () && snapshot.is_compatible ()) {
             platform = snapshot.platform;
 
             if (load_state)
@@ -718,11 +725,18 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             view.runner = null;
             this.runner = null;
 
+            last_controller_type = null;
+            snapshot_manager = null;
+
             if (error == null)
                 return;
 
             error_page.show_error (_("Game Crashed"), error);
             set_page ("error");
+        });
+
+        runner.power_off.connect (() => {
+            power_off.begin ();
         });
 
         runner.home_pressed.connect (() => {
@@ -817,6 +831,37 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         update_autosave ();
         update_actions ();
+    }
+
+    private async void power_off () {
+        try {
+            yield snapshot_manager.save_snapshot (
+                runner, this, AUTOMATIC | NO_STATE
+            );
+            yield runner.stop ();
+        } catch (Error e) {
+            DBusError.strip_remote_error (e);
+            critical ("Failed to save data and stop: %s", e.message);
+
+            add_toast (new Adw.Toast.format (
+                _("Failed to save data and stop: %s"), e.message)
+            );
+        }
+
+        error_page.show_error (
+            _("Game Powered Off"),
+            _("Press Restart to continue"),
+            "system-shutdown-symbolic",
+            _("Restart"),
+            "game.start-after-poweroff",
+            null
+        );
+        set_page ("error");
+
+        if (secondary_window != null) {
+            secondary_window.close ();
+            secondary_window = null;
+        }
     }
 
     private void update_active () {
