@@ -11,7 +11,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         set {
             _snapshot = value;
 
-            if (snapshot != null) {
+            if (snapshot != null && snapshot.has_state ()) {
                 screen_set = ScreenSet.create (THUMBNAIL, null, snapshot);
 
                 if (secondary) {
