@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-01 02:43+0000\n"
-"PO-Revision-Date: 2026-01-03 21:32+0200\n"
+"POT-Creation-Date: 2026-01-28 16:47+0000\n"
+"PO-Revision-Date: 2026-01-28 20:37+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -305,84 +305,103 @@ msgstr "Не вдалося зберегти гру: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:519
+#: src/display/display-page.vala:526
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
 
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:573
 msgid "Install firmware to run the game"
 msgstr "Встановіть мікропрограму, щоб почати гру"
 
-#: src/display/display-page.vala:568
+#: src/display/display-page.vala:575
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Встановіть %s, щоб почати гру"
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:583
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Встановіть цю мікропрограму для запуску гри: %s"
 
-#: src/display/display-page.vala:582
+#: src/display/display-page.vala:589
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:592
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:591 src/standalone-window.vala:75
+#: src/display/display-page.vala:598 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:592
+#: src/display/display-page.vala:599
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:659
+#: src/display/display-page.vala:666
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:690 src/display/display-page.vala:704
+#: src/display/display-page.vala:697 src/display/display-page.vala:711
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:691
+#: src/display/display-page.vala:698
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:693
+#: src/display/display-page.vala:700
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:705
+#: src/display/display-page.vala:712
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:724 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:734 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:786
+#: src/display/display-page.vala:800
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:861 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:847
+#, c-format
+#| msgid "Failed to save the game: %s"
+msgid "Failed to save data and stop: %s"
+msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
+
+#: src/display/display-page.vala:852
+msgid "Game Powered Off"
+msgstr "Гру вимкнено"
+
+#: src/display/display-page.vala:853
+msgid "Press Restart to continue"
+msgstr "Натисніть «Перезапустити», щоб продовжити"
+
+#: src/display/display-page.vala:855
+#| msgid "_Restart"
+msgid "Restart"
+msgstr "Перезапустити"
+
+#: src/display/display-page.vala:906 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:863 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:908 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:887 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:932 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -390,34 +409,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:973
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1103
+#: src/display/display-page.vala:1148
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1107
+#: src/display/display-page.vala:1152
 msgid "Click to View Controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1140
+#: src/display/display-page.vala:1185
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1148
+#: src/display/display-page.vala:1193
 msgid "Screenshot saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1149
+#: src/display/display-page.vala:1194
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1195
+#: src/display/display-page.vala:1240
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -2360,7 +2379,6 @@ msgstr "Параметри ТБ"
 
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
-#| msgid "Use Defaults"
 msgid "Reset to Defaults"
 msgstr "Повернути типові значення"
 
@@ -2394,13 +2412,11 @@ msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
 #: src/preferences/video/video-filter-settings-page.blp:5
-#| msgid "Settings"
 msgid "Filter Settings"
 msgstr "Параметри фільтрування"
 
 #: src/preferences/video/video-filter-settings-page.vala:43
 #, c-format
-#| msgid "Settings"
 msgid "%s Settings"
 msgstr "Параметри %s"
 
@@ -2716,12 +2732,12 @@ msgstr "Збережіть знімок, щоб почати"
 msgid "_New Snapshot"
 msgstr "_Новий знімок"
 
-#: src/snapshot/snapshot-manager.vala:236 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-manager.vala:237 src/snapshot/snapshot-row.vala:100
 msgid "Autosave"
 msgstr "Автозбереження"
 
-#: src/snapshot/snapshot-manager.vala:254
-#: src/snapshot/snapshot-manager.vala:286
+#: src/snapshot/snapshot-manager.vala:255
+#: src/snapshot/snapshot-manager.vala:287
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новий знімок %s"
@@ -2743,58 +2759,67 @@ msgstr "Введіть нову назву %s"
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-row.vala:120
 msgid "This snapshot was created with a different core"
 msgstr "Цей знімок було створено за допомогою іншого ядра"
 
-#: src/snapshot/snapshot-row.vala:114
+#: src/snapshot/snapshot-row.vala:123
 msgid "This snapshot was created with an older core version"
 msgstr "Цей знімок було створено за допомогою старішої версії ядра"
 
-#: src/snapshot/snapshot-row.vala:117
+#: src/snapshot/snapshot-row.vala:126
 msgid "This snapshot was created with different firmware"
 msgstr "Цей знімок було створено за допомогою іншої мікропрограми"
 
-#: src/snapshot/snapshot-row.vala:120
+#: src/snapshot/snapshot-row.vala:129
 msgid "This snapshot was created with firmware that is missing"
 msgstr "Цей знімок було створено за допомогою мікропрограми, якої у нас немає"
 
-#: src/snapshot/snapshot-row.vala:125
+#: src/snapshot/snapshot-row.vala:132
+msgid "This snapshot only contains save data, but not a save state"
+msgstr "У цьому знімку містяться лише дані збереження, але не стан збереження"
+
+#: src/snapshot/snapshot-row.vala:137
 msgid "Different core"
 msgstr "Інше ядро"
 
-#: src/snapshot/snapshot-row.vala:127
+#: src/snapshot/snapshot-row.vala:139
 msgid "Older core version"
 msgstr "Старіша версія ядра"
 
-#: src/snapshot/snapshot-row.vala:129
+#: src/snapshot/snapshot-row.vala:141
 msgid "Different firmware"
 msgstr "Інша мікропрограма"
 
-#: src/snapshot/snapshot-row.vala:131
+#: src/snapshot/snapshot-row.vala:143
 msgid "Missing firmware"
 msgstr "Немає мікропрограми"
 
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:145
+#| msgid "Missing Core"
+msgid "Missing save state"
+msgstr "Не вистачає стану збереження"
+
+#: src/snapshot/snapshot-row.vala:149
 msgid "This snapshot is incompatible:"
 msgstr "Цей знімок є несумісним:"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:164
+#: src/snapshot/snapshot-row.vala:178
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:170
+#: src/snapshot/snapshot-row.vala:184
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Вчора %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:176
+#: src/snapshot/snapshot-row.vala:190
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2802,7 +2827,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:183
+#: src/snapshot/snapshot-row.vala:197
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2810,7 +2835,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:190
+#: src/snapshot/snapshot-row.vala:204
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
