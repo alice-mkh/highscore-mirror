@@ -204,8 +204,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         bool has_autoload = snapshot_manager != null && snapshot_manager.autoload_snapshot != null;
 
         action_set_enabled ("game.restart",    !loading && !error);
-        action_set_enabled ("game.save",       !loading && !error);
-        action_set_enabled ("game.load",       !loading && !error && has_autoload);
+        action_set_enabled ("game.quick-save", !loading && !error);
+        action_set_enabled ("game.quick-load", !loading && !error && has_autoload);
         action_set_enabled ("game.snapshots",  !loading && !error);
         action_set_enabled ("game.screenshot", !loading && !error);
         action_set_enabled ("game.properties", !loading && !error);
@@ -261,7 +261,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         activate_action ("navigation.pop", null);
     }
 
-    public async void save () {
+    public async void quick_save () {
         try {
             yield snapshot_manager.save_snapshot (runner, this, MARK_AS_AUTOLOAD);
             reset_autosave ();
@@ -431,14 +431,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             self.save_and_restart.begin ();
         });
 
-        install_action ("game.save", null, widget => {
+        install_action ("game.quick-save", null, widget => {
             var self = widget as DisplayPage;
 
             self.close_menu ();
-            self.save.begin ();
+            self.quick_save.begin ();
         });
 
-        install_action ("game.load", null, widget => {
+        install_action ("game.quick-load", null, widget => {
             var self = widget as DisplayPage;
 
             var snapshot = self.snapshot_manager.autoload_snapshot;
