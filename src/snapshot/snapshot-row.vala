@@ -2,7 +2,20 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/snapshot/snapshot-row.ui")]
 public class Highscore.SnapshotRow : Adw.Bin {
-    public new unowned Snapshot? snapshot { get; set; }
+    private unowned Snapshot? _snapshot;
+    public new unowned Snapshot? snapshot {
+        get { return _snapshot; }
+        set {
+            if (value == snapshot)
+                return;
+
+            _snapshot = value;
+
+            // Snapshots without states are only temporary, don't allow to
+            // rename these
+            action_set_enabled ("snapshot.rename", snapshot.reason.needs_state ());
+        }
+    }
 
     public bool compatible { get; set; }
 
