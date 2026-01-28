@@ -201,11 +201,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private void update_actions () {
         bool error = stack.visible_child_name == "error";
-        bool has_autoload = snapshot_manager != null && snapshot_manager.autoload_snapshot != null;
+        bool has_quick_load = snapshot_manager != null && snapshot_manager.quick_load_snapshot != null;
 
         action_set_enabled ("game.restart",    !loading && !error);
         action_set_enabled ("game.quick-save", !loading && !error);
-        action_set_enabled ("game.quick-load", !loading && !error && has_autoload);
+        action_set_enabled ("game.quick-load", !loading && !error && has_quick_load);
         action_set_enabled ("game.snapshots",  !loading && !error);
         action_set_enabled ("game.screenshot", !loading && !error);
         action_set_enabled ("game.properties", !loading && !error);
@@ -441,7 +441,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         install_action ("game.quick-load", null, widget => {
             var self = widget as DisplayPage;
 
-            var snapshot = self.snapshot_manager.autoload_snapshot;
+            var snapshot = self.snapshot_manager.quick_load_snapshot;
             if (snapshot != null) {
                 self.load.begin (snapshot, null, () => self.close_menu ());
             }
@@ -631,7 +631,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game);
-            snapshot_manager.notify["autoload-snapshot"].connect (update_actions);
+            snapshot_manager.notify["quick-load-snapshot"].connect (update_actions);
             yield snapshot_manager.scan ();
         }
 
@@ -1003,7 +1003,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         });
         snapshot_list.load.connect (snapshot => {
             load.begin (snapshot, snapshot_list);
-            snapshot_manager.autoload_snapshot = snapshot;
+            snapshot_manager.quick_load_snapshot = snapshot;
         });
 
         snapshot_list.close.connect (() => snapshots_open = false);

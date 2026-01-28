@@ -6,7 +6,7 @@ public class Highscore.SnapshotManager : Object {
     public Game game { get; construct; }
     public bool readonly { get; construct; }
 
-    public Snapshot? autoload_snapshot { get; set; }
+    public Snapshot? quick_load_snapshot { get; set; }
 
     private ListStore snapshots;
 
@@ -181,7 +181,7 @@ public class Highscore.SnapshotManager : Object {
         );
 
         if (reason == MANUAL || reason == QUICK_SAVE || reason == RESTART)
-            autoload_snapshot = snapshot;
+            quick_load_snapshot = snapshot;
 
         return snapshot;
     }
@@ -199,7 +199,7 @@ public class Highscore.SnapshotManager : Object {
             if (snapshot.reason.is_persistent ())
                 continue;
 
-             if (snapshot == autoload_snapshot) {
+             if (snapshot == quick_load_snapshot) {
                 if (n_autosaves > 0)
                     n_autosaves--;
                 continue;
@@ -225,8 +225,8 @@ public class Highscore.SnapshotManager : Object {
 
          snapshots.remove (index);
 
-         if (snapshot == autoload_snapshot)
-            autoload_snapshot = null;
+         if (snapshot == quick_load_snapshot)
+            quick_load_snapshot = null;
 
          yield snapshot.delete_files ();
     }
