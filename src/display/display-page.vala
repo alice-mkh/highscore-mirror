@@ -836,7 +836,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void power_off () {
         try {
             yield snapshot_manager.save_snapshot (
-                runner, this, POWEROFF
+                runner, this, POWER_OFF
             );
             yield runner.stop ();
         } catch (Error e) {

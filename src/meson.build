@@ -362,6 +362,7 @@ highscore_sources = [
   'runner/runner-proxy.vala',
   'runner/screenshot-provider.vala',
 
+  'snapshot/save-reason.vala',
   'snapshot/snapshot.vala',
   'snapshot/snapshot-list.vala',
   'snapshot/snapshot-manager.vala',

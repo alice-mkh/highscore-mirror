@@ -3,16 +3,6 @@
 public class Highscore.SnapshotManager : Object {
     private const uint MAX_AUTOSAVES = 10;
 
-    public enum SaveReason {
-        MANUAL,
-        QUICK_SAVE,
-        CLOSE,
-        RESTART,
-        AUTOSAVE,
-        LOAD,
-        POWEROFF,
-    }
-
     public Game game { get; construct; }
     public bool readonly { get; construct; }
 
@@ -40,6 +30,11 @@ public class Highscore.SnapshotManager : Object {
         Firmware[] firmware
     ) throws Error {
         Hs.CoreDescriptor? used_core = null;
+
+        if (!snapshot.reason.needs_state ()) {
+            snapshot.set_incompatible (NO_STATE);
+            return;
+        }
 
         foreach (var core in cores) {
             if (core.id == snapshot.core_name) {
@@ -114,15 +109,15 @@ public class Highscore.SnapshotManager : Object {
                 var child = save_dir.get_child (name);
                 var snapshot = new Snapshot (this, child);
 
-                if (!snapshot.is_valid ())
-                    continue;
-
                 try {
                     snapshot.load_metadata ();
                 } catch (Error e) {
                     warning ("Invalid snapshot: %s", e.message);
                     continue;
                 }
+
+                if (!snapshot.is_valid ())
+                    continue;
 
                 check_compatible (snapshot, cores, firmware);
                 snapshots.append (snapshot);
@@ -174,11 +169,11 @@ public class Highscore.SnapshotManager : Object {
         var snapshot = create_snapshot ();
 
         string? name = null;
-        if (reason == MANUAL && reason == QUICK_SAVE)
+        if (reason == MANUAL || reason == QUICK_SAVE)
             name = make_name ();
 
         yield runner.save_into_snapshot (
-            snapshot, name, provider, reason == POWEROFF
+            snapshot, name, reason, provider
         );
 
         snapshots.insert_sorted (
@@ -201,7 +196,7 @@ public class Highscore.SnapshotManager : Object {
         for (uint i = 0; i < n; i++) {
             var snapshot = snapshots.get_item (i) as Snapshot;
 
-            if (!snapshot.automatic)
+            if (snapshot.reason.is_persistent ())
                 continue;
 
              if (snapshot == autoload_snapshot) {

@@ -87,11 +87,20 @@ public class Highscore.SnapshotRow : Adw.Bin {
     }
 
     [GtkCallback]
-    private string get_display_name (string? name, bool automatic) {
-        if (name != null)
-            return name;
-
-        return _("Autosave");
+    private string get_display_name (string? name, SaveReason reason) {
+        switch (reason) {
+            case MANUAL:
+            case QUICK_SAVE:
+                return name ?? "";
+            case AUTOSAVE:
+            case LOAD:
+            case CLOSE:
+            case RESTART:
+            case POWER_OFF:
+                return _("Autosave");
+            default:
+                assert_not_reached ();
+        }
     }
 
     [GtkCallback]
@@ -119,6 +128,9 @@ public class Highscore.SnapshotRow : Adw.Bin {
         if (flags == MISSING_FIRMWARE)
             return _("This snapshot was created with firmware that is missing");
 
+        if (flags == NO_STATE)
+            return _("This snapshot only contains save data, but not a save state");
+
         string[] reasons = {};
 
         if (CORE in flags)
@@ -129,6 +141,8 @@ public class Highscore.SnapshotRow : Adw.Bin {
             reasons += _("Different firmware");
         if (MISSING_FIRMWARE in flags)
             reasons += _("Missing firmware");
+        if (NO_STATE in flags)
+            reasons += _("Missing save state");
 
         var builder = new StringBuilder ();
 

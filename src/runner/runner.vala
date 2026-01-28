@@ -484,15 +484,16 @@ public class Highscore.Runner : Object {
     public async void save_into_snapshot (
         Snapshot snapshot,
         string? name,
-        ScreenshotProvider provider,
-        bool skip_state
-    ) throws Error requires (running || skip_state) {
+        SaveReason reason,
+        ScreenshotProvider provider
+    ) throws Error requires (running || !reason.needs_state ()) {
         // Save
         if (running)
             yield proxy.sync_save ();
         yield snapshot.save_data (save_location);
 
-        if (!skip_state) {
+        // Don't save state on power off, just the save data
+        if (reason.needs_state ()) {
             // Savestate
             var savestate_path = snapshot.get_savestate_path ();
             yield proxy.save_state (savestate_path);
@@ -524,6 +525,7 @@ public class Highscore.Runner : Object {
             platform,
             core,
             name,
+            reason,
             region,
             controllers,
             flipped,

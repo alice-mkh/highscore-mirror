@@ -6,7 +6,8 @@ public class Highscore.Snapshot : Object {
         CORE,
         VERSION,
         DIFFERENT_FIRMWARE,
-        MISSING_FIRMWARE
+        MISSING_FIRMWARE,
+        NO_STATE,
     }
 
     public struct FirmwareChecksums {
@@ -29,7 +30,7 @@ public class Highscore.Snapshot : Object {
     public string? core_commit { get; private set; }
     public int state_version { get; private set; }
     public string? name { get; set; }
-    public bool automatic { get; private set; }
+    public SaveReason reason { get; private set; }
     public IncompatibleFlags incompatible_flags { get; private set; }
     public Hs.Region region { get; private set; }
 
@@ -56,7 +57,9 @@ public class Highscore.Snapshot : Object {
             if (block_metadata_writes)
                 return;
 
-            automatic = (name == null);
+            // Automatic snapshots with a name become persistent
+            if (name != null)
+                reason = MANUAL;
 
             try {
                 write_metadata ();
@@ -93,7 +96,9 @@ public class Highscore.Snapshot : Object {
         if (!get_metadata_file ().query_exists ())
             return false;
 
-        if (has_state () && !get_screenshot_file ().query_exists ())
+        bool has_valid_state = has_state () && get_screenshot_file ().query_exists ();
+
+        if (reason.needs_state () && !has_valid_state)
             return false;
 
         return true;
@@ -174,27 +179,6 @@ public class Highscore.Snapshot : Object {
         var date_str = keyfile.get_string ("Metadata", "Creation Date");
         creation_date = new DateTime.from_iso8601 (date_str, null) ?? new DateTime.now ();
 
-        core_name = keyfile.get_string ("Metadata", "Core");
-
-        if (keyfile.has_key ("Metadata", "Core Version"))
-            core_version = keyfile.get_string ("Metadata", "Core Version");
-        else
-            core_version = "";
-
-        if (keyfile.has_key ("Metadata", "Core Commit"))
-            core_commit = keyfile.get_string ("Metadata", "Core Commit");
-        else
-            core_commit = null;
-
-        if (keyfile.has_key ("Metadata", "Platform")) {
-            var platform_str = keyfile.get_string ("Metadata", "Platform");
-            var register = PlatformRegister.get_instance ();
-
-            platform = register.get_platform_by_id (platform_str) ?? manager.game.platform;
-        } else {
-            platform = guess_platform () ?? manager.game.platform;
-        }
-
         if (keyfile.has_key ("Metadata", "Name")) {
             block_metadata_writes = true;
             try {
@@ -206,107 +190,156 @@ public class Highscore.Snapshot : Object {
             block_metadata_writes = false;
         }
 
-        if (keyfile.has_key ("Metadata", "State Version"))
-            state_version = keyfile.get_integer ("Metadata", "State Version");
-        else
-            state_version = 0;
+        if (keyfile.has_key ("Metadata", "Save Reason")) {
+            var reason_str = keyfile.get_string ("Metadata", "Save Reason");
+            var reason = SaveReason.from_string (reason_str);
 
-        if (keyfile.has_key ("Metadata", "Automatic"))
-            automatic = keyfile.get_boolean ("Metadata", "Automatic");
-        else
-            automatic = true;
-
-        if (keyfile.has_key ("Metadata", "Region")) {
-            var region_str = keyfile.get_string ("Metadata", "Region");
-
-            if (region_str == "NTSC")
-                region = NTSC;
-            else if (region_str == "PAL")
-                region = PAL;
-            else
-                region = UNKNOWN;
+            if (reason != null) {
+                this.reason = reason;
+            } else {
+                warning ("Unknown save reason: %s", reason_str);
+                reason = MANUAL;
+            }
+        } else if (keyfile.has_key ("Metadata", "Automatic") &&
+                   keyfile.get_boolean ("Metadata", "Automatic")) {
+            // Support the old autosave key
+            reason = AUTOSAVE;
         } else {
-            region = UNKNOWN;
+            reason = MANUAL;
         }
 
-        if (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls")) {
-            ControllerData[] controllers = {};
+        if (keyfile.has_key ("Metadata", "Platform")) {
+            var platform_str = keyfile.get_string ("Metadata", "Platform");
+            var register = PlatformRegister.get_instance ();
 
-            for (int i = 0; i < InputDeviceManager.N_PLAYERS; i++) {
-                var key_name = @"Player $(i + 1)";
+            platform = register.get_platform_by_id (platform_str) ?? manager.game.platform;
+        } else if (reason.needs_state ()) {
+            platform = guess_platform () ?? manager.game.platform;
+        } else {
+            platform = manager.game.platform;
+        }
 
-                ControllerData data = {};
+        if (reason.needs_state ()) {
+            core_name = keyfile.get_string ("Metadata", "Core");
 
-                if (keyfile.has_group ("Controllers") && keyfile.has_key ("Controllers", key_name))
-                    data.type = keyfile.get_string ("Controllers", key_name);
+            if (keyfile.has_key ("Metadata", "Core Version"))
+                core_version = keyfile.get_string ("Metadata", "Core Version");
+            else
+                core_version = "";
+
+            if (keyfile.has_key ("Metadata", "Core Commit"))
+                core_commit = keyfile.get_string ("Metadata", "Core Commit");
+            else
+                core_commit = null;
+
+            if (keyfile.has_key ("Metadata", "State Version"))
+                state_version = keyfile.get_integer ("Metadata", "State Version");
+            else
+                state_version = 0;
+
+            if (keyfile.has_key ("Metadata", "Region")) {
+                var region_str = keyfile.get_string ("Metadata", "Region");
+
+                if (region_str == "NTSC")
+                    region = NTSC;
+                else if (region_str == "PAL")
+                    region = PAL;
                 else
-                    data.type = null;
-
-                if (keyfile.has_group ("Disabled Controls") && keyfile.has_key ("Disabled Controls", key_name))
-                    data.disabled_controls = keyfile.get_string_list ("Disabled Controls", key_name);
-                else
-                    data.disabled_controls = {};
-
-                controllers += data;
+                    region = UNKNOWN;
+            } else {
+                region = UNKNOWN;
             }
 
-            this.controllers = controllers;
-        } else {
-            controllers = {};
-        }
+            if (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls")) {
+                ControllerData[] controllers = {};
 
-        flipped = keyfile.get_boolean ("Screenshot", "Flipped");
-        aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
+                for (int i = 0; i < InputDeviceManager.N_PLAYERS; i++) {
+                    var key_name = @"Player $(i + 1)";
 
-        if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
-            colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
-        else
-            colorburst_phase = 0;
+                    ControllerData data = {};
 
-        if (keyfile.has_key ("Screenshot", "Interlacing")) {
-            int field = keyfile.get_integer ("Screenshot", "Interlacing");
+                    if (keyfile.has_group ("Controllers") && keyfile.has_key ("Controllers", key_name))
+                        data.type = keyfile.get_string ("Controllers", key_name);
+                    else
+                        data.type = null;
 
-            if (field == 0)
-                interlacing = ODD_FIELD;
-            else if (field == 1)
-                interlacing = EVEN_FIELD;
+                    if (keyfile.has_group ("Disabled Controls") && keyfile.has_key ("Disabled Controls", key_name))
+                        data.disabled_controls = keyfile.get_string_list ("Disabled Controls", key_name);
+                    else
+                        data.disabled_controls = {};
+
+                    controllers += data;
+                }
+
+                this.controllers = controllers;
+            } else {
+                controllers = {};
+            }
+
+            flipped = keyfile.get_boolean ("Screenshot", "Flipped");
+            aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
+
+            if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
+                colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
             else
+                colorburst_phase = 0;
+
+            if (keyfile.has_key ("Screenshot", "Interlacing")) {
+                int field = keyfile.get_integer ("Screenshot", "Interlacing");
+
+                if (field == 0)
+                    interlacing = ODD_FIELD;
+                else if (field == 1)
+                    interlacing = EVEN_FIELD;
+                else
+                    interlacing = NONE;
+            } else {
                 interlacing = NONE;
+            }
+
+            Hs.Border overscan = {};
+
+            if (keyfile.has_group ("Overscan")) {
+                int top    = keyfile.get_integer ("Overscan", "Top");
+                int bottom = keyfile.get_integer ("Overscan", "Bottom");
+                int left   = keyfile.get_integer ("Overscan", "Left");
+                int right  = keyfile.get_integer ("Overscan", "Right");
+
+                overscan.init_full (top, bottom, left, right);
+            } else {
+                overscan.init (0, 0);
+            }
+
+            this.overscan = overscan;
+
+            if (keyfile.has_group ("Firmware")) {
+                foreach (var k in keyfile.get_keys ("Firmware")) {
+                    var sums = keyfile.get_string_list ("Firmware", k);
+                    if (sums.length != 2)
+                        continue;
+
+                    firmware[k] = { sums[0], sums[1] };
+                }
+            }
         } else {
+            core_name = "";
+            core_version = "";
+            core_commit = null;
+            state_version = -1;
+            region = UNKNOWN;
+            controllers = {};
+            flipped = false;
+            aspect_ratio = 0.0;
+            colorburst_phase = 0;
             interlacing = NONE;
-        }
-
-        Hs.Border overscan = {};
-
-        if (keyfile.has_group ("Overscan")) {
-            int top    = keyfile.get_integer ("Overscan", "Top");
-            int bottom = keyfile.get_integer ("Overscan", "Bottom");
-            int left   = keyfile.get_integer ("Overscan", "Left");
-            int right  = keyfile.get_integer ("Overscan", "Right");
-
-            overscan.init_full (top, bottom, left, right);
-        } else {
             overscan.init (0, 0);
         }
 
-        this.overscan = overscan;
-
-        if (manager.game == null)
-            return;
-
-        if (keyfile.has_group ("Firmware")) {
-            foreach (var k in keyfile.get_keys ("Firmware")) {
-                var sums = keyfile.get_string_list ("Firmware", k);
-                if (sums.length != 2)
-                    continue;
-
-                firmware[k] = { sums[0], sums[1] };
-            }
+        if (manager.game != null) {
+            platform_metadata = manager.game.platform.create_snapshot_metadata ();
+            if (platform_metadata != null)
+                platform_metadata.load (keyfile);
         }
-
-        platform_metadata = manager.game.platform.create_snapshot_metadata ();
-        if (platform_metadata != null)
-            platform_metadata.load (keyfile);
     }
 
     public void save_metadata (
@@ -314,6 +347,7 @@ public class Highscore.Snapshot : Object {
         Platform platform,
         Hs.CoreDescriptor core,
         string? name,
+        SaveReason reason,
         Hs.Region region,
         ControllerData[] controllers,
         bool flipped,
@@ -333,7 +367,7 @@ public class Highscore.Snapshot : Object {
         this.core_commit = core.commit;
         this.state_version = (int) core.state_version;
         this.name = name;
-        this.automatic = name == null;
+        this.reason = reason;
         this.region = region;
         this.controllers = controllers;
         this.flipped = flipped;
@@ -357,65 +391,68 @@ public class Highscore.Snapshot : Object {
 
         keyfile.set_string ("Metadata", "Creation Date", creation_date.to_string ());
         keyfile.set_string ("Metadata", "Platform", platform.id);
-        keyfile.set_string ("Metadata", "Core", core_name);
-        keyfile.set_string ("Metadata", "Core Version", core_version);
-        if (core_commit != null)
-            keyfile.set_string ("Metadata", "Core Commit", core_commit);
-        keyfile.set_boolean ("Metadata", "Automatic", automatic);
+        keyfile.set_string ("Metadata", "Save Reason", reason.to_string ());
 
         if (name != null)
             keyfile.set_string ("Metadata", "Name", name);
 
-        keyfile.set_integer ("Metadata", "State Version", state_version);
+        if (reason.needs_state ()) {
+            keyfile.set_string ("Metadata", "Core", core_name);
+            keyfile.set_string ("Metadata", "Core Version", core_version);
+            if (core_commit != null)
+                keyfile.set_string ("Metadata", "Core Commit", core_commit);
 
-        foreach (var k in firmware.get_keys ()) {
-            var checksums = firmware[k];
-            string[] checksums_str = {};
-            checksums_str += checksums.md5;
-            checksums_str += checksums.sha512;
-            keyfile.set_string_list ("Firmware", k, checksums_str);
+            keyfile.set_integer ("Metadata", "State Version", state_version);
+
+            foreach (var k in firmware.get_keys ()) {
+                var checksums = firmware[k];
+                string[] checksums_str = {};
+                checksums_str += checksums.md5;
+                checksums_str += checksums.sha512;
+                keyfile.set_string_list ("Firmware", k, checksums_str);
+            }
+
+            switch (region) {
+                case NTSC:
+                    keyfile.set_string ("Metadata", "Region", "NTSC");
+                    break;
+                case PAL:
+                    keyfile.set_string ("Metadata", "Region", "PAL");
+                    break;
+                default:
+                    break;
+            }
+
+            for (int i = 0; i < controllers.length; i++) {
+                keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
+                keyfile.set_string_list (
+                    "Disabled Controls", @"Player $(i + 1)", controllers[i].disabled_controls
+                );
+            }
+
+            keyfile.set_boolean ("Screenshot", "Flipped", flipped);
+            keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
+            keyfile.set_integer ("Screenshot", "Colorburst Phase", colorburst_phase);
+
+            switch (interlacing) {
+                case ODD_FIELD:
+                    keyfile.set_integer ("Screenshot", "Interlacing", 0);
+                    break;
+                case EVEN_FIELD:
+                    keyfile.set_integer ("Screenshot", "Interlacing", 1);
+                    break;
+                case NONE:
+                    keyfile.set_integer ("Screenshot", "Interlacing", -1);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            keyfile.set_integer ("Overscan", "Top",    overscan.top);
+            keyfile.set_integer ("Overscan", "Bottom", overscan.bottom);
+            keyfile.set_integer ("Overscan", "Left",   overscan.left);
+            keyfile.set_integer ("Overscan", "Right",  overscan.right);
         }
-
-        switch (region) {
-            case NTSC:
-                keyfile.set_string ("Metadata", "Region", "NTSC");
-                break;
-            case PAL:
-                keyfile.set_string ("Metadata", "Region", "PAL");
-                break;
-            default:
-                break;
-        }
-
-        for (int i = 0; i < controllers.length; i++) {
-            keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
-            keyfile.set_string_list (
-                "Disabled Controls", @"Player $(i + 1)", controllers[i].disabled_controls
-            );
-        }
-
-        keyfile.set_boolean ("Screenshot", "Flipped", flipped);
-        keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
-        keyfile.set_integer ("Screenshot", "Colorburst Phase", colorburst_phase);
-
-        switch (interlacing) {
-            case ODD_FIELD:
-                keyfile.set_integer ("Screenshot", "Interlacing", 0);
-                break;
-            case EVEN_FIELD:
-                keyfile.set_integer ("Screenshot", "Interlacing", 1);
-                break;
-            case NONE:
-                keyfile.set_integer ("Screenshot", "Interlacing", -1);
-                break;
-            default:
-                assert_not_reached ();
-        }
-
-        keyfile.set_integer ("Overscan", "Top",    overscan.top);
-        keyfile.set_integer ("Overscan", "Bottom", overscan.bottom);
-        keyfile.set_integer ("Overscan", "Left",   overscan.left);
-        keyfile.set_integer ("Overscan", "Right",  overscan.right);
 
         if (platform_metadata != null)
             platform_metadata.save (keyfile);
@@ -437,7 +474,7 @@ public class Highscore.Snapshot : Object {
     }
 
     private Platform? guess_platform () {
-        if (!is_compatible ())
+        if (core_name == null)
             return null;
 
         var core = CoreRegister.get_instance ().get_core (core_name);
