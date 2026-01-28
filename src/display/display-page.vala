@@ -264,6 +264,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     public async void quick_save () {
         try {
             yield snapshot_manager.save_snapshot (runner, this, QUICK_SAVE);
+            yield snapshot_manager.trim (QUICK_SAVE);
             reset_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -286,7 +287,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             var snapshot = yield snapshot_manager.save_snapshot (
                 runner, this, CLOSE
             );
-            yield snapshot_manager.trim_autosaves ();
+            yield snapshot_manager.trim (AUTOSAVES);
             view.show_snapshot (snapshot);
             yield runner.stop ();
             view.runner = null;
@@ -308,7 +309,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             yield snapshot_manager.save_snapshot (
                 runner, this, RESTART
             );
-            yield snapshot_manager.trim_autosaves ();
+            yield snapshot_manager.trim (UNDO);
         } catch (Error e) {
             DBusError.strip_remote_error (e);
             critical ("Failed to save state and restart: %s", e.message);
@@ -338,7 +339,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void auto_save () {
         try {
             yield snapshot_manager.save_snapshot (runner, this, AUTOSAVE);
-            yield snapshot_manager.trim_autosaves ();
+            yield snapshot_manager.trim (AUTOSAVES);
         } catch (Error e) {
             DBusError.strip_remote_error (e);
             critical ("Failed to save the game: %s", e.message);
@@ -350,9 +351,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
+        bool saved_undo = false;
+
         if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
             try {
                 yield snapshot_manager.save_snapshot (runner, this, LOAD);
+                saved_undo = true;
             } catch (Error e) {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to save before loading: %s", e.message);
@@ -387,6 +391,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         } catch (Error e) {
             yield show_error_page (e);
             return;
+        }
+
+        if (saved_undo) {
+            try {
+                yield snapshot_manager.trim (UNDO);
+            } catch (Error e) {
+                warning ("Failed to trim snapshots: %s", e.message);
+            }
         }
 
         view.clear_snapshot (false);
@@ -657,6 +669,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             view.show_snapshot (snapshot);
 
         yield start_runner (core, platform, snapshot, load_state, true);
+
+        try {
+            yield snapshot_manager.trim (BOOT_ONLY);
+        } catch (Error e) {
+            warning ("Failed to trim snapshots: %s", e.message);
+        }
     }
 
     private async void switch_core (Hs.CoreDescriptor? core, Platform platform, Snapshot? initial_snapshot) {

@@ -3,6 +3,13 @@
 public class Highscore.SnapshotManager : Object {
     private const uint MAX_AUTOSAVES = 10;
 
+    public enum TrimMode {
+        AUTOSAVES,
+        QUICK_SAVE,
+        UNDO,
+        BOOT_ONLY,
+    }
+
     public Game game { get; construct; }
     public bool readonly { get; construct; }
 
@@ -169,7 +176,7 @@ public class Highscore.SnapshotManager : Object {
         var snapshot = create_snapshot ();
 
         string? name = null;
-        if (reason == MANUAL || reason == QUICK_SAVE)
+        if (reason == MANUAL)
             name = make_name ();
 
         yield runner.save_into_snapshot (
@@ -186,27 +193,45 @@ public class Highscore.SnapshotManager : Object {
         return snapshot;
     }
 
-    public async void trim_autosaves () throws Error {
+    public async void trim (TrimMode mode) throws Error {
         if (readonly)
             return;
 
         uint n = snapshots.get_n_items ();
-        uint n_autosaves = MAX_AUTOSAVES;
+        uint n_remaining;
+        SaveReason[] allowed_reasons = {};
+
+        switch (mode) {
+            case AUTOSAVES:
+                n_remaining = MAX_AUTOSAVES;
+                allowed_reasons += SaveReason.AUTOSAVE;
+                allowed_reasons += SaveReason.CLOSE;
+                break;
+            case QUICK_SAVE:
+                n_remaining = 1;
+                allowed_reasons += SaveReason.QUICK_SAVE;
+                break;
+            case UNDO:
+                n_remaining = 1;
+                allowed_reasons += SaveReason.LOAD;
+                allowed_reasons += SaveReason.RESTART;
+                break;
+            case BOOT_ONLY:
+                n_remaining = 0;
+                allowed_reasons += SaveReason.POWER_OFF;
+                break;
+            default:
+                assert_not_reached ();
+        }
 
         for (uint i = 0; i < n; i++) {
             var snapshot = snapshots.get_item (i) as Snapshot;
 
-            if (snapshot.reason.is_persistent ())
+            if (!(snapshot.reason in allowed_reasons))
                 continue;
 
-             if (snapshot == quick_load_snapshot) {
-                if (n_autosaves > 0)
-                    n_autosaves--;
-                continue;
-            }
-
-            if (n_autosaves > 0) {
-                n_autosaves--;
+            if (n_remaining > 0) {
+                n_remaining--;
                 continue;
             }
 

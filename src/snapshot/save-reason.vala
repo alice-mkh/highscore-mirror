@@ -9,10 +9,6 @@ public enum Highscore.SaveReason {
     RESTART,
     POWER_OFF;
 
-    public bool is_persistent () {
-        return this == MANUAL || this == QUICK_SAVE;
-    }
-
     public bool needs_state () {
         return this != POWER_OFF;
     }

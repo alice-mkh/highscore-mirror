@@ -103,14 +103,18 @@ public class Highscore.SnapshotRow : Adw.Bin {
     private string get_display_name (string? name, SaveReason reason) {
         switch (reason) {
             case MANUAL:
-            case QUICK_SAVE:
                 return name ?? "";
+            case QUICK_SAVE:
+                return _("Quick Save");
             case AUTOSAVE:
-            case LOAD:
             case CLOSE:
-            case RESTART:
-            case POWER_OFF:
                 return _("Autosave");
+            case LOAD:
+                return _("Undo Load");
+            case RESTART:
+                return _("Undo Restart");
+            case POWER_OFF:
+                return "";
             default:
                 assert_not_reached ();
         }
