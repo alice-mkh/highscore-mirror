@@ -45,20 +45,9 @@ namespace Highscore.VideoFilterUtils {
     }
 
     public bool is_lcd_filter (string name) {
-        switch (name) {
-        case "lcd":
-        case "lcd+unknown":
-        case "lcd-game-boy-dmg":
-        case "lcd-game-boy-pocket":
-        case "lcd-game-boy-light":
-        case "lcd-neo-geo-pocket":
-        case "lcd-wonderswan":
-        case "lcd-color":
-        case "lcd-game-gear":
+        if (name.has_prefix ("lcd"))
             return true;
-        default:
-            return false;
-        }
+        return false;
     }
 
     public Variant create_tv_settings (

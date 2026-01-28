@@ -1,0 +1,45 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreLCDSettingsPage: Adw.NavigationPage {
+  title: _("LCD Settings");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      [end]
+      Gtk.Button {
+        tooltip-text: _("Reset to Defaults");
+        action-name: "filter.reset";
+
+        child: Adw.ButtonContent {
+          icon-name: "document-revert-symbolic";
+          label: _("_Reset");
+          use-underline: true;
+          can-shrink: true;
+        };
+      }
+    }
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        visible: bind template.show_use_default;
+
+        Adw.SwitchRow {
+          title: _("Use Defaults");
+          active: bind template.use-defaults bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        sensitive: bind template.use-defaults inverted;
+
+        Adw.SwitchRow blur_row {
+          title: _("Motion Blur");
+          subtitle: _("");
+          active: bind template.blur bidirectional;
+        }
+      }
+    };
+  };
+}

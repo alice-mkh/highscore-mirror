@@ -242,6 +242,7 @@
     <file preprocess="xml-stripblanks">preferences/performance/preferences-performance-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/video/preferences-video-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/video/lcd-settings-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/video/tv-settings-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/video/video-filter-settings-page.ui</file>
 

@@ -284,6 +284,8 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
 
         if (VideoFilterUtils.is_tv_filter (item.id))
             page = new TVSettingsPage (settings, true);
+        else if (VideoFilterUtils.is_lcd_filter (item.id))
+            page = new LCDSettingsPage (settings, true);
         else
             page = new VideoFilterSettingsPage (item.id, game);
 

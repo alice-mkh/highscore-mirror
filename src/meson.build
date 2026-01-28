@@ -327,6 +327,7 @@ highscore_sources = [
   'preferences/performance/preferences-performance-page.vala',
 
   'preferences/video/color-correction-preference.vala',
+  'preferences/video/lcd-settings-page.vala',
   'preferences/video/preferences-video-page.vala',
   'preferences/video/tv-settings-page.vala',
   'preferences/video/video-filter-settings-page.vala',
@@ -502,6 +503,7 @@ highscore_blueprints = [
   'preferences/performance/preferences-performance-page.blp',
 
   'preferences/video/preferences-video-page.blp',
+  'preferences/video/lcd-settings-page.blp',
   'preferences/video/tv-settings-page.blp',
   'preferences/video/video-filter-settings-page.blp',
 
