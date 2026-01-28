@@ -424,10 +424,14 @@ public class Highscore.Snapshot : Object {
             }
 
             for (int i = 0; i < controllers.length; i++) {
-                keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
-                keyfile.set_string_list (
-                    "Disabled Controls", @"Player $(i + 1)", controllers[i].disabled_controls
-                );
+                if (controllers[i].type != null)
+                    keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
+
+                if (controllers[i].disabled_controls.length > 0) {
+                    keyfile.set_string_list (
+                        "Disabled Controls", @"Player $(i + 1)", controllers[i].disabled_controls
+                    );
+                }
             }
 
             keyfile.set_boolean ("Screenshot", "Flipped", flipped);
