@@ -111,7 +111,7 @@ public class Highscore.SnapshotList : Adw.Bin {
     private async void save () {
         try {
             new_snapshot = yield manager.save_snapshot (
-                runner, provider, MARK_AS_AUTOLOAD
+                runner, provider, MANUAL
             );
 
             /* Select the new snapshot */

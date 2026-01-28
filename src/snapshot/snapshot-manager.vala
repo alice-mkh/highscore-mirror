@@ -3,11 +3,14 @@
 public class Highscore.SnapshotManager : Object {
     private const uint MAX_AUTOSAVES = 10;
 
-    [Flags]
-    public enum SaveFlags {
-        AUTOMATIC,
-        MARK_AS_AUTOLOAD,
-        NO_STATE,
+    public enum SaveReason {
+        MANUAL,
+        QUICK_SAVE,
+        CLOSE,
+        RESTART,
+        AUTOSAVE,
+        LOAD,
+        POWEROFF,
     }
 
     public Game game { get; construct; }
@@ -166,23 +169,23 @@ public class Highscore.SnapshotManager : Object {
     public async Snapshot save_snapshot (
         Runner runner,
         ScreenshotProvider provider,
-        SaveFlags flags
+        SaveReason reason
     ) throws Error requires (!readonly) {
         var snapshot = create_snapshot ();
 
         string? name = null;
-        if (!(AUTOMATIC in flags))
+        if (reason == MANUAL && reason == QUICK_SAVE)
             name = make_name ();
 
         yield runner.save_into_snapshot (
-            snapshot, name, provider, NO_STATE in flags
+            snapshot, name, provider, reason == POWEROFF
         );
 
         snapshots.insert_sorted (
             snapshot, (CompareDataFunc<Object>) Snapshot.compare
         );
 
-        if (MARK_AS_AUTOLOAD in flags)
+        if (reason == MANUAL || reason == QUICK_SAVE || reason == RESTART)
             autoload_snapshot = snapshot;
 
         return snapshot;

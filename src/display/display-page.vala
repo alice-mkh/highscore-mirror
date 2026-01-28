@@ -263,7 +263,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     public async void quick_save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, this, MARK_AS_AUTOLOAD);
+            yield snapshot_manager.save_snapshot (runner, this, QUICK_SAVE);
             reset_autosave ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -284,7 +284,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             stop_autosave ();
             yield runner.pause ();
             var snapshot = yield snapshot_manager.save_snapshot (
-                runner, this, AUTOMATIC
+                runner, this, CLOSE
             );
             yield snapshot_manager.trim_autosaves ();
             view.show_snapshot (snapshot);
@@ -306,7 +306,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             stop_autosave ();
             yield snapshot_manager.save_snapshot (
-                runner, this, AUTOMATIC | MARK_AS_AUTOLOAD
+                runner, this, RESTART
             );
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
@@ -337,7 +337,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private async void auto_save () {
         try {
-            yield snapshot_manager.save_snapshot (runner, this, AUTOMATIC);
+            yield snapshot_manager.save_snapshot (runner, this, AUTOSAVE);
             yield snapshot_manager.trim_autosaves ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -352,7 +352,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
         if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
             try {
-                yield snapshot_manager.save_snapshot (runner, this, AUTOMATIC);
+                yield snapshot_manager.save_snapshot (runner, this, LOAD);
             } catch (Error e) {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to save before loading: %s", e.message);
@@ -836,7 +836,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void power_off () {
         try {
             yield snapshot_manager.save_snapshot (
-                runner, this, AUTOMATIC | NO_STATE
+                runner, this, POWEROFF
             );
             yield runner.stop ();
         } catch (Error e) {
