@@ -185,8 +185,6 @@ public class Highscore.SnapshotManager : Object {
         if (MARK_AS_AUTOLOAD in flags)
             autoload_snapshot = snapshot;
 
-        print ("SAved\n");
-
         return snapshot;
     }
 
