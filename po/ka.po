@@ -1,21 +1,21 @@
 # Georgian translation for highscore.
 # Copyright (C) 2025 highscore's authors
 # This file is distributed under the same license as the highscore package.
-# Ekaterine Papava <papava.e@gtu.ge>, 2026.
+# Ekaterine Papava <papava.e@gtu.ge>, 2025-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-01 02:43+0000\n"
-"PO-Revision-Date: 2026-01-03 04:11+0100\n"
+"POT-Creation-Date: 2026-01-28 18:58+0000\n"
+"PO-Revision-Date: 2026-01-29 06:07+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
@@ -292,94 +292,111 @@ msgstr "_დახმარება"
 msgid "_About Highscore"
 msgstr ""
 
-#: src/display/display-page.vala:347
+#: src/display/display-page.vala:348
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:361
+#: src/display/display-page.vala:365
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr ""
 
-#: src/display/display-page.vala:519
+#: src/display/display-page.vala:538
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr ""
 
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:585
 msgid "Install firmware to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:568
+#: src/display/display-page.vala:587
 #, c-format
 msgid "Install %s to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:595
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:582
+#: src/display/display-page.vala:601
 msgid "Missing Firmware"
 msgstr ""
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:604
 msgid "Install _Firmware"
 msgstr ""
 
-#: src/display/display-page.vala:591 src/standalone-window.vala:75
+#: src/display/display-page.vala:610 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:592
+#: src/display/display-page.vala:611
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:659
+#: src/display/display-page.vala:684
 msgid "Unable to stop core"
 msgstr ""
 
-#: src/display/display-page.vala:690 src/display/display-page.vala:704
+#: src/display/display-page.vala:715 src/display/display-page.vala:729
 msgid "Missing Core"
 msgstr ""
 
-#: src/display/display-page.vala:691
+#: src/display/display-page.vala:716
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:693
+#: src/display/display-page.vala:718
 msgid "Install _Extension"
 msgstr ""
 
-#: src/display/display-page.vala:705
+#: src/display/display-page.vala:730
 #, c-format
 msgid "No %s core found"
 msgstr ""
 
-#: src/display/display-page.vala:724 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:752 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "თამაში ავარიულად დასრულდა"
 
-#: src/display/display-page.vala:786
+#: src/display/display-page.vala:818
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:861 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:865
+#, c-format
+msgid "Failed to save data and stop: %s"
+msgstr "მონაცემების შენახვა და გაჩერება ჩავარდა: %s"
+
+#: src/display/display-page.vala:870
+msgid "Game Powered Off"
+msgstr ""
+
+#: src/display/display-page.vala:871
+msgid "Press Restart to continue"
+msgstr ""
+
+#: src/display/display-page.vala:873
+msgid "Restart"
+msgstr "გადატვირთვა"
+
+#: src/display/display-page.vala:924 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – შეჩერებულია"
 
-#: src/display/display-page.vala:863 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:926 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "შეჩერება"
 
-#: src/display/display-page.vala:887 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:950 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -387,34 +404,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:991
 #, c-format
 msgid "Playing %s"
 msgstr "%s-ის დაკვრა"
 
-#: src/display/display-page.vala:1103
+#: src/display/display-page.vala:1166
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1107
+#: src/display/display-page.vala:1170
 msgid "Click to View Controls"
 msgstr ""
 
-#: src/display/display-page.vala:1140
+#: src/display/display-page.vala:1203
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:1148
+#: src/display/display-page.vala:1211
 msgid "Screenshot saved"
 msgstr ""
 
-#: src/display/display-page.vala:1149
+#: src/display/display-page.vala:1212
 msgid "Click to open"
 msgstr "დააწკაპუნეთ გასახსნელად"
 
-#: src/display/display-page.vala:1195
+#: src/display/display-page.vala:1258
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr ""
@@ -478,13 +495,12 @@ msgid "R_estart"
 msgstr "გადა_ტვირთვა"
 
 #: src/display/overlay-menu/overlay-menu.blp:64
-msgid "_Save"
-msgstr "_შენახვა"
+msgid "Quick _Save"
+msgstr "_სწრაფი შენახვა"
 
 #: src/display/overlay-menu/overlay-menu.blp:69
-#: src/snapshot/snapshot-list.blp:104
-msgid "_Load"
-msgstr "_ჩატვირთვა"
+msgid "Quick _Load"
+msgstr "ს_წრაფი ჩატვირთვა"
 
 #: src/display/overlay-menu/overlay-menu.blp:87
 #: src/welcome/welcome-finish-page.blp:11
@@ -1207,7 +1223,7 @@ msgstr "სკანირება…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:991
 #: src/properties/properties-main-page.vala:54
-#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
+#: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
 msgstr "გაუ_ქმება"
@@ -1265,6 +1281,7 @@ msgstr ""
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] ""
+msgstr[1] ""
 
 #: src/library/library-page.vala:551 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
@@ -1323,18 +1340,21 @@ msgstr "გა_უქმება"
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] ""
+msgstr[1] ""
 
 #: src/library/library-page.vala:911
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] ""
+msgstr[1] ""
 
 #: src/library/library-page.vala:918
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] ""
+msgstr[1] ""
 
 #: src/library/library-page.vala:972
 #, c-format
@@ -2610,12 +2630,12 @@ msgid "Enter a new title for this game"
 msgstr ""
 
 #: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
-#: src/snapshot/snapshot-row.vala:40
+#: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "_სახელის გადარქმევა"
 
 #: src/properties/properties-main-page.vala:65
-#: src/snapshot/snapshot-row.vala:49
+#: src/snapshot/snapshot-row.vala:62
 msgid "Enter Name"
 msgstr ""
 
@@ -2685,12 +2705,16 @@ msgstr ""
 msgid "_New Snapshot"
 msgstr ""
 
-#: src/snapshot/snapshot-manager.vala:236 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "_ჩატვირთვა"
+
+#: src/snapshot/snapshot-manager.vala:262 src/snapshot/snapshot-row.vala:111
 msgid "Autosave"
 msgstr "ავტომატური შენახვა"
 
-#: src/snapshot/snapshot-manager.vala:254
-#: src/snapshot/snapshot-manager.vala:286
+#: src/snapshot/snapshot-manager.vala:280
+#: src/snapshot/snapshot-manager.vala:312
 #, c-format
 msgid "New Snapshot %s"
 msgstr ""
@@ -2699,71 +2723,91 @@ msgstr ""
 msgid "More"
 msgstr "მეტი"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:46
 msgid "Enter a name for this snapshot"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:48
 #, c-format
 msgid "Enter new name for %s"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:37
+#: src/snapshot/snapshot-row.vala:50
 msgid "Rename"
 msgstr "სახელის გადარქმევა"
 
-#: src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-row.vala:108
+msgid "Quick Save"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:113
+msgid "Undo Load"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:115
+msgid "Undo Restart"
+msgstr "გადატვირთვის გაუქმება"
+
+#: src/snapshot/snapshot-row.vala:137
 msgid "This snapshot was created with a different core"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:114
+#: src/snapshot/snapshot-row.vala:140
 msgid "This snapshot was created with an older core version"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:117
+#: src/snapshot/snapshot-row.vala:143
 msgid "This snapshot was created with different firmware"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:120
+#: src/snapshot/snapshot-row.vala:146
 msgid "This snapshot was created with firmware that is missing"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:125
+#: src/snapshot/snapshot-row.vala:149
+msgid "This snapshot only contains save data, but not a save state"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:154
 msgid "Different core"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:127
+#: src/snapshot/snapshot-row.vala:156
 msgid "Older core version"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:129
+#: src/snapshot/snapshot-row.vala:158
 msgid "Different firmware"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:131
+#: src/snapshot/snapshot-row.vala:160
 msgid "Missing firmware"
 msgstr ""
 
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:162
+msgid "Missing save state"
+msgstr ""
+
+#: src/snapshot/snapshot-row.vala:166
 msgid "This snapshot is incompatible:"
 msgstr ""
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:164
+#: src/snapshot/snapshot-row.vala:195
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:170
+#: src/snapshot/snapshot-row.vala:201
 #, no-c-format
 msgid "Yesterday %X"
 msgstr ""
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:176
+#: src/snapshot/snapshot-row.vala:207
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2771,7 +2815,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:183
+#: src/snapshot/snapshot-row.vala:214
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2779,7 +2823,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:190
+#: src/snapshot/snapshot-row.vala:221
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
