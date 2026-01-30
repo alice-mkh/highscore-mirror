@@ -390,13 +390,13 @@ public class Highscore.Runner : Object {
         if (!running)
             return;
 
-        dmabuf = null;
-
         input_handler.stop_rumble ();
 
         yield process.stop ();
         proxy = null;
         stopped (null);
+
+        dmabuf = null;
 
         if (save_location != null) {
             yield FileUtils.delete_recursively (save_location.get_parent ());
