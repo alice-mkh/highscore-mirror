@@ -219,6 +219,9 @@ public class Highscore.Snapshot : Object {
             platform = manager.game.platform;
         }
 
+        if (manager.game != null)
+            platform_metadata = manager.game.platform.create_snapshot_metadata ();
+
         if (reason.needs_state ()) {
             core_name = keyfile.get_string ("Metadata", "Core");
 
@@ -321,6 +324,9 @@ public class Highscore.Snapshot : Object {
                     firmware[k] = { sums[0], sums[1] };
                 }
             }
+
+            if (platform_metadata != null)
+                platform_metadata.load (keyfile);
         } else {
             core_name = "";
             core_version = "";
@@ -333,12 +339,6 @@ public class Highscore.Snapshot : Object {
             colorburst_phase = 0;
             interlacing = NONE;
             overscan.init (0, 0);
-        }
-
-        if (manager.game != null) {
-            platform_metadata = manager.game.platform.create_snapshot_metadata ();
-            if (platform_metadata != null)
-                platform_metadata.load (keyfile);
         }
     }
 
@@ -377,9 +377,8 @@ public class Highscore.Snapshot : Object {
         this.colorburst_phase = colorburst_phase;
         this.platform_metadata = platform_metadata;
 
-        foreach (var f in firmware) {
+        foreach (var f in firmware)
             this.firmware[f.nick] = { f.get_md5sum (), f.get_sha512sum () };
-        }
 
         block_metadata_writes = false;
 
@@ -456,10 +455,10 @@ public class Highscore.Snapshot : Object {
             keyfile.set_integer ("Overscan", "Bottom", overscan.bottom);
             keyfile.set_integer ("Overscan", "Left",   overscan.left);
             keyfile.set_integer ("Overscan", "Right",  overscan.right);
-        }
 
-        if (platform_metadata != null)
-            platform_metadata.save (keyfile);
+            if (platform_metadata != null)
+                platform_metadata.save (keyfile);
+        }
 
         var metadata_file = get_metadata_file ();
 
