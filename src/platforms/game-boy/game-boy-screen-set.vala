@@ -86,8 +86,6 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
 }
 
 public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
-    public Hs.GameBoyModel model { get; set; }
-
     private GameSettings game_settings;
     private ColorCorrectionMode color_correction_mode;
 
@@ -96,11 +94,6 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     construct {
-        notify["model"].connect (() => {
-            filter_changed ();
-            filter_platform_changed ();
-        });
-
         game_settings = new GameSettings (game);
 
         game_settings.changed["game-boy:color-correction-mode"].connect (() => {
@@ -114,21 +107,6 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
         color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
             "color-correction-mode", GAME_BOY
         );
-
-        if (snapshot != null) {
-            var metadata = snapshot.platform_metadata as SnapshotMetadata;
-            model = metadata.model;
-
-            if (runner != null) {
-                var delegate = runner.delegate as RunnerDelegate;
-
-                delegate.bind_property ("model", this, "model", DEFAULT);
-            }
-        } else if (runner != null) {
-            var delegate = runner.delegate as RunnerDelegate;
-
-            delegate.bind_property ("model", this, "model", SYNC_CREATE);
-        }
     }
 
     public override string get_filter_path () {
