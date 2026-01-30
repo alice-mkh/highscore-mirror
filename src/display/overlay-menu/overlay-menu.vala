@@ -129,6 +129,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
             insert_action_group (platform_prefix, platform_group);
 
             platform_group.action_state_changed.connect (action_state_changed_cb);
+            platform_addin.resume.connect (resume_cb);
 
             root_page.set_platform_addin (platform_addin);
         }
@@ -137,6 +138,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
     protected override void unmap () {
         if (platform_addin != null) {
             platform_group.action_state_changed.disconnect (action_state_changed_cb);
+            platform_addin.resume.disconnect (resume_cb);
 
             insert_action_group (platform_prefix, null);
             platform_prefix = null;
@@ -146,6 +148,10 @@ public class Highscore.OverlayMenu : Adw.Bin {
         }
 
         base.unmap ();
+    }
+
+    private void resume_cb () {
+        resume ();
     }
 
     protected override bool grab_focus () {
