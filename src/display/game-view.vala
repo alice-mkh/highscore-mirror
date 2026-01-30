@@ -28,6 +28,9 @@ public class Highscore.GameView : Adw.Bin {
                 runner.disconnect (uses_pointer_id);
                 uses_pointer_id = 0;
 
+                runner.disconnect (redraw_id);
+                redraw_id = 0;
+
                 runner.notify["touch-overlay-name"].disconnect (recreate_touch_overlay);
                 runner.notify["touch-player"].disconnect (recreate_touch_overlay);
                 runner.notify["loading"].disconnect (recreate_touch_overlay);
@@ -58,6 +61,13 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["loading"].connect (recreate_touch_overlay);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
 
+                redraw_id = runner.redraw.connect (() => {
+                    if (will_clear_snapshot) {
+                        set_screen_set (runner.screen_set);
+                        will_clear_snapshot = false;
+                    }
+                });
+
                 set_screen_set (runner.screen_set);
             }
 
@@ -70,6 +80,7 @@ public class Highscore.GameView : Adw.Bin {
     private OverlayView? touch_overlay;
 
     private ulong uses_pointer_id;
+    private ulong redraw_id;
 
     private Gtk.EventControllerMotion? motion_controller;
     private int? active_screen_id;
@@ -84,6 +95,7 @@ public class Highscore.GameView : Adw.Bin {
     private Snapshot? previewed_snapshot;
 
     private ScreenSet? screen_set;
+    private bool will_clear_snapshot;
 
     public GameView (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
@@ -585,7 +597,10 @@ public class Highscore.GameView : Adw.Bin {
 
         display.clear_snapshot (now);
 
-        set_screen_set (runner.screen_set);
+        if (now)
+            set_screen_set (runner.screen_set);
+        else
+            will_clear_snapshot = true;
 
         if (touch_overlay != null)
             touch_overlay.refresh_enabled ();
@@ -593,6 +608,7 @@ public class Highscore.GameView : Adw.Bin {
 
     public void clear () {
         display.clear ();
+        set_screen_set (null);
     }
 
     public Gdk.Texture? get_raw_texture () {
