@@ -15,31 +15,44 @@ public class Highscore.NotificationArea : Adw.Bin {
     }
 
     public void add (NotificationPopup popup) {
-        var revealer = new Gtk.Revealer () {
+        var inner_revealer = new Gtk.Revealer () {
             child = popup,
             transition_type = SLIDE_LEFT,
             transition_duration = 200,
             halign = END,
         };
 
-        revealer.notify["child-revealed"].connect (() => {
-            if (!revealer.child_revealed) {
-                box.remove (revealer);
+        var outer_revealer = new Gtk.Revealer () {
+            child = inner_revealer,
+            transition_type = SLIDE_UP,
+            transition_duration = 200,
+        };
+
+        inner_revealer.notify["child-revealed"].connect (() => {
+            if (!inner_revealer.child_revealed)
+                outer_revealer.reveal_child = false;
+        });
+
+        outer_revealer.notify["child-revealed"].connect (() => {
+            if (!outer_revealer.child_revealed) {
+                box.remove (outer_revealer);
                 n_popups--;
 
                 update_empty ();
+            } else {
+                inner_revealer.reveal_child = true;
             }
         });
 
         popup.dismissed.connect (() => {
-            revealer.reveal_child = false;
+            inner_revealer.reveal_child = false;
         });
 
-        box.append (revealer);
+        box.append (outer_revealer);
 
         n_popups++;
         update_empty ();
-        revealer.reveal_child = true;
+        outer_revealer.reveal_child = true;
         popup.start_timer ();
     }
 
