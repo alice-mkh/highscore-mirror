@@ -29,6 +29,8 @@
 
 .placeholder {
   background: black;
+  --accent-bg-color: white;
+  --accent-fg-color: black;
 }
 
 @media not (prefers-color-scheme: dark) {
