@@ -8,6 +8,7 @@ runner_sources = [
   'platforms/mega-drive.vala',
   'platforms/nes.vala',
   'platforms/nintendo-64.vala',
+  'platforms/nintendo-ds.vala',
   'platforms/pc-engine.vala',
   'platforms/playstation.vala',
   'platforms/sega-saturn.vala',

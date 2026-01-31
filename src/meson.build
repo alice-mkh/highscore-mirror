@@ -244,8 +244,10 @@ highscore_sources = [
   'platforms/nintendo-ds/nintendo-ds-overlay-menu.vala',
   'platforms/nintendo-ds/nintendo-ds-parser.vala',
   'platforms/nintendo-ds/nintendo-ds-platform.vala',
+  'platforms/nintendo-ds/nintendo-ds-proxy.vala',
   'platforms/nintendo-ds/nintendo-ds-runner-delegate.vala',
   'platforms/nintendo-ds/nintendo-ds-screen-set.vala',
+  'platforms/nintendo-ds/nintendo-ds-snapshot-metadata.vala',
 
   'platforms/pc-engine/pc-engine-controller-set.vala',
   'platforms/pc-engine/pc-engine-parser.vala',

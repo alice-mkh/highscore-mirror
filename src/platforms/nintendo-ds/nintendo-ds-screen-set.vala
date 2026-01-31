@@ -84,6 +84,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool flipped { get; set; }
+    public bool lid_closed { get; set; }
 
     private ColorCorrectionMode color_correction_mode;
     private GameSettings game_settings;
@@ -98,8 +99,26 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         notify["bottom-screen-left"].connect (() => update_layout (true));
         notify["show-bottom-screen"].connect (() => update_layout (true));
         notify["flipped"].connect (() => update_layout (true));
+        notify["lid-closed"].connect (update_placeholder);
+
+        if (snapshot != null) {
+            var metadata = snapshot.platform_metadata as SnapshotMetadata;
+
+            lid_closed = metadata.lid_closed;
+
+            if (runner != null) {
+                var delegate = runner.delegate as RunnerDelegate;
+
+                delegate.bind_property ("lid-closed", this, "lid-closed", DEFAULT);
+            }
+        } else if (runner != null) {
+            var delegate = runner.delegate as RunnerDelegate;
+
+            delegate.bind_property ("lid-closed", this, "lid-closed", SYNC_CREATE);
+        }
 
         update_layout (false);
+        update_placeholder ();
 
         game_settings = new GameSettings (game);
         settings = game_settings.get_platform (NINTENDO_DS);
@@ -123,6 +142,11 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
             "color-correction-mode", NINTENDO_DS
         );
+
+        placeholder_icon_name = "nintendo-ds-layouts-symbolic";
+        placeholder_title = _("Lid Closed");
+        placeholder_description = _("Open the lid to resume the game");
+        placeholder_button_label = _("Open Lid");
     }
 
     private void update_layout (bool animate) {
@@ -166,6 +190,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         layout_changed (animate);
         secondary_layout_changed (animate);
         touch_overlay_changed ();
+    }
+
+    private void update_placeholder () {
+        has_placeholder = lid_closed;
     }
 
     public override Screen[] get_screens () {

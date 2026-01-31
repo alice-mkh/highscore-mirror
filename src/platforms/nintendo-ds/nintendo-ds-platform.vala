@@ -51,4 +51,8 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
     }
+
+    public override SnapshotPlatformMetadata? create_snapshot_metadata () {
+        return new SnapshotMetadata ();
+    }
 }

@@ -42,6 +42,11 @@ namespace Highscore {
                 return connection.register_object<Nintendo64.Server> (
                     @"$path$name", server
                 );
+            case NINTENDO_DS:
+                var server = Object.new (typeof (NintendoDs.Server), runner: runner, core: core, null) as NintendoDs.Server;
+                return connection.register_object<NintendoDs.Server> (
+                    @"$path$name", server
+                );
             case PC_ENGINE:
                 var server = Object.new (typeof (PcEngine.Server), runner: runner, core: core, null) as PcEngine.Server;
                 return connection.register_object<PcEngine.Server> (
@@ -104,6 +109,10 @@ namespace Highscore {
                 );
             case NINTENDO_64:
                 return yield connection.get_proxy<Nintendo64.Proxy> (
+                    null, @"$path$name", DO_NOT_LOAD_PROPERTIES
+                );
+            case NINTENDO_DS:
+                return yield connection.get_proxy<NintendoDs.Proxy> (
                     null, @"$path$name", DO_NOT_LOAD_PROPERTIES
                 );
             case PC_ENGINE:

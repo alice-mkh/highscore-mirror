@@ -5,10 +5,12 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
     public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
+    public bool lid_closed { get; set; }
 
     private SimpleAction flip_action;
     private SimpleAction swap_screens_action;
     private SimpleAction change_screen_action;
+    private SimpleAction close_lid_action;
 
     public override string get_action_prefix () {
         return "ds";
@@ -40,7 +42,15 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
         });
         add_action (change_screen_action);
 
+        close_lid_action = new SimpleAction ("close-lid", null);
+        close_lid_action.activate.connect (() => {
+            lid_closed = true;
+            resume ();
+        });
+        add_action (close_lid_action);
+
         notify["layout-mode"].connect (update_actions);
+        notify["lid-closed"].connect (update_actions);
 
         update_actions ();
     }
@@ -51,5 +61,6 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
             layout_mode == SIDE_BY_SIDE || layout_mode == SEPARATE_WINDOWS
         );
         change_screen_action.set_enabled (layout_mode == SINGLE_SCREEN);
+        close_lid_action.set_enabled (!lid_closed);
     }
 }

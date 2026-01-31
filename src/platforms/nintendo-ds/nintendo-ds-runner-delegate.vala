@@ -7,10 +7,13 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public bool show_bottom_screen { get; set; }
 
     public bool mic_active { get; set; }
+    public bool lid_closed { get; set; }
 
     public LayoutMode last_layout_mode = VERTICAL;
 
     private Settings settings;
+
+    private bool explicit_lid_sync;
 
     public RunnerDelegate (Runner runner) {
         Object (runner: runner);
@@ -31,6 +34,13 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             runner.input_buffer.modify_input_state (state => {
                 state->nintendo_ds.mic_active = mic_active;
             });
+        });
+
+        notify["lid-closed"].connect (() => {
+            if (explicit_lid_sync)
+                return;
+
+            sync_lid_closed.begin ();
         });
 
         var game_settings = new GameSettings (runner.game);
@@ -64,6 +74,43 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         runner.secondary_view_name = secondary_name;
     }
 
+    private async void sync_lid_closed () throws Error {
+        if (!runner.running)
+            return;
+
+        var proxy = runner.get_platform_proxy (NINTENDO_DS) as Proxy;
+
+        yield proxy.set_lid_closed (lid_closed);
+    }
+
+    public override async void after_load () throws Error {
+        yield sync_lid_closed ();
+    }
+
+    public override async void after_reset (bool hard) throws Error {
+        yield set_lid_closed_async (false);
+    }
+
+    public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
+
+        yield set_lid_closed_async (platform_metadata.lid_closed);
+    }
+
+    public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
+        var platform_metadata = metadata as SnapshotMetadata;
+
+        platform_metadata.lid_closed = lid_closed;
+    }
+
+    private async void set_lid_closed_async (bool closed) throws Error {
+        explicit_lid_sync = true;
+        lid_closed = closed;
+        explicit_lid_sync = false;
+
+        yield sync_lid_closed ();
+    }
+
     public override void secondary_view_closed () {
         if (layout_mode == SEPARATE_WINDOWS)
             layout_mode = last_layout_mode;
@@ -86,6 +133,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         bind_property (
             "show-bottom-screen", switcher, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
         );
+        bind_property (
+            "lid-closed", switcher, "lid-closed", SYNC_CREATE | BIDIRECTIONAL
+        );
 
         return switcher;
     }
@@ -105,6 +155,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
         bind_property (
             "show-bottom-screen", menu, "show-bottom-screen", SYNC_CREATE | BIDIRECTIONAL
         );
+        bind_property (
+            "lid-closed", menu, "lid-closed", SYNC_CREATE | BIDIRECTIONAL
+        );
 
         return menu;
     }
@@ -118,5 +171,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         if (layout_mode == SINGLE_SCREEN || layout_mode == SEPARATE_WINDOWS)
             show_bottom_screen = !show_bottom_screen;
+    }
+
+    public override void placeholder_activated () {
+        lid_closed = false;
     }
 }

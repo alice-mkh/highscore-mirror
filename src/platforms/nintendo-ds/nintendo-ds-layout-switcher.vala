@@ -6,6 +6,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
+    public bool lid_closed { get; set; }
 
     [GtkChild]
     private unowned Gtk.MenuButton menu_button;
@@ -14,6 +15,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
         update_state ();
 
         notify["layout-mode"].connect (update_state);
+        notify["lid-closed"].connect (update_state);
     }
 
     static construct {
@@ -39,6 +41,12 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
 
             switcher.show_bottom_screen = !switcher.show_bottom_screen;
         });
+
+        install_action ("ds.close-lid", null, widget => {
+            var switcher = widget as LayoutSwitcher;
+
+            switcher.lid_closed = true;
+        });
     }
 
     private void update_state () {
@@ -48,6 +56,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
         );
         action_set_enabled ("ds.flip", layout_mode == BOOK);
         action_set_enabled ("ds.change-screen", layout_mode == SINGLE_SCREEN);
+        action_set_enabled ("ds.close-lid", !lid_closed);
     }
 
     public void track_fullscreen (FullscreenView view) {
