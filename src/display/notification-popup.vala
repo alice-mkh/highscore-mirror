@@ -9,12 +9,12 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     public string icon_name { get; set; }
     public string title { get; set; }
-    public string description { get; set; }
+    public string? description { get; set; }
 
     private uint timeout_id;
     private bool hiding;
 
-    public NotificationPopup (string icon_name, string title, string description) {
+    public NotificationPopup (string icon_name, string title, string? description) {
         Object (icon_name: icon_name, title: title, description: description);
     }
 
@@ -75,6 +75,11 @@ public class Highscore.NotificationPopup : Adw.Bin {
     private void leave_cb () {
         if (!hiding)
             start_timer ();
+    }
+
+    [GtkCallback]
+    private bool string_is_not_empty (string? str) {
+        return str != null && str != "";
     }
 }
 

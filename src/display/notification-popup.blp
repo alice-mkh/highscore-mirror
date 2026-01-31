@@ -27,6 +27,7 @@ template $HighscoreNotificationPopup: Adw.Bin {
       Box {
         orientation: vertical;
         spacing: 6;
+        valign: center;
 
         Label title {
           label: bind template.title;
@@ -40,6 +41,7 @@ template $HighscoreNotificationPopup: Adw.Bin {
 
         Label description {
           label: bind template.description;
+          visible: bind $string_is_not_empty(template.description) as <bool>;
           xalign: 0;
           wrap: true;
 
