@@ -54,6 +54,13 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
             "5d6499ab8bf17e45d574ca57e636ce36f9c71183a4a09b06b9d97912b31e3fb0f8daf086bf90853f87574f73033048d9768d7f4d0704dea1f3a235588c81068f"
         );
 
+        // SCPH-7000W "10 million model" BIOS v4.1 (Japan)
+        firmware.add_version (
+            "v4.1w",
+            "b84be139db3ee6cbd075630aa20a6553",
+            "e52f5e93992f65a9c9df18e2eb0907f291fa1bb9ceb3336a7c271cc0ab06aaabd19f18d52d38bedfb6c029a37fe228682efa5560ccccd19f0c1e2a42091aa466"
+        );
+
         // PS Classic BIOS v4.5 (Region-Free)
         jp_firmware.add_version (
             "psc-v4.5",
@@ -150,15 +157,5 @@ public class Highscore.PlayStation.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (eu_firmware);
-
-        // Region-free BIOS
-        foreach (var firmware in list_firmware ()) {
-            // SCPH-7000W "10 million model" BIOS v4.1 (Japan)
-            firmware.add_version (
-                "v4.1w",
-                "b84be139db3ee6cbd075630aa20a6553",
-                "e52f5e93992f65a9c9df18e2eb0907f291fa1bb9ceb3336a7c271cc0ab06aaabd19f18d52d38bedfb6c029a37fe228682efa5560ccccd19f0c1e2a42091aa466"
-            );
-        }
     }
 }
