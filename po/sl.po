@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-28 18:58+0000\n"
-"PO-Revision-Date: 2026-01-29 14:27+0100\n"
+"POT-Creation-Date: 2026-01-31 17:14+0000\n"
+"PO-Revision-Date: 2026-01-31 18:51+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1384,7 +1384,7 @@ msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Te igre ni mogoče premakniti v koš. Jo želite namesto tega trajno izbrisati?"
 
-#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:93
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -1932,19 +1932,36 @@ msgstr "Preobrni"
 msgid "Change Screen"
 msgstr "Zamenjaj zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:68
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:62
+msgid "Close Lid"
+msgstr "Zapri pokrov"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "Spodnji zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
 
 #: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
 msgid "DS Lite"
 msgstr "DS Lite"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:147
+msgid "Lid Closed"
+msgstr "Pokrov zaprt"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:148
+msgid "Open the lid to resume the game"
+msgstr "Odprite pokrov, da nadaljujete z igro"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:149
+msgid "Open Lid"
+msgstr "Odpri pokrov"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controller-set.vala:9
@@ -2651,7 +2668,7 @@ msgstr "Uredi naslov"
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:88
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "_Preimenuj"
@@ -2741,7 +2758,7 @@ msgstr "Samodejno shranjevanje"
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
 
-#: src/snapshot/snapshot-row.blp:54
+#: src/snapshot/snapshot-row.blp:72
 msgid "More"
 msgstr "Dodatno"
 
