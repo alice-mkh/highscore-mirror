@@ -247,14 +247,9 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
               }
 
               [overlay]
-              Revealer notification_revealer {
+              $HighscoreNotificationArea notification_area {
                 halign: end;
                 valign: end;
-                can-focus: bind notification_revealer.reveal-child;
-                can-target: bind notification_revealer.reveal-child;
-                transition-type: slide_left;
-                transition-duration: 200;
-                notify::child-revealed => $notification_revealed_cb();
               }
             };
           }

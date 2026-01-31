@@ -18,7 +18,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     [GtkChild]
     private unowned OverlayMenu overlay_menu;
     [GtkChild]
-    private unowned Gtk.Revealer notification_revealer;
+    private unowned NotificationArea notification_area;
     [GtkChild]
     private unowned FullscreenView fullscreen_view;
     [GtkChild]
@@ -962,12 +962,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             overlay_menu.clear ();
     }
 
-    [GtkCallback]
-    private void notification_revealed_cb () {
-        if (!notification_revealer.child_revealed)
-            notification_revealer.child = null;
-    }
-
     private void inhibit (Gtk.ApplicationInhibitFlags flags) {
         set_inhibit_flags (inhibit_flags | flags);
     }
@@ -1172,14 +1166,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         popup.clicked.connect (() => {
             show_controls (true);
         });
-        popup.dismissed.connect (() => {
-            notification_revealer.reveal_child = false;
-        });
-
-        notification_revealer.child = popup;
-        notification_revealer.reveal_child = true;
-
-        popup.start_timer ();
+        notification_area.add (popup);
 
         last_controller_type = controller_type;
     }
@@ -1203,25 +1190,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 _("Failed to open screenshot: %s"), e.message)
             );
         }
-    }
-
-    private void show_screenshot_notification (File screenshot) {
-        var popup = new NotificationPopup (
-            "screenshot-symbolic",
-            _("Screenshot saved"),
-            _("Click to open")
-        );
-        popup.clicked.connect (() => {
-            open_screenshot.begin (screenshot);
-        });
-        popup.dismissed.connect (() => {
-            notification_revealer.reveal_child = false;
-        });
-
-        notification_revealer.child = popup;
-        notification_revealer.reveal_child = true;
-
-        popup.start_timer ();
     }
 
     public Gdk.Texture? get_raw_texture () {
@@ -1252,7 +1220,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             var file = yield screenshot.save ();
 
-            show_screenshot_notification (file);
+            var popup = new NotificationPopup (
+                "screenshot-symbolic",
+                _("Screenshot saved"),
+                _("Click to open")
+            );
+            popup.clicked.connect (() => {
+                open_screenshot.begin (file);
+            });
+            notification_area.add (popup);
         } catch (Error e) {
             add_toast (new Adw.Toast.format (
                 _("Failed to save screenshot: %s"),

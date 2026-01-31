@@ -77,3 +77,4 @@ public class Highscore.NotificationPopup : Adw.Bin {
             start_timer ();
     }
 }
+

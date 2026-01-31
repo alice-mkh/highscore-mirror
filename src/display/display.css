@@ -88,15 +88,25 @@ rumble-indicator {
   -gtk-icon-shadow: 0 0 3px black;
 }
 
+notification-area {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+notification-area > box {
+  border-spacing: 12px;
+}
+
 notification-popup > .card {
   background-color: var(--popover-bg-color);
   color: var(--popover-fg-color);
-  margin: 12px;
+  margin-left: 12px;
+  margin-right: 12px;
   padding: 12px;
   min-width: 300px;
 }
 
-notification-popup > .card .icon {
+notification-popup .icon {
   min-width: 48px;
   min-height: 48px;
   -gtk-icon-size: 24px;
