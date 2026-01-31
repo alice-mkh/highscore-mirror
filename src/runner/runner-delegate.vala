@@ -42,4 +42,6 @@ public class Highscore.RunnerDelegate : Object {
     }
 
     public virtual void secondary_view_closed () {}
+
+    public virtual void placeholder_activated () {}
 }

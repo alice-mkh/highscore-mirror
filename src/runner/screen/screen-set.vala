@@ -23,6 +23,12 @@ public class Highscore.ScreenSet : Object {
     public ScreenLayout layout { get; set; }
     public ScreenLayout? secondary_layout { get; set; }
 
+    public bool has_placeholder { get; set; }
+    public string placeholder_icon_name { get; set; }
+    public string placeholder_title { get; set; }
+    public string placeholder_description { get; set; }
+    public string? placeholder_button_label { get; set; }
+
     public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
         Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
     }

@@ -27,6 +27,10 @@
   background: black;
 }
 
+.placeholder {
+  background: black;
+}
+
 @media not (prefers-color-scheme: dark) {
   .display-window adaptive-preview {
     background: #fafafb;

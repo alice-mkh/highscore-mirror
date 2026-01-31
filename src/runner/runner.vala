@@ -677,4 +677,8 @@ public class Highscore.Runner : Object {
     public uint get_frame_number () {
         return frame_number;
     }
+
+    public void placeholder_activated () {
+        delegate.placeholder_activated ();
+    }
 }

@@ -20,6 +20,7 @@ highscore_sources = [
   'display/game-view.vala',
   'display/gl-display.vala',
   'display/notification-popup.vala',
+  'display/placeholder-page.vala',
   'display/rumble-indicator.vala',
   'display/screenshot.vala',
   'display/secondary-window.vala',
@@ -462,6 +463,7 @@ highscore_blueprints = [
 
   'display/display-page.blp',
   'display/notification-popup.blp',
+  'display/placeholder-page.blp',
   'display/secondary-window.blp',
 
   'input/gamepad/gamepad-hint-bar.blp',

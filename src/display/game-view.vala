@@ -75,9 +75,11 @@ public class Highscore.GameView : Adw.Bin {
         }
     }
 
+    private Gtk.Stack stack;
     private Gtk.Overlay overlay;
     private GLDisplay display;
     private OverlayView? touch_overlay;
+    private PlaceholderPage placeholder;
 
     private ulong uses_pointer_id;
     private ulong redraw_id;
@@ -115,6 +117,18 @@ public class Highscore.GameView : Adw.Bin {
         overlay = new Gtk.Overlay ();
         overlay.child = offload;
 
+        stack = new Gtk.Stack () {
+            hhomogeneous = false,
+            vhomogeneous = false,
+        };
+
+        stack.add_named (overlay, "game");
+
+        placeholder = new PlaceholderPage ();
+        bind_property ("top-inset",    placeholder, "margin-top",    SYNC_CREATE);
+        bind_property ("bottom-inset", placeholder, "margin-bottom", SYNC_CREATE);
+        stack.add_named (placeholder, "placeholder");
+
         var indicator = new RumbleIndicator () {
             valign = END,
             halign = END,
@@ -124,11 +138,11 @@ public class Highscore.GameView : Adw.Bin {
         bind_property ("bottom-inset", indicator, "margin-bottom", SYNC_CREATE);
         overlay.add_overlay (indicator);
 
-        child = overlay;
+        child = stack;
 
         var controller = new Gtk.EventControllerKey ();
         controller.key_pressed.connect ((keyval, keycode, state) => {
-            if (runner == null)
+            if (runner == null || screen_set.has_placeholder)
                 return Gdk.EVENT_PROPAGATE;
 
             var key = Keyboard.Key.from_keycode (keycode - 8);
@@ -151,7 +165,7 @@ public class Highscore.GameView : Adw.Bin {
 
         var focus_controller = new Gtk.EventControllerFocus ();
         focus_controller.leave.connect (() => {
-            if (runner == null)
+            if (runner == null || screen_set.has_placeholder)
                 return;
 
             runner.focus_leave ();
@@ -196,6 +210,9 @@ public class Highscore.GameView : Adw.Bin {
 
         var legacy_controller = new Gtk.EventControllerLegacy ();
         legacy_controller.event.connect (event => {
+            if (runner == null || screen_set.has_placeholder)
+                return Gdk.EVENT_PROPAGATE;
+
             var type = event.get_event_type ();
             var sequence = event.get_event_sequence ();
 
@@ -400,15 +417,20 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     private void set_screen_set (ScreenSet? new_screen_set) {
-        if (screen_set != null)
+        if (screen_set != null) {
             screen_set.touch_overlay_changed.disconnect (recreate_touch_overlay);
+            screen_set.notify["has-placeholder"].disconnect (recreate_placeholder);
+        }
 
         screen_set = new_screen_set;
 
-        if (screen_set != null)
+        if (screen_set != null) {
             screen_set.touch_overlay_changed.connect (recreate_touch_overlay);
+            screen_set.notify["has-placeholder"].connect (recreate_placeholder);
+        }
 
         recreate_touch_overlay ();
+        recreate_placeholder ();
     }
 
     private void recreate_touch_overlay () {
@@ -501,6 +523,25 @@ public class Highscore.GameView : Adw.Bin {
         overlay.add_overlay (touch_overlay);
 
         update_insets ();
+    }
+
+    private void recreate_placeholder () {
+        placeholder.screen_set = screen_set;
+
+        if (screen_set.has_placeholder && stack.visible_child == overlay) {
+            stack.visible_child = placeholder;
+
+            if (runner != null)
+                runner.focus_leave ();
+
+            focusable = false;
+            grab_focus ();
+        } else if (!screen_set.has_placeholder && stack.visible_child == placeholder) {
+            stack.visible_child = overlay;
+
+            focusable = true;
+            grab_focus ();
+        }
     }
 
     private void controls_enabled_changed_cb (uint player) {
@@ -621,5 +662,12 @@ public class Highscore.GameView : Adw.Bin {
 
     protected override bool focus (Gtk.DirectionType direction) {
         return true;
+    }
+
+    protected override bool grab_focus () {
+        if (stack.visible_child == placeholder)
+            return placeholder.grab_focus ();
+
+        return base.grab_focus ();
     }
 }

@@ -9,12 +9,30 @@ template $HighscoreSnapshotRow: Adw.Bin {
     orientation: horizontal;
     hexpand: false;
 
-    $HighscoreSnapshotThumbnail {
-      sensitive: bind template.compatible;
-      width-request: 64;
-      height-request: 64;
-      valign: start;
-      snapshot: bind template.snapshot;
+    Overlay {
+      overflow: hidden;
+
+      styles [
+        "snapshot-thumbnail-container",
+      ]
+
+      child: $HighscoreSnapshotThumbnail thumbnail {
+        sensitive: bind template.compatible;
+        width-request: 64;
+        height-request: 64;
+        valign: start;
+        snapshot: bind template.snapshot;
+      };
+
+      [overlay]
+      Image placeholder_icon {
+        visible: bind thumbnail.has-placeholder;
+        icon-name: bind thumbnail.placeholder-icon-name;
+
+        styles [
+          "placeholder-icon",
+        ]
+      }
     }
 
     Box {

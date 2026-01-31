@@ -6,15 +6,23 @@ template $HighscoreSnapshotPlaceholderRow: Adw.Bin {
     orientation: horizontal;
     hexpand: false;
 
-    Image {
+    Adw.Bin {
       width-request: 64;
       height-request: 64;
       valign: start;
-      icon-name: "list-add-symbolic";
 
       styles [
-        "new-snapshot-icon",
+        "snapshot-thumbnail-container",
+        "new-snapshot-thumbnail",
       ]
+
+      Image {
+        icon-name: "list-add-symbolic";
+
+        styles [
+          "placeholder-icon",
+        ]
+      }
     }
 
     Label {

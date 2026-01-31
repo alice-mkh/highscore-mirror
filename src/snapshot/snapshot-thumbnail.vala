@@ -14,6 +14,11 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             if (snapshot != null && snapshot.has_state ()) {
                 screen_set = ScreenSet.create (THUMBNAIL, null, snapshot);
 
+                screen_set.notify["has-placeholder"].connect (update_placeholder);
+                screen_set.notify["placeholder-icon-name"].connect (update_placeholder);
+
+                update_placeholder ();
+
                 if (secondary) {
                     set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0));
 
@@ -88,6 +93,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     public bool crop_overscan { get; set; }
     public bool color_correction { get; set; }
 
+    public bool has_placeholder { get; private set; }
+    public string placeholder_icon_name { get; private set; }
+
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
 
@@ -128,6 +136,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         screen_layout = layout;
         screen_layout_changed = true;
         queue_render ();
+    }
+
+    private void update_placeholder () {
+        has_placeholder = screen_set != null && screen_set.has_placeholder;
+
+        if (has_placeholder)
+            placeholder_icon_name = screen_set.placeholder_icon_name;
     }
 
     public override void css_changed (Gtk.CssStyleChange change) {

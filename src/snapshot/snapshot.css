@@ -7,16 +7,25 @@ snapshot-row {
   padding: 6px;
 }
 
-snapshot-thumbnail {
+.snapshot-thumbnail-container {
   border-radius: 6px;
   background: black;
 }
 
-snapshot-thumbnail:disabled {
+.snapshot-thumbnail-container:disabled {
   opacity: var(--disabled-opacity);
 }
 
-.new-snapshot-icon {
+.placeholder-icon {
+  -gtk-icon-size: 32px;
+  color: rgb(255 255 255 / var(--dim-opacity));
+  background: rgb(0 0 0 / 75%);
+}
+
+.new-snapshot-thumbnail {
   background: color-mix(in srgb, currentColor 10%, transparent);
-  border-radius: 6px;
+}
+
+.new-snapshot-thumbnail .placeholder-icon {
+  background: none;
 }

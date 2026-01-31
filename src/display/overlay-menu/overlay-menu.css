@@ -3,11 +3,13 @@
   color: white;
 }
 
-.overlay-menu actionbar > revealer > box {
+.overlay-menu actionbar > revealer > box,
+.placeholder actionbar > revealer > box {
   padding: 12px;
 }
 
-.overlay-menu.compact actionbar > revealer > box {
+.overlay-menu.compact actionbar > revealer > box,
+.placeholder.compact actionbar > revealer > box {
   padding: 6px;
 }
 
@@ -34,13 +36,15 @@
   color: inherit;
 }
 
-.overlay-menu actionbar > revealer > box {
+.overlay-menu actionbar > revealer > box,
+.placeholder actionbar > revealer > box {
   background: none;
   box-shadow: none;
   color: inherit;
 }
 
-.overlay-menu actionbar > revealer > box > * {
+.overlay-menu actionbar > revealer > box > *,
+.placeholder actionbar > revealer > box > * {
   filter: none;
 }
 

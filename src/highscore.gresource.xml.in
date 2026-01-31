@@ -172,6 +172,7 @@
 
     <file preprocess="xml-stripblanks">display/display-page.ui</file>
     <file preprocess="xml-stripblanks">display/notification-popup.ui</file>
+    <file preprocess="xml-stripblanks">display/placeholder-page.ui</file>
     <file preprocess="xml-stripblanks">display/secondary-window.ui</file>
     <file>display/blend.glsl</file>
     <file>display/blit.glsl</file>
