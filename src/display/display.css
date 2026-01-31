@@ -1,6 +1,7 @@
 .display {
   --window-bg-color: rgb(24 24 28);
   --window-fg-color: #f2f2f2;
+  --shade-color: rgb(0 0 6 / 25%);
 
   --headerbar-fg-color: inherit;
   --headerbar-bg-color: rgb(16 16 18 / 90%);
@@ -9,11 +10,13 @@
 
   --popover-bg-color: rgb(24 24 28 / 90%);
   --popover-fg-color: white;
+  --popover-shade-color: rgb(0 0 6 / 25%);
 
   --standalone-color-oklab: max(l, 0.85) a b;
   --accent-color: oklab(from var(--accent-bg-color) var(--standalone-color-oklab));
 
   --scrollbar-outline-color: rgb(0 0 6 / 50%);
+  --card-shade-color: rgb(0 0 6 / 36%);
 
   color: var(--window-fg-color);
 }
@@ -89,19 +92,14 @@ rumble-indicator {
 }
 
 notification-area {
-  margin-top: 12px;
-  margin-bottom: 12px;
-}
-
-notification-area > box {
-  border-spacing: 12px;
+  margin-top: 6px;
+  margin-bottom: 6px;
 }
 
 notification-popup > .card {
   background-color: var(--popover-bg-color);
   color: var(--popover-fg-color);
-  margin-left: 12px;
-  margin-right: 12px;
+  margin: 6px 12px;
   padding: 12px;
   min-width: 300px;
 }
