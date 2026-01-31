@@ -273,6 +273,13 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             runner = null;
             snapshot_manager = null;
         }
+
+        var popup = new NotificationPopup (
+            "document-save-symbolic",
+            _("Snapshot Saved"),
+            null
+        );
+        notification_area.add (popup);
     }
 
     public async void save_and_close () {
@@ -334,6 +341,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         update_autosave ();
 
         view.grab_focus ();
+
+        var popup = new NotificationPopup (
+            "system-reboot-symbolic",
+            _("Game Restarted"),
+            _("Click to undo")
+        );
+        popup.clicked.connect (() => {
+
+//            open_screenshot.begin (screenshot);
+        });
+        notification_area.add (popup);
     }
 
     private async void auto_save () {
@@ -409,6 +427,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view.grab_focus ();
 
         loading_snapshot = false;
+
+        var popup = new NotificationPopup (
+            "backup-restore-symbolic",
+            _("Snapshot Loaded"),
+            _("Click to undo")
+        );
+        popup.clicked.connect (() => {
+
+//            open_screenshot.begin (screenshot);
+        });
+        notification_area.add (popup);
     }
 
     static construct {
@@ -1161,7 +1190,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var popup = new NotificationPopup (
             controller.icon_name ?? platform.icon_name,
             title,
-            _("Click to View Controls")
+            _("Click to view controls")
         );
         popup.clicked.connect (() => {
             show_controls (true);
@@ -1222,7 +1251,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             var popup = new NotificationPopup (
                 "screenshot-symbolic",
-                _("Screenshot saved"),
+                _("Screenshot Saved"),
                 _("Click to open")
             );
             popup.clicked.connect (() => {
