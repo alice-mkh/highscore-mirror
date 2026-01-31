@@ -5,6 +5,7 @@ template $HighscoreKeyboardHintBar: Adw.Bin {
   child: ActionBar action_bar {
     [end]
     Button cancel_btn {
+      visible: false;
       clicked => $cancel_click_cb();
 
       styles [
@@ -27,6 +28,7 @@ template $HighscoreKeyboardHintBar: Adw.Bin {
 
     [end]
     Button select_btn {
+      visible: false;
       clicked => $select_click_cb();
 
       styles [
