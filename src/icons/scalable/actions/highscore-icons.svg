@@ -7,7 +7,7 @@
    viewBox="0 0 24 24.000001"
    version="1.1"
    id="svg8"
-   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
    sodipodi:docname="highscore-icons.svg"
    xml:space="preserve"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -24,9 +24,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="11.302428"
-     inkscape:cx="123.20361"
-     inkscape:cy="396.24228"
+     inkscape:zoom="40.299447"
+     inkscape:cx="65.459956"
+     inkscape:cy="222.99314"
      inkscape:document-units="px"
      showgrid="true"
      units="px"
@@ -41,7 +41,7 @@
      inkscape:showpageshadow="false"
      inkscape:deskcolor="#d1d1d1"
      showguides="false"
-     inkscape:current-layer="layer3"><inkscape:grid
+     inkscape:current-layer="layer1"><inkscape:grid
        type="xygrid"
        id="grid843"
        originx="0"
@@ -3719,7 +3719,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 800">General</tspan></text><g
        id="g2"
        inkscape:label="tags separated by space"
-       transform="translate(-20,9.999986)"><title
+       transform="translate(0,9.9999893)"><title
          id="title1">wonderswan-portrait</title><rect
          y="522.51965"
          x="82"
@@ -3732,7 +3732,7 @@
          d="m 84,536.01965 c 0,1.385 1.115,2.5 2.5,2.5 h 7 c 1.385,0 2.5,-1.115 2.5,-2.5 v -11 c 0,-1.385 -1.115,-2.5 -2.5,-2.5 h -7 c -1.385,0 -2.5,1.115 -2.5,2.5 z m 1,0 a 1.5,1.5 0 0 1 1.5,-1.5 1.5,1.5 0 0 1 1.5,1.5 1.5,1.5 0 0 1 -1.5,1.5 1.5,1.5 0 0 1 -1.5,-1.5 z m 2,-3.5 v -4 c 0,-0.554 0.446,-1 1,-1 h 4 c 0.554,0 1,0.446 1,1 v 4 c 0,0.554 -0.446,1 -1,1 h -4 c -0.554,0 -1,-0.446 -1,-1 z m 5,3.5 a 1.5,1.5 0 0 1 1.5,-1.5 1.5,1.5 0 0 1 1.5,1.5 1.5,1.5 0 0 1 -1.5,1.5 1.5,1.5 0 0 1 -1.5,-1.5 z m 0,-11 a 1.5,1.5 0 0 1 1.5,-1.5 1.5,1.5 0 0 1 1.5,1.5 1.5,1.5 0 0 1 -1.5,1.5 1.5,1.5 0 0 1 -1.5,-1.5 z" /></g><g
        id="g3"
        inkscape:label="tags separated by space"
-       transform="translate(0,9.9999879)"
+       transform="translate(20,9.9999912)"
        style="display:inline"><title
          id="title2">anaglyph</title><rect
          y="522.51965"
@@ -3753,7 +3753,7 @@
          sodipodi:nodetypes="ccccccccccscccscc" /></g><g
        id="g4"
        inkscape:label="tags separated by space"
-       transform="translate(19.99266,9.9999329)"><title
+       transform="translate(39.99266,9.9999362)"><title
          id="title4">toggle-screen</title><rect
          y="522.51965"
          x="82"
@@ -3796,7 +3796,7 @@
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;font-family:'Adwaita Sans';-inkscape-font-specification:'Adwaita Sans, @wght=800';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 800" /></text><g
        id="g2-5"
        inkscape:label="tags separated by space"
-       transform="translate(60,9.9999879)"
+       transform="translate(80,9.9999912)"
        style="display:inline"><title
          id="title1-0">controller-missing</title><rect
          y="522.51965"
@@ -3810,7 +3810,7 @@
          d="m 83.500207,522.77035 a 0.75,0.75 0 0 0 -0.53125,0.22071 0.75,0.75 0 0 0 0,1.06054 l 1.185546,1.18555 1.416016,1.41602 1.429688,1.42968 v 0.43555 h -0.75 c -0.136719,0 -0.25,0.11328 -0.25,0.25 v 0.5 c 0,0.13672 0.113281,0.25 0.25,0.25 h 0.75 v 0.75 c 0,0.13672 0.113281,0.25 0.25,0.25 h 0.5 c 0.136719,0 0.25,-0.11328 0.25,-0.25 v -0.75 h 0.435547 l 3.148437,3.14844 4.013672,4.01367 0.371094,0.37109 a 0.75,0.75 0 0 0 1.0625,0 0.75,0.75 0 0 0 0.0078,-1.05078 c 0.601752,-0.56276 0.906263,-1.40091 0.773438,-2.24219 l -1.089844,-6.91406 c -0.21036,-1.33229 -1.373856,-2.32617 -2.722656,-2.32617 h -8 c -0.138478,0 -0.27462,0.0128 -0.408204,0.0332 l -1.560546,-1.56054 a 0.75,0.75 0 0 0 -0.53125,-0.22071 z m 4.058593,3.74805 h 6.441407 c 0.37879,0 0.687013,0.26256 0.746093,0.63672 l 1.091797,6.91406 c 0.03222,0.20397 -0.05081,0.39888 -0.214843,0.51367 l -3.695313,-3.69531 a 1,1 0 0 0 0.07227,-0.36914 1,1 0 0 0 -1,-1 1,1 0 0 0 -0.367188,0.0742 z m -4.214843,0.0312 c -0.02658,0.0969 -0.05045,0.19389 -0.06641,0.29492 l -1.089843,6.91406 c -0.17117,1.08407 0.383602,2.16348 1.365234,2.6543 0.94482,0.47241 2.077921,0.38352 2.9375,-0.23047 l 1.777344,-1.26953 c 0.359729,-0.25695 0.79035,-0.39453 1.232422,-0.39453 h 1 c 0.412064,0 0.814174,0.12138 1.158203,0.3457 l -2.337891,-2.33789 c -0.79512,0.0348 -1.565106,0.29567 -2.214844,0.75977 l -1.777343,1.26953 c -0.259844,0.1856 -0.595249,0.21112 -0.88086,0.0684 -0.209228,-0.10462 -0.321639,-0.32363 -0.285156,-0.55469 l 0.914062,-5.78711 z m 9.65625,0.96875 a 1,1 0 0 0 -1,1 1,1 0 0 0 1,1 1,1 0 0 0 1,-1 1,1 0 0 0 -1,-1 z" /></g><g
        id="g32"
        inkscape:label="tags separated by space"
-       transform="translate(40,9.9999879)"
+       transform="translate(60,9.9999912)"
        style="display:inline"><title
          id="title9">preferences-input</title><rect
          y="522.51965"
@@ -3839,7 +3839,7 @@
          style="display:inline" /></g><g
        id="g99"
        inkscape:label="tags separated by space"
-       transform="translate(80,9.9999879)"
+       transform="translate(100,9.9999912)"
        style="display:inline"><title
          id="title18">preferences-backup-restore</title><rect
          y="522.51965"
@@ -3849,7 +3849,7 @@
          id="rect98"
          style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /><path
          id="path99"
-         d="M 87 521.51966 C 86.042072 521.51966 85.144641 521.99996 84.613281 522.797 L 83.722656 524.13294 C 83.251503 524.83967 83 525.67028 83 526.51966 L 83 529.51966 L 85 529.51966 L 85 527.51966 L 96 527.51966 L 96 534.51966 C 96 535.08379 95.564129 535.51966 95 535.51966 L 86 535.51966 C 85.435871 535.51966 85 535.08379 85 534.51966 L 85 533.51966 L 83 533.51966 L 83 534.51966 C 83 536.16467 84.35499 537.51966 86 537.51966 L 95 537.51966 C 96.64501 537.51966 98 536.16467 98 534.51966 L 98 526.72474 C 98 525.88411 97.763354 525.06096 97.318359 524.34778 L 96.376953 522.83802 C 95.865741 522.01871 94.965715 521.51966 94 521.51966 L 87 521.51966 z M 87 523.51966 L 94 523.51966 C 94.27832 523.51966 94.534309 523.66049 94.681641 523.89661 L 95.623047 525.40638 C 95.646255 525.44357 95.668321 525.48144 95.689453 525.51966 L 85.228516 525.51966 C 85.274599 525.42409 85.327389 525.33131 85.386719 525.24232 L 86.277344 523.90638 C 86.439071 523.66379 86.708438 523.51966 87 523.51966 z "
+         d="m 87,521.51966 c -0.957928,0 -1.855359,0.4803 -2.386719,1.27734 l -0.890625,1.33594 C 83.251503,524.83967 83,525.67028 83,526.51966 v 3 h 2 v -2 h 11 v 7 c 0,0.56413 -0.435871,1 -1,1 h -9 c -0.564129,0 -1,-0.43587 -1,-1 v -1 h -2 v 1 c 0,1.64501 1.35499,3 3,3 h 9 c 1.64501,0 3,-1.35499 3,-3 v -7.79492 c 0,-0.84063 -0.236646,-1.66378 -0.681641,-2.37696 l -0.941406,-1.50976 C 95.865741,522.01871 94.965715,521.51966 94,521.51966 Z m 0,2 h 7 c 0.27832,0 0.534309,0.14083 0.681641,0.37695 l 0.941406,1.50977 c 0.02321,0.0372 0.04527,0.0751 0.06641,0.11328 H 85.228516 c 0.04608,-0.0956 0.09887,-0.18835 0.158203,-0.27734 l 0.890625,-1.33594 C 86.439071,523.66379 86.708438,523.51966 87,523.51966 Z"
          transform="translate(0,1.0000033)" /><g
          fill="#222222"
          id="g2-3"
@@ -3857,7 +3857,7 @@
          style="fill:#000000"><path
            id="path1-1"
            style="fill:#000000"
-           d="M 9.013944 5.0000121 C 8.7580846 4.996594 8.5002724 5.0898561 8.3010534 5.2812621 C 7.9065224 5.6679811 7.8987104 6.3007929 8.2854284 6.6992309 L 8.5725377 7.0000121 L 2.888944 7.0000121 C 2.338163 7.0000121 1.888944 7.4492311 1.888944 8.0000121 C 1.888944 8.5507931 2.338163 9.0000121 2.888944 9.0000121 L 8.5686315 9.0000121 L 8.2815221 9.3007934 C 7.8987101 9.6992314 7.9065224 10.332043 8.3010534 10.714856 C 8.6994914 11.101574 9.3323029 11.093761 9.7151159 10.695325 L 11.633085 8.6953246 C 12.011992 8.3086066 12.011992 7.6914184 11.633085 7.3007934 L 9.7151159 5.3007934 C 9.5237094 5.1035269 9.2698034 5.0034302 9.013944 5.0000121 z " /></g></g><g
+           d="m 9.013944,5.0000121 c -0.2558594,-0.00342 -0.5136716,0.089844 -0.7128906,0.28125 -0.394531,0.386719 -0.402343,1.0195308 -0.015625,1.4179688 L 8.5725377,7.0000121 H 2.888944 c -0.550781,0 -1,0.449219 -1,1 0,0.550781 0.449219,1 1,1 H 8.5686315 L 8.2815221,9.3007934 c -0.382812,0.398438 -0.3749997,1.0312496 0.019531,1.4140626 0.398438,0.386718 1.0312495,0.378905 1.4140625,-0.01953 L 11.633085,8.6953246 c 0.378907,-0.386718 0.378907,-1.0039062 0,-1.3945312 l -1.9179691,-2 C 9.5237094,5.1035269 9.2698034,5.0034302 9.013944,5.0000121 Z" /></g></g><g
        id="g102"
        inkscape:label="tags separated by space"
        transform="matrix(1.5,0,0,1.4999694,-84.999996,-215.24389)"
@@ -3880,7 +3880,7 @@
          ry="2.0000408" /></g><g
        id="g135"
        inkscape:label="tags separated by space"
-       transform="translate(100,9.9999879)"
+       transform="translate(120,9.9999912)"
        style="display:inline"><title
          id="title35">backup-restore</title><rect
          y="522.51965"
@@ -3892,7 +3892,25 @@
          d="m 90,538.51965 c -0.55078,0 -1,-0.44922 -1,-1 v -8.58594 l -1.29297,1.29297 c -0.1875,0.1875 -0.44141,0.29297 -0.70703,0.29297 -0.26563,0 -0.51953,-0.10547 -0.70703,-0.29297 -0.39063,-0.39062 -0.39063,-1.02344 0,-1.41406 l 3,-3 c 0.39062,-0.39063 1.02344,-0.39063 1.41406,0 l 3,3 c 0.39063,0.39062 0.39063,1.02344 0,1.41406 -0.39062,0.39063 -1.02344,0.39063 -1.41406,0 L 91,528.93371 v 8.58594 c 0,0.55078 -0.44922,1 -1,1 z m -7,-14 v -2 h 14 v 2 z m 0,0"
          fill="#2e3436"
          id="path1-36"
-         style="fill:#000000" /></g></g><g
+         style="fill:#000000" /></g><g
+       id="g141"
+       inkscape:label="tags separated by space"
+       transform="translate(-20,9.9999913)"><title
+         id="title41">nintendo-ds-closed</title><rect
+         y="522.51965"
+         x="82"
+         height="16"
+         width="16"
+         id="rect132"
+         style="opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;marker:none;marker-start:none;marker-mid:none;marker-end:none;paint-order:normal" /><path
+         id="rect244"
+         style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;fill:#000000;fill-opacity:0.5;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+         d="m 84,525.51965 c -1.107956,0 -1.99994,0.89206 -2,2 h 4 v -2 z m 10,0 v 2 h 4 c -6e-5,-1.10794 -0.892044,-2 -2,-2 z"
+         sodipodi:nodetypes="scccscccsc" /><path
+         id="path270"
+         style="font-variation-settings:'opsz' 32, 'wght' 800;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+         d="m 87,525.51965 v 2.5 c -2.8e-5,0.27613 -0.223869,0.49997 -0.5,0.5 H 82 v 5 c 0,1.10799 0.892007,2 2,2 h 12 c 1.107993,0 2,-0.89201 2,-2 v -5 h -4.5 c -0.276131,-3e-5 -0.499972,-0.22387 -0.5,-0.5 v -2.5 z"
+         sodipodi:nodetypes="ccccssssccccc" /></g></g><g
      inkscape:groupmode="layer"
      id="layer3"
      inkscape:label="platforms (24x24)"

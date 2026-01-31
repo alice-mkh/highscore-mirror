@@ -143,7 +143,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
             "color-correction-mode", NINTENDO_DS
         );
 
-        placeholder_icon_name = "nintendo-ds-layouts-symbolic";
+        placeholder_icon_name = "nintendo-ds-closed-symbolic";
         placeholder_title = _("Lid Closed");
         placeholder_description = _("Open the lid to resume the game");
         placeholder_button_label = _("Open Lid");
