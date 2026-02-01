@@ -23,6 +23,7 @@ template $HighscoreSnapshotRow: Adw.Bin {
 
       StackPage {
         name: "thumbnail";
+
         child: $HighscoreSnapshotThumbnail thumbnail {
           snapshot: bind template.snapshot;
         };
@@ -30,6 +31,7 @@ template $HighscoreSnapshotRow: Adw.Bin {
 
       StackPage {
         name: "placeholder";
+
         child: Image placeholder_icon {
           icon-name: bind thumbnail.placeholder-icon-name;
 
