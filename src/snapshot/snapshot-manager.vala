@@ -116,6 +116,9 @@ public class Highscore.SnapshotManager : Object {
                 var child = save_dir.get_child (name);
                 var snapshot = new Snapshot (this, child);
 
+                if (snapshot.is_empty ())
+                    continue;
+
                 try {
                     snapshot.load_metadata ();
                 } catch (Error e) {

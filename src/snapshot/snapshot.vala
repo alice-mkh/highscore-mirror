@@ -89,6 +89,10 @@ public class Highscore.Snapshot : Object {
         return dir.get_child ("metadata");
     }
 
+    public bool is_empty () {
+        return !get_metadata_file ().query_exists ();
+    }
+
     public bool is_valid () {
         if (!dir.query_exists ())
             return false;
