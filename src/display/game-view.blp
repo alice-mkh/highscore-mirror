@@ -1,0 +1,58 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGameView: Adw.Bin {
+  focusable: true;
+  overflow: hidden;
+
+  child: Stack stack {
+    hhomogeneous: false;
+    vhomogeneous: false;
+
+    StackPage {
+      name: "game";
+
+      child: Overlay overlay {
+        child: GraphicsOffload offload {
+          black-background: true;
+        };
+
+        [overlay]
+        $HighscoreRumbleIndicator {
+          halign: end;
+          valign: end;
+          runner: bind template.runner;
+          margin-bottom: bind template.bottom-inset;
+        }
+      };
+    }
+
+    StackPage {
+      name: "placeholder";
+
+      child: $HighscorePlaceholderPage placeholder {
+        margin-top: bind template.top-inset;
+        margin-bottom: bind template.bottom-inset;
+      };
+    }
+  };
+
+  EventControllerKey {
+    key-pressed => $key_pressed_cb();
+    key-released => $key_released_cb();
+  }
+
+  EventControllerFocus {
+    leave => $focus_leave_cb();
+  }
+
+  EventControllerMotion {
+    enter => $motion_cb();
+    motion => $motion_cb();
+    leave => $motion_leave_cb();
+  }
+
+  EventControllerLegacy {
+    event => $event_cb();
+  }
+}

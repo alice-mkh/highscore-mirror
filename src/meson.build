@@ -465,6 +465,7 @@ highscore_blueprints = [
   'display/overlay-menu/overlay-menu.blp',
 
   'display/display-page.blp',
+  'display/game-view.blp',
   'display/notification-popup.blp',
   'display/placeholder-page.blp',
   'display/secondary-window.blp',
