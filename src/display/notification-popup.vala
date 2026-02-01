@@ -10,12 +10,30 @@ public class Highscore.NotificationPopup : Adw.Bin {
     public string icon_name { get; set; }
     public string title { get; set; }
     public string? description { get; set; }
+    public bool loading { get; set; }
+
+    [GtkChild]
+    private unowned Gtk.Image icon;
 
     private uint timeout_id;
     private bool hiding;
 
     public NotificationPopup (string icon_name, string title, string? description) {
         Object (icon_name: icon_name, title: title, description: description);
+    }
+
+    construct {
+        notify["icon-name"].connect (update_icon);
+        notify["loading"].connect (() => {
+            update_icon ();
+
+            if (loading)
+                clear_timer ();
+            else
+                start_timer ();
+        });
+
+        update_icon ();
     }
 
     static construct {
@@ -26,13 +44,20 @@ public class Highscore.NotificationPopup : Adw.Bin {
         clear_timer ();
     }
 
+    private void update_icon () {
+        if (loading)
+            icon.paintable = new Adw.SpinnerPaintable (icon);
+        else
+            icon.icon_name = icon_name;
+    }
+
     protected override void unmap () {
         clear_timer ();
 
         base.unmap ();
     }
 
-    public void start_timer () {
+    private void start_timer () {
         clear_timer ();
 
         timeout_id = Timeout.add (TIMEOUT_MS, () => {
@@ -45,7 +70,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
         });
     }
 
-    public void clear_timer () {
+    private void clear_timer () {
         if (timeout_id > 0) {
             Source.remove (timeout_id);
             timeout_id = 0;
@@ -73,12 +98,17 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     [GtkCallback]
     private void leave_cb () {
-        if (!hiding)
+        if (!hiding && !loading)
             start_timer ();
     }
 
     [GtkCallback]
     private bool string_is_not_empty (string? str) {
         return str != null && str != "";
+    }
+
+    public void start () {
+        if (!loading)
+            start_timer ();
     }
 }

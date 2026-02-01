@@ -53,7 +53,8 @@ public class Highscore.NotificationArea : Adw.Bin {
         n_popups++;
         update_empty ();
         outer_revealer.reveal_child = true;
-        popup.start_timer ();
+
+        popup.start ();
     }
 
     private void update_empty () {
