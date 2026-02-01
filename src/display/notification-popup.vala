@@ -11,9 +11,12 @@ public class Highscore.NotificationPopup : Adw.Bin {
     public string title { get; set; }
     public string? description { get; set; }
     public bool loading { get; set; }
+    public bool activatable { get; set; default = true; }
 
     [GtkChild]
     private unowned Gtk.Image icon;
+    [GtkChild]
+    private unowned Gtk.Button button;
 
     private uint timeout_id;
     private bool hiding;
@@ -31,6 +34,10 @@ public class Highscore.NotificationPopup : Adw.Bin {
                 clear_timer ();
             else
                 start_timer ();
+        });
+
+        notify["activatable"].connect (() => {
+            button.sensitive = activatable;
         });
 
         update_icon ();
@@ -79,6 +86,9 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     [GtkCallback]
     private void clicked_cb () {
+        if (!activatable)
+            return;
+
         clear_timer ();
         hiding = true;
 

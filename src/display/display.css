@@ -104,6 +104,12 @@ notification-popup > .card {
   min-width: 300px;
 }
 
+notification-popup > .card:disabled {
+  /* We use disabled state for non-activatable popups,
+     but we still want it to look the same */
+  filter: unset;
+}
+
 notification-popup .icon {
   min-width: 48px;
   min-height: 48px;
