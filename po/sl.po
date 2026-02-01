@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-31 21:11+0000\n"
-"PO-Revision-Date: 2026-02-01 01:26+0100\n"
+"POT-Creation-Date: 2026-02-01 02:37+0000\n"
+"PO-Revision-Date: 2026-02-01 08:30+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -296,127 +296,111 @@ msgstr "Po_moč"
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:279
-msgid "Snapshot Saved"
-msgstr "Posnetek stanja je shranjen"
-
-#: src/display/display-page.vala:347
-msgid "Game Restarted"
-msgstr "Igra je ponovno zagnana"
-
-#: src/display/display-page.vala:348 src/display/display-page.vala:434
-msgid "Click to undo"
-msgstr "Kliknite za razveljavitev"
-
-#: src/display/display-page.vala:366
+#: src/display/display-page.vala:348
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Igre ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:383
+#: src/display/display-page.vala:365
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:433
-msgid "Snapshot Loaded"
-msgstr "Posnetek stanja je naložen"
-
-#: src/display/display-page.vala:567
+#: src/display/display-page.vala:538
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Zagon naslova URL je spodletel: %s"
 
-#: src/display/display-page.vala:614
+#: src/display/display-page.vala:585
 msgid "Install firmware to run the game"
 msgstr "Namestite vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:616
+#: src/display/display-page.vala:587
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Namestite %s za zagon igre"
 
-#: src/display/display-page.vala:624
+#: src/display/display-page.vala:595
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Namestite naslednjo vdelano programsko opremo za zagon igre: %s"
 
-#: src/display/display-page.vala:630
+#: src/display/display-page.vala:601
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:633
+#: src/display/display-page.vala:604
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:639 src/standalone-window.vala:75
+#: src/display/display-page.vala:610 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:640
+#: src/display/display-page.vala:611
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:713
+#: src/display/display-page.vala:684
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:744 src/display/display-page.vala:758
+#: src/display/display-page.vala:715 src/display/display-page.vala:729
 msgid "Missing Core"
 msgstr "Manjkajoče jedro"
 
-#: src/display/display-page.vala:745
+#: src/display/display-page.vala:716
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Namestite razširitev %s za zagon igre"
 
-#: src/display/display-page.vala:747
+#: src/display/display-page.vala:718
 msgid "Install _Extension"
 msgstr "Namesti _razširitev"
 
-#: src/display/display-page.vala:759
+#: src/display/display-page.vala:730
 #, c-format
 msgid "No %s core found"
 msgstr "Jedra %s ni možno najti"
 
-#: src/display/display-page.vala:781 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:752 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:847
+#: src/display/display-page.vala:818
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka stanja ni uspelo: %s"
 
-#: src/display/display-page.vala:894
+#: src/display/display-page.vala:865
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
-#: src/display/display-page.vala:899
+#: src/display/display-page.vala:870
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
-#: src/display/display-page.vala:900
+#: src/display/display-page.vala:871
 msgid "Press Restart to continue"
 msgstr "Pritisnite Ponovno zaženi za nadaljevanje"
 
-#: src/display/display-page.vala:902
+#: src/display/display-page.vala:873
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/display/display-page.vala:953 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:924 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:955 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:926 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:979 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:950 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -424,34 +408,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1014
+#: src/display/display-page.vala:985
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1189
+#: src/display/display-page.vala:1160
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1193
+#: src/display/display-page.vala:1164
 msgid "Click to view controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1219
+#: src/display/display-page.vala:1190
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1254
+#: src/display/display-page.vala:1222
+msgid "Saving Screenshot"
+msgstr "Shranjevanje posnetka zaslona"
+
+#: src/display/display-page.vala:1236
 msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1255
+#: src/display/display-page.vala:1237
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1263
+#: src/display/display-page.vala:1240
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
