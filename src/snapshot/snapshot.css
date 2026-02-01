@@ -19,13 +19,8 @@ snapshot-row {
 .placeholder-icon {
   -gtk-icon-size: 32px;
   color: rgb(255 255 255 / var(--dim-opacity));
-  background: rgb(0 0 0 / 75%);
 }
 
 .new-snapshot-thumbnail {
   background: color-mix(in srgb, currentColor 10%, transparent);
-}
-
-.new-snapshot-thumbnail .placeholder-icon {
-  background: none;
 }

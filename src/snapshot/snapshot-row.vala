@@ -232,4 +232,9 @@ public class Highscore.SnapshotRow : Adw.Bin {
         else
             parent.parent.remove_css_class ("has-open-popup");
     }
+
+    [GtkCallback]
+    private string get_thumbnail_stack_page (bool has_placeholder) {
+        return has_placeholder ? "placeholder" : "thumbnail";
+    }
 }
