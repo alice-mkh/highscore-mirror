@@ -82,4 +82,3 @@ public class Highscore.NotificationPopup : Adw.Bin {
         return str != null && str != "";
     }
 }
-
