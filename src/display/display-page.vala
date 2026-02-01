@@ -1247,17 +1247,23 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             screenshot.capture ();
 
+            var popup = new NotificationPopup (
+                "screenshot-symbolic", _("Saving Screenshot"), null
+            ) {
+                loading = true,
+                activatable = false,
+            };
+            notification_area.add (popup);
+
             var file = yield screenshot.save ();
 
-            var popup = new NotificationPopup (
-                "screenshot-symbolic",
-                _("Screenshot Saved"),
-                _("Click to open")
-            );
             popup.clicked.connect (() => {
                 open_screenshot.begin (file);
             });
-            notification_area.add (popup);
+            popup.loading = false;
+            popup.activatable = true;
+            popup.title = _("Screenshot Saved");
+            popup.description = _("Click to open");
         } catch (Error e) {
             add_toast (new Adw.Toast.format (
                 _("Failed to save screenshot: %s"),
