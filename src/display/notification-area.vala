@@ -22,10 +22,13 @@ public class Highscore.NotificationArea : Adw.Bin {
             halign = END,
         };
 
+        bool first = n_popups == 0;
+
         var outer_revealer = new Gtk.Revealer () {
             child = inner_revealer,
             transition_type = SLIDE_UP,
-            transition_duration = 200,
+            // First popup should appear immediately, but disappear with animation
+            transition_duration = first ? 0 : 200,
         };
 
         inner_revealer.notify["child-revealed"].connect (() => {
@@ -40,6 +43,9 @@ public class Highscore.NotificationArea : Adw.Bin {
 
                 update_empty ();
             } else {
+                if (first)
+                    outer_revealer.transition_duration = 200;
+
                 inner_revealer.reveal_child = true;
             }
         });
