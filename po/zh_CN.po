@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-01 00:07+0000\n"
-"PO-Revision-Date: 2026-01-01 08:10+0800\n"
+"POT-Creation-Date: 2026-01-31 21:11+0000\n"
+"PO-Revision-Date: 2026-02-01 09:01+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -71,7 +71,7 @@ msgstr "红白机磁盘系统"
 #: src/platforms/game-boy/game-boy-controller-set.vala:7
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:15
+#: src/platforms/game-boy/game-boy-platform.vala:14
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -85,10 +85,10 @@ msgstr "Game Boy Color"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
 #: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
-#: src/platforms/game-boy-color/game-boy-color-platform.vala:16
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
@@ -248,141 +248,174 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.blp:297 src/display/display-page.blp:344
+#: src/display/display-page.blp:292 src/display/display-page.blp:339
 msgid "_Restart"
 msgstr "重启(_R)"
 
-#: src/display/display-page.blp:303 src/display/display-page.blp:350
+#: src/display/display-page.blp:298 src/display/display-page.blp:345
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.blp:311 src/display/display-page.blp:358
+#: src/display/display-page.blp:306 src/display/display-page.blp:353
 #: src/display/overlay-menu/overlay-menu.blp:80
 msgid "Show Con_trols"
 msgstr "显示控制(_T)"
 
-#: src/display/display-page.blp:319 src/display/display-page.blp:366
+#: src/display/display-page.blp:314 src/display/display-page.blp:361
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.blp:327 src/display/display-page.blp:374
+#: src/display/display-page.blp:322 src/display/display-page.blp:369
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.blp:335 src/display/display-page.blp:389
+#: src/display/display-page.blp:330 src/display/display-page.blp:384
 #: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.blp:382 src/library/library-page.blp:272
+#: src/display/display-page.blp:377 src/library/library-page.blp:272
 msgid "_Open Game…"
 msgstr "打开游戏(_O)…"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/display/display-page.blp:389 src/library/library-page.blp:291
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/display/display-page.blp:394 src/library/library-page.blp:296
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "帮助(_H)"
 
-#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/display/display-page.blp:399 src/library/library-page.blp:301
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
+#: src/display/display-page.vala:279
+msgid "Snapshot Saved"
+msgstr "快照已保存"
+
 #: src/display/display-page.vala:347
+msgid "Game Restarted"
+msgstr "游戏已重启"
+
+#: src/display/display-page.vala:348 src/display/display-page.vala:434
+msgid "Click to undo"
+msgstr "点击以撤消"
+
+#: src/display/display-page.vala:366
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:361
+#: src/display/display-page.vala:383
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:519
+#: src/display/display-page.vala:433
+msgid "Snapshot Loaded"
+msgstr "快照已加载"
+
+#: src/display/display-page.vala:567
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:614
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:568
+#: src/display/display-page.vala:616
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:624
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "安装下列固件以运行游戏：%s"
 
-#: src/display/display-page.vala:582
+#: src/display/display-page.vala:630
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:633
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:591 src/standalone-window.vala:75
+#: src/display/display-page.vala:639 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:592
+#: src/display/display-page.vala:640
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:659
+#: src/display/display-page.vala:713
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:690 src/display/display-page.vala:704
+#: src/display/display-page.vala:744 src/display/display-page.vala:758
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:691
+#: src/display/display-page.vala:745
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:693
+#: src/display/display-page.vala:747
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:705
+#: src/display/display-page.vala:759
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:724 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:781 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:786
+#: src/display/display-page.vala:847
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:861 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:894
+#, c-format
+msgid "Failed to save data and stop: %s"
+msgstr "保存数据失败并停止：%s"
+
+#: src/display/display-page.vala:899
+msgid "Game Powered Off"
+msgstr "游戏已关机"
+
+#: src/display/display-page.vala:900
+msgid "Press Restart to continue"
+msgstr "按重启键以继续"
+
+#: src/display/display-page.vala:902
+msgid "Restart"
+msgstr "重启"
+
+#: src/display/display-page.vala:953 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:863 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:955 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:887 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:979 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -390,34 +423,34 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:1014
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1103
+#: src/display/display-page.vala:1189
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1107
-msgid "Click to View Controls"
+#: src/display/display-page.vala:1193
+msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1140
+#: src/display/display-page.vala:1219
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1148
-msgid "Screenshot saved"
+#: src/display/display-page.vala:1254
+msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1149
+#: src/display/display-page.vala:1255
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1195
+#: src/display/display-page.vala:1263
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -481,13 +514,12 @@ msgid "R_estart"
 msgstr "重启(_E)"
 
 #: src/display/overlay-menu/overlay-menu.blp:64
-msgid "_Save"
-msgstr "保存(_S)"
+msgid "Quick _Save"
+msgstr "快速保存(_S)"
 
 #: src/display/overlay-menu/overlay-menu.blp:69
-#: src/snapshot/snapshot-list.blp:104
-msgid "_Load"
-msgstr "载入(_L)"
+msgid "Quick _Load"
+msgstr "快速载入(_L)"
 
 #: src/display/overlay-menu/overlay-menu.blp:87
 #: src/welcome/welcome-finish-page.blp:11
@@ -1210,7 +1242,7 @@ msgstr "正在扫描…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:991
 #: src/properties/properties-main-page.vala:54
-#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
+#: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
 msgstr "取消(_C)"
@@ -1353,7 +1385,7 @@ msgstr "删除“%s”吗？"
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
-#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:93
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -1901,19 +1933,36 @@ msgstr "翻转"
 msgid "Change Screen"
 msgstr "更改屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:68
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:62
+msgid "Close Lid"
+msgstr "关闭上盖"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "底部屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "顶部屏幕"
 
 #: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
 msgid "DS Lite"
 msgstr "DS Lite"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:147
+msgid "Lid Closed"
+msgstr "上盖已关闭"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:148
+msgid "Open the lid to resume the game"
+msgstr "打开上盖以恢复游戏"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:149
+msgid "Open Lid"
+msgstr "打开上盖"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controller-set.vala:9
@@ -2052,11 +2101,11 @@ msgstr "R3 按钮"
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS（日本）"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:69
+#: src/platforms/playstation/playstation-firmware-list.vala:76
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS（北美）"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:113
+#: src/platforms/playstation/playstation-firmware-list.vala:120
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS（欧洲）"
 
@@ -2377,7 +2426,7 @@ msgstr "仅应用于 NTSC 游戏"
 msgid "Filter Settings"
 msgstr "滤镜设置"
 
-#: src/preferences/video/video-filter-settings-page.vala:41
+#: src/preferences/video/video-filter-settings-page.vala:43
 #, c-format
 msgid "%s Settings"
 msgstr "%s 设置"
@@ -2612,13 +2661,13 @@ msgstr "编辑标题"
 msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
-#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
-#: src/snapshot/snapshot-row.vala:40
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:88
+#: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "重命名(_R)"
 
 #: src/properties/properties-main-page.vala:65
-#: src/snapshot/snapshot-row.vala:49
+#: src/snapshot/snapshot-row.vala:62
 msgid "Enter Name"
 msgstr "输入名称"
 
@@ -2662,13 +2711,13 @@ msgstr "掌机视频"
 msgid "Override preferences for %s"
 msgstr "覆盖 %s 的首选项"
 
-#: src/properties/properties-preferences-page.vala:92
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "色彩校正模式"
 
-#: src/properties/properties-preferences-page.vala:117
-#: src/properties/properties-preferences-page.vala:165
+#: src/properties/properties-preferences-page.vala:123
 #: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
 msgid "Use Default"
 msgstr "使用默认值"
 
@@ -2688,85 +2737,109 @@ msgstr "保存快照以开始"
 msgid "_New Snapshot"
 msgstr "新建快照(_N)"
 
-#: src/snapshot/snapshot-manager.vala:236 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "载入(_L)"
+
+#: src/snapshot/snapshot-manager.vala:262 src/snapshot/snapshot-row.vala:111
 msgid "Autosave"
 msgstr "自动保存"
 
-#: src/snapshot/snapshot-manager.vala:254
-#: src/snapshot/snapshot-manager.vala:286
+#: src/snapshot/snapshot-manager.vala:280
+#: src/snapshot/snapshot-manager.vala:312
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
 
-#: src/snapshot/snapshot-row.blp:54
+#: src/snapshot/snapshot-row.blp:72
 msgid "More"
 msgstr "更多"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:46
 msgid "Enter a name for this snapshot"
 msgstr "为该快照输入名称"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:48
 #, c-format
 msgid "Enter new name for %s"
 msgstr "为 %s 输入新名称"
 
-#: src/snapshot/snapshot-row.vala:37
+#: src/snapshot/snapshot-row.vala:50
 msgid "Rename"
 msgstr "重命名"
 
-#: src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-row.vala:108
+msgid "Quick Save"
+msgstr "快速保存"
+
+#: src/snapshot/snapshot-row.vala:113
+msgid "Undo Load"
+msgstr "撤消载入"
+
+#: src/snapshot/snapshot-row.vala:115
+msgid "Undo Restart"
+msgstr "撤消重启"
+
+#: src/snapshot/snapshot-row.vala:137
 msgid "This snapshot was created with a different core"
 msgstr "此快照是用不同核心创建的"
 
-#: src/snapshot/snapshot-row.vala:114
+#: src/snapshot/snapshot-row.vala:140
 msgid "This snapshot was created with an older core version"
 msgstr "此快照是用旧版本核心创建的"
 
-#: src/snapshot/snapshot-row.vala:117
+#: src/snapshot/snapshot-row.vala:143
 msgid "This snapshot was created with different firmware"
 msgstr "此快照是用不同固件创建的"
 
-#: src/snapshot/snapshot-row.vala:120
+#: src/snapshot/snapshot-row.vala:146
 msgid "This snapshot was created with firmware that is missing"
 msgstr "此快照是用缺失的固件创建的"
 
-#: src/snapshot/snapshot-row.vala:125
+#: src/snapshot/snapshot-row.vala:149
+msgid "This snapshot only contains save data, but not a save state"
+msgstr "此快照仅包含保存数据，并非保存状态"
+
+#: src/snapshot/snapshot-row.vala:154
 msgid "Different core"
 msgstr "不同核心"
 
-#: src/snapshot/snapshot-row.vala:127
+#: src/snapshot/snapshot-row.vala:156
 msgid "Older core version"
 msgstr "旧版本核心"
 
-#: src/snapshot/snapshot-row.vala:129
+#: src/snapshot/snapshot-row.vala:158
 msgid "Different firmware"
 msgstr "不同固件"
 
-#: src/snapshot/snapshot-row.vala:131
+#: src/snapshot/snapshot-row.vala:160
 msgid "Missing firmware"
 msgstr "缺少固件"
 
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:162
+msgid "Missing save state"
+msgstr "缺少保存状态"
+
+#: src/snapshot/snapshot-row.vala:166
 msgid "This snapshot is incompatible:"
 msgstr "不兼容此快照："
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:164
+#: src/snapshot/snapshot-row.vala:195
 #, no-c-format
 msgid "%X"
 msgstr "%-H:%M:%S"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:170
+#: src/snapshot/snapshot-row.vala:201
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "昨天 %-H:%M:%S"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:176
+#: src/snapshot/snapshot-row.vala:207
 #, no-c-format
 msgid "%a %X"
 msgstr "%A %-H:%M:%S"
@@ -2774,7 +2847,7 @@ msgstr "%A %-H:%M:%S"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:183
+#: src/snapshot/snapshot-row.vala:214
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-m月%-e日 %-H:%M:%S"
@@ -2782,7 +2855,7 @@ msgstr "%-m月%-e日 %-H:%M:%S"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:190
+#: src/snapshot/snapshot-row.vala:221
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%Y年%-m月%-e日 %-H:%M:%S"
@@ -2985,7 +3058,7 @@ msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
 "Damned <damnedlies@163.com>, 2020.\n"
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
-"lumingzh <lumingzh@qq.com>, 2022-2025."
+"lumingzh <lumingzh@qq.com>, 2022-2026."
 
 #: src/application.vala:424
 msgid "_Chat"
@@ -3109,9 +3182,6 @@ msgstr "游戏已添加"
 #~ "Highscore lets you play games from the following platforms with the "
 #~ "matching game file extensions"
 #~ msgstr "高分榜使用匹配的游戏文件扩展可让您游玩来自下列平台的游戏"
-
-#~ msgid "Failed to reset the game"
-#~ msgstr "重置游戏失败"
 
 #~ msgid "Brown"
 #~ msgstr "棕色"
