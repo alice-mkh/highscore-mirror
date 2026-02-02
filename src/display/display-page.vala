@@ -744,7 +744,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             this.runner = null;
 
             last_controller_type = null;
-            snapshot_manager = null;
 
             if (error == null)
                 return;
