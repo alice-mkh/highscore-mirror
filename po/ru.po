@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-01 02:43+0000\n"
-"PO-Revision-Date: 2026-01-02 17:47+1000\n"
+"POT-Creation-Date: 2026-01-28 18:58+0000\n"
+"PO-Revision-Date: 2026-01-29 16:46+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -295,94 +295,111 @@ msgstr "_Справка"
 msgid "_About Highscore"
 msgstr "_О приложении"
 
-#: src/display/display-page.vala:347
+#: src/display/display-page.vala:348
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Не удалось сохранить игру: %s"
 
-#: src/display/display-page.vala:361
+#: src/display/display-page.vala:365
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Не удалось сохранить до загрузки: %s"
 
-#: src/display/display-page.vala:519
+#: src/display/display-page.vala:538
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не удалось открыть URI: %s"
 
-#: src/display/display-page.vala:566
+#: src/display/display-page.vala:585
 msgid "Install firmware to run the game"
 msgstr "Установите прошивку, чтобы начать игру"
 
-#: src/display/display-page.vala:568
+#: src/display/display-page.vala:587
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Установите %s, чтобы начать игру"
 
-#: src/display/display-page.vala:576
+#: src/display/display-page.vala:595
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Установите прошивку для запуска игры: %s"
 
-#: src/display/display-page.vala:582
+#: src/display/display-page.vala:601
 msgid "Missing Firmware"
 msgstr "Прошивка отсутствует"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:604
 msgid "Install _Firmware"
 msgstr "Установить _прошивку"
 
-#: src/display/display-page.vala:591 src/standalone-window.vala:75
+#: src/display/display-page.vala:610 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Не удалось запустить игру"
 
-#: src/display/display-page.vala:592
+#: src/display/display-page.vala:611
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не удалось запустить игру: %s"
 
-#: src/display/display-page.vala:659
+#: src/display/display-page.vala:684
 msgid "Unable to stop core"
 msgstr "Не удалось остановить ядро"
 
-#: src/display/display-page.vala:690 src/display/display-page.vala:704
+#: src/display/display-page.vala:715 src/display/display-page.vala:729
 msgid "Missing Core"
 msgstr "Отсутствует ядро"
 
-#: src/display/display-page.vala:691
+#: src/display/display-page.vala:716
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Установите расширение %s, чтобы начать игру"
 
-#: src/display/display-page.vala:693
+#: src/display/display-page.vala:718
 msgid "Install _Extension"
 msgstr "Установить _расширение"
 
-#: src/display/display-page.vala:705
+#: src/display/display-page.vala:730
 #, c-format
 msgid "No %s core found"
 msgstr "Не найдено ядро %s"
 
-#: src/display/display-page.vala:724 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:752 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "Игра завершила работу аварийно"
 
-#: src/display/display-page.vala:786
+#: src/display/display-page.vala:818
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не удалось загрузить снимок состояния: %s"
 
-#: src/display/display-page.vala:861 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:865
+#, c-format
+msgid "Failed to save data and stop: %s"
+msgstr "Не удалось сохранить данные и остановить работу: %s"
+
+#: src/display/display-page.vala:870
+msgid "Game Powered Off"
+msgstr "Игра выключена"
+
+#: src/display/display-page.vala:871
+msgid "Press Restart to continue"
+msgstr "Нажмите «Начать заново», чтобы продолжить"
+
+#: src/display/display-page.vala:873
+msgid "Restart"
+msgstr "Начать заново"
+
+#: src/display/display-page.vala:924 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Приостановлена"
 
-#: src/display/display-page.vala:863 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:926 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/display/display-page.vala:887 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:950 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -390,34 +407,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:991
 #, c-format
 msgid "Playing %s"
 msgstr "Играем в %s"
 
-#: src/display/display-page.vala:1103
+#: src/display/display-page.vala:1166
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1107
+#: src/display/display-page.vala:1170
 msgid "Click to View Controls"
 msgstr "Нажмите для просмотра средств управления"
 
-#: src/display/display-page.vala:1140
+#: src/display/display-page.vala:1203
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не удалось открыть снимок экрана: %s"
 
-#: src/display/display-page.vala:1148
+#: src/display/display-page.vala:1211
 msgid "Screenshot saved"
 msgstr "Снимок экрана сохранён"
 
-#: src/display/display-page.vala:1149
+#: src/display/display-page.vala:1212
 msgid "Click to open"
 msgstr "Нажмите для открытия"
 
-#: src/display/display-page.vala:1195
+#: src/display/display-page.vala:1258
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не удалось сохранить снимок экрана: %s"
@@ -481,13 +498,12 @@ msgid "R_estart"
 msgstr "_Начать заново"
 
 #: src/display/overlay-menu/overlay-menu.blp:64
-msgid "_Save"
-msgstr "_Сохранить"
+msgid "Quick _Save"
+msgstr "Быстрое _сохранение"
 
 #: src/display/overlay-menu/overlay-menu.blp:69
-#: src/snapshot/snapshot-list.blp:104
-msgid "_Load"
-msgstr "_Загрузить"
+msgid "Quick _Load"
+msgstr "Быстрая _загрузка"
 
 #: src/display/overlay-menu/overlay-menu.blp:87
 #: src/welcome/welcome-finish-page.blp:11
@@ -841,7 +857,7 @@ msgstr "DualSense"
 #: src/input/gamepad/types/gamepad-type-sony.vala:38
 #: src/input/gamepad/types/gamepad-type-xbox.vala:71
 msgid "Share"
-msgstr "Share"
+msgstr "Поделиться"
 
 #: src/input/gamepad/types/gamepad-type-sony.vala:36
 #: src/input/gamepad/types/gamepad-type-sony.vala:39
@@ -1211,7 +1227,7 @@ msgstr "Сканирование…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:991
 #: src/properties/properties-main-page.vala:54
-#: src/snapshot/snapshot-row.vala:39 src/welcome/welcome-library-page.blp:80
+#: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
 msgstr "_Отменить"
@@ -2634,12 +2650,12 @@ msgid "Enter a new title for this game"
 msgstr "Введите новое название игры"
 
 #: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
-#: src/snapshot/snapshot-row.vala:40
+#: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "Переи_меновать"
 
 #: src/properties/properties-main-page.vala:65
-#: src/snapshot/snapshot-row.vala:49
+#: src/snapshot/snapshot-row.vala:62
 msgid "Enter Name"
 msgstr "Введите название"
 
@@ -2709,12 +2725,16 @@ msgstr "Сохранить снимок состояния для последу
 msgid "_New Snapshot"
 msgstr "_Новый снимок состояния"
 
-#: src/snapshot/snapshot-manager.vala:236 src/snapshot/snapshot-row.vala:94
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "_Загрузить"
+
+#: src/snapshot/snapshot-manager.vala:262 src/snapshot/snapshot-row.vala:111
 msgid "Autosave"
 msgstr "Автосохранение"
 
-#: src/snapshot/snapshot-manager.vala:254
-#: src/snapshot/snapshot-manager.vala:286
+#: src/snapshot/snapshot-manager.vala:280
+#: src/snapshot/snapshot-manager.vala:312
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новый снимок состояния %s"
@@ -2723,74 +2743,96 @@ msgstr "Новый снимок состояния %s"
 msgid "More"
 msgstr "Ещё"
 
-#: src/snapshot/snapshot-row.vala:33
+#: src/snapshot/snapshot-row.vala:46
 msgid "Enter a name for this snapshot"
 msgstr "Введите название для этого снимка состояния"
 
-#: src/snapshot/snapshot-row.vala:35
+#: src/snapshot/snapshot-row.vala:48
 #, c-format
 msgid "Enter new name for %s"
 msgstr "Введите новое название для %s"
 
-#: src/snapshot/snapshot-row.vala:37
+#: src/snapshot/snapshot-row.vala:50
 msgid "Rename"
 msgstr "Переименовать"
 
-#: src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-row.vala:108
+msgid "Quick Save"
+msgstr "Быстрое сохранение"
+
+#: src/snapshot/snapshot-row.vala:113
+msgid "Undo Load"
+msgstr "Отменить загрузку"
+
+#: src/snapshot/snapshot-row.vala:115
+msgid "Undo Restart"
+msgstr "Отменить перезапуск"
+
+#: src/snapshot/snapshot-row.vala:137
 msgid "This snapshot was created with a different core"
 msgstr "Этот снимок состояния был создан с использованием другого ядра"
 
-#: src/snapshot/snapshot-row.vala:114
+#: src/snapshot/snapshot-row.vala:140
 msgid "This snapshot was created with an older core version"
 msgstr ""
 "Этот снимок состояния был создан с использованием более старой версии ядра"
 
-#: src/snapshot/snapshot-row.vala:117
+#: src/snapshot/snapshot-row.vala:143
 msgid "This snapshot was created with different firmware"
 msgstr "Этот снимок состояния был создан с использованием другой прошивки"
 
-#: src/snapshot/snapshot-row.vala:120
+#: src/snapshot/snapshot-row.vala:146
 msgid "This snapshot was created with firmware that is missing"
 msgstr ""
 "Этот снимок состояния был создан с использованием прошивки, которая "
 "отсутствует"
 
-#: src/snapshot/snapshot-row.vala:125
+#: src/snapshot/snapshot-row.vala:149
+msgid "This snapshot only contains save data, but not a save state"
+msgstr ""
+"Этот снимок состояния содержит только сохранённые данные, но не состояние "
+"при сохранении"
+
+#: src/snapshot/snapshot-row.vala:154
 msgid "Different core"
 msgstr "Другое ядро"
 
-#: src/snapshot/snapshot-row.vala:127
+#: src/snapshot/snapshot-row.vala:156
 msgid "Older core version"
 msgstr "Более старая версия ядра"
 
-#: src/snapshot/snapshot-row.vala:129
+#: src/snapshot/snapshot-row.vala:158
 msgid "Different firmware"
 msgstr "Другая прошивка"
 
-#: src/snapshot/snapshot-row.vala:131
+#: src/snapshot/snapshot-row.vala:160
 msgid "Missing firmware"
 msgstr "Прошивка отсутствует"
 
-#: src/snapshot/snapshot-row.vala:135
+#: src/snapshot/snapshot-row.vala:162
+msgid "Missing save state"
+msgstr "Отсутствует состояние сохранения"
+
+#: src/snapshot/snapshot-row.vala:166
 msgid "This snapshot is incompatible:"
 msgstr "Несовместимый снимок состояния:"
 
 #. Translators: Time in locale format
-#: src/snapshot/snapshot-row.vala:164
+#: src/snapshot/snapshot-row.vala:195
 #, no-c-format
 msgid "%X"
 msgstr "%X"
 
 #. Translators: this is the word Yesterday followed by
 #. * a time in locale format. i.e. "Yesterday 23:04:35"
-#: src/snapshot/snapshot-row.vala:170
+#: src/snapshot/snapshot-row.vala:201
 #, no-c-format
 msgid "Yesterday %X"
 msgstr "Вчера %X"
 
 #. Translators: this is the abbreviated name of the week day followed by
 #. * a time in locale format. i.e. "Monday 23:04:35"
-#: src/snapshot/snapshot-row.vala:176
+#: src/snapshot/snapshot-row.vala:207
 #, no-c-format
 msgid "%a %X"
 msgstr "%a %X"
@@ -2798,7 +2840,7 @@ msgstr "%a %X"
 #. Translators: this is the day of the month followed
 #. * by the abbreviated month name followed by a time in
 #. * locale format i.e. "3 Feb 23:04:35"
-#: src/snapshot/snapshot-row.vala:183
+#: src/snapshot/snapshot-row.vala:214
 #, no-c-format
 msgid "%-e %b %X"
 msgstr "%-e %b %X"
@@ -2806,7 +2848,7 @@ msgstr "%-e %b %X"
 #. Translators: this is the day number followed
 #. * by the abbreviated month name followed by the year followed
 #. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
-#: src/snapshot/snapshot-row.vala:190
+#: src/snapshot/snapshot-row.vala:221
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e %b %Y %X"
