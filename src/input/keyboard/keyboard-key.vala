@@ -90,6 +90,8 @@ namespace Highscore.Keyboard {
     public const int N_KEYS = Key.KP_EQUAL + 1;
 
     private const uint[] BUTTON_KEYVALS = {
+        0,
+
         Gdk.Key.Escape,
 
         // F-keys
@@ -170,6 +172,6 @@ namespace Highscore.Keyboard {
         keyval_to_key_map = new HashTable<uint, Key?> (direct_hash, direct_equal);
 
         for (int i = 0; i < N_KEYS; i++)
-            keyval_to_key_map[BUTTON_KEYVALS[i]] = (Key) (i + 1);
+            keyval_to_key_map[BUTTON_KEYVALS[i]] = (Key) i;
     }
 }
