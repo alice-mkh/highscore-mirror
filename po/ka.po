@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-28 18:58+0000\n"
-"PO-Revision-Date: 2026-01-29 06:07+0100\n"
+"POT-Creation-Date: 2026-02-02 10:34+0000\n"
+"PO-Revision-Date: 2026-02-04 03:54+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -245,49 +245,49 @@ msgstr "აღდგენა"
 msgid "Fullscreen"
 msgstr "სრულ ეკრანზე"
 
-#: src/display/display-page.blp:297 src/display/display-page.blp:344
+#: src/display/display-page.blp:292 src/display/display-page.blp:339
 msgid "_Restart"
 msgstr "გადატვი_რთვა"
 
-#: src/display/display-page.blp:303 src/display/display-page.blp:350
+#: src/display/display-page.blp:298 src/display/display-page.blp:345
 msgid "_Snapshots"
 msgstr ""
 
-#: src/display/display-page.blp:311 src/display/display-page.blp:358
+#: src/display/display-page.blp:306 src/display/display-page.blp:353
 #: src/display/overlay-menu/overlay-menu.blp:80
 msgid "Show Con_trols"
 msgstr ""
 
-#: src/display/display-page.blp:319 src/display/display-page.blp:366
+#: src/display/display-page.blp:314 src/display/display-page.blp:361
 msgid "_Screenshot"
 msgstr "_ეკრანის ანაბეჭდი"
 
-#: src/display/display-page.blp:327 src/display/display-page.blp:374
+#: src/display/display-page.blp:322 src/display/display-page.blp:369
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "_თვისებები"
 
-#: src/display/display-page.blp:335 src/display/display-page.blp:389
+#: src/display/display-page.blp:330 src/display/display-page.blp:384
 #: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_მორგება"
 
-#: src/display/display-page.blp:382 src/library/library-page.blp:272
+#: src/display/display-page.blp:377 src/library/library-page.blp:272
 msgid "_Open Game…"
 msgstr "_თამაშის გახსნა…"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/display/display-page.blp:389 src/library/library-page.blp:291
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "კლავიატურის მალსახმობები"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/display/display-page.blp:394 src/library/library-page.blp:296
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "_დახმარება"
 
-#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/display/display-page.blp:399 src/library/library-page.blp:301
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr ""
@@ -361,42 +361,42 @@ msgstr ""
 msgid "No %s core found"
 msgstr ""
 
-#: src/display/display-page.vala:752 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:751 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "თამაში ავარიულად დასრულდა"
 
-#: src/display/display-page.vala:818
+#: src/display/display-page.vala:817
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:865
+#: src/display/display-page.vala:864
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "მონაცემების შენახვა და გაჩერება ჩავარდა: %s"
 
-#: src/display/display-page.vala:870
+#: src/display/display-page.vala:869
 msgid "Game Powered Off"
 msgstr ""
 
-#: src/display/display-page.vala:871
+#: src/display/display-page.vala:870
 msgid "Press Restart to continue"
 msgstr ""
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:872
 msgid "Restart"
 msgstr "გადატვირთვა"
 
-#: src/display/display-page.vala:924 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:923 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – შეჩერებულია"
 
-#: src/display/display-page.vala:926 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "შეჩერება"
 
-#: src/display/display-page.vala:950 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:949 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -404,34 +404,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:991
+#: src/display/display-page.vala:984
 #, c-format
 msgid "Playing %s"
 msgstr "%s-ის დაკვრა"
 
-#: src/display/display-page.vala:1166
+#: src/display/display-page.vala:1159
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1170
-msgid "Click to View Controls"
-msgstr ""
+#: src/display/display-page.vala:1163
+msgid "Click to view controls"
+msgstr "დააწკაპუნეთ კონტროლის ელემენტების სანახავად"
 
-#: src/display/display-page.vala:1203
+#: src/display/display-page.vala:1189
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:1211
-msgid "Screenshot saved"
-msgstr ""
+#: src/display/display-page.vala:1221
+msgid "Saving Screenshot"
+msgstr "ეკრანის ანაბეჭდის შენახვა"
 
-#: src/display/display-page.vala:1212
+#: src/display/display-page.vala:1235
+msgid "Screenshot Saved"
+msgstr "ეკრანის ანაბეჭდი შენახულია"
+
+#: src/display/display-page.vala:1236
 msgid "Click to open"
 msgstr "დააწკაპუნეთ გასახსნელად"
 
-#: src/display/display-page.vala:1258
+#: src/display/display-page.vala:1239
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr ""
@@ -1370,7 +1374,7 @@ msgstr ""
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 
-#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "_წაშლა"
 
@@ -1918,18 +1922,35 @@ msgstr "გადაბრუნება"
 msgid "Change Screen"
 msgstr ""
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:68
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:62
+msgid "Close Lid"
+msgstr "ლეპტოპის სახურავის დახურვა"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr ""
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr ""
 
 #: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
 msgid "DS Lite"
+msgstr ""
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:147
+msgid "Lid Closed"
+msgstr "ლეპტოპი დახურულია"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:148
+msgid "Open the lid to resume the game"
+msgstr ""
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:149
+msgid "Open Lid"
 msgstr ""
 
 #. 2 button controller
@@ -2069,11 +2090,11 @@ msgstr "R3 ღილაკი"
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS (იაპონია)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:69
+#: src/platforms/playstation/playstation-firmware-list.vala:76
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS (ჩრდილოეთი ამერიკა)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:113
+#: src/platforms/playstation/playstation-firmware-list.vala:120
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (ევროპა)"
 
@@ -2629,7 +2650,7 @@ msgstr "სათაურის ჩასწორება"
 msgid "Enter a new title for this game"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:95
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "_სახელის გადარქმევა"
@@ -2709,17 +2730,17 @@ msgstr ""
 msgid "_Load"
 msgstr "_ჩატვირთვა"
 
-#: src/snapshot/snapshot-manager.vala:262 src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-manager.vala:265 src/snapshot/snapshot-row.vala:111
 msgid "Autosave"
 msgstr "ავტომატური შენახვა"
 
-#: src/snapshot/snapshot-manager.vala:280
-#: src/snapshot/snapshot-manager.vala:312
+#: src/snapshot/snapshot-manager.vala:283
+#: src/snapshot/snapshot-manager.vala:315
 #, c-format
 msgid "New Snapshot %s"
 msgstr ""
 
-#: src/snapshot/snapshot-row.blp:54
+#: src/snapshot/snapshot-row.blp:79
 msgid "More"
 msgstr "მეტი"
 
