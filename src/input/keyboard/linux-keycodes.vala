@@ -3,11 +3,11 @@
 namespace Highscore.LinuxKeycodes {
     private HashTable<uint, Keyboard.Key>? keymap;
 
-    public Keyboard.Key get_key (uint keycode) throws Keyboard.KeyError {
+    public Keyboard.Key get_key (uint keycode) {
         ensure ();
 
         if (!(keycode in keymap))
-            throw new Keyboard.KeyError.UNKNOWN_KEY ("Unknown keycode: %u", keycode);
+            return NONE;
 
         return keymap[keycode];
     }

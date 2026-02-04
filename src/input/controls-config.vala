@@ -108,7 +108,10 @@ public class Highscore.ControlsConfig : Object {
             var control = keyfile.get_string (group, key);
             var keyboard_key = Keyboard.Key.parse (key);
 
-            bindings.bind (keyboard_key, control.strip ());
+            if (keyboard_key == NONE)
+                warning ("Unknown key: %s", key);
+            else
+                bindings.bind (keyboard_key, control.strip ());
         }
 
         return bindings;

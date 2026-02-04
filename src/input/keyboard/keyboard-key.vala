@@ -1,12 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Keyboard {
-    public errordomain KeyError {
-        INVALID_KEY,
-        UNKNOWN_KEY,
-    }
-
     public enum Key {
+        NONE,
+
         ESCAPE,
 
         // F-keys
@@ -61,10 +58,10 @@ namespace Highscore.Keyboard {
             return Gtk.accelerator_name (get_keyval (), 0);
         }
 
-        public static Key parse (string name) throws KeyError {
+        public static Key parse (string name) {
             var keyval = Gdk.keyval_from_name (name);
             if (keyval == Gdk.Key.VoidSymbol)
-                throw new KeyError.INVALID_KEY ("Invalid key: “%s”", name);
+                return NONE;
 
             keyval = Gdk.keyval_to_lower (keyval);
 
@@ -73,15 +70,11 @@ namespace Highscore.Keyboard {
             if (keyval in keyval_to_key_map)
                 return keyval_to_key_map[keyval];
 
-            throw new KeyError.UNKNOWN_KEY ("Unknown key: “%s”", name);
+            return NONE;
         }
 
-        public static Key? from_keycode (uint keycode) {
-            try {
-                return LinuxKeycodes.get_key (keycode);
-            } catch (Error e) {
-                return null;
-            }
+        public static Key from_keycode (uint keycode) {
+            return LinuxKeycodes.get_key (keycode);
         }
 
         public static Key[] all () {
@@ -177,6 +170,6 @@ namespace Highscore.Keyboard {
         keyval_to_key_map = new HashTable<uint, Key?> (direct_hash, direct_equal);
 
         for (int i = 0; i < N_KEYS; i++)
-            keyval_to_key_map[BUTTON_KEYVALS[i]] = (Key) i;
+            keyval_to_key_map[BUTTON_KEYVALS[i]] = (Key) (i + 1);
     }
 }

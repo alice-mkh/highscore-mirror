@@ -47,6 +47,8 @@ namespace Highscore.KeyboardUtils {
 
     public string get_key_label (Keyboard.Key key) {
         switch (key) {
+            case NONE:
+                return "";
             case LEFT_SHIFT:
             case RIGHT_SHIFT:
             case LEFT_CTRL:

@@ -138,7 +138,7 @@ public class Highscore.GameView : Adw.Bin {
             return Gdk.EVENT_PROPAGATE;
 
         var key = Keyboard.Key.from_keycode (keycode - 8);
-        if (key == null)
+        if (key == NONE)
             return Gdk.EVENT_PROPAGATE;
 
         return runner.key_pressed (key);
@@ -150,7 +150,7 @@ public class Highscore.GameView : Adw.Bin {
             return;
 
         var key = Keyboard.Key.from_keycode (keycode - 8);
-        if (key == null)
+        if (key == NONE)
             return;
 
         runner.key_released (key);

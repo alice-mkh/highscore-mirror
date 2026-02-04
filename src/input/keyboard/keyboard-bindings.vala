@@ -14,7 +14,7 @@ public class Highscore.KeyboardBindings : Object {
         control_to_keys = new HashTable<string, GenericSet<Keyboard.Key>?> (str_hash, str_equal);
     }
 
-    public void bind (Keyboard.Key key, string control) {
+    public void bind (Keyboard.Key key, string control) requires (key != NONE) {
         KeyBinding binding = { key, control };
 
         keys += binding;
