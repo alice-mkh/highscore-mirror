@@ -7,7 +7,7 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
         var controller = new PlatformController (
             "wonderswan-landscape", _("WonderSwan (Landscape)")
         );
-        controller.add_sections ("x", "y", "ab", "menu", null);
+        controller.add_sections ("x", "y", "ab", "menu", "shortcuts", null);
 
         ControlHelpers.add_buttons (
             controller, set_pressed, "x",
@@ -36,6 +36,10 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
             "start", _("Start Button"), Hs.WonderSwanButton.START,
             null
         );
+
+        var shortcut = new ButtonControl ("rotate", _("Rotate to Portrait"));
+        shortcut.activate.connect (rotate_cb);
+        controller.add_control ("shortcuts", shortcut);
 
         add_controller (controller);
 
@@ -46,7 +50,7 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
             _("WonderSwan (Portrait)"),
             "platform-wonderswan-portrait-symbolic"
         );
-        controller.add_sections ("x", "y", "ab", "menu", null);
+        controller.add_sections ("x", "y", "ab", "menu", "shortcuts", null);
 
         ControlHelpers.add_buttons (
             controller, set_pressed, "x",
@@ -76,18 +80,13 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
             null
         );
 
+        shortcut = new ButtonControl ("rotate", _("Rotate to Landscape"));
+        shortcut.activate.connect (rotate_cb);
+        controller.add_control ("shortcuts", shortcut);
+
         add_controller (controller);
 
         default_controller = "wonderswan-landscape";
-
-        // global
-
-        global_controller = new PlatformController ("wonderswan-shortcuts", _("Shortcuts"));
-        global_controller.add_section ("shortcuts");
-
-        var shortcut = new ButtonControl ("rotate", _("Rotate Screen"));
-        shortcut.activate.connect (rotate_cb);
-        global_controller.add_control ("shortcuts", shortcut);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

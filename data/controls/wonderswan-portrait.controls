@@ -10,6 +10,7 @@ s=x4
 z=b
 x=a
 Return=start
+r=rotate
 
 [Gamepad]
 left=y1
@@ -21,6 +22,7 @@ right-stick=x2|x4|x1|x3
 r=b
 r2=a
 start=start
+select=rotate
 
 [Gamepad nintendo-64]
 left=y1
@@ -35,6 +37,7 @@ c-right=x3
 b=a
 a=b
 start=start
+select=rotate
 
 [Gamepad sega]
 left=y1
@@ -50,3 +53,4 @@ a=x4
 c=b
 z=a
 start=start
+select=rotate
