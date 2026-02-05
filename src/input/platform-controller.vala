@@ -85,39 +85,8 @@ public class Highscore.PlatformController : Object {
         pointer_controls[screen_id] = control;
     }
 
-    private ControlsConfig get_config (Game? game) {
-        var config = new ControlsConfig (config_name);
-
-        try {
-            var file = ControlsConfig.get_user_file (config_name);
-
-            if (file.query_exists ())
-                config.load_from_file (file);
-        } catch (Error e) {
-            warning ("Invalid user controls %s: %s", config_name, e.message);
-        }
-
-        if (game != null) {
-            try {
-                var file = ControlsConfig.get_user_file_for_game (
-                    game, config_name
-                );
-
-                if (file.query_exists ())
-                    config.load_from_file (file);
-            } catch (Error e) {
-                warning (
-                    "Invalid user controls %s for %s: %s",
-                    config_name, game.title, e.message
-                );
-            }
-        }
-
-        return config;
-    }
-
     public GamepadBindings get_gamepad_bindings (Game? game, Gamepad gamepad) {
-        var config = get_config (game);
+        var config = new ControlsConfig (config_name, game);
 
         var bindings = config.get_bindings_for_gamepad (gamepad);
         if (bindings != null)
@@ -129,7 +98,7 @@ public class Highscore.PlatformController : Object {
     }
 
     public KeyboardBindings get_keyboard_bindings (Game? game) {
-        var config = get_config (game);
+        var config = new ControlsConfig (config_name, game);
 
         return config.get_keyboard_bindings ();
     }

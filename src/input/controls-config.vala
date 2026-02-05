@@ -2,6 +2,7 @@
 
 public class Highscore.ControlsConfig : Object {
     public string name { get; construct; }
+    public Game? game { get; construct; }
 
     private KeyboardBindings? keyboard_bindings;
     private GamepadBindings? default_gamepad_bindings[GamepadLayout.N_LAYOUTS];
@@ -9,19 +10,23 @@ public class Highscore.ControlsConfig : Object {
 
     private bool loaded_defaults;
 
-    public ControlsConfig (string name) {
-        Object (name: name);
+    public ControlsConfig (string name, Game? game = null) {
+        Object (name: name, game: game);
     }
 
     construct {
+        reload ();
+    }
+
+    private void clear () {
+        keyboard_bindings = null;
+        default_gamepad_bindings = {};
         gamepad_bindings = new HashTable<string, GamepadBindings> (
             str_hash, str_equal
         );
-
-        load_defaults ();
     }
 
-    public void load_defaults () {
+    private void load_defaults () {
         var file = File.new_build_filename (
             Config.DATA_DIR, "controls", @"$name.controls"
         );
@@ -36,8 +41,40 @@ public class Highscore.ControlsConfig : Object {
         }
     }
 
-    public void reload () {
+    private void load_user_controls () {
+        try {
+            var file = get_user_file (name);
 
+            if (file.query_exists ())
+                load_from_file (file);
+        } catch (Error e) {
+            warning ("Invalid user controls %s: %s", name, e.message);
+        }
+    }
+
+    private void load_user_game_controls () requires (game != null) {
+        try {
+            var file = get_user_file_for_game (
+                game, name
+            );
+
+            if (file.query_exists ())
+                load_from_file (file);
+        } catch (Error e) {
+            warning (
+                "Invalid user controls %s for %s: %s",
+                name, game.title, e.message
+            );
+        }
+    }
+
+    public void reload () {
+        clear ();
+        load_defaults ();
+        load_user_controls ();
+
+        if (game != null)
+            load_user_game_controls ();
     }
 
     public void load_from_file (File file) throws Error {
@@ -225,7 +262,7 @@ public class Highscore.ControlsConfig : Object {
         return default_gamepad_bindings[GamepadLayout.STANDARD];
     }
 
-    public static File get_user_file (string id) {
+    private File get_user_file (string id) {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -235,14 +272,8 @@ public class Highscore.ControlsConfig : Object {
         );
     }
 
-    public static File get_user_file_for_game (Game game, string id) {
-        return File.new_build_filename (
-            Environment.get_user_data_dir (),
-            "highscore",
-            "controls",
-            game.uid,
-            @"$id.controls"
-        );
+    private File get_user_file_for_game (Game game, string id) {
+        return get_user_dir_for_game (game).get_child (@"$id.controls");
     }
 
     public static File get_user_dir_for_game (Game game) {
