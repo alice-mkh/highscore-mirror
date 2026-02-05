@@ -6,6 +6,11 @@ Right=joystick:right
 a=one
 s=two
 d=three
+1=tv-type
+2=left-difficulty
+3=right-difficulty
+BackSpace=select
+Return=reset
 
 [Gamepad]
 dpad=joystick
@@ -13,6 +18,11 @@ left-stick=joystick
 east=one
 south=two
 west=three
+l=left-difficulty
+r=right-difficulty
+l2=tv-type
+select=select
+start=reset
 
 [Gamepad nintendo-64]
 dpad=joystick
@@ -20,6 +30,11 @@ stick=joystick
 c-right=one
 c-down=two
 a=three
+l=left-difficulty
+r=right-difficulty
+z-left=tv-type
+select=select
+start=reset
 
 [Gamepad sega]
 dpad=joystick
@@ -27,3 +42,8 @@ left-stick=joystick
 c=one
 b=two
 a=three
+x=tv-type
+y=left-difficulty
+z=right-difficulty
+select=select
+start=reset

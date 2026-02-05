@@ -26,6 +26,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
             null
         );
 
+        add_switches (controller);
         add_controller (controller);
         default_controller = "atari-2600";
 
@@ -53,6 +54,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
             null
         );
 
+        add_switches (controller);
         add_controller (controller);
 
         // 3-button joysticks (joy2bplus and boostergrip)
@@ -80,6 +82,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
             null
         );
 
+        add_switches (controller);
         add_controller (controller);
 
         // paddle
@@ -99,6 +102,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         button.activate.connect (paddle_button_cb);
         controller.add_control ("buttons", button);
 
+        add_switches (controller);
         add_controller (controller);
 
         // driving
@@ -118,32 +122,32 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         button.activate.connect (driving_button_cb);
         controller.add_control ("buttons", button);
 
+        add_switches (controller);
         add_controller (controller);
+    }
 
-        // global
+    private void add_switches (PlatformController controller) {
+        controller.add_section ("system");
 
-        global_controller = new PlatformController ("atari-2600-builtin", _("Built-in"));
-        global_controller.add_section ("system");
-
-        button = new ButtonControl ("tv-type", _("TV Type"));
+        var button = new ButtonControl ("tv-type", _("TV Type"));
         button.activate.connect (tv_type_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
         button.activate.connect (right_difficulty_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("select", _("Game Select"));
         button.activate.connect (select_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("reset", _("Game Reset"));
         button.activate.connect (reset_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

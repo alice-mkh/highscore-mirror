@@ -2,15 +2,41 @@
 Left=knob:left
 Right=knob:right
 s=button
+1=tv-type
+2=left-difficulty
+3=right-difficulty
+BackSpace=select
+Return=reset
 
 [Gamepad]
 left-stick=knob
 left=knob:left
 right=knob:right
 south=button
+l=left-difficulty
+r=right-difficulty
+l2=tv-type
+select=select
+start=reset
 
 [Gamepad nintendo-64]
 left=knob:left
 right=knob:right
 stick=knob
 a=button
+l=left-difficulty
+r=right-difficulty
+z-left=tv-type
+select=select
+start=reset
+
+[Gamepad sega]
+left=knob:left
+right=knob:right
+left-stick=knob
+a=button
+x=tv-type
+y=left-difficulty
+z=right-difficulty
+select=select
+start=reset
