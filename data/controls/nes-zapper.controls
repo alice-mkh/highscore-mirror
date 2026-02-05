@@ -1,0 +1,37 @@
+[Keyboard]
+Up=dpad:up
+Down=dpad:down
+Left=dpad:left
+Right=dpad:right
+s=b
+d=a
+BackSpace=select
+Return=start
+m=toggle-mic
+
+[Gamepad]
+dpad=dpad
+left-stick=dpad
+south=b
+east=a
+select=select
+start=start
+l=toggle-mic
+
+[Gamepad nintendo-64]
+dpad=dpad
+stick=dpad
+a=a
+b=b
+select=select
+start=start
+l=toggle-mic
+
+[Gamepad sega]
+dpad=dpad
+left-stick=dpad
+a=b
+b=a
+select=select
+start=start
+l=toggle-mic

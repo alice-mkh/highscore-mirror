@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ControlsConfig : Object {
-    public string name { get; construct; }
+    public string id { get; construct; }
     public Game? game { get; construct; }
 
     private KeyboardBindings? keyboard_bindings;
@@ -10,8 +10,8 @@ public class Highscore.ControlsConfig : Object {
 
     private bool loaded_defaults;
 
-    public ControlsConfig (string name, Game? game = null) {
-        Object (name: name, game: game);
+    public ControlsConfig (string id, Game? game = null) {
+        Object (id: id, game: game);
     }
 
     construct {
@@ -28,7 +28,7 @@ public class Highscore.ControlsConfig : Object {
 
     private void load_defaults () {
         var file = File.new_build_filename (
-            Config.DATA_DIR, "controls", @"$name.controls"
+            Config.DATA_DIR, "controls", @"$id.controls"
         );
 
         try {
@@ -37,33 +37,31 @@ public class Highscore.ControlsConfig : Object {
 
             loaded_defaults = true;
         } catch (Error e) {
-            error ("Invalid default controls for %s: %s", name, e.message);
+            error ("Invalid default controls for %s: %s", id, e.message);
         }
     }
 
     private void load_user_controls () {
         try {
-            var file = get_user_file (name);
+            var file = get_user_file ();
 
             if (file.query_exists ())
                 load_from_file (file);
         } catch (Error e) {
-            warning ("Invalid user controls %s: %s", name, e.message);
+            warning ("Invalid user controls %s: %s", id, e.message);
         }
     }
 
     private void load_user_game_controls () requires (game != null) {
         try {
-            var file = get_user_file_for_game (
-                game, name
-            );
+            var file = get_user_file_for_game (game);
 
             if (file.query_exists ())
                 load_from_file (file);
         } catch (Error e) {
             warning (
                 "Invalid user controls %s for %s: %s",
-                name, game.title, e.message
+                id, game.title, e.message
             );
         }
     }
@@ -262,7 +260,7 @@ public class Highscore.ControlsConfig : Object {
         return default_gamepad_bindings[GamepadLayout.STANDARD];
     }
 
-    private File get_user_file (string id) {
+    private File get_user_file () {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -272,7 +270,7 @@ public class Highscore.ControlsConfig : Object {
         );
     }
 
-    private File get_user_file_for_game (Game game, string id) {
+    private File get_user_file_for_game (Game game) {
         return get_user_dir_for_game (game).get_child (@"$id.controls");
     }
 
@@ -284,4 +282,3 @@ public class Highscore.ControlsConfig : Object {
             game.uid
         );
     }
-}
