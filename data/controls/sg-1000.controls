@@ -5,15 +5,18 @@ Left=joystick:left
 Right=joystick:right
 s=left
 d=right
+Return=pause
 
 [Gamepad]
 dpad=joystick
 left-stick=joystick
 south=left
 east=right
+start=pause
 
 [Gamepad nintendo-64]
 dpad=joystick
 stick=joystick
 b=left
 a=right
+start=pause

@@ -23,19 +23,19 @@ public class Highscore.Sg1000.ControllerSet : PlatformControllerSet {
             null
         );
 
+        add_pause (controller);
         add_controller (controller);
         default_controller = "sg-1000";
+    }
 
-        // global
-
-        global_controller = new PlatformController ("sg-1000-builtin", _("Built-in"));
-        global_controller.add_section ("system");
+    private void add_pause (PlatformController controller) {
+        controller.add_section ("system");
 
         var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });
-        global_controller.add_control ("system", pause_button);
+        controller.add_control ("system", pause_button);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
