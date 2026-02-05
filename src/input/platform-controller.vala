@@ -13,6 +13,8 @@ public class Highscore.PlatformController : Object {
     private HashTable<string, ControlSection> control_id_to_section;
     private HashTable<int, Control> pointer_controls;
 
+    private ControlsConfig config;
+
     public PlatformController (Game? game, string id, string name, string? icon_name = null) {
         Object (game: game, id: id, name: name, icon_name: icon_name);
 
@@ -87,7 +89,7 @@ public class Highscore.PlatformController : Object {
     }
 
     public GamepadBindings get_gamepad_bindings (Gamepad gamepad) {
-        var config = new ControlsConfig (config_name, game);
+        ensure_config ();
 
         var bindings = config.get_bindings_for_gamepad (gamepad);
         if (bindings != null)
@@ -99,8 +101,13 @@ public class Highscore.PlatformController : Object {
     }
 
     public KeyboardBindings get_keyboard_bindings () {
-        var config = new ControlsConfig (config_name, game);
+        ensure_config ();
 
         return config.get_keyboard_bindings ();
+    }
+
+    private void ensure_config () {
+        if (config == null)
+            config = new ControlsConfig (config_name, game);
     }
 }
