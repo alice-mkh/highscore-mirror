@@ -105,7 +105,9 @@ public class Highscore.PlatformController : Object {
     }
 
     private void ensure_config () {
-        if (config == null)
+        if (config == null) {
             config = new ControlsConfig (id, game);
+            config.reload ();
+        }
     }
 }

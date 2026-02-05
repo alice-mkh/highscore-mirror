@@ -14,10 +14,6 @@ public class Highscore.ControlsConfig : Object {
         Object (id: id, game: game);
     }
 
-    construct {
-        reload ();
-    }
-
     private void clear () {
         keyboard_bindings = null;
         default_gamepad_bindings = {};
