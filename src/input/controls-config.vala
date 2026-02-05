@@ -10,11 +10,17 @@ public class Highscore.ControlsConfig : Object {
 
     private bool loaded_defaults;
 
+    private int next_layer_id;
+
     public ControlsConfig (string id, Game? game = null) {
         Object (id: id, game: game);
     }
 
-    private void clear () {
+    construct {
+        clear ();
+    }
+
+    public void clear () {
         keyboard_bindings = null;
         default_gamepad_bindings = {};
         gamepad_bindings = new HashTable<string, GamepadBindings> (
@@ -22,7 +28,7 @@ public class Highscore.ControlsConfig : Object {
         );
     }
 
-    private void load_defaults () {
+    public void load_defaults () {
         var file = File.new_build_filename (
             Config.DATA_DIR, "controls", @"$id.controls"
         );
@@ -37,41 +43,84 @@ public class Highscore.ControlsConfig : Object {
         }
     }
 
-    private void load_user_controls () {
-        try {
-            var file = get_user_file ();
+    public void load_user_controls () throws Error {
+        var file = get_user_file ();
 
-            if (file.query_exists ())
-                load_from_file (file);
+        if (file.query_exists ())
+            load_from_file (file);
+    }
+
+    public void load_user_game_controls () throws Error requires (game != null) {
+        var file = get_user_file_for_game (game);
+
+        if (file.query_exists ())
+            load_from_file (file);
+    }
+
+    public void load_all () {
+        load_defaults ();
+
+        try {
+            load_user_controls ();
         } catch (Error e) {
             warning ("Invalid user controls %s: %s", id, e.message);
         }
-    }
 
-    private void load_user_game_controls () requires (game != null) {
-        try {
-            var file = get_user_file_for_game (game);
-
-            if (file.query_exists ())
-                load_from_file (file);
-        } catch (Error e) {
-            warning (
-                "Invalid user controls %s for %s: %s",
-                id, game.title, e.message
-            );
+        if (game != null) {
+            try {
+                load_user_game_controls ();
+            } catch (Error e) {
+                warning (
+                    "Invalid user controls %s for %s: %s",
+                    id, game.title, e.message
+                );
+            }
         }
     }
 
-    public void reload () {
-        clear ();
-        load_defaults ();
-        load_user_controls ();
-
-        if (game != null)
-            load_user_game_controls ();
+    public KeyboardBindings? get_keyboard_bindings () {
+        return keyboard_bindings;
     }
 
-    public void load_from_file (File file) throws Error {
+    public void set_keyboard_bindings (KeyboardBindings bindings) {
+        keyboard_bindings = bindings;
+    }
+
+    public GamepadBindings? get_bindings_for_gamepad (Gamepad gamepad) {
+        if (gamepad.guid in gamepad_bindings)
+            return gamepad_bindings[gamepad.guid];
+
+        return null;
+    }
+
+    public void set_bindings_for_gamepad (Gamepad gamepad, GamepadBindings bindings) {
+        gamepad_bindings[gamepad.guid] = bindings;
+    }
+
+    public GamepadBindings? get_default_gamepad_bindings (GamepadLayout layout) {
+        if (default_gamepad_bindings[layout] != null)
+            return default_gamepad_bindings[layout];
+
+        return default_gamepad_bindings[GamepadLayout.STANDARD];
+    }
+
+    public void set_default_gamepad_bindings (GamepadLayout layout, GamepadBindings bindings) {
+        default_gamepad_bindings[layout] = bindings;
+    }
+
+    public void save_bindings () throws Error {
+        var file = get_user_file ();
+
+        save_to_file (file);
+    }
+
+    public void save_bindings_for_game () throws Error requires (game != null) {
+        var file = get_user_file_for_game (game);
+
+        save_to_file (file);
+    }
+
+    private void load_from_file (File file) throws Error {
         var path = file.peek_path ();
         var keyfile = new KeyFile ();
         keyfile.load_from_file (path, NONE);
@@ -197,7 +246,7 @@ public class Highscore.ControlsConfig : Object {
                 var layer_group = @"Layer $layer_id";
 
                 var layer = parse_gamepad (
-                    keyfile, @"Layer $layer_id", layout, true
+                    keyfile, layer_group, layout, true
                 );
 
                 string? layer_name = null;
@@ -238,22 +287,114 @@ public class Highscore.ControlsConfig : Object {
         return bindings;
     }
 
-    public KeyboardBindings? get_keyboard_bindings () {
-        return keyboard_bindings;
+    private void save_to_file (File file) throws Error {
+        var keyfile = new KeyFile ();
+        next_layer_id = 0;
+
+        if (keyboard_bindings != null)
+            write_keyboard (keyfile, "Keyboard", keyboard_bindings);
+
+        foreach (var layout in GamepadLayout.all ()) {
+            if (default_gamepad_bindings[layout] == null)
+                continue;
+
+            string group;
+
+            if (layout == STANDARD)
+                group = "Gamepad";
+            else
+                group = @"Gamepad $(layout.to_string ())";
+
+            write_gamepad (keyfile, group, layout, default_gamepad_bindings[layout]);
+        }
+
+        var gamepad_guids = gamepad_bindings.get_keys ();
+        gamepad_guids.sort (strcmp);
+
+        foreach (var guid in gamepad_guids) {
+            var group = @"Gamepad $guid";
+
+            write_gamepad (keyfile, group, STANDARD, gamepad_bindings[guid]);
+        }
+
+        var parent = file.get_parent ();
+        if (!parent.query_exists ())
+            parent.make_directory_with_parents ();
+
+        if (file.query_exists ())
+            file.@delete ();
+
+        keyfile.save_to_file (file.peek_path ());
     }
 
-    public GamepadBindings? get_bindings_for_gamepad (Gamepad gamepad) {
-        if (gamepad.guid in gamepad_bindings)
-            return gamepad_bindings[gamepad.guid];
-
-        return null;
+    private void write_keyboard (
+        KeyFile keyfile,
+        string group,
+        KeyboardBindings bindings
+    ) throws Error {
+        foreach (var binding in bindings.list_key_bindings ())
+            keyfile.set_string (group, binding.key.get_name (), binding.control);
     }
 
-    public GamepadBindings? get_default_gamepad_bindings (GamepadLayout layout) {
-        if (default_gamepad_bindings[layout] != null)
-            return default_gamepad_bindings[layout];
+    private void write_gamepad (
+        KeyFile keyfile,
+        string group,
+        GamepadLayout layout,
+        GamepadBindings bindings
+    ) throws Error {
+        var dpad_binding = bindings.get_binding_for_dpad ();
+        if (dpad_binding != null)
+            keyfile.set_string (group, "dpad", dpad_binding);
 
-        return default_gamepad_bindings[GamepadLayout.STANDARD];
+        foreach (var binding in bindings.list_button_bindings ()) {
+            if (dpad_binding != null &&
+                (binding.button == UP || binding.button == DOWN ||
+                 binding.button == LEFT || binding.button == RIGHT)) {
+                continue;
+            }
+
+            keyfile.set_string (
+                group, layout.get_button_id (binding.button), binding.control
+            );
+        }
+
+        foreach (var binding in bindings.list_trigger_bindings ()) {
+            keyfile.set_string (
+                group, layout.get_trigger_id (binding.trigger), binding.control
+            );
+        }
+
+        foreach (var binding in bindings.list_stick_bindings ()) {
+            keyfile.set_string (
+                group, layout.get_stick_id (binding.stick), binding.control
+            );
+        }
+
+        foreach (var layer in bindings.list_layers ()) {
+            string control;
+
+            if (layer.button != null)
+                control = layout.get_button_id (layer.button);
+            else if (layer.trigger != null)
+                control = layout.get_trigger_id (layer.trigger);
+            else
+                assert_not_reached ();
+
+            var layer_id = @"layer-$next_layer_id";
+            next_layer_id++;
+
+            keyfile.set_string (group, control, @"layer($layer_id)");
+
+            var layer_group = @"Layer $layer_id";
+
+            keyfile.set_string (layer_group, "Name", layer.name);
+            write_gamepad (keyfile, layer_group, layout, layer.bindings);
+        }
+    }
+
+    public struct Layer {
+        string name;
+        GamepadBindings bindings;
     }
 
     private File get_user_file () {
