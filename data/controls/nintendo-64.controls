@@ -28,6 +28,7 @@ r=r
 l2=z
 r2=layer(n64-c-buttons)
 start=start
+right-stick=c-up|c-down|c-left|c-right
 
 [Layer n64-c-buttons]
 north=c-up
