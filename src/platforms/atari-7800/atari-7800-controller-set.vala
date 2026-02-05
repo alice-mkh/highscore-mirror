@@ -23,6 +23,7 @@ public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
             null
         );
 
+        add_system (controller);
         add_controller (controller);
 
         // lightgun
@@ -42,34 +43,34 @@ public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, lightgun);
 
+        add_system (controller);
         add_controller (controller);
 
-        // global
+        default_controller = "atari-7800";
+    }
 
-        global_controller = new PlatformController ("atari-7800-builtin", _("Built-in"));
-        global_controller.add_section ("system");
+    private void add_system (PlatformController controller) {
+        controller.add_section ("system");
 
         var button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
         button.activate.connect (right_difficulty_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("pause", _("Pause Button"));
         button.activate.connect (pause_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("select", _("Select Button"));
         button.activate.connect (select_cb);
-        global_controller.add_control ("system", button);
+        controller.add_control ("system", button);
 
         button = new ButtonControl ("reset", _("Reset Button"));
         button.activate.connect (reset_cb);
-        global_controller.add_control ("system", button);
-
-        default_controller = "atari-7800";
+        controller.add_control ("system", button);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

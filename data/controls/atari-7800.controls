@@ -5,15 +5,41 @@ Left=joystick:left
 Right=joystick:right
 s=left
 d=right
+1=left-difficulty
+2=right-difficulty
+Return=pause
+BackSpace=select
+w=reset
 
 [Gamepad]
 dpad=joystick
 left-stick=joystick
 south=left
 east=right
+l=left-difficulty
+r=right-difficulty
+start=pause
+select=select
+north=reset
 
 [Gamepad nintendo-64]
 dpad=joystick
 stick=joystick
 b=left
 a=right
+l=left-difficulty
+r=right-difficulty
+start=pause
+select=select
+c-down=reset
+
+[Gamepad sega]
+dpad=joystick
+left-stick=joystick
+a=left
+b=right
+x=reset
+y=left-difficulty
+z=right-difficulty
+start=pause
+select=select

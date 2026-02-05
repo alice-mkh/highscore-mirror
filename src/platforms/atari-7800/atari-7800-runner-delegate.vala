@@ -49,6 +49,14 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
 
         n_players = (controllers[1] == NONE) ? 1 : 2;
 
+        for (int i = 1; i < n_players; i++) {
+            runner.set_control_enabled (i, "left-difficulty", false);
+            runner.set_control_enabled (i, "right-difficulty", false);
+            runner.set_control_enabled (i, "pause", false);
+            runner.set_control_enabled (i, "select", false);
+            runner.set_control_enabled (i, "reset", false);
+        }
+
         left_difficulty = yield proxy.get_default_difficulty (0);
         right_difficulty = yield proxy.get_default_difficulty (1);
     }
