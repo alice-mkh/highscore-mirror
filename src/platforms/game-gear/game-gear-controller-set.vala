@@ -1,10 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = GAME_GEAR;
 
-        var controller = new PlatformController ("game-gear", _("Game Gear"));
+        var controller = new PlatformController (
+            game, "game-gear", _("Game Gear")
+        );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (

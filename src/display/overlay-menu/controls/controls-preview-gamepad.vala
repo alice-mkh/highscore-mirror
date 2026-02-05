@@ -233,12 +233,12 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             controller = controller_set.get_controller (controller_type);
 
         if (global_controller != null)
-            global_bindings = global_controller.get_gamepad_bindings (game, gamepad);
+            global_bindings = global_controller.get_gamepad_bindings (gamepad);
         else
             global_bindings = null;
 
         if (controller != null)
-            bindings = controller.get_gamepad_bindings (game, gamepad);
+            bindings = controller.get_gamepad_bindings (gamepad);
         else
             bindings = null;
 
@@ -796,7 +796,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             "gamepad-type", diagram, "gamepad-type", SYNC_CREATE
         );
 
-        controller_set = platform.create_controller_set ();
+        controller_set = platform.create_controller_set (game);
 
         controller_type = controller_set.default_controller;
 
@@ -864,12 +864,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         GamepadBindings? bindings, global_bindings;
 
         if (global_controller != null)
-            global_bindings = global_controller.get_gamepad_bindings (game, gamepad);
+            global_bindings = global_controller.get_gamepad_bindings (gamepad);
         else
             global_bindings = null;
 
         if (controller != null)
-            bindings = controller.get_gamepad_bindings (game, gamepad);
+            bindings = controller.get_gamepad_bindings (gamepad);
         else
             bindings = null;
 
@@ -1014,12 +1014,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         GamepadBindings? bindings, global_bindings;
 
         if (global_controller != null)
-            global_bindings = global_controller.get_gamepad_bindings (game, gamepad);
+            global_bindings = global_controller.get_gamepad_bindings (gamepad);
         else
             global_bindings = null;
 
         if (controller != null)
-            bindings = controller.get_gamepad_bindings (game, gamepad);
+            bindings = controller.get_gamepad_bindings (gamepad);
         else
             bindings = null;
 

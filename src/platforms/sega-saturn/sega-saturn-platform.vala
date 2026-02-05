@@ -18,8 +18,8 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         return { "bin+cue" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

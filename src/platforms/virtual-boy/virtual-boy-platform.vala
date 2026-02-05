@@ -18,8 +18,8 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
         return { "vb" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override GameParser create_parser (File file) {

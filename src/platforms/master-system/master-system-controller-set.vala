@@ -3,11 +3,17 @@
 public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = MASTER_SYSTEM;
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
-        var controller = new PlatformController ("master-system", _("Control Pad"));
+        var controller = new PlatformController (
+            game, "master-system", _("Control Pad")
+        );
         controller.add_sections ("dpad", "face-buttons", null);
 
         ControlHelpers.add_dpad (
@@ -31,6 +37,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
         // light phaser
 
         controller = new PlatformController (
+            game,
             "master-system-light-phaser",
             _("Light Phaser"),
             "platform-master-system-light-phaser-symbolic"
@@ -51,6 +58,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
         // paddle
 
         controller = new PlatformController (
+            game,
             "master-system-paddle",
             _("Paddle Control"),
             "platform-master-system-paddle-symbolic"

@@ -1,10 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = VIRTUAL_BOY;
 
-        var controller = new PlatformController ("virtual-boy", _("Virtual Boy"));
+        var controller = new PlatformController (
+            game, "virtual-boy", _("Virtual Boy")
+        );
         controller.add_sections (
             "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
         );

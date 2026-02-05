@@ -1,10 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GameBoyAdvance.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = GAME_BOY_ADVANCE;
 
-        var controller = new PlatformController ("game-boy-advance", _("Game Boy Advance"));
+        var controller = new PlatformController (
+            game, "game-boy-advance", _("Game Boy Advance")
+        );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );

@@ -1,10 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = NINTENDO_DS;
 
-        var controller = new PlatformController ("nintendo-ds", _("Nintendo DS"));
+        var controller = new PlatformController (
+            game, "nintendo-ds", _("Nintendo DS")
+        );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", "shortcuts", null

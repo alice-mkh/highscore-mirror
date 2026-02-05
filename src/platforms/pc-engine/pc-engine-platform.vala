@@ -19,8 +19,8 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         return { "pce" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override GameParser create_parser (File file) {

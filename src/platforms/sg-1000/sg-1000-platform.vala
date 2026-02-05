@@ -18,8 +18,8 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
         return { "sg" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {

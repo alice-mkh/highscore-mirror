@@ -1,11 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = PLAYSTATION;
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;
 
-        var controller = new PlatformController ("playstation", _("PlayStation Controller"));
+        var controller = new PlatformController (
+            game, "playstation", _("PlayStation Controller")
+        );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );
@@ -48,6 +54,7 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
         add_controller (controller);
 
         controller = new PlatformController (
+            game,
             "playstation-dualshock",
             _("DualShock"),
             "platform-playstation-dualshock-symbolic"

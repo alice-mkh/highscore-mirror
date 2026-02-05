@@ -3,11 +3,17 @@
 public class Highscore.Nes.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = NES;
         n_players = Hs.NES_MAX_PLAYERS;
 
-        var controller = new PlatformController ("nes", _("NES Controller"));
+        var controller = new PlatformController (
+            game, "nes", _("NES Controller")
+        );
         controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
 
         ControlHelpers.add_dpad (
@@ -42,6 +48,7 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         // Zapper
 
         controller = new PlatformController (
+            game,
             "nes-zapper",
             _("NES Zapper"),
             "platform-nes-zapper-symbolic"
@@ -85,6 +92,7 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         // Arkanoid paddle controller
 
         controller = new PlatformController (
+            game,
             "nes-paddle",
             _("Arkanoid Controller"),
             "platform-nes-arkanoid-symbolic"

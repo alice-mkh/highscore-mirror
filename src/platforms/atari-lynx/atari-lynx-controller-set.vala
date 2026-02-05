@@ -1,10 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = ATARI_LYNX;
 
-        var controller = new PlatformController ("atari-lynx", _("Atari Lynx"));
+        var controller = new PlatformController (
+            game, "atari-lynx", _("Atari Lynx")
+        );
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 
         var control = new DpadControl ("joypad", _("Joypad"));

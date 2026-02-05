@@ -21,7 +21,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     construct {
-        controller_set = platform.create_controller_set ();
+        controller_set = platform.create_controller_set (game);
 
         controller_type = controller_set.default_controller;
 
@@ -54,12 +54,12 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         KeyboardBindings? bindings, global_bindings;
 
         if (global_controller != null)
-            global_bindings = global_controller.get_keyboard_bindings (game);
+            global_bindings = global_controller.get_keyboard_bindings ();
         else
             global_bindings = null;
 
         if (controller != null)
-            bindings = controller.get_keyboard_bindings (game);
+            bindings = controller.get_keyboard_bindings ();
         else
             bindings = null;
 

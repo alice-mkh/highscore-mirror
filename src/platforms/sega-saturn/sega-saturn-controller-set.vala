@@ -1,11 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = SEGA_SATURN;
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;
 
-        var controller = new PlatformController ("sega-saturn", _("Control Pad"));
+        var controller = new PlatformController (
+            game, "sega-saturn", _("Control Pad")
+        );
         controller.add_sections (
             "dpad", "face-buttons", "face-buttons-xyz",
             "shoulder-buttons", "menu", null
@@ -48,6 +54,7 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
         add_controller (controller);
 
         controller = new PlatformController (
+            game,
             "sega-saturn-3d-pad",
             _("3D Control Pad"),
             "platform-sega-saturn-3d-pad-symbolic"

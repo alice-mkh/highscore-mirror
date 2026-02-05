@@ -18,8 +18,8 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
         return { "n64", "z64", "v64" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override GameMetadata? create_metadata () {

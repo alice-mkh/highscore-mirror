@@ -18,8 +18,8 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         return { "ngp" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     // Empty metadata and parser with a bumped version

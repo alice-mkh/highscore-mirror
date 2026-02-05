@@ -1,11 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = ATARI_7800;
         n_players = Hs.ATARI_7800_MAX_PLAYERS;
 
-        var controller = new PlatformController ("atari-7800", _("Pro-Line Joystick"));
+        var controller = new PlatformController (
+            game, "atari-7800", _("Pro-Line Joystick")
+        );
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
@@ -29,6 +35,7 @@ public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
         // lightgun
 
         controller = new PlatformController (
+            game,
             "atari-7800-lightgun",
             _("Light Gun"),
             "platform-atari-7800-lightgun-symbolic"

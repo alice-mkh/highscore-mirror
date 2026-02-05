@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PlatformController : Object {
+    public Game? game { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
     public string? icon_name { get; construct; }
@@ -12,8 +13,8 @@ public class Highscore.PlatformController : Object {
     private HashTable<string, ControlSection> control_id_to_section;
     private HashTable<int, Control> pointer_controls;
 
-    public PlatformController (string id, string name, string? icon_name = null) {
-        Object (id: id, name: name, icon_name: icon_name);
+    public PlatformController (Game? game, string id, string name, string? icon_name = null) {
+        Object (game: game, id: id, name: name, icon_name: icon_name);
 
         sections = {};
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
@@ -85,7 +86,7 @@ public class Highscore.PlatformController : Object {
         pointer_controls[screen_id] = control;
     }
 
-    public GamepadBindings get_gamepad_bindings (Game? game, Gamepad gamepad) {
+    public GamepadBindings get_gamepad_bindings (Gamepad gamepad) {
         var config = new ControlsConfig (config_name, game);
 
         var bindings = config.get_bindings_for_gamepad (gamepad);
@@ -97,7 +98,7 @@ public class Highscore.PlatformController : Object {
         );
     }
 
-    public KeyboardBindings get_keyboard_bindings (Game? game) {
+    public KeyboardBindings get_keyboard_bindings () {
         var config = new ControlsConfig (config_name, game);
 
         return config.get_keyboard_bindings ();

@@ -125,7 +125,7 @@ public class Highscore.PlayerInputHandler {
         var controller = controller_set.get_controller (controller_type);
 
         if (controller != null) {
-            var keyboard_bindings = controller.get_keyboard_bindings (runner.game);
+            var keyboard_bindings = controller.get_keyboard_bindings ();
             if (keyboard_bindings != null) {
                 try {
                     load_keyboard_bindings (controller, keyboard_bindings);
@@ -135,7 +135,7 @@ public class Highscore.PlayerInputHandler {
             }
 
             if (gamepad != null) {
-                var gamepad_bindings = controller.get_gamepad_bindings (runner.game, gamepad);
+                var gamepad_bindings = controller.get_gamepad_bindings (gamepad);
                 if (gamepad_bindings != null) {
                     try {
                         load_gamepad_bindings (controller, gamepad_bindings, layers[0]);
@@ -155,7 +155,7 @@ public class Highscore.PlayerInputHandler {
         var global_controller = controller_set.global_controller;
 
         if (global_controller != null) {
-            var keyboard_bindings = global_controller.get_keyboard_bindings (runner.game);
+            var keyboard_bindings = global_controller.get_keyboard_bindings ();
             if (keyboard_bindings != null) {
                 try {
                     load_keyboard_bindings (global_controller, keyboard_bindings);
@@ -165,7 +165,7 @@ public class Highscore.PlayerInputHandler {
             }
 
             if (gamepad != null) {
-                var gamepad_bindings = global_controller.get_gamepad_bindings (runner.game, gamepad);
+                var gamepad_bindings = global_controller.get_gamepad_bindings (gamepad);
                 if (gamepad_bindings != null) {
                     try {
                         load_gamepad_bindings (global_controller, gamepad_bindings, layers[0]);

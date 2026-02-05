@@ -18,8 +18,8 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         return { "gg" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override GameMetadata? create_metadata () {

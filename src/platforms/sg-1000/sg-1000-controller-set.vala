@@ -1,11 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Sg1000.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = SG1000;
         n_players = Hs.SG1000_MAX_PLAYERS;
 
-        var controller = new PlatformController ("sg-1000", _("SG-1000 Joystick"));
+        var controller = new PlatformController (
+            game, "sg-1000", _("SG-1000 Joystick")
+        );
         controller.add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (

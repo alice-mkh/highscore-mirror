@@ -1,12 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = PC_ENGINE;
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
         // 2 button controller
-        var controller = new PlatformController ("pc-engine", _("Turbo Pad"));
+        var controller = new PlatformController (
+            game, "pc-engine", _("Turbo Pad")
+        );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -35,6 +41,7 @@ public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
         // 6 button controller
 
         controller = new PlatformController (
+            game,
             "pc-engine-6button",
             _("Arcade Pad 6"),
             "platform-pc-engine-6button-symbolic"

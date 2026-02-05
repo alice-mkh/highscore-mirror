@@ -362,7 +362,7 @@ public class Highscore.GameView : Adw.Bin {
 
         var type = snapshot.get_controller_type (player);
 
-        var controller_set = snapshot.platform.create_controller_set ();
+        var controller_set = snapshot.platform.create_controller_set (game);
 
         PlatformController? controller = null;
 

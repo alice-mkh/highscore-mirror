@@ -1,11 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = MEGA_DRIVE;
         n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
 
-        var controller = new PlatformController ("mega-drive", _("Control Pad"));
+        var controller = new PlatformController (
+            game, "mega-drive", _("Control Pad")
+        );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
@@ -34,6 +40,7 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
         // 6-button controller
 
         controller = new PlatformController (
+            game,
             "mega-drive-6button",
             _("Control Pad (6-Button)"),
             "platform-mega-drive-6button-symbolic"

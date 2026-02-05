@@ -18,8 +18,8 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         return { "bin+cue", "bin+cue+sbi" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

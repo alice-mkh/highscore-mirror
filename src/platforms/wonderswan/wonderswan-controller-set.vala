@@ -1,11 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = WONDERSWAN;
 
         var controller = new PlatformController (
-            "wonderswan-landscape", _("WonderSwan (Landscape)")
+            game, "wonderswan-landscape", _("WonderSwan (Landscape)")
         );
         controller.add_sections ("x", "y", "ab", "menu", "shortcuts", null);
 
@@ -46,6 +50,7 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
         // portrait
 
         controller = new PlatformController (
+            game,
             "wonderswan-portrait",
             _("WonderSwan (Portrait)"),
             "platform-wonderswan-portrait-symbolic"

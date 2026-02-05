@@ -1,12 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         platform = NINTENDO_64;
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            "nintendo-64", _("Nintendo 64 Controller")
+            game, "nintendo-64", _("Nintendo 64 Controller")
         );
         controller.add_sections (
             "stick", "dpad", "face-buttons", "c-buttons",

@@ -18,8 +18,8 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
         return { "ws" };
     }
 
-    public override PlatformControllerSet create_controller_set () {
-        return new ControllerSet ();
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override GameMetadata? create_metadata () {
