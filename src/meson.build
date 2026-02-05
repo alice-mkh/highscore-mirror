@@ -94,6 +94,7 @@ highscore_sources = [
   'input/control-helpers.vala',
   'input/control-section.vala',
   'input/controls-config.vala',
+  'input/controls-watcher.vala',
   'input/feedbackd-rumble.vala',
   'input/input-device-manager.vala',
   'input/input-handler.vala',

@@ -828,6 +828,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         gamepad.button_released.connect (button_released_cb);
         gamepad.trigger_moved.connect (trigger_moved_cb);
 
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.connect (controls_changed_cb);
+
+        if (game != null)
+            watcher.game_controls_changed.connect (game_controls_changed_cb);
+
         update_layers ();
         update_ui ();
     }
@@ -839,10 +845,26 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         gamepad.button_pressed.disconnect (button_pressed_cb);
         gamepad.button_released.disconnect (button_released_cb);
         gamepad.trigger_moved.disconnect (trigger_moved_cb);
+
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.disconnect (controls_changed_cb);
+
+        if (game != null)
+            watcher.game_controls_changed.disconnect (game_controls_changed_cb);
     }
 
     static construct {
         set_css_name ("controls-preview-gamepad");
+    }
+
+    private void controls_changed_cb (string id) {
+        if (id == controller_type)
+            update ();
+    }
+
+    private void game_controls_changed_cb (Game game, string id) {
+        if (game == this.game)
+            controls_changed_cb (id);
     }
 
     private void update () {

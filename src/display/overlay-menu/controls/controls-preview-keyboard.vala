@@ -33,16 +33,38 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         if (runner != null)
             runner.controls_enabled_changed.connect (update_ui);
 
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.connect (controls_changed_cb);
+
+        if (game != null)
+            watcher.game_controls_changed.connect (game_controls_changed_cb);
+
         update_ui ();
     }
 
     ~ControlsPreviewKeyboard () {
         if (runner != null)
             runner.controls_enabled_changed.disconnect (update_ui);
+
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.disconnect (controls_changed_cb);
+
+        if (game != null)
+            watcher.game_controls_changed.disconnect (game_controls_changed_cb);
     }
 
     static construct {
         set_css_name ("controls-preview-keyboard");
+    }
+
+    private void controls_changed_cb (string id) {
+        if (id == controller_type)
+            update_ui ();
+    }
+
+    private void game_controls_changed_cb (Game game, string id) {
+        if (game == this.game)
+            controls_changed_cb (id);
     }
 
     private void update_ui () {

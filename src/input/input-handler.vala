@@ -60,12 +60,36 @@ public class Highscore.InputHandler : Object {
         var manager = InputDeviceManager.get_instance ();
 
         manager.device_changed.connect (maybe_refresh_player);
+
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.connect (controls_changed_cb);
+
+        if (runner.game != null)
+            watcher.game_controls_changed.connect (game_controls_changed_cb);
     }
 
     ~InputHandler () {
         var manager = InputDeviceManager.get_instance ();
 
         manager.device_changed.disconnect (maybe_refresh_player);
+
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.disconnect (controls_changed_cb);
+
+        if (runner.game != null)
+            watcher.game_controls_changed.disconnect (game_controls_changed_cb);
+    }
+
+    private void controls_changed_cb (string id) {
+        for (int i = 0; i < player_data.length; i++) {
+            if (id == player_data[i].controller_type)
+                refresh_player (i, true);
+        }
+    }
+
+    private void game_controls_changed_cb (Game game, string id) {
+        if (game == runner.game)
+            controls_changed_cb (id);
     }
 
     private void maybe_refresh_player (uint player) {
