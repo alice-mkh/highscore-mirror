@@ -7,6 +7,26 @@ public enum Highscore.GamepadLayout {
 
     public const int N_LAYOUTS = 3;
 
+    public static GamepadLayout[] all () {
+        return { STANDARD, NINTENDO_64, SEGA };
+    }
+
+    public string to_string () {
+        switch (this) {
+            case STANDARD:
+                return "standard";
+
+            case NINTENDO_64:
+                return "nintendo-64";
+
+            case SEGA:
+                return "sega";
+
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public static GamepadLayout? from_string (string str) {
         if (str == "standard")
             return STANDARD;
