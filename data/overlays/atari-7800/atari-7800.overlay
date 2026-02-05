@@ -10,6 +10,9 @@ ID=left
 Hitbox=round
 ID=right
 
+[Decoration difficulty-label]
+Controls=left-difficulty;right-difficulty;
+
 
 
 # Phones (Landscape, e.g. 720x360)

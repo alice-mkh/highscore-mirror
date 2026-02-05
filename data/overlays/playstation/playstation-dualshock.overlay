@@ -14,6 +14,12 @@ Hitbox=round
 [Control x]
 Hitbox=round
 
+[Decoration left-stick-base]
+Controls=left-stick;
+
+[Decoration right-stick-base]
+Controls=right-stick;
+
 
 
 # Phones (Landscape, e.g. 720x360)

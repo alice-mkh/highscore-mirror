@@ -62,6 +62,7 @@ public class Highscore.OverlayDescription : Object {
 
     public struct DecorationData {
         string element;
+        string[] controls;
     }
 
     private LayoutData[] layouts;
@@ -301,9 +302,7 @@ public class Highscore.OverlayDescription : Object {
             decoration_names = {};
 
         foreach (var decoration_name in decoration_names) {
-            DecorationData data = {};
-
-            data.element = decoration_name;
+            var data = try_parse_decoration (keyfile, name, decoration_name);
 
             decorations += data;
         }
@@ -377,6 +376,30 @@ public class Highscore.OverlayDescription : Object {
                 ret.behavior = keyfile.get_string (control_group_name, "Behavior");
             else
                 ret.behavior = null;
+        }
+
+        return ret;
+    }
+
+    private DecorationData try_parse_decoration (
+        KeyFile keyfile,
+        string plane_name,
+        string decoration_name
+    ) throws KeyFileError, OverlayError {
+        DecorationData ret = {};
+
+        ret.element = decoration_name;
+
+        var decoration_group_name = @"Decoration $plane_name:$decoration_name";
+
+        if (!keyfile.has_group (decoration_group_name))
+            decoration_group_name = @"Decoration $decoration_name";
+
+        if (keyfile.has_group (decoration_group_name)) {
+            if (keyfile.has_key (decoration_group_name, "Controls"))
+                ret.controls = keyfile.get_string_list (decoration_group_name, "Controls");
+            else
+                ret.controls = {};
         }
 
         return ret;

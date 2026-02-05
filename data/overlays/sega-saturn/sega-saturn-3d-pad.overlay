@@ -23,6 +23,9 @@ Hitbox=round
 [Control start]
 Hitbox=round
 
+[Decoration stick-base]
+Controls=stick;
+
 
 
 # Phones (Landscape, e.g. 720x360)

@@ -79,8 +79,6 @@ public class Highscore.OverlayPlane : Gtk.Widget {
                     assert_not_reached ();
             }
 
-            control.visible = get_control_enabled (data.element);
-
             control.set_parent (this);
             controls += control;
         }
@@ -442,5 +440,18 @@ public class Highscore.OverlayPlane : Gtk.Widget {
     public void refresh_enabled () {
         foreach (var control in controls)
             control.visible = get_control_enabled (control.desc.element);
+
+        foreach (var decoration in decorations) {
+            bool is_visible = false;
+
+            foreach (var control in decoration.desc.controls) {
+                if (get_control_enabled (control)) {
+                    is_visible = true;
+                    break;
+                }
+            }
+
+            decoration.visible = is_visible;
+        }
     }
 }

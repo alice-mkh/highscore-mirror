@@ -95,6 +95,8 @@ public class Highscore.OverlayView : Adw.Bin {
         } else {
             top_inset = bottom_inset = left_inset = right_inset = 0;
         }
+
+        refresh_enabled ();
     }
 
     public void drag_begin (Gdk.EventSequence? sequence, double x, double y) {

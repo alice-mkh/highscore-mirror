@@ -26,6 +26,13 @@ Hitbox=round
 [Control stick]
 Behavior=octagon
 
+[Decoration stick-base]
+Controls=stick;
+
+[Decoration c-label]
+Controls=c-up;c-down;c-left;c-right;
+
+
 
 # Phones (Landscape, e.g. 720x360)
 [Layout landscape]

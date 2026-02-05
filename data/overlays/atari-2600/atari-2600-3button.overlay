@@ -14,6 +14,12 @@ Hitbox=round
 [Control three]
 Hitbox=round
 
+[Decoration joystick-base]
+Controls=joystick;
+
+[Decoration difficulty-label]
+Controls=left-difficulty;right-difficulty;
+
 
 
 # Phones (Landscape, e.g. 720x360)

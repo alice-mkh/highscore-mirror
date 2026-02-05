@@ -11,6 +11,9 @@ Hitbox=round
 [Control b]
 Hitbox=round
 
+[Decoration joystick-base]
+Controls=joystick;
+
 
 
 # Phones (Landscape, e.g. 720x360)

@@ -5,6 +5,9 @@ Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait
 [Control button]
 Hitbox=round
 
+[Decoration difficulty-label]
+Controls=left-difficulty;right-difficulty;
+
 
 
 # Phones (Landscape, e.g. 720x360)
