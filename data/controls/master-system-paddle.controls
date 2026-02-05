@@ -2,15 +2,18 @@
 Left=paddle:left
 Right=paddle:right
 s=button
+Return=pause
 
 [Gamepad]
 left-stick=paddle
 left=paddle:left
 right=paddle:right
 south=button
+start=pause
 
 [Gamepad nintendo-64]
 left=paddle:left
 right=paddle:right
 stick=paddle
 a=button
+start=pause

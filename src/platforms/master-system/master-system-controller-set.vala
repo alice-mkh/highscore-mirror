@@ -25,6 +25,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
             null
         );
 
+        add_pause (controller);
         add_controller (controller);
 
         // light phaser
@@ -44,6 +45,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
 
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
 
+        add_pause (controller);
         add_controller (controller);
 
         // paddle
@@ -63,20 +65,20 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
         button.activate.connect (paddle_button_cb);
         controller.add_control ("buttons", button);
 
+        add_pause (controller);
         add_controller (controller);
 
-        // global
+        default_controller = "master-system";
+    }
 
-        global_controller = new PlatformController ("master-system-builtin", _("Built-in"));
-        global_controller.add_section ("system");
+    private void add_pause (PlatformController controller) {
+        controller.add_section ("system");
 
         var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });
-        global_controller.add_control ("system", pause_button);
-
-        default_controller = "master-system";
+        controller.add_control ("system", pause_button);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {

@@ -5,15 +5,18 @@ Left=dpad:left
 Right=dpad:right
 s=one
 d=two
+Return=pause
 
 [Gamepad]
 dpad=dpad
 left-stick=dpad
 south=one
 east=two
+start=pause
 
 [Gamepad nintendo-64]
 dpad=dpad
 stick=dpad
 b=one
 a=two
+start=pause
