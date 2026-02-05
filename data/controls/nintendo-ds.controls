@@ -11,6 +11,8 @@ q=l
 e=r
 BackSpace=select
 Return=start
+space=swap-screens
+m=toggle-mic
 
 [Gamepad]
 dpad=dpad
@@ -23,6 +25,8 @@ l=l
 r=r
 select=select
 start=start
+l2=swap-screens
+r2=toggle-mic
 
 [Gamepad nintendo-64]
 dpad=dpad
@@ -35,6 +39,8 @@ l=l
 r=r
 select=select
 start=start
+z-left=swap-screens
+z-right=toggle-mic
 
 [Gamepad sega]
 dpad=dpad
@@ -47,3 +53,5 @@ l=l
 r=r
 select=select
 start=start
+c=swap-screens
+z=toggle-mic

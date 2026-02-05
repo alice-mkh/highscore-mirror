@@ -7,7 +7,7 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
         var controller = new PlatformController ("nintendo-ds", _("Nintendo DS"));
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
-            "menu", "touchscreen", null
+            "menu", "touchscreen", "shortcuts", null
         );
 
         ControlHelpers.add_dpad (
@@ -47,22 +47,18 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
 
         controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
-        add_controller (controller);
-
-        default_controller = "nintendo-ds";
-
-        // global
-
-        global_controller = new PlatformController ("nintendo-ds-shortcuts", _("Shortcuts"));
-        global_controller.add_section ("shortcuts");
 
         var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));
         shortcut.activate.connect (swap_screens_cb);
-        global_controller.add_control ("shortcuts", shortcut);
+        controller.add_control ("shortcuts", shortcut);
 
         shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
         shortcut.activate.connect (toggle_mic_cb);
-        global_controller.add_control ("shortcuts", shortcut);
+        controller.add_control ("shortcuts", shortcut);
+
+        add_controller (controller);
+
+        default_controller = "nintendo-ds";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
