@@ -8,8 +8,6 @@ public class Highscore.ControlsConfig : Object {
     private GamepadBindings? default_gamepad_bindings[GamepadLayout.N_LAYOUTS];
     private HashTable<string, GamepadBindings>? gamepad_bindings;
 
-    private bool loaded_defaults;
-
     private int next_layer_id;
 
     public ControlsConfig (string id, Game? game = null) {
@@ -35,9 +33,7 @@ public class Highscore.ControlsConfig : Object {
 
         try {
             if (file.query_exists ())
-                load_from_file (file);
-
-            loaded_defaults = true;
+                load_from_file (file, true);
         } catch (Error e) {
             error ("Invalid default controls for %s: %s", id, e.message);
         }
@@ -47,14 +43,14 @@ public class Highscore.ControlsConfig : Object {
         var file = get_user_file ();
 
         if (file.query_exists ())
-            load_from_file (file);
+            load_from_file (file, false);
     }
 
     public void load_user_game_controls () throws Error requires (game != null) {
         var file = get_user_file_for_game (game);
 
         if (file.query_exists ())
-            load_from_file (file);
+            load_from_file (file, false);
     }
 
     public void load_all () {
@@ -120,7 +116,7 @@ public class Highscore.ControlsConfig : Object {
         save_to_file (file);
     }
 
-    private void load_from_file (File file) throws Error {
+    private void load_from_file (File file, bool is_defaults) throws Error {
         var path = file.peek_path ();
         var keyfile = new KeyFile ();
         keyfile.load_from_file (path, NONE);
@@ -142,7 +138,7 @@ public class Highscore.ControlsConfig : Object {
                 } else {
                     layout = GamepadLayout.from_string (qualifier);
 
-                    if (loaded_defaults && layout != null) {
+                    if (!is_defaults && layout != null) {
                         throw new BindingError.INVALID_GAMEPAD (
                             "User controls cannot define bindings for gamepad types"
                         );
@@ -157,7 +153,7 @@ public class Highscore.ControlsConfig : Object {
                 );
 
                 if (layout != null) {
-                    if (loaded_defaults) {
+                    if (!is_defaults) {
                         for (int i = 0; i < default_gamepad_bindings.length; i++) {
                             if (i != GamepadLayout.STANDARD)
                                 default_gamepad_bindings[i] = null;
@@ -168,7 +164,7 @@ public class Highscore.ControlsConfig : Object {
                     continue;
                 }
 
-                if (!loaded_defaults) {
+                if (is_defaults) {
                     throw new BindingError.INVALID_GAMEPAD (
                         "Default controls cannot have bindings for specific gamepads"
                     );
