@@ -78,7 +78,7 @@ public class Highscore.ControlsConfig : Object {
         return keyboard_bindings;
     }
 
-    public void set_keyboard_bindings (KeyboardBindings bindings) {
+    public void set_keyboard_bindings (KeyboardBindings? bindings) {
         keyboard_bindings = bindings;
     }
 
@@ -89,7 +89,7 @@ public class Highscore.ControlsConfig : Object {
         return null;
     }
 
-    public void set_bindings_for_gamepad (Gamepad gamepad, GamepadBindings bindings) {
+    public void set_bindings_for_gamepad (Gamepad gamepad, GamepadBindings? bindings) {
         gamepad_bindings[gamepad.guid] = bindings;
     }
 
@@ -100,7 +100,7 @@ public class Highscore.ControlsConfig : Object {
         return default_gamepad_bindings[GamepadLayout.STANDARD];
     }
 
-    public void set_default_gamepad_bindings (GamepadLayout layout, GamepadBindings bindings) {
+    public void set_default_gamepad_bindings (GamepadLayout layout, GamepadBindings? bindings) {
         default_gamepad_bindings[layout] = bindings;
     }
 
