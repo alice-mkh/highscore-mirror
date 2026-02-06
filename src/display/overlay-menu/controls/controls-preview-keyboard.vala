@@ -12,6 +12,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
 
     private PlatformControllerSet controller_set;
     private HashTable<string, Gtk.Box> sections;
+    private HashTable<string, Gtk.SizeGroup> size_groups;
 
     [GtkChild]
     private unowned Gtk.FlowBox controls_box;
@@ -26,6 +27,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         controller_type = controller_set.default_controller;
 
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);
+        size_groups = new HashTable<string, Gtk.SizeGroup> (str_hash, str_equal);
 
         notify["controller-type"].connect (update_ui);
         notify["compact"].connect (update_flowbox);
@@ -89,6 +91,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
             controls_box.remove (section_widget);
 
         sections.remove_all ();
+        size_groups.remove_all ();
 
         if (controller != null)
             add_controls (controller, bindings);
@@ -137,6 +140,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
             box.add_css_class (section.id);
 
             sections[section.id] = box;
+            size_groups[section.id] = new Gtk.SizeGroup (HORIZONTAL);
 
             controls_box.append (box);
 
@@ -189,7 +193,11 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         }
     }
 
-    private void add_control_with_qualifier (Control control, string? qualifier, KeyboardBindings bindings) {
+    private void add_control_with_qualifier (
+        Control control,
+        string? qualifier,
+        KeyboardBindings bindings
+    ) {
         var keys = bindings.get_keys_for_control (control.id, qualifier);
         if (keys.length == 0)
             return;
@@ -227,6 +235,10 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         assert (section_box != null);
 
         section_box.append (box);
+
+        var group = size_groups[control.section.id];
+        assert (group != null);
+        group.add_widget (keycaps_box);
     }
 
     private void add_pointer_control (Control control) {
@@ -247,5 +259,9 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         assert (section_box != null);
 
         section_box.append (box);
+
+        var group = size_groups[control.section.id];
+        assert (group != null);
+        group.add_widget (icon);
     }
 }
