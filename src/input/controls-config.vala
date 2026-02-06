@@ -104,10 +104,28 @@ public class Highscore.ControlsConfig : Object {
         default_gamepad_bindings[layout] = bindings;
     }
 
+    public bool is_empty () {
+        if (keyboard_bindings != null)
+            return false;
+
+        foreach (var layout in GamepadLayout.all ()) {
+            if (default_gamepad_bindings[layout] != null)
+                return false;
+        }
+
+        if (gamepad_bindings.size () > 0)
+            return false;
+
+        return true;
+    }
+
     public void save_bindings () throws Error {
         var file = get_user_file ();
 
-        save_to_file (file);
+        if (is_empty ())
+            file.delete ();
+        else
+            save_to_file (file);
 
         ControlsWatcher.get_instance ().controls_changed (id);
     }
@@ -115,7 +133,10 @@ public class Highscore.ControlsConfig : Object {
     public void save_bindings_for_game () throws Error requires (game != null) {
         var file = get_user_file_for_game (game);
 
-        save_to_file (file);
+        if (is_empty ())
+            file.delete ();
+        else
+            save_to_file (file);
 
         ControlsWatcher.get_instance ().game_controls_changed (game, id);
     }
