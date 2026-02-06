@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PlatformController : Object {
+    public signal void bindings_changed ();
+
     public Game? game { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
@@ -23,6 +25,32 @@ public class Highscore.PlatformController : Object {
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
 
         touch_overlay_name = id;
+    }
+
+    construct {
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.connect (controls_changed_cb);
+        watcher.game_controls_changed.connect (game_controls_changed_cb);
+    }
+
+    ~PlatformController () {
+        var watcher = ControlsWatcher.get_instance ();
+        watcher.controls_changed.disconnect (controls_changed_cb);
+        watcher.game_controls_changed.disconnect (game_controls_changed_cb);
+    }
+
+    private void controls_changed_cb (string id) {
+        if (id == this.id) {
+            invalidate_config ();
+            bindings_changed ();
+        }
+    }
+
+    private void game_controls_changed_cb (Game? game, string id) {
+        if (game == this.game && id == this.id) {
+            invalidate_config ();
+            bindings_changed ();
+        }
     }
 
     public void add_section (string id) requires (!(id in id_to_section)) {
@@ -109,5 +137,13 @@ public class Highscore.PlatformController : Object {
             config = new ControlsConfig (id, game);
             config.load_all ();
         }
+    }
+
+    private void invalidate_config () {
+        if (config == null)
+            return;
+
+        config.clear ();
+        config.load_all ();
     }
 }
