@@ -22,8 +22,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     private GameView view;
 
     public unowned DisplayPage page { get; construct; }
-    public string view_title { get; set; }
-    public string subtitle { get; set; }
+    public string view_title { get; set; default = ""; }
+    public string subtitle { get; set; default = ""; }
     public bool loading { get; private set; }
     public bool snapshots_open { get; set; }
 
@@ -148,7 +148,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
             return _("Paused");
         }
 
-        return view_name;
+        return view_name ?? "";
     }
 
     private void update_title () {

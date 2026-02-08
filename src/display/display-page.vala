@@ -41,7 +41,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     public unowned Runner runner { get; private set; }
     public string window_title { get; private set; }
-    public string subtitle { get; set; }
+    public string subtitle { get; set; default = ""; }
     public bool fullscreen { get; set; }
     public bool compact { get; set; }
     public bool snapshots_open { get; set; }
@@ -925,7 +925,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return _("Paused");
         }
 
-        return view_name;
+        return view_name ?? "";
     }
 
     private void update_paused () {

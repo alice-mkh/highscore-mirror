@@ -11,8 +11,8 @@ public class Highscore.DropOverlay : Gtk.Widget {
         set { overlay.child = value; }
     }
 
-    public string title { get; set; }
-    public string icon_name { get; set; }
+    public string title { get; set; default = ""; }
+    public string icon_name { get; set; default = ""; }
 
     construct {
         var page = new Adw.StatusPage ();

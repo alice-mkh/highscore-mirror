@@ -43,10 +43,6 @@ public class Highscore.PlaceholderPage : Adw.Bin {
         );
 
         screen_set_bindings.bind_property (
-            "placeholder-description", page, "description", SYNC_CREATE
-        );
-
-        screen_set_bindings.bind_property (
             "placeholder-button-label", button, "label", SYNC_CREATE
         );
 
