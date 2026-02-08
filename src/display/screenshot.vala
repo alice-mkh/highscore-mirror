@@ -174,7 +174,7 @@ public class Highscore.Screenshot : Object {
                 ret = null;
             }
 
-            save.callback ();
+            Idle.add (save.callback);
         });
 
         yield;
