@@ -163,10 +163,22 @@ public class Highscore.Screenshot : Object {
                     );
                 }
 
-                // Ignore secondary screen here; it's fine most of the time and
-                // it's better than not having anything at all
-                var clipboard = Gdk.Display.get_default ().get_clipboard ();
-                clipboard.set_texture (textures[0]);
+                var mutex = Mutex ();
+                var cond = Cond ();
+
+                Idle.add_once (() => {
+                    // Ignore secondary screen here; it's fine most of the time and
+                    // it's better than not having anything at all
+                    var clipboard = Gdk.Display.get_default ().get_clipboard ();
+                    clipboard.set_texture (textures[0]);
+                    mutex.lock ();
+                    cond.broadcast ();
+                    mutex.unlock ();
+                });
+
+                mutex.lock ();
+                cond.wait (mutex);
+                mutex.unlock ();
 
                 ret = file;
             } catch (Error e) {
