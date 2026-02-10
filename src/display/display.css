@@ -60,8 +60,8 @@ fullscreen-view .top-bar:not(.raised) {
 
 @media (prefers-contrast: more) {
   fullscreen-view {
-    --headerbar-bg-color: rgb(24 24 24);
-    --popover-bg-color: rgb(24 24 24);
+    --headerbar-bg-color: rgb(24 24 28);
+    --popover-bg-color: rgb(24 24 28);
   }
 
   fullscreen-view .scrim {
@@ -97,11 +97,19 @@ notification-area {
 }
 
 notification-popup > .card {
-  background-color: var(--popover-bg-color);
+  background-color: rgb(from var(--popover-bg-color) r g b / 75%);
   color: var(--popover-fg-color);
+  backdrop-filter: saturate(180%) blur(15px);
   margin: 6px 12px;
   padding: 12px;
   min-width: 300px;
+}
+
+@media (prefers-contrast: more) {
+  notification-popup > .card {
+    background-color: var(--popover-bg-color);
+    backdrop-filter: none;
+  }
 }
 
 notification-popup > .card:disabled {
