@@ -56,7 +56,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
 
             if (group == null || setting.starts_section) {
                 group = new Adw.PreferencesGroup () {
-                    title = setting.section_title,
+                    title = setting.section_title ?? "",
                 };
 
                 bind_property (
