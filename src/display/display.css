@@ -97,9 +97,9 @@ notification-area {
 }
 
 notification-popup > .card {
-  background-color: rgb(from var(--popover-bg-color) r g b / 65%);
+  background-color: rgb(from var(--popover-bg-color) r g b / 70%);
   color: var(--popover-fg-color);
-  backdrop-filter: saturate(180%) blur(15px);
+  backdrop-filter: contrast(85%) saturate(200%) blur(15px);
   margin: 6px 12px;
   padding: 12px;
   min-width: 300px;
