@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-01-28 18:58+0000\n"
-"PO-Revision-Date: 2026-01-29 16:46+1000\n"
+"POT-Creation-Date: 2026-02-05 02:48+0000\n"
+"PO-Revision-Date: 2026-02-05 17:22+1000\n"
 "Last-Translator: Ser82-png <asvmail.as@gmail.com>\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -248,49 +248,49 @@ msgstr "Восстановить"
 msgid "Fullscreen"
 msgstr "Во весь экран"
 
-#: src/display/display-page.blp:297 src/display/display-page.blp:344
+#: src/display/display-page.blp:292 src/display/display-page.blp:339
 msgid "_Restart"
 msgstr "_Начать заново"
 
-#: src/display/display-page.blp:303 src/display/display-page.blp:350
+#: src/display/display-page.blp:298 src/display/display-page.blp:345
 msgid "_Snapshots"
 msgstr "_Снимки состояния"
 
-#: src/display/display-page.blp:311 src/display/display-page.blp:358
+#: src/display/display-page.blp:306 src/display/display-page.blp:353
 #: src/display/overlay-menu/overlay-menu.blp:80
 msgid "Show Con_trols"
 msgstr "Показать средства _управления"
 
-#: src/display/display-page.blp:319 src/display/display-page.blp:366
+#: src/display/display-page.blp:314 src/display/display-page.blp:361
 msgid "_Screenshot"
 msgstr "_Снимок экрана"
 
-#: src/display/display-page.blp:327 src/display/display-page.blp:374
+#: src/display/display-page.blp:322 src/display/display-page.blp:369
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "_Свойства"
 
-#: src/display/display-page.blp:335 src/display/display-page.blp:389
+#: src/display/display-page.blp:330 src/display/display-page.blp:384
 #: src/library/library-page.blp:286 src/properties/properties-main-page.blp:137
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Параметры"
 
-#: src/display/display-page.blp:382 src/library/library-page.blp:272
+#: src/display/display-page.blp:377 src/library/library-page.blp:272
 msgid "_Open Game…"
 msgstr "_Открыть игру…"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:291
+#: src/display/display-page.blp:389 src/library/library-page.blp:291
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:296
+#: src/display/display-page.blp:394 src/library/library-page.blp:296
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "_Справка"
 
-#: src/display/display-page.blp:404 src/library/library-page.blp:301
+#: src/display/display-page.blp:399 src/library/library-page.blp:301
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "_О приложении"
@@ -364,42 +364,42 @@ msgstr "Установить _расширение"
 msgid "No %s core found"
 msgstr "Не найдено ядро %s"
 
-#: src/display/display-page.vala:752 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:751 src/display/secondary-window.vala:180
 msgid "Game Crashed"
 msgstr "Игра завершила работу аварийно"
 
-#: src/display/display-page.vala:818
+#: src/display/display-page.vala:817
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не удалось загрузить снимок состояния: %s"
 
-#: src/display/display-page.vala:865
+#: src/display/display-page.vala:864
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не удалось сохранить данные и остановить работу: %s"
 
-#: src/display/display-page.vala:870
+#: src/display/display-page.vala:869
 msgid "Game Powered Off"
 msgstr "Игра выключена"
 
-#: src/display/display-page.vala:871
+#: src/display/display-page.vala:870
 msgid "Press Restart to continue"
 msgstr "Нажмите «Начать заново», чтобы продолжить"
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:872
 msgid "Restart"
 msgstr "Начать заново"
 
-#: src/display/display-page.vala:924 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:923 src/display/secondary-window.vala:146
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Приостановлена"
 
-#: src/display/display-page.vala:926 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: src/display/display-page.vala:950 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:949 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -407,34 +407,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:991
+#: src/display/display-page.vala:984
 #, c-format
 msgid "Playing %s"
 msgstr "Играем в %s"
 
-#: src/display/display-page.vala:1166
+#: src/display/display-page.vala:1159
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1170
-msgid "Click to View Controls"
+#: src/display/display-page.vala:1163
+msgid "Click to view controls"
 msgstr "Нажмите для просмотра средств управления"
 
-#: src/display/display-page.vala:1203
+#: src/display/display-page.vala:1189
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не удалось открыть снимок экрана: %s"
 
-#: src/display/display-page.vala:1211
-msgid "Screenshot saved"
+#: src/display/display-page.vala:1221
+msgid "Saving Screenshot"
+msgstr "Сохранение снимка экрана"
+
+#: src/display/display-page.vala:1235
+msgid "Screenshot Saved"
 msgstr "Снимок экрана сохранён"
 
-#: src/display/display-page.vala:1212
+#: src/display/display-page.vala:1236
 msgid "Click to open"
 msgstr "Нажмите для открытия"
 
-#: src/display/display-page.vala:1258
+#: src/display/display-page.vala:1239
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не удалось сохранить снимок экрана: %s"
@@ -480,7 +484,7 @@ msgid "Face Buttons"
 msgstr "Кнопки на лицевой стороне"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:554
-#: src/input/controls-config.vala:119
+#: src/input/controls-config.vala:122
 msgid "C Buttons"
 msgstr "Кнопки «С»"
 
@@ -544,11 +548,11 @@ msgstr "Снимки экрана"
 msgid "Not a firmware"
 msgstr "Не прошивка"
 
-#: src/input/controls-config.vala:122
+#: src/input/controls-config.vala:125
 msgid "Control Pad and L"
 msgstr "Control Pad и кнопка «L»"
 
-#: src/input/controls-config.vala:125
+#: src/input/controls-config.vala:128
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -561,7 +565,7 @@ msgstr "Control Pad и кнопка «L»"
 msgid "Right Stick"
 msgstr "Правый стик"
 
-#: src/input/controls-config.vala:128
+#: src/input/controls-config.vala:131
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -604,8 +608,8 @@ msgstr "8BitDo NEOGEO"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:159
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:17
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:43
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:69
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:44
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:71
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:13
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:13
@@ -1167,12 +1171,12 @@ msgctxt "keyboard side marker"
 msgid "R"
 msgstr "R"
 
-#: src/input/keyboard/keyboard-utils.vala:72
+#: src/input/keyboard/keyboard-utils.vala:74
 msgctxt "keyboard label"
 msgid "Page Up"
 msgstr "Page Up"
 
-#: src/input/keyboard/keyboard-utils.vala:74
+#: src/input/keyboard/keyboard-utils.vala:76
 msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
@@ -1380,7 +1384,7 @@ msgstr ""
 "Эту игру нельзя переместить в корзину. Следует ли вместо этого удалить её "
 "полностью?"
 
-#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:75
+#: src/library/library-page.vala:992 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "_Удалить"
 
@@ -1390,84 +1394,76 @@ msgid "Joystick Controller"
 msgstr "Джойстиковый контроллер"
 
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:25
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:98
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:117
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:101
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:121
 #: src/platforms/nes/nes-controller-set.vala:98
 msgid "Button"
 msgstr "Кнопка"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:36
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:37
 msgid "Sega Genesis Controller"
 msgstr "Контроллер Sega Genesis"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:51
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:77
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:52
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:79
 #: src/platforms/game-gear/game-gear-controller-set.vala:20
 #: src/platforms/master-system/master-system-controller-set.vala:23
 msgid "Button 1"
 msgstr "Кнопка 1"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:52
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:78
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:53
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:80
 #: src/platforms/game-gear/game-gear-controller-set.vala:21
 #: src/platforms/master-system/master-system-controller-set.vala:24
 msgid "Button 2"
 msgstr "Кнопка 2"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:62
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:64
 msgid "Three-Button Joystick"
 msgstr "Трёхкнопочный джойстик"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:79
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:81
 msgid "Button 3"
 msgstr "Кнопка 3"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:89
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:92
 msgid "Paddle Controller"
 msgstr "Пэддл-контроллер"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:94
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:113
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:97
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:117
 msgid "Knob"
 msgstr "Ручка"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:108
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:112
 msgid "Driving Controller"
 msgstr "Контроллер вождения"
 
-#. global
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:125
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:49
-#: src/platforms/master-system/master-system-controller-set.vala:70
-#: src/platforms/sg-1000/sg-1000-controller-set.vala:31
-msgid "Built-in"
-msgstr "Встроенный"
-
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:128
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:132
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
 msgid "TV Type"
 msgstr "Тип ТВ"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:132
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:136
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:52
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:55
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
 msgid "Left Difficulty"
 msgstr "Левый переключатель сложности"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:136
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:140
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:55
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:56
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:59
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
 msgid "Right Difficulty"
 msgstr "Правый переключатель сложности"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:140
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:144
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
 msgid "Game Select"
 msgstr "Выбор игры"
 
-#: src/platforms/atari-2600/atari-2600-controller-set.vala:144
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:148
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
 msgid "Game Reset"
 msgstr "Сброс игры"
@@ -1514,18 +1510,18 @@ msgstr "Левая кнопка"
 msgid "Right Button"
 msgstr "Правая кнопка"
 
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:32
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:37
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:33
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:38
 msgid "Light Gun"
 msgstr "Световой пистолет"
 
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:60
-#: src/platforms/master-system/master-system-controller-set.vala:73
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:63
+#: src/platforms/master-system/master-system-controller-set.vala:77
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:34
 msgid "Pause Button"
 msgstr "Кнопка «Pause»"
 
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:64
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:67
 #: src/platforms/pc-engine/pc-engine-controller-set.vala:28
 #: src/platforms/pc-engine/pc-engine-controller-set.vala:64
 #: src/platforms/playstation/playstation-controller-set.vala:43
@@ -1533,7 +1529,7 @@ msgstr "Кнопка «Pause»"
 msgid "Select Button"
 msgstr "Кнопка «Select»"
 
-#: src/platforms/atari-7800/atari-7800-controller-set.vala:68
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:71
 msgid "Reset Button"
 msgstr "Кнопка «Reset»"
 
@@ -1566,7 +1562,7 @@ msgstr "Джойпад"
 #: src/platforms/super-nes/super-nes-controller-set.vala:23
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:30
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:30
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:69
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:73
 msgid "A Button"
 msgstr "Кнопка «A»"
 
@@ -1581,7 +1577,7 @@ msgstr "Кнопка «A»"
 #: src/platforms/super-nes/super-nes-controller-set.vala:24
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:31
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:31
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:70
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:74
 msgid "B Button"
 msgstr "Кнопка «B»"
 
@@ -1683,25 +1679,25 @@ msgstr "Кнопка направления"
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:44
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:98
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:36
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:75
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:79
 msgid "Start Button"
 msgstr "Кнопка «Start»"
 
-#: src/platforms/master-system/master-system-controller-set.vala:34
-#: src/platforms/master-system/master-system-controller-set.vala:39
+#: src/platforms/master-system/master-system-controller-set.vala:35
+#: src/platforms/master-system/master-system-controller-set.vala:40
 msgid "Light Phaser"
 msgstr "Световой пистолет"
 
-#: src/platforms/master-system/master-system-controller-set.vala:53
+#: src/platforms/master-system/master-system-controller-set.vala:55
 msgid "Paddle Control"
 msgstr "Пэддл-контроллер"
 
-#: src/platforms/master-system/master-system-controller-set.vala:58
+#: src/platforms/master-system/master-system-controller-set.vala:60
 #: src/platforms/nes/nes-controller-set.vala:94
 msgid "Paddle"
 msgstr "Пэддл"
 
-#: src/platforms/master-system/master-system-controller-set.vala:62
+#: src/platforms/master-system/master-system-controller-set.vala:64
 msgid "Fire Button"
 msgstr "Кнопка «Огонь»"
 
@@ -1777,7 +1773,7 @@ msgid "NES Controller"
 msgstr "Контроллер NES"
 
 #: src/platforms/nes/nes-controller-set.vala:34
-#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:55
 msgid "Toggle Mic"
 msgstr "Включить/Выключить микрофон"
 
@@ -1881,13 +1877,7 @@ msgstr "Кнопка «X»"
 msgid "Y Button"
 msgstr "Кнопка «Y»"
 
-#. global
-#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:56
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:85
-msgid "Shortcuts"
-msgstr "Комбинации"
-
-#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:59
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
 msgid "Swap Screens"
@@ -1930,19 +1920,36 @@ msgstr "Перевернуть"
 msgid "Change Screen"
 msgstr "Изменить экран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:68
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:62
+msgid "Close Lid"
+msgstr "Закрыть крышку"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "Нижний экран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:57
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:58
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "Верхний экран"
 
 #: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
 msgid "DS Lite"
 msgstr "DS Lite"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:147
+msgid "Lid Closed"
+msgstr "Крышка закрыта"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:148
+msgid "Open the lid to resume the game"
+msgstr "Откройте крышку для продолжения игры"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:149
+msgid "Open Lid"
+msgstr "Открыть крышку"
 
 #. 2 button controller
 #: src/platforms/pc-engine/pc-engine-controller-set.vala:9
@@ -2081,11 +2088,11 @@ msgstr "Кнопка «R3»"
 msgid "PlayStation BIOS (Japan)"
 msgstr "PlayStation BIOS (Япония)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:69
+#: src/platforms/playstation/playstation-firmware-list.vala:76
 msgid "PlayStation BIOS (North America)"
 msgstr "PlayStation BIOS (Северная Америка)"
 
-#: src/platforms/playstation/playstation-firmware-list.vala:113
+#: src/platforms/playstation/playstation-firmware-list.vala:120
 msgid "PlayStation BIOS (Europe)"
 msgstr "PlayStation BIOS (Европа)"
 
@@ -2200,60 +2207,58 @@ msgid "WonderSwan (Landscape)"
 msgstr "WonderSwan (горизонтальная)"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:14
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:53
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:57
 msgid "X1 Button"
 msgstr "Кнопка «X1»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:15
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:54
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:58
 msgid "X2 Button"
 msgstr "Кнопка «X2»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:16
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:55
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:59
 msgid "X3 Button"
 msgstr "Кнопка «X3»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:17
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:56
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:60
 msgid "X4 Button"
 msgstr "Кнопка «X4»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:22
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:61
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:65
 msgid "Y1 Button"
 msgstr "Кнопка «Y1»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:23
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:62
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:66
 msgid "Y2 Button"
 msgstr "Кнопка «Y2»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:24
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:63
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:67
 msgid "Y3 Button"
 msgstr "Кнопка «Y3»"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:25
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:64
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:68
 msgid "Y4 Button"
 msgstr "Кнопка «Y4»"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:46
-msgid "WonderSwan (Portrait)"
-msgstr "WonderSwan (вертикальная)"
-
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:88
-msgid "Rotate Screen"
-msgstr "Повернуть экран"
-
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
-msgid "Rotate to Landscape"
-msgstr "Повернуть в ландшафтную ориентацию"
-
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:40
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "Повернуть в портретную ориентацию"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:50
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (вертикальная)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:83
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
+msgid "Rotate to Landscape"
+msgstr "Повернуть в ландшафтную ориентацию"
 
 #: src/preferences/input/input-device-row.vala:57
 msgid "Auto"
@@ -2649,7 +2654,7 @@ msgstr "Изменить название"
 msgid "Enter a new title for this game"
 msgstr "Введите новое название игры"
 
-#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:70
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:95
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "Переи_меновать"
@@ -2729,17 +2734,17 @@ msgstr "_Новый снимок состояния"
 msgid "_Load"
 msgstr "_Загрузить"
 
-#: src/snapshot/snapshot-manager.vala:262 src/snapshot/snapshot-row.vala:111
+#: src/snapshot/snapshot-manager.vala:265 src/snapshot/snapshot-row.vala:111
 msgid "Autosave"
 msgstr "Автосохранение"
 
-#: src/snapshot/snapshot-manager.vala:280
-#: src/snapshot/snapshot-manager.vala:312
+#: src/snapshot/snapshot-manager.vala:283
+#: src/snapshot/snapshot-manager.vala:315
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новый снимок состояния %s"
 
-#: src/snapshot/snapshot-row.blp:54
+#: src/snapshot/snapshot-row.blp:79
 msgid "More"
 msgstr "Ещё"
 
@@ -3047,7 +3052,7 @@ msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
 #: src/application.vala:419
 msgid "translator-credits"
-msgstr "Ser82-png <asvmail.as@gmail.com>, 2024-2025"
+msgstr "Ser82-png <asvmail.as@gmail.com>, 2024-2026"
 
 #: src/application.vala:424
 msgid "_Chat"
@@ -3120,6 +3125,15 @@ msgstr "Не удалось добавить игру: %s"
 msgid "Game Added"
 msgstr "Игра добавлена"
 
+#~ msgid "Built-in"
+#~ msgstr "Встроенный"
+
+#~ msgid "Shortcuts"
+#~ msgstr "Комбинации"
+
+#~ msgid "Rotate Screen"
+#~ msgstr "Повернуть экран"
+
 #~ msgid "Controllers"
 #~ msgstr "Контроллеры"
 
@@ -3179,9 +3193,6 @@ msgstr "Игра добавлена"
 
 #~ msgid "NTSC / PAL (RGB)"
 #~ msgstr "NTSC / PAL (RGB)"
-
-#~ msgid "Failed to reset the game"
-#~ msgstr "Не удалось сбросить игру"
 
 #~ msgid "Brown"
 #~ msgstr "Коричневый"
@@ -3329,9 +3340,6 @@ msgstr "Игра добавлена"
 
 #~ msgid "XBox"
 #~ msgstr "XBox"
-
-#~ msgid "Save Screenshot"
-#~ msgstr "Сохранить снимок экрана"
 
 #~ msgid "Custom Palettes"
 #~ msgstr "Пользовательские палитры"
