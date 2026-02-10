@@ -13,18 +13,20 @@
   padding: 6px;
 }
 
-.overlay-menu page {
-  transition: transform 200ms ease-out;
-}
+@media not (prefers-reduced-motion: reduce) {
+  .overlay-menu page {
+    transition: transform 200ms ease-out;
+  }
 
-.overlay-menu page.slide-left:dir(ltr),
-.overlay-menu page.slide-right:dir(rtl) {
-  transform: translateX(-150px);
-}
+  .overlay-menu page.slide-left:dir(ltr),
+  .overlay-menu page.slide-right:dir(rtl) {
+    transform: translateX(-150px);
+  }
 
-.overlay-menu page.slide-right:dir(ltr),
-.overlay-menu page.slide-left:dir(rtl) {
-  transform: translateX(150px);
+  .overlay-menu page.slide-right:dir(ltr),
+  .overlay-menu page.slide-left:dir(rtl) {
+    transform: translateX(150px);
+  }
 }
 
 .overlay-menu page > scrolledwindow > viewport > clamp {
