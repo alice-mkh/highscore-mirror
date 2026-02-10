@@ -109,7 +109,7 @@ game-cover .empty {
   min-height: 128px;
 }
 
-.library-sidebar {
+.library-sidebar .icon {
   -gtk-icon-size: 24px;
 }
 
