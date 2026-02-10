@@ -6,7 +6,7 @@ template $HighscorePreferencesBackupRestorePage: $HighscorePreferencesPage {
     [top]
     Adw.HeaderBar {}
 
-    Adw.PreferencesPage {
+    content: Adw.PreferencesPage {
       Adw.PreferencesGroup {
         title: _("Snapshots");
         description: _("Snapshot backups allow saved games to be resumed in Highscore on another device");
@@ -42,6 +42,6 @@ template $HighscorePreferencesBackupRestorePage: $HighscorePreferencesPage {
           activated => $restore_firmware_clicked_cb();
         }
       }
-    }
+    };
   };
 }
