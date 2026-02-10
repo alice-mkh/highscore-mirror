@@ -46,11 +46,13 @@ public class Highscore.NotificationArea : Adw.Bin {
                 if (first)
                     outer_revealer.transition_duration = 200;
 
+                update_transition (inner_revealer);
                 inner_revealer.reveal_child = true;
             }
         });
 
         popup.dismissed.connect (() => {
+            update_transition (inner_revealer);
             inner_revealer.reveal_child = false;
         });
 
@@ -66,5 +68,12 @@ public class Highscore.NotificationArea : Adw.Bin {
     private void update_empty () {
         can_focus = n_popups > 0;
         can_target = n_popups > 0;
+    }
+
+    private void update_transition (Gtk.Revealer revealer) {
+        if (WidgetUtils.get_reduce_motion (revealer))
+            revealer.transition_type = CROSSFADE;
+        else
+            revealer.transition_type = SLIDE_LEFT;
     }
 }
