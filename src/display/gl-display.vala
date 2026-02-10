@@ -416,7 +416,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         screens_changed = true;
 
-        if (!animate) {
+        if (!animate || WidgetUtils.get_reduce_motion (this)) {
             screen_layout = layout;
             prev_screen_layout = null;
             queue_render ();
