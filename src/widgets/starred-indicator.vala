@@ -84,14 +84,17 @@ public class Highscore.StarredIndicator : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        var direction = get_direction ();
-        float angle_direction = (direction == LTR) ? -1 : 1;
-        float angle = (float) Adw.lerp (45 * angle_direction, 0, animation.value);
-
         var transform = new Gsk.Transform ();
-        transform = transform.translate ({ width / 2.0f, height / 2.0f });
-        transform = transform.rotate (angle);
-        transform = transform.translate ({ -width / 2.0f, -height / 2.0f });
+
+        if (!WidgetUtils.get_reduce_motion (this)) {
+            var direction = get_direction ();
+            float angle_direction = (direction == LTR) ? -1 : 1;
+            float angle = (float) Adw.lerp (45 * angle_direction, 0, animation.value);
+
+            transform = transform.translate ({ width / 2.0f, height / 2.0f });
+            transform = transform.rotate (angle);
+            transform = transform.translate ({ -width / 2.0f, -height / 2.0f });
+        }
 
         icon.allocate (width, height, baseline, transform);
     }
