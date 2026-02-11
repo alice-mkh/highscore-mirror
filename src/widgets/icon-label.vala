@@ -68,7 +68,9 @@ public class Highscore.IconLabel : Adw.Bin {
                     assert_not_reached ();
                 }
 
-                var icon = new Gtk.Image.from_icon_name (icon_name);
+                var icon = new Gtk.Image.from_icon_name (icon_name) {
+                    valign = BASELINE_CENTER,
+                };
                 icon.add_css_class ("inline-icon");
 
                 box.append (icon);
@@ -80,6 +82,7 @@ public class Highscore.IconLabel : Adw.Bin {
 
             box.append (new Gtk.Label (part) {
                 ellipsize = MIDDLE,
+                valign = BASELINE_CENTER,
             });
 
             alt_text_builder.append (part);
