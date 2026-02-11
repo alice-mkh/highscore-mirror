@@ -6,7 +6,7 @@ icon-label {
 }
 
 icon-label .inline-icon {
-  -gtk-icon-transform: translateY(-1px);
+  -gtk-icon-transform: translateY(-1.5px);
 }
 
 drop-overlay {
