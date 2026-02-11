@@ -62,7 +62,7 @@ public class Highscore.IconLabel : Adw.Bin {
                     icon_name = "ps-button-circle";
                     alt_text = _("Circle");
                 } else if (name == "PS_X") {
-                    icon_name = "ps-button-cross";
+                    icon_name = "ps-button-x";
                     alt_text = _("X");
                 } else {
                     assert_not_reached ();

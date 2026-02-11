@@ -20,6 +20,11 @@ controls-preview-keyboard {
   -gtk-icon-size: 24px;
 }
 
+controls-preview-gamepad icon-label,
+controls-preview-keyboard icon-label {
+  -gtk-icon-weight: bold;
+}
+
 controls-preview-gamepad .button-select,
 controls-preview-gamepad .button-start,
 controls-preview-gamepad .button-8bitdo-select,

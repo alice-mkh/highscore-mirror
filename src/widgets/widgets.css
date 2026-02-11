@@ -1,7 +1,12 @@
 /* Copied from Loupe */
 
-icon-label .inline-icon {
+icon-label {
   -gtk-icon-size: 1em;
+  -gtk-icon-weight: 250;
+}
+
+icon-label .inline-icon {
+  -gtk-icon-transform: translateY(-1px);
 }
 
 drop-overlay {
