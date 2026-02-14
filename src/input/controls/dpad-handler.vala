@@ -14,6 +14,11 @@ public class Highscore.DpadHandler : ControlHandler {
         bool active_directions[InputDirection.N_DIRECTIONS];
     }
 
+    private class DirectionData {
+        public Gee.HashSet<Keyboard.Key>? keys;
+        public Gee.HashSet<Gamepad.Button>? buttons;
+    }
+
     private Gee.HashSet<Keyboard.Key>? up_keys;
     private Gee.HashSet<Keyboard.Key>? down_keys;
     private Gee.HashSet<Keyboard.Key>? left_keys;
@@ -263,10 +268,7 @@ public class Highscore.DpadHandler : ControlHandler {
 
         triggers[trigger].active = active;
 
-        var direction = triggers[trigger].direction;
-
-        if (!is_active (direction))
-            notify_control ();
+        notify_control ();
     }
 
     public override void stick_moved (Gamepad.Stick stick, double x, double y) {
