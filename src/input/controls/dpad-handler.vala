@@ -14,29 +14,19 @@ public class Highscore.DpadHandler : ControlHandler {
         bool active_directions[InputDirection.N_DIRECTIONS];
     }
 
-    private class DirectionData {
-        public Gee.HashSet<Keyboard.Key>? keys;
-        public Gee.HashSet<Gamepad.Button>? buttons;
+    private struct DirectionData {
+        Gee.HashSet<Keyboard.Key>? keys;
+        Gee.HashSet<Gamepad.Button>? buttons;
+        GenericSet<string>? touch;
     }
 
-    private Gee.HashSet<Keyboard.Key>? up_keys;
-    private Gee.HashSet<Keyboard.Key>? down_keys;
-    private Gee.HashSet<Keyboard.Key>? left_keys;
-    private Gee.HashSet<Keyboard.Key>? right_keys;
-    private HashTable<Keyboard.Key, InputDirection> key_directions;
+    private DirectionData direction_data[InputDirection.N_DIRECTIONS];
 
-    private Gee.HashSet<Gamepad.Button>? up_buttons;
-    private Gee.HashSet<Gamepad.Button>? down_buttons;
-    private Gee.HashSet<Gamepad.Button>? left_buttons;
-    private Gee.HashSet<Gamepad.Button>? right_buttons;
+    private HashTable<Keyboard.Key, InputDirection> key_directions;
     private HashTable<Gamepad.Button, InputDirection> button_directions;
+
     private TriggerData? triggers[Gamepad.N_TRIGGERS];
     private StickData? sticks[Gamepad.N_STICKS];
-
-    private GenericSet<string>? touch_up;
-    private GenericSet<string>? touch_down;
-    private GenericSet<string>? touch_left;
-    private GenericSet<string>? touch_right;
     private HashTable<string, InputDirection> touch_directions;
     private HashTable<string, StickData?> touch_sticks;
 
@@ -48,61 +38,15 @@ public class Highscore.DpadHandler : ControlHandler {
         this.control = control;
     }
 
-    private Gee.HashSet<Keyboard.Key>? get_keys_for_direction (InputDirection direction) {
-        switch (direction) {
-            case UP:
-                return up_keys;
-            case DOWN:
-                return down_keys;
-            case LEFT:
-                return left_keys;
-            case RIGHT:
-                return right_keys;
-            default:
-                assert_not_reached ();
-        }
-    }
-
-    private Gee.HashSet<Gamepad.Button>? get_buttons_for_direction (InputDirection direction) {
-        switch (direction) {
-            case UP:
-                return up_buttons;
-            case DOWN:
-                return down_buttons;
-            case LEFT:
-                return left_buttons;
-            case RIGHT:
-                return right_buttons;
-            default:
-                assert_not_reached ();
-        }
-    }
-
-    private GenericSet<string>? get_touch_for_direction (InputDirection direction) {
-        switch (direction) {
-            case UP:
-                return touch_up;
-            case DOWN:
-                return touch_down;
-            case LEFT:
-                return touch_left;
-            case RIGHT:
-                return touch_right;
-            default:
-                assert_not_reached ();
-        }
-    }
-
     public override bool add_key (Keyboard.Key key, string? qualifier) {
         var direction = InputDirection.from_string (qualifier);
         if (direction == null)
             return false;
 
-        if (up_keys == null) {
-            up_keys = new Gee.HashSet<Keyboard.Key> ();
-            down_keys = new Gee.HashSet<Keyboard.Key> ();
-            left_keys = new Gee.HashSet<Keyboard.Key> ();
-            right_keys = new Gee.HashSet<Keyboard.Key> ();
+        if (direction_data[0].keys == null) {
+            foreach (var dir in InputDirection.all ())
+                direction_data[dir].keys = new Gee.HashSet<Keyboard.Key> ();
+
             key_directions = new HashTable<Keyboard.Key, InputDirection> (
                 direct_hash, direct_equal
             );
@@ -117,19 +61,13 @@ public class Highscore.DpadHandler : ControlHandler {
         if (direction == null)
             return false;
 
-        if (up_buttons == null) {
-            up_buttons = new Gee.HashSet<Gamepad.Button> (
+        if (direction_data[(int) direction].buttons == null) {
+            direction_data[(int) direction].buttons = new Gee.HashSet<Gamepad.Button> (
                 Gamepad.Button.hash, Gamepad.Button.equal
             );
-            down_buttons = new Gee.HashSet<Gamepad.Button> (
-                Gamepad.Button.hash, Gamepad.Button.equal
-            );
-            left_buttons = new Gee.HashSet<Gamepad.Button> (
-                Gamepad.Button.hash, Gamepad.Button.equal
-            );
-            right_buttons = new Gee.HashSet<Gamepad.Button> (
-                Gamepad.Button.hash, Gamepad.Button.equal
-            );
+        }
+
+        if (button_directions == null) {
             button_directions = new HashTable<Gamepad.Button, InputDirection> (
                 Gamepad.Button.hash, Gamepad.Button.equal
             );
@@ -167,11 +105,15 @@ public class Highscore.DpadHandler : ControlHandler {
 
     public override bool add_touch (string element, Control.ControlType control_type, string? qualifier) {
         if (control_type == DPAD || control_type == BUTTON) {
-            if (touch_up == null) {
-                touch_up = new GenericSet<string> (str_hash, str_equal);
-                touch_down = new GenericSet<string> (str_hash, str_equal);
-                touch_left = new GenericSet<string> (str_hash, str_equal);
-                touch_right = new GenericSet<string> (str_hash, str_equal);
+            foreach (var direction in InputDirection.all ()) {
+                if (direction_data[direction].touch == null) {
+                    direction_data[direction].touch = new GenericSet<string> (
+                        str_hash, str_equal
+                    );
+                }
+            }
+
+            if (touch_directions == null) {
                 touch_directions = new HashTable<string, InputDirection> (
                     str_hash, str_equal
                 );
@@ -209,7 +151,7 @@ public class Highscore.DpadHandler : ControlHandler {
 
         var direction = key_directions[key];
         bool was_active = is_active (direction);
-        var keys = get_keys_for_direction (direction);
+        var keys = direction_data[direction].keys
 
         keys.add (key);
 
@@ -222,7 +164,7 @@ public class Highscore.DpadHandler : ControlHandler {
             return;
 
         var direction = key_directions[key];
-        var keys = get_keys_for_direction (direction);
+        var keys = direction_data[direction].keys;
 
         keys.remove (key);
 
@@ -236,7 +178,7 @@ public class Highscore.DpadHandler : ControlHandler {
 
         var direction = button_directions[button];
         bool was_active = is_active (direction);
-        var buttons = get_buttons_for_direction (direction);
+        var buttons = direction_data[direction].buttons;
 
         buttons.add (button);
 
@@ -249,7 +191,7 @@ public class Highscore.DpadHandler : ControlHandler {
             return;
 
         var direction = button_directions[button];
-        var buttons = get_buttons_for_direction (direction);
+        var buttons = direction_data[direction].buttons;
 
         buttons.remove (button);
 
@@ -306,7 +248,7 @@ public class Highscore.DpadHandler : ControlHandler {
         }
 
         bool was_active = is_active (direction);
-        var touch = get_touch_for_direction (direction);
+        var touch = direction_data[direction].touch;
 
         touch.add (element);
 
@@ -330,7 +272,7 @@ public class Highscore.DpadHandler : ControlHandler {
             direction = touch_directions[element];
         }
 
-        var touch = get_touch_for_direction (direction);
+        var touch = direction_data[direction].touch;
         if (touch == null)
             return;
 
@@ -388,9 +330,9 @@ public class Highscore.DpadHandler : ControlHandler {
             }
         }
 
-        var keys = get_keys_for_direction (direction);
-        var buttons = get_buttons_for_direction (direction);
-        var touch = get_touch_for_direction (direction);
+        var keys = direction_data[direction].keys;
+        var buttons = direction_data[direction].buttons;
+        var touch = direction_data[direction].touch;
 
         return (keys != null && keys.size > 0) ||
                (buttons != null && buttons.size > 0) ||
