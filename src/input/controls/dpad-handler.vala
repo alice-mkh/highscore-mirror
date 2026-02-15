@@ -151,7 +151,7 @@ public class Highscore.DpadHandler : ControlHandler {
 
         var direction = key_directions[key];
         bool was_active = is_active (direction);
-        var keys = direction_data[direction].keys
+        var keys = direction_data[direction].keys;
 
         keys.add (key);
 
