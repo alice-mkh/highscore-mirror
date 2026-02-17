@@ -268,37 +268,39 @@ public class Highscore.PlayerInputHandler {
         if (gamepad == null)
             return;
 
-        foreach (var binding in bindings.list_button_bindings ())
-            load_button_binding (controller, layer, binding.button, binding.control);
+        foreach (var binding in bindings.list_bindings ()) {
+            if (binding.type == BUTTON) {
+                load_button_binding (controller, layer, binding.button, binding.control);
+            } else if (binding.type == TRIGGER) {
+                load_trigger_binding (controller, layer, binding.trigger, binding.control);
+            } else if (binding.type == STICK) {
+                if (binding.stick in layer.stick_data) {
+                    var stick_id = binding.stick.get_id ();
+                    var control1 = layer.stick_data[binding.stick].to_string ();
+                    var control2 = binding.control;
+                    throw new BindingError.DUPLICATE_BINDING (
+                        "Stick '%s' cannot be bound to both '%s' and '%s'",
+                        stick_id, control1, control2
+                    );
+                }
 
-        foreach (var binding in bindings.list_trigger_bindings ())
-            load_trigger_binding (controller, layer, binding.trigger, binding.control);
+                var parts = binding.control.split ("|");
 
-        foreach (var binding in bindings.list_stick_bindings ()) {
-            if (binding.stick in layer.stick_data) {
-                var stick_id = binding.stick.get_id ();
-                var control1 = layer.stick_data[binding.stick].to_string ();
-                var control2 = binding.control;
-                throw new BindingError.DUPLICATE_BINDING (
-                    "Stick '%s' cannot be bound to both '%s' and '%s'",
-                    stick_id, control1, control2
-                );
+                if (parts.length != 1 && parts.length != InputDirection.N_DIRECTIONS) {
+                    var stick_id = binding.stick.get_id ();
+                    throw new BindingError.INVALID_BINDING (
+                        "Stick %s can only be bound to a single stick, single d-pad or %d buttons",
+                        stick_id, InputDirection.N_DIRECTIONS
+                    );
+                }
+
+                if (parts.length == 1)
+                    load_stick_to_single_control_binding (controller, layer, binding.stick, parts[0]);
+                else
+                    load_stick_to_buttons_binding (controller, layer, binding.stick, parts);
+            } else {
+                assert_not_reached ();
             }
-
-            var parts = binding.control.split ("|");
-
-            if (parts.length != 1 && parts.length != InputDirection.N_DIRECTIONS) {
-                var stick_id = binding.stick.get_id ();
-                throw new BindingError.INVALID_BINDING (
-                    "Stick %s can only be bound to a single stick, single d-pad or %d buttons",
-                    stick_id, InputDirection.N_DIRECTIONS
-                );
-            }
-
-            if (parts.length == 1)
-                load_stick_to_single_control_binding (controller, layer, binding.stick, parts[0]);
-            else
-                load_stick_to_buttons_binding (controller, layer, binding.stick, parts);
         }
 
         foreach (var l in bindings.list_layers ()) {

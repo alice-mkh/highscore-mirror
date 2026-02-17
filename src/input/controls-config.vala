@@ -367,39 +367,46 @@ public class Highscore.ControlsConfig : Object {
         if (dpad_binding != null)
             keyfile.set_string (group, "dpad", dpad_binding);
 
-        foreach (var binding in bindings.list_button_bindings ()) {
-            if (dpad_binding != null &&
+        foreach (var binding in bindings.list_bindings ()) {
+            string control;
+
+            if (binding.type == BUTTON && dpad_binding != null &&
                 (binding.button == UP || binding.button == DOWN ||
                  binding.button == LEFT || binding.button == RIGHT)) {
                 continue;
             }
 
-            keyfile.set_string (
-                group, layout.get_button_id (binding.button), binding.control
-            );
-        }
+            switch (binding.type) {
+                case BUTTON:
+                    control = layout.get_button_id (binding.button);
+                    break;
+                case TRIGGER:
+                    control = layout.get_trigger_id (binding.trigger);
+                    break;
+                case STICK:
+                    control = layout.get_stick_id (binding.stick);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
 
-        foreach (var binding in bindings.list_trigger_bindings ()) {
-            keyfile.set_string (
-                group, layout.get_trigger_id (binding.trigger), binding.control
-            );
-        }
-
-        foreach (var binding in bindings.list_stick_bindings ()) {
-            keyfile.set_string (
-                group, layout.get_stick_id (binding.stick), binding.control
-            );
+            keyfile.set_string (group, control, binding.control);
         }
 
         foreach (var layer in bindings.list_layers ()) {
             string control;
 
-            if (layer.button != null)
-                control = layout.get_button_id (layer.button);
-            else if (layer.trigger != null)
-                control = layout.get_trigger_id (layer.trigger);
-            else
-                assert_not_reached ();
+            switch (layer.type) {
+                case BUTTON:
+                    control = layout.get_button_id (layer.button);
+                    break;
+                case TRIGGER:
+                    control = layout.get_trigger_id (layer.trigger);
+                    break;
+                case STICK:
+                default:
+                    assert_not_reached ();
+            }
 
             var layer_id = @"layer-$next_layer_id";
             next_layer_id++;
