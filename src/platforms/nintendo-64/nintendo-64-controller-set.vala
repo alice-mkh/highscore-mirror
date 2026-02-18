@@ -38,9 +38,9 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
         ControlHelpers.add_buttons (
             controller, set_pressed, "c-buttons",
             "c-up",    _("C (↑) Button"), Hs.Nintendo64Button.C_UP,
-            "c-down",  _("C (↓) Button"), Hs.Nintendo64Button.C_DOWN,
             "c-left",  _("C (←) Button"), Hs.Nintendo64Button.C_LEFT,
             "c-right", _("C (→) Button"), Hs.Nintendo64Button.C_RIGHT,
+            "c-down",  _("C (↓) Button"), Hs.Nintendo64Button.C_DOWN,
             null
         );
         ControlHelpers.add_buttons (
