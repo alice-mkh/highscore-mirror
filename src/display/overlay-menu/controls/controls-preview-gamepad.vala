@@ -327,7 +327,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         foreach (var control in controls) {
             foreach (var layer in layers) {
-                if (layer.bindings.has_binding_for_control (control)) {
+                if (layer.bindings.has_binding_for_physical_control (control)) {
                     max_from_layers++;
                     break;
                 }

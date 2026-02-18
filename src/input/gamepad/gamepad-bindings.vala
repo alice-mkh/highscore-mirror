@@ -12,7 +12,38 @@ public class Highscore.GamepadBindings : Object {
         Gamepad.Button? button;
         Gamepad.Trigger? trigger;
         Gamepad.Stick? stick;
+        InputDirection? direction;
         string control;
+
+        public static uint input_hash (Binding? binding) {
+            if (binding == null)
+                return -1;
+
+            switch (binding.type) {
+                case BUTTON:
+                    return (int) (!) binding.button * 0xFFF;
+                case TRIGGER:
+                    return (int) (!) binding.trigger * 0xFF;
+                case STICK:
+                    if (binding.direction != null)
+                        return (int) (!) binding.stick + (int) (!) binding.direction * 0xF;
+                    else
+                        return (int) (!) binding.stick;
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        public static bool input_equal (Binding? a, Binding? b) {
+            if (a == null || b == null)
+                return a == b;
+
+            return a.type == b.type &&
+                   a.button == b.button &&
+                   a.trigger == b.trigger &&
+                   a.stick == b.stick &&
+                   a.direction == b.direction;
+        }
     }
 
     public struct Layer {
@@ -25,10 +56,45 @@ public class Highscore.GamepadBindings : Object {
 
     private Binding[] bindings;
     private Layer[] layers;
+    private HashTable<string, GenericSet<Binding?>?> control_to_bindings;
 
     construct {
         bindings = {};
         layers = {};
+        control_to_bindings = new HashTable<string, GenericSet<Binding?>?> (
+            str_hash, str_equal
+        );
+    }
+
+    private void add_reverse_binding (Binding binding) {
+        if (!(binding.control in control_to_bindings)) {
+            control_to_bindings[binding.control] = new GenericSet<Binding?> (
+                Binding.input_hash, Binding.input_equal
+            );
+        }
+
+        control_to_bindings[binding.control].add (binding);
+    }
+
+    private void add_binding (Binding binding) {
+        assert ((binding.type == BUTTON) == (binding.button != null));
+        assert ((binding.type == TRIGGER) == (binding.trigger != null));
+        assert ((binding.type == STICK) == (binding.stick != null));
+
+        bindings += binding;
+
+        var parts = binding.control.split ("|");
+
+        if (parts.length == 4) {
+            for (int i = 0; i < 4; i++) {
+                var binding2 = binding;
+                binding2.control = parts[i];
+                binding2.direction = (InputDirection) i;
+                add_reverse_binding (binding2);
+            }
+        } else {
+            add_reverse_binding (binding);
+        }
     }
 
     public void bind_button (Gamepad.Button button, string control) {
@@ -37,10 +103,11 @@ public class Highscore.GamepadBindings : Object {
             button: button,
             trigger: null,
             stick: null,
+            direction: null,
             control: control
         };
 
-        bindings += binding;
+        add_binding (binding);
     }
 
     public void bind_dpad (string dpad) {
@@ -56,10 +123,11 @@ public class Highscore.GamepadBindings : Object {
             button: null,
             trigger: trigger,
             stick: null,
+            direction: null,
             control: control
         };
 
-        bindings += binding;
+        add_binding (binding);
     }
 
     public void bind_stick (Gamepad.Stick stick, string control) {
@@ -68,10 +136,11 @@ public class Highscore.GamepadBindings : Object {
             button: null,
             trigger: null,
             stick: stick,
+            direction: null,
             control: control
         };
 
-        bindings += binding;
+        add_binding (binding);
     }
 
     public void bind_stick_to_buttons (
@@ -225,7 +294,7 @@ public class Highscore.GamepadBindings : Object {
         return null;
     }
 
-    public bool has_binding_for_control (string control) {
+    public bool has_binding_for_physical_control (string control) {
         if (control == "dpad")
             return get_binding_for_dpad () != null;
 
@@ -256,5 +325,32 @@ public class Highscore.GamepadBindings : Object {
         }
 
         return false;
+    }
+
+    public Binding[] get_bindings_for_control (string control, string? qualifier = null) {
+        var qualified_control = control;
+
+        if (qualifier != null)
+            qualified_control = @"$control:$qualifier";
+
+        Binding[] ret = {};
+
+        List<weak Binding?>? values = null;
+
+        if (qualified_control in control_to_bindings)
+            values = control_to_bindings[qualified_control].get_values ();
+        else if (control in control_to_bindings)
+            values = control_to_bindings[control].get_values ();
+
+        if (values != null) {
+            values.sort ((a, b) => {
+                return (int) Binding.input_hash (a) - (int) Binding.input_hash (b);
+            });
+
+            foreach (var key in values)
+                ret += key;
+        }
+
+        return ret;
     }
 }
