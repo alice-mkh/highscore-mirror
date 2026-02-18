@@ -193,42 +193,35 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public string? get_binding_for_dpad () {
-        string? up = null, down = null, left = null, right = null;
+        string? controls[InputDirection.N_DIRECTIONS];
 
         foreach (var binding in bindings) {
             if (binding.type != BUTTON)
                 continue;
 
-            if (binding.button == UP) {
-                up = binding.control;
-                continue;
-            }
-            if (binding.button == DOWN) {
-                down = binding.control;
-                continue;
-            }
-            if (binding.button == LEFT) {
-                left = binding.control;
-                continue;
-            }
-            if (binding.button == RIGHT) {
-                right = binding.control;
-                continue;
-            }
+            var dir = InputDirection.from_button (binding.button);
+            if (dir != null)
+                controls[(!) dir] = binding.control;
         }
 
-        if (up == null || down == null || left == null || right == null)
-            return null;
+        foreach (var dir in InputDirection.all ()) {
+            if (controls[dir] == null)
+                return null;
 
-        up = up.split (":", 2)[0];
-        down = down.split (":", 2)[0];
-        left = left.split (":", 2)[0];
-        right = right.split (":", 2)[0];
+            var parts = controls[dir].split (":", 2);
 
-        if (up == down && down == left && left == right)
-            return up;
+            if (parts.length != 2 || parts[1] != dir.to_string ())
+                return null;
 
-        return null;
+            controls[dir] = parts[0];
+        }
+
+        for (int i = 0; i < controls.length - 1; i++) {
+            if (controls[i] != controls[i + 1])
+                return null;
+        }
+
+        return controls[0];
     }
 
     public string? get_binding_for_button (Gamepad.Button button) {

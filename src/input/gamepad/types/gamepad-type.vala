@@ -144,8 +144,8 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string? get_button_name (Gamepad.Button button) {
-        if (button == UP || button == DOWN || button == LEFT || button == RIGHT) {
-            var direction = InputDirection.from_button (button);
+        var direction = InputDirection.from_button (button);
+        if (direction != null) {
             var dir_name = direction.get_display_name ();
 
             return "%s (%s)".printf (dpad_name, dir_name);
@@ -155,8 +155,8 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string? get_button_display_name (Gamepad.Button button) {
-        if (button == UP || button == DOWN || button == LEFT || button == RIGHT) {
-            var direction = InputDirection.from_button (button);
+        var direction = InputDirection.from_button (button);
+        if (direction != null) {
             var dir_name = direction.get_short_display_name ();
 
             return "%s (%s)".printf (dpad_name, dir_name);
