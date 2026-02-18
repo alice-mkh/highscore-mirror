@@ -43,6 +43,7 @@ src/input/gamepad/gamepad-map-stick-popover.vala
 src/input/gamepad/gamepad-map-stick-section.vala
 src/input/gamepad/gamepad-map-trigger-popover.vala
 src/input/gamepad/gamepad-preferences-view.blp
+src/input/gamepad/types/gamepad-type.vala
 src/input/gamepad/gamepad-type-page.blp
 src/input/input-device-manager.vala
 src/input/keyboard/keyboard-utils.vala
