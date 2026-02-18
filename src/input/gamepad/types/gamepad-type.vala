@@ -70,9 +70,6 @@ public abstract class Highscore.GamepadType : Object {
         foreach (var dir in InputDirection.all ()) {
             var button = dir.get_button ();
 
-            button_names[button] = "%s %s".printf (
-                dpad_name, dir.get_display_name ()
-            );
             button_icons[button] = @"gamepad-dpad-$dir-symbolic";
         }
     }
@@ -116,6 +113,9 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public bool has_button (Gamepad.Button button) {
+        if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+            return dpad_name != null;
+
         return button_names[button] != null;
     }
 
@@ -144,7 +144,25 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string? get_button_name (Gamepad.Button button) {
+        if (button == UP || button == DOWN || button == LEFT || button == RIGHT) {
+            var direction = InputDirection.from_button (button);
+            var dir_name = direction.get_display_name ();
+
+            return "%s (%s)".printf (dpad_name, dir_name);
+        }
+
         return button_names[button];
+    }
+
+    public string? get_button_display_name (Gamepad.Button button) {
+        if (button == UP || button == DOWN || button == LEFT || button == RIGHT) {
+            var direction = InputDirection.from_button (button);
+            var dir_name = direction.get_short_display_name ();
+
+            return "%s (%s)".printf (dpad_name, dir_name);
+        }
+
+        return _("%s Button").printf (button_names[button]);
     }
 
     public string? get_button_icon_name (Gamepad.Button button) {
@@ -153,6 +171,13 @@ public abstract class Highscore.GamepadType : Object {
 
     public string? get_trigger_name (Gamepad.Trigger trigger) {
         return trigger_names[trigger];
+    }
+
+    public string? get_trigger_display_name (Gamepad.Trigger trigger) {
+        if (has_digital_triggers)
+            return _("%s Button").printf (trigger_names[trigger]);
+        else
+            return _("%s Button").printf (trigger_names[trigger]);
     }
 
     public string? get_trigger_icon_name (Gamepad.Trigger trigger) {
@@ -177,6 +202,12 @@ public abstract class Highscore.GamepadType : Object {
 
     public string get_stick_icon_for_direction (Gamepad.Stick stick, InputDirection dir) {
         return @"gamepad-stick-$dir-symbolic";
+    }
+
+    public string get_stick_display_name_for_direction (Gamepad.Stick stick, InputDirection dir) {
+        var dir_name = dir.get_short_display_name ();
+
+        return "%s (%s)".printf (stick_names[stick], dir_name);
     }
 
     public bool get_use_triggers_for_navigation () {

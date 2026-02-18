@@ -168,6 +168,21 @@ public enum Highscore.InputDirection {
         }
     }
 
+    public static InputDirection from_button (Gamepad.Button button) {
+        switch (button) {
+            case Gamepad.Button.UP:
+                return UP;
+            case Gamepad.Button.DOWN:
+                return DOWN;
+            case Gamepad.Button.LEFT:
+                return LEFT;
+            case Gamepad.Button.RIGHT:
+                return RIGHT;
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public static InputDirection[] all () {
         return { UP, DOWN, LEFT, RIGHT };
     }
