@@ -1536,6 +1536,7 @@
     "499013da36ad50c94b2ce6b794cc9983": [4, "rumble-pak"], /* Lylat Wars (E) (M3) [f2] (NTSC) */
     "12f0671c66d25622c4c9cd71c678a1f6": [4, "rumble-pak"], /* Lylat Wars (E) (M3) [t1] (Boost) */
     "281e754123ec0cc688c4aa7c853de303": [4, "rumble-pak"], /* Lylat Wars (E) (M3) [t2] (No Damage-Unbreakable Wings) */
+    "33fb4d1cd5134650a666959307704027": [4, "rumble-pak"], /* Lylat Wars (E) [T+Spa1.3_Blade133bo] */
     "41fe06c68915666e5f8fef81b8fff59f": [4, ""], /* MAME 64 Beta 3 (PD) */
     "42ac30399688f98e58be6ad1d2217e56": [4, ""], /* MAME 64 Demo (PD) */
     "3803f70982907c7c24713a7f9742b6cd": [4, ""], /* MAME 64 Demo (PD) [b1] */
@@ -2628,6 +2629,7 @@
     "3d38bcd5b57ceecb0985609cce940ffa": [4, "rumble-pak"], /* Star Fox 64 (U) (V1.0) [t2] (Boost) */
     "63ce29bba130aacd05402efc06c0dc89": [4, "rumble-pak"], /* Star Fox 64 (U) (V1.0) [t3] (No Damage-Unbreakable Wings) */
     "741a94eee093c4c8684e66b89f8685e8": [4, "rumble-pak"], /* Star Fox 64 (U) (V1.1) [!] */
+    "3edea3845bc39c2310bfa3c64fe105e3": [4, "rumble-pak"], /* Star Fox 64 (U) (V1.1) [T+Spa1.3_Blade133bo] */
     "f0cd3b2db0f20ffdd64bf081176eb421": [4, "rumble-pak"], /* Star Fox 64 (U) (V1.1) [t1] (Energy) */
     "ffa562936db863ea02204f9f514b6067": [4, "rumble-pak"], /* Star Fox 64 (U) (V1.1) [t2] (Boost) */
     "14a21928be46c18ba04161305e89f5de": [1, "rumble-pak"], /* Star Soldier - Vanishing Earth (J) [!] */
