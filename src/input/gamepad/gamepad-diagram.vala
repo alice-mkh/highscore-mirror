@@ -72,7 +72,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         if (gamepad_type == null)
             return;
 
-        var uri = @"resources:///app/drey/Highscore/input/gamepad/types/layouts/$(gamepad_type.id).svg";
+        var uri = @"resource:///app/drey/Highscore/input/gamepad/types/layouts/$(gamepad_type.id).svg";
 
         diagram.clear ();
         diagram.uri = uri;
