@@ -49,6 +49,8 @@ public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
         box.append (stack);
 
         child = box;
+
+        control_id = "dpad";
     }
 
     protected override void button_pressed_cb (uint index) {

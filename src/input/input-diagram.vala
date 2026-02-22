@@ -237,15 +237,16 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     private HashTable<string, ElementInfo> id_to_element;
     private ElementInfo[] elements;
+    private ElementInfo? hovered_element;
 
     public bool height_for_width { get; set; }
     public bool can_shrink { get; set; }
     public int natural_size { get; set; default = -1; }
     public bool show_hover { get; set; }
 
-    public string? uri { get; set; }
+    public string? active_element { get; set; }
 
-    private ElementInfo? hovered_element;
+    public string? uri { get; set; }
 
     construct {
         notify["uri"].connect (reload_image);
@@ -268,6 +269,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         notify["natural-size"].connect (queue_resize);
         notify["can-shrink"].connect (queue_resize);
         notify["show-hover"].connect (queue_draw);
+        notify["active-element"].connect (queue_draw);
 
         reload_image ();
     }
@@ -463,11 +465,16 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             Gdk.RGBA rgba;
 
-            if (show_hover && info == hovered_element) {
+            bool is_active = info.id == active_element;
+
+            if ((show_hover && info == hovered_element) || is_active) {
                 var manager = Adw.StyleManager.get_default ();
                 var accent = manager.accent_color;
 
                 rgba = accent.to_standalone_rgba (manager.dark);
+
+                if (is_active)
+                    rgba.alpha *= 0.9f;
             } else {
                 rgba = fg_color;
             }
@@ -674,6 +681,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         id_to_element = new HashTable<string, ElementInfo> (str_hash, str_equal);
         elements = {};
         hovered_element = null;
+        active_element = null;
 
         queue_resize ();
     }

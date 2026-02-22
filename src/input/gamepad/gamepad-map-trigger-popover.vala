@@ -49,6 +49,8 @@ public class Highscore.GamepadMapTriggerPopover : GamepadMapPopover {
         });
 
         this.unset_btn = unset_btn;
+
+        control_id = gamepad_type.get_trigger_id (trigger);
     }
 
     protected override void button_pressed_cb (uint index) {

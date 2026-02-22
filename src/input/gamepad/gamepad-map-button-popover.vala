@@ -22,6 +22,8 @@ public class Highscore.GamepadMapButtonPopover : GamepadMapPopover {
         this.section = section;
 
         child = section;
+
+        control_id = gamepad_type.get_button_id (button);
     }
 
     protected override void button_pressed_cb (uint index) {

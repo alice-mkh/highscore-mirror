@@ -161,7 +161,7 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
         popover.closed.connect (() => {
             popover.disconnect_gamepad ();
             popover.unparent ();
-            diagram.show_hover = (editor != null);
+            diagram.active_control = null;
         });
 
         Graphene.Point point = {};
@@ -170,7 +170,8 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
         popover.set_parent (this);
         popover.set_pointing_to ({ (int) point.x, (int) point.y, 0, 0 });
         popover.popup ();
-        diagram.show_hover = false;
+
+        diagram.active_control = popover.control_id;
     }
 
     public void reset () {

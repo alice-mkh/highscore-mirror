@@ -77,6 +77,8 @@ public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
         box.append (stack);
 
         child = box;
+
+        control_id = gamepad_type.get_stick_id (stick);
     }
 
     protected override void button_pressed_cb (uint index) {

@@ -13,6 +13,8 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     public int natural_size { get; set; default = -1; }
     public bool show_hover { get; set; }
 
+    public string? active_control { get; set; }
+
     private bool _show_input;
     public bool show_input {
         get { return _show_input; }
@@ -56,6 +58,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         bind_property ("natural-size", diagram, "natural-size", SYNC_CREATE);
         bind_property ("can-shrink", diagram, "can-shrink", SYNC_CREATE);
         bind_property ("show-hover", diagram, "show-hover", SYNC_CREATE);
+        bind_property ("active-control", diagram, "active-element", SYNC_CREATE);
 
         diagram.element_clicked.connect (element_clicked_cb);
 
