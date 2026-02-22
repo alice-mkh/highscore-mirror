@@ -241,14 +241,23 @@ public class Highscore.InputDiagram : Gtk.Widget {
     public bool height_for_width { get; set; }
     public bool can_shrink { get; set; }
     public int natural_size { get; set; default = -1; }
+    public bool show_hover { get; set; }
 
     public string? uri { get; set; }
+
+    private ElementInfo? hovered_element;
 
     construct {
         notify["uri"].connect (reload_image);
 
         id_to_element = new HashTable<string, ElementInfo> (str_hash, str_equal);
         elements = {};
+
+        var controller = new Gtk.EventControllerMotion ();
+        controller.enter.connect (motion_cb);
+        controller.motion.connect (motion_cb);
+        controller.leave.connect (motion_leave_cb);
+        add_controller (controller);
 
         var gesture = new Gtk.GestureClick ();
         gesture.released.connect (click_released_cb);
@@ -258,6 +267,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         notify["height-for-width"].connect (queue_resize);
         notify["natural-size"].connect (queue_resize);
         notify["can-shrink"].connect (queue_resize);
+        notify["show-hover"].connect (queue_draw);
 
         reload_image ();
     }
@@ -446,16 +456,24 @@ public class Highscore.InputDiagram : Gtk.Widget {
             return;
 
         var fg_color = get_color ();
-        var dimmed_color = get_color ();
-        dimmed_color.alpha *= 0.3f;
-
-        Gdk.RGBA rgba;
 
         foreach (var info in elements) {
             if (info.hidden)
                 continue;
 
-            rgba = info.dimmed ? dimmed_color : fg_color;
+            Gdk.RGBA rgba;
+
+            if (show_hover && info == hovered_element) {
+                var manager = Adw.StyleManager.get_default ();
+                var accent = manager.accent_color;
+
+                rgba = accent.to_standalone_rgba (manager.dark);
+            } else {
+                rgba = fg_color;
+            }
+
+            if (info.dimmed)
+                rgba.alpha *= 0.3f;
 
             draw_element (snapshot, info.id, rgba, info.get_transform (this));
         }
@@ -580,6 +598,38 @@ public class Highscore.InputDiagram : Gtk.Widget {
         }
     }
 
+    private void motion_cb (double x, double y) {
+        foreach (var info in elements) {
+            if (info.hidden || info.type == DECORATION)
+                continue;
+
+            var effective_info = info;
+
+            if (info.type == STICK)
+                effective_info = id_to_element[@"$(info.id)-base"];
+
+            if (is_within (effective_info.id, x, y)) {
+                if (hovered_element != info) {
+                    hovered_element = info;
+                    queue_draw ();
+                }
+                return;
+            }
+        }
+
+        if (hovered_element != null) {
+            hovered_element = null;
+            queue_draw ();
+        }
+    }
+
+    private void motion_leave_cb () {
+        if (hovered_element != null) {
+            hovered_element = null;
+            queue_draw ();
+        }
+    }
+
     private inline void add_element (ElementInfo info) {
         id_to_element[info.id] = info;
         elements += info;
@@ -623,6 +673,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     public void clear () {
         id_to_element = new HashTable<string, ElementInfo> (str_hash, str_equal);
         elements = {};
+        hovered_element = null;
 
         queue_resize ();
     }
