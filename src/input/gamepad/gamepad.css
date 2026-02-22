@@ -18,11 +18,7 @@
   margin-left: 2px;
 }
 
-gamepad-diagram:disabled {
-  opacity: .3;
-}
-
-.gamepad-type-grid gamepad-diagram {
+.gamepad-type-grid input-diagram {
   margin-left: 6px;
   margin-right: 6px;
 }

@@ -208,6 +208,8 @@
     <file preprocess="xml-stripblanks">input/keyboard/keyboard-hint-bar.ui</file>
     <file>input/keyboard/keyboard.css</file>
 
+    <file>input/input.css</file>
+
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-page.ui</file>
     <file>library/library.css</file>

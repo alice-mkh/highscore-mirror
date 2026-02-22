@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadDiagram : Adw.Bin {
-    private ControllerDiagram diagram;
+    private InputDiagram diagram;
 
     public signal void button_clicked (Gamepad.Button button, int x, int y);
     public signal void dpad_clicked (int x, int y);
@@ -49,7 +49,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     public GamepadType gamepad_type { get; set; }
 
     construct {
-        diagram = new ControllerDiagram ();
+        diagram = new InputDiagram ();
         child = diagram;
 
         bind_property ("height-for-width", diagram, "height-for-width", SYNC_CREATE);

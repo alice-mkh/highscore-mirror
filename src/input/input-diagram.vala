@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ControllerDiagram : Gtk.Widget {
+public class Highscore.InputDiagram : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
     private const float DPAD_TILT_PERSPECTIVE = 75;
     private const float DPAD_TILT_ANGLE = 10;
@@ -28,7 +28,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
 
         public virtual void reset () {}
 
-        public abstract Gsk.Transform? get_transform (ControllerDiagram diagram);
+        public abstract Gsk.Transform? get_transform (InputDiagram diagram);
     }
 
     private class DecorationInfo : ElementInfo {
@@ -37,7 +37,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
             type = DECORATION;
         }
 
-        public override Gsk.Transform? get_transform (ControllerDiagram diagram) {
+        public override Gsk.Transform? get_transform (InputDiagram diagram) {
             return null;
         }
     }
@@ -46,7 +46,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
         public Adw.TimedAnimation animations[InputDirection.N_DIRECTIONS];
         public bool is_thumbstick;
 
-        public DpadInfo (string id, ControllerDiagram diagram, bool is_thumbstick) {
+        public DpadInfo (string id, InputDiagram diagram, bool is_thumbstick) {
             this.id = id;
             this.is_thumbstick = is_thumbstick;
             type = DPAD;
@@ -68,7 +68,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
             }
         }
 
-        public override Gsk.Transform? get_transform (ControllerDiagram diagram) {
+        public override Gsk.Transform? get_transform (InputDiagram diagram) {
             double up_value = animations[InputDirection.UP].value;
             double down_value = animations[InputDirection.DOWN].value;
             double left_value = animations[InputDirection.LEFT].value;
@@ -121,7 +121,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
     private class ButtonInfo : ElementInfo {
         public Adw.TimedAnimation animation;
 
-        public ButtonInfo (string id, ControllerDiagram diagram) {
+        public ButtonInfo (string id, InputDiagram diagram) {
             this.id = id;
             type = BUTTON;
 
@@ -138,7 +138,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
             animation.reset ();
         }
 
-        public override Gsk.Transform? get_transform (ControllerDiagram diagram) {
+        public override Gsk.Transform? get_transform (InputDiagram diagram) {
             float scale = (float) Adw.lerp (
                 1, PRESSED_BUTTON_SCALE, animation.value
             );
@@ -162,7 +162,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
             pressure = 0;
         }
 
-        public override Gsk.Transform? get_transform (ControllerDiagram diagram) {
+        public override Gsk.Transform? get_transform (InputDiagram diagram) {
             var transform = new Gsk.Transform ();
 
             var ink_rect = diagram.get_element_bounds (id);
@@ -183,7 +183,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
         public double y;
         public Adw.TimedAnimation animation;
 
-        public StickInfo (string id, ControllerDiagram diagram) {
+        public StickInfo (string id, InputDiagram diagram) {
             this.id = id;
             type = STICK;
 
@@ -202,7 +202,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
             animation.reset ();
         }
 
-        public override Gsk.Transform? get_transform (ControllerDiagram diagram) {
+        public override Gsk.Transform? get_transform (InputDiagram diagram) {
             float x = (float) this.x;
             float y = (float) this.y;
 
@@ -263,7 +263,7 @@ public class Highscore.ControllerDiagram : Gtk.Widget {
     }
 
     static construct {
-        set_css_name ("controller-diagram");
+        set_css_name ("input-diagram");
     }
 
     protected override Gtk.SizeRequestMode get_request_mode () {
