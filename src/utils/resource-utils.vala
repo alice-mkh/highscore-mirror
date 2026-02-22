@@ -3,7 +3,7 @@
 namespace Highscore.ResourceUtils {
     public static string load_to_string (string path) {
         try {
-            var bytes = resources_lookup_data (path, NONE);
+            var bytes = GLib.resources_lookup_data (path, NONE);
 
             return (string) bytes.get_data ();
         } catch (Error e) {

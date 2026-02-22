@@ -242,10 +242,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
     public bool can_shrink { get; set; }
     public int natural_size { get; set; default = -1; }
 
-    public string? path { get; set; }
+    public string? uri { get; set; }
 
     construct {
-        notify["path"].connect (reload_image);
+        notify["uri"].connect (reload_image);
 
         id_to_element = new HashTable<string, ElementInfo> (str_hash, str_equal);
         elements = {};
@@ -424,16 +424,18 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     private void reload_image () {
-        if (path == null)
+        if (uri == null)
             return;
 
+        var file = File.new_for_uri (uri);
+
         try {
-            var bytes = resources_lookup_data (path, NONE);
+            var bytes = file.load_bytes (null, null);
             var data = bytes.get_data ();
 
             handle = new Rsvg.Handle.from_data (data);
         } catch (Error e) {
-            error ("Failed to set up controller view: %s", e.message);
+            warning ("Failed to set up input diagram: %s", e.message);
         }
 
         queue_resize ();
