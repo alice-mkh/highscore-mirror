@@ -91,6 +91,7 @@ highscore_sources = [
   'input/keyboard/linux-keycodes.vala',
 
   'input/binding-error.vala',
+  'input/controller-diagram.vala',
   'input/control-helpers.vala',
   'input/control-section.vala',
   'input/controls-config.vala',
