@@ -1,14 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadDiagram : Adw.Bin {
-    private InputDiagram diagram;
-
     public signal void button_clicked (Gamepad.Button button, int x, int y);
     public signal void dpad_clicked (int x, int y);
     public signal void trigger_clicked (Gamepad.Trigger trigger, int x, int y);
     public signal void stick_clicked (Gamepad.Stick stick, int x, int y);
-
-    private string[] dimmed_controls;
 
     public bool show_hidden { get; set; }
 
@@ -47,6 +43,9 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     }
 
     public GamepadType gamepad_type { get; set; }
+
+    private InputDiagram diagram;
+    private string[] dimmed_controls;
 
     construct {
         diagram = new InputDiagram ();
