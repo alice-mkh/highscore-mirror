@@ -51,7 +51,7 @@ vala-lint:
     - io.elementary.vala-lint src -c .gitlab-ci/vala-lint.conf
 
 blueprint-format:
-  image: fedora:latest
+  image: registry.fedoraproject.org/fedora:latest
   before_script:
     - dnf install -y blueprint-compiler
     - shopt -s globstar
@@ -59,6 +59,6 @@ blueprint-format:
     - blueprint-compiler format **/*.blp
 
 potfiles:
-  image: fedora:latest
+  image: registry.fedoraproject.org/fedora:latest
   script:
     - .gitlab-ci/check-potfiles.sh
