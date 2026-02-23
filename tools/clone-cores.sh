@@ -34,7 +34,7 @@ fi
 if [ ! -d 'melonDS' ]; then
   echo 'Cloning melonDS...'
   git clone https://github.com/highscore-emu/melonDS
-  pushd desmume
+  pushd melonDS
   git remote add upstream https://github.com/melonDS-emu/melonDS
   git fetch upstream
   popd
