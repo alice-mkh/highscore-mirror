@@ -21,7 +21,7 @@ if [ ! -d 'Genesis-Plus-GX' ]; then
   echo 'Cloning Genesis Plus GX...'
   git clone https://github.com/highscore-emu/Genesis-Plus-GX
   pushd Genesis-Plus-GX
-  git remote add upstream github.com/ekeeke/Genesis-Plus-GX
+  git remote add upstream https://github.com/ekeeke/Genesis-Plus-GX
   git fetch upstream
   popd
 fi
