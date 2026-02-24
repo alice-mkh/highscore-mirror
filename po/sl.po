@@ -9,18 +9,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-02-18 15:12+0000\n"
-"PO-Revision-Date: 2026-02-18 22:01+0100\n"
+"POT-Creation-Date: 2026-02-24 16:41+0000\n"
+"PO-Revision-Date: 2026-02-24 22:06+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
+"n%100==4 ? 3 : 0);\n"
 "X-Poedit-SourceCharset: utf-8\n"
-"X-Generator: Poedit 2.2.1\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -476,21 +476,22 @@ msgstr "Uporabi zaslonske kontrolnike za nadzor igre"
 msgid "No Controller"
 msgstr "Brez krmilnika"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:425
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:406
 msgid "Open Menu"
 msgstr "Odpri meni"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:526
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:507
 msgid "Face Buttons"
 msgstr "Gumbi, obrnjeni proti igralcu"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:554
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
 #: src/input/controls-config.vala:223
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "Gumbi C"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:677
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:686
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:636
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:645
 msgid "Pointer"
 msgstr "Kazalec"
 
@@ -569,7 +570,7 @@ msgstr "Desna palica"
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:74
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:68
 msgid "Directional Pad"
 msgstr "Smerna konzola"
 
@@ -624,7 +625,7 @@ msgstr "Tipkovnik D-Pad"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:67
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:74
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:81
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:87
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:86
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:91
 #: src/input/gamepad/types/gamepad-type-stadia.vala:13
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:13
@@ -636,7 +637,7 @@ msgstr "A"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:68
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:75
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:82
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:86
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:87
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:92
 #: src/input/gamepad/types/gamepad-type-stadia.vala:14
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:14
@@ -651,7 +652,7 @@ msgid "C"
 msgstr "C"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:70
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:88
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:93
 #: src/input/gamepad/types/gamepad-type-stadia.vala:15
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:15
@@ -662,7 +663,7 @@ msgid "X"
 msgstr "X"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:71
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:88
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:94
 #: src/input/gamepad/types/gamepad-type-stadia.vala:16
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:16
@@ -715,7 +716,7 @@ msgstr "+Začni"
 #: src/platforms/nes/nes-controller-set.vala:36
 #: src/platforms/nes/nes-controller-set.vala:75
 #: src/platforms/nes/nes-controller-set.vala:112
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:55
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
 #: src/platforms/super-nes/super-nes-controller-set.vala:44
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:49
@@ -967,7 +968,7 @@ msgstr "Krmilnik Switch Pro"
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/nes/nes-controller-set.vala:21
 #: src/platforms/nes/nes-controller-set.vala:60
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:26
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
 #: src/platforms/super-nes/super-nes-controller-set.vala:21
@@ -1003,17 +1004,19 @@ msgid "Top"
 msgstr "Zgoraj"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:14
-msgid "Bottom"
-msgstr "Spodaj"
-
-#: src/input/gamepad/types/gamepad-type-unknown.vala:15
 #: src/input/gamepad/types/gamepad-type-unknown.vala:24
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44
 #: src/utils/input-direction.vala:45 src/utils/rotary-direction.vala:31
 msgid "Left"
 msgstr "Levo"
 
+#: src/input/gamepad/types/gamepad-type-unknown.vala:15
+msgid "Bottom"
+msgstr "Spodaj"
+
 #: src/input/gamepad/types/gamepad-type-unknown.vala:16
 #: src/input/gamepad/types/gamepad-type-unknown.vala:25
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46
 #: src/utils/input-direction.vala:47 src/utils/rotary-direction.vala:33
 msgid "Right"
 msgstr "Desno"
@@ -1106,17 +1109,17 @@ msgstr "Preobrni krmarjenje"
 msgid "Swap select and cancel buttons"
 msgstr "Zamenjaj gumba za izbor in preklic"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:55
+#: src/input/gamepad/gamepad-preferences-view.blp:56
 msgid "Click on the controls to remap them"
 msgstr "Kliknite kontrolnike, da jih preslikate"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:65
+#: src/input/gamepad/gamepad-preferences-view.blp:66
 msgid "Connect the gamepad to remap controls"
 msgstr "Priključite igralno konzolo za preslikavo kontrolnikov"
 
-#: src/input/gamepad/types/gamepad-type.vala:165
-#: src/input/gamepad/types/gamepad-type.vala:178
-#: src/input/gamepad/types/gamepad-type.vala:180
+#: src/input/gamepad/types/gamepad-type.vala:171
+#: src/input/gamepad/types/gamepad-type.vala:184
+#: src/input/gamepad/types/gamepad-type.vala:186
 #, c-format
 msgid "%s Button"
 msgstr "Gumb %s"
@@ -1567,12 +1570,12 @@ msgstr "Igralna konzola"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
 #: src/platforms/nes/nes-controller-set.vala:29
 #: src/platforms/nes/nes-controller-set.vala:68
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:34
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
 #: src/platforms/super-nes/super-nes-controller-set.vala:29
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:36
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:34
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:78
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:37
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:84
 msgid "A Button"
 msgstr "Gumb A"
 
@@ -1582,12 +1585,12 @@ msgstr "Gumb A"
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
 #: src/platforms/nes/nes-controller-set.vala:30
 #: src/platforms/nes/nes-controller-set.vala:69
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:35
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
 #: src/platforms/super-nes/super-nes-controller-set.vala:30
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:37
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:35
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:79
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:38
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:85
 msgid "B Button"
 msgstr "Gumb B"
 
@@ -1645,7 +1648,7 @@ msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:34
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:48
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:37
 #: src/platforms/super-nes/super-nes-controller-set.vala:37
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:42
@@ -1653,7 +1656,7 @@ msgid "L Button"
 msgstr "Gumb L"
 
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:35
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:49
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:52
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:38
 #: src/platforms/super-nes/super-nes-controller-set.vala:38
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:43
@@ -1676,20 +1679,20 @@ msgstr "Temna"
 #: src/platforms/game-gear/game-gear-controller-set.vala:18
 #: src/platforms/master-system/master-system-controller-set.vala:21
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:19
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:54
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:22
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:52
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:21
 msgid "Directional Button"
 msgstr "Smerni gumb"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:32
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:34
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:77
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
 #: src/platforms/playstation/playstation-controller-set.vala:50
 #: src/platforms/playstation/playstation-controller-set.vala:108
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:50
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:105
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:40
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:84
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:45
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:95
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:43
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:90
 msgid "Start Button"
 msgstr "Gumb za zagon"
 
@@ -1728,23 +1731,23 @@ msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Evropa)"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:27
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:30
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:82
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:60
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:29
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
 msgid "Button A"
 msgstr "Gumb A"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:28
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:63
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:83
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:61
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:77
 msgid "Button B"
 msgstr "Gumb B"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:29
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:64
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:84
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:78
 msgid "Button C"
 msgstr "Gumb C"
 
@@ -1752,25 +1755,25 @@ msgstr "Gumb C"
 msgid "Control Pad (6-Button)"
 msgstr "Krmilna plošča (6 gumbov)"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:69
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:37
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:63
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:79
 msgid "Button X"
 msgstr "Gumb X"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:38
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:90
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:64
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:33
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:80
 msgid "Button Y"
 msgstr "Gumb Y"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:39
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:91
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:65
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:34
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:81
 msgid "Button Z"
 msgstr "Gumb Z"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:76
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
 msgid "Mode Button"
 msgstr "Gumb načina"
 
@@ -1811,29 +1814,39 @@ msgstr "nes"
 msgid "Nintendo 64 Controller"
 msgstr "Krmilnik Nintendo 64"
 
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:22
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:24
 msgid "Control Stick"
 msgstr "Krmilna palica"
 
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:40
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:38
+msgid "Z Button"
+msgstr "Gumb Z"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43
 msgid "C (↑) Button"
 msgstr "Gumb C (↑)"
 
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:41
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43
+#: src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "Navzgor"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44
 msgid "C (←) Button"
 msgstr "Gumb C (←)"
 
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:42
-msgid "C (→) Button"
-msgstr "Gumb C (→)"
-
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45
 msgid "C (↓) Button"
 msgstr "Gumb C (↓)"
 
-#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:50
-msgid "Z Button"
-msgstr "Gumb Z"
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45
+#: src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "Navzdol"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46
+msgid "C (→) Button"
+msgstr "Gumb C (→)"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
 #: src/preferences/preferences-dialog.blp:84
@@ -2042,23 +2055,23 @@ msgstr "Smerni gumbi"
 msgid "@PS_TRIANGLE@ Button"
 msgstr "Gumb @PS_TRIANGLE@"
 
-#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controller-set.vala:32
 #: src/platforms/playstation/playstation-controller-set.vala:90
-msgid "@PS_SQUARE@ Button"
-msgstr "Gumb @PS_SQUARE@"
-
-#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
-#: src/platforms/playstation/playstation-controller-set.vala:34
-#: src/platforms/playstation/playstation-controller-set.vala:92
 msgid "@PS_CIRCLE@ Button"
 msgstr "Gumb @PS_CIRCLE@"
 
 #. Translators: @PS_X@ will be shown as an icon, don't change it
-#: src/platforms/playstation/playstation-controller-set.vala:36
-#: src/platforms/playstation/playstation-controller-set.vala:94
+#: src/platforms/playstation/playstation-controller-set.vala:34
+#: src/platforms/playstation/playstation-controller-set.vala:92
 msgid "@PS_X@ Button"
 msgstr "Gumb @PS_X@"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:36
+#: src/platforms/playstation/playstation-controller-set.vala:94
+msgid "@PS_SQUARE@ Button"
+msgstr "Gumb @PS_SQUARE@"
 
 #: src/platforms/playstation/playstation-controller-set.vala:41
 #: src/platforms/playstation/playstation-controller-set.vala:99
@@ -2124,27 +2137,27 @@ msgstr "Disk %u"
 msgid "Switch Disc"
 msgstr "Preklopi disk"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:44
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:39
 msgid "Button L"
 msgstr "Gumb L"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:45
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:40
 msgid "Button R"
 msgstr "Gumb D"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:59
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:54
 msgid "3D Control Pad"
 msgstr "3D-krmilna plošča"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:70
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:64
 msgid "3D Directional Pad"
 msgstr "3D-smerna konzola"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:95
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:85
 msgid "Left Trigger"
 msgstr "Levi sprožilec"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:99
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
 msgid "Right Trigger"
 msgstr "Desni sprožilec"
 
@@ -2214,56 +2227,98 @@ msgstr "Sive barve"
 msgid "WonderSwan (Landscape)"
 msgstr "WonderSwan (ležeče)"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:18
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:62
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:16
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:63
+msgid "X Buttons"
+msgstr "Gumbi X"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:17
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:64
+msgid "Y Buttons"
+msgstr "Gumbi Y"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
 msgid "X1 Button"
 msgstr "Gumb X1"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:19
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:63
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:68
+msgid "X1"
+msgstr "X1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
 msgid "X2 Button"
 msgstr "Gumb X2"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:20
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:64
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:69
+msgid "X2"
+msgstr "X2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
 msgid "X3 Button"
 msgstr "Gumb X3"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:65
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:70
+msgid "X3"
+msgstr "X3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
 msgid "X4 Button"
 msgstr "Gumb X4"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:26
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:70
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:71
+msgid "X4"
+msgstr "X4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
 msgid "Y1 Button"
 msgstr "Gumb Y1"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:27
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:71
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:76
+msgid "Y1"
+msgstr "Y1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
 msgid "Y2 Button"
 msgstr "Gumb Y2"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:28
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:72
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:77
+msgid "Y2"
+msgstr "Y2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
 msgid "Y3 Button"
 msgstr "Gumb Y3"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:73
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:78
+msgid "Y3"
+msgstr "Y3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:32
 msgid "Y4 Button"
 msgstr "Gumb Y4"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:44
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:32
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:79
+msgid "Y4"
+msgstr "Y4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:47
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
 msgid "Rotate to Portrait"
 msgstr "Zasukaj v pokončno"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:55
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:58
 msgid "WonderSwan (Portrait)"
 msgstr "WonderSwan (pokončno)"
 
-#: src/platforms/wonderswan/wonderswan-controller-set.vala:88
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:94
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
 msgstr "Zasukaj v ležečo"
@@ -2863,14 +2918,6 @@ msgstr "%-e. %b %X"
 #, no-c-format
 msgid "%-e %b %Y %X"
 msgstr "%-e. %b %Y %X"
-
-#: src/utils/input-direction.vala:41
-msgid "Up"
-msgstr "Navzgor"
-
-#: src/utils/input-direction.vala:43
-msgid "Down"
-msgstr "Navzdol"
 
 #: src/utils/input-direction.vala:56
 msgid "↑"
