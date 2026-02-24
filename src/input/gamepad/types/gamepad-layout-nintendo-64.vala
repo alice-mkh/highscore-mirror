@@ -203,4 +203,20 @@ namespace Highscore.GamepadLayoutNintendo64 {
     public Gamepad.Button[] get_cancel_buttons () {
         return { Button.B.get_button () };
     }
+
+    public Gamepad.Button[] get_face_buttons () {
+        return {
+            Button.A.get_button (),
+            Button.B.get_button (),
+        };
+    }
+
+    public Gamepad.Button[] get_c_buttons () {
+        return {
+            Button.C_UP.get_button (),
+            Button.C_LEFT.get_button (),
+            Button.C_DOWN.get_button (),
+            Button.C_RIGHT.get_button (),
+        };
+    }
 }

@@ -28,12 +28,12 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             controller, set_pressed, "face-buttons",
             // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
             "triangle", _("@PS_TRIANGLE@ Button"), Hs.PlayStationButton.TRIANGLE,
-            // Translators: @PS_SQUARE@ will be shown as an icon, don't change it
-            "square",   _("@PS_SQUARE@ Button"),   Hs.PlayStationButton.SQUARE,
             // Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
             "circle",   _("@PS_CIRCLE@ Button"),   Hs.PlayStationButton.CIRCLE,
             // Translators: @PS_X@ will be shown as an icon, don't change it
             "x",        _("@PS_X@ Button"),        Hs.PlayStationButton.CROSS,
+            // Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+            "square",   _("@PS_SQUARE@ Button"),   Hs.PlayStationButton.SQUARE,
             null
         );
         ControlHelpers.add_buttons (
@@ -86,12 +86,12 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             controller, set_pressed, "face-buttons",
             // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
             "triangle", _("@PS_TRIANGLE@ Button"), Hs.PlayStationButton.TRIANGLE,
-            // Translators: @PS_SQUARE@ will be shown as an icon, don't change it
-            "square",   _("@PS_SQUARE@ Button"),   Hs.PlayStationButton.SQUARE,
             // Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
             "circle",   _("@PS_CIRCLE@ Button"),   Hs.PlayStationButton.CIRCLE,
             // Translators: @PS_X@ will be shown as an icon, don't change it
             "x",        _("@PS_X@ Button"),        Hs.PlayStationButton.CROSS,
+            // Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+            "square",   _("@PS_SQUARE@ Button"),   Hs.PlayStationButton.SQUARE,
             null
         );
         ControlHelpers.add_buttons (

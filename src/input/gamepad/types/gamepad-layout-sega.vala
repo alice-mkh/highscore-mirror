@@ -197,4 +197,15 @@ namespace Highscore.GamepadLayoutSega {
     public Gamepad.Button[] get_cancel_buttons () {
         return { Button.B.get_button () };
     }
+
+    public Gamepad.Button[] get_face_buttons () {
+        return {
+            Button.A.get_button (),
+            Button.B.get_button (),
+            Button.C.get_button (),
+            Button.X.get_button (),
+            Button.Y.get_button (),
+            Button.Z.get_button (),
+        };
+    }
 }

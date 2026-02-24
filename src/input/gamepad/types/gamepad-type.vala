@@ -30,6 +30,8 @@ public abstract class Highscore.GamepadType : Object {
     public SystemPosition misc1_position { get; set; default = BOTTOM_LEFT; }
     public SystemPosition misc2_position { get; set; default = BOTTOM_RIGHT; }
 
+    private Gamepad.Button[] face_buttons;
+
     public bool can_invert_navigation {
         get {
             return layout.get_can_invert_navigation ();
@@ -50,6 +52,7 @@ public abstract class Highscore.GamepadType : Object {
         trigger_names = {};
         trigger_icons = {};
         stick_names = {};
+        face_buttons = {};
 
         foreach (var button in Gamepad.Button.all ()) {
             button_names += null;
@@ -79,6 +82,9 @@ public abstract class Highscore.GamepadType : Object {
 
         if (icon_name != null)
             button_icons[button] = @"gamepad-button-$icon_name-symbolic";
+
+        if (button == NORTH || button == SOUTH || button == EAST || button == WEST)
+            face_buttons += button;
     }
 
     protected void add_sega_button (
@@ -241,6 +247,19 @@ public abstract class Highscore.GamepadType : Object {
                 return GamepadLayoutNintendo64.get_cancel_buttons ();
             case SEGA:
                 return GamepadLayoutSega.get_cancel_buttons ();
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    public Gamepad.Button[] get_face_buttons () {
+        switch (layout) {
+            case STANDARD:
+                return face_buttons;
+            case NINTENDO_64:
+                return GamepadLayoutNintendo64.get_face_buttons ();
+            case SEGA:
+                return GamepadLayoutSega.get_face_buttons ();
             default:
                 assert_not_reached ();
         }

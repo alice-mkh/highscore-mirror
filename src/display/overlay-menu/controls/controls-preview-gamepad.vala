@@ -108,40 +108,21 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     }
 
     private string[] get_face_buttons_controls () {
-        switch (gamepad_type.layout) {
-            case STANDARD:
-                return {
-                    Gamepad.Button.NORTH.get_id (),
-                    Gamepad.Button.WEST.get_id (),
-                    Gamepad.Button.EAST.get_id (),
-                    Gamepad.Button.SOUTH.get_id ()
-                };
-            case NINTENDO_64:
-                return {
-                    GamepadLayoutNintendo64.Button.B.get_button ().get_id (),
-                    GamepadLayoutNintendo64.Button.A.get_button ().get_id (),
-                };
-            case SEGA:
-                return {
-                    GamepadLayoutSega.Button.A.get_button ().get_id (),
-                    GamepadLayoutSega.Button.B.get_button ().get_id (),
-                    GamepadLayoutSega.Button.C.get_button ().get_id (),
-                    GamepadLayoutSega.Button.X.get_button ().get_id (),
-                    GamepadLayoutSega.Button.Y.get_button ().get_id (),
-                    GamepadLayoutSega.Button.Z.get_button ().get_id (),
-                };
-            default:
-                assert_not_reached ();
-        }
+        string[] ret = {};
+
+        foreach (var button in gamepad_type.get_face_buttons ())
+            ret += button.get_id ();
+
+        return ret;
     }
 
     private inline string[] get_c_buttons_controls () {
-        return {
-            GamepadLayoutNintendo64.Button.C_UP.get_button ().get_id (),
-            GamepadLayoutNintendo64.Button.C_LEFT.get_button ().get_id (),
-            GamepadLayoutNintendo64.Button.C_RIGHT.get_button ().get_id (),
-            GamepadLayoutNintendo64.Button.C_DOWN.get_button ().get_id ()
-        };
+        string[] ret = {};
+
+        foreach (var button in GamepadLayoutNintendo64.get_c_buttons ())
+            ret += button.get_id ();
+
+        return ret;
     }
 
     private string[] get_stick_controls (Gamepad.Stick stick) {
@@ -154,8 +135,8 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             id,
             @"$id:up",
             @"$id:left",
-            @"$id:right",
             @"$id:down",
+            @"$id:right",
             stick.get_button ().get_id ()
         };
     }
@@ -184,16 +165,16 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
                 } else {
                     return {
                         "dpad",
-                        Gamepad.Button.UP.get_id (), Gamepad.Button.DOWN.get_id (),
-                        Gamepad.Button.LEFT.get_id (), Gamepad.Button.RIGHT.get_id ()
+                        Gamepad.Button.UP.get_id (), Gamepad.Button.LEFT.get_id (),
+                        Gamepad.Button.DOWN.get_id (), Gamepad.Button.RIGHT.get_id ()
                     };
                 }
             case FACE_BOTTOM_LEFT:
                 if (gamepad_type.left_stick_above_dpad) {
                     return {
                         "dpad",
-                        Gamepad.Button.UP.get_id (), Gamepad.Button.DOWN.get_id (),
-                        Gamepad.Button.LEFT.get_id (), Gamepad.Button.RIGHT.get_id ()
+                        Gamepad.Button.UP.get_id (), Gamepad.Button.LEFT.get_id (),
+                        Gamepad.Button.DOWN.get_id (), Gamepad.Button.RIGHT.get_id ()
                     };
                 } else {
                     return get_stick_controls (LEFT);
@@ -518,36 +499,16 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         try_add_button (UP);
         try_add_button (LEFT);
-        try_add_button (RIGHT);
         try_add_button (DOWN);
+        try_add_button (RIGHT);
     }
 
     private void try_add_face_buttons () {
         heading.label = _("Face Buttons");
         heading.visible = true;
 
-        switch (gamepad_type.layout) {
-            case STANDARD:
-                try_add_button (NORTH);
-                try_add_button (WEST);
-                try_add_button (EAST);
-                try_add_button (SOUTH);
-                break;
-            case NINTENDO_64:
-                try_add_button (GamepadLayoutNintendo64.Button.B.get_button ());
-                try_add_button (GamepadLayoutNintendo64.Button.A.get_button ());
-                break;
-            case SEGA:
-                try_add_button (GamepadLayoutSega.Button.A.get_button ());
-                try_add_button (GamepadLayoutSega.Button.B.get_button ());
-                try_add_button (GamepadLayoutSega.Button.C.get_button ());
-                try_add_button (GamepadLayoutSega.Button.X.get_button ());
-                try_add_button (GamepadLayoutSega.Button.Y.get_button ());
-                try_add_button (GamepadLayoutSega.Button.Z.get_button ());
-                break;
-            default:
-                assert_not_reached ();
-        }
+        foreach (var button in gamepad_type.get_face_buttons ())
+            try_add_button (button);
     }
 
     private void try_add_c_buttons () {
@@ -556,10 +517,8 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         assert (gamepad_type.layout == NINTENDO_64);
 
-        try_add_button (GamepadLayoutNintendo64.Button.C_UP.get_button ());
-        try_add_button (GamepadLayoutNintendo64.Button.C_LEFT.get_button ());
-        try_add_button (GamepadLayoutNintendo64.Button.C_RIGHT.get_button ());
-        try_add_button (GamepadLayoutNintendo64.Button.C_DOWN.get_button ());
+        foreach (var button in GamepadLayoutNintendo64.get_c_buttons ())
+            try_add_button (button);
     }
 
     private void try_add_trigger (Gamepad.Trigger trigger) {
@@ -658,7 +617,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         }
 
         if (id_parts.length == InputDirection.N_DIRECTIONS) {
-            InputDirection[] dirs = { UP, LEFT, RIGHT, DOWN };
+            InputDirection[] dirs = { UP, LEFT, DOWN, RIGHT };
 
             foreach (var dir in dirs) {
                 var control_name = get_control_name (controller, id_parts[dir]);
@@ -978,11 +937,11 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         if (has_control (controller, dpad_binding))
             return true;
 
-        dpad_binding = bindings.get_binding_for_button (DOWN);
+        dpad_binding = bindings.get_binding_for_button (LEFT);
         if (has_control (controller, dpad_binding))
             return true;
 
-        dpad_binding = bindings.get_binding_for_button (LEFT);
+        dpad_binding = bindings.get_binding_for_button (DOWN);
         if (has_control (controller, dpad_binding))
             return true;
 
@@ -1082,7 +1041,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         }
 
         foreach (var button in Gamepad.Button.all ()) {
-            if (button == UP || button == DOWN || button == LEFT || button == RIGHT)
+            if (InputDirection.from_button (button) != null)
                 continue;
 
             if (button == HOME)

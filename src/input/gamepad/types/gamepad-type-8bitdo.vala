@@ -83,10 +83,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_button (WEST,  _("C"), "c");
             add_button (NORTH, _("D"), "d");
         } else if (xbox) {
-            add_button (EAST,  _("B"), "b");
             add_button (SOUTH, _("A"), "a");
-            add_button (NORTH, _("Y"), "y");
+            add_button (EAST,  _("B"), "b");
             add_button (WEST,  _("X"), "x");
+            add_button (NORTH, _("Y"), "y");
         } else {
             add_button (EAST,  _("A"), "a");
             add_button (SOUTH, _("B"), "b");

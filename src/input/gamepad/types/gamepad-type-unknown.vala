@@ -11,8 +11,8 @@ public class Highscore.GamepadTypeUnknown : GamepadType {
         set_dpad (_("D-Pad"));
 
         add_button (NORTH, _("Top"), "top");
-        add_button (SOUTH, _("Bottom"), "bottom");
         add_button (WEST,  _("Left"),  "left");
+        add_button (SOUTH, _("Bottom"), "bottom");
         add_button (EAST,  _("Right"),  "right");
 
         add_button (SELECT, _("Select"), "select");

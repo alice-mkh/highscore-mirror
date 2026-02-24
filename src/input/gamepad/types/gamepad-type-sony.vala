@@ -26,9 +26,9 @@ public class Highscore.GamepadTypeSony : GamepadType {
 
         set_dpad (_("Directional Pad"));
 
+        add_button (NORTH, "@PS_TRIANGLE@", "triangle");
         add_button (EAST,  "@PS_CIRCLE@",   "circle");
         add_button (SOUTH, "@PS_X@",        "cross");
-        add_button (NORTH, "@PS_TRIANGLE@", "triangle");
         add_button (WEST,  "@PS_SQUARE@",   "square");
 
         if (model == DUALSHOCK_4) {
