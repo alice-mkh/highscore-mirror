@@ -38,12 +38,12 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             "z", _("Z Button"), Hs.Nintendo64Button.Z,
             null
         );
-        ControlHelpers.add_buttons (
+        ControlHelpers.add_buttons_full (
             controller, set_pressed, "c-buttons",
-            "c-up",    _("Up"),    Hs.Nintendo64Button.C_UP,
-            "c-left",  _("Left"),  Hs.Nintendo64Button.C_LEFT,
-            "c-down",  _("Down"),  Hs.Nintendo64Button.C_DOWN,
-            "c-right", _("Right"), Hs.Nintendo64Button.C_RIGHT,
+            "c-up",    _("C (↑) Button"), _("Up"),    Hs.Nintendo64Button.C_UP,
+            "c-left",  _("C (←) Button"), _("Left"),  Hs.Nintendo64Button.C_LEFT,
+            "c-down",  _("C (↓) Button"), _("Down"),  Hs.Nintendo64Button.C_DOWN,
+            "c-right", _("C (→) Button"), _("Right"), Hs.Nintendo64Button.C_RIGHT,
             null
         );
         ControlHelpers.add_buttons (

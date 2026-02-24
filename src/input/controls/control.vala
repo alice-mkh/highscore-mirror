@@ -34,5 +34,6 @@ public abstract class Highscore.Control : Object {
 
     public abstract ControlType get_control_type ();
 
-    public abstract string get_name_for_qualifier (string qualifier);
+    public abstract string get_name_for_qualifier (string? qualifier);
+    public abstract string get_short_name_for_qualifier (string? qualifier);
 }

@@ -3,15 +3,21 @@
 public class Highscore.TriggerControl : Control {
     public signal void moved (Runner runner, uint player, double pressure);
 
-    public TriggerControl (string id, string name) {
-        Object (id: id, name: name);
+    public string? short_name { get; construct; }
+
+    public TriggerControl (string id, string name, string? short_name = null) {
+        Object (id: id, name: name, short_name: short_name);
     }
 
     public override ControlType get_control_type () {
         return TRIGGER;
     }
 
-    public override string get_name_for_qualifier (string qualifier) {
+    public override string get_name_for_qualifier (string? qualifier) {
         return name;
+    }
+
+    public override string get_short_name_for_qualifier (string? qualifier) {
+        return short_name ?? name;
     }
 }

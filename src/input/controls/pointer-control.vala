@@ -13,7 +13,11 @@ public class Highscore.PointerControl : Control {
         return POINTER;
     }
 
-    public override string get_name_for_qualifier (string qualifier) {
+    public override string get_name_for_qualifier (string? qualifier) {
+        return name;
+    }
+
+    public override string get_short_name_for_qualifier (string? qualifier) {
         return name;
     }
 }

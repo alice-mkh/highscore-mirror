@@ -11,11 +11,23 @@ public class Highscore.StickControl : Control {
         return STICK;
     }
 
-    public override string get_name_for_qualifier (string qualifier) {
-        var direction = InputDirection.from_string (qualifier);
-        if (direction == null)
-            return name;
+    public override string get_name_for_qualifier (string? qualifier) {
+        if (qualifier != null) {
+            var direction = InputDirection.from_string (qualifier);
+            if (direction == null)
+                return "%s (%s)".printf (name, direction.get_display_name ());
+        }
 
-        return direction.get_display_name ();
+        return name;
+    }
+
+    public override string get_short_name_for_qualifier (string? qualifier) {
+        if (qualifier != null) {
+            var direction = InputDirection.from_string (qualifier);
+            if (direction == null)
+                return direction.get_display_name ();
+        }
+
+        return name;
     }
 }

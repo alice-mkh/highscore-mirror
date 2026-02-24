@@ -393,7 +393,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         if (parts.length > 1)
             return control.get_name_for_qualifier (parts[1]);
 
-        return control.name;
+        return control.get_name_for_qualifier (null);
     }
 
     private void try_add_button (Gamepad.Button button, bool hide_when_missing = false) {

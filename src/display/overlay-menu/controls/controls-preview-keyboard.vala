@@ -210,11 +210,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         if (keys.length == 0)
             return;
 
-        string control_name;
-        if (qualifier == null)
-            control_name = control.name;
-        else
-            control_name = control.get_name_for_qualifier (qualifier);
+        var control_name = control.get_short_name_for_qualifier (qualifier);
 
         var box = new Gtk.Box (HORIZONTAL, 12);
         var keycaps_box = new Gtk.Box (HORIZONTAL, 6);

@@ -9,10 +9,11 @@ namespace Highscore.ControlHelpers {
         ButtonPressedFunc callback,
         string id,
         string name,
+        string? short_name,
         int button,
         string? section = null
     ) {
-        var control = new ButtonControl (id, name);
+        var control = new ButtonControl (id, name, short_name);
         control.activate.connect ((runner, player, pressed) => callback (runner, player, button, pressed));
         controller.add_control (section ?? id, control);
     }
@@ -33,7 +34,28 @@ namespace Highscore.ControlHelpers {
             string name = l.arg ();
             int button = l.arg ();
 
-            add_button (controller, callback, id, name, button, section);
+            add_button (controller, callback, id, name, null, button, section);
+        }
+    }
+
+    public void add_buttons_full (
+        PlatformController controller,
+        ButtonPressedFunc callback,
+        string section,
+        ...
+    ) {
+        var l = va_list ();
+
+        while (true) {
+            string? id = l.arg ();
+            if (id == null)
+                break;
+
+            string name = l.arg ();
+            string? short_name = l.arg ();
+            int button = l.arg ();
+
+            add_button (controller, callback, id, name, short_name, button, section);
         }
     }
 
@@ -98,7 +120,7 @@ namespace Highscore.ControlHelpers {
         );
         add_button (
             controller, button_callback,
-            button_id, button_name, button, stick_id
+            button_id, button_name, null, button, stick_id
         );
     }
 }
