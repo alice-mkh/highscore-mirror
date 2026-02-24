@@ -45,9 +45,7 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
             _("Control Pad (6-Button)"),
             "platform-mega-drive-6button-symbolic"
         );
-        controller.add_sections (
-            "dpad", "face-buttons", "face-buttons-xyz", "menu", null
-        );
+        controller.add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
             controller, set_pressed,
@@ -62,10 +60,6 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
             "a", _("Button A"), Hs.MegaDriveButton.A,
             "b", _("Button B"), Hs.MegaDriveButton.B,
             "c", _("Button C"), Hs.MegaDriveButton.C,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons-xyz",
             "x", _("Button X"), Hs.MegaDriveButton.X,
             "y", _("Button Y"), Hs.MegaDriveButton.Y,
             "z", _("Button Z"), Hs.MegaDriveButton.Z,

@@ -77,6 +77,10 @@ public class Highscore.PlatformController : Object {
         return section?.get_control (id);
     }
 
+    public ControlSection? get_section (string id) {
+        return id_to_section[id];
+    }
+
     public ControlSection[] list_sections () {
         return sections;
     }

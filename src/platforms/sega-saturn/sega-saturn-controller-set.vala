@@ -13,8 +13,7 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
             game, "sega-saturn", _("Control Pad")
         );
         controller.add_sections (
-            "dpad", "face-buttons", "face-buttons-xyz",
-            "shoulder-buttons", "menu", null
+            "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );
 
         ControlHelpers.add_dpad (
@@ -30,10 +29,6 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
             "a", _("Button A"), Hs.SegaSaturnButton.A,
             "b", _("Button B"), Hs.SegaSaturnButton.B,
             "c", _("Button C"), Hs.SegaSaturnButton.C,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons-xyz",
             "x", _("Button X"), Hs.SegaSaturnButton.X,
             "y", _("Button Y"), Hs.SegaSaturnButton.Y,
             "z", _("Button Z"), Hs.SegaSaturnButton.Z,
@@ -61,8 +56,7 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
         );
 
         controller.add_sections (
-            "stick", "dpad", "face-buttons", "face-buttons-xyz",
-            "triggers", "menu", null
+            "stick", "dpad", "face-buttons", "triggers", "menu", null
         );
 
         ControlHelpers.add_stick (
@@ -82,10 +76,6 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
             "a", _("Button A"), Hs.SegaSaturnButton.A,
             "b", _("Button B"), Hs.SegaSaturnButton.B,
             "c", _("Button C"), Hs.SegaSaturnButton.C,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons-xyz",
             "x", _("Button X"), Hs.SegaSaturnButton.X,
             "y", _("Button Y"), Hs.SegaSaturnButton.Y,
             "z", _("Button Z"), Hs.SegaSaturnButton.Z,

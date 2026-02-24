@@ -13,9 +13,11 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             game, "nintendo-64", _("Nintendo 64 Controller")
         );
         controller.add_sections (
-            "stick", "dpad", "face-buttons", "c-buttons",
+            "stick", "dpad", "c-buttons", "buttons",
             "shoulder-buttons", "menu", null
         );
+
+        controller.get_section ("c-buttons").title = _("C Buttons");
 
         ControlHelpers.add_stick (
             controller, control_stick_moved,
@@ -30,24 +32,24 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             Hs.Nintendo64Button.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            controller, set_pressed, "buttons",
             "a", _("A Button"), Hs.Nintendo64Button.A,
             "b", _("B Button"), Hs.Nintendo64Button.B,
+            "z", _("Z Button"), Hs.Nintendo64Button.Z,
             null
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "c-buttons",
-            "c-up",    _("C (↑) Button"), Hs.Nintendo64Button.C_UP,
-            "c-left",  _("C (←) Button"), Hs.Nintendo64Button.C_LEFT,
-            "c-right", _("C (→) Button"), Hs.Nintendo64Button.C_RIGHT,
-            "c-down",  _("C (↓) Button"), Hs.Nintendo64Button.C_DOWN,
+            "c-up",    _("Up"),    Hs.Nintendo64Button.C_UP,
+            "c-left",  _("Left"),  Hs.Nintendo64Button.C_LEFT,
+            "c-right", _("Right"), Hs.Nintendo64Button.C_RIGHT,
+            "c-down",  _("Down"),  Hs.Nintendo64Button.C_DOWN,
             null
         );
         ControlHelpers.add_buttons (
             controller, set_pressed, "shoulder-buttons",
             "l", _("L Button"), Hs.Nintendo64Button.L,
             "r", _("R Button"), Hs.Nintendo64Button.R,
-            "z", _("Z Button"), Hs.Nintendo64Button.Z,
             null
         );
         ControlHelpers.add_buttons (

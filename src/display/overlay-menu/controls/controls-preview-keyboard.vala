@@ -139,6 +139,14 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
             box.add_css_class ("section");
             box.add_css_class (section.id);
 
+            var title_label = new Gtk.Label (section.title) {
+                xalign = 0,
+            };
+
+            title_label.add_css_class ("title");
+
+            box.append (title_label);
+
             sections[section.id] = box;
             size_groups[section.id] = new Gtk.SizeGroup (HORIZONTAL);
 

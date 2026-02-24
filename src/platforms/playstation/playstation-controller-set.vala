@@ -60,8 +60,8 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             "platform-playstation-dualshock-symbolic"
         );
         controller.add_sections (
-            "left-stick", "face-buttons", "dpad", "right-stick",
-            "shoulder-buttons", "menu", null
+            "left-stick", "right-stick", "dpad",
+            "face-buttons", "shoulder-buttons", "menu", null
         );
 
         ControlHelpers.add_dpad (

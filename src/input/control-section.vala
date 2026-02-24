@@ -3,6 +3,7 @@
 public class Highscore.ControlSection : Object {
     public unowned PlatformController controller { get; construct; }
     public string id { get; construct; }
+    public string? title { get; set; }
 
     private Control[] controls;
     private HashTable<string, Control> id_to_control;
@@ -28,5 +29,11 @@ public class Highscore.ControlSection : Object {
         controls += control;
         id_to_control[control.id] = control;
         control.section = this;
+
+        if (title == null) {
+            var type = control.get_control_type ();
+            if (type == DPAD || type == STICK || type == ROTARY)
+                title = control.name;
+        }
     }
 }

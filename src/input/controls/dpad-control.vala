@@ -16,8 +16,6 @@ public class Highscore.DpadControl : Control {
         if (direction == null)
             return name;
 
-        var dir_name = direction.get_short_display_name ();
-
-        return "%s (%s)".printf (name, dir_name);
+        return direction.get_display_name ();
     }
 }
