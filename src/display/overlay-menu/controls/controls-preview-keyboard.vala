@@ -186,8 +186,8 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
             case STICK:
                 add_control_with_qualifier (control, "up",    bindings);
                 add_control_with_qualifier (control, "left",  bindings);
-                add_control_with_qualifier (control, "right", bindings);
                 add_control_with_qualifier (control, "down",  bindings);
+                add_control_with_qualifier (control, "right", bindings);
                 break;
             case POINTER:
                 add_pointer_control (control);
