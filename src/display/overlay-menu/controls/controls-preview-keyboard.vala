@@ -143,7 +143,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
                 xalign = 0,
             };
 
-            title_label.add_css_class ("title");
+            title_label.add_css_class ("title-4");
 
             box.append (title_label);
 
