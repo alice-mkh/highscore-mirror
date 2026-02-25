@@ -77,15 +77,13 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         if (gamepad_type == null)
             return;
 
-        var file = File.new_build_filename (
+        diagram.clear ();
+        diagram.file = File.new_build_filename (
             Config.DATA_DIR,
             "gamepads",
             @"$(gamepad_type.id).svg",
             null
         );
-
-        diagram.clear ();
-        diagram.uri = file.get_uri ();
 
         add_controls ();
         update_active ();

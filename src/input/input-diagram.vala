@@ -246,10 +246,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     public string? active_element { get; set; }
 
-    public string? uri { get; set; }
+    public File? file { get; set; }
 
     construct {
-        notify["uri"].connect (reload_image);
+        notify["file"].connect (reload_image);
 
         id_to_element = new HashTable<string, ElementInfo> (str_hash, str_equal);
         elements = {};
@@ -436,18 +436,17 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     private void reload_image () {
-        if (uri == null)
+        if (file == null) {
+            handle = null;
+            queue_resize ();
             return;
-
-        var file = File.new_for_uri (uri);
+        }
 
         try {
-            var bytes = file.load_bytes (null, null);
-            var data = bytes.get_data ();
-
-            handle = new Rsvg.Handle.from_data (data);
+            handle = new Rsvg.Handle.from_gfile_sync (file, FLAGS_NONE);
         } catch (Error e) {
             warning ("Failed to set up input diagram: %s", e.message);
+            handle = null;
         }
 
         queue_resize ();
