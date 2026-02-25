@@ -183,23 +183,6 @@
     <file>display/finalize.glsl</file>
     <file>display/prepare.glsl</file>
 
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-64.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-m30.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-neogeo.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-micro.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-pro-2.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-sn30-pro.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/8bitdo-sn30-pro-xbox.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/dualsense.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/dualshock4.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/stadia.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/steam-deck.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/switch-pro.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/unknown.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-360.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-one.svg</file>
-    <file preprocess="xml-stripblanks">input/gamepad/types/layouts/xbox-series-sx.svg</file>
-
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-hint-bar.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-preferences-view.ui</file>
     <file preprocess="xml-stripblanks">input/gamepad/gamepad-type-page.ui</file>

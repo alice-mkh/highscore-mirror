@@ -76,11 +76,15 @@ configure_file(
   install_dir: datadir / 'dbus-1' / 'services'
 )
 
+install_subdir('controls',
+  install_dir: datadir / 'highscore'
+)
+
 install_subdir('filters',
   install_dir: datadir / 'highscore'
 )
 
-install_subdir('controls',
+install_subdir('gamepads',
   install_dir: datadir / 'highscore'
 )
 
