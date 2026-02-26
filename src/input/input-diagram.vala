@@ -264,7 +264,6 @@ public class Highscore.InputDiagram : Gtk.Widget {
         gesture.released.connect (click_released_cb);
         add_controller (gesture);
 
-        notify["show-hidden"].connect (queue_resize);
         notify["height-for-width"].connect (queue_resize);
         notify["natural-size"].connect (queue_resize);
         notify["can-shrink"].connect (queue_resize);

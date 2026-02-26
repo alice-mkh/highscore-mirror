@@ -6,8 +6,6 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     public signal void trigger_clicked (Gamepad.Trigger trigger, int x, int y);
     public signal void stick_clicked (Gamepad.Stick stick, int x, int y);
 
-    public bool show_hidden { get; set; }
-
     public bool height_for_width { get; set; }
     public bool can_shrink { get; set; }
     public int natural_size { get; set; default = -1; }
@@ -131,10 +129,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     }
 
     private void set_active (string id, bool active) {
-        bool dimmed = id in dimmed_controls;
-
-        diagram.set_element_hidden (id, !show_hidden && !active);
-        diagram.set_element_dimmed (id, dimmed || (show_hidden && !active));
+        diagram.set_element_dimmed (id, !active || id in dimmed_controls);
     }
 
     private void update_active () {
