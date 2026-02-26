@@ -90,6 +90,8 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     }
 
     private void add_controls () {
+        diagram.add_decoration ("background");
+
         diagram.add_decoration ("dpad-base");
         diagram.add_decoration ("dpad-decoration");
         diagram.add_dpad ("dpad", gamepad_type.dpad_is_thumbstick);
@@ -123,6 +125,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
                 continue;
 
             diagram.add_decoration (@"$id-base");
+            diagram.add_decoration (@"$id-decoration");
             diagram.add_stick (id);
         }
     }
@@ -170,6 +173,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
             set_active (id, has_stick);
             set_active (@"$id-base", has_stick);
+            set_active (@"$id-decoration", has_stick);
         }
     }
 
