@@ -80,7 +80,8 @@ public class Highscore.InputDiagram : Gtk.Widget {
             float y_tilt = (float) (down_value - up_value);
 
             if (is_thumbstick) {
-                var base_id = @"$id-base";
+                var base_rect = diagram.get_element_bounds (@"$id-base");
+                var rect = diagram.get_element_bounds (id);
 
                 float distance = float.max (x_tilt.abs (), y_tilt.abs ());
                 float angle = Math.atan2f (y_tilt, x_tilt);
@@ -88,20 +89,8 @@ public class Highscore.InputDiagram : Gtk.Widget {
                 float x = Math.cosf (angle) * distance;
                 float y = Math.sinf (angle) * distance;
 
-                try {
-                    Rsvg.Rectangle base_rect, rect;
-                    diagram.handle.get_geometry_for_layer (
-                        @"#$base_id", diagram.viewport, out base_rect, null
-                    );
-                    diagram.handle.get_geometry_for_layer (
-                        @"#$id", diagram.viewport, out rect, null
-                    );
-
-                    x *= (float) ((base_rect.width - rect.width) / 2 * diagram.global_scale);
-                    y *= (float) ((base_rect.height - rect.height) / 2 * diagram.global_scale);
-                } catch (Error e) {
-                    return null;
-                }
+                x *= (float) (base_rect.width - rect.width) / 2.0f;
+                y *= (float) (base_rect.height - rect.height) / 2.0f;
 
                 transform = transform.translate ({ x, y });
             } else {
@@ -203,25 +192,11 @@ public class Highscore.InputDiagram : Gtk.Widget {
         }
 
         public override Gsk.Transform? get_transform (InputDiagram diagram) {
-            float x = (float) this.x;
-            float y = (float) this.y;
+            var base_rect = diagram.get_element_bounds (@"$id-base");
+            var rect = diagram.get_element_bounds (id);
 
-            try {
-                var base_id = @"$id-base";
-
-                Rsvg.Rectangle base_rect, rect;
-                diagram.handle.get_geometry_for_layer (
-                    @"#$base_id", diagram.viewport, out base_rect, null
-                );
-                diagram.handle.get_geometry_for_layer (
-                    @"#$id", diagram.viewport, out rect, null
-                );
-
-                x *= (float) ((base_rect.width - rect.width) / 2 * diagram.global_scale);
-                y *= (float) ((base_rect.height - rect.height) / 2 * diagram.global_scale);
-            } catch (Error e) {
-                return null;
-            }
+            float x = (float) (this.x * (base_rect.width - rect.width) / 2);
+            float y = (float) (this.y * (base_rect.height - rect.height) / 2);
 
             float scale = (float) Adw.lerp (
                 1, PRESSED_BUTTON_SCALE, animation.value
@@ -397,6 +372,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
         foreach (var info in elements) {
             if (info.hidden)
+                continue;
+
+            if (!handle.has_sub (@"#$(info.id)"))
                 continue;
 
             Gdk.RGBA rgba;
