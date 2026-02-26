@@ -329,10 +329,8 @@ public class Highscore.InputDiagram : Gtk.Widget {
         viewport.width *= global_scale;
         viewport.height *= global_scale;
 
-        double scale = get_native ().get_surface ().scale;
-
-        viewport.x = Math.round ((width - viewport.width) / 2 * scale) / scale;
-        viewport.y = Math.round ((height - viewport.height) / 2 * scale) / scale;
+        viewport.x = (width - viewport.width) / 2;
+        viewport.y = (height - viewport.height) / 2;
     }
 
     protected override void realize () {
@@ -478,7 +476,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         var snapshot2 = new Gtk.Snapshot ();
 
         Graphene.Rect rect = {
-            { 0, 0 }, { (float) ink_rect.width, (float) ink_rect.height }
+            { -1, -1 }, { (float) ink_rect.width + 2, (float) ink_rect.height + 2 }
         };
         var cr = snapshot2.append_cairo (rect);
 
