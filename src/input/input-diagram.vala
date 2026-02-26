@@ -284,57 +284,6 @@ public class Highscore.InputDiagram : Gtk.Widget {
         return WIDTH_FOR_HEIGHT;
     }
 
-    private inline void union (ref Rsvg.Rectangle? rect1, Rsvg.Rectangle? rect2) {
-        if (rect2 == null)
-            return;
-
-        if (rect1 == null) {
-            rect1 = rect2;
-            return;
-        }
-
-        double right1 = rect1.x + rect1.width;
-        double right2 = rect2.x + rect2.width;
-        double bottom1 = rect1.y + rect1.height;
-        double bottom2 = rect2.y + rect2.height;
-
-        rect1.x = double.min (rect1.x, rect2.x);
-        rect1.y = double.min (rect1.y, rect2.y);
-        rect1.width = double.max (right1, right2) - rect1.x;
-        rect1.height = double.max (bottom1, bottom2) - rect1.y;
-    }
-
-    private Rsvg.Rectangle? get_element_logical_bounds (string element, Rsvg.Rectangle viewport) {
-        Rsvg.Rectangle? rect = null;
-        var id = @"#$element";
-
-        try {
-            handle.get_geometry_for_layer (id, viewport, out rect, null);
-        } catch (Error e) {
-            return null;
-        }
-
-        return rect;
-    }
-
-    private Rsvg.Rectangle? get_real_bounds (Rsvg.Rectangle viewport) {
-        Rsvg.Rectangle? ret = null;
-
-        foreach (var info in elements) {
-            if (info.hidden)
-                continue;
-
-            union (ref ret, get_element_logical_bounds (info.id, viewport));
-        }
-
-        if (ret != null) {
-            ret.x = viewport.x;
-            ret.width = viewport.width;
-        }
-
-        return ret;
-    }
-
     protected override void measure (
         Gtk.Orientation orientation,
         int for_size,
@@ -360,14 +309,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         else
             main_orientation = HORIZONTAL;
 
-        Rsvg.Rectangle viewport = { 0, 0, image_width, image_height };
-
-        var bounds = get_real_bounds (viewport);
-        if (bounds == null) {
-            minimum = natural = 0;
-            minimum_baseline = natural_baseline = -1;
-            return;
-        }
+        Rsvg.Rectangle bounds = { 0, 0, image_width, image_height };
 
         if (orientation == main_orientation && for_size >= 0) {
             if (height_for_width) {
@@ -402,11 +344,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
         handle.get_intrinsic_size_in_pixels (out image_width, out image_height);
 
-        var bounds = get_real_bounds ({ 0, 0, image_width, image_height });
-        if (bounds == null)
-            return;
-
-        viewport = bounds;
+        viewport = { 0, 0, image_width, image_height };
 
         global_scale = double.min (
             (double) height / viewport.height,
