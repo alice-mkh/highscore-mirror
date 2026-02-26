@@ -14,7 +14,7 @@ public class Highscore.StickControl : Control {
     public override string get_name_for_qualifier (string? qualifier) {
         if (qualifier != null) {
             var direction = InputDirection.from_string (qualifier);
-            if (direction == null)
+            if (direction != null)
                 return "%s (%s)".printf (name, direction.get_display_name ());
         }
 
@@ -24,7 +24,7 @@ public class Highscore.StickControl : Control {
     public override string get_short_name_for_qualifier (string? qualifier) {
         if (qualifier != null) {
             var direction = InputDirection.from_string (qualifier);
-            if (direction == null)
+            if (direction != null)
                 return direction.get_display_name ();
         }
 

@@ -24,7 +24,7 @@ public class Highscore.RotaryControl : Control {
     public override string get_short_name_for_qualifier (string? qualifier) {
         if (qualifier != null) {
             var direction = RotaryDirection.from_string (qualifier);
-            if (direction == null)
+            if (direction != null)
                 return direction.get_display_name ();
         }
 
