@@ -408,12 +408,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
             return null;
         }
 
-        double scale = get_native ().get_surface ().scale;
-
-        ink_rect.x = Math.floor (((ink_rect.x - viewport.x) * global_scale + viewport.x) * scale) / scale;
-        ink_rect.y = Math.floor (((ink_rect.y - viewport.y) * global_scale + viewport.y) * scale) / scale;
-        ink_rect.width = Math.ceil (ink_rect.width * global_scale * scale) / scale;
-        ink_rect.height = Math.ceil (ink_rect.height * global_scale * scale) / scale;
+        ink_rect.x = (ink_rect.x - viewport.x) * global_scale + viewport.x;
+        ink_rect.y = (ink_rect.y - viewport.y) * global_scale + viewport.y;
+        ink_rect.width *= global_scale;
+        ink_rect.height *= global_scale;
 
         return ink_rect;
     }
