@@ -9,7 +9,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     public bool height_for_width { get; set; }
     public bool can_shrink { get; set; }
     public int natural_size { get; set; default = -1; }
-    public bool show_hover { get; set; }
+    public bool interactive { get; set; }
 
     public string? active_control { get; set; }
 
@@ -55,7 +55,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         bind_property ("height-for-width", diagram, "height-for-width", SYNC_CREATE);
         bind_property ("natural-size", diagram, "natural-size", SYNC_CREATE);
         bind_property ("can-shrink", diagram, "can-shrink", SYNC_CREATE);
-        bind_property ("show-hover", diagram, "show-hover", SYNC_CREATE);
+        bind_property ("interactive", diagram, "interactive", SYNC_CREATE);
         bind_property ("active-control", diagram, "active-element", SYNC_CREATE);
 
         diagram.element_clicked.connect (element_clicked_cb);
@@ -92,7 +92,9 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
         diagram.add_decoration ("dpad-base");
         diagram.add_decoration ("dpad-decoration");
-        diagram.add_dpad ("dpad", gamepad_type.dpad_is_thumbstick);
+        diagram.add_dpad (
+            "dpad", gamepad_type.get_dpad_name (), gamepad_type.dpad_is_thumbstick
+        );
 
         foreach (var button in Gamepad.Button.all ()) {
             // Skip dpad buttons
@@ -100,35 +102,44 @@ public class Highscore.GamepadDiagram : Adw.Bin {
                 continue;
 
             var id = gamepad_type.get_button_id (button);
-            if (id == null)
+            var name = gamepad_type.get_button_name (button);
+
+            if (id == null || name == null)
                 continue;
 
-            diagram.add_button (id);
+            diagram.add_button (id, _("%s Button").printf (name));
         }
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
             var id = gamepad_type.get_trigger_id (trigger);
-            if (id == null)
+            var name = gamepad_type.get_trigger_name (trigger);
+
+            if (id == null || name == null)
                 continue;
 
             if (gamepad_type.has_digital_triggers)
-                diagram.add_button (id);
+                diagram.add_button (id, _("%s Button").printf (name));
             else
-                diagram.add_trigger (id);
+                diagram.add_trigger (id, _("%s Trigger").printf (name));
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {
             var id = gamepad_type.get_stick_id (stick);
-            if (id == null)
+            var name = gamepad_type.get_stick_name (stick);
+
+            if (id == null || name == null)
                 continue;
 
             diagram.add_decoration (@"$id-base");
             diagram.add_decoration (@"$id-decoration");
-            diagram.add_stick (id);
+            diagram.add_stick (id, name);
         }
     }
 
     private void set_active (string id, bool active) {
+        if (!diagram.has_element (id))
+            return;
+
         diagram.set_element_dimmed (id, !active || id in dimmed_controls);
     }
 
@@ -145,6 +156,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
                 continue;
 
             var id = gamepad_type.get_button_id (button);
+
             if (id == null)
                 continue;
 
@@ -180,7 +192,8 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         var dir = InputDirection.from_button (button);
 
         if (dir != null) {
-            diagram.set_dpad_pressed ("dpad", dir, pressed);
+            if (diagram.has_element ("dpad"))
+                diagram.set_dpad_pressed ("dpad", dir, pressed);
             return;
         }
 
@@ -190,7 +203,8 @@ public class Highscore.GamepadDiagram : Adw.Bin {
             if (btn == button) {
                 var id = gamepad_type.get_stick_id (stick);
 
-                diagram.set_stick_pressed (id, pressed);
+                if (diagram.has_element (id))
+                    diagram.set_stick_pressed (id, pressed);
 
                 return;
             }
@@ -198,11 +212,17 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
         var id = gamepad_type.get_button_id (button);
 
+        if (!diagram.has_element (id))
+            return;
+
         diagram.set_button_pressed (id, pressed);
     }
 
     private void trigger_moved (Gamepad.Trigger trigger, double value) {
         var id = gamepad_type.get_trigger_id (trigger);
+
+        if (!diagram.has_element (id))
+            return;
 
         if (gamepad_type.has_digital_triggers)
             diagram.set_button_pressed (id, value > 0.5);
@@ -212,6 +232,9 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
     private void stick_moved (Gamepad.Stick stick, double x, double y) {
         var id = gamepad_type.get_stick_id (stick);
+
+        if (!diagram.has_element (id))
+            return;
 
         diagram.set_stick_position (id, x, y);
     }

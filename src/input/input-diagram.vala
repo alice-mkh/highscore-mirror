@@ -22,6 +22,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     private abstract class ElementInfo {
         public string id;
+        public string name;
         public ElementType type;
         public bool hidden;
         public bool dimmed;
@@ -34,6 +35,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private class DecorationInfo : ElementInfo {
         public DecorationInfo (string id) {
             this.id = id;
+            name = "";
             type = DECORATION;
         }
 
@@ -46,8 +48,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
         public Adw.TimedAnimation animations[InputDirection.N_DIRECTIONS];
         public bool is_thumbstick;
 
-        public DpadInfo (string id, InputDiagram diagram, bool is_thumbstick) {
+        public DpadInfo (string id, string name, InputDiagram diagram, bool is_thumbstick) {
             this.id = id;
+            this.name = name;
             this.is_thumbstick = is_thumbstick;
             type = DPAD;
 
@@ -110,8 +113,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private class ButtonInfo : ElementInfo {
         public Adw.TimedAnimation animation;
 
-        public ButtonInfo (string id, InputDiagram diagram) {
+        public ButtonInfo (string id, string name, InputDiagram diagram) {
             this.id = id;
+            this.name = name;
             type = BUTTON;
 
             var target = new Adw.CallbackAnimationTarget (diagram.queue_draw);
@@ -142,8 +146,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private class TriggerInfo : ElementInfo {
         public double pressure;
 
-        public TriggerInfo (string id) {
+        public TriggerInfo (string id, string name) {
             this.id = id;
+            this.name = name;
             type = TRIGGER;
         }
 
@@ -172,8 +177,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
         public double y;
         public Adw.TimedAnimation animation;
 
-        public StickInfo (string id, InputDiagram diagram) {
+        public StickInfo (string id, string name, InputDiagram diagram) {
             this.id = id;
+            this.name = name;
             type = STICK;
 
             var target = new Adw.CallbackAnimationTarget (diagram.queue_draw);
@@ -217,7 +223,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     public bool height_for_width { get; set; }
     public bool can_shrink { get; set; }
     public int natural_size { get; set; default = -1; }
-    public bool show_hover { get; set; }
+    public bool interactive { get; set; }
 
     public string? active_element { get; set; }
 
@@ -242,8 +248,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
         notify["height-for-width"].connect (queue_resize);
         notify["natural-size"].connect (queue_resize);
         notify["can-shrink"].connect (queue_resize);
-        notify["show-hover"].connect (queue_draw);
+        notify["interactive"].connect (queue_draw);
         notify["active-element"].connect (queue_draw);
+
+        bind_property ("interactive", this, "has-tooltip", SYNC_CREATE);
 
         reload_image ();
     }
@@ -379,7 +387,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             bool is_active = info.id == active_element;
 
-            if ((show_hover && info == hovered_element) || is_active) {
+            if ((interactive && info == hovered_element) || is_active) {
                 var manager = Adw.StyleManager.get_default ();
                 var accent = manager.accent_color;
 
@@ -494,9 +502,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         snapshot.restore ();
     }
 
-    private void click_released_cb (int n_press, double x, double y) {
-        int center_x, center_y;
-
+    private ElementInfo? find_element (double x, double y, out int center_x = null, out int center_y = null) {
         foreach (var info in elements) {
             if (info.hidden || info.type == DECORATION)
                 continue;
@@ -508,34 +514,28 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             if (is_within (effective_info.id, x, y)) {
                 get_center (effective_info.id, out center_x, out center_y);
-
-                element_clicked (info.id, center_x, center_y);
-                return;
+                return info;
             }
         }
+
+        center_x = center_y = -1;
+
+        return null;
+    }
+
+    private void click_released_cb (int n_press, double x, double y) {
+        int center_x, center_y;
+        var info = find_element (x, y, out center_x, out center_y);
+
+        if (info != null)
+            element_clicked (info.id, center_x, center_y);
     }
 
     private void motion_cb (double x, double y) {
-        foreach (var info in elements) {
-            if (info.hidden || info.type == DECORATION)
-                continue;
+        var info = find_element (x, y);
 
-            var effective_info = info;
-
-            if (info.type == STICK)
-                effective_info = id_to_element[@"$(info.id)-base"];
-
-            if (is_within (effective_info.id, x, y)) {
-                if (hovered_element != info) {
-                    hovered_element = info;
-                    queue_draw ();
-                }
-                return;
-            }
-        }
-
-        if (hovered_element != null) {
-            hovered_element = null;
+        if (info != hovered_element) {
+            hovered_element = info;
             queue_draw ();
         }
     }
@@ -571,20 +571,24 @@ public class Highscore.InputDiagram : Gtk.Widget {
         add_element (new DecorationInfo (id));
     }
 
-    public void add_dpad (string id, bool is_thumbstick) {
-        add_element (new DpadInfo (id, this, is_thumbstick));
+    public void add_dpad (string id, string name, bool is_thumbstick) {
+        add_element (new DpadInfo (id, name, this, is_thumbstick));
     }
 
-    public void add_button (string id) {
-        add_element (new ButtonInfo (id, this));
+    public void add_button (string id, string name) {
+        add_element (new ButtonInfo (id, name, this));
     }
 
-    public void add_trigger (string id) {
-        add_element (new TriggerInfo (id));
+    public void add_trigger (string id, string name) {
+        add_element (new TriggerInfo (id, name));
     }
 
-    public void add_stick (string id) {
-        add_element (new StickInfo (id, this));
+    public void add_stick (string id, string name) {
+        add_element (new StickInfo (id, name, this));
+    }
+
+    public bool has_element (string id) {
+        return id in id_to_element;
     }
 
     public void clear () {
@@ -596,7 +600,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         queue_resize ();
     }
 
-    public void set_element_hidden (string id, bool hidden) requires (id in id_to_element) {
+    public void set_element_hidden (string id, bool hidden) requires (has_element (id)) {
         var info = id_to_element[id];
 
         info.hidden = hidden;
@@ -604,7 +608,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         queue_draw ();
     }
 
-    public void set_element_dimmed (string id, bool dimmed) requires (id in id_to_element) {
+    public void set_element_dimmed (string id, bool dimmed) requires (has_element (id)) {
         var info = id_to_element[id];
 
         info.dimmed = dimmed;
@@ -612,7 +616,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         queue_draw ();
     }
 
-    public void set_dpad_pressed (string id, InputDirection dir, bool pressed) requires (id in id_to_element) {
+    public void set_dpad_pressed (string id, InputDirection dir, bool pressed) requires (has_element (id)) {
         var info = id_to_element[id];
 
         assert (info.type == DPAD);
@@ -622,7 +626,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         set_animation (dpad.animations[dir], pressed);
     }
 
-    public void set_button_pressed (string id, bool pressed) requires (id in id_to_element) {
+    public void set_button_pressed (string id, bool pressed) requires (has_element (id)) {
         var info = id_to_element[id];
 
         assert (info.type == BUTTON);
@@ -632,7 +636,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         set_animation (button.animation, pressed);
     }
 
-    public void set_trigger_pressure (string id, double pressure) requires (id in id_to_element) {
+    public void set_trigger_pressure (string id, double pressure) requires (has_element (id)) {
         var info = id_to_element[id];
 
         assert (info.type == TRIGGER);
@@ -644,7 +648,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         queue_draw ();
     }
 
-    public void set_stick_position (string id, double x, double y) requires (id in id_to_element) {
+    public void set_stick_position (string id, double x, double y) requires (has_element (id)) {
         var info = id_to_element[id];
 
         assert (info.type == STICK);
@@ -657,7 +661,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         queue_draw ();
     }
 
-    public void set_stick_pressed (string id, bool pressed) requires (id in id_to_element) {
+    public void set_stick_pressed (string id, bool pressed) requires (has_element (id)) {
         var info = id_to_element[id];
 
         assert (info.type == STICK);
@@ -672,5 +676,15 @@ public class Highscore.InputDiagram : Gtk.Widget {
             info.reset ();
 
         queue_draw ();
+    }
+
+    protected override bool query_tooltip (int x, int y, bool keyboard_tooltip, Gtk.Tooltip tooltip) {
+        var element = find_element (x, y);
+        if (element == null)
+            return false;
+
+        tooltip.set_custom (new IconLabel (element.name));
+
+        return true;
     }
 }

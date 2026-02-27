@@ -152,7 +152,7 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
         notify_property ("modified");
 
         diagram.sensitive = (gamepad != null && gamepad.device != null);
-        diagram.show_hover = (editor != null);
+        diagram.interactive = (editor != null);
         hint_label.visible = (editor != null);
         connect_label.visible = (editor == null);
     }
