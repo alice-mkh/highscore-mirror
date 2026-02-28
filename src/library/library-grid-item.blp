@@ -1,34 +1,42 @@
 using Gtk 4.0;
+using Adw 1;
 
-template $HighscoreLibraryGridItem: $HighscoreContextMenuBin {
-  menu-model: context_menu;
-  setup-menu => $setup_menu_cb();
+template $HighscoreLibraryGridItem: Adw.Bin {
+  child: PopoverBin {
+    handle-input: true;
+    popover: PopoverMenu menu {
+      menu-model: context_menu;
+      notify::visible => $setup_menu_cb();
+      halign: start;
+      has-arrow: false;
+    };
 
-  child: Box {
-    orientation: vertical;
-    spacing: 6;
+    child: Box {
+      orientation: vertical;
+      spacing: 6;
 
-    Overlay {
-      child: $HighscoreGameCover cover {
-        game: bind template.game;
-      };
+      Overlay {
+        child: $HighscoreGameCover cover {
+          game: bind template.game;
+        };
 
-      [overlay]
-      $HighscoreStarredIndicator {
-        revealed: bind template.game as <$HighscoreGame>.starred;
-        halign: end;
-        valign: start;
-        high-visibility: bind cover.is-empty inverted;
+        [overlay]
+        $HighscoreStarredIndicator {
+          revealed: bind template.game as <$HighscoreGame>.starred;
+          halign: end;
+          valign: start;
+          high-visibility: bind cover.is-empty inverted;
+        }
       }
-    }
 
-    Inscription {
-      xalign: 0.5;
-      yalign: 0;
-      text-overflow: ellipsize_end;
-      min-lines: 2;
-      text: bind template.game as <$HighscoreGame>.title;
-    }
+      Inscription {
+        xalign: 0.5;
+        yalign: 0;
+        text-overflow: ellipsize_end;
+        min-lines: 2;
+        text: bind template.game as <$HighscoreGame>.title;
+      }
+    };
   };
 
   GestureClick {
