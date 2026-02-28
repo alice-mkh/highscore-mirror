@@ -433,6 +433,7 @@ highscore_sources = [
   'welcome/welcome-page.vala',
   'welcome/welcome-start-page.vala',
 
+  'widgets/context-menu-bin.vala',
   'widgets/drop-overlay.vala',
   'widgets/fade-in-spinner.vala',
   'widgets/icon-label.vala',
@@ -607,5 +608,4 @@ executable('highscore', highscore_sources,
   vala_args: highscore_vala_args,
   install: true,
 )
-
 
