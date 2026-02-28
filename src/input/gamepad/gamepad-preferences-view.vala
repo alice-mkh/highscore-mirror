@@ -90,32 +90,32 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
             update_editor ();
         });
 
-        diagram.button_clicked.connect ((button, x, y) => {
+        diagram.button_clicked.connect ((button, bounds) => {
             if (editor == null)
                 return;
 
-            show_popover (new GamepadMapButtonPopover (editor, gamepad_type, button), x, y);
+            show_popover (new GamepadMapButtonPopover (editor, gamepad_type, button), bounds);
         });
 
-        diagram.dpad_clicked.connect ((x, y) => {
+        diagram.dpad_clicked.connect (bounds => {
             if (editor == null)
                 return;
 
-            show_popover (new GamepadMapDpadPopover (editor, gamepad_type), x, y);
+            show_popover (new GamepadMapDpadPopover (editor, gamepad_type), bounds);
         });
 
-        diagram.trigger_clicked.connect ((trigger, x, y) => {
+        diagram.trigger_clicked.connect ((trigger, bounds) => {
             if (editor == null)
                 return;
 
-            show_popover (new GamepadMapTriggerPopover (editor, gamepad_type, trigger), x, y);
+            show_popover (new GamepadMapTriggerPopover (editor, gamepad_type, trigger), bounds);
         });
 
-        diagram.stick_clicked.connect ((stick, x, y) => {
+        diagram.stick_clicked.connect ((stick, bounds) => {
             if (editor == null)
                 return;
 
-            show_popover (new GamepadMapStickPopover (editor, gamepad_type, stick), x, y);
+            show_popover (new GamepadMapStickPopover (editor, gamepad_type, stick), bounds);
         });
     }
 
@@ -157,18 +157,29 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
         connect_label.visible = (editor == null);
     }
 
-    private void show_popover (GamepadMapPopover popover, double x, double y) {
+    private void show_popover (GamepadMapPopover popover, Graphene.Rect bounds) {
         popover.closed.connect (() => {
             popover.disconnect_gamepad ();
             popover.unparent ();
             diagram.active_control = null;
         });
 
-        Graphene.Point point = {};
-        assert (diagram.compute_point (this, { (float) x,  (float) y }, out point));
+        Graphene.Point start = bounds.origin;
+        Graphene.Point end = {
+            bounds.origin.x + bounds.size.width,
+            bounds.origin.y + bounds.size.height
+        };
+
+        assert (diagram.compute_point (this, start, out start));
+        assert (diagram.compute_point (this, end, out end));
 
         popover.set_parent (this);
-        popover.set_pointing_to ({ (int) point.x, (int) point.y, 0, 0 });
+        popover.set_pointing_to ({
+            (int) Math.floor (start.x),
+            (int) Math.floor (start.y),
+            (int) Math.ceil (end.x - start.x),
+            (int) Math.ceil (end.y - start.y)
+        });
         popover.popup ();
 
         diagram.active_control = popover.control_id;

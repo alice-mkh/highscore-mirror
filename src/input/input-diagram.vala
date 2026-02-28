@@ -6,7 +6,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private const float DPAD_TILT_ANGLE = 10;
     private const float TRIGGER_TILT_ANGLE = 7.5f;
 
-    public signal void element_clicked (string id, int x, int y);
+    public signal void element_clicked (string id);
 
     private Rsvg.Handle? handle;
     private Rsvg.Rectangle viewport;
@@ -424,12 +424,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         return ink_rect;
     }
 
-    private bool is_within (string element, double x, double y) {
-        var bounds = get_element_bounds (element);
-
-        if (bounds == null)
-            return false;
-
+    private bool is_within (Rsvg.Rectangle bounds, double x, double y) {
         if (x < bounds.x)
             return false;
         if (y < bounds.y)
@@ -439,19 +434,6 @@ public class Highscore.InputDiagram : Gtk.Widget {
         if (y > bounds.y + bounds.height)
             return false;
 
-        return true;
-    }
-
-    private bool get_center (string element, out int x, out int y) {
-        var bounds = get_element_bounds (element);
-
-        if (bounds == null) {
-            x = y = -1;
-            return false;
-        }
-
-        x = (int) Math.round (bounds.x + bounds.width / 2.0);
-        y = (int) Math.round (bounds.y + bounds.height);
         return true;
     }
 
@@ -502,7 +484,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         snapshot.restore ();
     }
 
-    private ElementInfo? find_element (double x, double y, out int center_x = null, out int center_y = null) {
+    private ElementInfo? find_element (double x, double y, out Rsvg.Rectangle? bounds = null) {
         foreach (var info in elements) {
             if (info.hidden || info.type == DECORATION)
                 continue;
@@ -512,23 +494,25 @@ public class Highscore.InputDiagram : Gtk.Widget {
             if (info.type == STICK)
                 effective_info = id_to_element[@"$(info.id)-base"];
 
-            if (is_within (effective_info.id, x, y)) {
-                get_center (effective_info.id, out center_x, out center_y);
+            var rect = get_element_bounds (effective_info.id);
+            if (rect == null)
+                continue;
+
+            if (is_within (rect, x, y)) {
+                bounds = rect;
                 return info;
             }
         }
 
-        center_x = center_y = -1;
-
+        bounds = null;
         return null;
     }
 
     private void click_released_cb (int n_press, double x, double y) {
-        int center_x, center_y;
-        var info = find_element (x, y, out center_x, out center_y);
+        var info = find_element (x, y);
 
         if (info != null)
-            element_clicked (info.id, center_x, center_y);
+            element_clicked (info.id);
     }
 
     private void motion_cb (double x, double y) {
@@ -589,6 +573,17 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     public bool has_element (string id) {
         return id in id_to_element;
+    }
+
+    public Graphene.Rect? get_bounds (string id) {
+        var bounds = get_element_bounds (id);
+        if (bounds == null)
+            return null;
+
+        return {
+            { (float) bounds.x, (float) bounds.y },
+            { (float) bounds.width, (float) bounds.height }
+        };
     }
 
     public void clear () {

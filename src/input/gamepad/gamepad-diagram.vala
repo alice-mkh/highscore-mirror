@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GamepadDiagram : Adw.Bin {
-    public signal void button_clicked (Gamepad.Button button, int x, int y);
-    public signal void dpad_clicked (int x, int y);
-    public signal void trigger_clicked (Gamepad.Trigger trigger, int x, int y);
-    public signal void stick_clicked (Gamepad.Stick stick, int x, int y);
+    public signal void button_clicked (Gamepad.Button button, Graphene.Rect bounds);
+    public signal void dpad_clicked (Graphene.Rect bounds);
+    public signal void trigger_clicked (Gamepad.Trigger trigger, Graphene.Rect bounds);
+    public signal void stick_clicked (Gamepad.Stick stick, Graphene.Rect bounds);
 
     public bool height_for_width { get; set; }
     public bool can_shrink { get; set; }
@@ -257,9 +257,11 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         diagram.reset_input ();
     }
 
-    private void element_clicked_cb (string id, int x, int y) {
+    private void element_clicked_cb (string id) {
+        var bounds = diagram.get_bounds (id);
+
         if (id == "dpad") {
-            dpad_clicked (x, y);
+            dpad_clicked (bounds);
             return;
         }
 
@@ -270,7 +272,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
             var button_id = gamepad_type.get_button_id (button);
 
             if (id == button_id) {
-                button_clicked (button, x, y);
+                button_clicked (button, bounds);
                 return;
             }
         }
@@ -279,7 +281,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
             var trigger_id = gamepad_type.get_trigger_id (trigger);
 
             if (id == trigger_id) {
-                trigger_clicked (trigger, x, y);
+                trigger_clicked (trigger, bounds);
                 return;
             }
         }
@@ -288,7 +290,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
             var stick_id = gamepad_type.get_stick_id (stick);
 
             if (id == stick_id) {
-                stick_clicked (stick, x, y);
+                stick_clicked (stick, bounds);
                 return;
             }
         }
