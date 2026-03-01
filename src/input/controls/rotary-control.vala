@@ -11,6 +11,13 @@ public class Highscore.RotaryControl : Control {
         return ROTARY;
     }
 
+    public override string[] get_qualifiers () {
+        return {
+            RotaryDirection.LEFT.to_string (),
+            RotaryDirection.RIGHT.to_string (),
+        };
+    }
+
     public override string get_name_for_qualifier (string? qualifier) {
         if (qualifier != null) {
             var direction = RotaryDirection.from_string (qualifier);

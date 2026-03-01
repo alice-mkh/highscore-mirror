@@ -11,6 +11,15 @@ public class Highscore.DpadControl : Control {
         return DPAD;
     }
 
+    public override string[] get_qualifiers () {
+        return {
+            InputDirection.UP.to_string (),
+            InputDirection.LEFT.to_string (),
+            InputDirection.DOWN.to_string (),
+            InputDirection.RIGHT.to_string (),
+        };
+    }
+
     public override string get_name_for_qualifier (string? qualifier) {
         if (qualifier != null) {
             var direction = InputDirection.from_string (qualifier);
