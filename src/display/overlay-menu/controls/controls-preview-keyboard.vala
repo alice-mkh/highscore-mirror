@@ -177,28 +177,20 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         if (runner != null && !runner.get_control_enabled (player, control.id))
             return;
 
-        switch (control.get_control_type ()) {
-            case BUTTON:
-            case TRIGGER:
-                add_control_with_qualifier (control, null, bindings);
-                break;
-            case DPAD:
-            case STICK:
-                add_control_with_qualifier (control, "up",    bindings);
-                add_control_with_qualifier (control, "left",  bindings);
-                add_control_with_qualifier (control, "down",  bindings);
-                add_control_with_qualifier (control, "right", bindings);
-                break;
-            case POINTER:
-                add_pointer_control (control);
-                break;
-            case ROTARY:
-                add_control_with_qualifier (control, "left",  bindings);
-                add_control_with_qualifier (control, "right", bindings);
-                break;
-            default:
-                assert_not_reached ();
+        if (control.get_control_type () == POINTER) {
+            add_pointer_control (control);
+            return;
         }
+
+        var qualifiers = control.get_qualifiers ();
+
+        if (qualifiers.length == 0) {
+            add_control_with_qualifier (control, null, bindings);
+            return;
+        }
+
+        foreach (var qualifier in qualifiers)
+            add_control_with_qualifier (control, qualifier, bindings);
     }
 
     private void add_control_with_qualifier (
