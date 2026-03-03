@@ -137,8 +137,8 @@ public class Highscore.BlurBin : Adw.Bin {
         Graphene.Rect scaled_bounds = {
             { 0, 0 },
             {
-                Math.ceilf (bounds.size.width / DOWNSCALE),
-                Math.ceilf (bounds.size.height / DOWNSCALE)
+                Math.floorf (bounds.size.width / DOWNSCALE),
+                Math.floorf (bounds.size.height / DOWNSCALE)
             }
         };
 
