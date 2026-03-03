@@ -1,66 +1,66 @@
-.overlay-menu {
+overlay-menu {
   background: rgb(0 0 0 / var(--dim-opacity));
   color: white;
 }
 
-.overlay-menu actionbar > revealer > box,
+overlay-menu actionbar > revealer > box,
 .placeholder actionbar > revealer > box {
   padding: 12px;
 }
 
-.overlay-menu.compact actionbar > revealer > box,
+overlay-menu.compact actionbar > revealer > box,
 .placeholder.compact actionbar > revealer > box {
   padding: 6px;
 }
 
 @media not (prefers-reduced-motion: reduce) {
-  .overlay-menu page,
-  .overlay-menu .page-stack {
+  overlay-menu page,
+  overlay-menu .page-stack {
     transition: transform 200ms ease-out;
   }
 
-  .overlay-menu.closed .page-stack {
+  overlay-menu.closed .page-stack {
     transform: translateY(20px);
   }
 
-  .overlay-menu page.slide-left:dir(ltr),
-  .overlay-menu page.slide-right:dir(rtl) {
+  overlay-menu page.slide-left:dir(ltr),
+  overlay-menu page.slide-right:dir(rtl) {
     transform: translateX(-150px);
   }
 
-  .overlay-menu page.slide-right:dir(ltr),
-  .overlay-menu page.slide-left:dir(rtl) {
+  overlay-menu page.slide-right:dir(ltr),
+  overlay-menu page.slide-left:dir(rtl) {
     transform: translateX(150px);
   }
 }
 
-.overlay-menu page > scrolledwindow > viewport > clamp {
+overlay-menu page > scrolledwindow > viewport > clamp {
   padding: 12px;
 }
 
-.overlay-menu page list {
+overlay-menu page list {
   background: none;
   color: inherit;
 }
 
-.overlay-menu actionbar > revealer > box,
+overlay-menu actionbar > revealer > box,
 .placeholder actionbar > revealer > box {
   background: none;
   box-shadow: none;
   color: inherit;
 }
 
-.overlay-menu actionbar > revealer > box > *,
+overlay-menu actionbar > revealer > box > *,
 .placeholder actionbar > revealer > box > * {
   filter: none;
 }
 
-.overlay-menu page separator {
+overlay-menu page separator {
   background: none;
   min-height: 24px;
 }
 
-.overlay-menu.compact page separator {
+overlay-menu.compact page separator {
   min-height: 12px;
 }
 
@@ -74,7 +74,7 @@
   min-height: 57px;
 }
 
-.overlay-menu.compact .overlay-menu-row {
+overlay-menu.compact .overlay-menu-row {
   font-size: 14pt;
   -gtk-icon-size: 16px;
   min-height: 48px;
@@ -125,7 +125,7 @@
   border-spacing: 6px;
 }
 
-.overlay-menu.compact .overlay-menu-row > box {
+overlay-menu.compact .overlay-menu-row > box {
   padding-left: 9px;
   padding-right: 9px;
 }
@@ -134,15 +134,15 @@
   padding: 0 6px;
 }
 
-.overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(ltr) {
+overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(ltr) {
   padding-left: 42px; /* 12px + 24px + 6px */
 }
 
-.overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(rtl) {
+overlay-menu page.has-header .overlay-menu-row:not(.header) > box:dir(rtl) {
   padding-right: 42px; /* 12px + 24px + 6px */
 }
 
-.overlay-menu.compact page.has-header .overlay-menu-row:not(.header) > box:dir(ltr) {
+overlay-menu.compact page.has-header .overlay-menu-row:not(.header) > box:dir(ltr) {
   padding-left: 31px; /* 9px + 16px + 6px */
 }
 

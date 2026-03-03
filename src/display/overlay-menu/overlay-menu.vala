@@ -63,6 +63,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
     }
 
     static construct {
+        set_css_name ("overlay-menu");
+
         install_action ("menu.up", null, self => {
             var menu = self as OverlayMenu;
 
