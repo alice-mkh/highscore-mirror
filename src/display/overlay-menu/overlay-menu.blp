@@ -29,6 +29,10 @@ template $HighscoreOverlayMenu: Adw.Bin {
         transition-duration: 150;
         notify::transition-running => $notify_transition_running_cb();
         notify::visible-child => $notify_visible_child_cb();
+
+        styles [
+          "page-stack",
+        ]
       }
 
       $HighscoreGamepadHintBar gamepad_hint_bar {

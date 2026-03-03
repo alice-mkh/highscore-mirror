@@ -1047,6 +1047,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private void show_overlay_menu () {
         menu_revealer.reveal_child = true;
+        overlay_menu.remove_css_class ("closed");
 
         update_active ();
         overlay_menu.grab_focus ();
@@ -1105,6 +1106,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void close_menu () {
+        overlay_menu.add_css_class ("closed");
+
         menu_revealer.reveal_child = false;
 
         update_active ();

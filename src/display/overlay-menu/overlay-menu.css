@@ -14,8 +14,13 @@
 }
 
 @media not (prefers-reduced-motion: reduce) {
-  .overlay-menu page {
+  .overlay-menu page,
+  .overlay-menu .page-stack {
     transition: transform 200ms ease-out;
+  }
+
+  .overlay-menu.closed .page-stack {
+    transform: translateY(20px);
   }
 
   .overlay-menu page.slide-left:dir(ltr),

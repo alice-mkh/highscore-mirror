@@ -243,6 +243,10 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
                 child: $HighscoreOverlayMenu overlay_menu {
                   runner: bind template.runner;
                   resume => $menu_resume_cb();
+
+                  styles [
+                    "closed",
+                  ]
                 };
               }
 
