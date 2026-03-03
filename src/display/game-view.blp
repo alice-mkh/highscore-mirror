@@ -5,36 +5,44 @@ template $HighscoreGameView: Adw.Bin {
   focusable: true;
   overflow: hidden;
 
-  child: Stack stack {
-    hhomogeneous: false;
-    vhomogeneous: false;
+  child: $HighscoreBlurBin blur_bin {
+    blurred: bind template.blurred;
+    top-inset: bind template.top-inset;
+    bottom-inset: bind template.bottom-inset;
+    left-inset: bind template.left-inset;
+    right-inset: bind template.right-inset;
 
-    StackPage {
-      name: "game";
+    child: Stack stack {
+      hhomogeneous: false;
+      vhomogeneous: false;
 
-      child: Overlay overlay {
-        child: GraphicsOffload offload {
-          black-background: true;
+      StackPage {
+        name: "game";
+
+        child: Overlay overlay {
+          child: GraphicsOffload offload {
+            black-background: true;
+          };
+
+          [overlay]
+          $HighscoreRumbleIndicator {
+            halign: end;
+            valign: end;
+            runner: bind template.runner;
+            margin-bottom: bind template.bottom-inset;
+          }
         };
+      }
 
-        [overlay]
-        $HighscoreRumbleIndicator {
-          halign: end;
-          valign: end;
-          runner: bind template.runner;
+      StackPage {
+        name: "placeholder";
+
+        child: $HighscorePlaceholderPage placeholder {
+          margin-top: bind template.top-inset;
           margin-bottom: bind template.bottom-inset;
-        }
-      };
-    }
-
-    StackPage {
-      name: "placeholder";
-
-      child: $HighscorePlaceholderPage placeholder {
-        margin-top: bind template.top-inset;
-        margin-bottom: bind template.bottom-inset;
-      };
-    }
+        };
+      }
+    };
   };
 
   EventControllerKey {

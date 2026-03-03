@@ -3,6 +3,8 @@
 using GL;
 
 public class Highscore.GLDisplay : Gtk.GLArea {
+    public signal void invalidated ();
+
     public Game game { get; construct; }
     public bool secondary { get; construct; }
 
@@ -47,7 +49,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
                     frame_changed = true;
 
-                    queue_render ();
+                    invalidate_and_queue_render ();
                 });
 
                 if (runner.texture != null || runner.dmabuf != null) {
@@ -68,7 +70,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 update_dmabuf ();
             }
 
-            queue_render ();
+            invalidate_and_queue_render ();
         }
     }
 
@@ -235,8 +237,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         notify["console-video-filter-name"].connect (update_filter_name);
         notify["handheld-video-filter-name"].connect (update_filter_name);
-        notify["deinterlacing"].connect (queue_render);
-        notify["color-correction"].connect (queue_render);
+        notify["deinterlacing"].connect (invalidate_and_queue_render);
+        notify["color-correction"].connect (invalidate_and_queue_render);
         notify["tv-signal"].connect (update_tv_filter);
         notify["tv-brightness"].connect (update_tv_filter);
         notify["tv-contrast"].connect (update_tv_filter);
@@ -245,19 +247,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["tv-tint"].connect (update_tv_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
-            queue_render ();
+            invalidate_and_queue_render ();
         });
-        notify["crop-overscan"].connect (queue_render);
-        notify["top-inset"].connect (queue_render);
-        notify["bottom-inset"].connect (queue_render);
-        notify["left-inset"].connect (queue_render);
-        notify["right-inset"].connect (queue_render);
+        notify["crop-overscan"].connect (invalidate_and_queue_render);
+        notify["top-inset"].connect (invalidate_and_queue_render);
+        notify["bottom-inset"].connect (invalidate_and_queue_render);
+        notify["left-inset"].connect (invalidate_and_queue_render);
+        notify["right-inset"].connect (invalidate_and_queue_render);
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
             new Adw.SpringParams (1, 1, 800),
             new Adw.CallbackAnimationTarget (value => {
-                queue_render ();
+                invalidate_and_queue_render ();
 
                 // FIXME: If the drag gesture is active, runner needs a notify
             })
@@ -279,7 +281,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private void update_dmabuf () {
         dmabuf_changed = true;
 
-        queue_render ();
+        invalidate_and_queue_render ();
     }
 
     private bool get_is_crt () {
@@ -370,7 +372,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (filter_settings_changed) {
                 apply_filter_settings ();
                 filter_settings_changed = false;
-                queue_render ();
+                invalidate_and_queue_render ();
             }
 
             return;
@@ -387,7 +389,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         update_history ();
 
-        queue_render ();
+        invalidate_and_queue_render ();
     }
 
     private void update_tv_filter () {
@@ -407,7 +409,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             filter_platform = screen_set.get_filter_platform ();
 
         update_filter ();
-        queue_render ();
+        invalidate_and_queue_render ();
     }
 
     private void set_screen_layout (ScreenLayout layout, bool animate) {
@@ -419,7 +421,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (!animate || WidgetUtils.get_reduce_motion (this)) {
             screen_layout = layout;
             prev_screen_layout = null;
-            queue_render ();
+            invalidate_and_queue_render ();
             return;
         }
 
@@ -564,14 +566,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public override void css_changed (Gtk.CssStyleChange change) {
         base.css_changed (change);
 
-        queue_render ();
+        invalidate_and_queue_render ();
     }
 
     public override void map () {
         base.map ();
 
         frame_changed = true;
-        queue_render ();
+        invalidate_and_queue_render ();
     }
 
     public override void realize () {
@@ -605,11 +607,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         context_recreated = true;
 
-        get_native ().get_surface ().notify["scale"].connect (queue_render);
+        get_native ().get_surface ().notify["scale"].connect (invalidate_and_queue_render);
     }
 
     public override void unrealize () {
-        get_native ().get_surface ().notify["scale"].disconnect (queue_render);
+        get_native ().get_surface ().notify["scale"].disconnect (invalidate_and_queue_render);
 
         make_current ();
 
@@ -1473,7 +1475,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             set_screen_set (runner.screen_set);
 
-            queue_render ();
+            invalidate_and_queue_render ();
         } else {
             will_clear_snapshot = true;
         }
@@ -1486,7 +1488,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         frame_changed = true;
         will_clear_history = true;
-        queue_render ();
+        invalidate_and_queue_render ();
     }
 
     private void set_screen_set (ScreenSet? new_screen_set) {
@@ -1524,7 +1526,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             screen_filter_changed_id = screen_set.filter_changed.connect (() => {
                 prepare_filter_changed = true;
 
-                queue_render ();
+                invalidate_and_queue_render ();
             });
 
             screen_platform_changed_id = screen_set.filter_platform_changed.connect (update_filter_platform);
@@ -1773,5 +1775,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             default:
                 assert_not_reached ();
         }
+    }
+
+    private inline void invalidate_and_queue_render () {
+        queue_render ();
+        invalidated ();
     }
 }

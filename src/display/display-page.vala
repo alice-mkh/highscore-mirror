@@ -85,6 +85,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
         view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
 
+        menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
+
         settings = new Settings ("app.drey.Highscore");
 
         settings.changed["pause-when-inactive"].connect (() => {

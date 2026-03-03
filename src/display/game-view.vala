@@ -77,6 +77,8 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     [GtkChild]
+    private unowned BlurBin blur_bin;
+    [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
     private unowned Gtk.Overlay overlay;
@@ -105,6 +107,8 @@ public class Highscore.GameView : Adw.Bin {
     private ScreenSet? screen_set;
     private bool will_clear_snapshot;
 
+    public bool blurred { get; set; }
+
     public GameView (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
     }
@@ -113,12 +117,21 @@ public class Highscore.GameView : Adw.Bin {
         display = new GLDisplay (game, secondary);
         offload.child = display;
 
+        display.invalidated.connect (blur_bin.invalidate);
+
         notify["top-inset"].connect (update_insets);
         notify["left-inset"].connect (update_insets);
         notify["right-inset"].connect (update_insets);
         notify["bottom-inset"].connect (update_insets);
 
         update_insets ();
+
+        notify["blurred"].connect (() => {
+            if (blurred)
+                offload.enabled = DISABLED;
+            else
+                offload.enabled = ENABLED;
+        });
     }
 
     ~GameView () {

@@ -78,6 +78,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
         view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
 
+        menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
+
         runner = page.runner;
         view.runner = runner;
         view.clear_snapshot (false);
