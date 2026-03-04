@@ -74,8 +74,8 @@ public class Highscore.GamepadType8BitDo : GamepadType {
             add_nintendo_64_button (A,       "A",     "a");
             add_nintendo_64_button (B,       "B",     "b");
             add_nintendo_64_button (C_UP,    "C (↑)", "c-up");
-            add_nintendo_64_button (C_DOWN,  "C (↓)", "c-down");
             add_nintendo_64_button (C_LEFT,  "C (←)", "c-left");
+            add_nintendo_64_button (C_DOWN,  "C (↓)", "c-down");
             add_nintendo_64_button (C_RIGHT, "C (→)", "c-right");
         } else if (model == NEOGEO) {
             add_button (SOUTH, "A", "a");

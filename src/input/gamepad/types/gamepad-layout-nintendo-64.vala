@@ -2,10 +2,10 @@
 
 namespace Highscore.GamepadLayoutNintendo64 {
     public enum Button {
-        A, B, C_UP, C_DOWN, C_LEFT, C_RIGHT;
+        A, B, C_UP, C_LEFT, C_DOWN, C_RIGHT;
 
         public static Button[] all () {
-            return { A, B, C_UP, C_DOWN, C_LEFT, C_RIGHT };
+            return { A, B, C_UP, C_LEFT, C_DOWN, C_RIGHT };
         }
 
         public Gamepad.Button get_button () {
@@ -75,11 +75,11 @@ namespace Highscore.GamepadLayoutNintendo64 {
             if (str == "c-up")
                 return C_UP;
 
-            if (str == "c-down")
-                return C_DOWN;
-
             if (str == "c-left")
                 return C_LEFT;
+
+            if (str == "c-down")
+                return C_DOWN;
 
             if (str == "c-right")
                 return C_RIGHT;
