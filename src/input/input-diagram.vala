@@ -374,7 +374,6 @@ public class Highscore.InputDiagram : Gtk.Widget {
         if (handle == null)
             return;
 
-        print ("Snapsho!\n");
         var fg_color = get_color ();
 
         foreach (var info in elements) {
