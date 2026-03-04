@@ -64,34 +64,34 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         }
 
         if (model == M30) {
-            add_sega_button (A, _("A"), "a");
-            add_sega_button (B, _("B"), "b");
-            add_sega_button (C, _("C"), "c");
-            add_sega_button (X, _("X"), "x");
-            add_sega_button (Y, _("Y"), "y");
-            add_sega_button (Z, _("Z"), "z");
+            add_sega_button (A, "A", "a");
+            add_sega_button (B, "B", "b");
+            add_sega_button (C, "C", "c");
+            add_sega_button (X, "X", "x");
+            add_sega_button (Y, "Y", "y");
+            add_sega_button (Z, "Z", "z");
         } else if (model == N64) {
-            add_nintendo_64_button (A,       _("A"),       "a");
-            add_nintendo_64_button (B,       _("B"),       "b");
-            add_nintendo_64_button (C_UP,    _("Up C"),    "c-up");
-            add_nintendo_64_button (C_DOWN,  _("Down C"),  "c-down");
-            add_nintendo_64_button (C_LEFT,  _("Left C"),  "c-left");
-            add_nintendo_64_button (C_RIGHT, _("Right C"), "c-right");
+            add_nintendo_64_button (A,       "A",     "a");
+            add_nintendo_64_button (B,       "B",     "b");
+            add_nintendo_64_button (C_UP,    "C (↑)", "c-up");
+            add_nintendo_64_button (C_DOWN,  "C (↓)", "c-down");
+            add_nintendo_64_button (C_LEFT,  "C (←)", "c-left");
+            add_nintendo_64_button (C_RIGHT, "C (→)", "c-right");
         } else if (model == NEOGEO) {
-            add_button (SOUTH, _("A"), "a");
-            add_button (EAST,  _("B"), "b");
-            add_button (WEST,  _("C"), "c");
-            add_button (NORTH, _("D"), "d");
+            add_button (SOUTH, "A", "a");
+            add_button (EAST,  "B", "b");
+            add_button (WEST,  "C", "c");
+            add_button (NORTH, "D", "d");
         } else if (xbox) {
-            add_button (SOUTH, _("A"), "a");
-            add_button (EAST,  _("B"), "b");
-            add_button (WEST,  _("X"), "x");
-            add_button (NORTH, _("Y"), "y");
+            add_button (SOUTH, "A", "a");
+            add_button (EAST,  "B", "b");
+            add_button (WEST,  "X", "x");
+            add_button (NORTH, "Y", "y");
         } else {
-            add_button (EAST,  _("A"), "a");
-            add_button (SOUTH, _("B"), "b");
-            add_button (NORTH, _("X"), "x");
-            add_button (WEST,  _("Y"), "y");
+            add_button (EAST,  "A", "a");
+            add_button (SOUTH, "B", "b");
+            add_button (NORTH, "X", "x");
+            add_button (WEST,  "Y", "y");
         }
 
         if (model == M30) {
@@ -112,40 +112,40 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         }
 
         if (model == M30) {
-            add_trigger (LEFT,  _("L"), "l");
-            add_trigger (RIGHT, _("R"), "r");
+            add_trigger (LEFT,  "L", "l");
+            add_trigger (RIGHT, "R", "r");
         } else if (xbox) {
-            add_button (L, _("LB"), "lb");
-            add_button (R, _("RB"), "rb");
+            add_button (L, "LB", "lb");
+            add_button (R, "RB", "rb");
 
-            add_trigger (LEFT,  _("LT"), "lt");
-            add_trigger (RIGHT, _("RT"), "rt");
+            add_trigger (LEFT,  "LT", "lt");
+            add_trigger (RIGHT, "RT", "rt");
         } else {
-            add_button (L, _("L"), "l");
-            add_button (R, _("R"), "r");
+            add_button (L, "L", "l");
+            add_button (R, "R", "r");
 
             if (model == N64) {
                 add_trigger (LEFT,  _("Z (Left)"),  "z");
                 add_trigger (RIGHT, _("Z (Right)"), "z");
             } else if (model != NEOGEO) {
-                add_trigger (LEFT,  _("L2"), "l2");
-                add_trigger (RIGHT, _("R2"), "r2");
+                add_trigger (LEFT,  "L2", "l2");
+                add_trigger (RIGHT, "R2", "r2");
             }
         }
 
         if (xbox) {
-            add_button (L3, _("LS"));
-            add_button (R3, _("RS"));
+            add_button (L3, "LS");
+            add_button (R3, "RS");
         } else if (model != M30 && model != MICRO) {
-            add_button (L3, _("L3"));
+            add_button (L3, "L3");
 
             if (model != N64)
-                add_button (R3, _("R3"));
+                add_button (R3, "R3");
         }
 
         if (model == PRO_2) {
-            add_button (L4, _("P2"), "p2");
-            add_button (R4, _("P1"), "p1");
+            add_button (L4, "P2", "p2");
+            add_button (R4, "P1", "p1");
         }
 
         if (xbox)

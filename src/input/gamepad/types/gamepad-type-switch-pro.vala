@@ -10,19 +10,19 @@ public class Highscore.GamepadTypeSwitchPro : GamepadType {
 
         set_dpad (_("Control Pad"));
 
-        add_button (EAST,  _("A"), "a");
-        add_button (SOUTH, _("B"), "b");
-        add_button (NORTH, _("X"), "x");
-        add_button (WEST,  _("Y"), "y");
+        add_button (EAST,  "A", "a");
+        add_button (SOUTH, "B", "b");
+        add_button (NORTH, "X", "x");
+        add_button (WEST,  "Y", "y");
 
-        add_button (SELECT, _("-"), "minus");
-        add_button (START,  _("+"), "plus");
+        add_button (SELECT, "-", "minus");
+        add_button (START,  "+", "plus");
 
-        add_button (L, _("L"), "l");
-        add_button (R, _("R"), "r");
+        add_button (L, "L", "l");
+        add_button (R, "R", "r");
 
-        add_trigger (LEFT,  _("ZL"), "zl");
-        add_trigger (RIGHT, _("ZR"), "zr");
+        add_trigger (LEFT,  "ZL", "zl");
+        add_trigger (RIGHT, "ZR", "zr");
 
         add_button (L3, _("Left Stick"));
         add_button (R3, _("Right Stick"));

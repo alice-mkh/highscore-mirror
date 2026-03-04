@@ -10,22 +10,22 @@ public class Highscore.GamepadTypeStadia : GamepadType {
 
         set_dpad (_("Direction Pad"));
 
-        add_button (SOUTH, _("A"), "a");
-        add_button (EAST,  _("B"), "b");
-        add_button (WEST,  _("X"), "x");
-        add_button (NORTH, _("Y"), "y");
+        add_button (SOUTH, "A", "a");
+        add_button (EAST,  "B", "b");
+        add_button (WEST,  "X", "x");
+        add_button (NORTH, "Y", "y");
 
         add_button (SELECT, _("Options"), "stadia-options");
         add_button (START,  _("Menu"),    "stadia-menu");
 
-        add_button (L, _("L1"), "l1");
-        add_button (R, _("R1"), "r1");
+        add_button (L, "L1", "l1");
+        add_button (R, "R1", "r1");
 
-        add_trigger (LEFT,  _("L2"), "l2");
-        add_trigger (RIGHT, _("R2"), "r2");
+        add_trigger (LEFT,  "L2", "l2");
+        add_trigger (RIGHT, "R2", "r2");
 
-        add_button (L3, _("L3"));
-        add_button (R3, _("R3"));
+        add_button (L3, "L3");
+        add_button (R3, "R3");
 
         add_button (HOME, _("Stadia"), "home");
 

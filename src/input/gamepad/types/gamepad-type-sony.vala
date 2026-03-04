@@ -39,14 +39,14 @@ public class Highscore.GamepadTypeSony : GamepadType {
             add_button (START,  _("Options"), "ps5-options");
         }
 
-        add_button (L, _("L1"), "l1");
-        add_button (R, _("R1"), "r1");
+        add_button (L, "L1", "l1");
+        add_button (R, "R1", "r1");
 
-        add_trigger (LEFT,  _("L2"), "l2");
-        add_trigger (RIGHT, _("R2"), "r2");
+        add_trigger (LEFT,  "L2", "l2");
+        add_trigger (RIGHT, "R2", "r2");
 
-        add_button (L3, _("L3"));
-        add_button (R3, _("R3"));
+        add_button (L3, "L3");
+        add_button (R3, "R3");
 
         add_button (HOME, _("PlayStation"), "home");
 

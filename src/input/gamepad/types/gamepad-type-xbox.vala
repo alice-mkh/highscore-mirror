@@ -36,10 +36,10 @@ public class Highscore.GamepadTypeXbox : GamepadType {
 
         set_dpad (_("Directional Pad"));
 
-        add_button (SOUTH, _("A"), "a");
-        add_button (EAST,  _("B"), "b");
-        add_button (WEST,  _("X"), "x");
-        add_button (NORTH, _("Y"), "y");
+        add_button (SOUTH, "A", "a");
+        add_button (EAST,  "B", "b");
+        add_button (WEST,  "X", "x");
+        add_button (NORTH, "Y", "y");
 
         if (model == XBOX_360) {
             add_button (SELECT, _("Back"),  "xbox-back");
@@ -49,18 +49,18 @@ public class Highscore.GamepadTypeXbox : GamepadType {
             add_button (START,  _("Menu"), "xbox-menu");
         }
 
-        add_button (L, _("LB"), "lb");
-        add_button (R, _("RB"), "rb");
+        add_button (L, "LB", "lb");
+        add_button (R, "RB", "rb");
 
-        add_trigger (LEFT,  _("LT"), "lt");
-        add_trigger (RIGHT, _("RT"), "rt");
+        add_trigger (LEFT,  "LT", "lt");
+        add_trigger (RIGHT, "RT", "rt");
 
         if (model == XBOX_360) {
-            add_button (L3, _("L"));
-            add_button (R3, _("R"));
+            add_button (L3, "L");
+            add_button (R3, "R");
         } else {
-            add_button (L3, _("LS"));
-            add_button (R3, _("RS"));
+            add_button (L3, "LS");
+            add_button (R3, "RS");
         }
 
         add_button (
