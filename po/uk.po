@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-02-24 16:41+0000\n"
-"PO-Revision-Date: 2026-02-24 21:55+0200\n"
+"POT-Creation-Date: 2026-03-04 01:38+0000\n"
+"PO-Revision-Date: 2026-03-04 21:42+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -248,158 +248,158 @@ msgstr "Відновити"
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/display/display-page.blp:292 src/display/display-page.blp:339
+#: src/display/display-page.blp:296 src/display/display-page.blp:343
 msgid "_Restart"
 msgstr "_Перезапустити"
 
-#: src/display/display-page.blp:298 src/display/display-page.blp:345
+#: src/display/display-page.blp:302 src/display/display-page.blp:349
 msgid "_Snapshots"
 msgstr "З_німки вікон"
 
-#: src/display/display-page.blp:306 src/display/display-page.blp:353
+#: src/display/display-page.blp:310 src/display/display-page.blp:357
 #: src/display/overlay-menu/overlay-menu.blp:80
 msgid "Show Con_trols"
 msgstr "Показати засоби _керування"
 
-#: src/display/display-page.blp:314 src/display/display-page.blp:361
+#: src/display/display-page.blp:318 src/display/display-page.blp:365
 msgid "_Screenshot"
 msgstr "З_німок вікна"
 
-#: src/display/display-page.blp:322 src/display/display-page.blp:369
+#: src/display/display-page.blp:326 src/display/display-page.blp:373
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "В_ластивості"
 
-#: src/display/display-page.blp:330 src/display/display-page.blp:384
-#: src/library/library-page.blp:290 src/properties/properties-main-page.blp:137
+#: src/display/display-page.blp:334 src/display/display-page.blp:388
+#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:137
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.blp:377 src/library/library-page.blp:276
+#: src/display/display-page.blp:381 src/library/library-page.blp:278
 msgid "_Open Game…"
 msgstr "_Відкрити гру…"
 
-#: src/display/display-page.blp:389 src/library/library-page.blp:295
+#: src/display/display-page.blp:393 src/library/library-page.blp:297
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:300
+#: src/display/display-page.blp:398 src/library/library-page.blp:302
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "_Довідка"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:305
+#: src/display/display-page.blp:403 src/library/library-page.blp:307
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
-#: src/display/display-page.vala:348
+#: src/display/display-page.vala:350
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Не вдалося зберегти гру: %s"
 
-#: src/display/display-page.vala:365
+#: src/display/display-page.vala:367
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:538
+#: src/display/display-page.vala:540
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:587
 msgid "Install firmware to run the game"
 msgstr "Встановіть мікропрограму, щоб почати гру"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:589
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Встановіть %s, щоб почати гру"
 
-#: src/display/display-page.vala:595
+#: src/display/display-page.vala:597
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Встановіть цю мікропрограму для запуску гри: %s"
 
-#: src/display/display-page.vala:601
+#: src/display/display-page.vala:603
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:604
+#: src/display/display-page.vala:606
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:610 src/standalone-window.vala:75
+#: src/display/display-page.vala:612 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:611
+#: src/display/display-page.vala:613
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:684
+#: src/display/display-page.vala:686
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:715 src/display/display-page.vala:729
+#: src/display/display-page.vala:717 src/display/display-page.vala:731
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:716
+#: src/display/display-page.vala:718
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:720
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:730
+#: src/display/display-page.vala:732
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:751 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:753 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:817
+#: src/display/display-page.vala:819
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:864
+#: src/display/display-page.vala:866
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:869
+#: src/display/display-page.vala:871
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:870
+#: src/display/display-page.vala:872
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:872
+#: src/display/display-page.vala:874
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:923 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:927 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:949 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:951 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -407,38 +407,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:984
+#: src/display/display-page.vala:986
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1159
+#: src/display/display-page.vala:1164
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1163
+#: src/display/display-page.vala:1168
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1189
+#: src/display/display-page.vala:1194
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1221
+#: src/display/display-page.vala:1226
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1235
+#: src/display/display-page.vala:1240
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1236
+#: src/display/display-page.vala:1241
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1239
+#: src/display/display-page.vala:1244
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -621,80 +621,6 @@ msgstr "Джойстик"
 msgid "D-Pad"
 msgstr "D-панель"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:67
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:74
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:81
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:86
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:91
-#: src/input/gamepad/types/gamepad-type-stadia.vala:13
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:13
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:13
-#: src/input/gamepad/types/gamepad-type-xbox.vala:39
-msgid "A"
-msgstr "A"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:68
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:75
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:82
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:87
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:92
-#: src/input/gamepad/types/gamepad-type-stadia.vala:14
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:14
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:14
-#: src/input/gamepad/types/gamepad-type-xbox.vala:40
-msgid "B"
-msgstr "B"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:69
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:83
-msgid "C"
-msgstr "C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:70
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:88
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:93
-#: src/input/gamepad/types/gamepad-type-stadia.vala:15
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:15
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:15
-#: src/input/gamepad/types/gamepad-type-xbox.vala:41
-#: src/widgets/icon-label.vala:66
-msgid "X"
-msgstr "X"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:71
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:94
-#: src/input/gamepad/types/gamepad-type-stadia.vala:16
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:16
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:16
-#: src/input/gamepad/types/gamepad-type-xbox.vala:42
-msgid "Y"
-msgstr "Y"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:72
-msgid "Z"
-msgstr "Z"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:76
-msgid "Up C"
-msgstr "Верхня C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:77
-msgid "Down C"
-msgstr "Нижня C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:78
-msgid "Left C"
-msgstr "Ліва C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:79
-msgid "Right C"
-msgstr "Права C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:84
-msgid "D"
-msgstr "D"
-
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
@@ -735,40 +661,6 @@ msgstr "Перегляд"
 msgid "Menu"
 msgstr "Меню"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:115
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:124
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:21
-#: src/input/gamepad/types/gamepad-type-xbox.vala:59
-msgid "L"
-msgstr "L"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:116
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:125
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:22
-#: src/input/gamepad/types/gamepad-type-xbox.vala:60
-msgid "R"
-msgstr "R"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:118
-#: src/input/gamepad/types/gamepad-type-xbox.vala:52
-msgid "LB"
-msgstr "LB"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:119
-#: src/input/gamepad/types/gamepad-type-xbox.vala:53
-msgid "RB"
-msgstr "RB"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:121
-#: src/input/gamepad/types/gamepad-type-xbox.vala:55
-msgid "LT"
-msgstr "LT"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:122
-#: src/input/gamepad/types/gamepad-type-xbox.vala:56
-msgid "RT"
-msgstr "РЧ"
-
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
 msgid "Z (Left)"
 msgstr "Z (ліва)"
@@ -776,50 +668,6 @@ msgstr "Z (ліва)"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
 msgid "Z (Right)"
 msgstr "Z (права)"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
-#: src/input/gamepad/types/gamepad-type-sony.vala:45
-#: src/input/gamepad/types/gamepad-type-stadia.vala:24
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:24
-msgid "L2"
-msgstr "L2"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:132
-#: src/input/gamepad/types/gamepad-type-sony.vala:46
-#: src/input/gamepad/types/gamepad-type-stadia.vala:25
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:25
-msgid "R2"
-msgstr "R2"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:137
-#: src/input/gamepad/types/gamepad-type-xbox.vala:62
-msgid "LS"
-msgstr "LS"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:138
-#: src/input/gamepad/types/gamepad-type-xbox.vala:63
-msgid "RS"
-msgstr "RS"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:140
-#: src/input/gamepad/types/gamepad-type-sony.vala:48
-#: src/input/gamepad/types/gamepad-type-stadia.vala:27
-msgid "L3"
-msgstr "L3"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:143
-#: src/input/gamepad/types/gamepad-type-sony.vala:49
-#: src/input/gamepad/types/gamepad-type-stadia.vala:28
-msgid "R3"
-msgstr "R3"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:147
-msgid "P2"
-msgstr "P2"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:148
-msgid "P1"
-msgstr "P1"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
@@ -868,18 +716,6 @@ msgstr "Оприлюднення"
 #: src/input/gamepad/types/gamepad-type-stadia.vala:18
 msgid "Options"
 msgstr "Параметри"
-
-#: src/input/gamepad/types/gamepad-type-sony.vala:42
-#: src/input/gamepad/types/gamepad-type-stadia.vala:21
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:21
-msgid "L1"
-msgstr "L1"
-
-#: src/input/gamepad/types/gamepad-type-sony.vala:43
-#: src/input/gamepad/types/gamepad-type-stadia.vala:22
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:22
-msgid "R1"
-msgstr "R1"
 
 #. Translators: Up until PS5 PlayStation controllers used the ⭕ button
 #. as select and the ❌ button as cancel in Japan, and the other way
@@ -931,22 +767,6 @@ msgstr "Лівий джойстик"
 msgid "Right Joystick"
 msgstr "Правий джойстик"
 
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:30
-msgid "L4"
-msgstr "L4"
-
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:31
-msgid "R4"
-msgstr "R4"
-
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:32
-msgid "L5"
-msgstr "L5"
-
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:33
-msgid "R5"
-msgstr "R5"
-
 #. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
 msgid "QAM"
@@ -973,22 +793,6 @@ msgstr "Контролер Switch Pro"
 #: src/platforms/super-nes/super-nes-controller-set.vala:21
 msgid "Control Pad"
 msgstr "Контрольний пульт"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:18
-msgid "-"
-msgstr "-"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:19
-msgid "+"
-msgstr "+"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
-msgid "ZL"
-msgstr "ZL"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
-msgid "ZR"
-msgstr "ZR"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:6
 msgid "Generic"
@@ -1043,6 +847,21 @@ msgstr "Xbox Series S|X"
 #: src/input/gamepad/types/gamepad-type-xbox.vala:67
 msgid "Xbox Guide"
 msgstr "Xbox Guide"
+
+#: src/input/gamepad/gamepad-diagram.vala:110
+#: src/input/gamepad/gamepad-diagram.vala:121
+#: src/input/gamepad/types/gamepad-type.vala:171
+#: src/input/gamepad/types/gamepad-type.vala:184
+#: src/input/gamepad/types/gamepad-type.vala:186
+#, c-format
+msgid "%s Button"
+msgstr "Кнопка %s"
+
+#: src/input/gamepad/gamepad-diagram.vala:123
+#, c-format
+#| msgid "Left Trigger"
+msgid "%s Trigger"
+msgstr "Перемикач %s"
 
 #: src/input/gamepad/gamepad-map-button-popover.vala:15
 #: src/input/gamepad/gamepad-map-trigger-popover.vala:31
@@ -1108,20 +927,13 @@ msgstr "Обернена навігація"
 msgid "Swap select and cancel buttons"
 msgstr "Поміняти місцями кнопки «Вибрати» і «Скасувати»"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:56
+#: src/input/gamepad/gamepad-preferences-view.blp:55
 msgid "Click on the controls to remap them"
 msgstr "Клацніть на елементі керування, щоб перепризначити його"
 
-#: src/input/gamepad/gamepad-preferences-view.blp:66
+#: src/input/gamepad/gamepad-preferences-view.blp:65
 msgid "Connect the gamepad to remap controls"
 msgstr "З'єднайте ігровий пульт з комп'ютером, щоб перепризначити кнопки"
-
-#: src/input/gamepad/types/gamepad-type.vala:171
-#: src/input/gamepad/types/gamepad-type.vala:184
-#: src/input/gamepad/types/gamepad-type.vala:186
-#, c-format
-msgid "%s Button"
-msgstr "Кнопка %s"
 
 #: src/input/gamepad/gamepad-type-page.blp:5
 msgid "Select Gamepad Type"
@@ -1131,11 +943,11 @@ msgstr "Виберіть тип ігрового пульта"
 msgid "Search gamepad types"
 msgstr "Пошук типів ігрових пультів"
 
-#: src/input/gamepad/gamepad-type-page.blp:75
+#: src/input/gamepad/gamepad-type-page.blp:72
 msgid "No Types Found"
 msgstr "Типів не знайдено"
 
-#: src/input/gamepad/gamepad-type-page.blp:76 src/library/library-page.blp:234
+#: src/input/gamepad/gamepad-type-page.blp:73 src/library/library-page.blp:234
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
@@ -1266,7 +1078,7 @@ msgstr "Відкрити теку бібліотеки"
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
-#: src/library/library-page.blp:283
+#: src/library/library-page.blp:285
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
@@ -2233,13 +2045,11 @@ msgstr "WonderSwan (альбомний)"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:16
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:63
-#| msgid "X Button"
 msgid "X Buttons"
 msgstr "Кнопки X"
 
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:17
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:64
-#| msgid "Y Button"
 msgid "Y Buttons"
 msgstr "Кнопки Y"
 
@@ -3063,6 +2873,10 @@ msgstr "Квадрат"
 msgid "Circle"
 msgstr "Коло"
 
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
 #: src/widgets/progress-dialog.vala:43
 msgid "%.01lf%% complete"
 msgstr "Виконано на %.01lf%%"
@@ -3178,6 +2992,108 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:157
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "A"
+#~ msgstr "A"
+
+#~ msgid "B"
+#~ msgstr "B"
+
+#~ msgid "C"
+#~ msgstr "C"
+
+#~ msgid "Y"
+#~ msgstr "Y"
+
+#~ msgid "Z"
+#~ msgstr "Z"
+
+#~ msgid "Up C"
+#~ msgstr "Верхня C"
+
+#~ msgid "Down C"
+#~ msgstr "Нижня C"
+
+#~ msgid "Left C"
+#~ msgstr "Ліва C"
+
+#~ msgid "Right C"
+#~ msgstr "Права C"
+
+#~ msgid "D"
+#~ msgstr "D"
+
+#~ msgid "L"
+#~ msgstr "L"
+
+#~ msgid "R"
+#~ msgstr "R"
+
+#~ msgid "LB"
+#~ msgstr "LB"
+
+#~ msgid "RB"
+#~ msgstr "RB"
+
+#~ msgid "LT"
+#~ msgstr "LT"
+
+#~ msgid "RT"
+#~ msgstr "РЧ"
+
+#~ msgid "L2"
+#~ msgstr "L2"
+
+#~ msgid "R2"
+#~ msgstr "R2"
+
+#~ msgid "LS"
+#~ msgstr "LS"
+
+#~ msgid "RS"
+#~ msgstr "RS"
+
+#~ msgid "L3"
+#~ msgstr "L3"
+
+#~ msgid "R3"
+#~ msgstr "R3"
+
+#~ msgid "P2"
+#~ msgstr "P2"
+
+#~ msgid "P1"
+#~ msgstr "P1"
+
+#~ msgid "L1"
+#~ msgstr "L1"
+
+#~ msgid "R1"
+#~ msgstr "R1"
+
+#~ msgid "L4"
+#~ msgstr "L4"
+
+#~ msgid "R4"
+#~ msgstr "R4"
+
+#~ msgid "L5"
+#~ msgstr "L5"
+
+#~ msgid "R5"
+#~ msgstr "R5"
+
+#~ msgid "-"
+#~ msgstr "-"
+
+#~ msgid "+"
+#~ msgstr "+"
+
+#~ msgid "ZL"
+#~ msgstr "ZL"
+
+#~ msgid "ZR"
+#~ msgstr "ZR"
 
 #~ msgid "Built-in"
 #~ msgstr "Вбудований"
