@@ -374,6 +374,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         if (handle == null)
             return;
 
+        print ("Snapsho!\n");
         var fg_color = get_color ();
 
         foreach (var info in elements) {
@@ -509,6 +510,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     private void click_released_cb (int n_press, double x, double y) {
+        if (!interactive)
+            return;
+
         var info = find_element (x, y);
 
         if (info != null)
@@ -516,6 +520,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     private void motion_cb (double x, double y) {
+        if (!interactive)
+            return;
+
         var info = find_element (x, y);
 
         if (info != hovered_element) {
@@ -525,6 +532,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     private void motion_leave_cb () {
+        if (!interactive)
+            return;
+
         if (hovered_element != null) {
             hovered_element = null;
             queue_draw ();
