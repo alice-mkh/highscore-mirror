@@ -2,8 +2,8 @@
 
 public class Highscore.BlurBin : Adw.Bin {
     private const int BLUR_TRANSITION_MS = 200;
-    private const float DOWNSCALE = 8;
-    private const float BLUR_RADIUS = 7;
+    private const float DOWNSCALE = 16;
+    private const float BLUR_RADIUS = 5;
     private const float SATURATION_VALUE = 1.5f;
 
     private Gdk.Texture blurred_texture;
