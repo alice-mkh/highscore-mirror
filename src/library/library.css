@@ -83,12 +83,16 @@ game-cover .empty {
   min-width: 128px;
 }
 
-.library .library-grid:focus-within:focus-visible child:selected game-cover {
+.library .library-grid child:selected game-cover {
+  outline: 5px solid var(--border-color);
+}
+
+.library .library-grid:focus-within child:selected game-cover {
   outline: 5px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
 
 @media (prefers-contrast: more) {
-  .library .library-grid:focus-within:focus-visible child:selected game-cover,
+  .library .library-grid:focus-within child:selected game-cover,
   .library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
     outline: 5px solid var(--accent-color);
   }
