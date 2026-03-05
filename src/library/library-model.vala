@@ -37,4 +37,8 @@ public class Highscore.LibraryModel : Object, ListModel {
 
         items_changed (0, old_items, new_items);
     }
+
+    public bool find (Game game, out uint position) {
+        return games.find (game, out position);
+    }
 }

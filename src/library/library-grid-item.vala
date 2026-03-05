@@ -80,7 +80,7 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
     [GtkCallback]
     private void click_released_cb (Gtk.GestureClick gesture, int n_press, double x, double y) {
         var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-        library_page.game_activated (game);
+        library_page.activate_game (game);
     }
 
     [GtkCallback]

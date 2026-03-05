@@ -148,6 +148,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private Gtk.CustomSorter game_sorter;
     private Gtk.SingleSelection selection;
 
+    private Game? last_game;
+
     public bool compact { get; set; }
     public bool search_mode { get; set; }
 
@@ -420,6 +422,27 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             search_bar.key_capture_widget = get_root () as Gtk.Widget;
 
         can_type_to_search = true;
+
+        if (last_game != null) {
+            var selected_game = selection.selected_item as Game;
+
+            if (selected_game != last_game) {
+                uint n = selection.get_n_items ();
+
+                for (uint i = 0; i < n; i++) {
+                    var game = selection.get_item (i) as Game;
+
+                    if (game == last_game) {
+                        selection.selected = i;
+                        break;
+                    }
+                }
+            }
+
+            focus_grid ();
+
+            last_game = null;
+        }
     }
 
     protected override void hiding () {
@@ -434,7 +457,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         var game = model.get_item (position) as Game;
 
-        game_activated (game);
+        activate_game (game);
     }
 
     private async void open_library_folder () {
@@ -988,5 +1011,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             if (n_items > 1)
                 grid_view.scroll_to (position, FOCUS, null);
         }
+    }
+
+    public void activate_game (Game game) {
+        last_game = game;
+
+        game_activated (game);
     }
 }

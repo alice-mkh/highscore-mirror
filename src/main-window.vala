@@ -98,7 +98,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     public async void run_game (Game game) {
-        yield game_activated_cb (game);
+        library_page.activate_game (game);
     }
 
     [GtkCallback]
