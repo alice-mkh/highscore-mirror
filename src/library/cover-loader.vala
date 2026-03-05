@@ -2,6 +2,7 @@
 
 public class Highscore.CoverLoader : Object {
     private const float DIMMING = 0.2f;
+    private const float SATURATION = 1.5f;
 
     private static CoverLoader? instance;
 
@@ -164,9 +165,14 @@ public class Highscore.CoverLoader : Object {
             outer_rect.origin.y = (size - outer_rect.size.height) / 2.0f;
 
             snapshot.push_blur (blur_radius);
+            snapshot.push_color_matrix (
+                MathUtils.get_saturation_matrix (SATURATION),
+                Graphene.Vec4.zero ()
+            );
 
             snapshot.append_texture (cover, outer_rect);
 
+            snapshot.pop ();
             snapshot.pop ();
 
             snapshot.append_color ({ 0, 0, 0, DIMMING }, outer_rect);
