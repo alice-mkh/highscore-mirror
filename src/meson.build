@@ -410,6 +410,7 @@ highscore_sources = [
   'utils/image-utils.vala',
   'utils/input-direction.vala',
   'utils/license-utils.vala',
+  'utils/math-utils.vala',
   'utils/placeholder-model.vala',
   'utils/resource-utils.vala',
   'utils/rotary-direction.vala',

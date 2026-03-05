@@ -49,23 +49,6 @@ public class Highscore.BlurBin : Adw.Bin {
         queue_draw ();
     }
 
-    private Graphene.Matrix get_saturation_matrix (float value) {
-        const float R = 0.2126f;
-        const float G = 0.7152f;
-        const float B = 0.0722f;
-
-        Graphene.Matrix ret = {};
-
-        ret.init_from_float ({
-            R + (1 - R) * value, R - R       * value, R - R       * value, 0,
-            G - G       * value, G + (1 - G) * value, G - G       * value, 0,
-            B - B       * value, B - B       * value, B + (1 - B) * value, 0,
-            0,                   0,                   0,                   1
-        });
-
-        return ret;
-    }
-
     private inline void append_texture_with_mirroring (
         Gtk.Snapshot snapshot,
         Gdk.Texture texture,
@@ -163,7 +146,8 @@ public class Highscore.BlurBin : Adw.Bin {
 
             snapshot2.push_blur (BLUR_RADIUS);
             snapshot2.push_color_matrix (
-                get_saturation_matrix (SATURATION_VALUE), Graphene.Vec4.zero ()
+                MathUtils.get_saturation_matrix (SATURATION_VALUE),
+                Graphene.Vec4.zero ()
             );
             snapshot2.push_clip (scaled_bounds.inset_r (-BLUR_RADIUS, -BLUR_RADIUS));
 
