@@ -418,15 +418,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     protected override void shown () {
-        if (get_mapped ())
+        if (!get_mapped ())
+            return;
+
+        if (can_type_to_search)
             search_bar.key_capture_widget = get_root () as Gtk.Widget;
 
         can_type_to_search = true;
 
-        if (last_game != null) {
-            var selected_game = selection.selected_item as Game;
+        var focus = get_root ().get_focus ();
 
-            if (selected_game != last_game) {
+        if (focus != null) {
+            if (last_game != null && selection.selected == Gtk.INVALID_LIST_POSITION) {
                 uint n = selection.get_n_items ();
 
                 for (uint i = 0; i < n; i++) {
@@ -437,11 +440,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                         break;
                     }
                 }
+
+                last_game = null;
             }
 
             focus_grid ();
-
-            last_game = null;
         }
     }
 
