@@ -29,7 +29,7 @@ public class Highscore.GamepadTypeUnknown : GamepadType {
 
         add_button (HOME, _("Home"), "home");
 
-        add_stick (LEFT,  _("Left Stick"));
-        add_stick (RIGHT, _("Right Stick"));
+        add_stick (LEFT,  _("Left Stick"),  "left");
+        add_stick (RIGHT, _("Right Stick"), "right");
     }
 }

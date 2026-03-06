@@ -50,8 +50,8 @@ public class Highscore.GamepadTypeSony : GamepadType {
 
         add_button (HOME, _("PlayStation"), "home");
 
-        add_stick (LEFT,  _("Left Stick"));
-        add_stick (RIGHT, _("Right Stick"));
+        add_stick (LEFT,  _("Left Stick"),  "left");
+        add_stick (RIGHT, _("Right Stick"), "right");
 
         select_position = TOP_LEFT;
         start_position = TOP_RIGHT;

@@ -45,6 +45,7 @@ public abstract class Highscore.GamepadType : Object {
     private string[] trigger_names;
     private string[] trigger_icons;
     private string[] stick_names;
+    private string[] stick_icons;
 
     construct {
         button_names = {};
@@ -52,6 +53,7 @@ public abstract class Highscore.GamepadType : Object {
         trigger_names = {};
         trigger_icons = {};
         stick_names = {};
+        stick_icons = {};
         face_buttons = {};
 
         foreach (var button in Gamepad.Button.all ()) {
@@ -62,8 +64,10 @@ public abstract class Highscore.GamepadType : Object {
             trigger_names += null;
             trigger_icons += null;
         }
-        foreach (var stick in Gamepad.Stick.all ())
+        foreach (var stick in Gamepad.Stick.all ()) {
             stick_names += null;
+            stick_icons += null;
+        }
     }
 
     protected void set_dpad (string dpad_name) {
@@ -112,10 +116,16 @@ public abstract class Highscore.GamepadType : Object {
             trigger_icons[trigger] = "gamepad-trigger-symbolic";
     }
 
-    protected void add_stick (Gamepad.Stick stick, string name) {
+    protected void add_stick (Gamepad.Stick stick, string name, string? icon_name = null) {
         stick_names[stick] = name;
 
-        button_icons[stick.get_button ()] = "gamepad-stick-press-symbolic";
+        if (icon_name != null) {
+            stick_icons[stick] = @"gamepad-$icon_name-stick";
+            button_icons[stick.get_button ()] = @"gamepad-$icon_name-stick-press-symbolic";
+        } else {
+            stick_icons[stick] = "gamepad-stick";
+            button_icons[stick.get_button ()] = "gamepad-stick-press-symbolic";
+        }
     }
 
     public bool has_button (Gamepad.Button button) {
@@ -203,11 +213,15 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string get_stick_icon (Gamepad.Stick stick) {
-        return "gamepad-stick-symbolic";
+        string icon_name = stick_icons[stick];
+
+        return @"$icon_name-symbolic";
     }
 
     public string get_stick_icon_for_direction (Gamepad.Stick stick, InputDirection dir) {
-        return @"gamepad-stick-$dir-symbolic";
+        string icon_name = stick_icons[stick];
+
+        return @"$icon_name-$dir-symbolic";
     }
 
     public string get_stick_display_name_for_direction (Gamepad.Stick stick, InputDirection dir) {

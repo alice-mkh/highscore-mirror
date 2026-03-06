@@ -72,8 +72,8 @@ public class Highscore.GamepadTypeXbox : GamepadType {
             misc2_position = BOTTOM_CENTER;
         }
 
-        add_stick (LEFT,  _("Left Stick"));
-        add_stick (RIGHT, _("Right Stick"));
+        add_stick (LEFT,  _("Left Stick"),  "left");
+        add_stick (RIGHT, _("Right Stick"), "right");
 
         left_stick_above_dpad = true;
     }

@@ -32,8 +32,8 @@ public class Highscore.GamepadTypeStadia : GamepadType {
         add_button (MISC1, _("Assistant"), "stadia-assistant");
         add_button (MISC2, _("Capture"),   "stadia-capture");
 
-        add_stick (LEFT,  _("Left Stick"));
-        add_stick (RIGHT, _("Right Stick"));
+        add_stick (LEFT,  _("Left Stick"),  "left");
+        add_stick (RIGHT, _("Right Stick"), "right");
 
         select_position = TOP_LEFT;
         misc1_position = TOP_LEFT;

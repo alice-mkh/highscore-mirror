@@ -38,8 +38,8 @@ public class Highscore.GamepadTypeSteamDeck : GamepadType {
         // Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
         add_button (MISC1, _("QAM"), "steam-qam");
 
-        add_stick (LEFT,  _("Left Joystick"));
-        add_stick (RIGHT, _("Right Joystick"));
+        add_stick (LEFT,  _("Left Joystick"),  "left");
+        add_stick (RIGHT, _("Right Joystick"), "right");
 
         select_position = TOP_LEFT;
         start_position = TOP_RIGHT;

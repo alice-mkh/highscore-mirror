@@ -158,8 +158,8 @@ public class Highscore.GamepadType8BitDo : GamepadType {
         } else if (model == N64) {
             add_stick (LEFT,  _("Joystick"));
         } else {
-            add_stick (LEFT,  _("Left Stick"));
-            add_stick (RIGHT, _("Right Stick"));
+            add_stick (LEFT,  _("Left Stick"),  "left");
+            add_stick (RIGHT, _("Right Stick"), "right");
         }
 
         if (model == M30) {
