@@ -26,6 +26,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         public ElementType type;
         public bool hidden;
         public bool dimmed;
+        public Gdk.RGBA? color;
 
         public virtual void reset () {}
 
@@ -227,6 +228,8 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     public string? active_element { get; set; }
 
+    public bool always_dark { get; set; }
+
     public File? file { get; set; }
 
     construct {
@@ -250,6 +253,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         notify["can-shrink"].connect (queue_resize);
         notify["interactive"].connect (queue_draw);
         notify["active-element"].connect (queue_draw);
+        notify["always-dark"].connect (queue_draw);
 
         bind_property ("interactive", this, "has-tooltip", SYNC_CREATE);
 
@@ -391,10 +395,14 @@ public class Highscore.InputDiagram : Gtk.Widget {
                 var manager = Adw.StyleManager.get_default ();
                 var accent = manager.accent_color;
 
-                rgba = accent.to_standalone_rgba (manager.dark);
+                rgba = accent.to_standalone_rgba (always_dark || manager.dark);
 
                 if (is_active)
                     rgba.alpha *= 0.9f;
+            } else if (info.color != null) {
+                var manager = Adw.StyleManager.get_default ();
+
+                rgba = Adw.rgba_to_standalone (info.color, always_dark || manager.dark);
             } else {
                 rgba = fg_color;
             }
@@ -673,6 +681,14 @@ public class Highscore.InputDiagram : Gtk.Widget {
         var stick = info as StickInfo;
 
         set_animation (stick.animation, pressed);
+    }
+
+    public void set_color (string id, Gdk.RGBA? rgba) {
+        var info = id_to_element[id];
+
+        info.color = rgba;
+
+        queue_draw ();
     }
 
     public void reset_input () {
