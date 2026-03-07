@@ -363,20 +363,13 @@ public class Highscore.ControlsConfig : Object {
         GamepadLayout layout,
         GamepadBindings bindings
     ) throws Error {
-        var dpad_binding = bindings.get_binding_for_dpad ();
-        if (dpad_binding != null)
-            keyfile.set_string (group, "dpad", dpad_binding);
-
         foreach (var binding in bindings.list_bindings ()) {
             string control;
 
-            if (binding.type == BUTTON && dpad_binding != null &&
-                (binding.button == UP || binding.button == DOWN ||
-                 binding.button == LEFT || binding.button == RIGHT)) {
-                continue;
-            }
-
             switch (binding.type) {
+                case DPAD:
+                    control = "dpad";
+                    break;
                 case BUTTON:
                     control = layout.get_button_id (binding.button);
                     break;

@@ -2,6 +2,7 @@
 
 public class Highscore.GamepadBindings : Object {
     public enum BindingType {
+        DPAD,
         BUTTON,
         TRIGGER,
         STICK;
@@ -20,15 +21,17 @@ public class Highscore.GamepadBindings : Object {
                 return -1;
 
             switch (binding.type) {
+                case DPAD:
+                    return 0;
                 case BUTTON:
-                    return (int) (!) binding.button * 0xFFF;
+                    return 0xF + (int) (!) binding.button;
                 case TRIGGER:
-                    return (int) (!) binding.trigger * 0xFF;
+                    return 0xFFF + (int) (!) binding.trigger;
                 case STICK:
                     if (binding.direction != null)
-                        return (int) (!) binding.stick + (int) (!) binding.direction * 0xF;
+                        return 0xFFFF + (int) (!) binding.stick * 10 + (int) (!) binding.direction;
                     else
-                        return (int) (!) binding.stick;
+                        return 0xFFFF + (int) (!) binding.stick * 10 + 5;
                 default:
                     assert_not_reached ();
             }
@@ -43,6 +46,56 @@ public class Highscore.GamepadBindings : Object {
                    a.trigger == b.trigger &&
                    a.stick == b.stick &&
                    a.direction == b.direction;
+        }
+
+        public static int compare (Binding? a, Binding? b) {
+            if (a == null && b == null)
+                return 0;
+            if (a == null)
+                return -1;
+            if (b == null)
+                return 1;
+
+            if (a.type < b.type)
+                return -1;
+            if (a.type > b.type)
+                return 1;
+
+            switch (a.type) {
+                case DPAD:
+                    break;
+                case BUTTON:
+                    if (a.button < b.button)
+                        return -1;
+                    if (a.button > b.button)
+                        return 1;
+                    break;
+                case TRIGGER:
+                    if (a.trigger < b.trigger)
+                        return -1;
+                    if (a.trigger > b.trigger)
+                        return 1;
+                    break;
+                case STICK:
+                    if (a.stick < b.stick)
+                        return -1;
+                    if (a.stick > b.stick)
+                        return 1;
+                    if (a.direction != null && b.direction != null) {
+                        var a_dir = (!) a.direction;
+                        var b_dir = (!) b.direction;
+
+                        if (a_dir < b_dir)
+                            return -1;
+                        if (a_dir > b_dir)
+                            return 1;
+                    }
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            return strcmp (a.control, b.control);
         }
     }
 
@@ -110,11 +163,17 @@ public class Highscore.GamepadBindings : Object {
         add_binding (binding);
     }
 
-    public void bind_dpad (string dpad) {
-        bind_button (UP,    @"$dpad:up");
-        bind_button (DOWN,  @"$dpad:down");
-        bind_button (LEFT,  @"$dpad:left");
-        bind_button (RIGHT, @"$dpad:right");
+    public void bind_dpad (string control) {
+        Binding binding = {
+            type: DPAD,
+            button: null,
+            trigger: null,
+            stick: null,
+            direction: null,
+            control: control
+        };
+
+        add_binding (binding);
     }
 
     public void bind_trigger (Gamepad.Trigger trigger, string control) {
@@ -193,35 +252,12 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public string? get_binding_for_dpad () {
-        string? controls[InputDirection.N_DIRECTIONS];
-
         foreach (var binding in bindings) {
-            if (binding.type != BUTTON)
-                continue;
-
-            var dir = InputDirection.from_button (binding.button);
-            if (dir != null)
-                controls[(!) dir] = binding.control;
+            if (binding.type == DPAD)
+                return binding.control;
         }
 
-        foreach (var dir in InputDirection.all ()) {
-            if (controls[dir] == null)
-                return null;
-
-            var parts = controls[dir].split (":", 2);
-
-            if (parts.length != 2 || parts[1] != dir.to_string ())
-                return null;
-
-            controls[dir] = parts[0];
-        }
-
-        for (int i = 0; i < controls.length - 1; i++) {
-            if (controls[i] != controls[i + 1])
-                return null;
-        }
-
-        return controls[0];
+        return null;
     }
 
     public string? get_binding_for_button (Gamepad.Button button) {
@@ -328,17 +364,13 @@ public class Highscore.GamepadBindings : Object {
 
         Binding[] ret = {};
 
-        List<weak Binding?>? values = null;
+        if (!(qualified_control in control_to_bindings))
+            return ret;
 
-        if (qualified_control in control_to_bindings)
-            values = control_to_bindings[qualified_control].get_values ();
-        else if (control in control_to_bindings)
-            values = control_to_bindings[control].get_values ();
+        var values = control_to_bindings[qualified_control].get_values ();
 
         if (values != null) {
-            values.sort ((a, b) => {
-                return (int) Binding.input_hash (a) - (int) Binding.input_hash (b);
-            });
+            values.sort (Binding.compare);
 
             foreach (var key in values)
                 ret += key;

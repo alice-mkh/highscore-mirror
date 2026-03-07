@@ -269,7 +269,15 @@ public class Highscore.PlayerInputHandler {
             return;
 
         foreach (var binding in bindings.list_bindings ()) {
-            if (binding.type == BUTTON) {
+            if (binding.type == DPAD) {
+                foreach (var dir in InputDirection.all ()) {
+                    var dir_str = dir.to_string ();
+                    var button = dir.get_button ();
+                    var control = @"$(binding.control):$dir_str";
+
+                    load_button_binding (controller, layer, button, control);
+                }
+            } else if (binding.type == BUTTON) {
                 load_button_binding (controller, layer, binding.button, binding.control);
             } else if (binding.type == TRIGGER) {
                 load_trigger_binding (controller, layer, binding.trigger, binding.control);
