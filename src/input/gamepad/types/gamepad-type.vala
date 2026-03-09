@@ -173,7 +173,7 @@ public abstract class Highscore.GamepadType : Object {
     public string? get_button_display_name (Gamepad.Button button) {
         var direction = InputDirection.from_button (button);
         if (direction != null) {
-            var dir_name = direction.get_short_display_name ();
+            var dir_name = direction.get_symbol ();
 
             return "%s (%s)".printf (dpad_name, dir_name);
         }
@@ -225,7 +225,7 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string get_stick_display_name_for_direction (Gamepad.Stick stick, InputDirection dir) {
-        var dir_name = dir.get_short_display_name ();
+        var dir_name = dir.get_symbol ();
 
         return "%s (%s)".printf (stick_names[stick], dir_name);
     }

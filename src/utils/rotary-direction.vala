@@ -36,7 +36,7 @@ public enum Highscore.RotaryDirection {
         }
     }
 
-    public string get_short_display_name () {
+    public string get_symbol () {
         switch (this) {
             case LEFT:
                 return _("↺");

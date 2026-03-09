@@ -22,7 +22,7 @@ public class Highscore.RotaryControl : Control {
         if (qualifier != null) {
             var direction = RotaryDirection.from_string (qualifier);
             if (direction != null)
-                return "%s (%s)".printf (name, direction.get_display_name ());
+                return "%s (%s)".printf (name, direction.get_symbol ());
         }
 
         return name;
