@@ -200,7 +200,7 @@ public abstract class Highscore.GamepadType : Object {
         return trigger_icons[trigger];
     }
 
-    public string? get_dpad_icon () {
+    public string? get_dpad_icon_name () {
         return dpad_icon;
     }
 
@@ -208,26 +208,24 @@ public abstract class Highscore.GamepadType : Object {
         return dpad_name;
     }
 
-    public string get_stick_name (Gamepad.Stick stick) {
+    public string get_stick_name (Gamepad.Stick stick, InputDirection? dir = null) {
+        if (dir != null) {
+            var dir_name = dir.get_symbol ();
+
+            return "%s (%s)".printf (stick_names[stick], dir_name);
+        }
+
         return stick_names[stick];
     }
 
-    public string get_stick_icon (Gamepad.Stick stick) {
+    public string get_stick_icon_name (Gamepad.Stick stick, InputDirection? dir = null) {
         string icon_name = stick_icons[stick];
+
+        if (dir != null) {
+            return @"$icon_name-$dir-symbolic";
+        }
 
         return @"$icon_name-symbolic";
-    }
-
-    public string get_stick_icon_for_direction (Gamepad.Stick stick, InputDirection dir) {
-        string icon_name = stick_icons[stick];
-
-        return @"$icon_name-$dir-symbolic";
-    }
-
-    public string get_stick_display_name_for_direction (Gamepad.Stick stick, InputDirection dir) {
-        var dir_name = dir.get_symbol ();
-
-        return "%s (%s)".printf (stick_names[stick], dir_name);
     }
 
     public bool get_use_triggers_for_navigation () {

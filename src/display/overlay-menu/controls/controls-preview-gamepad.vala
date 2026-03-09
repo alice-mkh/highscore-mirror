@@ -464,7 +464,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         heading.label = gamepad_type.get_dpad_name ();
         heading.visible = true;
 
-        var dpad_icon = gamepad_type.get_dpad_icon ();
+        var dpad_icon = gamepad_type.get_dpad_icon_name ();
         var dpad_name = gamepad_type.get_dpad_name ();
 
         foreach (var layer in layers) {
@@ -610,7 +610,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             if (control_name == null)
                 return;
 
-            var icon_name = gamepad_type.get_stick_icon (stick);
+            var icon_name = gamepad_type.get_stick_icon_name (stick);
             var name = gamepad_type.get_stick_name (stick);
 
             add_control (icon_name, name, control_name);
@@ -624,7 +624,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
                 if (control_name == null)
                     continue;
 
-                var icon_name = gamepad_type.get_stick_icon_for_direction (stick, dir);
+                var icon_name = gamepad_type.get_stick_icon_name (stick, dir);
                 var name = dir.get_display_name ();
 
                 add_control (icon_name, name, control_name);
