@@ -102,25 +102,25 @@ public class Highscore.GamepadDiagram : Adw.Bin {
                 continue;
 
             var id = gamepad_type.get_button_id (button);
-            var name = gamepad_type.get_button_name (button);
+            var name = gamepad_type.get_button_display_name (button);
 
             if (id == null || name == null)
                 continue;
 
-            diagram.add_button (id, _("%s Button").printf (name));
+            diagram.add_button (id, name);
         }
 
         foreach (var trigger in Gamepad.Trigger.all ()) {
             var id = gamepad_type.get_trigger_id (trigger);
-            var name = gamepad_type.get_trigger_name (trigger);
+            var name = gamepad_type.get_trigger_display_name (trigger);
 
             if (id == null || name == null)
                 continue;
 
             if (gamepad_type.has_digital_triggers)
-                diagram.add_button (id, _("%s Button").printf (name));
+                diagram.add_button (id, name);
             else
-                diagram.add_trigger (id, _("%s Trigger").printf (name));
+                diagram.add_trigger (id, name);
         }
 
         foreach (var stick in Gamepad.Stick.all ()) {

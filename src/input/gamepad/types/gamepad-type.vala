@@ -193,7 +193,7 @@ public abstract class Highscore.GamepadType : Object {
         if (has_digital_triggers)
             return _("%s Button").printf (trigger_names[trigger]);
         else
-            return _("%s Button").printf (trigger_names[trigger]);
+            return _("%s Trigger").printf (trigger_names[trigger]);
     }
 
     public string? get_trigger_icon_name (Gamepad.Trigger trigger) {

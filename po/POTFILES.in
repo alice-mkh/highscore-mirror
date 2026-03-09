@@ -36,7 +36,6 @@ src/input/gamepad/types/gamepad-type-steam-deck.vala
 src/input/gamepad/types/gamepad-type-switch-pro.vala
 src/input/gamepad/types/gamepad-type-unknown.vala
 src/input/gamepad/types/gamepad-type-xbox.vala
-src/input/gamepad/gamepad-diagram.vala
 src/input/gamepad/gamepad-map-button-popover.vala
 src/input/gamepad/gamepad-map-button-section.vala
 src/input/gamepad/gamepad-map-dpad-popover.vala
