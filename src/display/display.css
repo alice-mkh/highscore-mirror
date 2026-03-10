@@ -53,6 +53,11 @@ fullscreen-view .scrim {
   background: linear-gradient(to bottom, rgb(0 0 0 / 40%), transparent);
 }
 
+fullscreen-view .top-bar {
+  /* Make sure we don't get .devel stripes in-game */
+  background-image: none;
+}
+
 fullscreen-view .top-bar:not(.raised) {
   text-shadow: 0 0 16px rgb(0 0 0 / 70%);
   -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
