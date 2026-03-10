@@ -8,8 +8,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://github.com/alice-mkh/libchdr",
-            "branch" : "wip/alice/fix"
+            "url" : "https://github.com/rtissera/libchdr"
         }
     ]
 }
