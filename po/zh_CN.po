@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-02-26 22:21+0000\n"
-"PO-Revision-Date: 2026-02-27 08:34+0800\n"
+"POT-Creation-Date: 2026-03-09 13:27+0000\n"
+"PO-Revision-Date: 2026-03-11 13:54+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -230,7 +230,7 @@ msgstr "游戏库"
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:763 src/library/library-page.vala:766
+#: src/library/library-page.vala:789 src/library/library-page.vala:792
 msgid "Back"
 msgstr "返回"
 
@@ -248,158 +248,158 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.blp:292 src/display/display-page.blp:339
+#: src/display/display-page.blp:296 src/display/display-page.blp:343
 msgid "_Restart"
 msgstr "重启(_R)"
 
-#: src/display/display-page.blp:298 src/display/display-page.blp:345
+#: src/display/display-page.blp:302 src/display/display-page.blp:349
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.blp:306 src/display/display-page.blp:353
+#: src/display/display-page.blp:310 src/display/display-page.blp:357
 #: src/display/overlay-menu/overlay-menu.blp:80
 msgid "Show Con_trols"
 msgstr "显示控制(_T)"
 
-#: src/display/display-page.blp:314 src/display/display-page.blp:361
+#: src/display/display-page.blp:318 src/display/display-page.blp:365
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.blp:322 src/display/display-page.blp:369
+#: src/display/display-page.blp:326 src/display/display-page.blp:373
 #: src/library/library-grid-item.blp:74
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.blp:330 src/display/display-page.blp:384
-#: src/library/library-page.blp:290 src/properties/properties-main-page.blp:137
+#: src/display/display-page.blp:334 src/display/display-page.blp:388
+#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:137
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.blp:377 src/library/library-page.blp:276
+#: src/display/display-page.blp:381 src/library/library-page.blp:278
 msgid "_Open Game…"
 msgstr "打开游戏(_O)…"
 
-#: src/display/display-page.blp:389 src/library/library-page.blp:295
+#: src/display/display-page.blp:393 src/library/library-page.blp:297
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.blp:394 src/library/library-page.blp:300
+#: src/display/display-page.blp:398 src/library/library-page.blp:302
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "帮助(_H)"
 
-#: src/display/display-page.blp:399 src/library/library-page.blp:305
+#: src/display/display-page.blp:403 src/library/library-page.blp:307
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:348
+#: src/display/display-page.vala:350
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:365
+#: src/display/display-page.vala:367
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:538
+#: src/display/display-page.vala:540
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:585
+#: src/display/display-page.vala:587
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:589
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
 
-#: src/display/display-page.vala:595
+#: src/display/display-page.vala:597
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "安装下列固件以运行游戏：%s"
 
-#: src/display/display-page.vala:601
+#: src/display/display-page.vala:603
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:604
+#: src/display/display-page.vala:606
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:610 src/standalone-window.vala:75
+#: src/display/display-page.vala:612 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:611
+#: src/display/display-page.vala:613
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:684
+#: src/display/display-page.vala:686
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:715 src/display/display-page.vala:729
+#: src/display/display-page.vala:717 src/display/display-page.vala:731
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:716
+#: src/display/display-page.vala:718
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:720
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:730
+#: src/display/display-page.vala:732
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:751 src/display/secondary-window.vala:180
+#: src/display/display-page.vala:753 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:817
+#: src/display/display-page.vala:819
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:864
+#: src/display/display-page.vala:866
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:869
+#: src/display/display-page.vala:871
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:870
+#: src/display/display-page.vala:872
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:872
+#: src/display/display-page.vala:874
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:923 src/display/secondary-window.vala:146
+#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:927 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:949 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:951 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -407,38 +407,38 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:984
+#: src/display/display-page.vala:986
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1159
+#: src/display/display-page.vala:1164
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1163
+#: src/display/display-page.vala:1168
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1189
+#: src/display/display-page.vala:1194
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1221
+#: src/display/display-page.vala:1226
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1235
+#: src/display/display-page.vala:1240
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1236
+#: src/display/display-page.vala:1241
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1239
+#: src/display/display-page.vala:1244
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -526,7 +526,7 @@ msgstr "随后可随时从菜单查看控制按键"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:759
+#: src/library/library-page.vala:785
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -621,80 +621,6 @@ msgstr "摇杆"
 msgid "D-Pad"
 msgstr "十字键"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:67
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:74
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:81
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:86
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:91
-#: src/input/gamepad/types/gamepad-type-stadia.vala:13
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:13
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:13
-#: src/input/gamepad/types/gamepad-type-xbox.vala:39
-msgid "A"
-msgstr "A"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:68
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:75
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:82
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:87
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:92
-#: src/input/gamepad/types/gamepad-type-stadia.vala:14
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:14
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:14
-#: src/input/gamepad/types/gamepad-type-xbox.vala:40
-msgid "B"
-msgstr "B"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:69
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:83
-msgid "C"
-msgstr "C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:70
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:88
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:93
-#: src/input/gamepad/types/gamepad-type-stadia.vala:15
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:15
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:15
-#: src/input/gamepad/types/gamepad-type-xbox.vala:41
-#: src/widgets/icon-label.vala:66
-msgid "X"
-msgstr "X"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:71
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:89
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:94
-#: src/input/gamepad/types/gamepad-type-stadia.vala:16
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:16
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:16
-#: src/input/gamepad/types/gamepad-type-xbox.vala:42
-msgid "Y"
-msgstr "Y"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:72
-msgid "Z"
-msgstr "Z"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:76
-msgid "Up C"
-msgstr "上 C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:77
-msgid "Down C"
-msgstr "下 C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:78
-msgid "Left C"
-msgstr "左 C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:79
-msgid "Right C"
-msgstr "右 C"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:84
-msgid "D"
-msgstr "D"
-
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
@@ -735,40 +661,6 @@ msgstr "视图"
 msgid "Menu"
 msgstr "菜单"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:115
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:124
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:21
-#: src/input/gamepad/types/gamepad-type-xbox.vala:59
-msgid "L"
-msgstr "L"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:116
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:125
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:22
-#: src/input/gamepad/types/gamepad-type-xbox.vala:60
-msgid "R"
-msgstr "R"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:118
-#: src/input/gamepad/types/gamepad-type-xbox.vala:52
-msgid "LB"
-msgstr "LB"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:119
-#: src/input/gamepad/types/gamepad-type-xbox.vala:53
-msgid "RB"
-msgstr "RB"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:121
-#: src/input/gamepad/types/gamepad-type-xbox.vala:55
-msgid "LT"
-msgstr "LT"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:122
-#: src/input/gamepad/types/gamepad-type-xbox.vala:56
-msgid "RT"
-msgstr "RT"
-
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
 msgid "Z (Left)"
 msgstr "Z（左）"
@@ -776,50 +668,6 @@ msgstr "Z（左）"
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
 msgid "Z (Right)"
 msgstr "Z（右）"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
-#: src/input/gamepad/types/gamepad-type-sony.vala:45
-#: src/input/gamepad/types/gamepad-type-stadia.vala:24
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:24
-msgid "L2"
-msgstr "L2"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:132
-#: src/input/gamepad/types/gamepad-type-sony.vala:46
-#: src/input/gamepad/types/gamepad-type-stadia.vala:25
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:25
-msgid "R2"
-msgstr "R2"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:137
-#: src/input/gamepad/types/gamepad-type-xbox.vala:62
-msgid "LS"
-msgstr "LS"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:138
-#: src/input/gamepad/types/gamepad-type-xbox.vala:63
-msgid "RS"
-msgstr "RS"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:140
-#: src/input/gamepad/types/gamepad-type-sony.vala:48
-#: src/input/gamepad/types/gamepad-type-stadia.vala:27
-msgid "L3"
-msgstr "L3"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:143
-#: src/input/gamepad/types/gamepad-type-sony.vala:49
-#: src/input/gamepad/types/gamepad-type-stadia.vala:28
-msgid "R3"
-msgstr "R3"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:147
-msgid "P2"
-msgstr "P2"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:148
-msgid "P1"
-msgstr "P1"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
@@ -868,18 +716,6 @@ msgstr "分享"
 #: src/input/gamepad/types/gamepad-type-stadia.vala:18
 msgid "Options"
 msgstr "选项"
-
-#: src/input/gamepad/types/gamepad-type-sony.vala:42
-#: src/input/gamepad/types/gamepad-type-stadia.vala:21
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:21
-msgid "L1"
-msgstr "L1"
-
-#: src/input/gamepad/types/gamepad-type-sony.vala:43
-#: src/input/gamepad/types/gamepad-type-stadia.vala:22
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:22
-msgid "R1"
-msgstr "R1"
 
 #. Translators: Up until PS5 PlayStation controllers used the ⭕ button
 #. as select and the ❌ button as cancel in Japan, and the other way
@@ -931,22 +767,6 @@ msgstr "左摇杆"
 msgid "Right Joystick"
 msgstr "右摇杆"
 
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:30
-msgid "L4"
-msgstr "L4"
-
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:31
-msgid "R4"
-msgstr "R4"
-
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:32
-msgid "L5"
-msgstr "L5"
-
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:33
-msgid "R5"
-msgstr "R5"
-
 #. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
 msgid "QAM"
@@ -973,22 +793,6 @@ msgstr "Switch Pro 控制器"
 #: src/platforms/super-nes/super-nes-controller-set.vala:21
 msgid "Control Pad"
 msgstr "控制柄"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:18
-msgid "-"
-msgstr "-"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:19
-msgid "+"
-msgstr "+"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:24
-msgid "ZL"
-msgstr "ZL"
-
-#: src/input/gamepad/types/gamepad-type-switch-pro.vala:25
-msgid "ZR"
-msgstr "ZR"
 
 #: src/input/gamepad/types/gamepad-type-unknown.vala:6
 msgid "Generic"
@@ -1116,12 +920,16 @@ msgstr "点击控制来重新映射它们"
 msgid "Connect the gamepad to remap controls"
 msgstr "连接游戏手柄来重新映射控制"
 
-#: src/input/gamepad/types/gamepad-type.vala:171
-#: src/input/gamepad/types/gamepad-type.vala:184
-#: src/input/gamepad/types/gamepad-type.vala:186
+#: src/input/gamepad/types/gamepad-type.vala:181
+#: src/input/gamepad/types/gamepad-type.vala:194
 #, c-format
 msgid "%s Button"
 msgstr "%s 按钮"
+
+#: src/input/gamepad/types/gamepad-type.vala:196
+#, c-format
+msgid "%s Trigger"
+msgstr "%s 扳机"
 
 #: src/input/gamepad/gamepad-type-page.blp:5
 msgid "Select Gamepad Type"
@@ -1238,7 +1046,7 @@ msgstr "移至回收站(_M)"
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:961
+#: src/library/library-page.blp:65 src/library/library-page.vala:987
 #: src/properties/properties-main-page.vala:54
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1261,25 +1069,25 @@ msgstr "搜索游戏"
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.blp:233 src/library/library-page.vala:597
-#: src/library/library-page.vala:627
+#: src/library/library-page.blp:233 src/library/library-page.vala:623
+#: src/library/library-page.vala:653
 msgid "No Games Found"
 msgstr "未找到游戏"
 
-#: src/library/library-page.blp:283
+#: src/library/library-page.blp:285
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:595
+#: src/library/library-page.vala:25 src/library/library-page.vala:621
 #: src/application.vala:202
 msgid "All Games"
 msgstr "所有游戏"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:605
+#: src/library/library-page.vala:29 src/library/library-page.vala:631
 msgid "Recently Played"
 msgstr "最近玩过"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:615
+#: src/library/library-page.vala:33 src/library/library-page.vala:641
 msgid "Starred"
 msgstr "收藏游戏"
 
@@ -1287,103 +1095,103 @@ msgstr "收藏游戏"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:466
+#: src/library/library-page.vala:492
 #: src/preferences/preferences-backup-restore-page.vala:291
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "显示文件位置失败：%s"
 
-#: src/library/library-page.vala:476 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:502 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:525 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:551 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/library/library-page.vala:579
+#: src/library/library-page.vala:605
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:598 src/library/library-page.vala:628
+#: src/library/library-page.vala:624 src/library/library-page.vala:654
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.vala:607
+#: src/library/library-page.vala:633
 msgid "No Recent Games"
 msgstr "无最近游戏"
 
-#: src/library/library-page.vala:608
+#: src/library/library-page.vala:634
 msgid "Games will appear here if you play them"
 msgstr "您游玩过的游戏会出现在这里"
 
-#: src/library/library-page.vala:617
+#: src/library/library-page.vala:643
 msgid "No Starred Games"
 msgstr "无收藏游戏"
 
-#: src/library/library-page.vala:618
+#: src/library/library-page.vala:644
 msgid "Starred games will appear here"
 msgstr "已收藏的游戏会出现在这里"
 
-#: src/library/library-page.vala:765
+#: src/library/library-page.vala:791
 msgid "Run"
 msgstr "运行"
 
-#: src/library/library-page.vala:849
+#: src/library/library-page.vala:875
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "已从最近列表移除“%s”"
 
-#: src/library/library-page.vala:852
+#: src/library/library-page.vala:878
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "已将“%s”移至回收站"
 
-#: src/library/library-page.vala:855
+#: src/library/library-page.vala:881
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "已取消收藏“%s”"
 
-#: src/library/library-page.vala:863
+#: src/library/library-page.vala:889
 msgid "_Undo"
 msgstr "撤消(_U)"
 
-#: src/library/library-page.vala:874
+#: src/library/library-page.vala:900
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "已从最近列表移除 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:881
+#: src/library/library-page.vala:907
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "已将 <span font_features='tnum=1'>%d</span> 个游戏移至回收站"
 
-#: src/library/library-page.vala:888
+#: src/library/library-page.vala:914
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "已取消收藏 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:942
+#: src/library/library-page.vala:968
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "移至回收站失败：%s"
 
-#: src/library/library-page.vala:957
+#: src/library/library-page.vala:983
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "删除“%s”吗？"
 
-#: src/library/library-page.vala:958
+#: src/library/library-page.vala:984
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
-#: src/library/library-page.vala:962 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:988 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -3036,6 +2844,10 @@ msgstr "方块"
 msgid "Circle"
 msgstr "圆圈"
 
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
 #: src/widgets/progress-dialog.vala:43
 msgid "%.01lf%% complete"
 msgstr "完成 %.01lf%%"
@@ -3155,6 +2967,108 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:157
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "A"
+#~ msgstr "A"
+
+#~ msgid "B"
+#~ msgstr "B"
+
+#~ msgid "C"
+#~ msgstr "C"
+
+#~ msgid "Y"
+#~ msgstr "Y"
+
+#~ msgid "Z"
+#~ msgstr "Z"
+
+#~ msgid "Up C"
+#~ msgstr "上 C"
+
+#~ msgid "Down C"
+#~ msgstr "下 C"
+
+#~ msgid "Left C"
+#~ msgstr "左 C"
+
+#~ msgid "Right C"
+#~ msgstr "右 C"
+
+#~ msgid "D"
+#~ msgstr "D"
+
+#~ msgid "L"
+#~ msgstr "L"
+
+#~ msgid "R"
+#~ msgstr "R"
+
+#~ msgid "LB"
+#~ msgstr "LB"
+
+#~ msgid "RB"
+#~ msgstr "RB"
+
+#~ msgid "LT"
+#~ msgstr "LT"
+
+#~ msgid "RT"
+#~ msgstr "RT"
+
+#~ msgid "L2"
+#~ msgstr "L2"
+
+#~ msgid "R2"
+#~ msgstr "R2"
+
+#~ msgid "LS"
+#~ msgstr "LS"
+
+#~ msgid "RS"
+#~ msgstr "RS"
+
+#~ msgid "L3"
+#~ msgstr "L3"
+
+#~ msgid "R3"
+#~ msgstr "R3"
+
+#~ msgid "P2"
+#~ msgstr "P2"
+
+#~ msgid "P1"
+#~ msgstr "P1"
+
+#~ msgid "L1"
+#~ msgstr "L1"
+
+#~ msgid "R1"
+#~ msgstr "R1"
+
+#~ msgid "L4"
+#~ msgstr "L4"
+
+#~ msgid "R4"
+#~ msgstr "R4"
+
+#~ msgid "L5"
+#~ msgstr "L5"
+
+#~ msgid "R5"
+#~ msgstr "R5"
+
+#~ msgid "-"
+#~ msgstr "-"
+
+#~ msgid "+"
+#~ msgstr "+"
+
+#~ msgid "ZL"
+#~ msgstr "ZL"
+
+#~ msgid "ZR"
+#~ msgstr "ZR"
 
 #~ msgid "Built-in"
 #~ msgstr "内置"
