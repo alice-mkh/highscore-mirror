@@ -1,0 +1,3422 @@
+# Kazakh translation for highscore.
+# Copyright (C) 2026 highscore's COPYRIGHT HOLDER
+# This file is distributed under the same license as the highscore package.
+# Baurzhan Muftakhidinov <baurthefirst@gmail.com>,  2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: highscore gnome-40\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2026-03-14 12:13+0000\n"
+"PO-Revision-Date: 2026-03-15 01:36+0500\n"
+"Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
+"Language-Team: Kazakh <Kazakh>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 3.9\n"
+
+#: data/app.drey.Highscore.desktop.in.in:2
+#: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
+#: src/library/library-page.blp:114 src/main-window.blp:5 src/main-window.vala:80
+#: src/standalone-window.blp:5
+msgid "Highscore"
+msgstr "Highscore"
+
+#: data/app.drey.Highscore.desktop.in.in:3
+msgid "Retro game player"
+msgstr "Ретро ойындар ойнатқышы"
+
+#: data/app.drey.Highscore.desktop.in.in:4
+#: data/app.drey.Highscore.metainfo.xml.in.in:13
+msgid "Play retro games"
+msgstr "Ретро ойындарды ойнау"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/app.drey.Highscore.desktop.in.in:6
+msgid "game;videogame;video game;player;retro;"
+msgstr "ойын;видеоойын;ойнатқыш;ретро;"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:16
+msgid "No description"
+msgstr "Сипаттамасы жоқ"
+
+#: search-provider/platform-list.vala:9
+#: src/platforms/atari-2600/atari-2600-platform.vala:7
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
+#: search-provider/platform-list.vala:10
+#: src/platforms/atari-7800/atari-7800-platform.vala:7
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
+#: search-provider/platform-list.vala:11
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:12
+#: src/platforms/atari-lynx/atari-lynx-platform.vala:7
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12 src/platforms/fds/fds-platform.vala:8
+msgid "Famicom Disk System"
+msgstr "Famicom Disk System"
+
+#: search-provider/platform-list.vala:13
+#: src/platforms/game-boy/game-boy-controller-set.vala:12
+#: src/platforms/game-boy/game-boy-model.vala:44
+#: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:14
+#: src/platforms/game-boy/game-boy-properties.blp:6
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
+msgid "Game Boy"
+msgstr "Game Boy"
+
+#: search-provider/platform-list.vala:14
+#: src/platforms/game-boy/game-boy-model.vala:48
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:7
+msgid "Game Boy Color"
+msgstr "Game Boy Color"
+
+#: search-provider/platform-list.vala:15
+#: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:12
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: search-provider/platform-list.vala:16
+#: src/platforms/game-gear/game-gear-controller-set.vala:12
+#: src/platforms/game-gear/game-gear-platform.vala:7
+msgid "Game Gear"
+msgstr "Game Gear"
+
+#. translators: also known as "Sega Mark III" in eastern Asia
+#: search-provider/platform-list.vala:17
+#: src/platforms/master-system/master-system-platform.vala:8
+#: src/platforms/master-system/master-system-properties.blp:6
+msgid "Master System"
+msgstr "Master System"
+
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:18
+#: src/platforms/mega-drive/mega-drive-platform.vala:8
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
+#. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other
+#. places
+#: search-provider/platform-list.vala:19
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:8
+msgid "Sega 32X"
+msgstr "Sega 32X"
+
+#. translators: known as "Mega-CD" in most of the world
+#: search-provider/platform-list.vala:20
+#: src/platforms/mega-cd/mega-cd-platform.vala:8
+msgid "Sega CD"
+msgstr "Sega CD"
+
+#. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
+#: search-provider/platform-list.vala:21
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:8
+msgid "Sega CD 32X"
+msgstr "Sega CD 32X"
+
+#: search-provider/platform-list.vala:22
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:7
+msgid "Neo Geo Pocket"
+msgstr "Neo Geo Pocket"
+
+#: search-provider/platform-list.vala:23
+#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
+msgid "Neo Geo Pocket Color"
+msgstr "Neo Geo Pocket Color"
+
+#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+#. is used instead of "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:10
+msgid "Nintendo (NES)"
+msgstr "Nintendo (NES)"
+
+#: search-provider/platform-list.vala:25
+#: src/platforms/nintendo-64/nintendo-64-platform.vala:7
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
+#: search-provider/platform-list.vala:26
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:12
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:7
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:15
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
+
+#. translators: known as "PC Engine" in eastern Asia and France
+#: search-provider/platform-list.vala:27
+#: src/platforms/pc-engine/pc-engine-platform.vala:8
+#: src/platforms/pc-engine/pc-engine-properties.blp:6
+msgid "TurboGrafx-16"
+msgstr "TurboGrafx-16"
+
+#. translators: known as "CD-ROM²" in eastern Asia and France
+#: search-provider/platform-list.vala:28
+#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:8
+msgid "TurboGrafx-CD"
+msgstr "TurboGrafx-CD"
+
+#: search-provider/platform-list.vala:29
+#: src/input/gamepad/types/gamepad-type-sony.vala:51
+#: src/platforms/playstation/playstation-platform.vala:7
+#: src/platforms/playstation/playstation-properties.blp:9
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: search-provider/platform-list.vala:30
+#: src/platforms/sega-saturn/sega-saturn-platform.vala:7
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
+#: search-provider/platform-list.vala:31
+#: src/platforms/sg-1000/sg-1000-platform.vala:7
+msgid "SG-1000"
+msgstr "SG-1000"
+
+#. translators: known as "Super Famicom" in eastern Asia.
+#. "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: search-provider/platform-list.vala:32
+#: src/platforms/super-nes/super-nes-platform.vala:11
+msgid "Super Nintendo (SNES)"
+msgstr "Super Nintendo (SNES)"
+
+#: search-provider/platform-list.vala:33
+#: src/platforms/game-boy/game-boy-model.vala:52
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
+msgid "Super Game Boy"
+msgstr "Super Game Boy"
+
+#: search-provider/platform-list.vala:34
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:12
+#: src/platforms/virtual-boy/virtual-boy-platform.vala:7
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
+
+#: search-provider/platform-list.vala:35
+#: src/platforms/wonderswan/wonderswan-platform.vala:7
+msgid "WonderSwan"
+msgstr "WonderSwan"
+
+#: search-provider/platform-list.vala:36
+#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
+msgid "WonderSwan Color"
+msgstr "WonderSwan Color"
+
+#: src/display/display-page.blp:88 src/display/display-page.blp:152
+#: src/library/library-page.blp:5 src/preferences/preferences-general-page.blp:11
+msgid "Library"
+msgstr "Кітапхана"
+
+#: src/display/display-page.blp:92 src/display/display-page.blp:156
+#: src/display/overlay-menu/overlay-menu-page.vala:9
+#: src/input/gamepad/types/gamepad-type-xbox.vala:45
+#: src/library/library-page.vala:789 src/library/library-page.vala:792
+msgid "Back"
+msgstr "Артқа"
+
+#: src/display/display-page.blp:103 src/display/display-page.blp:167
+msgid "_Add to Library"
+msgstr "Кітапханаға _қосу"
+
+#: src/display/display-page.blp:113 src/display/display-page.blp:182
+#: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
+msgid "Restore"
+msgstr "Қалпына келтіру"
+
+#: src/display/display-page.blp:133 src/display/display-page.blp:204
+#: src/display/secondary-window.blp:49 src/display/secondary-window.blp:80
+msgid "Fullscreen"
+msgstr "Толық экран"
+
+#: src/display/display-page.blp:296 src/display/display-page.blp:343
+msgid "_Restart"
+msgstr "Қа_йта іске қосу"
+
+#: src/display/display-page.blp:302 src/display/display-page.blp:349
+msgid "_Snapshots"
+msgstr "_Снапшоттар"
+
+#: src/display/display-page.blp:310 src/display/display-page.blp:357
+#: src/display/overlay-menu/overlay-menu.blp:80
+msgid "Show Con_trols"
+msgstr "Басқару тетіктерін көр_сету"
+
+#: src/display/display-page.blp:318 src/display/display-page.blp:365
+msgid "_Screenshot"
+msgstr "_Скриншот"
+
+#: src/display/display-page.blp:326 src/display/display-page.blp:373
+#: src/library/library-grid-item.blp:83
+msgid "_Properties"
+msgstr "Қа_сиеттер"
+
+#: src/display/display-page.blp:334 src/display/display-page.blp:388
+#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:137
+#: src/standalone-window.blp:95
+msgid "_Preferences"
+msgstr "_Баптаулар"
+
+#: src/display/display-page.blp:381 src/library/library-page.blp:278
+msgid "_Open Game…"
+msgstr "Ойынды _ашу…"
+
+#: src/display/display-page.blp:393 src/library/library-page.blp:297
+#: src/standalone-window.blp:100
+msgid "_Keyboard Shortcuts"
+msgstr "_Пернетақта жарлықтары"
+
+#: src/display/display-page.blp:398 src/library/library-page.blp:302
+#: src/standalone-window.blp:105
+msgid "_Help"
+msgstr "_Көмек"
+
+#: src/display/display-page.blp:403 src/library/library-page.blp:307
+#: src/standalone-window.blp:110
+msgid "_About Highscore"
+msgstr "Highscore _туралы"
+
+#: src/display/display-page.vala:350
+#, c-format
+msgid "Failed to save the game: %s"
+msgstr "Ойынды сақтау сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:367
+#, c-format
+msgid "Failed to save before loading: %s"
+msgstr "Жүктеу алдында сақтау сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:540
+#, c-format
+msgid "Failed to launch URI: %s"
+msgstr "URI ашу сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:587
+msgid "Install firmware to run the game"
+msgstr "Ойынды іске қосу үшін микробағдарламаны орнатыңыз"
+
+#: src/display/display-page.vala:589
+#, c-format
+msgid "Install %s to run the game"
+msgstr "Ойынды іске қосу үшін %s орнатыңыз"
+
+#: src/display/display-page.vala:597
+#, c-format
+msgid "Install the following firmware to run the game: %s"
+msgstr "Ойынды іске қосу үшін келесі микробағдарламаны орнатыңыз: %s"
+
+#: src/display/display-page.vala:603
+msgid "Missing Firmware"
+msgstr "Микробағдарлама табылмады"
+
+#: src/display/display-page.vala:606
+msgid "Install _Firmware"
+msgstr "Микробағдарламаны _орнату"
+
+#: src/display/display-page.vala:612 src/standalone-window.vala:75
+#: src/standalone-window.vala:82
+msgid "Unable to run the game"
+msgstr "Ойынды іске қосу мүмкін емес"
+
+#: src/display/display-page.vala:613
+#, c-format
+msgid "Failed to start the game: %s"
+msgstr "Ойынды бастау сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:686
+msgid "Unable to stop core"
+msgstr "Өзек жұмысын тоқтату мүмкін емес"
+
+#: src/display/display-page.vala:717 src/display/display-page.vala:731
+msgid "Missing Core"
+msgstr "Өзек табылмады"
+
+#: src/display/display-page.vala:718
+#, c-format
+msgid "Install %s extension to run the game"
+msgstr "Ойынды іске қосу үшін %s кеңейтуін орнатыңыз"
+
+#: src/display/display-page.vala:720
+msgid "Install _Extension"
+msgstr "_Кеңейтуді орнату"
+
+#: src/display/display-page.vala:732
+#, c-format
+msgid "No %s core found"
+msgstr "%s өзегі табылмады"
+
+#: src/display/display-page.vala:753 src/display/secondary-window.vala:182
+msgid "Game Crashed"
+msgstr "Ойын жұмысы күтпеген жерден аяқталды"
+
+#: src/display/display-page.vala:819
+#, c-format
+msgid "Failed to load snapshot: %s"
+msgstr "Снапшотты жүктеу сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:866
+#, c-format
+msgid "Failed to save data and stop: %s"
+msgstr "Деректерді сақтау және тоқтату сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:871
+msgid "Game Powered Off"
+msgstr "Ойын қуаты сөндірілді"
+
+#: src/display/display-page.vala:872
+msgid "Press Restart to continue"
+msgstr "Жалғастыру үшін қайта іске қосыңыз"
+
+#: src/display/display-page.vala:874
+msgid "Restart"
+msgstr "Қайта іске қосу"
+
+#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
+#, c-format
+msgid "%s – Paused"
+msgstr "%s – Аялдатылды"
+
+#: src/display/display-page.vala:927 src/display/secondary-window.vala:150
+msgid "Paused"
+msgstr "Аялдатылды"
+
+#: src/display/display-page.vala:951 src/display/secondary-window.vala:162
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#. Translators: This is displayed if the user tries to log out,
+#. * shutdown, or reboot while a game is running, %s is the game's
+#. * title
+#: src/display/display-page.vala:986
+#, c-format
+msgid "Playing %s"
+msgstr "%s ойнатылуда"
+
+#: src/display/display-page.vala:1164
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#: src/display/display-page.vala:1168
+msgid "Click to view controls"
+msgstr "Басқару тетіктерін көру үшін шертіңіз"
+
+#: src/display/display-page.vala:1194
+#, c-format
+msgid "Failed to open screenshot: %s"
+msgstr "Скриншотты ашу сәтсіз аяқталды: %s"
+
+#: src/display/display-page.vala:1226
+msgid "Saving Screenshot"
+msgstr "Скриншотты сақтау"
+
+#: src/display/display-page.vala:1240
+msgid "Screenshot Saved"
+msgstr "Скриншот сақталды"
+
+#: src/display/display-page.vala:1241
+msgid "Click to open"
+msgstr "Ашу үшін шертіңіз"
+
+#: src/display/display-page.vala:1244
+#, c-format
+msgid "Failed to save screenshot: %s"
+msgstr "Скриншотты сақтау сәтсіз аяқталды: %s"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:25
+#: src/display/overlay-menu/controls/controls-preview.vala:178
+#: src/display/overlay-menu/controls/controls-preview.vala:186
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:57
+#: src/preferences/input/input-device-row.vala:24
+#, c-format
+msgid "Player %u"
+msgstr "Ойыншы %u"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:118
+#: src/input/input-device-manager.vala:46
+#: src/preferences/input/input-device-row.vala:59
+msgid "Keyboard"
+msgstr "Пернетақта"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:128
+#: src/display/overlay-menu/controls/controls-preview.vala:133
+#: src/input/input-device-manager.vala:48
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48
+#: src/preferences/input/input-device-row.vala:60
+#: src/preferences/input/preferences-input-page.blp:44
+msgid "Touchscreen"
+msgstr "Сенсорлық экран"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:129
+msgid "Use on-screen controls to control the game"
+msgstr "Ойынды басқару үшін экрандағы басқару тетіктерін қолданыңыз"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:143
+msgid "No Controller"
+msgstr "Контроллер жоқ"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:406
+msgid "Open Menu"
+msgstr "Мәзірді ашу"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:507
+msgid "Face Buttons"
+msgstr "Негізгі батырмалар"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
+#: src/input/controls-config.vala:223
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
+msgid "C Buttons"
+msgstr "C батырмалары"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:636
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:645
+msgid "Pointer"
+msgstr "Курсор"
+
+#: src/display/overlay-menu/overlay-menu.blp:52
+msgid "_Resume"
+msgstr "Жалға_стыру"
+
+#: src/display/overlay-menu/overlay-menu.blp:57
+msgid "R_estart"
+msgstr "Қайта і_ске қосу"
+
+#: src/display/overlay-menu/overlay-menu.blp:64
+msgid "Quick _Save"
+msgstr "Жылдам _сақтау"
+
+#: src/display/overlay-menu/overlay-menu.blp:69
+msgid "Quick _Load"
+msgstr "Жылдам _жүктеу"
+
+#: src/display/overlay-menu/overlay-menu.blp:87
+#: src/welcome/welcome-finish-page.blp:11
+msgid "_Close"
+msgstr "_Жабу"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.vala:24
+msgid "Continue"
+msgstr "Жалғастыру"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.blp:22
+msgid "Controls can be viewed from menu at any time later"
+msgstr "Басқару тетіктерін кейінірек кез келген уақытта мәзірден көруге болады"
+
+#: src/display/overlay-menu/overlay-menu-page-menu.vala:31
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-unknown.vala:18
+#: src/library/library-page.vala:785
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
+#: src/platforms/game-boy/game-boy-controller-set.vala:32
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
+#: src/platforms/nes/nes-controller-set.vala:35
+#: src/platforms/nes/nes-controller-set.vala:74
+#: src/platforms/nes/nes-controller-set.vala:111
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
+#: src/platforms/super-nes/super-nes-controller-set.vala:43
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
+#: src/preferences/preferences-backup-restore-page.vala:37
+msgid "Select"
+msgstr "Select"
+
+#: src/display/screenshot.vala:126
+msgid "Screenshots"
+msgstr "Скриншоттар"
+
+#: src/firmware/firmware-manager.vala:121
+msgid "Not a firmware"
+msgstr "Микробағдарлама емес"
+
+#: src/input/controls-config.vala:226
+msgid "Control Pad and L"
+msgstr "Басқару панелі және L"
+
+#: src/input/controls-config.vala:229
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
+#: src/input/gamepad/types/gamepad-type-sony.vala:54
+#: src/input/gamepad/types/gamepad-type-stadia.vala:36
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:28
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:33
+#: src/input/gamepad/types/gamepad-type-unknown.vala:28
+#: src/input/gamepad/types/gamepad-type-unknown.vala:33
+#: src/input/gamepad/types/gamepad-type-xbox.vala:76
+#: src/platforms/playstation/playstation-controller-set.vala:82
+msgid "Right Stick"
+msgstr "Оң жақ стик"
+
+#: src/input/controls-config.vala:232
+#: src/input/gamepad/types/gamepad-type-sony.vala:27
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
+#: src/input/gamepad/types/gamepad-type-xbox.vala:37
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:68
+msgid "Directional Pad"
+msgstr "Бағыттау панелі"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:22
+msgid "8BitDo"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:27
+msgid "8BitDo M30"
+msgstr "8BitDo M30"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:31
+msgid "8BitDo Micro"
+msgstr "8BitDo Micro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:35
+msgid "8BitDo SN30 Pro"
+msgstr "8BitDo SN30 Pro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:39
+msgid "8BitDo SN30 Pro Xbox"
+msgstr "8BitDo SN30 Pro Xbox"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:43
+msgid "8BitDo Pro 2"
+msgstr "8BitDo Pro 2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:47
+msgid "8BitDo 64 Controller"
+msgstr "8BitDo 64 Controller"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:51
+msgid "8BitDo NEOGEO"
+msgstr "8BitDo NEOGEO"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:159
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:23
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:51
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:79
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:19
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:17
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:19
+msgid "Joystick"
+msgstr "Джойстик"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
+#: src/input/gamepad/types/gamepad-type-unknown.vala:11
+msgid "D-Pad"
+msgstr "D-Pad"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
+msgid "-Select"
+msgstr "-Select"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:99
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:111
+msgid "+Start"
+msgstr "+Start"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
+#: src/input/gamepad/types/gamepad-type-unknown.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:46
+#: src/platforms/game-boy/game-boy-controller-set.vala:33
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
+#: src/platforms/nes/nes-controller-set.vala:36
+#: src/platforms/nes/nes-controller-set.vala:75
+#: src/platforms/nes/nes-controller-set.vala:112
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
+#: src/platforms/super-nes/super-nes-controller-set.vala:44
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:49
+msgid "Start"
+msgstr "Start"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:48
+msgid "View"
+msgstr "Көрініс"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
+#: src/input/gamepad/types/gamepad-type-stadia.vala:19
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:49
+msgid "Menu"
+msgstr "Мәзір"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
+msgid "Z (Left)"
+msgstr "Z (Сол)"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
+msgid "Z (Right)"
+msgstr "Z (Оң)"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
+#: src/input/gamepad/types/gamepad-type-xbox.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:67
+msgid "Xbox"
+msgstr "Xbox"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:154
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
+#: src/input/gamepad/types/gamepad-type-unknown.vala:30
+msgid "Home"
+msgstr "Home"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:161
+#: src/input/gamepad/types/gamepad-type-sony.vala:53
+#: src/input/gamepad/types/gamepad-type-stadia.vala:35
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:32
+#: src/input/gamepad/types/gamepad-type-unknown.vala:27
+#: src/input/gamepad/types/gamepad-type-unknown.vala:32
+#: src/input/gamepad/types/gamepad-type-xbox.vala:75
+#: src/platforms/playstation/playstation-controller-set.vala:77
+msgid "Left Stick"
+msgstr "Сол жақ стик"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:17
+msgid "Sony"
+msgstr "Sony"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:21
+msgid "DualShock 4"
+msgstr "DualShock 4"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:24
+msgid "DualSense"
+msgstr "DualSense"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:35
+#: src/input/gamepad/types/gamepad-type-sony.vala:38
+#: src/input/gamepad/types/gamepad-type-xbox.vala:71
+msgid "Share"
+msgstr "Share"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:36
+#: src/input/gamepad/types/gamepad-type-sony.vala:39
+#: src/input/gamepad/types/gamepad-type-stadia.vala:18
+msgid "Options"
+msgstr "Options"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/input/gamepad/types/gamepad-type-sony.vala:65
+msgid "cross"
+msgstr "крест"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:6
+#: src/input/gamepad/types/gamepad-type-stadia.vala:30
+msgid "Stadia"
+msgstr "Stadia"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:9
+msgid "Stadia Controller"
+msgstr "Stadia контроллері"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:11
+msgid "Direction Pad"
+msgstr "Бағыттау панелі"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:32
+msgid "Assistant"
+msgstr "Assistant"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:33
+msgid "Capture"
+msgstr "Capture"
+
+#. Translators: Steam button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:6
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:36
+msgid "Steam"
+msgstr "Steam"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:9
+msgid "Steam Deck"
+msgstr "Steam Deck"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:27
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:41
+msgid "Left Joystick"
+msgstr "Сол жақ джойстик"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:28
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:42
+msgid "Right Joystick"
+msgstr "Оң жақ джойстик"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
+msgid "QAM"
+msgstr "QAM"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
+msgid "Nintendo"
+msgstr "Nintendo"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:9
+msgid "Switch Pro Controller"
+msgstr "Switch Pro контроллері"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
+#: src/platforms/game-boy/game-boy-controller-set.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:20
+#: src/platforms/master-system/master-system-controller-set.vala:15
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:13
+#: src/platforms/nes/nes-controller-set.vala:21
+#: src/platforms/nes/nes-controller-set.vala:60
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
+#: src/platforms/super-nes/super-nes-controller-set.vala:21
+msgid "Control Pad"
+msgstr "Басқару панелі"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:6
+msgid "Generic"
+msgstr "Жалпы"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:9
+msgid "Unknown"
+msgstr "Белгісіз"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:13
+msgid "Top"
+msgstr "Үстіңгі"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:14
+#: src/input/gamepad/types/gamepad-type-unknown.vala:24
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44
+#: src/utils/input-direction.vala:45 src/utils/rotary-direction.vala:31
+msgid "Left"
+msgstr "Сол жақ"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:15
+msgid "Bottom"
+msgstr "Астыңғы"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:16
+#: src/input/gamepad/types/gamepad-type-unknown.vala:25
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46
+#: src/utils/input-direction.vala:47 src/utils/rotary-direction.vala:33
+msgid "Right"
+msgstr "Оң жақ"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:21
+msgid "Left Shoulder"
+msgstr "Сол жақ иық"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:22
+msgid "Right Shoulder"
+msgstr "Оң жақ иық"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:23
+msgid "Xbox 360"
+msgstr "Xbox 360"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:27
+msgid "Xbox One"
+msgstr "Xbox One"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:31
+msgid "Xbox Series S|X"
+msgstr "Xbox Series S|X"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:67
+msgid "Xbox Guide"
+msgstr "Xbox Guide"
+
+#: src/input/gamepad/gamepad-map-button-popover.vala:15
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:31
+#, c-format
+msgid "Press the %s button"
+msgstr "%s батырмасын басыңыз"
+
+#: src/input/gamepad/gamepad-map-button-section.vala:42
+#: src/input/gamepad/gamepad-map-stick-section.vala:47
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:39
+msgid "_Unset"
+msgstr "Орнат_пау"
+
+#: src/input/gamepad/gamepad-map-dpad-popover.vala:15
+#, c-format
+msgid "Move %s"
+msgstr "%s жылжыту"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Horizontal"
+msgstr "Горизонталды"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Move the stick horizontally"
+msgstr "Стикті горизонталды жылжытыңыз"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:63
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:16
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:10
+msgid "Vertical"
+msgstr "Вертикалды"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press"
+msgstr "Басу"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press the stick"
+msgstr "Стикті басыңыз"
+
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
+#, c-format
+msgid "Press the %s trigger"
+msgstr "%s триггерін басыңыз"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:8
+msgid "Enabled"
+msgstr "Іске қосылған"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:12
+msgid "Name"
+msgstr "Аты"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:18
+msgid "Type"
+msgstr "Түрі"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:30
+msgid "Invert Navigation"
+msgstr "Навигацияны инверсиялау"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:31
+msgid "Swap select and cancel buttons"
+msgstr "Таңдау және бас тарту батырмаларының орындарын ауыстыру"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:55
+msgid "Click on the controls to remap them"
+msgstr "Басқару тетіктерін қайта тағайындау үшін оларға шертіңіз"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:65
+msgid "Connect the gamepad to remap controls"
+msgstr "Басқару тетіктерін қайта тағайындау үшін геймпадты қосыңыз"
+
+#: src/input/gamepad/types/gamepad-type.vala:181
+#: src/input/gamepad/types/gamepad-type.vala:194
+#, c-format
+msgid "%s Button"
+msgstr "%s батырмасы"
+
+#: src/input/gamepad/types/gamepad-type.vala:196
+#, c-format
+msgid "%s Trigger"
+msgstr "%s триггері"
+
+#: src/input/gamepad/gamepad-type-page.blp:5
+msgid "Select Gamepad Type"
+msgstr "Геймпад түрін таңдау"
+
+#: src/input/gamepad/gamepad-type-page.blp:32
+msgid "Search gamepad types"
+msgstr "Геймпад түрлерін іздеу"
+
+#: src/input/gamepad/gamepad-type-page.blp:72
+msgid "No Types Found"
+msgstr "Түрлер табылмады"
+
+#: src/input/gamepad/gamepad-type-page.blp:73 src/library/library-page.blp:234
+msgid "Try a different search"
+msgstr "Басқаша іздеп көріңіз"
+
+#: src/input/input-device-manager.vala:44
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/input/input-device-row.vala:58
+msgid "None"
+msgstr "Ешқандай"
+
+#: src/input/input-device-manager.vala:58
+#, c-format
+msgid "Auto (%s)"
+msgstr "Авто (%s)"
+
+#: src/input/keyboard/keyboard-utils.vala:10
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/input/keyboard/keyboard-utils.vala:14
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/input/keyboard/keyboard-utils.vala:18
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/input/keyboard/keyboard-utils.vala:22
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:33
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "С"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "О"
+
+#: src/input/keyboard/keyboard-utils.vala:74
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Page Down"
+
+#: src/library/game-loader.vala:142
+#, c-format
+msgid "disc %d"
+msgstr "%d дискісі"
+
+#: src/library/game-loader.vala:149
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Келесі медиа табылмады: %s"
+
+#: src/library/game-loader.vala:157
+msgid "Unsupported format"
+msgstr "Қолдау көрсетілмейтін пішім"
+
+#: src/library/library.vala:769
+#, c-format
+msgid "Failed to move '%s' to trash: %s"
+msgstr "'%s' қоқыс шелегіне тастау сәтсіз аяқталды: %s"
+
+#: src/library/library.vala:784
+#, c-format
+msgid "Failed to unstar '%s': %s"
+msgstr "'%s' таңдаулыдан алып тастау сәтсіз аяқталды: %s"
+
+#: src/library/library-grid-item.blp:51
+msgid "_Open in New Window"
+msgstr "Жаңа терезеде _ашу"
+
+#: src/library/library-grid-item.blp:58
+msgid "_Star"
+msgstr "Таңдау_лы"
+
+#: src/library/library-grid-item.blp:64
+msgid "_Unstar"
+msgstr "Таңдаулыдан а_лып тастау"
+
+#: src/library/library-grid-item.blp:70
+msgid "_Remove from Recent"
+msgstr "Соңғылардан ө_шіру"
+
+#: src/library/library-grid-item.blp:76
+msgid "_Move to Trash"
+msgstr "_Қоқыс шелегіне тастау"
+
+#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:60
+msgid "Scanning…"
+msgstr "Сканерлеу…"
+
+#: src/library/library-page.blp:65 src/library/library-page.vala:987
+#: src/properties/properties-main-page.vala:54 src/snapshot/snapshot-row.vala:52
+#: src/welcome/welcome-library-page.blp:80 src/widgets/progress-dialog.blp:23
+msgid "_Cancel"
+msgstr "_Бас тарту"
+
+#: src/library/library-page.blp:149
+msgid "Show Sidebar"
+msgstr "Бүйірлік панельді көрсету"
+
+#: src/library/library-page.blp:166
+msgid "Search"
+msgstr "Іздеу"
+
+#: src/library/library-page.blp:180
+msgid "Search games"
+msgstr "Ойындарды іздеу"
+
+#: src/library/library-page.blp:210
+msgid "Open Library Folder"
+msgstr "Кітапхана бумасын ашу"
+
+#: src/library/library-page.blp:233 src/library/library-page.vala:623
+#: src/library/library-page.vala:653
+msgid "No Games Found"
+msgstr "Ойындар табылмады"
+
+#: src/library/library-page.blp:285
+msgid "_Rescan Library"
+msgstr "Кітапхананы қайта _сканерлеу"
+
+#: src/library/library-page.vala:25 src/library/library-page.vala:621
+#: src/application.vala:202
+msgid "All Games"
+msgstr "Барлық ойындар"
+
+#: src/library/library-page.vala:29 src/library/library-page.vala:631
+msgid "Recently Played"
+msgstr "Жақында ойналған"
+
+#: src/library/library-page.vala:33 src/library/library-page.vala:641
+msgid "Starred"
+msgstr "Таңдаулы"
+
+#: src/library/library-page.vala:64
+msgid "Firmware Missing"
+msgstr "Микробағдарлама табылмады"
+
+#: src/library/library-page.vala:492
+#: src/preferences/preferences-backup-restore-page.vala:291
+#, c-format
+msgid "Failed to show in Files: %s"
+msgstr "Файлдарда көрсету сәтсіз аяқталды: %s"
+
+#: src/library/library-page.vala:502 src/welcome/welcome-library-page.vala:97
+#, c-format
+msgid "Found %u game"
+msgid_plural "Found %u games"
+msgstr[0] "%u ойын табылды"
+
+#: src/library/library-page.vala:551 src/welcome/welcome-library-page.vala:89
+msgid "Cancelling…"
+msgstr "Бас тартылуда…"
+
+#: src/library/library-page.vala:605
+#, c-format
+msgid "Game file extensions: %s"
+msgstr "Ойын файлының кеңейтілімдері: %s"
+
+#: src/library/library-page.vala:624 src/library/library-page.vala:654
+msgid "Add some games to your library"
+msgstr "Кітапханаңызға ойындар қосыңыз"
+
+#: src/library/library-page.vala:633
+msgid "No Recent Games"
+msgstr "Соңғы ойнатылған ойындар жоқ"
+
+#: src/library/library-page.vala:634
+msgid "Games will appear here if you play them"
+msgstr "Ойнаған ойындарыңыз осында пайда болады"
+
+#: src/library/library-page.vala:643
+msgid "No Starred Games"
+msgstr "Таңдаулы ойындар жоқ"
+
+#: src/library/library-page.vala:644
+msgid "Starred games will appear here"
+msgstr "Таңдаулы ойындар осында пайда болады"
+
+#: src/library/library-page.vala:791
+msgid "Run"
+msgstr "Іске қосу"
+
+#: src/library/library-page.vala:875
+#, c-format
+msgid "‘%s’ removed from recent"
+msgstr "‘%s’ соңғылардан өшірілді"
+
+#: src/library/library-page.vala:878
+#, c-format
+msgid "‘%s’ moved to trash"
+msgstr "‘%s’ қоқыс шелегіне тасталды"
+
+#: src/library/library-page.vala:881
+#, c-format
+msgid "‘%s’ unstarred"
+msgstr "‘%s’ таңдаулыдан алып тасталды"
+
+#: src/library/library-page.vala:889
+msgid "_Undo"
+msgstr "_Болдырмау"
+
+#: src/library/library-page.vala:900
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgstr[0] "<span font_features='tnum=1'>%d</span> ойын соңғылардан өшірілді"
+
+#: src/library/library-page.vala:907
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgstr[0] "<span font_features='tnum=1'>%d</span> ойын қоқыс шелегіне тасталды"
+
+#: src/library/library-page.vala:914
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game unstarred"
+msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
+msgstr[0] "<span font_features='tnum=1'>%d</span> ойын таңдаулыдан алып тасталды"
+
+#: src/library/library-page.vala:968
+#, c-format
+msgid "Failed to move to trash: %s"
+msgstr "Қоқыс шелегіне тастау сәтсіз аяқталды: %s"
+
+#: src/library/library-page.vala:983
+#, c-format
+msgid "Delete ‘%s’?"
+msgstr "‘%s’ өшіру керек пе?"
+
+#: src/library/library-page.vala:984
+msgid "This game cannot be moved to trash. Permanently delete it instead?"
+msgstr "Бұл ойынды қоқыс шелегіне тастау мүмкін емес. Біржола өшіру керек пе?"
+
+#: src/library/library-page.vala:988 src/snapshot/snapshot-row.blp:100
+msgid "_Delete"
+msgstr "Ө_шіру"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:17
+msgid "Joystick Controller"
+msgstr "Джойстик контроллері"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:31
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:110
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:131
+#: src/platforms/nes/nes-controller-set.vala:105
+msgid "Button"
+msgstr "Батырма"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:44
+msgid "Sega Genesis Controller"
+msgstr "Sega Genesis контроллері"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:59
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:87
+#: src/platforms/game-gear/game-gear-controller-set.vala:26
+#: src/platforms/master-system/master-system-controller-set.vala:29
+msgid "Button 1"
+msgstr "1-батырма"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:60
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:88
+#: src/platforms/game-gear/game-gear-controller-set.vala:27
+#: src/platforms/master-system/master-system-controller-set.vala:30
+msgid "Button 2"
+msgstr "2-батырма"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:72
+msgid "Three-Button Joystick"
+msgstr "Үш батырмалы джойстик"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:89
+msgid "Button 3"
+msgstr "3-батырма"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:101
+msgid "Paddle Controller"
+msgstr "Paddle контроллері"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:106
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:127
+msgid "Knob"
+msgstr "Тұтқа"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:122
+msgid "Driving Controller"
+msgstr "Жүргізу контроллері"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:142
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
+msgid "TV Type"
+msgstr "ТД түрі"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:146
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:62
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
+msgid "Left Difficulty"
+msgstr "Сол жақ қиындық"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:150
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:55
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
+msgid "Right Difficulty"
+msgstr "Оң жақ қиындық"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:154
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
+msgid "Game Select"
+msgstr "Ойынды таңдау"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:158
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
+msgid "Game Reset"
+msgstr "Ойынды ысыру"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:12
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:12
+msgid "Switches"
+msgstr "Ауыстырғыштар"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
+#: src/preferences/video/tv-settings-page.blp:92
+msgid "Color"
+msgstr "Түс"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:32
+msgid "Black & White"
+msgstr "Ақ-қара"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:42
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:58
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:32
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:48
+msgid "Advanced"
+msgstr "Жетілдірілген"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:48
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:64
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:26
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:42
+msgid "Beginner"
+msgstr "Бастаушы"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:13
+msgid "Pro-Line Joystick"
+msgstr "Pro-Line джойстигі"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:27
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:27
+msgid "Left Button"
+msgstr "Сол жақ батырма"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:28
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:28
+msgid "Right Button"
+msgstr "Оң жақ батырма"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:40
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:45
+msgid "Light Gun"
+msgstr "Light Gun"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:70
+#: src/platforms/master-system/master-system-controller-set.vala:85
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:40
+msgid "Pause Button"
+msgstr "Аялдату батырмасы"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:74
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:34
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
+#: src/platforms/playstation/playstation-controller-set.vala:49
+#: src/platforms/playstation/playstation-controller-set.vala:107
+msgid "Select Button"
+msgstr "Таңдау батырмасы"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:78
+msgid "Reset Button"
+msgstr "Ысыру батырмасы"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:56
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:30
+msgid "Pause"
+msgstr "Аялдату"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
+#: src/widgets/reset-switch-row.vala:12
+msgid "Reset"
+msgstr "Ысыру"
+
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
+msgid "Lynx boot ROM"
+msgstr "Lynx жүктеу ROM-ы"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:16
+msgid "Joypad"
+msgstr "Джойпад"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:22
+#: src/platforms/game-boy/game-boy-controller-set.vala:26
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
+#: src/platforms/nes/nes-controller-set.vala:29
+#: src/platforms/nes/nes-controller-set.vala:68
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
+#: src/platforms/super-nes/super-nes-controller-set.vala:29
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:36
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:37
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:84
+msgid "A Button"
+msgstr "A батырмасы"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:23
+#: src/platforms/game-boy/game-boy-controller-set.vala:27
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
+#: src/platforms/nes/nes-controller-set.vala:30
+#: src/platforms/nes/nes-controller-set.vala:69
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
+#: src/platforms/super-nes/super-nes-controller-set.vala:30
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:37
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:38
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:85
+msgid "B Button"
+msgstr "B батырмасы"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:28
+msgid "Option 1"
+msgstr "1-опция"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:29
+msgid "Option 2"
+msgstr "2-опция"
+
+#: src/platforms/fds/fds-firmware-list.vala:11
+msgid "Famicom Disk System BIOS"
+msgstr "Famicom Disk System BIOS"
+
+#: src/platforms/fds/fds-runner-delegate.vala:15
+#: src/platforms/fds/fds-runner-delegate.vala:35
+#, c-format
+msgid "Side %c"
+msgstr "%c жағы"
+
+#: src/platforms/fds/fds-runner-delegate.vala:17
+#: src/platforms/fds/fds-runner-delegate.vala:37
+msgid "Switch Disk Side"
+msgstr "Диск жағын ауыстыру"
+
+#: src/platforms/game-boy/game-boy-model.vala:46
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
+msgid "Game Boy Pocket"
+msgstr "Game Boy Pocket"
+
+#: src/platforms/game-boy/game-boy-model.vala:54
+msgid "Super Game Boy 2"
+msgstr "Super Game Boy 2"
+
+#: src/platforms/game-boy/game-boy-properties.blp:9
+msgid "Model"
+msgstr "Модель"
+
+#: src/platforms/game-boy/game-boy-properties.blp:29
+#: src/platforms/master-system/master-system-properties.blp:15
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
+msgid "Requires restart"
+msgstr "Қайта іске қосуды талап етеді"
+
+#. Translators: the %s will be either "Super Game Boy ROM"
+#. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
+#: src/platforms/game-boy/game-boy-properties.vala:124
+#, c-format
+msgid "Requires %s"
+msgstr "%s талап етіледі"
+
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
+msgid "Game Boy Light"
+msgstr "Game Boy Light"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:34
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:51
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:37
+#: src/platforms/super-nes/super-nes-controller-set.vala:37
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:42
+msgid "L Button"
+msgstr "L батырмасы"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:35
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:38
+#: src/platforms/super-nes/super-nes-controller-set.vala:38
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:43
+msgid "R Button"
+msgstr "R батырмасы"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
+msgid "GBA SP 101"
+msgstr "GBA SP 101"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
+msgid "Original"
+msgstr "Түпнұсқа"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
+msgid "Dark"
+msgstr "Қараңғы"
+
+#: src/platforms/game-gear/game-gear-controller-set.vala:18
+#: src/platforms/master-system/master-system-controller-set.vala:21
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:19
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:52
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:21
+msgid "Directional Button"
+msgstr "Бағыттау батырмасы"
+
+#: src/platforms/game-gear/game-gear-controller-set.vala:32
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:34
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
+#: src/platforms/playstation/playstation-controller-set.vala:50
+#: src/platforms/playstation/playstation-controller-set.vala:108
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:45
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:95
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:43
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:90
+msgid "Start Button"
+msgstr "Start батырмасы"
+
+#: src/platforms/master-system/master-system-controller-set.vala:42
+#: src/platforms/master-system/master-system-controller-set.vala:47
+msgid "Light Phaser"
+msgstr "Light Phaser"
+
+#: src/platforms/master-system/master-system-controller-set.vala:63
+msgid "Paddle Control"
+msgstr "Paddle басқаруы"
+
+#: src/platforms/master-system/master-system-controller-set.vala:68
+#: src/platforms/nes/nes-controller-set.vala:101
+msgid "Paddle"
+msgstr "Paddle"
+
+#: src/platforms/master-system/master-system-controller-set.vala:72
+msgid "Fire Button"
+msgstr "Ату батырмасы"
+
+#: src/platforms/master-system/master-system-properties.blp:9
+msgid "FM Audio"
+msgstr "FM аудио"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:11
+msgid "Sega CD BIOS (US)"
+msgstr "Sega CD BIOS (АҚШ)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:90
+msgid "Mega-CD BIOS (Japan)"
+msgstr "Mega-CD BIOS (Жапония)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:176
+msgid "Mega-CD BIOS (Europe)"
+msgstr "Mega-CD BIOS (Еуропа)"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:27
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:60
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:29
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
+msgid "Button A"
+msgstr "A батырмасы"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:28
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:61
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:77
+msgid "Button B"
+msgstr "B батырмасы"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:29
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:78
+msgid "Button C"
+msgstr "C батырмасы"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:45
+msgid "Control Pad (6-Button)"
+msgstr "Басқару панелі (6 батырмалы)"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:63
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:79
+msgid "Button X"
+msgstr "X батырмасы"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:64
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:33
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:80
+msgid "Button Y"
+msgstr "Y батырмасы"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:65
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:34
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:81
+msgid "Button Z"
+msgstr "Z батырмасы"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
+msgid "Mode Button"
+msgstr "Режим батырмасы"
+
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:31
+msgid "Option Button"
+msgstr "Опция батырмасы"
+
+#: src/platforms/nes/nes-controller-set.vala:15
+msgid "NES Controller"
+msgstr "NES контроллері"
+
+#: src/platforms/nes/nes-controller-set.vala:40
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:61
+msgid "Toggle Mic"
+msgstr "Микрофонды қосу/сөндіру"
+
+#: src/platforms/nes/nes-controller-set.vala:53
+msgid "NES Zapper"
+msgstr "NES Zapper"
+
+#: src/platforms/nes/nes-controller-set.vala:79
+msgid "Zapper"
+msgstr "Zapper"
+
+#: src/platforms/nes/nes-controller-set.vala:96
+msgid "Arkanoid Controller"
+msgstr "Arkanoid контроллері"
+
+#. translators: "NES" is known as "Famicom" in eastern Asia. This string
+#. must be *exactly* "nes" or "famicom" depending on which name you use
+#. elsewhere. This string selects an icon and only those two values are
+#. allowed.
+#: src/platforms/nes/nes-platform.vala:15
+msgid "nes"
+msgstr "nes"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:13
+msgid "Nintendo 64 Controller"
+msgstr "Nintendo 64 контроллері"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:24
+msgid "Control Stick"
+msgstr "Басқару стигі"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:38
+msgid "Z Button"
+msgstr "Z батырмасы"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43
+msgid "C (↑) Button"
+msgstr "C (↑) батырмасы"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43
+#: src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "Жоғары"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44
+msgid "C (←) Button"
+msgstr "C (←) батырмасы"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45
+msgid "C (↓) Button"
+msgstr "C (↓) батырмасы"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45
+#: src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "Төмен"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46
+msgid "C (→) Button"
+msgstr "C (→) батырмасы"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+#: src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Өнімділік"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+msgid "Accuracy"
+msgstr "Дәлдік"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "Controller Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Rumble Pak"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:6
+msgid "Emulation Mode"
+msgstr "Эмуляция режимі"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:28
+msgid "Accurate mode is unavailable on this device"
+msgstr "Бұл құрылғыда дәлдік режимі қолжетімсіз"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.blp:8
+msgid "Accessories"
+msgstr "Аксессуарлар"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:145
+msgid "The game is slowing down, consider switching to performance mode"
+msgstr "Ойын баяулауда, өнімділік режиміне ауысуды қарастырыңыз"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
+#: src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23
+#: src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Баптаулар"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:31
+#: src/platforms/super-nes/super-nes-controller-set.vala:31
+msgid "X Button"
+msgstr "X батырмасы"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:32
+#: src/platforms/super-nes/super-nes-controller-set.vala:32
+msgid "Y Button"
+msgstr "Y батырмасы"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:57
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
+msgid "Swap Screens"
+msgstr "Экрандарды ауыстыру"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:8
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:6
+msgid "Screen Layout"
+msgstr "Экран жаймасы"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:22
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:16
+msgid "Book"
+msgstr "Кітап"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:28
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:34
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:40
+msgid "Side by Side"
+msgstr "Қатар"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:34
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:28
+msgid "Single Screen"
+msgstr "Жалғыз экран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:40
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:34
+msgid "Separate Windows"
+msgstr "Бөлек терезелер"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:54
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:42
+msgid "Flip"
+msgstr "Айналдыру"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:60
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:54
+msgid "Change Screen"
+msgstr "Экранды өзгерту"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:68
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:62
+msgid "Close Lid"
+msgstr "Қақпағын жабу"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+msgid "Bottom Screen"
+msgstr "Астыңғы экран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+msgid "Top Screen"
+msgstr "Үстіңгі экран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
+msgid "DS Lite"
+msgstr "DS Lite"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:147
+msgid "Lid Closed"
+msgstr "Қақпақ жабық"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:148
+msgid "Open the lid to resume the game"
+msgstr "Ойынды жалғастыру үшін қақпақты ашыңыз"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:149
+msgid "Open Lid"
+msgstr "Қақпақты ашу"
+
+#. 2 button controller
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:14
+msgid "Turbo Pad"
+msgstr "Turbo Pad"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:20
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:53
+msgid "Direction Key"
+msgstr "Бағыттау пернесі"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:28
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:61
+msgid "Button I"
+msgstr "I батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:29
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:62
+msgid "Button II"
+msgstr "II батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:35
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:72
+msgid "Run Button"
+msgstr "Run батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:46
+msgid "Arcade Pad 6"
+msgstr "Arcade Pad 6"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:63
+msgid "Button III"
+msgstr "III батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:64
+msgid "Button IV"
+msgstr "IV батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:65
+msgid "Button V"
+msgstr "V батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
+msgid "Button VI"
+msgstr "VI батырмасы"
+
+#: src/platforms/pc-engine/pc-engine-properties.blp:9
+msgid "Use 6 Button Controller"
+msgstr "6 батырмалы контроллерді қолдану"
+
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
+msgid "System Card 3.0 ROM"
+msgstr "System Card 3.0 ROM"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:34
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+msgid "Automatic"
+msgstr "Автоматты"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:36
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+msgid "Digital"
+msgstr "Сандық"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:38
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+msgid "Analog"
+msgstr "Аналогты"
+
+#: src/platforms/playstation/playstation-controller-set.vala:13
+msgid "PlayStation Controller"
+msgstr "PlayStation контроллері"
+
+#: src/platforms/playstation/playstation-controller-set.vala:21
+#: src/platforms/playstation/playstation-controller-set.vala:69
+msgid "Directional Buttons"
+msgstr "Бағыттау батырмалары"
+
+#. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:30
+#: src/platforms/playstation/playstation-controller-set.vala:88
+msgid "@PS_TRIANGLE@ Button"
+msgstr "@PS_TRIANGLE@ батырмасы"
+
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:32
+#: src/platforms/playstation/playstation-controller-set.vala:90
+msgid "@PS_CIRCLE@ Button"
+msgstr "@PS_CIRCLE@ батырмасы"
+
+#. Translators: @PS_X@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:34
+#: src/platforms/playstation/playstation-controller-set.vala:92
+msgid "@PS_X@ Button"
+msgstr "@PS_X@ батырмасы"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:36
+#: src/platforms/playstation/playstation-controller-set.vala:94
+msgid "@PS_SQUARE@ Button"
+msgstr "@PS_SQUARE@ батырмасы"
+
+#: src/platforms/playstation/playstation-controller-set.vala:41
+#: src/platforms/playstation/playstation-controller-set.vala:99
+msgid "L1 Button"
+msgstr "L1 батырмасы"
+
+#: src/platforms/playstation/playstation-controller-set.vala:42
+#: src/platforms/playstation/playstation-controller-set.vala:100
+msgid "L2 Button"
+msgstr "L2 батырмасы"
+
+#: src/platforms/playstation/playstation-controller-set.vala:43
+#: src/platforms/playstation/playstation-controller-set.vala:101
+msgid "R1 Button"
+msgstr "R1 батырмасы"
+
+#: src/platforms/playstation/playstation-controller-set.vala:44
+#: src/platforms/playstation/playstation-controller-set.vala:102
+msgid "R2 Button"
+msgstr "R2 батырмасы"
+
+#: src/platforms/playstation/playstation-controller-set.vala:59
+msgid "DualShock"
+msgstr "DualShock"
+
+#: src/platforms/playstation/playstation-controller-set.vala:78
+msgid "L3 Button"
+msgstr "L3 батырмасы"
+
+#: src/platforms/playstation/playstation-controller-set.vala:83
+msgid "R3 Button"
+msgstr "R3 батырмасы"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:11
+msgid "PlayStation BIOS (Japan)"
+msgstr "PlayStation BIOS (Жапония)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:76
+msgid "PlayStation BIOS (North America)"
+msgstr "PlayStation BIOS (Солтүстік Америка)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:120
+msgid "PlayStation BIOS (Europe)"
+msgstr "PlayStation BIOS (Еуропа)"
+
+#: src/platforms/playstation/playstation-properties.blp:12
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:12
+msgid "Analog Mode"
+msgstr "Аналогты режим"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:82
+#: src/platforms/playstation/playstation-runner-delegate.vala:103
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:113
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:134
+#, c-format
+msgid "Disc %u"
+msgstr "%u дискісі"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:84
+#: src/platforms/playstation/playstation-runner-delegate.vala:105
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:115
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:136
+msgid "Switch Disc"
+msgstr "Дискіні ауыстыру"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:39
+msgid "Button L"
+msgstr "L батырмасы"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:40
+msgid "Button R"
+msgstr "R батырмасы"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:54
+msgid "3D Control Pad"
+msgstr "3D басқару панелі"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:64
+msgid "3D Directional Pad"
+msgstr "3D бағыттау панелі"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:85
+msgid "Left Trigger"
+msgstr "Сол жақ триггер"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
+msgid "Right Trigger"
+msgstr "Оң жақ триггер"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:11
+msgid "Sega Saturn BIOS (Japan)"
+msgstr "Sega Saturn BIOS (Жапония)"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:39
+msgid "Sega Saturn BIOS (US, Europe)"
+msgstr "Sega Saturn BIOS (АҚШ, Еуропа)"
+
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:13
+msgid "SG-1000 Joystick"
+msgstr "SG-1000 джойстигі"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
+msgid "Super Game Boy ROM"
+msgstr "Super Game Boy ROM"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:46
+msgid "Super Game Boy 2 ROM"
+msgstr "Super Game Boy 2 ROM"
+
+#: src/platforms/super-nes/super-nes-controller-set.vala:13
+msgid "Super NES Controller"
+msgstr "Super NES контроллері"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:20
+msgid "Left Control Pad"
+msgstr "Сол жақ басқару панелі"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:28
+msgid "Right Control Pad"
+msgstr "Оң жақ басқару панелі"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:6
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:8
+msgid "Stereoscopic Mode"
+msgstr "Стереоскопиялық режим"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:10
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:16
+msgid "Left Only"
+msgstr "Тек сол жақ"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:16
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:22
+msgid "Right Only"
+msgstr "Тек оң жақ"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:28
+msgid "Red & Blue"
+msgstr "Қызыл және көк"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:28
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:34
+msgid "Red & Cyan"
+msgstr "Қызыл және циан"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:42
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:48
+msgid "Gray Colors"
+msgstr "Сұр түстер"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:12
+msgid "WonderSwan (Landscape)"
+msgstr "WonderSwan (Альбомдық)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:16
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:63
+msgid "X Buttons"
+msgstr "X батырмалары"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:17
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:64
+msgid "Y Buttons"
+msgstr "Y батырмалары"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
+msgid "X1 Button"
+msgstr "X1 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:68
+msgid "X1"
+msgstr "X1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
+msgid "X2 Button"
+msgstr "X2 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:69
+msgid "X2"
+msgstr "X2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
+msgid "X3 Button"
+msgstr "X3 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:70
+msgid "X3"
+msgstr "X3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
+msgid "X4 Button"
+msgstr "X4 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:71
+msgid "X4"
+msgstr "X4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
+msgid "Y1 Button"
+msgstr "Y1 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:76
+msgid "Y1"
+msgstr "Y1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
+msgid "Y2 Button"
+msgstr "Y2 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:77
+msgid "Y2"
+msgstr "Y2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
+msgid "Y3 Button"
+msgstr "Y3 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:78
+msgid "Y3"
+msgstr "Y3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:32
+msgid "Y4 Button"
+msgstr "Y4 батырмасы"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:32
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:79
+msgid "Y4"
+msgstr "Y4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:47
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
+msgid "Rotate to Portrait"
+msgstr "Портреттік режимге бұру"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:58
+msgid "WonderSwan (Portrait)"
+msgstr "WonderSwan (Портреттік)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:94
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
+msgid "Rotate to Landscape"
+msgstr "Альбомдық режимге бұру"
+
+#: src/preferences/input/input-device-row.vala:57
+msgid "Auto"
+msgstr "Авто"
+
+#: src/preferences/input/preferences-input-page.blp:7
+#: src/preferences/preferences-dialog.blp:60
+msgid "Input"
+msgstr "Енгізу"
+
+#: src/preferences/input/preferences-input-page.blp:16
+msgid "Input Devices"
+msgstr "Енгізу құрылғылары"
+
+#: src/preferences/input/preferences-input-page.blp:20
+#: src/preferences/input/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Геймпадтар"
+
+#: src/preferences/input/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "Геймпадтар жоқ"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "Экрандағы геймпад"
+
+#: src/preferences/input/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "Гаптикалық кері байланыс"
+
+#: src/preferences/input/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Қосылған"
+
+#: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
+msgid "_Reset"
+msgstr "_Ысыру"
+
+#: src/preferences/input/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "Ұ_мыту"
+
+#: src/preferences/performance/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
+msgstr "Егер ойындар баяуласа, осы баптауларды өзгертіңіз"
+
+#: src/preferences/video/preferences-video-page.blp:11
+#: src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:77
+#: src/properties/properties-preferences-page.vala:80
+msgid "Video"
+msgstr "Видео"
+
+#: src/preferences/video/preferences-video-page.blp:20
+msgid "Console"
+msgstr "Консоль"
+
+#: src/preferences/video/preferences-video-page.blp:23
+#: src/preferences/video/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "Сүзгі"
+
+#: src/preferences/video/preferences-video-page.blp:41
+#: src/preferences/video/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69
+#: src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "Параметрлер"
+
+#: src/preferences/video/preferences-video-page.blp:51
+#: src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr "Деинтерлейсинг"
+
+#: src/preferences/video/preferences-video-page.blp:69
+#: src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr "Overscan қиып жіберу"
+
+#: src/preferences/video/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr "Портативті"
+
+#: src/preferences/video/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr "Түсті түзету"
+
+#: src/preferences/video/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "Арнайы мүмкіндіктер"
+
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "Кадрларды арала_стыру"
+
+#: src/preferences/video/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Жыпылықтауды азайту үшін экранның елесін модельдеу"
+
+#: src/preferences/video/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "ТД параметрлері"
+
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Бастапқы күйге ысыру"
+
+#: src/preferences/video/tv-settings-page.blp:29
+#: src/preferences/video/video-filter-settings-page.blp:29
+msgid "Use Defaults"
+msgstr "Бастапқыларды қолдану"
+
+#: src/preferences/video/tv-settings-page.blp:38
+msgid "Signal"
+msgstr "Сигнал"
+
+#: src/preferences/video/tv-settings-page.blp:52
+msgid "Brightness"
+msgstr "Жарықтылық"
+
+#: src/preferences/video/tv-settings-page.blp:65
+msgid "Contrast"
+msgstr "Контраст"
+
+#: src/preferences/video/tv-settings-page.blp:78
+msgid "Sharpness"
+msgstr "Анықтық"
+
+#: src/preferences/video/tv-settings-page.blp:106
+msgid "Tint"
+msgstr "Реңк"
+
+#: src/preferences/video/tv-settings-page.blp:107
+msgid "Only applies to NTSC games"
+msgstr "Тек NTSC ойындарына қолданылады"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "Сүзгі параметрлері"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+msgid "%s Settings"
+msgstr "%s параметрлері"
+
+#: src/preferences/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Снапшоттар"
+
+#: src/preferences/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another device"
+msgstr ""
+"Снапшоттардың сақтық көшірмелері сақталған ойындарды басқа құрылғыда Highscore-"
+"да жалғастыруға мүмкіндік береді"
+
+#: src/preferences/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Снапшоттардың сақтық көшірмесін жасау"
+
+#: src/preferences/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Снапшоттардың сақтық көшірмесін қалпына келтіру"
+
+#: src/preferences/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:68
+msgid "Firmware"
+msgstr "Микробағдарлама"
+
+#: src/preferences/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Мұнда орнатылған микробағдарламаны басқа құрылғыдағы Highscore үшін қолжетімді "
+"етіңіз"
+
+#: src/preferences/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Микробағдарламаның сақтық көшірмесін жасау"
+
+#: src/preferences/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Микробағдарламаның сақтық көшірмесін қалпына келтіру"
+
+#: src/preferences/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Сақтық көшірмені сақтау"
+
+#: src/preferences/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Сақтық көшірмені таңдау"
+
+#: src/preferences/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Сақтық көшірме жасайтын снапшоттар жоқ"
+
+#: src/preferences/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Highscore снапшоттары"
+
+#: src/preferences/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Снапшоттардың сақтық көшірмесі жасалуда"
+
+#: src/preferences/preferences-backup-restore-page.vala:98
+#: src/preferences/preferences-backup-restore-page.vala:320
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Сақтық көшірме жасау сәтсіз аяқталды: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Бар снапшоттарды алмастыру керек пе?"
+
+#: src/preferences/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"Сақтық көшірмені қалпына келтіру барлық снапшоттарды өшіреді және оны "
+"болдырмау мүмкін емес. Соған қарамастан жалғастыру керек пе?"
+
+#: src/preferences/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "Бар снапшоттарды сақ_тап қалу"
+
+#: src/preferences/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "Снапшоттарды а_лмастыру"
+
+#: src/preferences/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Снапшоттардың сақтық көшірмесі қалпына келтірілуде"
+
+#: src/preferences/preferences-backup-restore-page.vala:234
+#: src/preferences/preferences-backup-restore-page.vala:383
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Қалпына келтіру сәтсіз аяқталды: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:248
+msgid "No firmware to back up"
+msgstr "Сақтық көшірме жасайтын микробағдарлама жоқ"
+
+#: src/preferences/preferences-backup-restore-page.vala:253
+msgid "Highscore Firmware"
+msgstr "Highscore микробағдарламасы"
+
+#: src/preferences/preferences-backup-restore-page.vala:263
+msgid "Creating Firmware Backup"
+msgstr "Микробағдарламаның сақтық көшірмесі жасалуда"
+
+#: src/preferences/preferences-backup-restore-page.vala:297
+msgid "Backup Created"
+msgstr "Сақтық көшірме жасалды"
+
+#: src/preferences/preferences-backup-restore-page.vala:298
+msgid "Show in Files"
+msgstr "Файлдарда көрсету"
+
+#: src/preferences/preferences-backup-restore-page.vala:337
+msgid "Extracting Firmware Backup"
+msgstr "Микробағдарламаның сақтық көшірмесі шығарылуда"
+
+#: src/preferences/preferences-dialog.blp:44
+msgid "General"
+msgstr "Жалпы"
+
+#: src/preferences/preferences-dialog.blp:76
+msgid "Backup & Restore"
+msgstr "Сақтық көшірме жасау және қалпына келтіру"
+
+#: src/preferences/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Орнату үшін микробағдарламаны осында тастаңыз"
+
+#: src/preferences/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "Микробағдарламаны _орнату"
+
+#: src/preferences/preferences-firmware-page.vala:29
+msgid "Installed"
+msgstr "Орнатылды"
+
+#: src/preferences/preferences-firmware-page.vala:33
+msgid "Missing"
+msgstr "Жоқ"
+
+#: src/preferences/preferences-firmware-page.vala:101
+msgid "Select Firmware"
+msgstr "Микробағдарламаны таңдау"
+
+#: src/preferences/preferences-firmware-page.vala:124
+msgid "Replaced existing firmware"
+msgstr "Бар микробағдарлама алмастырылды"
+
+#: src/preferences/preferences-firmware-page.vala:127
+#, c-format
+msgid "Error installing: %s"
+msgstr "Орнату қатесі: %s"
+
+#: src/preferences/preferences-general-page.blp:14
+msgid "Library Folder"
+msgstr "Кітапхана бумасы"
+
+#: src/preferences/preferences-general-page.blp:15
+msgid "Browse…"
+msgstr "Шолу…"
+
+#: src/preferences/preferences-general-page.blp:31
+msgid "Show Empty Platforms"
+msgstr "Бос платформаларды көрсету"
+
+#: src/preferences/preferences-general-page.blp:36
+msgid "Always Use Dark Style"
+msgstr "Әрқашан қараңғы стильді қолдану"
+
+#: src/preferences/preferences-general-page.blp:42
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Ойын"
+
+#: src/preferences/preferences-general-page.blp:45
+msgid "Pause When Inactive"
+msgstr "Белсенді емес кезде аялдату"
+
+#: src/preferences/preferences-general-page.blp:50
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Іске қосылғанда күйін жүктеу"
+
+#: src/preferences/preferences-general-page.blp:55
+msgid "Automatic Saving"
+msgstr "Автоматты сақтау"
+
+#: src/preferences/preferences-general-page.blp:56
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Ойын жүріп жатқанда әр 5 минут сайын снапшот жасау"
+
+#: src/preferences/preferences-general-page.vala:42
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Кітапхана бумасын таңдау"
+
+#: src/preferences/preferences-general-page.vala:54
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Кітапхана бумасын таңдау сәтсіз аяқталды: %s"
+
+#: src/properties/properties-dialog.blp:5
+#: src/properties/properties-main-page.blp:5
+msgid "Properties"
+msgstr "Қасиеттер"
+
+#: src/properties/properties-main-page.blp:48
+msgid "Remove Custom Cover"
+msgstr "Жеке мұқабаны өшіру"
+
+#: src/properties/properties-main-page.blp:69
+msgid "Set Custom Cover…"
+msgstr "Жеке мұқабаны орнату…"
+
+#: src/properties/properties-main-page.blp:101
+msgid "Edit Title…"
+msgstr "Атауын түзету…"
+
+#: src/properties/properties-main-page.blp:126
+msgid "_Controls"
+msgstr "_Басқару"
+
+#: src/properties/properties-main-page.vala:50
+msgid "Edit Title"
+msgstr "Атауын түзету"
+
+#: src/properties/properties-main-page.vala:51
+msgid "Enter a new title for this game"
+msgstr "Осы ойын үшін жаңа атау енгізіңіз"
+
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:95
+#: src/snapshot/snapshot-row.vala:53
+msgid "_Rename"
+msgstr "_Атын өзгерту"
+
+#: src/properties/properties-main-page.vala:65 src/snapshot/snapshot-row.vala:62
+msgid "Enter Name"
+msgstr "Атын енгізу"
+
+#: src/properties/properties-main-page.vala:71
+msgid "Reset title"
+msgstr "Атауын ысыру"
+
+#: src/properties/properties-main-page.vala:110
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "Ойын атын өзгерту сәтсіз аяқталды: %s"
+
+#: src/properties/properties-main-page.vala:121
+msgid "Select Cover"
+msgstr "Мұқабаны таңдау"
+
+#: src/properties/properties-main-page.vala:126
+msgid "Image Files"
+msgstr "Сурет файлдары"
+
+#: src/properties/properties-main-page.vala:153
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "Жеке мұқабаны орнату сәтсіз аяқталды: %s"
+
+#: src/properties/properties-main-page.vala:166
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "Жеке мұқабаны өшіру сәтсіз аяқталды: %s"
+
+#: src/properties/properties-preferences-page.blp:45
+msgid "Console Video"
+msgstr "Консоль видеосы"
+
+#: src/properties/properties-preferences-page.blp:104
+msgid "Handheld Video"
+msgstr "Портативті видео"
+
+#: src/properties/properties-preferences-page.vala:49
+#, c-format
+msgid "Override preferences for %s"
+msgstr "%s үшін баптауларды қайта анықтау"
+
+#: src/properties/properties-preferences-page.vala:100
+msgid "Color Correction Mode"
+msgstr "Түсті түзету режимі"
+
+#: src/properties/properties-preferences-page.vala:123
+#: src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
+msgid "Use Default"
+msgstr "Бастапқыны қолдану"
+
+#: src/snapshot/snapshot-list.blp:15
+msgid "Close"
+msgstr "Жабу"
+
+#: src/snapshot/snapshot-list.blp:30
+msgid "No Snapshots"
+msgstr "Снапшоттар жоқ"
+
+#: src/snapshot/snapshot-list.blp:31
+msgid "Save a snapshot to start"
+msgstr "Бастау үшін снапшотты сақтаңыз"
+
+#: src/snapshot/snapshot-list.blp:35
+msgid "_New Snapshot"
+msgstr "_Жаңа снапшот"
+
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "_Жүктеу"
+
+#: src/snapshot/snapshot-manager.vala:265 src/snapshot/snapshot-row.vala:111
+msgid "Autosave"
+msgstr "Автосақтау"
+
+#: src/snapshot/snapshot-manager.vala:283 src/snapshot/snapshot-manager.vala:315
+#, c-format
+msgid "New Snapshot %s"
+msgstr "Жаңа снапшот %s"
+
+#: src/snapshot/snapshot-row.blp:79
+msgid "More"
+msgstr "Көбірек"
+
+#: src/snapshot/snapshot-row.vala:46
+msgid "Enter a name for this snapshot"
+msgstr "Осы снапшот үшін атау енгізіңіз"
+
+#: src/snapshot/snapshot-row.vala:48
+#, c-format
+msgid "Enter new name for %s"
+msgstr "%s үшін жаңа атау енгізіңіз"
+
+#: src/snapshot/snapshot-row.vala:50
+msgid "Rename"
+msgstr "Атын өзгерту"
+
+#: src/snapshot/snapshot-row.vala:108
+msgid "Quick Save"
+msgstr "Жылдам сақтау"
+
+#: src/snapshot/snapshot-row.vala:113
+msgid "Undo Load"
+msgstr "Жүктеуді болдырмау"
+
+#: src/snapshot/snapshot-row.vala:115
+msgid "Undo Restart"
+msgstr "Қайта іске қосуды болдырмау"
+
+#: src/snapshot/snapshot-row.vala:137
+msgid "This snapshot was created with a different core"
+msgstr "Бұл снапшот басқа өзекпен жасалған"
+
+#: src/snapshot/snapshot-row.vala:140
+msgid "This snapshot was created with an older core version"
+msgstr "Бұл снапшот өзектің ескі нұсқасымен жасалған"
+
+#: src/snapshot/snapshot-row.vala:143
+msgid "This snapshot was created with different firmware"
+msgstr "Бұл снапшот басқа микробағдарламамен жасалған"
+
+#: src/snapshot/snapshot-row.vala:146
+msgid "This snapshot was created with firmware that is missing"
+msgstr "Бұл снапшот жоқ микробағдарламамен жасалған"
+
+#: src/snapshot/snapshot-row.vala:149
+msgid "This snapshot only contains save data, but not a save state"
+msgstr "Бұл снапшотта тек сақтау деректері бар, бірақ сақтау күйі жоқ"
+
+#: src/snapshot/snapshot-row.vala:154
+msgid "Different core"
+msgstr "Басқа өзек"
+
+#: src/snapshot/snapshot-row.vala:156
+msgid "Older core version"
+msgstr "Өзектің ескі нұсқасы"
+
+#: src/snapshot/snapshot-row.vala:158
+msgid "Different firmware"
+msgstr "Басқа микробағдарлама"
+
+#: src/snapshot/snapshot-row.vala:160
+msgid "Missing firmware"
+msgstr "Микробағдарлама табылмады"
+
+#: src/snapshot/snapshot-row.vala:162
+msgid "Missing save state"
+msgstr "Сақтау күйі жоқ"
+
+#: src/snapshot/snapshot-row.vala:166
+msgid "This snapshot is incompatible:"
+msgstr "Бұл снапшот үйлесімсіз:"
+
+#. Translators: Time in locale format
+#: src/snapshot/snapshot-row.vala:195
+#, no-c-format
+msgid "%X"
+msgstr "%X"
+
+#. Translators: this is the word Yesterday followed by
+#. * a time in locale format. i.e. "Yesterday 23:04:35"
+#: src/snapshot/snapshot-row.vala:201
+#, no-c-format
+msgid "Yesterday %X"
+msgstr "Кеше %X"
+
+#. Translators: this is the abbreviated name of the week day followed by
+#. * a time in locale format. i.e. "Monday 23:04:35"
+#: src/snapshot/snapshot-row.vala:207
+#, no-c-format
+msgid "%a %X"
+msgstr "%a %X"
+
+#. Translators: this is the day of the month followed
+#. * by the abbreviated month name followed by a time in
+#. * locale format i.e. "3 Feb 23:04:35"
+#: src/snapshot/snapshot-row.vala:214
+#, no-c-format
+msgid "%-e %b %X"
+msgstr "%-e %b %X"
+
+#. Translators: this is the day number followed
+#. * by the abbreviated month name followed by the year followed
+#. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
+#: src/snapshot/snapshot-row.vala:221
+#, no-c-format
+msgid "%-e %b %Y %X"
+msgstr "%-e %b %Y %X"
+
+#: src/utils/input-direction.vala:56
+msgid "↑"
+msgstr "↑"
+
+#: src/utils/input-direction.vala:58
+msgid "↓"
+msgstr "↓"
+
+#: src/utils/input-direction.vala:60
+msgid "←"
+msgstr "←"
+
+#: src/utils/input-direction.vala:62
+msgid "→"
+msgstr "→"
+
+#: src/utils/rotary-direction.vala:42
+msgid "↺"
+msgstr "↺"
+
+#: src/utils/rotary-direction.vala:44
+msgid "↻"
+msgstr "↻"
+
+#: src/video-filter/deinterlacing-mode.vala:38
+msgid "Bob"
+msgstr "Bob"
+
+#: src/video-filter/deinterlacing-mode.vala:40
+msgid "Weave"
+msgstr "Weave"
+
+#: src/video-filter/deinterlacing-mode.vala:42
+msgid "Blend"
+msgstr "Blend"
+
+#: src/video-filter/tv-signal.vala:38
+msgid "Composite"
+msgstr "Композитті"
+
+#: src/video-filter/tv-signal.vala:40
+msgid "S-Video"
+msgstr "S-Video"
+
+#: src/video-filter/tv-signal.vala:42
+msgid "RGB"
+msgstr "RGB"
+
+#: src/video-filter/video-filter-model.vala:40
+msgid "Anti-Aliased"
+msgstr "Анти-алиасингпен"
+
+#: src/video-filter/video-filter-model.vala:41
+msgid "Sharp"
+msgstr "Айқын"
+
+#: src/video-filter/video-filter-model.vala:42
+msgid "Blurry"
+msgstr "Бұлыңғыр"
+
+#: src/video-filter/video-filter-model.vala:43
+msgid "Smooth"
+msgstr "Бұлдыр"
+
+#: src/video-filter/video-filter-model.vala:46
+msgid "LCD"
+msgstr "LCD"
+
+#: src/video-filter/video-filter-model.vala:49
+msgid "TV"
+msgstr "ТД"
+
+#: src/video-filter/video-filter-model.vala:50
+msgid "TV (CRT)"
+msgstr "ТД (CRT)"
+
+#: src/welcome/welcome-dialog.blp:21
+msgid "Previous"
+msgstr "Алдыңғы"
+
+#: src/welcome/welcome-finish-page.blp:7
+msgid "All Done"
+msgstr "Барлығы дайын"
+
+#: src/welcome/welcome-gamepads-page.blp:12
+msgid "Connect your gamepads"
+msgstr "Геймпадтарыңызды қосыңыз"
+
+#: src/welcome/welcome-gamepads-page.blp:34
+msgid "_Skip"
+msgstr "Ө_ткізіп жіберу"
+
+#: src/welcome/welcome-gamepads-page.blp:46
+#: src/welcome/welcome-library-page.blp:109 src/welcome/welcome-start-page.blp:9
+msgid "_Continue"
+msgstr "Жалға_стыру"
+
+#: src/welcome/welcome-library-page.blp:13
+msgid "Set Library Folder"
+msgstr "Кітапхана бумасын орнату"
+
+#: src/welcome/welcome-library-page.blp:14
+msgid "Select a library folder to continue"
+msgstr "Жалғастыру үшін кітапхана бумасын таңдаңыз"
+
+#: src/welcome/welcome-library-page.blp:22
+msgid "_Select"
+msgstr "_Таңдау"
+
+#: src/welcome/welcome-library-page.blp:43
+msgid "Supported _Platforms…"
+msgstr "Қолдау көрсетілетін _платформалар…"
+
+#: src/welcome/welcome-library-page.blp:101
+msgid "Library Scanned"
+msgstr "Кітапхана сканерленді"
+
+#: src/welcome/welcome-library-page.blp:120
+msgid "_Change Folder"
+msgstr "Буманы ө_згерту"
+
+#: src/welcome/welcome-library-page.vala:74
+#, c-format
+msgid "Found %u games"
+msgstr "%u ойын табылды"
+
+#: src/welcome/welcome-start-page.blp:6
+msgid "Welcome to Highscore"
+msgstr "Highscore-ға қош келдіңіз"
+
+#: src/widgets/icon-label.vala:57
+msgid "Triangle"
+msgstr "Үшбұрыш"
+
+#: src/widgets/icon-label.vala:60
+msgid "Square"
+msgstr "Шаршы"
+
+#: src/widgets/icon-label.vala:63
+msgid "Circle"
+msgstr "Шеңбер"
+
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
+#: src/widgets/progress-dialog.vala:43
+msgid "%.01lf%% complete"
+msgstr "%.01lf%% аяқталды"
+
+#: src/application.vala:30
+msgid "Launch the game with specified uid"
+msgstr "Көрсетілген uid-пен ойынды іске қосу"
+
+#: src/application.vala:31
+msgid "Show games with the given filter"
+msgstr "Берілген сүзгімен ойындарды көрсету"
+
+#: src/application.vala:32
+msgid "Show the current version of Highscore"
+msgstr "Highscore ағымдағы нұсқасын көрсету"
+
+#: src/application.vala:33
+msgid "[FILE…]"
+msgstr "[ФАЙЛ…]"
+
+#: src/application.vala:189 src/application.vala:279
+#, c-format
+msgid "Failed to open file: %s"
+msgstr "Файлды ашу сәтсіз аяқталды: %s"
+
+#: src/application.vala:221
+msgid "Open Game"
+msgstr "Ойынды ашу"
+
+#: src/application.vala:325
+msgid "_Add Files"
+msgstr "Файлдарды _қосу"
+
+#: src/application.vala:411
+msgid "Alice Mikhaylenko"
+msgstr "Alice Mikhaylenko"
+
+#: src/application.vala:412
+msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
+msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
+
+#: src/application.vala:419
+msgid "translator-credits"
+msgstr "Baurzhan Muftakhidinov <baurthefirst@gmail.com>"
+
+#: src/application.vala:424
+msgid "_Chat"
+msgstr "_Чат"
+
+#: src/application.vala:448
+#, c-format
+msgid "%s Shader"
+msgstr "%s шейдері"
+
+#: src/application.vala:463
+#, c-format
+msgid "By %s"
+msgstr "%s жазған"
+
+#: src/application.vala:469
+msgid "LCD Color Correction Shaders"
+msgstr "LCD түсін түзету шейдерлері"
+
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Жалпы"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Мәзірді ашу"
+
+#: src/shortcuts-dialog.blp:16
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Ойынды ашу"
+
+#: src/shortcuts-dialog.blp:23
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Баптауларды көрсету"
+
+#: src/shortcuts-dialog.blp:28
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Жарлықтарды көрсету"
+
+#: src/shortcuts-dialog.blp:33
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Көмекті көрсету"
+
+#: src/shortcuts-dialog.blp:40
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Ағымдағы терезені жабу"
+
+#: src/shortcuts-dialog.blp:45
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Қолданбадан шығу"
+
+#: src/standalone-window.blp:88
+msgid "_Open Game"
+msgstr "_Ойынды ашу"
+
+#: src/standalone-window.vala:150
+#, c-format
+msgid "Failed to add game: %s"
+msgstr "Ойынды қосу сәтсіз аяқталды: %s"
+
+#: src/standalone-window.vala:157
+msgid "Game Added"
+msgstr "Ойын қосылды"
+
+#~ msgid "Simple game launcher for GNOME"
+#~ msgstr "GNOME үшін қарапайым ойын жегушісі"
+
+#~ msgid ""
+#~ "Games is a GNOME 3 application to browse your video games library and to "
+#~ "easily pick and play a game from it. It aims to do for games what Music "
+#~ "already does for your music library."
+#~ msgstr ""
+#~ "Games — видео ойындар жинағын шолуға және одан ойынды оңай таңдап ойнауға "
+#~ "арналған GNOME 3 бағдарламасы. Ол Music бағдарламасы музыка жинағыңыз үшін "
+#~ "іске асырып жатқан әрекетті ойындар үшін де іске асыруды мақсат етеді."
+
+#~ msgid ""
+#~ "You want to install Games if you just want a very simple and comfortable "
+#~ "way to play your games and you don’t need advanced features such as "
+#~ "speedrunning tools or video game development tools."
+#~ msgstr ""
+#~ "Егер сізге ойындарыңызды ойнаудың өте қарапайым әрі ыңғайлы жолы керек "
+#~ "болса және жылдам өту саймандары немесе видео ойын әзірлеу саймандары "
+#~ "сияқты кеңейтілген мүмкіндіктер қажет болмаса, Games бағдарламасын "
+#~ "орнатуыңызға болады."
+
+#~ msgid "List your installed games, your Steam games, your game ROMs…"
+#~ msgstr "Орнатылған ойындар, Steam ойындары, ойын ROM-дары тізімін көрсету…"
+
+#~ msgid "Search in your games collection"
+#~ msgstr "Ойындар коллекциясынан іздеу"
+
+#~ msgid "Resume your game to where you left it"
+#~ msgstr "Ойынды тоқтаған жерінен жалғастыру"
+
+#~ msgid "The GNOME Project"
+#~ msgstr "GNOME жобасы"
+
+#~ msgid "View and play your video games collection"
+#~ msgstr "Видео ойындар коллекциясын көру және ойнау"
+
+#~ msgid "Whether the games should be displayed in full screen or not."
+#~ msgstr "Ойындар толық экранда көрсетілуі тиіс пе, жоқ па."
+
+#~ msgid "Video filter"
+#~ msgstr "Видео сүзгісі"
+
+#~ msgid ""
+#~ "Filter for the game video output. Allowed values are: “smooth” (blurry "
+#~ "pixels), “sharp” (blocky pixels), “crt” (CRT emulation)."
+#~ msgstr ""
+#~ "Ойынның видео шығысына арналған сүзгі. Рұқсат етілген мәндер: «smooth» "
+#~ "(бұлдыр пиксельдер), «sharp» (айқын пиксельдер), «crt» (CRT эмуляциясы)."
+
+#~ msgid "Window maximized"
+#~ msgstr "Терезе жазық"
+
+#~ msgid "Window maximized state."
+#~ msgstr "Терезенің жазық күйі."
+
+#~ msgid "Window size"
+#~ msgstr "Терезе өлшемі"
+
+#~ msgid "Window size (width and height)."
+#~ msgstr "Терезе өлшемі (ені мен биіктігі)."
+
+#~ msgid ""
+#~ "Preferred Libretro core to be used for running games. A different core may "
+#~ "be used if the preferred core is missing firmware."
+#~ msgstr ""
+#~ "Ойындарды іске қосу үшін қолданылатын таңдаулы Libretro ядросы. Егер "
+#~ "таңдаулы ядрода микробағдарлама болмаса, басқа ядро қолданылуы мүмкін."
+
+#~ msgid "Desktop"
+#~ msgstr "Жұмыс үстелі"
+
+#~ msgid "Dreamcast"
+#~ msgstr "Dreamcast"
+
+#~ msgid "Nintendo GameCube"
+#~ msgstr "Nintendo GameCube"
+
+#~ msgid "LÖVE"
+#~ msgstr "LÖVE"
+
+#~ msgid "MS-DOS"
+#~ msgstr "MS-DOS"
+
+#~ msgid "Nintendo 3DS"
+#~ msgstr "Nintendo 3DS"
+
+#~ msgid "Wii"
+#~ msgstr "Wii"
+
+#~ msgid "Add Collection"
+#~ msgstr "Коллекция қосу"
+
+#~ msgid "Favorites"
+#~ msgstr "Таңдаулылар"
+
+#~ msgid "Use the game’s own window to play it"
+#~ msgstr "Ойынды ойнау үшін оның жеке терезесін пайдалану"
+
+#~ msgid "This game isn’t integrated with GNOME Games."
+#~ msgstr "Бұл ойын GNOME Games-пен интеграцияланбаған."
+
+#~ msgid "Press suitable button on your gamepad"
+#~ msgstr "Геймпадтағы тиісті батырманы басыңыз"
+
+#~ msgid "Move suitable axis left/right on your gamepad"
+#~ msgstr "Геймпадтағы тиісті осьті солға/оңға жылжытыңыз"
+
+#~ msgid "Move suitable axis up/down on your gamepad"
+#~ msgstr "Геймпадтағы тиісті осьті жоғары/төмен жылжытыңыз"
+
+#~ msgid "Press suitable key on your keyboard"
+#~ msgstr "Пернетақтадағы тиісті пернені басыңыз"
+
+#~ msgid ""
+#~ "Export save states and in-game saves. This can be used for moving the data "
+#~ "to another device or for restoring it later. Desktop, Steam and LÖVE games "
+#~ "cannot be exported."
+#~ msgstr ""
+#~ "Сақтау күйлерін және ойын ішіндегі сақтауларды экспорттау. Бұл деректерді "
+#~ "басқа құрылғыға жылжыту немесе кейінірек қалпына келтіру үшін пайдаланылуы "
+#~ "мүмкін. Жұмыс үстелі, Steam және LÖVE ойындарын экспорттау мүмкін емес."
+
+#~ msgid "Export save data"
+#~ msgstr "Сақтау деректерін экспорттау"
+
+#~ msgid "_Export"
+#~ msgstr "_Экспорттау"
+
+#~ msgid ""
+#~ "Import save data for games from existing backup. This will replace existing "
+#~ "saves and cannot be undone."
+#~ msgstr ""
+#~ "Ойындардың сақтау деректерін бар сақтық көшірмеден импорттау. Бұл бар "
+#~ "сақтауларды алмастырады және оны болдырмау мүмкін емес."
+
+#~ msgid "Import save data"
+#~ msgstr "Сақтау деректерін импорттау"
+
+#~ msgid "_Import"
+#~ msgstr "_Импорттау"
+
+#, c-format
+#~ msgid "Couldn’t import save data: %s"
+#~ msgstr "Сақтау деректерін импорттау мүмкін болмады: %s"
+
+#, c-format
+#~ msgid "Couldn’t export save data: %s"
+#~ msgstr "Сақтау деректерін экспорттау мүмкін болмады: %s"
+
+#~ msgid "CRT"
+#~ msgstr "CRT"
+
+#~ msgid "Configure"
+#~ msgstr "Баптау"
+
+#, c-format
+#~ msgid "Configuring %s"
+#~ msgstr "%s баптау"
+
+#~ msgid "Factory reset mapping for this controller?"
+#~ msgstr "Бұл контроллер үшін жайманы бастапқы күйге тастау керек пе?"
+
+#~ msgid "Your mapping will be lost"
+#~ msgstr "Жаймаңыз жоғалады"
+
+#~ msgid "Testing Keyboard"
+#~ msgstr "Пернетақтаны тексеру"
+
+#~ msgid "Configuring Keyboard"
+#~ msgstr "Пернетақтаны баптау"
+
+#~ msgid "Import & Export"
+#~ msgstr "Импорт және экспорт"
+
+#, c-format
+#~ msgid "The system “%s” isn’t supported yet, but full support is planned."
+#~ msgstr ""
+#~ "«%s» жүйесіне әзірге қолдау көрсетілмейді, бірақ толық қолдау жоспарланған."
+
+#~ msgid "The system isn’t supported yet, but full support is planned."
+#~ msgstr "Жүйеге әзірге қолдау көрсетілмейді, бірақ толық қолдау жоспарланған."
+
+#~ msgid "Unknown platform"
+#~ msgstr "Белгісіз платформа"
+
+#~ msgid "Amiga"
+#~ msgstr "Amiga"
+
+#~ msgid "DOOM"
+#~ msgstr "DOOM"
+
+#~ msgid "Nintendo Entertainment System"
+#~ msgstr "Nintendo Entertainment System"
+
+#~ msgid "Genesis 32X"
+#~ msgstr "Genesis 32X"
+
+#~ msgid "Sega Pico"
+#~ msgstr "Sega Pico"
+
+#~ msgid "Super Nintendo Entertainment System"
+#~ msgstr "Super Nintendo Entertainment System"
+
+#~ msgid "WiiWare"
+#~ msgstr "WiiWare"
+
+#~ msgid "Side by side, right-handed"
+#~ msgstr "Қатар, оң қолмен"
+
+#~ msgid "Side by side, left-handed"
+#~ msgstr "Қатар, сол қолмен"
+
+#~ msgid "Search term"
+#~ msgstr "Іздеу сөзі"
+
+#~ msgid "Run a game by uid"
+#~ msgstr "Ойынды uid арқылы іске қосу"
+
+#~ msgid "_Add"
+#~ msgstr "_Қосу"
+
+#, c-format
+#~ msgid "An unexpected error occurred while trying to run %s"
+#~ msgstr "%s іске қосу кезінде күтпеген қате орын алды"
+
+#, c-format
+#~ msgid "Cannot find game with UID “%s”."
+#~ msgstr "UID «%s» болатын ойын табылмады."
+
+#~ msgid "Couldn't find Tracker, automatic game discovery may not work."
+#~ msgstr "Трекер табылмады, ойындарды автоматты іздеу жұмыс істемеуі мүмкін."
+
+#~ msgid "GNOME Games"
+#~ msgstr "GNOME Games"
+
+#~ msgid "A video game player for GNOME"
+#~ msgstr "GNOME үшін видео ойын ойнатқышы"
+
+#~ msgid "Learn more about GNOME Games"
+#~ msgstr "GNOME Games туралы көбірек білу"
+
+#~ msgid "Add to Collection"
+#~ msgstr "Коллекцияға қосу"
+
+#~ msgid "Add a new collection to add games to it."
+#~ msgstr "Ойындарды қосу үшін жаңа коллекция қосыңыз."
+
+#~ msgid "Create Collection"
+#~ msgstr "Коллекция жасау"
+
+#~ msgid "Create a collection"
+#~ msgstr "Коллекция жасау"
+
+#~ msgid "Add a Collection"
+#~ msgstr "Коллекция қосу"
+
+#~ msgid "Enter a collection name"
+#~ msgstr "Коллекция атын енгізіңіз"
+
+#~ msgid "C_reate"
+#~ msgstr "_Жасау"
+
+#~ msgid "Collection name cannot be empty"
+#~ msgstr "Коллекция аты бос болмауы тиіс"
+
+#~ msgid "A collection with this name already exists"
+#~ msgstr "Бұл атпен коллекция бар болып тұр"
+
+#~ msgid "This collection is empty"
+#~ msgstr "Бұл коллекция бос"
+
+#~ msgid "Add some games to this collection to see them here."
+#~ msgstr "Ойындарды осында көру үшін оларды осы коллекцияға қосыңыз."
+
+#, c-format
+#~ msgid "%s removed"
+#~ msgstr "%s өшірілді"
+
+#, c-format
+#~ msgid "Removed %d collection"
+#~ msgid_plural "Removed %d collections"
+#~ msgstr[0] "Өшірілген коллекциялар: %d"
+
+#~ msgid "Add game files…"
+#~ msgstr "Ойын файлдарын қосу…"
+
+#~ msgid ""
+#~ "Install games or add directories containing games to your search sources."
+#~ msgstr ""
+#~ "Ойындарды орнатыңыз немесе іздеу көздеріне ойындары бар бумаларды қосыңыз."
+
+#~ msgid "Collections"
+#~ msgstr "Коллекциялар"
+
+#~ msgid "Loading"
+#~ msgstr "Жүктелуде"
+
+#~ msgid "Rename Collection"
+#~ msgstr "Коллекция атын өзгерту"
+
+#~ msgid "Pr_eferences"
+#~ msgstr "_Баптаулар"
+
+#~ msgid "_About Games"
+#~ msgstr "Games _туралы"
+
+#~ msgid "R_emove"
+#~ msgstr "Ө_шіру"
+
+#, c-format
+#~ msgid "Selected %d item"
+#~ msgid_plural "Selected %d items"
+#~ msgstr[0] "Таңдалған нәрселер: %d"
+
+#~ msgid "Oops! The game crashed unexpectedly"
+#~ msgstr "Қап! Ойын күтпеген жерде апатты түрде аяқталды"
+
+#~ msgid "Resume last game?"
+#~ msgstr "Соңғы ойынды жалғастыру керек пе?"
+
+#~ msgctxt "Resuming a game failed dialog"
+#~ msgid "Reset"
+#~ msgstr "Тастау"
+
+#~ msgid "Are you sure you want to quit?"
+#~ msgstr "Шығуды шынымен қалайсыз ба?"
+
+#~ msgid "All unsaved progress will be lost."
+#~ msgstr "Барлық сақталмаған өзгерістер жоғалады."
+
+#~ msgid "Are you sure you want to restart?"
+#~ msgstr "Қайта іске қосуды шынымен қалайсыз ба?"
+
+#~ msgid "Shortcuts"
+#~ msgstr "Жарлықтар"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Go back"
+#~ msgstr "Артқа қайту"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Quit"
+#~ msgstr "Шығу"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "Іздеу"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Navigate"
+#~ msgstr "Навигация"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Front shoulder buttons"
+#~ msgstr "Алдыңғы батырмалар"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Bottom action button"
+#~ msgstr "Төменгі әрекет батырмасы"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Create new snapshot"
+#~ msgstr "Жаңа снапшот жасау"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Toggle fullscreen"
+#~ msgstr "Толық экран режиміне ауысу"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Exit fullscreen"
+#~ msgstr "Толық экран режимінен шығу"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Go back to the collection"
+#~ msgstr "Коллекцияға қайту"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Accept"
+#~ msgstr "Қабылдау"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Cancel"
+#~ msgstr "Бас тарту"
+
+#~ msgid "Nintendo DS and 3DS"
+#~ msgstr "Nintendo DS and 3DS"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Vertical"
+#~ msgstr "Вертикалды"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Bottom to the right"
+#~ msgstr "Төменде оң жаққа қарай"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Bottom to the left"
+#~ msgstr "Төменде сол жаққа қарай"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Single screen"
+#~ msgstr "Бір экран"
+
+#~ msgid "Screen Switching"
+#~ msgstr "Экрандарды ауыстыру"
+
+#~ msgid "Cheats"
+#~ msgstr "Шиттер"
+
+#~ msgid "Gamepad Input"
+#~ msgstr "Геймпадтан енгізу"
+
+#~ msgid "Keyboard Input"
+#~ msgstr "Пернетақтадан енгізу"
+
+#~ msgid "Media"
+#~ msgstr "Медиа"
+
+#, c-format
+#~ msgid "Media %d"
+#~ msgstr "Медиа %d"
+
+#~ msgid "Add/Remove selected games to favorite"
+#~ msgstr "Таңдалған ойындарды таңдаулыларға қосу/өшіру"
+
+#~ msgid "_Add to Collection"
+#~ msgstr "Коллекцияға _қосу"
+
+#~ msgid "Add selected games to a collection"
+#~ msgstr "Таңдалған ойындарды коллекцияға қосу"
+
+#~ msgid "_Remove"
+#~ msgstr "Ө_шіру"
+
+#~ msgid "Remove selected games from this collection"
+#~ msgstr "Таңдалған ойындарды осы коллекциядан өшіру"
+
+#~ msgid "Remove selected collections"
+#~ msgstr "Таңдалған коллекцияларды өшіру"
+
+#~ msgid "Remove selected games from favorites"
+#~ msgstr "Таңдалған ойындарды таңдаулылардан өшіру"
+
+#~ msgid "Invalid name"
+#~ msgstr "Аты жарамсыз"
+
+#~ msgid "A snapshot with this name already exists"
+#~ msgstr "Бұл атпен снапшот бар болып тұр"
+
+#, c-format
+#~ msgid "Error: %s (%d)"
+#~ msgstr "Қате: %s (%d)"
+
+#, c-format
+#~ msgid "Error writing “%s”: %s (%d)"
+#~ msgstr "«%s» жазу қатесі: %s (%d)"
