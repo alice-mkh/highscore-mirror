@@ -186,6 +186,7 @@ vec4 hs_main() {
 
   res = mix(orig * 2.0 / 3.0, res, maskOpacity);
   res *= P22D93;
+  res = clamp(res, 0.0, 1.0);
   res = inv_gamma(res,pwr);
 
   return vec4(res,1.0);
