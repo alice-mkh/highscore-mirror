@@ -59,14 +59,12 @@ const mat3 P22D93 = mat3(
 vec3 Mask(vec2 pos, float CGWG) {
   vec3 mask = vec3(CGWG);
 
-  float m = fract(pos.x*0.3333);
+  float m = fract(pos.x*0.5);
 
-  if (m<0.3333)
-    mask.rgb = vec3(mask.r, mask.g, 1.0);
-  else if (m<0.6666)
-    mask.g = 1.0;
+  if (m<0.5)
+    mask.rb = vec2(1.0);
   else
-    mask.rgb = vec3(1.0, mask.g, mask.b);
+    mask.g = 1.0;
   return mask;
 }
 
