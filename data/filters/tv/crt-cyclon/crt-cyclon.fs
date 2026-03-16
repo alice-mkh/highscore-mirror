@@ -34,9 +34,6 @@ uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
 // Geometry
 uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
 
-// Color
-uniform float ScanMaskBrightnessDep; // 0.2, goes between 0.0 and 0.333
-
 uniform float BlendStrength;
 
 in vec2 letterboxingScale;
@@ -130,7 +127,8 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   float x = v_texCoord.x-0.5;
   x = x*x;
 
-  float l = dot(vec3(ScanMaskBrightnessDep),res);
+  // Assume all phosphors have the same relative brightness
+  float l = dot(vec3(1.0 / 3.0), res);
 
   // Color Spaces
   res *= res;

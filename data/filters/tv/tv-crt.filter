@@ -17,9 +17,8 @@ Uniform Padding=1.0
 # CRT uniforms
 Uniform ScanlineWeight=0.3
 Uniform MaskBrightnessDark=0.3
-Uniform MaskBrightnessBright=0.75
+Uniform MaskBrightnessBright=0.7
 Uniform Warp=vec2(0.0, 0.02)
-Uniform ScanMaskBrightnessDep=0.3
 Uniform TVAspectRatio=1.333333333
 Uniform BlendStrength=0.75
 
