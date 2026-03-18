@@ -4,7 +4,6 @@ using Adw 1;
 template $HighscoreLibraryGridItem: Adw.Bin {
   child: PopoverBin {
     handle-input: true;
-
     popover: PopoverMenu menu {
       menu-model: context_menu;
       notify::visible => $setup_menu_cb();
