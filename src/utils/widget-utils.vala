@@ -70,6 +70,14 @@ namespace Highscore.WidgetUtils {
     }
 
     public inline bool get_reduce_motion (Gtk.Widget widget) {
-        return widget.get_settings ().gtk_interface_reduced_motion == REDUCE;
+        // TODO
+        // return widget.get_settings.gtk_interface_reduced_motion == REDUCE;
+
+        var settings = widget.get_settings ();
+        int motion;
+
+        settings.get ("gtk-interface-reduced-motion", out motion);
+
+        return motion == 1;
     }
 }
