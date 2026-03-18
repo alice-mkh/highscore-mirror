@@ -1,10 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-grid-item.ui")]
-public class Highscore.LibraryGridItem : Adw.Bin {
-    [GtkChild]
-    private unowned Gtk.PopoverMenu menu;
-
+public class Highscore.LibraryGridItem : ContextMenuBin {
     public Game game { get; set; }
     public uint position { get; set; }
 
@@ -88,9 +85,6 @@ public class Highscore.LibraryGridItem : Adw.Bin {
 
     [GtkCallback]
     private void setup_menu_cb () {
-        if (!menu.visible)
-            return;
-
         var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
         bool is_recent = library_page.current_view_type == RECENT;
 
