@@ -61,6 +61,8 @@ public class Highscore.OverlayStick : OverlayControl {
 
             // Snap the angle to the closest vertex
             if (distance >= RADIUS) {
+                angle -= remainder;
+
                 if (remainder < SNAP_DISTANCE) {
                     remainder = 0;
                     state = SNAPPED;
@@ -70,6 +72,8 @@ public class Highscore.OverlayStick : OverlayControl {
                     remainder = Math.PI / 4.0;
                     state = SNAPPED;
                 }
+
+                angle += remainder;
             }
 
             // Now constrain the stick to the octagon edges. This is a fairly
