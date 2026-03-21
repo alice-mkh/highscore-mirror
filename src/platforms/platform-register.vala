@@ -74,7 +74,7 @@ private class Highscore.PlatformRegister : Object {
                 result.prepend (platform);
         }
 
-        result.sort (Platform.compare);
+        result.sort (Platform.compare_id);
 
         return result;
     }
