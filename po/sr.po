@@ -1,0 +1,2807 @@
+# Serbian translation for highscore.
+# Copyright (C) 2026 highscore's COPYRIGHT HOLDER
+# This file is distributed under the same license as the highscore package.
+# Марко Костић <marko.m.kostic@gmail.com>,  2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: highscore main\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
+"POT-Creation-Date: 2026-03-18 14:58+0000\n"
+"PO-Revision-Date: 2026-03-21 18:04+0100\n"
+"Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
+"Language-Team: Serbian <Serbian>\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || "
+"n%100>=20) ? 1 : 2;\n"
+"X-Generator: Poedit 3.9\n"
+
+#: data/app.drey.Highscore.desktop.in.in:2 data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
+#: src/library/library-page.blp:114 src/main-window.blp:5 src/main-window.vala:80 src/standalone-window.blp:5
+msgid "Highscore"
+msgstr "Рекорд"
+
+#: data/app.drey.Highscore.desktop.in.in:3
+msgid "Retro game player"
+msgstr "Програм за ретро игре"
+
+#: data/app.drey.Highscore.desktop.in.in:4 data/app.drey.Highscore.metainfo.xml.in.in:13
+msgid "Play retro games"
+msgstr "Играјте ретро игре"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/app.drey.Highscore.desktop.in.in:6
+msgid "game;videogame;video game;player;retro;"
+msgstr "game;videogame;video game;player;retro;игра;видео-игра;играч;ретро;"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:16
+msgid "No description"
+msgstr "Нема описа"
+
+#: search-provider/platform-list.vala:9 src/platforms/atari-2600/atari-2600-platform.vala:7
+msgid "Atari 2600"
+msgstr "Атари 2600"
+
+#: search-provider/platform-list.vala:10 src/platforms/atari-7800/atari-7800-platform.vala:7
+msgid "Atari 7800"
+msgstr "Атари 7800"
+
+#: search-provider/platform-list.vala:11 src/platforms/atari-lynx/atari-lynx-controller-set.vala:12
+#: src/platforms/atari-lynx/atari-lynx-platform.vala:7
+msgid "Atari Lynx"
+msgstr "Атари Линкс"
+
+#. translators: only released in eastern Asia
+#: search-provider/platform-list.vala:12 src/platforms/fds/fds-platform.vala:8
+msgid "Famicom Disk System"
+msgstr "Фамиком диск систем"
+
+#: search-provider/platform-list.vala:13 src/platforms/game-boy/game-boy-controller-set.vala:12
+#: src/platforms/game-boy/game-boy-model.vala:44 src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:14 src/platforms/game-boy/game-boy-properties.blp:6
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
+msgid "Game Boy"
+msgstr "Гејм бој"
+
+#: search-provider/platform-list.vala:14 src/platforms/game-boy/game-boy-model.vala:48
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:7
+msgid "Game Boy Color"
+msgstr "Гејм бој колор"
+
+#: search-provider/platform-list.vala:15 src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:24
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:12
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
+msgid "Game Boy Advance"
+msgstr "Гејм бој адванс"
+
+#: search-provider/platform-list.vala:16 src/platforms/game-gear/game-gear-controller-set.vala:12
+#: src/platforms/game-gear/game-gear-platform.vala:7
+msgid "Game Gear"
+msgstr "Гејм гир"
+
+#. translators: also known as "Sega Mark III" in eastern Asia
+#: search-provider/platform-list.vala:17 src/platforms/master-system/master-system-platform.vala:8
+#: src/platforms/master-system/master-system-properties.blp:6
+msgid "Master System"
+msgstr "Мастер систем"
+
+#. translators: known as "Mega Drive" in most of the world
+#: search-provider/platform-list.vala:18 src/platforms/mega-drive/mega-drive-platform.vala:8
+msgid "Sega Genesis"
+msgstr "Сега џенезис"
+
+#. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
+#: search-provider/platform-list.vala:19 src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:8
+msgid "Sega 32X"
+msgstr "Сега 32X"
+
+#. translators: known as "Mega-CD" in most of the world
+#: search-provider/platform-list.vala:20 src/platforms/mega-cd/mega-cd-platform.vala:8
+msgid "Sega CD"
+msgstr "Сега ЦД"
+
+#. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
+#: search-provider/platform-list.vala:21 src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:8
+msgid "Sega CD 32X"
+msgstr "Сега ЦД 32X"
+
+#: search-provider/platform-list.vala:22 src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:7
+msgid "Neo Geo Pocket"
+msgstr "Нео-Гео покет"
+
+#: search-provider/platform-list.vala:23 src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
+msgid "Neo Geo Pocket Color"
+msgstr "Нео-Гео покет колор"
+
+#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
+#. is used instead of "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:10
+msgid "Nintendo (NES)"
+msgstr "Нинтендо (НЕС)"
+
+#: search-provider/platform-list.vala:25 src/platforms/nintendo-64/nintendo-64-platform.vala:7
+msgid "Nintendo 64"
+msgstr "Нинтендо 64"
+
+#: search-provider/platform-list.vala:26 src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:12
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:7 src/platforms/nintendo-ds/nintendo-ds-platform.vala:15
+msgid "Nintendo DS"
+msgstr "Нинтендо ДС"
+
+#. translators: known as "PC Engine" in eastern Asia and France
+#: search-provider/platform-list.vala:27 src/platforms/pc-engine/pc-engine-platform.vala:8
+#: src/platforms/pc-engine/pc-engine-properties.blp:6
+msgid "TurboGrafx-16"
+msgstr "Турбографекс-16"
+
+#. translators: known as "CD-ROM²" in eastern Asia and France
+#: search-provider/platform-list.vala:28 src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:8
+msgid "TurboGrafx-CD"
+msgstr "Турбографекс-ЦД"
+
+#: search-provider/platform-list.vala:29 src/input/gamepad/types/gamepad-type-sony.vala:51
+#: src/platforms/playstation/playstation-platform.vala:7 src/platforms/playstation/playstation-properties.blp:9
+msgid "PlayStation"
+msgstr "Плејстејшн"
+
+#: search-provider/platform-list.vala:30 src/platforms/sega-saturn/sega-saturn-platform.vala:7
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
+msgid "Sega Saturn"
+msgstr "Сега Сатурн"
+
+#: search-provider/platform-list.vala:31 src/platforms/sg-1000/sg-1000-platform.vala:7
+msgid "SG-1000"
+msgstr "СГ-1000"
+
+#. translators: known as "Super Famicom" in eastern Asia.
+#. "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: search-provider/platform-list.vala:32 src/platforms/super-nes/super-nes-platform.vala:11
+msgid "Super Nintendo (SNES)"
+msgstr "Супер Нинтендо (СНЕС)"
+
+#: search-provider/platform-list.vala:33 src/platforms/game-boy/game-boy-model.vala:52
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
+msgid "Super Game Boy"
+msgstr "Супер Гејм Бој"
+
+#: search-provider/platform-list.vala:34 src/platforms/virtual-boy/virtual-boy-controller-set.vala:12
+#: src/platforms/virtual-boy/virtual-boy-platform.vala:7
+msgid "Virtual Boy"
+msgstr "Вирчуал Бој"
+
+#: search-provider/platform-list.vala:35 src/platforms/wonderswan/wonderswan-platform.vala:7
+msgid "WonderSwan"
+msgstr "Вондерсвон"
+
+#: search-provider/platform-list.vala:36 src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
+msgid "WonderSwan Color"
+msgstr "Вондерсвон колор"
+
+#: src/display/display-page.blp:88 src/display/display-page.blp:152 src/library/library-page.blp:5
+#: src/preferences/preferences-general-page.blp:11
+msgid "Library"
+msgstr "Библиотека"
+
+#: src/display/display-page.blp:92 src/display/display-page.blp:156
+#: src/display/overlay-menu/overlay-menu-page.vala:9 src/input/gamepad/types/gamepad-type-xbox.vala:45
+#: src/library/library-page.vala:789 src/library/library-page.vala:792
+msgid "Back"
+msgstr "Назад"
+
+#: src/display/display-page.blp:103 src/display/display-page.blp:167
+msgid "_Add to Library"
+msgstr "Дод_ај у библиотеку"
+
+#: src/display/display-page.blp:113 src/display/display-page.blp:182 src/display/secondary-window.blp:41
+#: src/display/secondary-window.blp:72
+msgid "Restore"
+msgstr "Врати"
+
+#: src/display/display-page.blp:133 src/display/display-page.blp:204 src/display/secondary-window.blp:49
+#: src/display/secondary-window.blp:80
+msgid "Fullscreen"
+msgstr "Цео екран"
+
+#: src/display/display-page.blp:296 src/display/display-page.blp:343
+msgid "_Restart"
+msgstr "Поново пок_рени"
+
+#: src/display/display-page.blp:302 src/display/display-page.blp:349
+msgid "_Snapshots"
+msgstr "_Снимци стања"
+
+#: src/display/display-page.blp:310 src/display/display-page.blp:357 src/display/overlay-menu/overlay-menu.blp:80
+msgid "Show Con_trols"
+msgstr "Прикажи у_прављања"
+
+#: src/display/display-page.blp:318 src/display/display-page.blp:365
+msgid "_Screenshot"
+msgstr "_Снимак екрана"
+
+#: src/display/display-page.blp:326 src/display/display-page.blp:373 src/library/library-grid-item.blp:74
+msgid "_Properties"
+msgstr "_Својства"
+
+#: src/display/display-page.blp:334 src/display/display-page.blp:388 src/library/library-page.blp:292
+#: src/properties/properties-main-page.blp:137 src/standalone-window.blp:95
+msgid "_Preferences"
+msgstr "_Поставке"
+
+#: src/display/display-page.blp:381 src/library/library-page.blp:278
+msgid "_Open Game…"
+msgstr "_Отвори игру…"
+
+#: src/display/display-page.blp:393 src/library/library-page.blp:297 src/standalone-window.blp:100
+msgid "_Keyboard Shortcuts"
+msgstr "_Пречице тастатуре"
+
+#: src/display/display-page.blp:398 src/library/library-page.blp:302 src/standalone-window.blp:105
+msgid "_Help"
+msgstr "_Помоћ"
+
+#: src/display/display-page.blp:403 src/library/library-page.blp:307 src/standalone-window.blp:110
+msgid "_About Highscore"
+msgstr "О Р_екорду"
+
+#: src/display/display-page.vala:350
+#, c-format
+msgid "Failed to save the game: %s"
+msgstr "Неуспело чување игре: %s"
+
+#: src/display/display-page.vala:367
+#, c-format
+msgid "Failed to save before loading: %s"
+msgstr "Неуспело чување пре учитавања: %s"
+
+#: src/display/display-page.vala:540
+#, c-format
+msgid "Failed to launch URI: %s"
+msgstr "Неуспело покретање адресе: %s"
+
+#: src/display/display-page.vala:587
+msgid "Install firmware to run the game"
+msgstr "Инсталирајте фирмвер да бисте покренули игру"
+
+#: src/display/display-page.vala:589
+#, c-format
+msgid "Install %s to run the game"
+msgstr "Инсталирајте %s да бисте покренули игру"
+
+#: src/display/display-page.vala:597
+#, c-format
+msgid "Install the following firmware to run the game: %s"
+msgstr "Инсталирајте следећи фирмвер да бисте покренули игру: %s"
+
+#: src/display/display-page.vala:603
+msgid "Missing Firmware"
+msgstr "Недостаје фирмвер"
+
+#: src/display/display-page.vala:606
+msgid "Install _Firmware"
+msgstr "Инсталирај _фирмвер"
+
+#: src/display/display-page.vala:612 src/standalone-window.vala:75 src/standalone-window.vala:82
+msgid "Unable to run the game"
+msgstr "Не могу да покренем игру"
+
+#: src/display/display-page.vala:613
+#, c-format
+msgid "Failed to start the game: %s"
+msgstr "Неуспело покретање игре: %s"
+
+#: src/display/display-page.vala:686
+msgid "Unable to stop core"
+msgstr "Не могу да зауставим језгро"
+
+#: src/display/display-page.vala:717 src/display/display-page.vala:731
+msgid "Missing Core"
+msgstr "Недостаје језгро"
+
+#: src/display/display-page.vala:718
+#, c-format
+msgid "Install %s extension to run the game"
+msgstr "Инсталирајте проширење %s да бисте покренули игру"
+
+#: src/display/display-page.vala:720
+msgid "Install _Extension"
+msgstr "Инсталирај прошир_ење"
+
+#: src/display/display-page.vala:732
+#, c-format
+msgid "No %s core found"
+msgstr "Није пронађено %s језгро"
+
+#: src/display/display-page.vala:753 src/display/secondary-window.vala:182
+msgid "Game Crashed"
+msgstr "Игра се урушила"
+
+#: src/display/display-page.vala:819
+#, c-format
+msgid "Failed to load snapshot: %s"
+msgstr "Нисам успео да учитам снимак стања: %s"
+
+#: src/display/display-page.vala:866
+#, c-format
+msgid "Failed to save data and stop: %s"
+msgstr "Нисам успео да сачувам податке и зауставим: %s"
+
+#: src/display/display-page.vala:871
+msgid "Game Powered Off"
+msgstr "Игра је искључена"
+
+#: src/display/display-page.vala:872
+msgid "Press Restart to continue"
+msgstr "Притисните „Поново покрени“ за наставак"
+
+#: src/display/display-page.vala:874
+msgid "Restart"
+msgstr "Поново покрени"
+
+#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
+#, c-format
+msgid "%s – Paused"
+msgstr "%s – Паузирано"
+
+#: src/display/display-page.vala:927 src/display/secondary-window.vala:150
+msgid "Paused"
+msgstr "Паузирано"
+
+#: src/display/display-page.vala:951 src/display/secondary-window.vala:162
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#. Translators: This is displayed if the user tries to log out,
+#. * shutdown, or reboot while a game is running, %s is the game's
+#. * title
+#: src/display/display-page.vala:986
+#, c-format
+msgid "Playing %s"
+msgstr "Играм %s"
+
+#: src/display/display-page.vala:1164
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#: src/display/display-page.vala:1168
+msgid "Click to view controls"
+msgstr "Кликните за преглед контрола"
+
+#: src/display/display-page.vala:1194
+#, c-format
+msgid "Failed to open screenshot: %s"
+msgstr "Нисам успео да отворим снимак екрана: %s"
+
+#: src/display/display-page.vala:1226
+msgid "Saving Screenshot"
+msgstr "Чувам снимак екрана"
+
+#: src/display/display-page.vala:1240
+msgid "Screenshot Saved"
+msgstr "Снимак екрана је сачуван"
+
+#: src/display/display-page.vala:1241
+msgid "Click to open"
+msgstr "Кликните да отворите"
+
+#: src/display/display-page.vala:1244
+#, c-format
+msgid "Failed to save screenshot: %s"
+msgstr "Нисам успео да сачувам снимак екрана: %s"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:25
+#: src/display/overlay-menu/controls/controls-preview.vala:178
+#: src/display/overlay-menu/controls/controls-preview.vala:186
+#: src/platforms/nintendo-64/nintendo-64-properties.vala:57 src/preferences/input/input-device-row.vala:24
+#, c-format
+msgid "Player %u"
+msgstr "Играч %u"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:118 src/input/input-device-manager.vala:46
+#: src/preferences/input/input-device-row.vala:59
+msgid "Keyboard"
+msgstr "Тастатура"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:128
+#: src/display/overlay-menu/controls/controls-preview.vala:133 src/input/input-device-manager.vala:48
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48 src/preferences/input/input-device-row.vala:60
+#: src/preferences/input/preferences-input-page.blp:44
+msgid "Touchscreen"
+msgstr "Екран на додир"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:129
+msgid "Use on-screen controls to control the game"
+msgstr "Користите управљања на екрану за управљање игром"
+
+#: src/display/overlay-menu/controls/controls-preview.vala:143
+msgid "No Controller"
+msgstr "Без управљача"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:406
+msgid "Open Menu"
+msgstr "Отвори мени"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:507
+msgid "Face Buttons"
+msgstr "Предња дугмад"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515 src/input/controls-config.vala:223
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
+msgid "C Buttons"
+msgstr "Ц-дугмад"
+
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:636
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:645
+msgid "Pointer"
+msgstr "Показивач"
+
+#: src/display/overlay-menu/overlay-menu.blp:52
+msgid "_Resume"
+msgstr "_Настави"
+
+#: src/display/overlay-menu/overlay-menu.blp:57
+msgid "R_estart"
+msgstr "Поново покр_ени"
+
+#: src/display/overlay-menu/overlay-menu.blp:64
+msgid "Quick _Save"
+msgstr "Брзо _сачувај"
+
+#: src/display/overlay-menu/overlay-menu.blp:69
+msgid "Quick _Load"
+msgstr "Брзо _учитај"
+
+#: src/display/overlay-menu/overlay-menu.blp:87 src/welcome/welcome-finish-page.blp:11
+msgid "_Close"
+msgstr "_Затвори"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.vala:24
+msgid "Continue"
+msgstr "Настави"
+
+#: src/display/overlay-menu/overlay-menu-page-controls.blp:22
+msgid "Controls can be viewed from menu at any time later"
+msgstr "Управљања се могу погледати у менију било када касније"
+
+#: src/display/overlay-menu/overlay-menu-page-menu.vala:31 src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-unknown.vala:18 src/library/library-page.vala:785
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:61 src/platforms/game-boy/game-boy-controller-set.vala:32
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
+#: src/platforms/nes/nes-controller-set.vala:35 src/platforms/nes/nes-controller-set.vala:74
+#: src/platforms/nes/nes-controller-set.vala:111 src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
+#: src/platforms/super-nes/super-nes-controller-set.vala:43
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
+#: src/preferences/preferences-backup-restore-page.vala:37
+msgid "Select"
+msgstr "Изабери"
+
+#: src/display/screenshot.vala:126
+msgid "Screenshots"
+msgstr "Снимци екрана"
+
+#: src/firmware/firmware-manager.vala:121
+msgid "Not a firmware"
+msgstr "Није фирмвер"
+
+#: src/input/controls-config.vala:226
+msgid "Control Pad and L"
+msgstr "Управљачки пед и Л"
+
+#: src/input/controls-config.vala:229 src/input/gamepad/types/gamepad-type-8bitdo.vala:162
+#: src/input/gamepad/types/gamepad-type-sony.vala:54 src/input/gamepad/types/gamepad-type-stadia.vala:36
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:28 src/input/gamepad/types/gamepad-type-switch-pro.vala:33
+#: src/input/gamepad/types/gamepad-type-unknown.vala:28 src/input/gamepad/types/gamepad-type-unknown.vala:33
+#: src/input/gamepad/types/gamepad-type-xbox.vala:76 src/platforms/playstation/playstation-controller-set.vala:82
+msgid "Right Stick"
+msgstr "Десна палица"
+
+#: src/input/controls-config.vala:232 src/input/gamepad/types/gamepad-type-sony.vala:27
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:11 src/input/gamepad/types/gamepad-type-xbox.vala:37
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:68
+msgid "Directional Pad"
+msgstr "Дирекциони пед"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:22
+msgid "8BitDo"
+msgstr "8BitDo"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:27
+msgid "8BitDo M30"
+msgstr "8BitDo M30"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:31
+msgid "8BitDo Micro"
+msgstr "8BitDo Micro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:35
+msgid "8BitDo SN30 Pro"
+msgstr "8BitDo SN30 Pro"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:39
+msgid "8BitDo SN30 Pro Xbox"
+msgstr "8BitDo SN30 Pro Xbox"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:43
+msgid "8BitDo Pro 2"
+msgstr "8BitDo Pro 2"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:47
+msgid "8BitDo 64 Controller"
+msgstr "8BitDo 64 Controller"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:51
+msgid "8BitDo NEOGEO"
+msgstr "8BitDo NEOGEO"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:60 src/input/gamepad/types/gamepad-type-8bitdo.vala:159
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:23
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:51
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:79
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:19
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:17
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:19
+msgid "Joystick"
+msgstr "Џојстик"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:63 src/input/gamepad/types/gamepad-type-unknown.vala:11
+msgid "D-Pad"
+msgstr "Д-пед"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98 src/input/gamepad/types/gamepad-type-8bitdo.vala:107
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
+msgid "-Select"
+msgstr "-Select"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:99 src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:111
+msgid "+Start"
+msgstr "+Start"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102 src/input/gamepad/types/gamepad-type-unknown.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:46 src/platforms/game-boy/game-boy-controller-set.vala:33
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
+#: src/platforms/nes/nes-controller-set.vala:36 src/platforms/nes/nes-controller-set.vala:75
+#: src/platforms/nes/nes-controller-set.vala:112 src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
+#: src/platforms/super-nes/super-nes-controller-set.vala:44
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:49
+msgid "Start"
+msgstr "Почни"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104 src/input/gamepad/types/gamepad-type-steam-deck.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:48
+msgid "View"
+msgstr "Преглед"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105 src/input/gamepad/types/gamepad-type-stadia.vala:19
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19 src/input/gamepad/types/gamepad-type-xbox.vala:49
+msgid "Menu"
+msgstr "Мени"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
+msgid "Z (Left)"
+msgstr "Z (лево)"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
+msgid "Z (Right)"
+msgstr "Z (десно)"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:152 src/input/gamepad/types/gamepad-type-xbox.vala:18
+#: src/input/gamepad/types/gamepad-type-xbox.vala:67
+msgid "Xbox"
+msgstr "Икс-бокс"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:154 src/input/gamepad/types/gamepad-type-switch-pro.vala:30
+#: src/input/gamepad/types/gamepad-type-unknown.vala:30
+msgid "Home"
+msgstr "Почетна"
+
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:161 src/input/gamepad/types/gamepad-type-sony.vala:53
+#: src/input/gamepad/types/gamepad-type-stadia.vala:35 src/input/gamepad/types/gamepad-type-switch-pro.vala:27
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:32 src/input/gamepad/types/gamepad-type-unknown.vala:27
+#: src/input/gamepad/types/gamepad-type-unknown.vala:32 src/input/gamepad/types/gamepad-type-xbox.vala:75
+#: src/platforms/playstation/playstation-controller-set.vala:77
+msgid "Left Stick"
+msgstr "Лева палица"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:17
+msgid "Sony"
+msgstr "Сони"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:21
+msgid "DualShock 4"
+msgstr "Дуал-шок 4"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:24
+msgid "DualSense"
+msgstr "Дуал-сенс"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:35 src/input/gamepad/types/gamepad-type-sony.vala:38
+#: src/input/gamepad/types/gamepad-type-xbox.vala:71
+msgid "Share"
+msgstr "Дели"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:36 src/input/gamepad/types/gamepad-type-sony.vala:39
+#: src/input/gamepad/types/gamepad-type-stadia.vala:18
+msgid "Options"
+msgstr "Опције"
+
+#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
+#. as select and the ❌ button as cancel in Japan, and the other way
+#. around in the rest of the world. This string can be "circle" if the
+#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
+#. select. Other values are unsupported.
+#: src/input/gamepad/types/gamepad-type-sony.vala:65
+msgid "cross"
+msgstr "крстић"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:6 src/input/gamepad/types/gamepad-type-stadia.vala:30
+msgid "Stadia"
+msgstr "Стадија"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:9
+msgid "Stadia Controller"
+msgstr "Стадија управљач"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:11
+msgid "Direction Pad"
+msgstr "Дирекциони пед"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:32
+msgid "Assistant"
+msgstr "Помоћник"
+
+#: src/input/gamepad/types/gamepad-type-stadia.vala:33
+msgid "Capture"
+msgstr "Сними"
+
+#. Translators: Steam button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:6 src/input/gamepad/types/gamepad-type-steam-deck.vala:36
+msgid "Steam"
+msgstr "Стим"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:9
+msgid "Steam Deck"
+msgstr "Стим дек"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:27 src/input/gamepad/types/gamepad-type-steam-deck.vala:41
+msgid "Left Joystick"
+msgstr "Леви џојстик"
+
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:28 src/input/gamepad/types/gamepad-type-steam-deck.vala:42
+msgid "Right Joystick"
+msgstr "Десни џојстик"
+
+#. Translators: QAM stands for Quick Access Menu, the ••• button on Steam Deck
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:39
+msgid "QAM"
+msgstr "Брзоприступни мени"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:6
+msgid "Nintendo"
+msgstr "Нинтендо"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:9
+msgid "Switch Pro Controller"
+msgstr "Свич про управљач"
+
+#: src/input/gamepad/types/gamepad-type-switch-pro.vala:11 src/platforms/game-boy/game-boy-controller-set.vala:18
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:20
+#: src/platforms/master-system/master-system-controller-set.vala:15
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:13 src/platforms/nes/nes-controller-set.vala:21
+#: src/platforms/nes/nes-controller-set.vala:60 src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
+#: src/platforms/super-nes/super-nes-controller-set.vala:21
+msgid "Control Pad"
+msgstr "Управљачки крстић"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:6
+msgid "Generic"
+msgstr "Опште"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:9
+msgid "Unknown"
+msgstr "Непознато"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:13
+msgid "Top"
+msgstr "Врх"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:14 src/input/gamepad/types/gamepad-type-unknown.vala:24
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44 src/utils/input-direction.vala:45
+#: src/utils/rotary-direction.vala:31
+msgid "Left"
+msgstr "Лево"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:15
+msgid "Bottom"
+msgstr "Дно"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:16 src/input/gamepad/types/gamepad-type-unknown.vala:25
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46 src/utils/input-direction.vala:47
+#: src/utils/rotary-direction.vala:33
+msgid "Right"
+msgstr "Десно"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:21
+msgid "Left Shoulder"
+msgstr "Лево раме"
+
+#: src/input/gamepad/types/gamepad-type-unknown.vala:22
+msgid "Right Shoulder"
+msgstr "Десно раме"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:23
+msgid "Xbox 360"
+msgstr "Икс-бокс 360"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:27
+msgid "Xbox One"
+msgstr "Икс-бокс Ван"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:31
+msgid "Xbox Series S|X"
+msgstr "Икс-бокс серија С|Икс"
+
+#: src/input/gamepad/types/gamepad-type-xbox.vala:67
+msgid "Xbox Guide"
+msgstr "Икс-бокс водич"
+
+#: src/input/gamepad/gamepad-map-button-popover.vala:15 src/input/gamepad/gamepad-map-trigger-popover.vala:31
+#, c-format
+msgid "Press the %s button"
+msgstr "Притисните дугме %s"
+
+#: src/input/gamepad/gamepad-map-button-section.vala:42 src/input/gamepad/gamepad-map-stick-section.vala:47
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:39
+msgid "_Unset"
+msgstr "_Поништи"
+
+#: src/input/gamepad/gamepad-map-dpad-popover.vala:15
+#, c-format
+msgid "Move %s"
+msgstr "Померите %s"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Horizontal"
+msgstr "Водоравно"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:58
+msgid "Move the stick horizontally"
+msgstr "Померите палицу водоравно"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:63 src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:16
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:10
+msgid "Vertical"
+msgstr "Усправно"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press"
+msgstr "Притисните"
+
+#: src/input/gamepad/gamepad-map-stick-popover.vala:68
+msgid "Press the stick"
+msgstr "Притисните палицу"
+
+#: src/input/gamepad/gamepad-map-trigger-popover.vala:33
+#, c-format
+msgid "Press the %s trigger"
+msgstr "Притисните %s окидач"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:8
+msgid "Enabled"
+msgstr "Омогућено"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:12
+msgid "Name"
+msgstr "Назив"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:18
+msgid "Type"
+msgstr "Врста"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:30
+msgid "Invert Navigation"
+msgstr "Обрни навигацију"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:31
+msgid "Swap select and cancel buttons"
+msgstr "Замени места дугмадима за избор и отказивање"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:55
+msgid "Click on the controls to remap them"
+msgstr "Кликните на управљања да их поново доделите"
+
+#: src/input/gamepad/gamepad-preferences-view.blp:65
+msgid "Connect the gamepad to remap controls"
+msgstr "Повежите гејмпед да поново доделите управљања"
+
+#: src/input/gamepad/types/gamepad-type.vala:181 src/input/gamepad/types/gamepad-type.vala:194
+#, c-format
+msgid "%s Button"
+msgstr "%s дугме"
+
+#: src/input/gamepad/types/gamepad-type.vala:196
+#, c-format
+msgid "%s Trigger"
+msgstr "%s окидач"
+
+#: src/input/gamepad/gamepad-type-page.blp:5
+msgid "Select Gamepad Type"
+msgstr "Изаберите врсту гејмпеда"
+
+#: src/input/gamepad/gamepad-type-page.blp:32
+msgid "Search gamepad types"
+msgstr "Претражи врсте гејмпеда"
+
+#: src/input/gamepad/gamepad-type-page.blp:72
+msgid "No Types Found"
+msgstr "Врсте нису пронађене"
+
+#: src/input/gamepad/gamepad-type-page.blp:73 src/library/library-page.blp:234
+msgid "Try a different search"
+msgstr "Покушајте другачију претрагу"
+
+#: src/input/input-device-manager.vala:44 src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/input/input-device-row.vala:58
+msgid "None"
+msgstr "Ништа"
+
+#: src/input/input-device-manager.vala:58
+#, c-format
+msgid "Auto (%s)"
+msgstr "Самостално (%s)"
+
+#: src/input/keyboard/keyboard-utils.vala:10
+msgctxt "keyboard label"
+msgid "Shift"
+msgstr "Shift"
+
+#: src/input/keyboard/keyboard-utils.vala:14
+msgctxt "keyboard label"
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: src/input/keyboard/keyboard-utils.vala:18
+msgctxt "keyboard label"
+msgid "Alt"
+msgstr "Alt"
+
+#: src/input/keyboard/keyboard-utils.vala:22
+msgctxt "keyboard label"
+msgid "Super"
+msgstr "Super"
+
+#: src/input/keyboard/keyboard-utils.vala:33
+msgctxt "keyboard side marker"
+msgid "L"
+msgstr "Л"
+
+#: src/input/keyboard/keyboard-utils.vala:39
+msgctxt "keyboard side marker"
+msgid "R"
+msgstr "Д"
+
+#: src/input/keyboard/keyboard-utils.vala:74
+msgctxt "keyboard label"
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/input/keyboard/keyboard-utils.vala:76
+msgctxt "keyboard label"
+msgid "Page Down"
+msgstr "Page Down"
+
+#: src/library/game-loader.vala:142
+#, c-format
+msgid "disc %d"
+msgstr "диск %d"
+
+#: src/library/game-loader.vala:149
+#, c-format
+msgid "Missing the following media: %s"
+msgstr "Недостају следећи медији: %s"
+
+#: src/library/game-loader.vala:157
+msgid "Unsupported format"
+msgstr "Неподржани формат"
+
+#: src/library/library.vala:769
+#, c-format
+msgid "Failed to move '%s' to trash: %s"
+msgstr "Нисам успео да преместим „%s“ у смеће: %s"
+
+#: src/library/library.vala:784
+#, c-format
+msgid "Failed to unstar '%s': %s"
+msgstr "Нисам успео да уклоним звездицу са „%s“: %s"
+
+#: src/library/library-grid-item.blp:42
+msgid "_Open in New Window"
+msgstr "_Отвори у новом прозору"
+
+#: src/library/library-grid-item.blp:49
+msgid "_Star"
+msgstr "О_звездај"
+
+#: src/library/library-grid-item.blp:55
+msgid "_Unstar"
+msgstr "_Уклони звездицу"
+
+#: src/library/library-grid-item.blp:61
+msgid "_Remove from Recent"
+msgstr "_Уклони из недавних"
+
+#: src/library/library-grid-item.blp:67
+msgid "_Move to Trash"
+msgstr "_Премести у смеће"
+
+#: src/library/library-page.blp:45 src/welcome/welcome-library-page.blp:60
+msgid "Scanning…"
+msgstr "Прегледам…"
+
+#: src/library/library-page.blp:65 src/library/library-page.vala:987 src/properties/properties-main-page.vala:54
+#: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80 src/widgets/progress-dialog.blp:23
+msgid "_Cancel"
+msgstr "_Откажи"
+
+#: src/library/library-page.blp:149
+msgid "Show Sidebar"
+msgstr "Прикажи бочну површ"
+
+#: src/library/library-page.blp:166
+msgid "Search"
+msgstr "Претрага"
+
+#: src/library/library-page.blp:180
+msgid "Search games"
+msgstr "Претражи игре"
+
+#: src/library/library-page.blp:210
+msgid "Open Library Folder"
+msgstr "Отвори фасциклу библиотеке"
+
+#: src/library/library-page.blp:233 src/library/library-page.vala:623 src/library/library-page.vala:653
+msgid "No Games Found"
+msgstr "Нису пронађене игре"
+
+#: src/library/library-page.blp:285
+msgid "_Rescan Library"
+msgstr "_Поново претражи библиотеку"
+
+#: src/library/library-page.vala:25 src/library/library-page.vala:621 src/application.vala:202
+msgid "All Games"
+msgstr "Све игре"
+
+#: src/library/library-page.vala:29 src/library/library-page.vala:631
+msgid "Recently Played"
+msgstr "Недавно играно"
+
+#: src/library/library-page.vala:33 src/library/library-page.vala:641
+msgid "Starred"
+msgstr "Озвездано"
+
+#: src/library/library-page.vala:64
+msgid "Firmware Missing"
+msgstr "Недостаје фирмвер"
+
+#: src/library/library-page.vala:492 src/preferences/preferences-backup-restore-page.vala:291
+#, c-format
+msgid "Failed to show in Files: %s"
+msgstr "Нисам успео да прикажем у Датотекама: %s"
+
+#: src/library/library-page.vala:502 src/welcome/welcome-library-page.vala:97
+#, c-format
+msgid "Found %u game"
+msgid_plural "Found %u games"
+msgstr[0] "Пронађена је %u игра"
+msgstr[1] "Пронађене су %u игре"
+msgstr[2] "Пронађено је %u игара"
+msgstr[3] "Пронађено је %u игра"
+
+#: src/library/library-page.vala:551 src/welcome/welcome-library-page.vala:89
+msgid "Cancelling…"
+msgstr "Отказујем…"
+
+#: src/library/library-page.vala:605
+#, c-format
+msgid "Game file extensions: %s"
+msgstr "Проширења датотека игара: %s"
+
+#: src/library/library-page.vala:624 src/library/library-page.vala:654
+msgid "Add some games to your library"
+msgstr "Додајте неке игре у вашу библиотеку"
+
+#: src/library/library-page.vala:633
+msgid "No Recent Games"
+msgstr "Нема недавних игара"
+
+#: src/library/library-page.vala:634
+msgid "Games will appear here if you play them"
+msgstr "Игре ће се појавити овде ако их будете играли"
+
+#: src/library/library-page.vala:643
+msgid "No Starred Games"
+msgstr "Нема озвезданих игара"
+
+#: src/library/library-page.vala:644
+msgid "Starred games will appear here"
+msgstr "Озвездане игре ће се појавити овде"
+
+#: src/library/library-page.vala:791
+msgid "Run"
+msgstr "Покрени"
+
+#: src/library/library-page.vala:875
+#, c-format
+msgid "‘%s’ removed from recent"
+msgstr "„%s“ је уклоњено из недавних"
+
+#: src/library/library-page.vala:878
+#, c-format
+msgid "‘%s’ moved to trash"
+msgstr "„%s“ је премештено у смеће"
+
+#: src/library/library-page.vala:881
+#, c-format
+msgid "‘%s’ unstarred"
+msgstr "„%s“ је без звездице"
+
+#: src/library/library-page.vala:889
+msgid "_Undo"
+msgstr "_Поништи"
+
+#: src/library/library-page.vala:900
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
+msgstr[0] "<span font_features='tnum=1'>%d</span> игра је уклоњена из недавних"
+msgstr[1] "<span font_features='tnum=1'>%d</span> игре су уклоњене из недавних"
+msgstr[2] "<span font_features='tnum=1'>%d</span> игара је уклоњено из недавних"
+msgstr[3] "<span font_features='tnum=1'>%d</span> игра је уклоњена из недавних"
+
+#: src/library/library-page.vala:907
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
+msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
+msgstr[0] "<span font_features='tnum=1'>%d</span> игра је премештена у смеће"
+msgstr[1] "<span font_features='tnum=1'>%d</span> игре су премештене у смеће"
+msgstr[2] "<span font_features='tnum=1'>%d</span> игара је премештено у смеће"
+msgstr[3] "<span font_features='tnum=1'>%d</span> игра је премештена у смеће"
+
+#: src/library/library-page.vala:914
+#, c-format
+msgid "<span font_features='tnum=1'>%d</span> game unstarred"
+msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
+msgstr[0] "<span font_features='tnum=1'>%d</span> игре је скинута звездица"
+msgstr[1] "<span font_features='tnum=1'>%d</span> игре су скинуте звездице"
+msgstr[2] "<span font_features='tnum=1'>%d</span> игара је скинуте звездице"
+msgstr[3] "<span font_features='tnum=1'>%d</span> игре је скинута звездица"
+
+#: src/library/library-page.vala:968
+#, c-format
+msgid "Failed to move to trash: %s"
+msgstr "Нисам успео да преместим у смеће: %s"
+
+#: src/library/library-page.vala:983
+#, c-format
+msgid "Delete ‘%s’?"
+msgstr "Обрисати „%s“?"
+
+#: src/library/library-page.vala:984
+msgid "This game cannot be moved to trash. Permanently delete it instead?"
+msgstr "Ова игра не може бити премештена у смеће. Желите ли да је трајно обришете?"
+
+#: src/library/library-page.vala:988 src/snapshot/snapshot-row.blp:100
+msgid "_Delete"
+msgstr "_Обриши"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:17
+msgid "Joystick Controller"
+msgstr "Управљач џојстиком"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:31
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:110
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:131 src/platforms/nes/nes-controller-set.vala:105
+msgid "Button"
+msgstr "Дугме"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:44
+msgid "Sega Genesis Controller"
+msgstr "Сега џенезис управљач"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:59
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:87
+#: src/platforms/game-gear/game-gear-controller-set.vala:26
+#: src/platforms/master-system/master-system-controller-set.vala:29
+msgid "Button 1"
+msgstr "Дугме 1"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:60
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:88
+#: src/platforms/game-gear/game-gear-controller-set.vala:27
+#: src/platforms/master-system/master-system-controller-set.vala:30
+msgid "Button 2"
+msgstr "Дугме 2"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:72
+msgid "Three-Button Joystick"
+msgstr "Џојстик са три дугмета"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:89
+msgid "Button 3"
+msgstr "Дугме 3"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:101
+msgid "Paddle Controller"
+msgstr "Управљач палицом"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:106
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:127
+msgid "Knob"
+msgstr "Окретно дугме"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:122
+msgid "Driving Controller"
+msgstr "Управљач за вожњу"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:142
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
+msgid "TV Type"
+msgstr "Врста ТВ-а"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:146
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:39 src/platforms/atari-7800/atari-7800-controller-set.vala:62
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
+msgid "Left Difficulty"
+msgstr "Лева тежина"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:150
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:55 src/platforms/atari-7800/atari-7800-controller-set.vala:66
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
+msgid "Right Difficulty"
+msgstr "Десна тежина"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:154
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
+msgid "Game Select"
+msgstr "Избор игре"
+
+#: src/platforms/atari-2600/atari-2600-controller-set.vala:158
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
+msgid "Game Reset"
+msgstr "Поништавање игре"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:12 src/platforms/atari-7800/atari-7800-switch-menu.blp:12
+msgid "Switches"
+msgstr "Прекидачи"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:26 src/preferences/video/tv-settings-page.blp:92
+msgid "Color"
+msgstr "Боја"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:32
+msgid "Black & White"
+msgstr "Црно-бело"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:42 src/platforms/atari-2600/atari-2600-switch-menu.blp:58
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:32 src/platforms/atari-7800/atari-7800-switch-menu.blp:48
+msgid "Advanced"
+msgstr "Напредно"
+
+#: src/platforms/atari-2600/atari-2600-switch-menu.blp:48 src/platforms/atari-2600/atari-2600-switch-menu.blp:64
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:26 src/platforms/atari-7800/atari-7800-switch-menu.blp:42
+msgid "Beginner"
+msgstr "Почетнички"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:13
+msgid "Pro-Line Joystick"
+msgstr "Пролајн џојстик"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:27 src/platforms/sg-1000/sg-1000-controller-set.vala:27
+msgid "Left Button"
+msgstr "Лево дугме"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:28 src/platforms/sg-1000/sg-1000-controller-set.vala:28
+msgid "Right Button"
+msgstr "Десно дугме"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:40
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:45
+msgid "Light Gun"
+msgstr "Светлосни пиштољ"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:70
+#: src/platforms/master-system/master-system-controller-set.vala:85
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:40
+msgid "Pause Button"
+msgstr "Дугме за паузу"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:74
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:34 src/platforms/pc-engine/pc-engine-controller-set.vala:71
+#: src/platforms/playstation/playstation-controller-set.vala:49
+#: src/platforms/playstation/playstation-controller-set.vala:107
+msgid "Select Button"
+msgstr "Дугме за избор"
+
+#: src/platforms/atari-7800/atari-7800-controller-set.vala:78
+msgid "Reset Button"
+msgstr "Дугме за ресетовање"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:56 src/platforms/atari-lynx/atari-lynx-controller-set.vala:30
+msgid "Pause"
+msgstr "Паузирај"
+
+#: src/platforms/atari-7800/atari-7800-switch-menu.blp:66 src/widgets/reset-switch-row.vala:12
+msgid "Reset"
+msgstr "Врати"
+
+#: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
+msgid "Lynx boot ROM"
+msgstr "Линкс покретачки РОМ"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:16
+msgid "Joypad"
+msgstr "Џојпед"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:22 src/platforms/game-boy/game-boy-controller-set.vala:26
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25 src/platforms/nes/nes-controller-set.vala:29
+#: src/platforms/nes/nes-controller-set.vala:68 src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
+#: src/platforms/super-nes/super-nes-controller-set.vala:29
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:36
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:37
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:84
+msgid "A Button"
+msgstr "Дугме А"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:23 src/platforms/game-boy/game-boy-controller-set.vala:27
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26 src/platforms/nes/nes-controller-set.vala:30
+#: src/platforms/nes/nes-controller-set.vala:69 src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
+#: src/platforms/super-nes/super-nes-controller-set.vala:30
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:37
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:38
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:85
+msgid "B Button"
+msgstr "Дугме Б"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:28
+msgid "Option 1"
+msgstr "Опција 1"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:29
+msgid "Option 2"
+msgstr "Опција 2"
+
+#: src/platforms/fds/fds-firmware-list.vala:11
+msgid "Famicom Disk System BIOS"
+msgstr "БИОС за Фамиком диск систем"
+
+#: src/platforms/fds/fds-runner-delegate.vala:15 src/platforms/fds/fds-runner-delegate.vala:35
+#, c-format
+msgid "Side %c"
+msgstr "Страна %c"
+
+#: src/platforms/fds/fds-runner-delegate.vala:17 src/platforms/fds/fds-runner-delegate.vala:37
+msgid "Switch Disk Side"
+msgstr "Промени страну диска"
+
+#: src/platforms/game-boy/game-boy-model.vala:46 src/platforms/game-boy/game-boy-screen-set.vala:13
+msgid "Game Boy Pocket"
+msgstr "Гејм бој покет"
+
+#: src/platforms/game-boy/game-boy-model.vala:54
+msgid "Super Game Boy 2"
+msgstr "Супер гејм бој 2"
+
+#: src/platforms/game-boy/game-boy-properties.blp:9
+msgid "Model"
+msgstr "Model"
+
+#: src/platforms/game-boy/game-boy-properties.blp:29 src/platforms/master-system/master-system-properties.blp:15
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
+msgid "Requires restart"
+msgstr "Захтева поновно покретање"
+
+#. Translators: the %s will be either "Super Game Boy ROM"
+#. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
+#: src/platforms/game-boy/game-boy-properties.vala:124
+#, c-format
+msgid "Requires %s"
+msgstr "Захтева %s"
+
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
+msgid "Game Boy Light"
+msgstr "Гејм Бој Лајт"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:34
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:51
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:37
+#: src/platforms/super-nes/super-nes-controller-set.vala:37
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:42
+msgid "L Button"
+msgstr "Дугме Л"
+
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:35
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:52
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:38
+#: src/platforms/super-nes/super-nes-controller-set.vala:38
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:43
+msgid "R Button"
+msgstr "Дугме Р"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
+msgid "GBA SP 101"
+msgstr "ГБА СП 101"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:12
+msgid "Original"
+msgstr "Изворна"
+
+#: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
+msgid "Dark"
+msgstr "Тамна"
+
+#: src/platforms/game-gear/game-gear-controller-set.vala:18
+#: src/platforms/master-system/master-system-controller-set.vala:21
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:19
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:52
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:21
+msgid "Directional Button"
+msgstr "Дирекционо дугме"
+
+#: src/platforms/game-gear/game-gear-controller-set.vala:32
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:34
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
+#: src/platforms/playstation/playstation-controller-set.vala:50
+#: src/platforms/playstation/playstation-controller-set.vala:108
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:45
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:95
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:43
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:90
+msgid "Start Button"
+msgstr "Дугме „Start“"
+
+#: src/platforms/master-system/master-system-controller-set.vala:42
+#: src/platforms/master-system/master-system-controller-set.vala:47
+msgid "Light Phaser"
+msgstr "Лајт фејзер"
+
+#: src/platforms/master-system/master-system-controller-set.vala:63
+msgid "Paddle Control"
+msgstr "Контрола палице"
+
+#: src/platforms/master-system/master-system-controller-set.vala:68 src/platforms/nes/nes-controller-set.vala:101
+msgid "Paddle"
+msgstr "Палица"
+
+#: src/platforms/master-system/master-system-controller-set.vala:72
+msgid "Fire Button"
+msgstr "Дугме за пуцање"
+
+#: src/platforms/master-system/master-system-properties.blp:9
+msgid "FM Audio"
+msgstr "ФМ звук"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:11
+msgid "Sega CD BIOS (US)"
+msgstr "Сега ЦД БИОС (САД)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:90
+msgid "Mega-CD BIOS (Japan)"
+msgstr "Мега-ЦД БИОС (Јапан)"
+
+#: src/platforms/mega-cd/mega-cd-firmware-list.vala:176
+msgid "Mega-CD BIOS (Europe)"
+msgstr "Mega-CD BIOS (Europe)"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:27
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:60
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:29
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
+msgid "Button A"
+msgstr "Дугме A"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:28
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:61
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:30
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:77
+msgid "Button B"
+msgstr "Дугме Б"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:29
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:78
+msgid "Button C"
+msgstr "Дугме Ц"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:45
+msgid "Control Pad (6-Button)"
+msgstr "Контролна подлога (6 тастера)"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:63
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:79
+msgid "Button X"
+msgstr "Дугме X"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:64
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:33
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:80
+msgid "Button Y"
+msgstr "Дугме Y"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:65
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:34
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:81
+msgid "Button Z"
+msgstr "Дугме Z"
+
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
+msgid "Mode Button"
+msgstr "Дугме режима"
+
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:31
+msgid "Option Button"
+msgstr "Дугме опција"
+
+#: src/platforms/nes/nes-controller-set.vala:15
+msgid "NES Controller"
+msgstr "НЕС управљач"
+
+#: src/platforms/nes/nes-controller-set.vala:40 src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:61
+msgid "Toggle Mic"
+msgstr "Промени стање микрофона"
+
+#: src/platforms/nes/nes-controller-set.vala:53
+msgid "NES Zapper"
+msgstr "НЕС Запер"
+
+#: src/platforms/nes/nes-controller-set.vala:79
+msgid "Zapper"
+msgstr "Запер"
+
+#: src/platforms/nes/nes-controller-set.vala:96
+msgid "Arkanoid Controller"
+msgstr "Арканоид управљач"
+
+#. translators: "NES" is known as "Famicom" in eastern Asia. This string
+#. must be *exactly* "nes" or "famicom" depending on which name you use
+#. elsewhere. This string selects an icon and only those two values are
+#. allowed.
+#: src/platforms/nes/nes-platform.vala:15
+msgid "nes"
+msgstr "nes"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:13
+msgid "Nintendo 64 Controller"
+msgstr "Нинтендо 64 управљач"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:24
+msgid "Control Stick"
+msgstr "Управљачка палица"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:38
+msgid "Z Button"
+msgstr "Дугме Z"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43
+msgid "C (↑) Button"
+msgstr "Дугме C (↑)"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:43 src/utils/input-direction.vala:41
+msgid "Up"
+msgstr "Горе"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:44
+msgid "C (←) Button"
+msgstr "Дугме C (←)"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45
+msgid "C (↓) Button"
+msgstr "Ц (↓) дугме"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:45 src/utils/input-direction.vala:43
+msgid "Down"
+msgstr "Доле"
+
+#: src/platforms/nintendo-64/nintendo-64-controller-set.vala:46
+msgid "C (→) Button"
+msgstr "Ц (→) дугме"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28 src/preferences/preferences-dialog.blp:84
+msgid "Performance"
+msgstr "Перформансе"
+
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+msgid "Accuracy"
+msgstr "Тачност"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:34
+msgid "Controller Pak"
+msgstr "Контролер пак"
+
+#: src/platforms/nintendo-64/nintendo-64-pak.vala:36
+msgid "Rumble Pak"
+msgstr "Рамбл пак"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.blp:6
+msgid "Emulation Mode"
+msgstr "Режим емулације"
+
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:28
+msgid "Accurate mode is unavailable on this device"
+msgstr "Тачан режим није доступан на овом уређају"
+
+#: src/platforms/nintendo-64/nintendo-64-properties.blp:8
+msgid "Accessories"
+msgstr "Додатна опрема"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:145
+msgid "The game is slowing down, consider switching to performance mode"
+msgstr "Игра успорава, размислите о пребацивању на режим перформанси"
+
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147 src/preferences/preferences-dialog.blp:5
+#: src/preferences/preferences-dialog.blp:23 src/properties/properties-preferences-page.blp:7
+msgid "Preferences"
+msgstr "Поставке"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:31
+#: src/platforms/super-nes/super-nes-controller-set.vala:31
+msgid "X Button"
+msgstr "X дугме"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:32
+#: src/platforms/super-nes/super-nes-controller-set.vala:32
+msgid "Y Button"
+msgstr "Y дугме"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:57
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:48
+msgid "Swap Screens"
+msgstr "Замени екране"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:8
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:6
+msgid "Screen Layout"
+msgstr "Распоред екрана"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:22
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:16
+msgid "Book"
+msgstr "Књига"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:28
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:34
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:40
+msgid "Side by Side"
+msgstr "Напоредо"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:34
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:28
+msgid "Single Screen"
+msgstr "Један екран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:40
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:34
+msgid "Separate Windows"
+msgstr "Засебни прозори"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:54
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:42
+msgid "Flip"
+msgstr "Изврни"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:60
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:54
+msgid "Change Screen"
+msgstr "Промени екран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:68
+#: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:62
+msgid "Close Lid"
+msgstr "Затвори поклопац"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+msgid "Bottom Screen"
+msgstr "Доњи екран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+msgid "Top Screen"
+msgstr "Горњи екран"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:10
+msgid "DS Lite"
+msgstr "ДС лајт"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:147
+msgid "Lid Closed"
+msgstr "Поклопац је затворен"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:148
+msgid "Open the lid to resume the game"
+msgstr "Отворите поклопац да наставите игру"
+
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:149
+msgid "Open Lid"
+msgstr "Отвори поклопац"
+
+#. 2 button controller
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:14
+msgid "Turbo Pad"
+msgstr "Турбо пад"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:20 src/platforms/pc-engine/pc-engine-controller-set.vala:53
+msgid "Direction Key"
+msgstr "Тастер за смер"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:28 src/platforms/pc-engine/pc-engine-controller-set.vala:61
+msgid "Button I"
+msgstr "Дугме I"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:29 src/platforms/pc-engine/pc-engine-controller-set.vala:62
+msgid "Button II"
+msgstr "Дугме II"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:35 src/platforms/pc-engine/pc-engine-controller-set.vala:72
+msgid "Run Button"
+msgstr "Дугме за покретање"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:46
+msgid "Arcade Pad 6"
+msgstr "Аркадни пад 6"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:63
+msgid "Button III"
+msgstr "Дугме III"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:64
+msgid "Button IV"
+msgstr "Дугме IV"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:65
+msgid "Button V"
+msgstr "Дугме V"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
+msgid "Button VI"
+msgstr "Дугме VI"
+
+#: src/platforms/pc-engine/pc-engine-properties.blp:9
+msgid "Use 6 Button Controller"
+msgstr "Користи управљач са 6 дугмади"
+
+#: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
+msgid "System Card 3.0 ROM"
+msgstr "РОМ системске картице 3.0"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:34
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+msgid "Automatic"
+msgstr "Аутоматски"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:36
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+msgid "Digital"
+msgstr "Дигитални"
+
+#: src/platforms/playstation/playstation-analog-mode.vala:38
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+msgid "Analog"
+msgstr "Аналогни"
+
+#: src/platforms/playstation/playstation-controller-set.vala:13
+msgid "PlayStation Controller"
+msgstr "Плејстејшн управљач"
+
+#: src/platforms/playstation/playstation-controller-set.vala:21
+#: src/platforms/playstation/playstation-controller-set.vala:69
+msgid "Directional Buttons"
+msgstr "Дугмад смера"
+
+#. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:30
+#: src/platforms/playstation/playstation-controller-set.vala:88
+msgid "@PS_TRIANGLE@ Button"
+msgstr "@PS_TRIANGLE@ дугме"
+
+#. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:32
+#: src/platforms/playstation/playstation-controller-set.vala:90
+msgid "@PS_CIRCLE@ Button"
+msgstr "@PS_CIRCLE@ дугме"
+
+#. Translators: @PS_X@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:34
+#: src/platforms/playstation/playstation-controller-set.vala:92
+msgid "@PS_X@ Button"
+msgstr "@PS_X@ дугме"
+
+#. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
+#: src/platforms/playstation/playstation-controller-set.vala:36
+#: src/platforms/playstation/playstation-controller-set.vala:94
+msgid "@PS_SQUARE@ Button"
+msgstr "@PS_SQUARE@ дугме"
+
+#: src/platforms/playstation/playstation-controller-set.vala:41
+#: src/platforms/playstation/playstation-controller-set.vala:99
+msgid "L1 Button"
+msgstr "L1 дугме"
+
+#: src/platforms/playstation/playstation-controller-set.vala:42
+#: src/platforms/playstation/playstation-controller-set.vala:100
+msgid "L2 Button"
+msgstr "L2 дугме"
+
+#: src/platforms/playstation/playstation-controller-set.vala:43
+#: src/platforms/playstation/playstation-controller-set.vala:101
+msgid "R1 Button"
+msgstr "R1 дугме"
+
+#: src/platforms/playstation/playstation-controller-set.vala:44
+#: src/platforms/playstation/playstation-controller-set.vala:102
+msgid "R2 Button"
+msgstr "R2 дугме"
+
+#: src/platforms/playstation/playstation-controller-set.vala:59
+msgid "DualShock"
+msgstr "Дуал-шок"
+
+#: src/platforms/playstation/playstation-controller-set.vala:78
+msgid "L3 Button"
+msgstr "L3 дугме"
+
+#: src/platforms/playstation/playstation-controller-set.vala:83
+msgid "R3 Button"
+msgstr "R3 дугме"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:11
+msgid "PlayStation BIOS (Japan)"
+msgstr "Плејстејшн БИОС (Јапан)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:76
+msgid "PlayStation BIOS (North America)"
+msgstr "Плејстејшн БИОС (Северна Америка)"
+
+#: src/platforms/playstation/playstation-firmware-list.vala:120
+msgid "PlayStation BIOS (Europe)"
+msgstr "Плејстејшн БИОС (Европа)"
+
+#: src/platforms/playstation/playstation-properties.blp:12 src/platforms/sega-saturn/sega-saturn-properties.blp:12
+msgid "Analog Mode"
+msgstr "Аналогни режим"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:82
+#: src/platforms/playstation/playstation-runner-delegate.vala:103
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:113
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:134
+#, c-format
+msgid "Disc %u"
+msgstr "Диск %u"
+
+#: src/platforms/playstation/playstation-runner-delegate.vala:84
+#: src/platforms/playstation/playstation-runner-delegate.vala:105
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:115
+#: src/platforms/sega-saturn/sega-saturn-runner-delegate.vala:136
+msgid "Switch Disc"
+msgstr "Промени диск"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:39
+msgid "Button L"
+msgstr "Дугме L"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:40
+msgid "Button R"
+msgstr "Дугме R"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:54
+msgid "3D Control Pad"
+msgstr "3D контролер"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:64
+msgid "3D Directional Pad"
+msgstr "3D смерни тастер"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:85
+msgid "Left Trigger"
+msgstr "Леви окидач"
+
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
+msgid "Right Trigger"
+msgstr "Десни окидач"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:11
+msgid "Sega Saturn BIOS (Japan)"
+msgstr "Sega Saturn BIOS (Јапан)"
+
+#: src/platforms/sega-saturn/sega-saturn-firmware-list.vala:39
+msgid "Sega Saturn BIOS (US, Europe)"
+msgstr "Sega Saturn BIOS (САД, Европа)"
+
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:13
+msgid "SG-1000 Joystick"
+msgstr "SG-1000 џојстик"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
+msgid "Super Game Boy ROM"
+msgstr "Super Game Boy ROM"
+
+#: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:46
+msgid "Super Game Boy 2 ROM"
+msgstr "Super Game Boy 2 ROM"
+
+#: src/platforms/super-nes/super-nes-controller-set.vala:13
+msgid "Super NES Controller"
+msgstr "Super NES управљач"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:20
+msgid "Left Control Pad"
+msgstr "Леви контролни пад"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:28
+msgid "Right Control Pad"
+msgstr "Десни контролни пад"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:6
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:8
+msgid "Stereoscopic Mode"
+msgstr "Стереоскопски режим"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:10
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:16
+msgid "Left Only"
+msgstr "Само лево"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:16
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:22
+msgid "Right Only"
+msgstr "Само десно"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:22
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:28
+msgid "Red & Blue"
+msgstr "Црвена и плава"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:28
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:34
+msgid "Red & Cyan"
+msgstr "Црвена и цијан"
+
+#: src/platforms/virtual-boy/virtual-boy-overlay-menu.blp:42
+#: src/platforms/virtual-boy/virtual-boy-stereo-switcher.blp:48
+msgid "Gray Colors"
+msgstr "Сиве боје"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:12
+msgid "WonderSwan (Landscape)"
+msgstr "Вондерсвон (пејзаж)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:16
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:63
+msgid "X Buttons"
+msgstr "X дугмад"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:17
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:64
+msgid "Y Buttons"
+msgstr "Y дугмад"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
+msgid "X1 Button"
+msgstr "X1 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:21
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:68
+msgid "X1"
+msgstr "X1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
+msgid "X2 Button"
+msgstr "X2 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:22
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:69
+msgid "X2"
+msgstr "X2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
+msgid "X3 Button"
+msgstr "X3 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:23
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:70
+msgid "X3"
+msgstr "X3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
+msgid "X4 Button"
+msgstr "X4 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:24
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:71
+msgid "X4"
+msgstr "X4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
+msgid "Y1 Button"
+msgstr "Y1 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:29
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:76
+msgid "Y1"
+msgstr "Y1"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
+msgid "Y2 Button"
+msgstr "Y2 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:30
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:77
+msgid "Y2"
+msgstr "Y2"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
+msgid "Y3 Button"
+msgstr "Y3 дугме"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:31
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:78
+msgid "Y3"
+msgstr "Y3"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:32
+msgid "Y4 Button"
+msgstr "Дугме Y4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:32
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:79
+msgid "Y4"
+msgstr "Y4"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:47
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
+msgid "Rotate to Portrait"
+msgstr "Заокрени усправно"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:58
+msgid "WonderSwan (Portrait)"
+msgstr "Вондерсвон (усправно)"
+
+#: src/platforms/wonderswan/wonderswan-controller-set.vala:94
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
+msgid "Rotate to Landscape"
+msgstr "Заокрени положено"
+
+#: src/preferences/input/input-device-row.vala:57
+msgid "Auto"
+msgstr "Самостално"
+
+#: src/preferences/input/preferences-input-page.blp:7 src/preferences/preferences-dialog.blp:60
+msgid "Input"
+msgstr "Улаз"
+
+#: src/preferences/input/preferences-input-page.blp:16
+msgid "Input Devices"
+msgstr "Улазни уређаји"
+
+#: src/preferences/input/preferences-input-page.blp:20 src/preferences/input/preferences-input-page.blp:24
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Гејмпедови"
+
+#: src/preferences/input/preferences-input-page.blp:31
+msgid "No Gamepads"
+msgstr "Нема гејмпедова"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "On-Screen Gamepad"
+msgstr "Гејмпед на екрану"
+
+#: src/preferences/input/preferences-input-page.blp:52
+msgid "Haptic Feedback"
+msgstr "Haptic Feedback"
+
+#: src/preferences/input/preferences-input-page.vala:18
+msgid "Connected"
+msgstr "Повезано"
+
+#: src/preferences/input/preferences-gamepad-page.blp:11 src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
+msgid "_Reset"
+msgstr "_Врати"
+
+#: src/preferences/input/preferences-gamepad-page.blp:23
+msgid "_Forget"
+msgstr "_Заборави"
+
+#: src/preferences/performance/preferences-performance-page.blp:11
+msgid "Change these preferences if games slow down otherwise"
+msgstr "Промените ове поставке ако игре иначе успоре"
+
+#: src/preferences/video/preferences-video-page.blp:11 src/preferences/preferences-dialog.blp:52
+#: src/properties/properties-preferences-page.vala:77 src/properties/properties-preferences-page.vala:80
+msgid "Video"
+msgstr "Видео"
+
+#: src/preferences/video/preferences-video-page.blp:20
+msgid "Console"
+msgstr "Конзола"
+
+#: src/preferences/video/preferences-video-page.blp:23 src/preferences/video/preferences-video-page.blp:78
+#: src/properties/properties-preferences-page.blp:48 src/properties/properties-preferences-page.blp:107
+msgid "Filter"
+msgstr "Филтер"
+
+#: src/preferences/video/preferences-video-page.blp:41 src/preferences/video/preferences-video-page.blp:96
+#: src/properties/properties-preferences-page.blp:69 src/properties/properties-preferences-page.blp:128
+msgid "Settings"
+msgstr "Поставке"
+
+#: src/preferences/video/preferences-video-page.blp:51 src/properties/properties-preferences-page.blp:79
+msgid "Deinterlacing"
+msgstr "Деинтерлејсинг"
+
+#: src/preferences/video/preferences-video-page.blp:69 src/properties/properties-preferences-page.blp:99
+msgid "Crop Overscan"
+msgstr "Опсецање прекорачења"
+
+#: src/preferences/video/preferences-video-page.blp:75
+msgid "Handheld"
+msgstr "Ручни уређај"
+
+#: src/preferences/video/preferences-video-page.blp:106 src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:145
+msgid "Color Correction"
+msgstr "Исправка боје"
+
+#: src/preferences/video/preferences-video-page.blp:112 src/properties/properties-preferences-page.blp:149
+msgid "Accessibility"
+msgstr "Приступачност"
+
+#: src/preferences/video/preferences-video-page.blp:115 src/properties/properties-preferences-page.blp:152
+msgid "_Blend Frames"
+msgstr "_Стапање кадрова"
+
+#: src/preferences/video/preferences-video-page.blp:117 src/properties/properties-preferences-page.blp:154
+msgid "Simulate screen ghosting to reduce flicker"
+msgstr "Симулирај заостајање слике за смањење треперења"
+
+#: src/preferences/video/tv-settings-page.blp:5
+msgid "TV Settings"
+msgstr "ТВ поставке"
+
+#: src/preferences/video/tv-settings-page.blp:12 src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Врати на подразумевано"
+
+#: src/preferences/video/tv-settings-page.blp:29 src/preferences/video/video-filter-settings-page.blp:29
+msgid "Use Defaults"
+msgstr "Користи подразумевано"
+
+#: src/preferences/video/tv-settings-page.blp:38
+msgid "Signal"
+msgstr "Сигнал"
+
+#: src/preferences/video/tv-settings-page.blp:52
+msgid "Brightness"
+msgstr "Осветљеност"
+
+#: src/preferences/video/tv-settings-page.blp:65
+msgid "Contrast"
+msgstr "Контраст"
+
+#: src/preferences/video/tv-settings-page.blp:78
+msgid "Sharpness"
+msgstr "Оштрина"
+
+#: src/preferences/video/tv-settings-page.blp:106
+msgid "Tint"
+msgstr "Нијанса"
+
+#: src/preferences/video/tv-settings-page.blp:107
+msgid "Only applies to NTSC games"
+msgstr "Примењује се само на NTSC игре"
+
+#: src/preferences/video/video-filter-settings-page.blp:5
+msgid "Filter Settings"
+msgstr "Поставке филтера"
+
+#: src/preferences/video/video-filter-settings-page.vala:43
+#, c-format
+msgid "%s Settings"
+msgstr "%s поставке"
+
+#: src/preferences/preferences-backup-restore-page.blp:11 src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Снимци стања"
+
+#: src/preferences/preferences-backup-restore-page.blp:12
+msgid "Snapshot backups allow saved games to be resumed in Highscore on another device"
+msgstr "Резервне копије снимака стања омогућавају настављање сачуваних игара у Рекорду на другом уређају"
+
+#: src/preferences/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Направи резервну копију снимака стања"
+
+#: src/preferences/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Врати резервну копију снимака стања"
+
+#: src/preferences/preferences-backup-restore-page.blp:29 src/preferences/preferences-dialog.blp:68
+msgid "Firmware"
+msgstr "Фирмвер"
+
+#: src/preferences/preferences-backup-restore-page.blp:30
+msgid "Make the firmware you've installed here available to Highscore on another device"
+msgstr "Учините фирмвер који сте овде инсталирали доступним Рекорду на другом уређају"
+
+#: src/preferences/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Направи резервну копију фирмвера"
+
+#: src/preferences/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Врати резервну копију фирмвера"
+
+#: src/preferences/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Сачувај резервну копију"
+
+#: src/preferences/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Изабери резервну копију"
+
+#: src/preferences/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Нема снимака стања за резервну копију"
+
+#: src/preferences/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Снимци стања Рекорда"
+
+#: src/preferences/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Прављење резервне копије снимака стања"
+
+#: src/preferences/preferences-backup-restore-page.vala:98 src/preferences/preferences-backup-restore-page.vala:320
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Прављење резервне копије није успело: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Заменити постојеће снимке стања?"
+
+#: src/preferences/preferences-backup-restore-page.vala:138
+msgid "Restoring a backup will delete all existing snapshots and cannot be undone. Continue anyway?"
+msgstr "Враћање резервне копије ће обрисати све постојеће снимке стања и не може се поништити. Желите ли ипак да наставите?"
+
+#: src/preferences/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "_Задржи постојеће снимке стања"
+
+#: src/preferences/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "_Замени снимке стања"
+
+#: src/preferences/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Враћање резервне копије снимака стања"
+
+#: src/preferences/preferences-backup-restore-page.vala:234 src/preferences/preferences-backup-restore-page.vala:383
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Враћање није успело: %s"
+
+#: src/preferences/preferences-backup-restore-page.vala:248
+msgid "No firmware to back up"
+msgstr "Нема фирмвера за резервну копију"
+
+#: src/preferences/preferences-backup-restore-page.vala:253
+msgid "Highscore Firmware"
+msgstr "Фирмвер Рекорда"
+
+#: src/preferences/preferences-backup-restore-page.vala:263
+msgid "Creating Firmware Backup"
+msgstr "Прављење резерве фирмвера"
+
+#: src/preferences/preferences-backup-restore-page.vala:297
+msgid "Backup Created"
+msgstr "Резерва је направљена"
+
+#: src/preferences/preferences-backup-restore-page.vala:298
+msgid "Show in Files"
+msgstr "Прикажи у датотекама"
+
+#: src/preferences/preferences-backup-restore-page.vala:337
+msgid "Extracting Firmware Backup"
+msgstr "Распакивање резерве фирмвера"
+
+#: src/preferences/preferences-dialog.blp:44
+msgid "General"
+msgstr "Опште"
+
+#: src/preferences/preferences-dialog.blp:76
+msgid "Backup & Restore"
+msgstr "Резерва и враћање"
+
+#: src/preferences/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Превуците фирмвер за инсталирање"
+
+#: src/preferences/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "_Инсталирај фирмвер"
+
+#: src/preferences/preferences-firmware-page.vala:29
+msgid "Installed"
+msgstr "Инсталирано"
+
+#: src/preferences/preferences-firmware-page.vala:33
+msgid "Missing"
+msgstr "Недостаје"
+
+#: src/preferences/preferences-firmware-page.vala:101
+msgid "Select Firmware"
+msgstr "Изаберите фирмвер"
+
+#: src/preferences/preferences-firmware-page.vala:124
+msgid "Replaced existing firmware"
+msgstr "Постојећи фирмвер је замењен"
+
+#: src/preferences/preferences-firmware-page.vala:127
+#, c-format
+msgid "Error installing: %s"
+msgstr "Грешка при инсталацији: %s"
+
+#: src/preferences/preferences-general-page.blp:14
+msgid "Library Folder"
+msgstr "Фасцикла библиотеке"
+
+#: src/preferences/preferences-general-page.blp:15
+msgid "Browse…"
+msgstr "Разгледај…"
+
+#: src/preferences/preferences-general-page.blp:31
+msgid "Show Empty Platforms"
+msgstr "Прикажи празне платформе"
+
+#: src/preferences/preferences-general-page.blp:36
+msgid "Always Use Dark Style"
+msgstr "Увек користи тамни стил"
+
+#: src/preferences/preferences-general-page.blp:42 src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Игра"
+
+#: src/preferences/preferences-general-page.blp:45
+msgid "Pause When Inactive"
+msgstr "Паузирај када је неактивно"
+
+#: src/preferences/preferences-general-page.blp:50 src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Учитај стање при покретању"
+
+#: src/preferences/preferences-general-page.blp:55
+msgid "Automatic Saving"
+msgstr "Самостално чување"
+
+#: src/preferences/preferences-general-page.blp:56
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Направи снимак стања на сваких 5 минута док је игра покренута"
+
+#: src/preferences/preferences-general-page.vala:42 src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Изаберите фасциклу библиотеке"
+
+#: src/preferences/preferences-general-page.vala:54
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Нисам успео да изаберем фасциклу библиотеке: %s"
+
+#: src/properties/properties-dialog.blp:5 src/properties/properties-main-page.blp:5
+msgid "Properties"
+msgstr "Својства"
+
+#: src/properties/properties-main-page.blp:48
+msgid "Remove Custom Cover"
+msgstr "Уклони прилагођени омот"
+
+#: src/properties/properties-main-page.blp:69
+msgid "Set Custom Cover…"
+msgstr "Постави прилагођени омот…"
+
+#: src/properties/properties-main-page.blp:101
+msgid "Edit Title…"
+msgstr "Измени наслов…"
+
+#: src/properties/properties-main-page.blp:126
+msgid "_Controls"
+msgstr "_Контроле"
+
+#: src/properties/properties-main-page.vala:50
+msgid "Edit Title"
+msgstr "Измени наслов"
+
+#: src/properties/properties-main-page.vala:51
+msgid "Enter a new title for this game"
+msgstr "Унесите нови наслов за ову игру"
+
+#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:95 src/snapshot/snapshot-row.vala:53
+msgid "_Rename"
+msgstr "П_реименуј"
+
+#: src/properties/properties-main-page.vala:65 src/snapshot/snapshot-row.vala:62
+msgid "Enter Name"
+msgstr "Унесите назив"
+
+#: src/properties/properties-main-page.vala:71
+msgid "Reset title"
+msgstr "Врати наслов"
+
+#: src/properties/properties-main-page.vala:110
+#, c-format
+msgid "Failed to rename game: %s"
+msgstr "Нисам успео да преименујем игру: %s"
+
+#: src/properties/properties-main-page.vala:121
+msgid "Select Cover"
+msgstr "Изаберите омот"
+
+#: src/properties/properties-main-page.vala:126
+msgid "Image Files"
+msgstr "Датотеке слика"
+
+#: src/properties/properties-main-page.vala:153
+#, c-format
+msgid "Failed to set custom cover: %s"
+msgstr "Нисам успео да поставим прилагођени омот: %s"
+
+#: src/properties/properties-main-page.vala:166
+#, c-format
+msgid "Failed to remove custom cover: %s"
+msgstr "Нисам успео да уклоним прилагођени омот: %s"
+
+#: src/properties/properties-preferences-page.blp:45
+msgid "Console Video"
+msgstr "Видео конзоле"
+
+#: src/properties/properties-preferences-page.blp:104
+msgid "Handheld Video"
+msgstr "Ручни видео"
+
+#: src/properties/properties-preferences-page.vala:49
+#, c-format
+msgid "Override preferences for %s"
+msgstr "Преклопи поставке за „%s“"
+
+#: src/properties/properties-preferences-page.vala:100
+msgid "Color Correction Mode"
+msgstr "Режим исправке боје"
+
+#: src/properties/properties-preferences-page.vala:123 src/properties/properties-preferences-page.vala:171
+#: src/properties/properties-preferences-page.vala:177
+msgid "Use Default"
+msgstr "Користи подразумевано"
+
+#: src/snapshot/snapshot-list.blp:15
+msgid "Close"
+msgstr "Затвори"
+
+#: src/snapshot/snapshot-list.blp:30
+msgid "No Snapshots"
+msgstr "Нема снимака стања"
+
+#: src/snapshot/snapshot-list.blp:31
+msgid "Save a snapshot to start"
+msgstr "Сачувајте снимак стања за почетак"
+
+#: src/snapshot/snapshot-list.blp:35
+msgid "_New Snapshot"
+msgstr "_Нови снимак стања"
+
+#: src/snapshot/snapshot-list.blp:104
+msgid "_Load"
+msgstr "_Учитај"
+
+#: src/snapshot/snapshot-manager.vala:265 src/snapshot/snapshot-row.vala:111
+msgid "Autosave"
+msgstr "Самочување"
+
+#: src/snapshot/snapshot-manager.vala:283 src/snapshot/snapshot-manager.vala:315
+#, c-format
+msgid "New Snapshot %s"
+msgstr "Нови снимак стања „%s“"
+
+#: src/snapshot/snapshot-row.blp:79
+msgid "More"
+msgstr "Још"
+
+#: src/snapshot/snapshot-row.vala:46
+msgid "Enter a name for this snapshot"
+msgstr "Унесите назив за овај снимак стања"
+
+#: src/snapshot/snapshot-row.vala:48
+#, c-format
+msgid "Enter new name for %s"
+msgstr "Унесите нови назив за „%s“"
+
+#: src/snapshot/snapshot-row.vala:50
+msgid "Rename"
+msgstr "Преименуј"
+
+#: src/snapshot/snapshot-row.vala:108
+msgid "Quick Save"
+msgstr "Брзо чување"
+
+#: src/snapshot/snapshot-row.vala:113
+msgid "Undo Load"
+msgstr "Опозови учитавање"
+
+#: src/snapshot/snapshot-row.vala:115
+msgid "Undo Restart"
+msgstr "Опозови поновно покретање"
+
+#: src/snapshot/snapshot-row.vala:137
+msgid "This snapshot was created with a different core"
+msgstr "Овај снимак стања је направљен другачијим језгром"
+
+#: src/snapshot/snapshot-row.vala:140
+msgid "This snapshot was created with an older core version"
+msgstr "Овај снимак стања је направљен старијим издањем језгра"
+
+#: src/snapshot/snapshot-row.vala:143
+msgid "This snapshot was created with different firmware"
+msgstr "Овај снимак стања је направљен другачијим фирмвером"
+
+#: src/snapshot/snapshot-row.vala:146
+msgid "This snapshot was created with firmware that is missing"
+msgstr "Овај снимак стања је направљен фирмвером који недостаје"
+
+#: src/snapshot/snapshot-row.vala:149
+msgid "This snapshot only contains save data, but not a save state"
+msgstr "Овај снимак стања садржи само податке чувања, али не и стање чувања"
+
+#: src/snapshot/snapshot-row.vala:154
+msgid "Different core"
+msgstr "Другачије језгро"
+
+#: src/snapshot/snapshot-row.vala:156
+msgid "Older core version"
+msgstr "Старије издање језгра"
+
+#: src/snapshot/snapshot-row.vala:158
+msgid "Different firmware"
+msgstr "Другачији фирмвер"
+
+#: src/snapshot/snapshot-row.vala:160
+msgid "Missing firmware"
+msgstr "Недостаје фирмвер"
+
+#: src/snapshot/snapshot-row.vala:162
+msgid "Missing save state"
+msgstr "Недостаје стање чувања"
+
+#: src/snapshot/snapshot-row.vala:166
+msgid "This snapshot is incompatible:"
+msgstr "Овај снимак стања је неусаглашен:"
+
+#. Translators: Time in locale format
+#: src/snapshot/snapshot-row.vala:195
+#, no-c-format
+msgid "%X"
+msgstr "%X"
+
+#. Translators: this is the word Yesterday followed by
+#. * a time in locale format. i.e. "Yesterday 23:04:35"
+#: src/snapshot/snapshot-row.vala:201
+#, no-c-format
+msgid "Yesterday %X"
+msgstr "Јуче %X"
+
+#. Translators: this is the abbreviated name of the week day followed by
+#. * a time in locale format. i.e. "Monday 23:04:35"
+#: src/snapshot/snapshot-row.vala:207
+#, no-c-format
+msgid "%a %X"
+msgstr "%a %X"
+
+#. Translators: this is the day of the month followed
+#. * by the abbreviated month name followed by a time in
+#. * locale format i.e. "3 Feb 23:04:35"
+#: src/snapshot/snapshot-row.vala:214
+#, no-c-format
+msgid "%-e %b %X"
+msgstr "%-e. %b %X"
+
+#. Translators: this is the day number followed
+#. * by the abbreviated month name followed by the year followed
+#. * by a time in locale format i.e. "3 Feb 2015 23:04:00"
+#: src/snapshot/snapshot-row.vala:221
+#, no-c-format
+msgid "%-e %b %Y %X"
+msgstr "%-e. %b %Y. %X"
+
+#: src/utils/input-direction.vala:56
+msgid "↑"
+msgstr "↑"
+
+#: src/utils/input-direction.vala:58
+msgid "↓"
+msgstr "↓"
+
+#: src/utils/input-direction.vala:60
+msgid "←"
+msgstr "←"
+
+#: src/utils/input-direction.vala:62
+msgid "→"
+msgstr "→"
+
+#: src/utils/rotary-direction.vala:42
+msgid "↺"
+msgstr "↺"
+
+#: src/utils/rotary-direction.vala:44
+msgid "↻"
+msgstr "↻"
+
+#: src/video-filter/deinterlacing-mode.vala:38
+msgid "Bob"
+msgstr "Боб"
+
+#: src/video-filter/deinterlacing-mode.vala:40
+msgid "Weave"
+msgstr "Таласање"
+
+#: src/video-filter/deinterlacing-mode.vala:42
+msgid "Blend"
+msgstr "Стапање"
+
+#: src/video-filter/tv-signal.vala:38
+msgid "Composite"
+msgstr "Композитни"
+
+#: src/video-filter/tv-signal.vala:40
+msgid "S-Video"
+msgstr "С-видео"
+
+#: src/video-filter/tv-signal.vala:42
+msgid "RGB"
+msgstr "РГБ"
+
+#: src/video-filter/video-filter-model.vala:40
+msgid "Anti-Aliased"
+msgstr "Умекшавање ивица"
+
+#: src/video-filter/video-filter-model.vala:41
+msgid "Sharp"
+msgstr "Оштро"
+
+#: src/video-filter/video-filter-model.vala:42
+msgid "Blurry"
+msgstr "Замућено"
+
+#: src/video-filter/video-filter-model.vala:43
+msgid "Smooth"
+msgstr "Глатко"
+
+#: src/video-filter/video-filter-model.vala:46
+msgid "LCD"
+msgstr "ЛЦД"
+
+#: src/video-filter/video-filter-model.vala:49
+msgid "TV"
+msgstr "ТВ"
+
+#: src/video-filter/video-filter-model.vala:50
+msgid "TV (CRT)"
+msgstr "ТВ (ЦРТ)"
+
+#: src/welcome/welcome-dialog.blp:21
+msgid "Previous"
+msgstr "Претходно"
+
+#: src/welcome/welcome-finish-page.blp:7
+msgid "All Done"
+msgstr "Све је урађено"
+
+#: src/welcome/welcome-gamepads-page.blp:12
+msgid "Connect your gamepads"
+msgstr "Повежите своје гејмпедове"
+
+#: src/welcome/welcome-gamepads-page.blp:34
+msgid "_Skip"
+msgstr "_Прескочи"
+
+#: src/welcome/welcome-gamepads-page.blp:46 src/welcome/welcome-library-page.blp:109
+#: src/welcome/welcome-start-page.blp:9
+msgid "_Continue"
+msgstr "_Настави"
+
+#: src/welcome/welcome-library-page.blp:13
+msgid "Set Library Folder"
+msgstr "Постави фасциклу библиотеке"
+
+#: src/welcome/welcome-library-page.blp:14
+msgid "Select a library folder to continue"
+msgstr "Изаберите фасциклу библиотеке да бисте наставили"
+
+#: src/welcome/welcome-library-page.blp:22
+msgid "_Select"
+msgstr "_Изабери"
+
+#: src/welcome/welcome-library-page.blp:43
+msgid "Supported _Platforms…"
+msgstr "Подржане _платформе…"
+
+#: src/welcome/welcome-library-page.blp:101
+msgid "Library Scanned"
+msgstr "Библиотека је скенирана"
+
+#: src/welcome/welcome-library-page.blp:120
+msgid "_Change Folder"
+msgstr "_Промени фасциклу"
+
+#: src/welcome/welcome-library-page.vala:74
+#, c-format
+msgid "Found %u games"
+msgstr "Пронађено је %u игара"
+
+#: src/welcome/welcome-start-page.blp:6
+msgid "Welcome to Highscore"
+msgstr "Добродошли у Рекорд"
+
+#: src/widgets/icon-label.vala:57
+msgid "Triangle"
+msgstr "Троугао"
+
+#: src/widgets/icon-label.vala:60
+msgid "Square"
+msgstr "Квадрат"
+
+#: src/widgets/icon-label.vala:63
+msgid "Circle"
+msgstr "Круг"
+
+#: src/widgets/icon-label.vala:66
+msgid "X"
+msgstr "X"
+
+#: src/widgets/progress-dialog.vala:43
+msgid "%.01lf%% complete"
+msgstr "%.01lf%% завршено"
+
+#: src/application.vala:30
+msgid "Launch the game with specified uid"
+msgstr "Покрени игру са наведеним уид-ом"
+
+#: src/application.vala:31
+msgid "Show games with the given filter"
+msgstr "Прикажи игре са датим филтером"
+
+#: src/application.vala:32
+msgid "Show the current version of Highscore"
+msgstr "Прикажи тренутно издање Рекорда"
+
+#: src/application.vala:33
+msgid "[FILE…]"
+msgstr "[ДАТОТЕКА…]"
+
+#: src/application.vala:189 src/application.vala:279
+#, c-format
+msgid "Failed to open file: %s"
+msgstr "Нисам успео да отворим датотеку: %s"
+
+#: src/application.vala:221
+msgid "Open Game"
+msgstr "Отвори игру"
+
+#: src/application.vala:325
+msgid "_Add Files"
+msgstr "_Додај датотеке"
+
+#: src/application.vala:411
+msgid "Alice Mikhaylenko"
+msgstr "Алис Михајленко"
+
+#: src/application.vala:412
+msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
+msgstr "Викторија Лакроа https://www.vtrlx.ca/about/"
+
+#: src/application.vala:419
+msgid "translator-credits"
+msgstr ""
+"Марко Костић <marko.m.kostic@gmail.com>\n"
+"Превод на српски језик https://гном.срб"
+
+#: src/application.vala:424
+msgid "_Chat"
+msgstr "_Ћаскање"
+
+#: src/application.vala:448
+#, c-format
+msgid "%s Shader"
+msgstr "Нијансер „%s“"
+
+#: src/application.vala:463
+#, c-format
+msgid "By %s"
+msgstr "Аутор: %s"
+
+#: src/application.vala:469
+msgid "LCD Color Correction Shaders"
+msgstr "Нијансери за исправку боје ЛЦД-а"
+
+#: src/shortcuts-dialog.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Опште"
+
+#: src/shortcuts-dialog.blp:9
+msgctxt "shortcut window"
+msgid "Open Menu"
+msgstr "Отвори изборник"
+
+#: src/shortcuts-dialog.blp:16
+msgctxt "shortcut window"
+msgid "Open Game"
+msgstr "Отвори игру"
+
+#: src/shortcuts-dialog.blp:23
+msgctxt "shortcut window"
+msgid "Show Preferences"
+msgstr "Прикажи поставке"
+
+#: src/shortcuts-dialog.blp:28
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Прикажи пречице"
+
+#: src/shortcuts-dialog.blp:33
+msgctxt "shortcut window"
+msgid "Show Help"
+msgstr "Прикажи помоћ"
+
+#: src/shortcuts-dialog.blp:40
+msgctxt "shortcut window"
+msgid "Close Current Window"
+msgstr "Затвори тренутни прозор"
+
+#: src/shortcuts-dialog.blp:45
+msgctxt "shortcut window"
+msgid "Quit App"
+msgstr "Изађи из програма"
+
+#: src/standalone-window.blp:88
+msgid "_Open Game"
+msgstr "_Отвори игру"
+
+#: src/standalone-window.vala:150
+#, c-format
+msgid "Failed to add game: %s"
+msgstr "Додавање игре није успело: %s"
+
+#: src/standalone-window.vala:157
+msgid "Game Added"
+msgstr "Игра је додата"
