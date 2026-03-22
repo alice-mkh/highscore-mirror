@@ -3,8 +3,6 @@
 public abstract class Highscore.Platform : Object {
     public Hs.Platform platform { get; protected set; }
     public string id { get; protected set; }
-    public string name { get; protected set; }
-    public string icon_name { get; protected set; }
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
     public VideoFilterPlatform filter_platform { get; protected set; default = UNKNOWN; }
@@ -19,11 +17,17 @@ public abstract class Highscore.Platform : Object {
         adapter_platforms = {};
     }
 
+    public abstract string get_name (Region region);
+
+    public virtual string get_icon_name (Region region) {
+        return @"platform-$id-symbolic";
+    }
+
     public abstract string[] get_mime_types ();
 
     public abstract string[] get_extensions ();
 
-    public abstract PlatformControllerSet create_controller_set (Game? game);
+    public abstract PlatformControllerSet create_controller_set (Game? game, Region region);
 
     public virtual FirmwareList? create_firmware_list () {
         return null;
@@ -132,11 +136,14 @@ public abstract class Highscore.Platform : Object {
         return a == b || a.platform == b.platform;
     }
 
-    public static int compare (Platform a, Platform b) {
-        return a.name.collate (b.name);
+    public static int compare_name (Platform a, Platform b, Region region) {
+        var a_name = a.get_name (region);
+        var b_name = b.get_name (region);
+
+        return a_name.collate (b_name);
     }
 
-    public static int compare_id (Platform a, Platform b) {
+    public static int compare (Platform a, Platform b) {
         return strcmp (a.id, b.id);
     }
 }

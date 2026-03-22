@@ -3,16 +3,19 @@
 public class Highscore.Nes.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
-    public ControllerSet (Game? game) {
-        Object (game: game);
+    public ControllerSet (Game? game, Region region) {
+        Object (game: game, region: region);
     }
 
     construct {
         platform = NES;
         n_players = Hs.NES_MAX_PLAYERS;
 
+        bool is_famicom = region == ASIA;
+
         var controller = new PlatformController (
-            game, "nes", _("NES Controller")
+            game, "nes",
+            is_famicom ? _("Famicom Controller") : _("NES Controller")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
 
@@ -50,7 +53,7 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         controller = new PlatformController (
             game,
             "nes-zapper",
-            _("NES Zapper"),
+            _("Zapper"),
             "platform-nes-zapper-symbolic"
         );
         controller.add_sections ("dpad", "face-buttons", "menu", "zapper", null);

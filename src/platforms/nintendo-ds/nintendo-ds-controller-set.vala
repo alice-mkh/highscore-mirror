@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+    public ControllerSet (Game? game, Region region) {
+        Object (game: game, region: region);
     }
 
     construct {

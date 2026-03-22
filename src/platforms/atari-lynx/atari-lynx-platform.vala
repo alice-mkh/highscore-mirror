@@ -4,10 +4,12 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
     construct {
         platform = ATARI_LYNX;
         id = "atari-lynx";
-        name = _("Atari Lynx");
-        icon_name = "platform-atari-lynx-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.ATARI_LYNX;
+    }
+
+    public override string get_name (Region region) {
+        return _("Atari Lynx");
     }
 
     public override string[] get_mime_types () {
@@ -18,8 +20,8 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
         return { "lnx" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

@@ -2,6 +2,8 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePreferencesGeneralPage: $HighscorePreferencesPage {
+  region: bind $get_region_str(region_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$Adw.EnumListItem>) as <string>;
+
   child: Adw.ToolbarView {
     [top]
     Adw.HeaderBar {}
@@ -55,6 +57,29 @@ template $HighscorePreferencesGeneralPage: $HighscorePreferencesPage {
           title: _("Automatic Saving");
           subtitle: _("Take a snapshot every 5 minutes while the game is running");
           active: bind template.autosave bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Region");
+
+        Adw.ComboRow region_row {
+          title: _("Branding");
+          expression: expr $get_region_name(item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>) as <string>;
+
+          model: $HighscorePlaceholderModel {
+            model: Adw.EnumListModel {
+              enum-type: typeof<$HighscoreRegion>;
+            };
+          };
+
+          header-factory: BuilderListItemFactory {
+            template ListHeader {
+              child: Separator {
+                visible: bind template.start;
+              };
+            }
+          };
         }
       }
     };

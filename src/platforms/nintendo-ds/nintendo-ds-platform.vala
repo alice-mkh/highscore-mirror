@@ -4,8 +4,6 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
     construct {
         platform = NINTENDO_DS;
         id = "nintendo-ds";
-        name = _("Nintendo DS");
-        icon_name = "platform-nintendo-ds-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NINTENDO_DS;
 
@@ -19,6 +17,10 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         ));
     }
 
+    public override string get_name (Region region) {
+        return _("Nintendo DS");
+    }
+
     public override string[] get_mime_types () {
         return { "application/x-nintendo-ds-rom" };
     }
@@ -27,8 +29,8 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         return { "nds" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

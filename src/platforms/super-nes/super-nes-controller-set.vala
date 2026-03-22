@@ -1,16 +1,19 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SuperNes.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+    public ControllerSet (Game? game, Region region) {
+        Object (game: game, region: region);
     }
 
     construct {
         platform = SUPER_NES;
         n_players = Hs.SUPER_NES_MAX_PLAYERS;
 
+        bool is_famicom = region == ASIA;
+
         var controller = new PlatformController (
-            game, "super-nes", _("Super NES Controller")
+            game, "super-nes",
+            is_famicom ? _("Super Famicom Controller") : _("Super NES Controller")
         );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null

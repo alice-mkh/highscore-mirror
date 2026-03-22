@@ -109,11 +109,10 @@ template $HighscorePropertiesMainPage: $HighscorePropertiesPage {
               };
             }
 
-            Label {
+            Label platform_label {
               wrap: true;
               wrap-mode: word_char;
               justify: center;
-              label: bind template.game as <$HighscoreGame>.platform as <$HighscorePlatform>.name;
 
               styles [
                 "dimmed",

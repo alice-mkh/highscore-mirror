@@ -34,9 +34,10 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
                 icon_name = "starred-games-symbolic";
                 break;
             case PLATFORM:
+                var region = RegionUtils.get_current ();
                 assert (platform != null);
-                title = platform.name;
-                icon_name = platform.icon_name;
+                title = platform.get_name (region);
+                icon_name = platform.get_icon_name (region);
                 break;
             default:
                 assert_not_reached ();
@@ -332,9 +333,17 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         starred_item = new LibrarySidebarItem (STARRED, null);
         main_section.append (starred_item);
 
-        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
-        foreach (var platform in platforms)
-            platforms_section.append (new LibrarySidebarItem (PLATFORM, platform));
+        settings.changed["region"].connect (() => {
+            reload_platforms ();
+
+            if (sidebar.selected_item != null) {
+                var item = sidebar.selected_item as LibrarySidebarItem;
+
+                show_platform (item);
+            }
+        });
+
+        reload_platforms ();
 
         sidebar.selected = all_games_item.get_index ();
         show_platform (all_games_item);
@@ -377,6 +386,35 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         set_focusing_sidebar (false);
 
         notify["show-empty-platforms"].connect (update_visibility);
+    }
+
+    private void reload_platforms () {
+        var selected = sidebar.selected_item;
+        Platform? prev_platform = null;
+
+        if (selected != null) {
+            var item = selected as LibrarySidebarItem;
+
+            if (item.view_type == PLATFORM)
+                prev_platform = item.platform;
+        }
+
+        platforms_section.remove_all ();
+
+        var platforms = PlatformRegister.get_instance ().get_all_platforms (
+            RegionUtils.get_current ()
+        );
+
+        foreach (var platform in platforms) {
+            var item = new LibrarySidebarItem (PLATFORM, platform);
+
+            platforms_section.append (item);
+
+            if (item.platform == prev_platform)
+                sidebar.selected = item.get_index ();
+        }
+
+        update_visibility ();
     }
 
     static construct {
@@ -647,9 +685,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 rom_hint.visible = false;
                 break;
             case PLATFORM:
+                var region = RegionUtils.get_current ();
                 current_platform = item.platform;
-                content_title.title = item.platform.name;
-                empty_page.icon_name = current_platform.icon_name;
+                content_title.title = item.platform.get_name (region);
+                empty_page.icon_name = current_platform.get_icon_name (region);
                 empty_page.title = _("No Games Found");
                 empty_page.description = _("Add some games to your library");
                 empty_page_child.visible = true;

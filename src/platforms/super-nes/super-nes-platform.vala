@@ -4,14 +4,18 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
     construct {
         platform = SUPER_NES;
         id = "snes";
-        /* translators: known as "Super Famicom" in eastern Asia.
-           "Super Nintendo (SNES)" is used instead of
-           "Super Nintendo Entertainment System" because the full name
-           doesn't fit into the sidebar */
-        name = _("Super Nintendo (SNES)");
-        icon_name = "platform-snes-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SUPER_NES;
+    }
+
+    public override string get_name (Region region) {
+        if (region == ASIA)
+            return _("Super Famicom");
+
+        /* translators: "Super Nintendo (SNES)" is used instead of
+           "Super Nintendo Entertainment System" because the full name
+           doesn't fit into the sidebar */
+        return _("Super Nintendo (SNES)");
     }
 
     public override string[] get_mime_types () {
@@ -22,8 +26,8 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
         return { "sfc", "smc" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

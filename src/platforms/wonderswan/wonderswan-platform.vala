@@ -4,10 +4,12 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
     construct {
         platform = WONDERSWAN;
         id = "wonderswan";
-        name = _("WonderSwan");
-        icon_name = "platform-wonderswan-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.WONDERSWAN;
+    }
+
+    public override string get_name (Region region) {
+        return _("WonderSwan");
     }
 
     public override string[] get_mime_types () {
@@ -18,8 +20,8 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
         return { "ws" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

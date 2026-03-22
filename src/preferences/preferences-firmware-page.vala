@@ -51,13 +51,40 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     private unowned Adw.PreferencesPage contents;
 
     private HashTable<Firmware, PreferencesFirmwareRow> rows;
+    private Settings settings;
 
     construct {
         rows = new HashTable<Firmware, PreferencesFirmwareRow> (direct_hash, direct_equal);
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.changed["region"].connect (reload);
+
+        reload ();
+    }
+
+    static construct {
+        install_action ("firmware.install", null, widget => {
+            var self = widget as PreferencesFirmwarePage;
+
+            self.open_and_install_firmware.begin ();
+        });
+    }
+
+    private void clear () {
+        while (contents.get_group (0) != null)
+            contents.remove (contents.get_group (0));
+
+        rows.remove_all ();
+    }
+
+    private void reload () {
+        clear ();
+
+        var region = RegionUtils.get_current ();
 
         var manager = FirmwareManager.get_instance ();
         var platforms = PlatformRegister.get_instance ().get_all_platforms (
-            INCLUDE_ADAPTERS
+            region, INCLUDE_ADAPTERS
         );
 
         foreach (var platform in platforms) {
@@ -66,7 +93,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
                 continue;
 
             var group = new Adw.PreferencesGroup () {
-                title = platform.name,
+                title = platform.get_name (region)
             };
 
             foreach (var f in list.list_firmware ()) {
@@ -83,14 +110,6 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
             contents.add (group);
         }
-    }
-
-    static construct {
-        install_action ("firmware.install", null, widget => {
-            var self = widget as PreferencesFirmwarePage;
-
-            self.open_and_install_firmware.begin ();
-        });
     }
 
     private async void open_and_install_firmware () {

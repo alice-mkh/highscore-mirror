@@ -4,10 +4,12 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
     construct {
         platform = SG1000;
         id = "sg-1000";
-        name = _("SG-1000");
-        icon_name = "platform-sg-1000-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SG1000;
+    }
+
+    public override string get_name (Region region) {
+        return _("SG-1000");
     }
 
     public override string[] get_mime_types () {
@@ -18,8 +20,8 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
         return { "sg" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {

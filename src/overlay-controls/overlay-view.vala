@@ -8,6 +8,7 @@ public class Highscore.OverlayView : Adw.Bin {
     public signal void clear_touch_controls ();
 
     public OverlayDescription desc { get; construct; }
+    public Region region { get; construct; }
     public int player { get; construct; }
 
     public double top_inset { get; private set; }
@@ -20,8 +21,8 @@ public class Highscore.OverlayView : Adw.Bin {
 
     private HashTable<Adw.Breakpoint, OverlayDescription.LayoutData?> layouts;
 
-    public OverlayView (OverlayDescription desc, int player) {
-        Object (desc: desc, player: player);
+    public OverlayView (OverlayDescription desc, Region region, int player) {
+        Object (desc: desc, region: region, player: player);
     }
 
     construct {

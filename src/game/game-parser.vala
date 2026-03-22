@@ -46,7 +46,7 @@ public class Highscore.GameParser : Object {
             title = file.get_basename ();
         }
 
-        message ("%s: %s: %s", platform.name, title, format.vprintf (l));
+        message ("%s: %s: %s", platform.id, title, format.vprintf (l));
     }
 
     public bool get_incomplete () {

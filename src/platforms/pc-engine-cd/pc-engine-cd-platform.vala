@@ -4,9 +4,13 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
     construct {
         platform = PC_ENGINE_CD;
         id = "pc-engine-cd";
-        /* translators: known as "CD-ROM²" in eastern Asia and France */
-        name = _("TurboGrafx-CD");
-        icon_name = "platform-pc-engine-cd-symbolic";
+    }
+
+    public override string get_name (Region region) {
+        if (region == ASIA || region == FRANCE)
+            return _("PC Engine CD-ROM²");
+
+        return _("TurboGrafx-CD");
     }
 
     public override string[] get_mime_types () {

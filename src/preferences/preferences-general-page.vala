@@ -2,6 +2,9 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-general-page.ui")]
 public class Highscore.PreferencesGeneralPage : PreferencesPage {
+    [GtkChild]
+    private unowned Adw.ComboRow region_row;
+
     public string library_dir { get; set; }
     public bool show_empty_platforms { get; set; }
     public bool always_dark { get; set; }
@@ -9,6 +12,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
     public bool pause_when_inactive { get; set; }
     public bool load_state_on_startup { get; set; }
     public bool autosave { get; set; }
+    public string region { get; set; }
 
     private Settings settings;
 
@@ -25,8 +29,12 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
         settings.bind ("autosave", this, "autosave", DEFAULT);
+        settings.bind ("region", this, "region", DEFAULT);
 
         update_library_row ();
+        update_region_row ();
+
+        notify["region"].connect (update_region_row);
     }
 
     static construct {
@@ -71,5 +79,34 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         }
 
         library_row.set_subtitle (file.peek_path ());
+    }
+
+    [GtkCallback]
+    private string get_region_name (Adw.EnumListItem? item) {
+        if (item == null)
+            return _("Auto");
+
+        var region = (Region) item.value;
+
+        return region.get_display_name ();
+    }
+
+    [GtkCallback]
+    private string get_region_str (Adw.EnumListItem? item) {
+        if (item == null)
+            return "auto";
+
+        var region = (Region) item.value;
+
+        return region.to_string ();
+    }
+
+    private void update_region_row () {
+        var r = Region.from_string (region);
+
+        if (r == null)
+            region_row.selected = 0;
+        else
+            region_row.selected = 1 + r;
     }
 }

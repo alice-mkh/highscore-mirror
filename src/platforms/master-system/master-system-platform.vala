@@ -4,11 +4,15 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
     construct {
         platform = MASTER_SYSTEM;
         id = "master-system";
-        /* translators: also known as "Sega Mark III" in eastern Asia */
-        name = _("Master System");
-        icon_name = "platform-master-system-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.MASTER_SYSTEM;
+    }
+
+    public override string get_name (Region region) {
+        if (region == ASIA)
+            return _("Sega Mark III");
+
+        return _("Master System");
     }
 
     public override string[] get_mime_types () {
@@ -19,8 +23,8 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
         return { "sms" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

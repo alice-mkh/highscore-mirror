@@ -4,11 +4,15 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
     construct {
         platform = MEGA_DRIVE;
         id = "mega-drive";
-        /* translators: known as "Mega Drive" in most of the world */
-        name = _("Sega Genesis");
-        icon_name = "platform-mega-drive-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.MEGA_DRIVE;
+    }
+
+    public override string get_name (Region region) {
+        if (region == NORTH_AMERICA)
+            return _("Sega Genesis");
+
+        return _("Mega Drive");
     }
 
     public override string[] get_mime_types () {
@@ -19,8 +23,8 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         return { "gen", "smd", "sgd" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

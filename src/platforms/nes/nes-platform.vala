@@ -4,17 +4,25 @@ public class Highscore.Nes.Platform : Highscore.Platform {
     construct {
         platform = NES;
         id = "nes";
-        /* translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
-           is used instead of "Nintendo Entertainment System" because the
-           full name doesn't fit into the sidebar */
-        name = _("Nintendo (NES)");
-        /* translators: "NES" is known as "Famicom" in eastern Asia. This string
-           must be *exactly* "nes" or "famicom" depending on which name you use
-           elsewhere. This string selects an icon and only those two values are
-           allowed. */
-        icon_name = "platform-%s-symbolic".printf (_("nes"));
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.NES;
+    }
+
+    public override string get_name (Region region) {
+        if (region == ASIA)
+            return _("Famicom");
+
+        /* translators: "Nintendo (NES)" is used instead of
+           "Nintendo Entertainment System" because the
+           full name doesn't fit into the sidebar */
+        return _("Nintendo (NES)");
+    }
+
+    public override string get_icon_name (Region region) {
+        if (region == ASIA)
+            return "platform-famicom-symbolic";
+
+        return "platform-nes-symbolic";
     }
 
     public override string[] get_mime_types () {
@@ -25,8 +33,8 @@ public class Highscore.Nes.Platform : Highscore.Platform {
         return { "nes", "nez" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameMetadata? create_metadata () {

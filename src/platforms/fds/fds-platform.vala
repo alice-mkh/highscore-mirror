@@ -4,9 +4,14 @@ public class Highscore.Fds.Platform : Nes.Platform {
     construct {
         platform = FAMICOM_DISK_SYSTEM;
         id = "fds";
-        /* translators: only released in eastern Asia */
-        name = _("Famicom Disk System");
-        icon_name = "platform-fds-symbolic";
+    }
+
+    public override string get_name (Region region) {
+        return _("Famicom Disk System");
+    }
+
+    public override string get_icon_name (Region region) {
+        return "platform-fds-symbolic";
     }
 
     public override string[] get_mime_types () {

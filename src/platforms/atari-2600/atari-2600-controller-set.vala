@@ -3,10 +3,10 @@
 public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
-    public ControllerSet (Game? game) {
-        Object (game: game);
-
+    public ControllerSet (Game? game, Region region) {
+        Object (game: game, region: region);
     }
+
     construct {
         platform = ATARI_2600;
 

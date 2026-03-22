@@ -4,8 +4,10 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
     construct {
         platform = SUPER_GAME_BOY;
         id = "super-game-boy";
-        name = _("Super Game Boy");
-        icon_name = "platform-super-game-boy-symbolic";
+    }
+
+    public override string get_name (Region region) {
+        return _("Super Game Boy");
     }
 
     public override string[] get_mime_types () {

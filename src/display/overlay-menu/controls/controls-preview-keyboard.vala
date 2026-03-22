@@ -22,7 +22,9 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     construct {
-        controller_set = platform.create_controller_set (game);
+        controller_set = platform.create_controller_set (
+            game, RegionUtils.get_current ()
+        );
 
         controller_type = controller_set.default_controller;
 

@@ -3,6 +3,7 @@
 public class Highscore.PlatformControllerSet : Object {
     public Hs.Platform platform { get; protected set; }
     public Game? game { get; construct; }
+    public Region region { get; construct; }
     public uint n_players { get; protected set; default = 1; }
 
     public string default_controller { get; protected set; }

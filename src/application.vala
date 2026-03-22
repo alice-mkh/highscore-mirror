@@ -206,9 +206,11 @@ public class Highscore.Application : Adw.Application {
 
         filters.append (all_filter);
 
-        foreach (var platform in register.get_all_platforms ()) {
+        var region = RegionUtils.get_current ();
+        var platforms = register.get_all_platforms (region);
+        foreach (var platform in platforms) {
             var filter = new Gtk.FileFilter ();
-            filter.name = platform.name;
+            filter.name = platform.get_name (region);
 
             foreach (var mime_type in platform.get_mime_types ())
                 filter.add_mime_type (mime_type);
@@ -515,3 +517,4 @@ public class Highscore.Application : Adw.Application {
         }
     }
 }
+

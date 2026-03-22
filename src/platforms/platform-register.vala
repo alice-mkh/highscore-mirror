@@ -36,7 +36,7 @@ private class Highscore.PlatformRegister : Object {
         platforms_by_id[platform.id] = platform;
     }
 
-    public List<Platform> get_all_platforms (ListPlatformsFlags flags = DEFAULT) {
+    public List<Platform> get_all_platforms (Region? region, ListPlatformsFlags flags = DEFAULT) {
         var values = platforms.get_values ();
 
         var result = new List<Platform> ();
@@ -47,7 +47,10 @@ private class Highscore.PlatformRegister : Object {
             result.prepend (platform);
         }
 
-        result.sort (Platform.compare);
+        if (region != null)
+            result.sort_with_data ((a, b) => Platform.compare_name (a, b, region));
+        else
+            result.sort (Platform.compare);
 
         return result;
     }
@@ -74,7 +77,7 @@ private class Highscore.PlatformRegister : Object {
                 result.prepend (platform);
         }
 
-        result.sort (Platform.compare_id);
+        result.sort (Platform.compare);
 
         return result;
     }

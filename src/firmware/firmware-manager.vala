@@ -13,7 +13,7 @@ public class Highscore.FirmwareManager : Object {
         all_firmware = {};
 
         var platforms = PlatformRegister.get_instance ().get_all_platforms (
-            INCLUDE_ADAPTERS
+            null, INCLUDE_ADAPTERS
         );
 
         foreach (var platform in platforms) {

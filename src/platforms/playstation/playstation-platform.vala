@@ -4,10 +4,12 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
     construct {
         platform = PLAYSTATION;
         id = "playstation";
-        name = _("PlayStation");
-        icon_name = "platform-playstation-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.PLAYSTATION;
+    }
+
+    public override string get_name (Region region) {
+        return _("PlayStation");
     }
 
     public override string[] get_mime_types () {
@@ -18,8 +20,8 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         return { "bin+cue", "bin+cue+sbi" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

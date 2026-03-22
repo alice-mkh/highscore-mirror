@@ -4,8 +4,17 @@ public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
     construct {
         platform = MEGA_CD_32X;
         id = "mega-cd-32x";
-        /* translators: known as "Mega-CD 32X" or "Super 32X CD" in other places */
-        name = _("Sega CD 32X");
-        icon_name = "platform-mega-cd-32x-symbolic";
+    }
+
+    public override string get_name (Region region) {
+        // See https://segaretro.org/Sega_Mega-CD_32X
+
+        if (region == ASIA)
+            return _("Super 32X CD");
+
+        if (region == NORTH_AMERICA)
+            return _("Sega CD 32X");
+
+        return _("Mega-CD 32X");
     }
 }

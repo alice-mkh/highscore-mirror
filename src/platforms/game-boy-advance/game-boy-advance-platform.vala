@@ -4,8 +4,6 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
     construct {
         platform = GAME_BOY_ADVANCE;
         id = "game-boy-advance";
-        name = _("Game Boy Advance");
-        icon_name = "platform-game-boy-advance-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.GAME_BOY_ADVANCE;
 
@@ -19,6 +17,10 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         ));
     }
 
+    public override string get_name (Region region) {
+        return _("Game Boy Advance");
+    }
+
     public override string[] get_mime_types () {
         return { "application/x-gba-rom" };
     }
@@ -27,8 +29,8 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         return { "gba", "agb" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {

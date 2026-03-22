@@ -412,6 +412,7 @@ highscore_sources = [
   'utils/license-utils.vala',
   'utils/math-utils.vala',
   'utils/placeholder-model.vala',
+  'utils/region.vala',
   'utils/resource-utils.vala',
   'utils/rotary-direction.vala',
   'utils/widget-utils.vala',

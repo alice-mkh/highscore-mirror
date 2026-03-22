@@ -727,9 +727,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 }
             }
 
+            var platform_name = platform.get_name (RegionUtils.get_current ());
+
             error_page.show_error (
                 _("Missing Core"),
-                _("No %s core found").printf (platform.name),
+                _("No %s core found").printf (platform_name),
                 "application-x-addon-symbolic"
             );
             set_page ("error");
@@ -1137,7 +1139,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var controller_set = runner.platform.create_controller_set (game);
+        var region = RegionUtils.get_current ();
+
+        var controller_set = runner.platform.create_controller_set (game, region);
         var controller_type = runner.get_controller_type (0);
         var controller = controller_set.get_controller (controller_type);
 
@@ -1163,7 +1167,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (
-            controller.icon_name ?? platform.icon_name,
+            controller.icon_name ?? platform.get_icon_name (region),
             title,
             _("Click to view controls")
         );

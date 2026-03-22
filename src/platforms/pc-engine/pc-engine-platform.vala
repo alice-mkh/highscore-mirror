@@ -4,11 +4,15 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
     construct {
         platform = PC_ENGINE;
         id = "pc-engine";
-        /* translators: known as "PC Engine" in eastern Asia and France */
-        name = _("TurboGrafx-16");
-        icon_name = "platform-pc-engine-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.PC_ENGINE;
+    }
+
+    public override string get_name (Region region) {
+        if (region == ASIA || region == FRANCE)
+            return _("PC Engine");
+
+        return _("TurboGrafx-16");
     }
 
     public override string[] get_mime_types () {
@@ -19,8 +23,8 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         return { "pce" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameParser create_parser (File file) {

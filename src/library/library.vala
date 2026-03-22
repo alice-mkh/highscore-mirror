@@ -498,7 +498,9 @@ public class Highscore.Library : Object {
 
         if (needs_copy) {
             var imports_dir = FileUtils.get_directory_safely (library_dir, "Imports", true);
-            var platform_dir = FileUtils.get_directory_safely (imports_dir, game.platform.name, true);
+            var platform_dir = FileUtils.get_directory_safely (
+                imports_dir, game.platform.get_name (RegionUtils.get_current ()), true
+            );
 
             var media = game.get_media ();
 

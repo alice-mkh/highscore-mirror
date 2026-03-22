@@ -4,8 +4,12 @@
 public class Highscore.PropertiesMainPage : PropertiesPage {
     [GtkChild]
     private unowned Gtk.Box main_box;
+    [GtkChild]
+    private unowned Gtk.Label platform_label;
 
     public bool interframe_blending { get; set; }
+
+    private Settings settings;
 
     public PropertiesMainPage (Game game) {
         Object (game: game);
@@ -20,6 +24,14 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
             "game.remove-custom-cover",
             Library.get_instance ().has_cover_override (game)
         );
+
+        platform_label.label = game.platform.get_name (RegionUtils.get_current ());
+
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.changed["region"].connect (() => {
+            platform_label.label = game.platform.get_name (RegionUtils.get_current ());
+        });
     }
 
     static construct {

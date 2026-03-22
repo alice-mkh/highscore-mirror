@@ -4,10 +4,12 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
     construct {
         platform = VIRTUAL_BOY;
         id = "virtual-boy";
-        name = _("Virtual Boy");
-        icon_name = "platform-virtual-boy-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.VIRTUAL_BOY;
+    }
+
+    public override string get_name (Region region) {
+        return _("Virtual Boy");
     }
 
     public override string[] get_mime_types () {
@@ -18,8 +20,8 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
         return { "vb" };
     }
 
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
+        return new ControllerSet (game, region);
     }
 
     public override GameParser create_parser (File file) {

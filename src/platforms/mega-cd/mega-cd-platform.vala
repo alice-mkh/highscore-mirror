@@ -4,9 +4,13 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
     construct {
         platform = MEGA_CD;
         id = "mega-cd";
-        /* translators: known as "Mega-CD" in most of the world */
-        name = _("Sega CD");
-        icon_name = "platform-mega-cd-symbolic";
+    }
+
+    public override string get_name (Region region) {
+        if (region == NORTH_AMERICA)
+            return _("Sega CD");
+
+        return _("Mega-CD");
     }
 
     public override string[] get_mime_types () {

@@ -16,7 +16,7 @@ private class Highscore.GameCover : Gtk.Widget {
             _game = value;
 
             if (game != null) {
-                empty.icon_name = game.platform.icon_name;
+                reload_icon ();
                 stack.visible_child = empty_bin;
                 cover1.texture = null;
                 cover2.texture = null;
@@ -47,6 +47,7 @@ private class Highscore.GameCover : Gtk.Widget {
     private uint map_idle_id;
     private Cancellable cancellable;
     private bool has_cover;
+    private Settings settings;
 
     construct {
         overflow = HIDDEN;
@@ -79,10 +80,20 @@ private class Highscore.GameCover : Gtk.Widget {
         notify["width-for-height"].connect (queue_resize);
 
         cancellable = new Cancellable ();
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.changed["region"].connect (reload_icon);
     }
 
     static construct {
         set_css_name ("game-cover");
+    }
+
+    private void reload_icon () {
+        if (game == null)
+            return;
+
+        empty.icon_name = game.platform.get_icon_name (RegionUtils.get_current ());
     }
 
     private void reload_cover_cb () {

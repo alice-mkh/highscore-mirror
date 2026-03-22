@@ -107,6 +107,8 @@ public class Highscore.GameView : Adw.Bin {
     private ScreenSet? screen_set;
     private bool will_clear_snapshot;
 
+    private Settings settings;
+
     public bool blurred { get; set; }
 
     public GameView (Game game, bool secondary) {
@@ -132,6 +134,10 @@ public class Highscore.GameView : Adw.Bin {
             else
                 offload.enabled = ENABLED;
         });
+
+        settings = new Settings ("app.drey.Highscore");
+
+        settings.changed["region"].connect (recreate_touch_overlay);
     }
 
     ~GameView () {
@@ -375,7 +381,9 @@ public class Highscore.GameView : Adw.Bin {
 
         var type = snapshot.get_controller_type (player);
 
-        var controller_set = snapshot.platform.create_controller_set (game);
+        var controller_set = snapshot.platform.create_controller_set (
+            game, RegionUtils.get_current ()
+        );
 
         PlatformController? controller = null;
 
@@ -423,10 +431,12 @@ public class Highscore.GameView : Adw.Bin {
         overlay_name = screen_set.get_effective_touch_overlay_name (overlay_name);
 
         int touch_player = get_touch_player ();
+        var region = RegionUtils.get_current ();
 
         if (touch_overlay != null &&
             touch_overlay.player == touch_player &&
-            touch_overlay.desc.name == overlay_name) {
+            touch_overlay.desc.name == overlay_name &&
+            touch_overlay.region == region) {
             return;
         }
 
@@ -446,7 +456,7 @@ public class Highscore.GameView : Adw.Bin {
         if (desc == null)
             return;
 
-        touch_overlay = new OverlayView (desc, touch_player);
+        touch_overlay = new OverlayView (desc, region, touch_player);
 
         bind_property ("top-inset", touch_overlay, "margin-top", SYNC_CREATE);
         bind_property ("bottom-inset", touch_overlay, "margin-bottom", SYNC_CREATE);

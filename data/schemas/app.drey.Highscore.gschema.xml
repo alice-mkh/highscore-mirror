@@ -12,6 +12,15 @@
     <value nick="rgb" value="2"/>
   </enum>
 
+  <enum id="app.drey.Highscore.region">
+    <value nick="auto" value="0"/>
+    <value nick="asia" value="1"/>
+    <value nick="north-america" value="2"/>
+    <value nick="europe" value="3"/>
+    <value nick="france" value="4"/>
+    <value nick="brazil" value="5"/>
+  </enum>
+
   <schema id="app.drey.Highscore" path="/app/drey/Highscore/">
     <!-- General -->
     <key name="library-dir" type="s">
@@ -31,6 +40,9 @@
     </key>
     <key name="always-dark" type="b">
       <default>false</default>
+    </key>
+    <key name="region" enum="app.drey.Highscore.region">
+      <default>'auto'</default>
     </key>
 
     <!-- Video -->
