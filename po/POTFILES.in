@@ -166,6 +166,7 @@ src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.blp
 src/snapshot/snapshot-row.vala
 src/utils/input-direction.vala
+src/utils/region.vala
 src/utils/rotary-direction.vala
 src/video-filter/deinterlacing-mode.vala
 src/video-filter/tv-signal.vala
@@ -186,5 +187,4 @@ src/main-window.vala
 src/shortcuts-dialog.blp
 src/standalone-window.blp
 src/standalone-window.vala
-
 
