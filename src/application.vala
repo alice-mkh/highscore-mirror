@@ -517,4 +517,3 @@ public class Highscore.Application : Adw.Application {
         }
     }
 }
-
