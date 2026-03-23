@@ -15,19 +15,20 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
     private OverlayPlane? pointer_grabbed_plane;
 
     public OverlayDescription.LayoutData desc { get; construct; }
+    public Region region { get; construct; }
 
     private Rsvg.Handle handle;
     private OverlayPlane[] planes;
 
-    public OverlayLayoutView (OverlayDescription.LayoutData desc) {
-        Object (desc: desc);
+    public OverlayLayoutView (OverlayDescription.LayoutData desc, Region region) {
+        Object (desc: desc, region: region);
     }
 
     construct {
         grabbed_planes = new HashTable<Gdk.EventSequence, OverlayPlane?> (direct_hash, direct_equal);
 
         try {
-            handle = new Rsvg.Handle.from_file (desc.file.peek_path ());
+            handle = new Rsvg.Handle.from_file (desc.files[region].peek_path ());
         } catch (Error e) {
             error ("Failed to set up overlay: %s", e.message);
         }

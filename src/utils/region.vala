@@ -11,6 +11,12 @@ public enum Highscore.Region {
         return this == EUROPE || this == FRANCE;
     }
 
+    public static Region[] all () {
+        return {
+            ASIA, NORTH_AMERICA, EUROPE, FRANCE, BRAZIL
+        };
+    }
+
     public string to_string () {
         switch (this) {
             case ASIA:

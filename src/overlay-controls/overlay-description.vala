@@ -26,7 +26,7 @@ public class Highscore.OverlayDescription : Object {
     public struct LayoutData {
         string name;
         string? condition;
-        File file;
+        File[]? files;
         PlaneData[] planes;
 
         PlaneData? top_inset_plane;
@@ -136,7 +136,7 @@ public class Highscore.OverlayDescription : Object {
         if (!keyfile.has_group (group_name)) {
             ret.condition = null;
             ret.planes = {};
-            ret.file = null;
+            ret.files = null;
             ret.suffix = "";
 
             return ret;
@@ -204,13 +204,15 @@ public class Highscore.OverlayDescription : Object {
 
         ret.planes = planes;
 
+        File? default_file = null;
+
         if (keyfile.has_key (group_name, "Path")) {
             var layout_path = keyfile.get_string (group_name, "Path");
 
             try {
-                ret.file = lookup_file (layout_path);
+                default_file = lookup_file (layout_path);
 
-                if (!ret.file.query_exists ()) {
+                if (!default_file.query_exists ()) {
                     throw new OverlayError.INVALID_PATH (
                         "File %s doesn't exist", layout_path
                     );
@@ -225,8 +227,39 @@ public class Highscore.OverlayDescription : Object {
                 "Path is not specified"
             );
         } else {
-            ret.file = null;
+            default_file = null;
         }
+
+        File?[] files = {};
+
+        foreach (var region in Region.all ()) {
+            var region_str = region.to_string ();
+            var key_name = @"Path:$region_str";
+
+            if (keyfile.has_key (group_name, key_name)) {
+                var layout_path = keyfile.get_string (group_name, key_name);
+
+                try {
+                    var f = lookup_file (layout_path);
+
+                    files += f;
+
+                    if (!f.query_exists ()) {
+                        throw new OverlayError.INVALID_PATH (
+                            "File %s doesn't exist", layout_path
+                        );
+                    }
+                } catch (Error e) {
+                    throw new OverlayError.INVALID_PATH (
+                        "Failed to get layout path: %s", e.message
+                    );
+                }
+            } else {
+                files += default_file;
+            }
+        }
+
+        ret.files = files;
 
         return ret;
     }

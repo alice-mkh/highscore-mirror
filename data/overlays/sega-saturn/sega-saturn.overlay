@@ -25,6 +25,7 @@ Hitbox=round
 # Phones (Landscape, e.g. 720x360)
 [Layout landscape]
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=left;right;
 
 [Plane left]
@@ -45,6 +46,7 @@ Controls=r;a;b;c;x;y;z;start;
 [Layout landscape-notch]
 Condition=min-width: 730px
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=left-notch;right-notch;
 
 [Plane left-notch]
@@ -64,6 +66,7 @@ Controls=r;a;b;c;x;y;z;start;
 [Layout portrait]
 Condition=min-height: 400px and max-aspect-ratio: 3/4
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=bottom;
 BottomInsetPlane=bottom
 Suffix=-portrait
@@ -78,6 +81,7 @@ Controls=l;r;dpad;a;b;c;x;y;z;start;
 [Layout portrait-tall]
 Condition=min-height: 400px and max-aspect-ratio: 360/650
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=bottom-tall;
 BottomInsetPlane=bottom-tall
 Suffix=-portrait
@@ -92,6 +96,7 @@ Controls=l;r;dpad;a;b;c;x;y;z;start;
 [Layout portrait-large]
 Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 9/16
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=bottom;
 BottomInsetPlane=bottom
 Suffix=-wide
@@ -107,6 +112,7 @@ Controls=l;r;dpad;a;b;c;x;y;z;start;
 [Layout portrait-large-short]
 Condition=min-height: 400px and min-width: 500px and min-aspect-ratio: 3/4
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=bottom-short;
 BottomInsetPlane=bottom-short
 Suffix=-wide
@@ -122,6 +128,7 @@ Controls=l;r;dpad;a;b;c;x;y;z;start;
 [Layout landscape-large]
 Condition=min-height: 400px and min-width: 600px and min-aspect-ratio: 4/3
 Path=sega-saturn.svg
+Path:asia=sega-saturn-jp.svg
 Planes=left;right;
 
 [Plane landscape-large:left]

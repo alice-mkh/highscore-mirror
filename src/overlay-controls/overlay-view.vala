@@ -65,11 +65,11 @@ public class Highscore.OverlayView : Adw.Bin {
         if (current_view != null)
             clear_touch_controls ();
 
-        if (layout.file == null) {
+        if (layout.files == null || layout.files[region] == null) {
             current_view = null;
             bin.child = new Adw.Bin ();
         } else {
-            current_view = new OverlayLayoutView (layout);
+            current_view = new OverlayLayoutView (layout, region);
             bin.child = current_view;
         }
 
