@@ -157,7 +157,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     public bool show_empty_platforms { get; set; }
 
     private LibraryModel model;
-    private bool can_type_to_search;
 
     private ulong model_items_changed_id;
     private ulong model_notify_empty_id;
@@ -451,18 +450,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     protected override void map () {
         base.map ();
 
-        if (can_type_to_search)
-            search_bar.key_capture_widget = get_root () as Gtk.Widget;
+        search_bar.key_capture_widget = get_root () as Gtk.Widget;
+    }
+
+    protected override void unmap () {
+        search_bar.key_capture_widget = null;
+
+        base.unmap ();
     }
 
     protected override void shown () {
         if (!get_mapped ())
             return;
-
-        if (can_type_to_search)
-            search_bar.key_capture_widget = get_root () as Gtk.Widget;
-
-        can_type_to_search = true;
 
         var focus = get_root ().get_focus ();
 
@@ -484,12 +483,6 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             focus_grid ();
         }
-    }
-
-    protected override void hiding () {
-        can_type_to_search = false;
-
-        search_bar.key_capture_widget = null;
     }
 
     [GtkCallback]
