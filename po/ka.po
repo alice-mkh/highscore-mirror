@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-23 01:16+0000\n"
-"PO-Revision-Date: 2026-03-23 03:36+0100\n"
+"POT-Creation-Date: 2026-03-24 13:46+0000\n"
+"PO-Revision-Date: 2026-03-26 08:25+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -217,7 +217,7 @@ msgstr "ბიბლიოთეკა"
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:828 src/library/library-page.vala:831
+#: src/library/library-page.vala:821 src/library/library-page.vala:824
 msgid "Back"
 msgstr "უკან"
 
@@ -241,12 +241,12 @@ msgstr "გადატვი_რთვა"
 
 #: src/display/display-page.blp:302 src/display/display-page.blp:349
 msgid "_Snapshots"
-msgstr ""
+msgstr "_სწრაფი ასლები"
 
 #: src/display/display-page.blp:310 src/display/display-page.blp:357
 #: src/display/overlay-menu/overlay-menu.blp:80
 msgid "Show Con_trols"
-msgstr ""
+msgstr "კონ_ტროლის ელემენტების ჩვენება"
 
 #: src/display/display-page.blp:318 src/display/display-page.blp:365
 msgid "_Screenshot"
@@ -280,7 +280,7 @@ msgstr "_დახმარება"
 #: src/display/display-page.blp:403 src/library/library-page.blp:307
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
-msgstr ""
+msgstr "Highscore-ის შეს_ახებ"
 
 #: src/display/display-page.vala:350
 #, c-format
@@ -513,7 +513,7 @@ msgstr ""
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:824
+#: src/library/library-page.vala:817
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -1033,7 +1033,7 @@ msgstr ""
 msgid "Scanning…"
 msgstr "სკანირება…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1026
+#: src/library/library-page.blp:65 src/library/library-page.vala:1019
 #: src/properties/properties-main-page.vala:66
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1056,8 +1056,8 @@ msgstr "თამაშების ძებნა"
 msgid "Open Library Folder"
 msgstr ""
 
-#: src/library/library-page.blp:233 src/library/library-page.vala:661
-#: src/library/library-page.vala:692
+#: src/library/library-page.blp:233 src/library/library-page.vala:654
+#: src/library/library-page.vala:685
 msgid "No Games Found"
 msgstr ""
 
@@ -1065,16 +1065,16 @@ msgstr ""
 msgid "_Rescan Library"
 msgstr ""
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:659
+#: src/library/library-page.vala:25 src/library/library-page.vala:652
 #: src/application.vala:202
 msgid "All Games"
 msgstr ""
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:669
+#: src/library/library-page.vala:29 src/library/library-page.vala:662
 msgid "Recently Played"
 msgstr "ახლახანს დაკრული"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:679
+#: src/library/library-page.vala:33 src/library/library-page.vala:672
 msgid "Starred"
 msgstr "ვარსკვლავდასმული"
 
@@ -1082,107 +1082,107 @@ msgstr "ვარსკვლავდასმული"
 msgid "Firmware Missing"
 msgstr ""
 
-#: src/library/library-page.vala:530
+#: src/library/library-page.vala:523
 #: src/preferences/preferences-backup-restore-page.vala:291
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr ""
 
-#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:533 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:582 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "გაუქმება…"
 
-#: src/library/library-page.vala:643
+#: src/library/library-page.vala:636
 #, c-format
 msgid "Game file extensions: %s"
 msgstr ""
 
-#: src/library/library-page.vala:662 src/library/library-page.vala:693
+#: src/library/library-page.vala:655 src/library/library-page.vala:686
 msgid "Add some games to your library"
 msgstr ""
 
-#: src/library/library-page.vala:671
+#: src/library/library-page.vala:664
 msgid "No Recent Games"
 msgstr ""
 
-#: src/library/library-page.vala:672
+#: src/library/library-page.vala:665
 msgid "Games will appear here if you play them"
 msgstr ""
 
-#: src/library/library-page.vala:681
+#: src/library/library-page.vala:674
 msgid "No Starred Games"
 msgstr ""
 
-#: src/library/library-page.vala:682
+#: src/library/library-page.vala:675
 msgid "Starred games will appear here"
 msgstr ""
 
-#: src/library/library-page.vala:830
+#: src/library/library-page.vala:823
 msgid "Run"
 msgstr "გაშვება"
 
-#: src/library/library-page.vala:914
+#: src/library/library-page.vala:907
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr ""
 
-#: src/library/library-page.vala:917
+#: src/library/library-page.vala:910
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr ""
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:913
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr ""
 
-#: src/library/library-page.vala:928
+#: src/library/library-page.vala:921
 msgid "_Undo"
 msgstr "გა_უქმება"
 
-#: src/library/library-page.vala:939
+#: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:946
+#: src/library/library-page.vala:939
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:953
+#: src/library/library-page.vala:946
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:1007
+#: src/library/library-page.vala:1000
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr ""
 
-#: src/library/library-page.vala:1022
+#: src/library/library-page.vala:1015
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr ""
 
-#: src/library/library-page.vala:1023
+#: src/library/library-page.vala:1016
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 
-#: src/library/library-page.vala:1027 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1020 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "_წაშლა"
 
@@ -1523,12 +1523,10 @@ msgid "Mega-CD"
 msgstr ""
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
-#| msgid "Sega 32X"
 msgid "Super 32X CD"
 msgstr "Super 32X CD"
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:18
-#| msgid "Sega CD 32X"
 msgid "Mega-CD 32X"
 msgstr "Mega-CD 32X"
 
@@ -1584,23 +1582,18 @@ msgid "Mega Drive"
 msgstr ""
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:14
-#| msgctxt "keyboard label"
-#| msgid "Super"
 msgid "Super 32X"
 msgstr "Super 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:17
-#| msgid "Sega Genesis"
 msgid "Sega Genesis 32X"
 msgstr "Sega Genesis 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:20
-#| msgid "Sega 32X"
 msgid "Mega 32X"
 msgstr "Mega 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:22
-#| msgid "Sega CD 32X"
 msgid "Mega Drive 32X"
 msgstr "Mega Drive 32X"
 
@@ -2772,6 +2765,37 @@ msgstr "←"
 #: src/utils/input-direction.vala:62
 msgid "→"
 msgstr "→"
+
+#: src/utils/region.vala:59
+msgid "Asia"
+msgstr "აზია"
+
+#: src/utils/region.vala:61
+msgid "North America"
+msgstr "ჩრდილოეთ ამერიკა"
+
+#: src/utils/region.vala:63
+msgid "Europe"
+msgstr "ევროპა"
+
+#: src/utils/region.vala:65
+msgid "France"
+msgstr "საფრანგეთი"
+
+#: src/utils/region.vala:67
+msgid "Brazil"
+msgstr "ბრაზილია"
+
+#. Translators: this string determines which region will the Auto
+#. setting use. Regions determine platform names, for example,
+#. whether it's Mega Drive or Sega Genesis.
+#. The available regions are: "region:asia", "region:north-america",
+#. "region:europe", "region:france", "region:brazil". Any other
+#. values are unsupported. If none of the regions fit, open an
+#. issue.
+#: src/utils/region.vala:87
+msgid "region:north-america"
+msgstr ""
 
 #: src/utils/rotary-direction.vala:42
 msgid "↺"
