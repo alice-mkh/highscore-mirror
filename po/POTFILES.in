@@ -148,6 +148,8 @@ src/preferences/cores/preferences-cores-page.vala
 src/preferences/firmware/firmware-row.vala
 src/preferences/firmware/preferences-firmware-page.blp
 src/preferences/firmware/preferences-firmware-page.vala
+src/preferences/general/preferences-general-page.blp
+src/preferences/general/preferences-general-page.vala
 src/preferences/input/gamepad-row.vala
 src/preferences/input/input-device-row.vala
 src/preferences/input/preferences-input-page.blp
@@ -160,8 +162,6 @@ src/preferences/video/tv-settings-page.blp
 src/preferences/video/video-filter-settings-page.blp
 src/preferences/video/video-filter-settings-page.vala
 src/preferences/preferences-dialog.blp
-src/preferences/preferences-general-page.blp
-src/preferences/preferences-general-page.vala
 src/properties/properties-dialog.blp
 src/properties/properties-main-page.blp
 src/properties/properties-main-page.vala

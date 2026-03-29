@@ -246,6 +246,8 @@
 
     <file preprocess="xml-stripblanks">preferences/firmware/preferences-firmware-page.ui</file>
 
+    <file preprocess="xml-stripblanks">preferences/general/preferences-general-page.ui</file>
+
     <file preprocess="xml-stripblanks">preferences/input/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/input/preferences-input-page.ui</file>
 
@@ -256,7 +258,6 @@
     <file preprocess="xml-stripblanks">preferences/video/video-filter-settings-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
-    <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file>preferences/preferences.css</file>
 
     <file>runner/screen/platform-default.glsl</file>
