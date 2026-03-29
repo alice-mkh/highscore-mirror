@@ -381,32 +381,8 @@ Porting guidelines:
 
 # Switching the used core
 
-When running in toolbox, use the `gsettings` CLI:
-
-```sh
-gsettings set app.drey.Highscore.platform:/app/drey/Highscore/platform/(platform ID)/ preferred-core (core name)
-```
-
-For example, to use BlastEm instead of Genesis Plus GX for Mega Drive:
-
-```sh
-gsettings set app.drey.Highscore.platform:/app/drey/Highscore/platform/mega-drive/ preferred-core blastem
-```
-
-To reset to default:
-
-```sh
-gsettings reset app.drey.Highscore.platform:/app/drey/Highscore/platform/mega-drive/ preferred-core
-```
-
-For Flatpak, edit `~/.var/app/app.drey.Highscore.Devel/config/glib-2.0/settings/keyfile`:
-add a group matching your platform, and set the `preferred-core` key in it. For
-example:
-
-```ini
-[app/drey/Highscore/platform/mega-drive]
-preferred-core=blastem
-```
+Use Preferences -> Core page to switch the used core. These preferences are only
+visible when multiple cores are installed.
 
 # Debug variables
 
