@@ -5,6 +5,8 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.ActionRow version_row;
     [GtkChild]
+    private unowned Adw.ActionRow website_row;
+    [GtkChild]
     private unowned Adw.PreferencesGroup authors_group;
     [GtkChild]
     private unowned Gtk.Label legal_label;
@@ -24,6 +26,9 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
             version_row.subtitle = @"$(core.version) ($(core.commit))";
         else
             version_row.subtitle = core.version;
+
+        var website = core.website;
+        website_row.subtitle = @"<a href=\"$website\">$website</a>";
 
         rebuild_platforms ();
 
@@ -109,10 +114,5 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         assert (dialog != null);
 
         dialog.add_toast (new Adw.Toast (_("Copied to clipboard")));
-    }
-
-    [GtkCallback]
-    private string make_url (string website) {
-        return @"<a href=\"$website\">$website</a>";
     }
 }

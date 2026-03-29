@@ -41,9 +41,8 @@ template $HighscoreCoreInfoPage: Adw.NavigationPage {
           }
         }
 
-        Adw.ActionRow {
+        Adw.ActionRow website_row {
           title: _("Website");
-          subtitle: bind $make_url(template.core as <Hs.CoreDescriptor>.website) as <string>;
 
           styles [
             "property",
