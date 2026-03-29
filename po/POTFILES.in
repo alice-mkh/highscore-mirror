@@ -146,6 +146,7 @@ src/preferences/cores/preferences-cores-page.vala
 src/preferences/firmware/firmware-row.vala
 src/preferences/firmware/preferences-firmware-page.blp
 src/preferences/firmware/preferences-firmware-page.vala
+src/preferences/input/gamepad-row.vala
 src/preferences/input/input-device-row.vala
 src/preferences/input/preferences-input-page.blp
 src/preferences/input/preferences-input-page.vala

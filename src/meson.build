@@ -331,6 +331,7 @@ highscore_sources = [
   'preferences/firmware/firmware-row.vala',
   'preferences/firmware/preferences-firmware-page.vala',
 
+  'preferences/input/gamepad-row.vala',
   'preferences/input/input-device-row.vala',
   'preferences/input/preferences-gamepad-page.vala',
   'preferences/input/preferences-input-page.vala',

@@ -1,36 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.PreferencesGamepadRow : Adw.ActionRow {
-    public Gamepad gamepad { get; construct; }
-
-    public PreferencesGamepadRow (Gamepad gamepad) {
-        Object (gamepad: gamepad);
-    }
-
-    construct {
-        activatable = true;
-
-        gamepad.bind_property ("name", this, "title", SYNC_CREATE);
-        gamepad.bind_property (
-            "connected", this, "subtitle", SYNC_CREATE,
-            (binding, from_value, ref to_value) => {
-                if (from_value.get_boolean ())
-                    to_value = _("Connected");
-                else
-                    to_value = "";
-
-                return true;
-            }
-        );
-
-        var image = new Gtk.Image () {
-            icon_name = "go-next-symbolic",
-        };
-
-        add_suffix (image);
-    }
-}
-
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/input/preferences-input-page.ui")]
 public class Highscore.PreferencesInputPage : PreferencesPage {
     [GtkChild]
@@ -64,7 +33,9 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
         gamepads_group.bind_model (gamepads, item => {
             var gamepad = item as Gamepad;
 
-            var row = new PreferencesGamepadRow (gamepad);
+            var row = new GamepadRow (gamepad) {
+                show_status = true,
+            };
 
             row.activated.connect (() => {
                 var page = new PreferencesGamepadPage (gamepad);
