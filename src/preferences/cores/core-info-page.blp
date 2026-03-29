@@ -11,15 +11,6 @@ template $HighscoreCoreInfoPage: Adw.NavigationPage {
 
     content: Adw.PreferencesPage {
       Adw.PreferencesGroup {
-        Adw.ActionRow {
-          title: _("Name");
-          subtitle: bind template.core as <Hs.CoreDescriptor>.name;
-
-          styles [
-            "property",
-          ]
-        }
-
         Adw.ActionRow version_row {
           title: _("Version");
           subtitle-selectable: true;
