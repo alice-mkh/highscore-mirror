@@ -425,25 +425,6 @@ public class Highscore.Application : Adw.Application {
 
         about.add_link (_("_Chat"), "https://matrix.to/#/#highscore:gnome.org");
 
-        var cores = CoreRegister.get_instance ().get_cores ();
-
-        foreach (var core in cores) {
-            Gtk.License license;
-
-            if (core.license != null)
-                license = LicenseUtils.spdx_to_license (core.license);
-            else
-                license = CUSTOM;
-
-            about.add_credit_section (core.name, core.authors);
-            about.add_legal_section (
-                core.name,
-                string.joinv ("\n", core.copyright),
-                license,
-                core.license_text
-            );
-        }
-
         var filters = VideoFilterRegister.get_instance ().get_unique_internal_filters ();
 
         foreach (var filter in filters) {
