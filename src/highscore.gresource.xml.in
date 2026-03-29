@@ -239,6 +239,8 @@
     <file>platforms/wonderswan/wonderswan.glsl</file>
     <file>platforms/wonderswan-color/wonderswan-color.glsl</file>
 
+    <file preprocess="xml-stripblanks">preferences/backup-restore/preferences-backup-restore-page.ui</file>
+
     <file preprocess="xml-stripblanks">preferences/cores/core-info-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/cores/preferences-cores-page.ui</file>
 
@@ -254,7 +256,6 @@
     <file preprocess="xml-stripblanks">preferences/video/video-filter-settings-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/preferences-dialog.ui</file>
-    <file preprocess="xml-stripblanks">preferences/preferences-backup-restore-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/preferences-general-page.ui</file>
     <file>preferences/preferences.css</file>
 

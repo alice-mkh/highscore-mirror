@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-backup-restore-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/backup-restore/preferences-backup-restore-page.ui")]
 public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
     private async File? select_backup_destination (Cancellable cancellable, string name) throws Error {
         var file_filter = new Gtk.FileFilter ();

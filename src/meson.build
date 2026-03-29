@@ -325,6 +325,8 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/backup-restore/preferences-backup-restore-page.vala',
+
   'preferences/cores/core-info-page.vala',
   'preferences/cores/preferences-cores-page.vala',
 
@@ -344,7 +346,6 @@ highscore_sources = [
   'preferences/video/tv-settings-page.vala',
   'preferences/video/video-filter-settings-page.vala',
 
-  'preferences/preferences-backup-restore-page.vala',
   'preferences/preferences-dialog.vala',
   'preferences/preferences-general-page.vala',
   'preferences/preferences-page.vala',
@@ -512,6 +513,8 @@ highscore_blueprints = [
   'platforms/virtual-boy/virtual-boy-overlay-menu.blp',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.blp',
 
+  'preferences/backup-restore/preferences-backup-restore-page.blp',
+
   'preferences/cores/core-info-page.blp',
   'preferences/cores/preferences-cores-page.blp',
 
@@ -526,7 +529,6 @@ highscore_blueprints = [
   'preferences/video/tv-settings-page.blp',
   'preferences/video/video-filter-settings-page.blp',
 
-  'preferences/preferences-backup-restore-page.blp',
   'preferences/preferences-dialog.blp',
   'preferences/preferences-general-page.blp',
 
