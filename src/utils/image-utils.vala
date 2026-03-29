@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-namespace ImageUtils {
+namespace Highscore.ImageUtils {
     private static string[]? mime_types = null;
     private static HashTable<string, string>? extensions = null;
 
