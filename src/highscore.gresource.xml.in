@@ -161,6 +161,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-sega-saturn-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-sega-saturn-3d-pad-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-snes-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-super-game-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-cd-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-6button-symbolic.svg</file>
