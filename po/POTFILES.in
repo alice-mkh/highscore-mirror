@@ -139,6 +139,10 @@ src/platforms/wonderswan/wonderswan-controller-set.vala
 src/platforms/wonderswan/wonderswan-orientation-button.vala
 src/platforms/wonderswan/wonderswan-platform.vala
 src/platforms/wonderswan-color/wonderswan-color-platform.vala
+src/preferences/cores/core-info-page.blp
+src/preferences/cores/core-info-page.vala
+src/preferences/cores/preferences-cores-page.blp
+src/preferences/cores/preferences-cores-page.vala
 src/preferences/input/input-device-row.vala
 src/preferences/input/preferences-input-page.blp
 src/preferences/input/preferences-input-page.vala
@@ -166,6 +170,7 @@ src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.blp
 src/snapshot/snapshot-row.vala
 src/utils/input-direction.vala
+src/utils/license-utils.vala
 src/utils/region.vala
 src/utils/rotary-direction.vala
 src/video-filter/deinterlacing-mode.vala
@@ -187,4 +192,3 @@ src/main-window.vala
 src/shortcuts-dialog.blp
 src/standalone-window.blp
 src/standalone-window.vala
-
