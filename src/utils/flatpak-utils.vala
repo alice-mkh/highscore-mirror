@@ -6,4 +6,22 @@ namespace Highscore.FlatpakUtils {
 
         return file.query_exists (null);
     }
+
+    public async void show_extension (Gtk.Window window, string extension) throws Error {
+        var uri = "appstream:%s".printf (Config.APPLICATION_ID);
+        var launcher = new Gtk.UriLauncher (uri);
+
+        try {
+            yield launcher.launch (window, null);
+        } catch (Error e) {
+            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
+                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
+                return;
+            }
+
+            critical ("Failed to launch URI %s: %s", uri, e.message);
+
+            throw e;
+        }
+    }
 }

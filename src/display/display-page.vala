@@ -512,14 +512,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private async void show_extension (string extension) {
-        // FIXME: Looks like gnome-software can't open add-ons, so
-        // link to the app's own page instead
-        // var uri = "appstream:%s.Core.%s".printf (
-        //     Config.APPLICATION_ID, extension
-        // );
-        var uri = "appstream:%s".printf (Config.APPLICATION_ID);
-        var launcher = new Gtk.UriLauncher (uri);
-
         var root = get_root ();
         if (root == null)
             return;
@@ -527,17 +519,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         assert (root is Gtk.Window);
 
         try {
-            yield launcher.launch (root as Gtk.Window, null);
+            yield FlatpakUtils.show_extension (root as Gtk.Window, extension);
         } catch (Error e) {
-            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
-                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
-                return;
-            }
-
-            critical ("Failed to launch URI %s: %s", uri, e.message);
-
             add_toast (new Adw.Toast.format (
-                _("Failed to launch URI: %s"), uri, e.message
+                _("Failed to launch URI: %s"), e.message
             ));
         }
     }
