@@ -417,7 +417,7 @@ public class Highscore.Application : Adw.Application {
         var about = new Adw.AboutDialog.from_appdata (appdata, null) {
             version = @"$(Config.VERSION)$(Config.VERSION_SUFFIX)",
             developers = developers,
-            copyright = "© 2023-2025 Alice Mikhaylenko",
+            copyright = "© 2023-2026 Alice Mikhaylenko",
             translator_credits = _("translator-credits"),
             debug_info = DebugInfo.get_debug_info (),
             debug_info_filename = "highscore-debug-info.txt",
