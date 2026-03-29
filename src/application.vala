@@ -410,7 +410,7 @@ public class Highscore.Application : Adw.Application {
     private void on_about_action () {
         var appdata = "/app/drey/Highscore/app.drey.Highscore.metainfo.xml";
         string[] developers = {
-            _("Alice Mikhaylenko"),
+            _("Alice Mikhaylenko https://nyaa.place/"),
             _("Victoria Lacroix https://www.vtrlx.ca/about/")
         };
 
