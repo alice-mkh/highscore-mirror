@@ -44,4 +44,3 @@ private class Highscore.FirmwareRow : Adw.ActionRow {
         }
     }
 }
-
