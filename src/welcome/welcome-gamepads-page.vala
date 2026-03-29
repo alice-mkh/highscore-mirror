@@ -20,26 +20,6 @@ private class Highscore.WelcomeGamepadDialog : Adw.Dialog {
     }
 }
 
-private class Highscore.WelcomeGamepadRow : Adw.ActionRow {
-    public Gamepad gamepad { get; construct; }
-
-    public WelcomeGamepadRow (Gamepad gamepad) {
-        Object (gamepad: gamepad);
-    }
-
-    construct {
-        activatable = true;
-
-        gamepad.bind_property ("name", this, "title", SYNC_CREATE);
-
-        var image = new Gtk.Image () {
-            icon_name = "go-next-symbolic",
-        };
-
-        add_suffix (image);
-    }
-}
-
 [GtkTemplate (ui = "/app/drey/Highscore/welcome/welcome-gamepads-page.ui")]
 public class Highscore.WelcomeGamepadsPage : WelcomePage {
     public unowned bool has_gamepads { get; set; }
@@ -63,7 +43,7 @@ public class Highscore.WelcomeGamepadsPage : WelcomePage {
         gamepads_list.bind_model (gamepads, item => {
             var gamepad = item as Gamepad;
 
-            var row = new WelcomeGamepadRow (gamepad);
+            var row = new GamepadRow (gamepad);
 
             row.activated.connect (() => {
                 var dialog = new WelcomeGamepadDialog (gamepad);
