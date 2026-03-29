@@ -64,6 +64,15 @@ template $HighscorePreferencesDialog: Adw.Dialog {
           }
 
           Adw.ViewStackPage {
+            name: "cores";
+            title: _("Cores");
+            icon-name: "preferences-cores-symbolic";
+            starts-section: true;
+
+            child: $HighscorePreferencesCoresPage {};
+          }
+
+          Adw.ViewStackPage {
             name: "firmware";
             title: _("Firmware");
             icon-name: "preferences-firmware-symbolic";
@@ -72,27 +81,20 @@ template $HighscorePreferencesDialog: Adw.Dialog {
           }
 
           Adw.ViewStackPage {
-            name: "backup-restore";
-            title: _("Backup & Restore");
-            icon-name: "preferences-backup-restore-symbolic";
-
-            child: $HighscorePreferencesBackupRestorePage {};
-          }
-
-          Adw.ViewStackPage {
             name: "performance";
             title: _("Performance");
             icon-name: "preferences-performance-symbolic";
+            starts-section: true;
 
             child: $HighscorePreferencesPerformancePage {};
           }
 
           Adw.ViewStackPage {
-            name: "cores";
-            title: _("Cores");
-            icon-name: "preferences-cores-symbolic";
+            name: "backup-restore";
+            title: _("Backup & Restore");
+            icon-name: "preferences-backup-restore-symbolic";
 
-            child: $HighscorePreferencesCoresPage {};
+            child: $HighscorePreferencesBackupRestorePage {};
           }
         };
       };
