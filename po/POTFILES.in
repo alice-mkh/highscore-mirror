@@ -143,6 +143,9 @@ src/preferences/cores/core-info-page.blp
 src/preferences/cores/core-info-page.vala
 src/preferences/cores/preferences-cores-page.blp
 src/preferences/cores/preferences-cores-page.vala
+src/preferences/firmware/firmware-row.vala
+src/preferences/firmware/preferences-firmware-page.blp
+src/preferences/firmware/preferences-firmware-page.vala
 src/preferences/input/input-device-row.vala
 src/preferences/input/preferences-input-page.blp
 src/preferences/input/preferences-input-page.vala
@@ -156,8 +159,6 @@ src/preferences/video/video-filter-settings-page.vala
 src/preferences/preferences-backup-restore-page.blp
 src/preferences/preferences-backup-restore-page.vala
 src/preferences/preferences-dialog.blp
-src/preferences/preferences-firmware-page.blp
-src/preferences/preferences-firmware-page.vala
 src/preferences/preferences-general-page.blp
 src/preferences/preferences-general-page.vala
 src/properties/properties-dialog.blp

@@ -328,6 +328,9 @@ highscore_sources = [
   'preferences/cores/core-info-page.vala',
   'preferences/cores/preferences-cores-page.vala',
 
+  'preferences/firmware/firmware-row.vala',
+  'preferences/firmware/preferences-firmware-page.vala',
+
   'preferences/input/input-device-row.vala',
   'preferences/input/preferences-gamepad-page.vala',
   'preferences/input/preferences-input-page.vala',
@@ -342,7 +345,6 @@ highscore_sources = [
 
   'preferences/preferences-backup-restore-page.vala',
   'preferences/preferences-dialog.vala',
-  'preferences/preferences-firmware-page.vala',
   'preferences/preferences-general-page.vala',
   'preferences/preferences-page.vala',
 
@@ -512,6 +514,8 @@ highscore_blueprints = [
   'preferences/cores/core-info-page.blp',
   'preferences/cores/preferences-cores-page.blp',
 
+  'preferences/firmware/preferences-firmware-page.blp',
+
   'preferences/input/preferences-gamepad-page.blp',
   'preferences/input/preferences-input-page.blp',
 
@@ -523,7 +527,6 @@ highscore_blueprints = [
 
   'preferences/preferences-backup-restore-page.blp',
   'preferences/preferences-dialog.blp',
-  'preferences/preferences-firmware-page.blp',
   'preferences/preferences-general-page.blp',
 
   'properties/properties-dialog.blp',

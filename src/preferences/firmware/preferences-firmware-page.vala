@@ -1,60 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.PreferencesFirmwareRow : Adw.ActionRow {
-    public Firmware firmware { get; construct; }
-    public bool installed { get; set; }
-
-    private Gtk.Label status;
-
-    public PreferencesFirmwareRow (Firmware firmware) {
-        Object (firmware: firmware);
-    }
-
-    construct {
-        title = firmware.name;
-
-        status = new Gtk.Label (null) {
-            ellipsize = END,
-        };
-        add_suffix (status);
-
-        update_status ();
-
-        firmware.changed.connect (check);
-        notify["installed"].connect (update_status);
-    }
-
-    private void update_status () {
-        if (installed) {
-            status.label = _("Installed");
-            status.add_css_class ("dimmed");
-            status.remove_css_class ("error");
-        } else {
-            status.label = _("Missing");
-            status.add_css_class ("error");
-            status.remove_css_class ("dimmed");
-        }
-    }
-
-    private void check () {
-        try {
-            firmware.check ();
-            installed = true;
-        } catch (Error e) {
-        }
-    }
-}
-
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-firmware-page.ui")]
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/firmware/preferences-firmware-page.ui")]
 public class Highscore.PreferencesFirmwarePage : PreferencesPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
 
-    private HashTable<Firmware, PreferencesFirmwareRow> rows;
+    private HashTable<Firmware, FirmwareRow> rows;
     private Settings settings;
 
     construct {
-        rows = new HashTable<Firmware, PreferencesFirmwareRow> (direct_hash, direct_equal);
+        rows = new HashTable<Firmware, FirmwareRow> (direct_hash, direct_equal);
         settings = new Settings ("app.drey.Highscore");
 
         settings.changed["region"].connect (reload);
@@ -97,7 +52,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
             };
 
             foreach (var f in list.list_firmware ()) {
-                var row = new PreferencesFirmwareRow (f);
+                var row = new FirmwareRow (f);
                 rows[f] = row;
                 group.add (row);
 
