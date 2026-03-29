@@ -22,6 +22,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/pointer-input-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-backup-restore-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-cores-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-firmware-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-general-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-input-symbolic.svg</file>
@@ -236,6 +237,9 @@
     <file>platforms/wonderswan/wonderswan.css</file>
     <file>platforms/wonderswan/wonderswan.glsl</file>
     <file>platforms/wonderswan-color/wonderswan-color.glsl</file>
+
+    <file preprocess="xml-stripblanks">preferences/cores/core-info-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/cores/preferences-cores-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/input/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/input/preferences-input-page.ui</file>

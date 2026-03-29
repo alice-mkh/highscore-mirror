@@ -3,16 +3,17 @@
 public class Highscore.CoreRegister : Object {
     public struct SuggestedCore {
         string name;
+        string id;
         string extension;
     }
 
     private static CoreRegister instance;
     private HashTable<string, Hs.CoreDescriptor> cores;
-    private HashTable<string, SuggestedCore?> suggested_cores;
+    private HashTable<Hs.Platform, SuggestedCore?> suggested_cores;
 
     private CoreRegister () {
         cores = new HashTable<string, Hs.CoreDescriptor> (str_hash, str_equal);
-        suggested_cores = new HashTable<string, SuggestedCore?> (str_hash, str_equal);
+        suggested_cores = new HashTable<Hs.Platform, SuggestedCore?> (direct_hash, direct_equal);
 
         try {
             scan_directory (File.new_for_path (Config.CORES_DIR));
@@ -126,14 +127,9 @@ public class Highscore.CoreRegister : Object {
     }
 
     public Hs.CoreDescriptor? get_core_for_platform (Platform platform) {
-        var settings = new Settings.with_path (
-            "app.drey.Highscore.platform",
-            @"/app/drey/Highscore/platform/$(platform.id)/"
-        );
+        var preferred_core = get_preferred_core (platform);
 
-        var preferred_core = settings.get_string ("preferred-core");
-
-        if (preferred_core == "auto") {
+        if (preferred_core == null) {
             var cores = find_cores_for_platform (platform);
 
             if (cores.length > 0)
@@ -142,14 +138,63 @@ public class Highscore.CoreRegister : Object {
             return null;
         }
 
-        return cores[preferred_core];
+        return preferred_core;
+    }
+
+    public Hs.CoreDescriptor? get_preferred_core (Platform platform) {
+        var settings = new Settings.with_path (
+            "app.drey.Highscore.platform",
+            @"/app/drey/Highscore/platform/$(platform.id)/"
+        );
+
+        var preferred_core = settings.get_string ("preferred-core");
+
+        if (preferred_core in cores)
+            return cores[preferred_core];
+
+        return null;
+    }
+
+    public void set_preferred_core (Platform platform, Hs.CoreDescriptor? core) {
+        var settings = new Settings.with_path (
+            "app.drey.Highscore.platform",
+            @"/app/drey/Highscore/platform/$(platform.id)/"
+        );
+
+        if (core == null)
+            settings.reset ("preferred-core");
+        else
+            settings.set_string ("preferred-core", core.id);
+    }
+
+    public SuggestedCore[] get_suggested_cores () {
+        var found = new HashTable<string, SuggestedCore?> (str_hash, str_equal);
+
+        foreach (var platform in suggested_cores.get_keys ()) {
+            var suggested = suggested_cores[platform];
+
+            if (suggested.id in cores)
+                continue;
+
+            found[suggested.id] = suggested;
+        }
+
+        var values = found.get_values ();
+        values.sort ((a, b) => {
+            return a.name.collate (b.name);
+        });
+
+        SuggestedCore[] ret = {};
+
+        foreach (var suggested in values)
+            ret += suggested;
+
+        return ret;
     }
 
     public SuggestedCore? get_suggested_core (Platform platform) {
-        var name = platform.platform.get_name ();
-
-        if (name in suggested_cores)
-            return suggested_cores[name];
+        if (platform.platform in suggested_cores)
+            return suggested_cores[platform.platform];
 
         return null;
     }
@@ -171,11 +216,12 @@ public class Highscore.CoreRegister : Object {
                 }
 
                 var name = keyfile.get_string (group, "Name");
+                var id = keyfile.get_string (group, "ID");
                 var extension = keyfile.get_string (group, "Extension");
 
-                SuggestedCore core = { name, extension };
+                SuggestedCore core = { name, id, extension };
 
-                suggested_cores[group] = core;
+                suggested_cores[platform] = core;
             }
         } catch (Error e) {
             critical ("Failed to parse suggested cores: %s", e.message);

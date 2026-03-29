@@ -86,6 +86,14 @@ template $HighscorePreferencesDialog: Adw.Dialog {
 
             child: $HighscorePreferencesPerformancePage {};
           }
+
+          Adw.ViewStackPage {
+            name: "cores";
+            title: _("Cores");
+            icon-name: "preferences-cores-symbolic";
+
+            child: $HighscorePreferencesCoresPage {};
+          }
         };
       };
     };

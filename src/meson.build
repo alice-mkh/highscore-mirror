@@ -325,6 +325,9 @@ highscore_sources = [
   'platforms/platform.vala',
   'platforms/platform-register.vala',
 
+  'preferences/cores/core-info-page.vala',
+  'preferences/cores/preferences-cores-page.vala',
+
   'preferences/input/input-device-row.vala',
   'preferences/input/preferences-gamepad-page.vala',
   'preferences/input/preferences-input-page.vala',
@@ -505,6 +508,9 @@ highscore_blueprints = [
 
   'platforms/virtual-boy/virtual-boy-overlay-menu.blp',
   'platforms/virtual-boy/virtual-boy-stereo-switcher.blp',
+
+  'preferences/cores/core-info-page.blp',
+  'preferences/cores/preferences-cores-page.blp',
 
   'preferences/input/preferences-gamepad-page.blp',
   'preferences/input/preferences-input-page.blp',

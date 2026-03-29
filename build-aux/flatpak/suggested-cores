@@ -1,27 +1,34 @@
 [GameGear]
 Extension=GenesisPlusGX
+ID=genesis-plus-gx
 Name=Genesis Plus GX
 
 [MasterSystem]
 Extension=GenesisPlusGX
+ID=genesis-plus-gx
 Name=Genesis Plus GX
 
 [MegaDrive]
 Extension=GenesisPlusGX
+ID=genesis-plus-gx
 Name=Genesis Plus GX
 
 [MegaDrive32X]
 Extension=PicoDrive
+ID=picodrive
 Name=PicoDrive
 
 [MegaCD]
 Extension=GenesisPlusGX
+ID=genesis-plus-gx
 Name=Genesis Plus GX
 
 [MegaCD32X]
 Extension=PicoDrive
+ID=picodrive
 Name=PicoDrive
 
 [SG1000]
 Extension=GenesisPlusGX
+ID=genesis-plus-gx
 Name=Genesis Plus GX

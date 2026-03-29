@@ -1,0 +1,84 @@
+using Gtk 4.0;
+using Adw 1;
+using Hs 1;
+
+template $HighscoreCoreInfoPage: Adw.NavigationPage {
+  title: bind template.core as <Hs.CoreDescriptor>.name;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        Adw.ActionRow {
+          title: _("Name");
+          subtitle: bind template.core as <Hs.CoreDescriptor>.name;
+
+          styles [
+            "property",
+          ]
+        }
+
+        Adw.ActionRow version_row {
+          title: _("Version");
+          subtitle-selectable: true;
+
+          styles [
+            "property",
+          ]
+
+          [suffix]
+          Button {
+            icon-name: "edit-copy-symbolic";
+            tooltip-text: _("Copy Version");
+            valign: center;
+            action-name: "version.copy";
+
+            styles [
+              "flat",
+            ]
+          }
+        }
+
+        Adw.ActionRow {
+          title: _("Website");
+          subtitle: bind $make_url(template.core as <Hs.CoreDescriptor>.website) as <string>;
+
+          styles [
+            "property",
+          ]
+        }
+      }
+
+      Adw.PreferencesGroup platforms_group {
+        title: _("Platforms");
+      }
+
+      Adw.PreferencesGroup authors_group {
+        title: _("Credits");
+      }
+
+      Adw.PreferencesGroup legal_group {
+        title: _("Legal");
+
+        Adw.PreferencesRow {
+          activatable: false;
+
+          child: Label legal_label {
+            wrap: true;
+            wrap-mode: word_char;
+            xalign: 0;
+            selectable: true;
+            use-markup: true;
+
+            styles [
+              "body",
+              "legal"
+            ]
+          };
+        }
+      }
+    };
+  };
+}
