@@ -28,7 +28,10 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
             version_row.subtitle = core.version;
 
         var website = core.website;
-        website_row.subtitle = @"<a href=\"$website\">$website</a>";
+        if (website != null)
+            website_row.subtitle = @"<a href=\"$website\">$website</a>";
+        else
+            website_row.visible = false;
 
         rebuild_platforms ();
 
