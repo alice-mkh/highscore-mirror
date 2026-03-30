@@ -39,7 +39,10 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         update_error ();
 
-        notify["model"].connect (update_error);
+        notify["model"].connect (() => {
+            game.presentation_platform_changed ();
+            update_error ();
+        });
     }
 
     ~Properties () {

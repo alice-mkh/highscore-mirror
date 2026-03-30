@@ -22,6 +22,10 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         return GameBoy.Model.get_effective_platform (game);
     }
 
+    public override Highscore.Platform get_presentation_platform (Game game) {
+        return GameBoy.Model.get_presentation_platform (game);
+    }
+
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
     }
@@ -46,3 +50,4 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         return new GameBoy.SnapshotMetadata ();
     }
 }
+

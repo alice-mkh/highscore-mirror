@@ -70,6 +70,10 @@ public abstract class Highscore.Platform : Object {
         return game.platform;
     }
 
+    public virtual Platform get_presentation_platform (Game game) {
+        return game.platform;
+    }
+
     public virtual VideoFilterCategory get_effective_filter_categories (Game game) {
         return filter_categories;
     }

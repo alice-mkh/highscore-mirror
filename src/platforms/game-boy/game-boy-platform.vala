@@ -58,6 +58,10 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         return Model.get_effective_platform (game);
     }
 
+    public override Highscore.Platform get_presentation_platform (Game game) {
+        return Model.get_presentation_platform (game);
+    }
+
     public override VideoFilterCategory get_effective_filter_categories (Game game) {
         var metadata = game.metadata as Metadata;
 

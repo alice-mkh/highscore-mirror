@@ -10,8 +10,10 @@ private class Highscore.GameCover : Gtk.Widget {
             if (game == value)
                 return;
 
-            if (game != null)
+            if (game != null) {
                 game.cover_changed.disconnect (reload_cover_cb);
+                game.presentation_platform_changed.disconnect (reload_icon);
+            }
 
             _game = value;
 
@@ -26,6 +28,7 @@ private class Highscore.GameCover : Gtk.Widget {
                 reload_cover_cb ();
 
                 game.cover_changed.connect (reload_cover_cb);
+                game.presentation_platform_changed.connect (reload_icon);
             } else {
                 cancellable.cancel ();
             }
@@ -93,7 +96,8 @@ private class Highscore.GameCover : Gtk.Widget {
         if (game == null)
             return;
 
-        empty.icon_name = game.platform.get_icon_name (RegionUtils.get_current ());
+        var platform = game.get_presentation_platform ();
+        empty.icon_name = platform.get_icon_name (RegionUtils.get_current ());
     }
 
     private void reload_cover_cb () {
@@ -139,10 +143,8 @@ private class Highscore.GameCover : Gtk.Widget {
         map_idle_id = Idle.add (() => {
             map_idle_id = 0;
 
-            if (game == null)
-                return Source.REMOVE;
-
-            start_loading_cover.begin ();
+            if (game != null)
+                start_loading_cover.begin ();
 
             return Source.REMOVE;
         });

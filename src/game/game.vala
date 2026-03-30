@@ -17,6 +17,7 @@ public class Highscore.Game : Object {
     public Library.DeferredAction deferred_action { get; set; }
 
     public signal void cover_changed ();
+    public signal void presentation_platform_changed ();
 
     public Game (
         Media[] media,
@@ -86,6 +87,10 @@ public class Highscore.Game : Object {
 
     public Platform get_effective_platform () {
         return platform.get_effective_platform (this);
+    }
+
+    public Platform get_presentation_platform () {
+        return platform.get_presentation_platform (this);
     }
 
     public VideoFilterCategory get_filter_categories () {
