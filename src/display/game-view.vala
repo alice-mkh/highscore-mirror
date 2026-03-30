@@ -510,7 +510,9 @@ public class Highscore.GameView : Adw.Bin {
     private void recreate_placeholder () {
         placeholder.screen_set = screen_set;
 
-        if (screen_set.has_placeholder && stack.visible_child == overlay) {
+        bool has_placeholder = screen_set != null && screen_set.has_placeholder;
+
+        if (has_placeholder && stack.visible_child == overlay) {
             stack.visible_child = placeholder;
 
             if (runner != null)
@@ -518,7 +520,7 @@ public class Highscore.GameView : Adw.Bin {
 
             focusable = false;
             grab_focus ();
-        } else if (!screen_set.has_placeholder && stack.visible_child == placeholder) {
+        } else if (!has_placeholder && stack.visible_child == placeholder) {
             stack.visible_child = overlay;
 
             focusable = true;
