@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-23 11:37+0000\n"
-"PO-Revision-Date: 2026-03-23 15:08+0200\n"
+"POT-Creation-Date: 2026-03-30 01:53+0000\n"
+"PO-Revision-Date: 2026-03-30 22:06+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -213,14 +213,14 @@ msgstr "WonderSwan Color"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/preferences-general-page.blp:13
+#: src/preferences/general/preferences-general-page.blp:13
 msgid "Library"
 msgstr "Бібліотека"
 
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:828 src/library/library-page.vala:831
+#: src/library/library-page.vala:821 src/library/library-page.vala:824
 msgid "Back"
 msgstr "Назад"
 
@@ -295,101 +295,102 @@ msgstr "Не вдалося зберегти гру: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:525
+#: src/preferences/cores/preferences-cores-page.vala:171
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:572
 msgid "Install firmware to run the game"
 msgstr "Встановіть мікропрограму, щоб почати гру"
 
-#: src/display/display-page.vala:589
+#: src/display/display-page.vala:574
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Встановіть %s, щоб почати гру"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:582
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Встановіть цю мікропрограму для запуску гри: %s"
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:588
 msgid "Missing Firmware"
 msgstr "Немає мікропрограми"
 
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:591
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:612 src/standalone-window.vala:75
+#: src/display/display-page.vala:597 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
-#: src/display/display-page.vala:613
+#: src/display/display-page.vala:598
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:686
+#: src/display/display-page.vala:671
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:717 src/display/display-page.vala:733
+#: src/display/display-page.vala:702 src/display/display-page.vala:718
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:703
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:720
+#: src/display/display-page.vala:705
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:734
+#: src/display/display-page.vala:719
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:755 src/display/secondary-window.vala:182
+#: src/display/display-page.vala:740 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:821
+#: src/display/display-page.vala:806
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:868
+#: src/display/display-page.vala:853
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:858
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:874
+#: src/display/display-page.vala:859
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:876
+#: src/display/display-page.vala:861
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:927 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:912 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:929 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:914 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:953 src/display/secondary-window.vala:162
+#: src/display/display-page.vala:938 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -397,38 +398,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:973
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1168
+#: src/display/display-page.vala:1153
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1172
+#: src/display/display-page.vala:1157
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1198
+#: src/display/display-page.vala:1183
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1230
+#: src/display/display-page.vala:1215
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1244
+#: src/display/display-page.vala:1229
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1245
+#: src/display/display-page.vala:1230
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1248
+#: src/display/display-page.vala:1233
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -516,7 +517,7 @@ msgstr "Засоби керування можна буде будь-коли п
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:824
+#: src/library/library-page.vala:817
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -526,7 +527,7 @@ msgstr "Засоби керування можна буде будь-коли п
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
 #: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
-#: src/preferences/preferences-backup-restore-page.vala:37
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:37
 msgid "Select"
 msgstr "Вибрати"
 
@@ -1036,7 +1037,7 @@ msgstr "П_ересунути до смітника"
 msgid "Scanning…"
 msgstr "Сканування…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1026
+#: src/library/library-page.blp:65 src/library/library-page.vala:1019
 #: src/properties/properties-main-page.vala:66
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1059,8 +1060,8 @@ msgstr "Пошук ігор"
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.blp:233 src/library/library-page.vala:661
-#: src/library/library-page.vala:692
+#: src/library/library-page.blp:233 src/library/library-page.vala:654
+#: src/library/library-page.vala:685
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
@@ -1068,16 +1069,16 @@ msgstr "Не знайдено жодної гри"
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:659
+#: src/library/library-page.vala:25 src/library/library-page.vala:652
 #: src/application.vala:202
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:669
+#: src/library/library-page.vala:29 src/library/library-page.vala:662
 msgid "Recently Played"
 msgstr "Нещодавно зіграні"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:679
+#: src/library/library-page.vala:33 src/library/library-page.vala:672
 msgid "Starred"
 msgstr "З зірочками"
 
@@ -1085,13 +1086,13 @@ msgstr "З зірочками"
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:530
-#: src/preferences/preferences-backup-restore-page.vala:291
+#: src/library/library-page.vala:523
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:291
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Не вдалося показати у «Файлах»: %s"
 
-#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:533 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1100,59 +1101,59 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:582 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "Скасування…"
 
-#: src/library/library-page.vala:643
+#: src/library/library-page.vala:636
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:662 src/library/library-page.vala:693
+#: src/library/library-page.vala:655 src/library/library-page.vala:686
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.vala:671
+#: src/library/library-page.vala:664
 msgid "No Recent Games"
 msgstr "Немає нещодавніх ігор"
 
-#: src/library/library-page.vala:672
+#: src/library/library-page.vala:665
 msgid "Games will appear here if you play them"
 msgstr "Тут буде показано ігри, у які ви зіграли"
 
-#: src/library/library-page.vala:681
+#: src/library/library-page.vala:674
 msgid "No Starred Games"
 msgstr "Немає ігор з зірочками"
 
-#: src/library/library-page.vala:682
+#: src/library/library-page.vala:675
 msgid "Starred games will appear here"
 msgstr "Тут буде показано ігри, у які ви оцінили зірочками"
 
-#: src/library/library-page.vala:830
+#: src/library/library-page.vala:823
 msgid "Run"
 msgstr "Запустити"
 
-#: src/library/library-page.vala:914
+#: src/library/library-page.vala:907
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "«%s» вилучено з нещодавніх"
 
-#: src/library/library-page.vala:917
+#: src/library/library-page.vala:910
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "«%s» пересунуто до смітника"
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:913
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "Знято позначення зірочками «%s»"
 
-#: src/library/library-page.vala:928
+#: src/library/library-page.vala:921
 msgid "_Undo"
 msgstr "_Скасувати"
 
-#: src/library/library-page.vala:939
+#: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural ""
@@ -1162,7 +1163,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з н�
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 
-#: src/library/library-page.vala:946
+#: src/library/library-page.vala:939
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1171,7 +1172,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри пересунуто д
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор пересунуто до смітника"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру пересунуто до смітника"
 
-#: src/library/library-page.vala:953
+#: src/library/library-page.vala:946
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
@@ -1184,23 +1185,23 @@ msgstr[2] ""
 msgstr[3] ""
 "З <span font_features='tnum=1'>%d</span> гри знято позначенням зірочками"
 
-#: src/library/library-page.vala:1007
+#: src/library/library-page.vala:1000
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Не вдалося пересунути до смітника: %s"
 
-#: src/library/library-page.vala:1022
+#: src/library/library-page.vala:1015
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Вилучити «%s»?"
 
-#: src/library/library-page.vala:1023
+#: src/library/library-page.vala:1016
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Цю гру не можна пересунути до смітника. Чи слід натомість її вилучити "
 "остаточно?"
 
-#: src/library/library-page.vala:1027 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1020 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "В_илучити"
 
@@ -1440,7 +1441,7 @@ msgstr "Потребує перезапуску"
 
 #. Translators: the %s will be either "Super Game Boy ROM"
 #. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
-#: src/platforms/game-boy/game-boy-properties.vala:124
+#: src/platforms/game-boy/game-boy-properties.vala:127
 #, c-format
 msgid "Requires %s"
 msgstr "Потребує %s"
@@ -1541,12 +1542,10 @@ msgid "Mega-CD"
 msgstr "Mega-CD"
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
-#| msgid "Sega 32X"
 msgid "Super 32X CD"
 msgstr "Super 32X CD"
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:18
-#| msgid "Sega CD 32X"
 msgid "Mega-CD 32X"
 msgstr "Mega-CD 32X"
 
@@ -1602,23 +1601,18 @@ msgid "Mega Drive"
 msgstr "Mega Drive"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:14
-#| msgctxt "keyboard label"
-#| msgid "Super"
 msgid "Super 32X"
 msgstr "Super 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:17
-#| msgid "Sega Genesis"
 msgid "Sega Genesis 32X"
 msgstr "Sega Genesis 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:20
-#| msgid "Sega 32X"
 msgid "Mega 32X"
 msgstr "Mega 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:22
-#| msgid "Sega CD 32X"
 msgid "Mega Drive 32X"
 msgstr "Mega Drive 32X"
 
@@ -1627,7 +1621,6 @@ msgid "Option Button"
 msgstr "Кнопка «Параметр»"
 
 #: src/platforms/nes/nes-controller-set.vala:18
-#| msgid "No Controller"
 msgid "Famicom Controller"
 msgstr "Контролер Famicom"
 
@@ -1692,7 +1685,7 @@ msgid "C (→) Button"
 msgstr "Кнопка C (→)"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-#: src/preferences/preferences-dialog.blp:84
+#: src/preferences/preferences-dialog.blp:85
 msgid "Performance"
 msgstr "Швидкодія"
 
@@ -2033,7 +2026,6 @@ msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
 #: src/platforms/super-nes/super-nes-controller-set.vala:16
-#| msgid "Super NES Controller"
 msgid "Super Famicom Controller"
 msgstr "Контролер Super Famicom"
 
@@ -2042,7 +2034,6 @@ msgid "Super NES Controller"
 msgstr "Контролер Super NES"
 
 #: src/platforms/super-nes/super-nes-platform.vala:13
-#| msgid "Super Game Boy"
 msgid "Super Famicom"
 msgstr "Super Famicom"
 
@@ -2184,10 +2175,262 @@ msgstr "WonderSwan (книжковий)"
 msgid "Rotate to Landscape"
 msgstr "Обертати до альбомної"
 
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Знімки"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+"Резервні копії — знімки надають змогу відновлювати збережені ігри у "
+"Highscore на іншому пристрої"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Створити знімок — резервну копію"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Відновити знімок — резервну копію"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:77
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Зробити мікропрограму, яку ви встановили тут доступною у Highscore на іншому "
+"пристрої"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Створити резервну копію мікропрограми"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Відновити резервну копію мікропрограми"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Зберегти резервну копію"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Виберіть резервну копію"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Немає знімків для резервного копіювання"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Знімки Highscore"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Створення знімка — резервної копії"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:98
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:320
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Помилка резервного копіювання: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Замінити наявні знімки?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"Відновлення резервної копії призведе до вилучення усіх наявних знімків. Його "
+"не можна буде скасувати. Продовжити попри це?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "З_берегти наявні знімки"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "З_амінити знімки"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Відновлення знімка — резервної копії"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:234
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:383
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Не вдалося відновити: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:248
+msgid "No firmware to back up"
+msgstr "Немає мікропрограми для резервного копіювання"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:253
+msgid "Highscore Firmware"
+msgstr "Мікропрограма Highscore"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:263
+msgid "Creating Firmware Backup"
+msgstr "Створення резервної копії мікропрограми"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:297
+msgid "Backup Created"
+msgstr "Створено резервну копію"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:298
+msgid "Show in Files"
+msgstr "Показати у «Файлах»"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:337
+msgid "Extracting Firmware Backup"
+msgstr "Видобування резервної копії мікропрограми"
+
+#: src/preferences/cores/core-info-page.blp:15
+msgid "Version"
+msgstr "Версія"
+
+#: src/preferences/cores/core-info-page.blp:25
+msgid "Copy Version"
+msgstr "Копіювати версію"
+
+#: src/preferences/cores/core-info-page.blp:36
+msgid "Website"
+msgstr "Сайт"
+
+#: src/preferences/cores/core-info-page.blp:45
+msgid "Platforms"
+msgstr "Платформи"
+
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Credits"
+msgstr "Подяки"
+
+#: src/preferences/cores/core-info-page.blp:53
+msgid "Legal"
+msgstr "Правові відомості"
+
+#: src/preferences/cores/core-info-page.vala:119
+msgid "Copied to clipboard"
+msgstr "Скопійовано до буфера обміну"
+
+#: src/preferences/cores/preferences-cores-page.blp:7
+#: src/preferences/preferences-dialog.blp:68
+msgid "Cores"
+msgstr "Ядра"
+
+#: src/preferences/cores/preferences-cores-page.blp:21
+#| msgid "Install _Extension"
+msgid "Extensions"
+msgstr "Розширення"
+
+#: src/preferences/cores/preferences-cores-page.blp:25
+#: src/preferences/firmware/firmware-row.vala:29
+msgid "Installed"
+msgstr "Встановлено"
+
+#: src/preferences/cores/preferences-cores-page.vala:98
+#: src/preferences/firmware/firmware-row.vala:33
+msgid "Missing"
+msgstr "Немає"
+
+#: src/preferences/cores/preferences-cores-page.vala:149
+#: src/preferences/general/preferences-general-page.vala:87
 #: src/preferences/input/input-device-row.vala:57
-#: src/preferences/preferences-general-page.vala:87
 msgid "Auto"
 msgstr "Авто"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Скиньте мікропрограму для встановлення"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "_Встановити мікропрограму"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:75
+msgid "Select Firmware"
+msgstr "Виберіть мікропрограми"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:98
+msgid "Replaced existing firmware"
+msgstr "Замінено наявну мікропрограму"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:101
+#, c-format
+msgid "Error installing: %s"
+msgstr "Помилка під час встановлення: %s"
+
+#: src/preferences/general/preferences-general-page.blp:16
+msgid "Library Folder"
+msgstr "Тека бібліотеки"
+
+#: src/preferences/general/preferences-general-page.blp:17
+msgid "Browse…"
+msgstr "Вибрати…"
+
+#: src/preferences/general/preferences-general-page.blp:33
+msgid "Show Empty Platforms"
+msgstr "Показувати порожні платформи"
+
+#: src/preferences/general/preferences-general-page.blp:38
+msgid "Always Use Dark Style"
+msgstr "Завжди використовувати темний стиль"
+
+#: src/preferences/general/preferences-general-page.blp:44
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Гра"
+
+#: src/preferences/general/preferences-general-page.blp:47
+msgid "Pause When Inactive"
+msgstr "Призупиняти при бездіяльності"
+
+#: src/preferences/general/preferences-general-page.blp:52
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Завантажувати стан при запуску"
+
+#: src/preferences/general/preferences-general-page.blp:57
+msgid "Automatic Saving"
+msgstr "Автоматичне збереження"
+
+#: src/preferences/general/preferences-general-page.blp:58
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
+
+#: src/preferences/general/preferences-general-page.blp:64
+msgid "Region"
+msgstr "Регіон"
+
+#: src/preferences/general/preferences-general-page.blp:67
+msgid "Branding"
+msgstr "Брендінґ"
+
+#: src/preferences/general/preferences-general-page.vala:50
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Виберіть теку бібліотеки"
+
+#: src/preferences/general/preferences-general-page.vala:62
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Не вдалося вибрати теку бібліотеки: %s"
+
+#: src/preferences/input/gamepad-row.vala:34
+msgid "Connected"
+msgstr "З'єднано"
 
 #: src/preferences/input/preferences-input-page.blp:7
 #: src/preferences/preferences-dialog.blp:60
@@ -2215,10 +2458,6 @@ msgstr "Екранна ігрова панель"
 #: src/preferences/input/preferences-input-page.blp:52
 msgid "Haptic Feedback"
 msgstr "Сенсорний зворотний відгук"
-
-#: src/preferences/input/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "З'єднано"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
@@ -2341,220 +2580,13 @@ msgstr "Параметри фільтрування"
 msgid "%s Settings"
 msgstr "Параметри %s"
 
-#: src/preferences/preferences-backup-restore-page.blp:11
-#: src/snapshot/snapshot-list.blp:20
-msgid "Snapshots"
-msgstr "Знімки"
-
-#: src/preferences/preferences-backup-restore-page.blp:12
-msgid ""
-"Snapshot backups allow saved games to be resumed in Highscore on another "
-"device"
-msgstr ""
-"Резервні копії — знімки надають змогу відновлювати збережені ігри у "
-"Highscore на іншому пристрої"
-
-#: src/preferences/preferences-backup-restore-page.blp:16
-msgid "Create Snapshot Backup"
-msgstr "Створити знімок — резервну копію"
-
-#: src/preferences/preferences-backup-restore-page.blp:22
-msgid "Restore Snapshot Backup"
-msgstr "Відновити знімок — резервну копію"
-
-#: src/preferences/preferences-backup-restore-page.blp:29
-#: src/preferences/preferences-dialog.blp:68
-msgid "Firmware"
-msgstr "Мікропрограма"
-
-#: src/preferences/preferences-backup-restore-page.blp:30
-msgid ""
-"Make the firmware you've installed here available to Highscore on another "
-"device"
-msgstr ""
-"Зробити мікропрограму, яку ви встановили тут доступною у Highscore на іншому "
-"пристрої"
-
-#: src/preferences/preferences-backup-restore-page.blp:34
-msgid "Create Firmware Backup"
-msgstr "Створити резервну копію мікропрограми"
-
-#: src/preferences/preferences-backup-restore-page.blp:40
-msgid "Restore Firmware Backup"
-msgstr "Відновити резервну копію мікропрограми"
-
-#: src/preferences/preferences-backup-restore-page.vala:14
-msgid "Save Backup"
-msgstr "Зберегти резервну копію"
-
-#: src/preferences/preferences-backup-restore-page.vala:36
-msgid "Select Backup"
-msgstr "Виберіть резервну копію"
-
-#: src/preferences/preferences-backup-restore-page.vala:56
-msgid "No snapshots to back up"
-msgstr "Немає знімків для резервного копіювання"
-
-#: src/preferences/preferences-backup-restore-page.vala:61
-msgid "Highscore Snapshots"
-msgstr "Знімки Highscore"
-
-#: src/preferences/preferences-backup-restore-page.vala:74
-msgid "Creating Snapshot Backup"
-msgstr "Створення знімка — резервної копії"
-
-#: src/preferences/preferences-backup-restore-page.vala:98
-#: src/preferences/preferences-backup-restore-page.vala:320
-#, c-format
-msgid "Backup failed: %s"
-msgstr "Помилка резервного копіювання: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:137
-msgid "Replace Existing Snapshots?"
-msgstr "Замінити наявні знімки?"
-
-#: src/preferences/preferences-backup-restore-page.vala:138
-msgid ""
-"Restoring a backup will delete all existing snapshots and cannot be undone. "
-"Continue anyway?"
-msgstr ""
-"Відновлення резервної копії призведе до вилучення усіх наявних знімків. Його "
-"не можна буде скасувати. Продовжити попри це?"
-
-#: src/preferences/preferences-backup-restore-page.vala:141
-msgid "_Keep Existing Snapshots"
-msgstr "З_берегти наявні знімки"
-
-#: src/preferences/preferences-backup-restore-page.vala:142
-msgid "_Replace Snapshots"
-msgstr "З_амінити знімки"
-
-#: src/preferences/preferences-backup-restore-page.vala:221
-msgid "Restoring Snapshot Backup"
-msgstr "Відновлення знімка — резервної копії"
-
-#: src/preferences/preferences-backup-restore-page.vala:234
-#: src/preferences/preferences-backup-restore-page.vala:383
-#, c-format
-msgid "Restore failed: %s"
-msgstr "Не вдалося відновити: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:248
-msgid "No firmware to back up"
-msgstr "Немає мікропрограми для резервного копіювання"
-
-#: src/preferences/preferences-backup-restore-page.vala:253
-msgid "Highscore Firmware"
-msgstr "Мікропрограма Highscore"
-
-#: src/preferences/preferences-backup-restore-page.vala:263
-msgid "Creating Firmware Backup"
-msgstr "Створення резервної копії мікропрограми"
-
-#: src/preferences/preferences-backup-restore-page.vala:297
-msgid "Backup Created"
-msgstr "Створено резервну копію"
-
-#: src/preferences/preferences-backup-restore-page.vala:298
-msgid "Show in Files"
-msgstr "Показати у «Файлах»"
-
-#: src/preferences/preferences-backup-restore-page.vala:337
-msgid "Extracting Firmware Backup"
-msgstr "Видобування резервної копії мікропрограми"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Загальні"
 
-#: src/preferences/preferences-dialog.blp:76
+#: src/preferences/preferences-dialog.blp:94
 msgid "Backup & Restore"
 msgstr "Резервне копіювання і відновлення"
-
-#: src/preferences/preferences-firmware-page.blp:13
-msgid "Drop Firmware to Install"
-msgstr "Скиньте мікропрограму для встановлення"
-
-#: src/preferences/preferences-firmware-page.blp:26
-msgid "_Install Firmware"
-msgstr "_Встановити мікропрограму"
-
-#: src/preferences/preferences-firmware-page.vala:29
-msgid "Installed"
-msgstr "Встановлено"
-
-#: src/preferences/preferences-firmware-page.vala:33
-msgid "Missing"
-msgstr "Немає"
-
-#: src/preferences/preferences-firmware-page.vala:120
-msgid "Select Firmware"
-msgstr "Виберіть мікропрограми"
-
-#: src/preferences/preferences-firmware-page.vala:143
-msgid "Replaced existing firmware"
-msgstr "Замінено наявну мікропрограму"
-
-#: src/preferences/preferences-firmware-page.vala:146
-#, c-format
-msgid "Error installing: %s"
-msgstr "Помилка під час встановлення: %s"
-
-#: src/preferences/preferences-general-page.blp:16
-msgid "Library Folder"
-msgstr "Тека бібліотеки"
-
-#: src/preferences/preferences-general-page.blp:17
-msgid "Browse…"
-msgstr "Вибрати…"
-
-#: src/preferences/preferences-general-page.blp:33
-msgid "Show Empty Platforms"
-msgstr "Показувати порожні платформи"
-
-#: src/preferences/preferences-general-page.blp:38
-msgid "Always Use Dark Style"
-msgstr "Завжди використовувати темний стиль"
-
-#: src/preferences/preferences-general-page.blp:44
-#: src/properties/properties-preferences-page.blp:37
-msgid "Game"
-msgstr "Гра"
-
-#: src/preferences/preferences-general-page.blp:47
-msgid "Pause When Inactive"
-msgstr "Призупиняти при бездіяльності"
-
-#: src/preferences/preferences-general-page.blp:52
-#: src/properties/properties-preferences-page.blp:40
-msgid "Load State on Startup"
-msgstr "Завантажувати стан при запуску"
-
-#: src/preferences/preferences-general-page.blp:57
-msgid "Automatic Saving"
-msgstr "Автоматичне збереження"
-
-#: src/preferences/preferences-general-page.blp:58
-msgid "Take a snapshot every 5 minutes while the game is running"
-msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
-
-#: src/preferences/preferences-general-page.blp:64
-msgid "Region"
-msgstr "Регіон"
-
-#: src/preferences/preferences-general-page.blp:67
-msgid "Branding"
-msgstr "Брендінґ"
-
-#: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:41
-msgid "Select Library Folder"
-msgstr "Виберіть теку бібліотеки"
-
-#: src/preferences/preferences-general-page.vala:62
-#, c-format
-msgid "Failed to select library folder: %s"
-msgstr "Не вдалося вибрати теку бібліотеки: %s"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2800,6 +2832,85 @@ msgstr "←"
 msgid "→"
 msgstr "→"
 
+#: src/utils/license-utils.vala:14
+msgid "GNU General Public License, version 2 or later"
+msgstr "Загальна громадська ліцензія GNU (GNU GPL), версія 2 або новіша"
+
+#: src/utils/license-utils.vala:20
+msgid "GNU General Public License, version 3 or later"
+msgstr "Загальна громадська ліцензія GNU (GNU GPL), версія 3 або новіша"
+
+#: src/utils/license-utils.vala:26
+msgid "GNU Lesser General Public License, version 2.1 or later"
+msgstr ""
+"Звужена загальна громадська ліцензія GNU (GNU LGPL), версія 2.1 або новіша"
+
+#: src/utils/license-utils.vala:32
+msgid "GNU Lesser General Public License, version 3 or later"
+msgstr ""
+"Звужена загальна громадська ліцензія GNU (GNU LGPL), версія 3 або новіша"
+
+#: src/utils/license-utils.vala:38
+msgid "BSD 2-Clause License"
+msgstr "Спрощена (2-Clause) ліцензія BSD"
+
+#: src/utils/license-utils.vala:44
+msgid "The MIT License (MIT)"
+msgstr "Ліцензія MIT (MIT)"
+
+#: src/utils/license-utils.vala:50
+msgid "Artistic License 2.0"
+msgstr "Артистична ліцензія 2.0"
+
+#: src/utils/license-utils.vala:56
+msgid "GNU General Public License, version 2 only"
+msgstr "Загальна громадська ліцензія GNU (GNU GPL), лише версії 2"
+
+#: src/utils/license-utils.vala:62
+msgid "GNU General Public License, version 3 only"
+msgstr "Загальна громадська ліцензія GNU (GNU GPL), лише версії 3"
+
+#: src/utils/license-utils.vala:68
+msgid "GNU Lesser General Public License, version 2.1 only"
+msgstr "Скорочена загальна громадська ліцензія GNU, лише версії 2.1"
+
+#: src/utils/license-utils.vala:74
+msgid "GNU Lesser General Public License, version 3 only"
+msgstr "Скорочена загальна громадська ліцензія GNU, лише версії 3"
+
+#: src/utils/license-utils.vala:80
+msgid "GNU Affero General Public License, version 3 or later"
+msgstr "Звужена загальна громадська ліцензія GNU Affero, версія 3 або новіша"
+
+#: src/utils/license-utils.vala:86
+msgid "GNU Affero General Public License, version 3 only"
+msgstr "Загальна громадська ліцензія Affero GNU (GNU GPL), лише версії 3"
+
+#: src/utils/license-utils.vala:92
+msgid "BSD 3-Clause License"
+msgstr "Спрощена (3-Clause) ліцензія BSD"
+
+#: src/utils/license-utils.vala:98
+msgid "Apache License, Version 2.0"
+msgstr "Ліцензія Apache, версія 2.0"
+
+#: src/utils/license-utils.vala:104
+msgid "Mozilla Public License 2.0"
+msgstr "Громадська ліцензія Mozilla 2.0"
+
+#: src/utils/license-utils.vala:110
+msgid "BSD Zero-Clause License"
+msgstr "Ліцензія Zero-Clause BSD"
+
+#: src/utils/license-utils.vala:142
+#, c-format
+msgid ""
+"This software comes with absolutely no warranty. See the <a href=\"%s\">%s</"
+"a> for details."
+msgstr ""
+"Ця програма постачається БЕЗ БУДЬ-ЯКИХ ГАРАНТІЙ.\n"
+"Щоб дізнатися більше, відвідайте <a href=\"%s\">%s</a>."
+
 #: src/utils/region.vala:59
 msgid "Asia"
 msgstr "Азія"
@@ -2813,7 +2924,6 @@ msgid "Europe"
 msgstr "Європа"
 
 #: src/utils/region.vala:65
-#| msgid "Cancel"
 msgid "France"
 msgstr "Франція"
 
@@ -2997,8 +3107,9 @@ msgid "_Add Files"
 msgstr "_Додати файли"
 
 #: src/application.vala:413
-msgid "Alice Mikhaylenko"
-msgstr "Еліс Михайленко"
+#| msgid "Alice Mikhaylenko"
+msgid "Alice Mikhaylenko https://nyaa.place/"
+msgstr "Еліс Михайленко https://nyaa.place/"
 
 #: src/application.vala:414
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
@@ -3012,17 +3123,17 @@ msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:450
+#: src/application.vala:431
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:465
+#: src/application.vala:446
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
-#: src/application.vala:471
+#: src/application.vala:452
 msgid "LCD Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів рідкокристалічного дисплея"
 
@@ -3227,9 +3338,6 @@ msgstr "Додано гру"
 
 #~ msgid "Fast"
 #~ msgstr "Швидкий"
-
-#~ msgid "Platforms"
-#~ msgstr "Платформи"
 
 #~ msgid ""
 #~ "Highscore lets you play games from the following platforms with the "
