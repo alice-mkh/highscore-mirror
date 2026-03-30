@@ -50,4 +50,3 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         return new GameBoy.SnapshotMetadata ();
     }
 }
-
