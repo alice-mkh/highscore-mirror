@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-23 11:37+0000\n"
-"PO-Revision-Date: 2026-03-24 00:36+0100\n"
+"POT-Creation-Date: 2026-03-30 01:53+0000\n"
+"PO-Revision-Date: 2026-03-30 12:17+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -214,14 +214,14 @@ msgstr "WonderSwan Color"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/preferences-general-page.blp:13
+#: src/preferences/general/preferences-general-page.blp:13
 msgid "Library"
 msgstr "Knjižnica"
 
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:828 src/library/library-page.vala:831
+#: src/library/library-page.vala:821 src/library/library-page.vala:824
 msgid "Back"
 msgstr "Nazaj"
 
@@ -296,101 +296,102 @@ msgstr "Igre ni bilo mogoče shraniti: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:525
+#: src/preferences/cores/preferences-cores-page.vala:171
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Zagon naslova URL je spodletel: %s"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:572
 msgid "Install firmware to run the game"
 msgstr "Namestite vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:589
+#: src/display/display-page.vala:574
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Namestite %s za zagon igre"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:582
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Namestite naslednjo vdelano programsko opremo za zagon igre: %s"
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:588
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:591
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:612 src/standalone-window.vala:75
+#: src/display/display-page.vala:597 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:613
+#: src/display/display-page.vala:598
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:686
+#: src/display/display-page.vala:671
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:717 src/display/display-page.vala:733
+#: src/display/display-page.vala:702 src/display/display-page.vala:718
 msgid "Missing Core"
 msgstr "Manjkajoče jedro"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:703
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Namestite razširitev %s za zagon igre"
 
-#: src/display/display-page.vala:720
+#: src/display/display-page.vala:705
 msgid "Install _Extension"
 msgstr "Namesti _razširitev"
 
-#: src/display/display-page.vala:734
+#: src/display/display-page.vala:719
 #, c-format
 msgid "No %s core found"
 msgstr "Jedra %s ni možno najti"
 
-#: src/display/display-page.vala:755 src/display/secondary-window.vala:182
+#: src/display/display-page.vala:740 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:821
+#: src/display/display-page.vala:806
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka stanja ni uspelo: %s"
 
-#: src/display/display-page.vala:868
+#: src/display/display-page.vala:853
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:858
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
-#: src/display/display-page.vala:874
+#: src/display/display-page.vala:859
 msgid "Press Restart to continue"
 msgstr "Pritisnite Ponovno zaženi za nadaljevanje"
 
-#: src/display/display-page.vala:876
+#: src/display/display-page.vala:861
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/display/display-page.vala:927 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:912 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:929 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:914 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:953 src/display/secondary-window.vala:162
+#: src/display/display-page.vala:938 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -398,38 +399,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:973
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1168
+#: src/display/display-page.vala:1153
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1172
+#: src/display/display-page.vala:1157
 msgid "Click to view controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1198
+#: src/display/display-page.vala:1183
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1230
+#: src/display/display-page.vala:1215
 msgid "Saving Screenshot"
 msgstr "Shranjevanje posnetka zaslona"
 
-#: src/display/display-page.vala:1244
+#: src/display/display-page.vala:1229
 msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1245
+#: src/display/display-page.vala:1230
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1248
+#: src/display/display-page.vala:1233
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -517,7 +518,7 @@ msgstr "Kontrolnike si lahko kadarkoli pozneje ogledate v meniju"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:824
+#: src/library/library-page.vala:817
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -527,7 +528,7 @@ msgstr "Kontrolnike si lahko kadarkoli pozneje ogledate v meniju"
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
 #: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
-#: src/preferences/preferences-backup-restore-page.vala:37
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:37
 msgid "Select"
 msgstr "Izberi"
 
@@ -1037,7 +1038,7 @@ msgstr "_Premakni v koš"
 msgid "Scanning…"
 msgstr "Preiskovanje …"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1026
+#: src/library/library-page.blp:65 src/library/library-page.vala:1019
 #: src/properties/properties-main-page.vala:66
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1060,8 +1061,8 @@ msgstr "Iskanje iger"
 msgid "Open Library Folder"
 msgstr "Odpri mapo knjižnice"
 
-#: src/library/library-page.blp:233 src/library/library-page.vala:661
-#: src/library/library-page.vala:692
+#: src/library/library-page.blp:233 src/library/library-page.vala:654
+#: src/library/library-page.vala:685
 msgid "No Games Found"
 msgstr "Ni najdenih iger"
 
@@ -1069,16 +1070,16 @@ msgstr "Ni najdenih iger"
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:659
+#: src/library/library-page.vala:25 src/library/library-page.vala:652
 #: src/application.vala:202
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:669
+#: src/library/library-page.vala:29 src/library/library-page.vala:662
 msgid "Recently Played"
 msgstr "Nedavno predvajano"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:679
+#: src/library/library-page.vala:33 src/library/library-page.vala:672
 msgid "Starred"
 msgstr "Z zvezdico"
 
@@ -1086,13 +1087,13 @@ msgstr "Z zvezdico"
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:530
-#: src/preferences/preferences-backup-restore-page.vala:291
+#: src/library/library-page.vala:523
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:291
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Prikaz v Datotekah je spodletel: %s"
 
-#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:533 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -1101,59 +1102,59 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:582 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
-#: src/library/library-page.vala:643
+#: src/library/library-page.vala:636
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Pripone datotek iger: %s"
 
-#: src/library/library-page.vala:662 src/library/library-page.vala:693
+#: src/library/library-page.vala:655 src/library/library-page.vala:686
 msgid "Add some games to your library"
 msgstr "Dodajajte nekatere igre v knjižnico"
 
-#: src/library/library-page.vala:671
+#: src/library/library-page.vala:664
 msgid "No Recent Games"
 msgstr "Ni nedavnih iger"
 
-#: src/library/library-page.vala:672
+#: src/library/library-page.vala:665
 msgid "Games will appear here if you play them"
 msgstr "Igre se bodo prikazale tukaj, če jih boste igrali"
 
-#: src/library/library-page.vala:681
+#: src/library/library-page.vala:674
 msgid "No Starred Games"
 msgstr "Ni iger z zvezdico"
 
-#: src/library/library-page.vala:682
+#: src/library/library-page.vala:675
 msgid "Starred games will appear here"
 msgstr "Tukaj se bodo pojavile igre z zvezdico"
 
-#: src/library/library-page.vala:830
+#: src/library/library-page.vala:823
 msgid "Run"
 msgstr "Zaženi"
 
-#: src/library/library-page.vala:914
+#: src/library/library-page.vala:907
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "»%s« odstranjeno iz nedavnih"
 
-#: src/library/library-page.vala:917
+#: src/library/library-page.vala:910
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "»%s«: premaknjeno v koš"
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:913
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "»%s« je odvzeta zvezdica"
 
-#: src/library/library-page.vala:928
+#: src/library/library-page.vala:921
 msgid "_Undo"
 msgstr "_Razveljavi"
 
-#: src/library/library-page.vala:939
+#: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
@@ -1163,7 +1164,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igra odstranjena iz nedavnih"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igri odstranjeni iz nedavnih"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igre odstranjene iz nedavnih"
 
-#: src/library/library-page.vala:946
+#: src/library/library-page.vala:939
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1172,7 +1173,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igra premaknjena v koš"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igri premaknjeni v koš"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igre premaknjene v koš"
 
-#: src/library/library-page.vala:953
+#: src/library/library-page.vala:946
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
@@ -1181,22 +1182,22 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igri odvzeta zvezdica"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igrama odvzeta zvezdica"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igram odvzeta zvezdica"
 
-#: src/library/library-page.vala:1007
+#: src/library/library-page.vala:1000
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Premik v koš ni uspel: %s"
 
-#: src/library/library-page.vala:1022
+#: src/library/library-page.vala:1015
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Ali želite izbrisati »%s«?"
 
-#: src/library/library-page.vala:1023
+#: src/library/library-page.vala:1016
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Te igre ni mogoče premakniti v koš. Jo želite namesto tega trajno izbrisati?"
 
-#: src/library/library-page.vala:1027 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1020 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -1436,7 +1437,7 @@ msgstr "Zahteva vnovični zagon"
 
 #. Translators: the %s will be either "Super Game Boy ROM"
 #. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
-#: src/platforms/game-boy/game-boy-properties.vala:124
+#: src/platforms/game-boy/game-boy-properties.vala:127
 #, c-format
 msgid "Requires %s"
 msgstr "Zahteva %s"
@@ -1537,12 +1538,10 @@ msgid "Mega-CD"
 msgstr "Mega-CD"
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
-#| msgid "Sega 32X"
 msgid "Super 32X CD"
 msgstr "Super 32X CD"
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:18
-#| msgid "Sega CD 32X"
 msgid "Mega-CD 32X"
 msgstr "Mega-CD 32X"
 
@@ -1598,23 +1597,18 @@ msgid "Mega Drive"
 msgstr "Mega Drive"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:14
-#| msgctxt "keyboard label"
-#| msgid "Super"
 msgid "Super 32X"
 msgstr "Super 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:17
-#| msgid "Sega Genesis"
 msgid "Sega Genesis 32X"
 msgstr "Sega Genesis 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:20
-#| msgid "Sega 32X"
 msgid "Mega 32X"
 msgstr "Mega 32X"
 
 #: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:22
-#| msgid "Sega CD 32X"
 msgid "Mega Drive 32X"
 msgstr "Mega Drive 32X"
 
@@ -1687,7 +1681,7 @@ msgid "C (→) Button"
 msgstr "Gumb C (→)"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-#: src/preferences/preferences-dialog.blp:84
+#: src/preferences/preferences-dialog.blp:85
 msgid "Performance"
 msgstr "Hitrost delovanja"
 
@@ -2028,7 +2022,6 @@ msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
 #: src/platforms/super-nes/super-nes-controller-set.vala:16
-#| msgid "Super NES Controller"
 msgid "Super Famicom Controller"
 msgstr "Krmilnik Super Famicom"
 
@@ -2037,7 +2030,6 @@ msgid "Super NES Controller"
 msgstr "Krmilnik Super NES"
 
 #: src/platforms/super-nes/super-nes-platform.vala:13
-#| msgid "Super Game Boy"
 msgid "Super Famicom"
 msgstr "Super Famicom"
 
@@ -2179,10 +2171,261 @@ msgstr "WonderSwan (pokončno)"
 msgid "Rotate to Landscape"
 msgstr "Zasukaj v ležečo"
 
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Posnetki stanja"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+"Varnostne kopije posnetkov stanja omogočajo nadaljevanje igranja shranjenih "
+"iger v Visokem rezultatu na drugi napravi"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Ustvari varnostno kopijo posnetka stanja"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Obnovi varnostno kopijo posnetka stanja"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:77
+msgid "Firmware"
+msgstr "Strojna programska oprema"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Vdelana programska oprema, ki ste jo namestili tukaj, naj bo na voljo za "
+"Visok rezultat v drugi napravi"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Ustvari varnostno kopijo vdelane programske opreme"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Obnovi varnostno kopijo vdelane programske opreme"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Shrani varnostno kopiranje"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Izberite varnostno kopijo"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Ni posnetkov stanja za varnostno kopiranje"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Posnetki stanja Visokega rezultata"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Ustvarjanje varnostne kopije posnetka stanja"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:98
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:320
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Varnostno kopiranje ni uspelo: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Ali želite zamenjati obstoječe posnetke stanja?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"Če obnovite varnostno kopijo, boste izbrisali vse obstoječe posnetke stanja "
+"in tega ni mogoče razveljaviti. Ali želite vseeno nadaljevati?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "_Ohrani obstoječe posnetke stanja"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "_Zamenjaj posnetke stanja"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Obnavljanje varnostne kopije posnetkov stanj"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:234
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:383
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Obnovitev ni uspela: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:248
+msgid "No firmware to back up"
+msgstr "Ni vdelane programske opreme za varnostno kopiranje"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:253
+msgid "Highscore Firmware"
+msgstr "Vdelana programska oprema Visokega rezultata"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:263
+msgid "Creating Firmware Backup"
+msgstr "Ustvarjanje varnostne kopije vdelane programske opreme"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:297
+msgid "Backup Created"
+msgstr "Varnostna kopija je ustvarjena"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:298
+msgid "Show in Files"
+msgstr "Pokaži v Datotekah"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:337
+msgid "Extracting Firmware Backup"
+msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
+
+#: src/preferences/cores/core-info-page.blp:15
+msgid "Version"
+msgstr "Različica"
+
+#: src/preferences/cores/core-info-page.blp:25
+msgid "Copy Version"
+msgstr "Kopiraj različico"
+
+#: src/preferences/cores/core-info-page.blp:36
+msgid "Website"
+msgstr "Spletišče"
+
+#: src/preferences/cores/core-info-page.blp:45
+msgid "Platforms"
+msgstr "Platforme"
+
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Credits"
+msgstr "Zasluge"
+
+#: src/preferences/cores/core-info-page.blp:53
+msgid "Legal"
+msgstr "Pravna opomba"
+
+#: src/preferences/cores/core-info-page.vala:119
+msgid "Copied to clipboard"
+msgstr "Kopirano v odložišče"
+
+#: src/preferences/cores/preferences-cores-page.blp:7
+#: src/preferences/preferences-dialog.blp:68
+msgid "Cores"
+msgstr "Jedra"
+
+#: src/preferences/cores/preferences-cores-page.blp:21
+msgid "Extensions"
+msgstr "Razširitve"
+
+#: src/preferences/cores/preferences-cores-page.blp:25
+#: src/preferences/firmware/firmware-row.vala:29
+msgid "Installed"
+msgstr "Nameščeno"
+
+#: src/preferences/cores/preferences-cores-page.vala:98
+#: src/preferences/firmware/firmware-row.vala:33
+msgid "Missing"
+msgstr "Manjkajoče"
+
+#: src/preferences/cores/preferences-cores-page.vala:149
+#: src/preferences/general/preferences-general-page.vala:87
 #: src/preferences/input/input-device-row.vala:57
-#: src/preferences/preferences-general-page.vala:87
 msgid "Auto"
 msgstr "Samodejna"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Spustite vdelano programsko opremo za namestitev"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "_Namesti strojno programsko opremo"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:75
+msgid "Select Firmware"
+msgstr "Izberite strojno prog. opremo"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:98
+msgid "Replaced existing firmware"
+msgstr "Zamennjana vdelana programska oprema"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:101
+#, c-format
+msgid "Error installing: %s"
+msgstr "Napaka pri namestitvi: %s"
+
+#: src/preferences/general/preferences-general-page.blp:16
+msgid "Library Folder"
+msgstr "Mapa knjižnice"
+
+#: src/preferences/general/preferences-general-page.blp:17
+msgid "Browse…"
+msgstr "Prebrskaj …"
+
+#: src/preferences/general/preferences-general-page.blp:33
+msgid "Show Empty Platforms"
+msgstr "Pokaži prazne platforme"
+
+#: src/preferences/general/preferences-general-page.blp:38
+msgid "Always Use Dark Style"
+msgstr "Vedno uporabi temni slog"
+
+#: src/preferences/general/preferences-general-page.blp:44
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Igra"
+
+#: src/preferences/general/preferences-general-page.blp:47
+msgid "Pause When Inactive"
+msgstr "Premor ob neaktivnosti"
+
+#: src/preferences/general/preferences-general-page.blp:52
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Naloži stanje ob zagonu"
+
+#: src/preferences/general/preferences-general-page.blp:57
+msgid "Automatic Saving"
+msgstr "Samodejno shranjevanje"
+
+#: src/preferences/general/preferences-general-page.blp:58
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Naredi posnetek stanja vsakih 5 minut, medtem ko igra poteka"
+
+#: src/preferences/general/preferences-general-page.blp:64
+msgid "Region"
+msgstr "Območje"
+
+#: src/preferences/general/preferences-general-page.blp:67
+msgid "Branding"
+msgstr "Blagovna znamka"
+
+#: src/preferences/general/preferences-general-page.vala:50
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Izberite mapo knjižnice"
+
+#: src/preferences/general/preferences-general-page.vala:62
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Mapa knjižnice ni bila izbrana: %s"
+
+#: src/preferences/input/gamepad-row.vala:34
+msgid "Connected"
+msgstr "Povezano"
 
 #: src/preferences/input/preferences-input-page.blp:7
 #: src/preferences/preferences-dialog.blp:60
@@ -2210,10 +2453,6 @@ msgstr "igralna konzola na zaslonu"
 #: src/preferences/input/preferences-input-page.blp:52
 msgid "Haptic Feedback"
 msgstr "Haptična odzivnost"
-
-#: src/preferences/input/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "Povezano"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
@@ -2338,220 +2577,13 @@ msgstr "Nastavitve filtra"
 msgid "%s Settings"
 msgstr "Nastavitve %s"
 
-#: src/preferences/preferences-backup-restore-page.blp:11
-#: src/snapshot/snapshot-list.blp:20
-msgid "Snapshots"
-msgstr "Posnetki stanja"
-
-#: src/preferences/preferences-backup-restore-page.blp:12
-msgid ""
-"Snapshot backups allow saved games to be resumed in Highscore on another "
-"device"
-msgstr ""
-"Varnostne kopije posnetkov stanja omogočajo nadaljevanje igranja shranjenih "
-"iger v Visokem rezultatu na drugi napravi"
-
-#: src/preferences/preferences-backup-restore-page.blp:16
-msgid "Create Snapshot Backup"
-msgstr "Ustvari varnostno kopijo posnetka stanja"
-
-#: src/preferences/preferences-backup-restore-page.blp:22
-msgid "Restore Snapshot Backup"
-msgstr "Obnovi varnostno kopijo posnetka stanja"
-
-#: src/preferences/preferences-backup-restore-page.blp:29
-#: src/preferences/preferences-dialog.blp:68
-msgid "Firmware"
-msgstr "Strojna programska oprema"
-
-#: src/preferences/preferences-backup-restore-page.blp:30
-msgid ""
-"Make the firmware you've installed here available to Highscore on another "
-"device"
-msgstr ""
-"Vdelana programska oprema, ki ste jo namestili tukaj, naj bo na voljo za "
-"Visok rezultat v drugi napravi"
-
-#: src/preferences/preferences-backup-restore-page.blp:34
-msgid "Create Firmware Backup"
-msgstr "Ustvari varnostno kopijo vdelane programske opreme"
-
-#: src/preferences/preferences-backup-restore-page.blp:40
-msgid "Restore Firmware Backup"
-msgstr "Obnovi varnostno kopijo vdelane programske opreme"
-
-#: src/preferences/preferences-backup-restore-page.vala:14
-msgid "Save Backup"
-msgstr "Shrani varnostno kopiranje"
-
-#: src/preferences/preferences-backup-restore-page.vala:36
-msgid "Select Backup"
-msgstr "Izberite varnostno kopijo"
-
-#: src/preferences/preferences-backup-restore-page.vala:56
-msgid "No snapshots to back up"
-msgstr "Ni posnetkov stanja za varnostno kopiranje"
-
-#: src/preferences/preferences-backup-restore-page.vala:61
-msgid "Highscore Snapshots"
-msgstr "Posnetki stanja Visokega rezultata"
-
-#: src/preferences/preferences-backup-restore-page.vala:74
-msgid "Creating Snapshot Backup"
-msgstr "Ustvarjanje varnostne kopije posnetka stanja"
-
-#: src/preferences/preferences-backup-restore-page.vala:98
-#: src/preferences/preferences-backup-restore-page.vala:320
-#, c-format
-msgid "Backup failed: %s"
-msgstr "Varnostno kopiranje ni uspelo: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:137
-msgid "Replace Existing Snapshots?"
-msgstr "Ali želite zamenjati obstoječe posnetke stanja?"
-
-#: src/preferences/preferences-backup-restore-page.vala:138
-msgid ""
-"Restoring a backup will delete all existing snapshots and cannot be undone. "
-"Continue anyway?"
-msgstr ""
-"Če obnovite varnostno kopijo, boste izbrisali vse obstoječe posnetke stanja "
-"in tega ni mogoče razveljaviti. Ali želite vseeno nadaljevati?"
-
-#: src/preferences/preferences-backup-restore-page.vala:141
-msgid "_Keep Existing Snapshots"
-msgstr "_Ohrani obstoječe posnetke stanja"
-
-#: src/preferences/preferences-backup-restore-page.vala:142
-msgid "_Replace Snapshots"
-msgstr "_Zamenjaj posnetke stanja"
-
-#: src/preferences/preferences-backup-restore-page.vala:221
-msgid "Restoring Snapshot Backup"
-msgstr "Obnavljanje varnostne kopije posnetkov stanj"
-
-#: src/preferences/preferences-backup-restore-page.vala:234
-#: src/preferences/preferences-backup-restore-page.vala:383
-#, c-format
-msgid "Restore failed: %s"
-msgstr "Obnovitev ni uspela: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:248
-msgid "No firmware to back up"
-msgstr "Ni vdelane programske opreme za varnostno kopiranje"
-
-#: src/preferences/preferences-backup-restore-page.vala:253
-msgid "Highscore Firmware"
-msgstr "Vdelana programska oprema Visokega rezultata"
-
-#: src/preferences/preferences-backup-restore-page.vala:263
-msgid "Creating Firmware Backup"
-msgstr "Ustvarjanje varnostne kopije vdelane programske opreme"
-
-#: src/preferences/preferences-backup-restore-page.vala:297
-msgid "Backup Created"
-msgstr "Varnostna kopija je ustvarjena"
-
-#: src/preferences/preferences-backup-restore-page.vala:298
-msgid "Show in Files"
-msgstr "Pokaži v Datotekah"
-
-#: src/preferences/preferences-backup-restore-page.vala:337
-msgid "Extracting Firmware Backup"
-msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Splošno"
 
-#: src/preferences/preferences-dialog.blp:76
+#: src/preferences/preferences-dialog.blp:94
 msgid "Backup & Restore"
 msgstr "Varnostno kopiraj in obnovi"
-
-#: src/preferences/preferences-firmware-page.blp:13
-msgid "Drop Firmware to Install"
-msgstr "Spustite vdelano programsko opremo za namestitev"
-
-#: src/preferences/preferences-firmware-page.blp:26
-msgid "_Install Firmware"
-msgstr "_Namesti strojno programsko opremo"
-
-#: src/preferences/preferences-firmware-page.vala:29
-msgid "Installed"
-msgstr "Nameščeno"
-
-#: src/preferences/preferences-firmware-page.vala:33
-msgid "Missing"
-msgstr "Manjkajoče"
-
-#: src/preferences/preferences-firmware-page.vala:120
-msgid "Select Firmware"
-msgstr "Izberite strojno prog. opremo"
-
-#: src/preferences/preferences-firmware-page.vala:143
-msgid "Replaced existing firmware"
-msgstr "Zamennjana vdelana programska oprema"
-
-#: src/preferences/preferences-firmware-page.vala:146
-#, c-format
-msgid "Error installing: %s"
-msgstr "Napaka pri namestitvi: %s"
-
-#: src/preferences/preferences-general-page.blp:16
-msgid "Library Folder"
-msgstr "Mapa knjižnice"
-
-#: src/preferences/preferences-general-page.blp:17
-msgid "Browse…"
-msgstr "Prebrskaj …"
-
-#: src/preferences/preferences-general-page.blp:33
-msgid "Show Empty Platforms"
-msgstr "Pokaži prazne platforme"
-
-#: src/preferences/preferences-general-page.blp:38
-msgid "Always Use Dark Style"
-msgstr "Vedno uporabi temni slog"
-
-#: src/preferences/preferences-general-page.blp:44
-#: src/properties/properties-preferences-page.blp:37
-msgid "Game"
-msgstr "Igra"
-
-#: src/preferences/preferences-general-page.blp:47
-msgid "Pause When Inactive"
-msgstr "Premor ob neaktivnosti"
-
-#: src/preferences/preferences-general-page.blp:52
-#: src/properties/properties-preferences-page.blp:40
-msgid "Load State on Startup"
-msgstr "Naloži stanje ob zagonu"
-
-#: src/preferences/preferences-general-page.blp:57
-msgid "Automatic Saving"
-msgstr "Samodejno shranjevanje"
-
-#: src/preferences/preferences-general-page.blp:58
-msgid "Take a snapshot every 5 minutes while the game is running"
-msgstr "Naredi posnetek stanja vsakih 5 minut, medtem ko igra poteka"
-
-#: src/preferences/preferences-general-page.blp:64
-msgid "Region"
-msgstr "Območje"
-
-#: src/preferences/preferences-general-page.blp:67
-msgid "Branding"
-msgstr "Blagovna znamka"
-
-#: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:41
-msgid "Select Library Folder"
-msgstr "Izberite mapo knjižnice"
-
-#: src/preferences/preferences-general-page.vala:62
-#, c-format
-msgid "Failed to select library folder: %s"
-msgstr "Mapa knjižnice ni bila izbrana: %s"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2800,6 +2832,83 @@ msgstr "←"
 msgid "→"
 msgstr "→"
 
+#: src/utils/license-utils.vala:14
+msgid "GNU General Public License, version 2 or later"
+msgstr "Splošno Javno dovoljenje GNU, različice 2 ali kasnejše"
+
+#: src/utils/license-utils.vala:20
+msgid "GNU General Public License, version 3 or later"
+msgstr "Splošno Javno dovoljenje GNU, različice 3 ali kasnejše"
+
+#: src/utils/license-utils.vala:26
+msgid "GNU Lesser General Public License, version 2.1 or later"
+msgstr "Manj Splošno Javno dovoljenje GNU, različice 2.1 ali kasnejše"
+
+#: src/utils/license-utils.vala:32
+msgid "GNU Lesser General Public License, version 3 or later"
+msgstr "Manj Splošno Javno dovoljenje GNU, različice 3 ali kasnejše"
+
+#: src/utils/license-utils.vala:38
+msgid "BSD 2-Clause License"
+msgstr "Dovoljenje BSD"
+
+#: src/utils/license-utils.vala:44
+msgid "The MIT License (MIT)"
+msgstr "Dovoljenje MIT"
+
+#: src/utils/license-utils.vala:50
+msgid "Artistic License 2.0"
+msgstr "Umetniško dovoljenje 2.0"
+
+#: src/utils/license-utils.vala:56
+msgid "GNU General Public License, version 2 only"
+msgstr "Splošno Javno dovoljenje GNU, le različice 2"
+
+#: src/utils/license-utils.vala:62
+msgid "GNU General Public License, version 3 only"
+msgstr "Splošno Javno dovoljenje GNU, le različice 3"
+
+#: src/utils/license-utils.vala:68
+msgid "GNU Lesser General Public License, version 2.1 only"
+msgstr "Manj Splošno Javno dovoljenje GNU, le različice 2.1"
+
+#: src/utils/license-utils.vala:74
+msgid "GNU Lesser General Public License, version 3 only"
+msgstr "Manj Splošno Javno dovoljenje GNU, le različice 3"
+
+#: src/utils/license-utils.vala:80
+msgid "GNU Affero General Public License, version 3 or later"
+msgstr "Splošno javno dovoljenje Affero GNU, različice 3 ali kasnejše"
+
+#: src/utils/license-utils.vala:86
+msgid "GNU Affero General Public License, version 3 only"
+msgstr "Splošno Javno dovoljenje GNU Affero, le različica 3"
+
+#: src/utils/license-utils.vala:92
+msgid "BSD 3-Clause License"
+msgstr "Dovoljenje BSD 3-Clause"
+
+#: src/utils/license-utils.vala:98
+msgid "Apache License, Version 2.0"
+msgstr "Dovoljenje Apache, različica 2.0"
+
+#: src/utils/license-utils.vala:104
+msgid "Mozilla Public License 2.0"
+msgstr "Javno dovoljenje Mozilla 2.0"
+
+#: src/utils/license-utils.vala:110
+msgid "BSD Zero-Clause License"
+msgstr "Dovoljenje BSD Zero-Clause"
+
+#: src/utils/license-utils.vala:142
+#, c-format
+msgid ""
+"This software comes with absolutely no warranty. See the <a href=\"%s\">%s</"
+"a> for details."
+msgstr ""
+"Ta program je objavljen brez vsakršnega jamstva. Več podrobnosti najdete "
+"tukaj: <a href=\"%s\">%s</a>."
+
 #: src/utils/region.vala:59
 msgid "Asia"
 msgstr "Azija"
@@ -2996,8 +3105,9 @@ msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
 #: src/application.vala:413
-msgid "Alice Mikhaylenko"
-msgstr "Alice Mikhaylenko"
+#| msgid "Alice Mikhaylenko"
+msgid "Alice Mikhaylenko https://nyaa.place/"
+msgstr "Alice Mikhaylenko https://nyaa.place/"
 
 #: src/application.vala:414
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
@@ -3013,17 +3123,17 @@ msgstr ""
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:450
+#: src/application.vala:431
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:465
+#: src/application.vala:446
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
-#: src/application.vala:471
+#: src/application.vala:452
 msgid "LCD Color Correction Shaders"
 msgstr "Senčilniki za popravo barv LCD"
 
