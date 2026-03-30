@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-24 13:46+0000\n"
-"PO-Revision-Date: 2026-03-26 09:23+0100\n"
+"POT-Creation-Date: 2026-03-30 01:53+0000\n"
+"PO-Revision-Date: 2026-03-30 18:46+0200\n"
 "Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
 "Language-Team: Serbian <Serbian>\n"
 "Language: sr\n"
@@ -211,7 +211,7 @@ msgstr "Вондерсвон колор"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/preferences-general-page.blp:13
+#: src/preferences/general/preferences-general-page.blp:13
 msgid "Library"
 msgstr "Библиотека"
 
@@ -293,101 +293,102 @@ msgstr "Неуспело чување игре: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Неуспело чување пре учитавања: %s"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:525
+#: src/preferences/cores/preferences-cores-page.vala:171
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Неуспело покретање адресе: %s"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:572
 msgid "Install firmware to run the game"
 msgstr "Инсталирајте фирмвер да бисте покренули игру"
 
-#: src/display/display-page.vala:589
+#: src/display/display-page.vala:574
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Инсталирајте %s да бисте покренули игру"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:582
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Инсталирајте следећи фирмвер да бисте покренули игру: %s"
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:588
 msgid "Missing Firmware"
 msgstr "Недостаје фирмвер"
 
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:591
 msgid "Install _Firmware"
 msgstr "Инсталирај _фирмвер"
 
-#: src/display/display-page.vala:612 src/standalone-window.vala:75
+#: src/display/display-page.vala:597 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Не могу да покренем игру"
 
-#: src/display/display-page.vala:613
+#: src/display/display-page.vala:598
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Неуспело покретање игре: %s"
 
-#: src/display/display-page.vala:686
+#: src/display/display-page.vala:671
 msgid "Unable to stop core"
 msgstr "Не могу да зауставим језгро"
 
-#: src/display/display-page.vala:717 src/display/display-page.vala:733
+#: src/display/display-page.vala:702 src/display/display-page.vala:718
 msgid "Missing Core"
 msgstr "Недостаје језгро"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:703
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Инсталирајте проширење %s да бисте покренули игру"
 
-#: src/display/display-page.vala:720
+#: src/display/display-page.vala:705
 msgid "Install _Extension"
 msgstr "Инсталирај прошир_ење"
 
-#: src/display/display-page.vala:734
+#: src/display/display-page.vala:719
 #, c-format
 msgid "No %s core found"
 msgstr "Није пронађено %s језгро"
 
-#: src/display/display-page.vala:755 src/display/secondary-window.vala:182
+#: src/display/display-page.vala:740 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "Игра се урушила"
 
-#: src/display/display-page.vala:821
+#: src/display/display-page.vala:806
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Нисам успео да учитам снимак стања: %s"
 
-#: src/display/display-page.vala:868
+#: src/display/display-page.vala:853
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Нисам успео да сачувам податке и зауставим: %s"
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:858
 msgid "Game Powered Off"
 msgstr "Игра је искључена"
 
-#: src/display/display-page.vala:874
+#: src/display/display-page.vala:859
 msgid "Press Restart to continue"
 msgstr "Притисните „Поново покрени“ за наставак"
 
-#: src/display/display-page.vala:876
+#: src/display/display-page.vala:861
 msgid "Restart"
 msgstr "Поново покрени"
 
-#: src/display/display-page.vala:927 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:912 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Паузирано"
 
-#: src/display/display-page.vala:929 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:914 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "Паузирано"
 
-#: src/display/display-page.vala:953 src/display/secondary-window.vala:162
+#: src/display/display-page.vala:938 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -395,38 +396,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:973
 #, c-format
 msgid "Playing %s"
 msgstr "Играм %s"
 
-#: src/display/display-page.vala:1168
+#: src/display/display-page.vala:1153
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1172
+#: src/display/display-page.vala:1157
 msgid "Click to view controls"
 msgstr "Кликните за преглед контрола"
 
-#: src/display/display-page.vala:1198
+#: src/display/display-page.vala:1183
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Нисам успео да отворим снимак екрана: %s"
 
-#: src/display/display-page.vala:1230
+#: src/display/display-page.vala:1215
 msgid "Saving Screenshot"
 msgstr "Чувам снимак екрана"
 
-#: src/display/display-page.vala:1244
+#: src/display/display-page.vala:1229
 msgid "Screenshot Saved"
 msgstr "Снимак екрана је сачуван"
 
-#: src/display/display-page.vala:1245
+#: src/display/display-page.vala:1230
 msgid "Click to open"
 msgstr "Кликните да отворите"
 
-#: src/display/display-page.vala:1248
+#: src/display/display-page.vala:1233
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Нисам успео да сачувам снимак екрана: %s"
@@ -524,7 +525,7 @@ msgstr "Управљања се могу погледати у менију би
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
 #: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
-#: src/preferences/preferences-backup-restore-page.vala:37
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:37
 msgid "Select"
 msgstr "Изабери"
 
@@ -1084,7 +1085,7 @@ msgid "Firmware Missing"
 msgstr "Недостаје фирмвер"
 
 #: src/library/library-page.vala:523
-#: src/preferences/preferences-backup-restore-page.vala:291
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:291
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Нисам успео да прикажем у Датотекама: %s"
@@ -1433,7 +1434,7 @@ msgstr "Захтева поновно покретање"
 
 #. Translators: the %s will be either "Super Game Boy ROM"
 #. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
-#: src/platforms/game-boy/game-boy-properties.vala:124
+#: src/platforms/game-boy/game-boy-properties.vala:127
 #, c-format
 msgid "Requires %s"
 msgstr "Захтева %s"
@@ -1677,7 +1678,7 @@ msgid "C (→) Button"
 msgstr "Ц (→) дугме"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-#: src/preferences/preferences-dialog.blp:84
+#: src/preferences/preferences-dialog.blp:85
 msgid "Performance"
 msgstr "Перформансе"
 
@@ -2167,10 +2168,260 @@ msgstr "Вондерсвон (усправно)"
 msgid "Rotate to Landscape"
 msgstr "Заокрени положено"
 
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:11
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Снимци стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:12
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+"Резервне копије снимака стања омогућавају настављање сачуваних игара у "
+"Рекорду на другом уређају"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:16
+msgid "Create Snapshot Backup"
+msgstr "Направи резервну копију снимака стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:22
+msgid "Restore Snapshot Backup"
+msgstr "Врати резервну копију снимака стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:29
+#: src/preferences/preferences-dialog.blp:77
+msgid "Firmware"
+msgstr "Фирмвер"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:30
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Учините фирмвер који сте овде инсталирали доступним Рекорду на другом уређају"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:34
+msgid "Create Firmware Backup"
+msgstr "Направи резервну копију фирмвера"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:40
+msgid "Restore Firmware Backup"
+msgstr "Врати резервну копију фирмвера"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Сачувај резервну копију"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Изабери резервну копију"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Нема снимака стања за резервну копију"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Снимци стања Рекорда"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Прављење резервне копије снимака стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:98
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:320
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Прављење резервне копије није успело: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Заменити постојеће снимке стања?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"Враћање резервне копије ће обрисати све постојеће снимке стања и не може се "
+"поништити. Желите ли ипак да наставите?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "_Задржи постојеће снимке стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "_Замени снимке стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Враћање резервне копије снимака стања"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:234
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:383
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Враћање није успело: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:248
+msgid "No firmware to back up"
+msgstr "Нема фирмвера за резервну копију"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:253
+msgid "Highscore Firmware"
+msgstr "Фирмвер Рекорда"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:263
+msgid "Creating Firmware Backup"
+msgstr "Прављење резерве фирмвера"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:297
+msgid "Backup Created"
+msgstr "Резерва је направљена"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:298
+msgid "Show in Files"
+msgstr "Прикажи у датотекама"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:337
+msgid "Extracting Firmware Backup"
+msgstr "Распакивање резерве фирмвера"
+
+#: src/preferences/cores/core-info-page.blp:15
+msgid "Version"
+msgstr "Издање"
+
+#: src/preferences/cores/core-info-page.blp:25
+msgid "Copy Version"
+msgstr "Копирај издање"
+
+#: src/preferences/cores/core-info-page.blp:36
+msgid "Website"
+msgstr "Веб сајт"
+
+#: src/preferences/cores/core-info-page.blp:45
+msgid "Platforms"
+msgstr "Платформе"
+
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Credits"
+msgstr "Заслуге"
+
+#: src/preferences/cores/core-info-page.blp:53
+msgid "Legal"
+msgstr "Права"
+
+#: src/preferences/cores/core-info-page.vala:119
+msgid "Copied to clipboard"
+msgstr "Копирано у привременој меморији"
+
+#: src/preferences/cores/preferences-cores-page.blp:7
+#: src/preferences/preferences-dialog.blp:68
+msgid "Cores"
+msgstr "Језгра"
+
+#: src/preferences/cores/preferences-cores-page.blp:21
+msgid "Extensions"
+msgstr "Проширења"
+
+#: src/preferences/cores/preferences-cores-page.blp:25
+#: src/preferences/firmware/firmware-row.vala:29
+msgid "Installed"
+msgstr "Инсталирано"
+
+#: src/preferences/cores/preferences-cores-page.vala:98
+#: src/preferences/firmware/firmware-row.vala:33
+msgid "Missing"
+msgstr "Недостаје"
+
+#: src/preferences/cores/preferences-cores-page.vala:149
+#: src/preferences/general/preferences-general-page.vala:87
 #: src/preferences/input/input-device-row.vala:57
-#: src/preferences/preferences-general-page.vala:87
 msgid "Auto"
 msgstr "Самостално"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:13
+msgid "Drop Firmware to Install"
+msgstr "Превуците фирмвер за инсталирање"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:26
+msgid "_Install Firmware"
+msgstr "_Инсталирај фирмвер"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:75
+msgid "Select Firmware"
+msgstr "Изаберите фирмвер"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:98
+msgid "Replaced existing firmware"
+msgstr "Постојећи фирмвер је замењен"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:101
+#, c-format
+msgid "Error installing: %s"
+msgstr "Грешка при инсталацији: %s"
+
+#: src/preferences/general/preferences-general-page.blp:16
+msgid "Library Folder"
+msgstr "Фасцикла библиотеке"
+
+#: src/preferences/general/preferences-general-page.blp:17
+msgid "Browse…"
+msgstr "Разгледај…"
+
+#: src/preferences/general/preferences-general-page.blp:33
+msgid "Show Empty Platforms"
+msgstr "Прикажи празне платформе"
+
+#: src/preferences/general/preferences-general-page.blp:38
+msgid "Always Use Dark Style"
+msgstr "Увек користи тамни стил"
+
+#: src/preferences/general/preferences-general-page.blp:44
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "Игра"
+
+#: src/preferences/general/preferences-general-page.blp:47
+msgid "Pause When Inactive"
+msgstr "Паузирај када је неактивно"
+
+#: src/preferences/general/preferences-general-page.blp:52
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr "Учитај стање при покретању"
+
+#: src/preferences/general/preferences-general-page.blp:57
+msgid "Automatic Saving"
+msgstr "Самостално чување"
+
+#: src/preferences/general/preferences-general-page.blp:58
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Направи снимак стања на сваких 5 минута док је игра покренута"
+
+#: src/preferences/general/preferences-general-page.blp:64
+msgid "Region"
+msgstr "Регион"
+
+#: src/preferences/general/preferences-general-page.blp:67
+msgid "Branding"
+msgstr "Брендирање"
+
+#: src/preferences/general/preferences-general-page.vala:50
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Изаберите фасциклу библиотеке"
+
+#: src/preferences/general/preferences-general-page.vala:62
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Нисам успео да изаберем фасциклу библиотеке: %s"
+
+#: src/preferences/input/gamepad-row.vala:34
+msgid "Connected"
+msgstr "Повезано"
 
 #: src/preferences/input/preferences-input-page.blp:7
 #: src/preferences/preferences-dialog.blp:60
@@ -2198,10 +2449,6 @@ msgstr "Гејмпед на екрану"
 #: src/preferences/input/preferences-input-page.blp:52
 msgid "Haptic Feedback"
 msgstr "Haptic Feedback"
-
-#: src/preferences/input/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "Повезано"
 
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
@@ -2324,219 +2571,13 @@ msgstr "Поставке филтера"
 msgid "%s Settings"
 msgstr "%s поставке"
 
-#: src/preferences/preferences-backup-restore-page.blp:11
-#: src/snapshot/snapshot-list.blp:20
-msgid "Snapshots"
-msgstr "Снимци стања"
-
-#: src/preferences/preferences-backup-restore-page.blp:12
-msgid ""
-"Snapshot backups allow saved games to be resumed in Highscore on another "
-"device"
-msgstr ""
-"Резервне копије снимака стања омогућавају настављање сачуваних игара у "
-"Рекорду на другом уређају"
-
-#: src/preferences/preferences-backup-restore-page.blp:16
-msgid "Create Snapshot Backup"
-msgstr "Направи резервну копију снимака стања"
-
-#: src/preferences/preferences-backup-restore-page.blp:22
-msgid "Restore Snapshot Backup"
-msgstr "Врати резервну копију снимака стања"
-
-#: src/preferences/preferences-backup-restore-page.blp:29
-#: src/preferences/preferences-dialog.blp:68
-msgid "Firmware"
-msgstr "Фирмвер"
-
-#: src/preferences/preferences-backup-restore-page.blp:30
-msgid ""
-"Make the firmware you've installed here available to Highscore on another "
-"device"
-msgstr ""
-"Учините фирмвер који сте овде инсталирали доступним Рекорду на другом уређају"
-
-#: src/preferences/preferences-backup-restore-page.blp:34
-msgid "Create Firmware Backup"
-msgstr "Направи резервну копију фирмвера"
-
-#: src/preferences/preferences-backup-restore-page.blp:40
-msgid "Restore Firmware Backup"
-msgstr "Врати резервну копију фирмвера"
-
-#: src/preferences/preferences-backup-restore-page.vala:14
-msgid "Save Backup"
-msgstr "Сачувај резервну копију"
-
-#: src/preferences/preferences-backup-restore-page.vala:36
-msgid "Select Backup"
-msgstr "Изабери резервну копију"
-
-#: src/preferences/preferences-backup-restore-page.vala:56
-msgid "No snapshots to back up"
-msgstr "Нема снимака стања за резервну копију"
-
-#: src/preferences/preferences-backup-restore-page.vala:61
-msgid "Highscore Snapshots"
-msgstr "Снимци стања Рекорда"
-
-#: src/preferences/preferences-backup-restore-page.vala:74
-msgid "Creating Snapshot Backup"
-msgstr "Прављење резервне копије снимака стања"
-
-#: src/preferences/preferences-backup-restore-page.vala:98
-#: src/preferences/preferences-backup-restore-page.vala:320
-#, c-format
-msgid "Backup failed: %s"
-msgstr "Прављење резервне копије није успело: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:137
-msgid "Replace Existing Snapshots?"
-msgstr "Заменити постојеће снимке стања?"
-
-#: src/preferences/preferences-backup-restore-page.vala:138
-msgid ""
-"Restoring a backup will delete all existing snapshots and cannot be undone. "
-"Continue anyway?"
-msgstr ""
-"Враћање резервне копије ће обрисати све постојеће снимке стања и не може се "
-"поништити. Желите ли ипак да наставите?"
-
-#: src/preferences/preferences-backup-restore-page.vala:141
-msgid "_Keep Existing Snapshots"
-msgstr "_Задржи постојеће снимке стања"
-
-#: src/preferences/preferences-backup-restore-page.vala:142
-msgid "_Replace Snapshots"
-msgstr "_Замени снимке стања"
-
-#: src/preferences/preferences-backup-restore-page.vala:221
-msgid "Restoring Snapshot Backup"
-msgstr "Враћање резервне копије снимака стања"
-
-#: src/preferences/preferences-backup-restore-page.vala:234
-#: src/preferences/preferences-backup-restore-page.vala:383
-#, c-format
-msgid "Restore failed: %s"
-msgstr "Враћање није успело: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:248
-msgid "No firmware to back up"
-msgstr "Нема фирмвера за резервну копију"
-
-#: src/preferences/preferences-backup-restore-page.vala:253
-msgid "Highscore Firmware"
-msgstr "Фирмвер Рекорда"
-
-#: src/preferences/preferences-backup-restore-page.vala:263
-msgid "Creating Firmware Backup"
-msgstr "Прављење резерве фирмвера"
-
-#: src/preferences/preferences-backup-restore-page.vala:297
-msgid "Backup Created"
-msgstr "Резерва је направљена"
-
-#: src/preferences/preferences-backup-restore-page.vala:298
-msgid "Show in Files"
-msgstr "Прикажи у датотекама"
-
-#: src/preferences/preferences-backup-restore-page.vala:337
-msgid "Extracting Firmware Backup"
-msgstr "Распакивање резерве фирмвера"
-
 #: src/preferences/preferences-dialog.blp:44
 msgid "General"
 msgstr "Опште"
 
-#: src/preferences/preferences-dialog.blp:76
+#: src/preferences/preferences-dialog.blp:94
 msgid "Backup & Restore"
 msgstr "Резерва и враћање"
-
-#: src/preferences/preferences-firmware-page.blp:13
-msgid "Drop Firmware to Install"
-msgstr "Превуците фирмвер за инсталирање"
-
-#: src/preferences/preferences-firmware-page.blp:26
-msgid "_Install Firmware"
-msgstr "_Инсталирај фирмвер"
-
-#: src/preferences/preferences-firmware-page.vala:29
-msgid "Installed"
-msgstr "Инсталирано"
-
-#: src/preferences/preferences-firmware-page.vala:33
-msgid "Missing"
-msgstr "Недостаје"
-
-#: src/preferences/preferences-firmware-page.vala:120
-msgid "Select Firmware"
-msgstr "Изаберите фирмвер"
-
-#: src/preferences/preferences-firmware-page.vala:143
-msgid "Replaced existing firmware"
-msgstr "Постојећи фирмвер је замењен"
-
-#: src/preferences/preferences-firmware-page.vala:146
-#, c-format
-msgid "Error installing: %s"
-msgstr "Грешка при инсталацији: %s"
-
-#: src/preferences/preferences-general-page.blp:16
-msgid "Library Folder"
-msgstr "Фасцикла библиотеке"
-
-#: src/preferences/preferences-general-page.blp:17
-msgid "Browse…"
-msgstr "Разгледај…"
-
-#: src/preferences/preferences-general-page.blp:33
-msgid "Show Empty Platforms"
-msgstr "Прикажи празне платформе"
-
-#: src/preferences/preferences-general-page.blp:38
-msgid "Always Use Dark Style"
-msgstr "Увек користи тамни стил"
-
-#: src/preferences/preferences-general-page.blp:44
-#: src/properties/properties-preferences-page.blp:37
-msgid "Game"
-msgstr "Игра"
-
-#: src/preferences/preferences-general-page.blp:47
-msgid "Pause When Inactive"
-msgstr "Паузирај када је неактивно"
-
-#: src/preferences/preferences-general-page.blp:52
-#: src/properties/properties-preferences-page.blp:40
-msgid "Load State on Startup"
-msgstr "Учитај стање при покретању"
-
-#: src/preferences/preferences-general-page.blp:57
-msgid "Automatic Saving"
-msgstr "Самостално чување"
-
-#: src/preferences/preferences-general-page.blp:58
-msgid "Take a snapshot every 5 minutes while the game is running"
-msgstr "Направи снимак стања на сваких 5 минута док је игра покренута"
-
-#: src/preferences/preferences-general-page.blp:64
-msgid "Region"
-msgstr "Регион"
-
-#: src/preferences/preferences-general-page.blp:67
-msgid "Branding"
-msgstr "Брендирање"
-
-#: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:41
-msgid "Select Library Folder"
-msgstr "Изаберите фасциклу библиотеке"
-
-#: src/preferences/preferences-general-page.vala:62
-#, c-format
-msgid "Failed to select library folder: %s"
-msgstr "Нисам успео да изаберем фасциклу библиотеке: %s"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
@@ -2782,6 +2823,83 @@ msgstr "←"
 msgid "→"
 msgstr "→"
 
+#: src/utils/license-utils.vala:14
+msgid "GNU General Public License, version 2 or later"
+msgstr "Гнуова Општа јавна лиценца, издање 2 или новије"
+
+#: src/utils/license-utils.vala:20
+msgid "GNU General Public License, version 3 or later"
+msgstr "Гнуова Општа јавна лиценца, издање 3 или новије"
+
+#: src/utils/license-utils.vala:26
+msgid "GNU Lesser General Public License, version 2.1 or later"
+msgstr "Гнуова Мања општа јавна лиценца, издање 2.1 или новије"
+
+#: src/utils/license-utils.vala:32
+msgid "GNU Lesser General Public License, version 3 or later"
+msgstr "Гнуова Мања општа јавна лиценца, издање 3 или новије"
+
+#: src/utils/license-utils.vala:38
+msgid "BSD 2-Clause License"
+msgstr "БСД дозвола 2-услова"
+
+#: src/utils/license-utils.vala:44
+msgid "The MIT License (MIT)"
+msgstr "МИТ-ова дозвола (MIT)"
+
+#: src/utils/license-utils.vala:50
+msgid "Artistic License 2.0"
+msgstr "Уметничка дозвола 2.0"
+
+#: src/utils/license-utils.vala:56
+msgid "GNU General Public License, version 2 only"
+msgstr "Гнуова Општа јавна лиценца, само издање 2"
+
+#: src/utils/license-utils.vala:62
+msgid "GNU General Public License, version 3 only"
+msgstr "Гнуова Општа јавна лиценца, само издање 3"
+
+#: src/utils/license-utils.vala:68
+msgid "GNU Lesser General Public License, version 2.1 only"
+msgstr "Гнуова Мања општа јавна лиценца, само издање 2.1"
+
+#: src/utils/license-utils.vala:74
+msgid "GNU Lesser General Public License, version 3 only"
+msgstr "Гнуова Мања општа јавна лиценца, само издање 3"
+
+#: src/utils/license-utils.vala:80
+msgid "GNU Affero General Public License, version 3 or later"
+msgstr "Гнуова Аферо Општа јавна лиценца, издање 3 или новије"
+
+#: src/utils/license-utils.vala:86
+msgid "GNU Affero General Public License, version 3 only"
+msgstr "Гнуова Аферо општа јавна лиценца, само издање 3"
+
+#: src/utils/license-utils.vala:92
+msgid "BSD 3-Clause License"
+msgstr "БСД дозвола 3-услова"
+
+#: src/utils/license-utils.vala:98
+msgid "Apache License, Version 2.0"
+msgstr "Апачева лиценца, издање 2.0"
+
+#: src/utils/license-utils.vala:104
+msgid "Mozilla Public License 2.0"
+msgstr "Мозилина јавна лиценца 2.0"
+
+#: src/utils/license-utils.vala:110
+msgid "BSD Zero-Clause License"
+msgstr "БСД зиро-клауз лиценца"
+
+#: src/utils/license-utils.vala:142
+#, c-format
+msgid ""
+"This software comes with absolutely no warranty. See the <a href=\"%s\">%s</"
+"a> for details."
+msgstr ""
+"Овај програм се испоручује без икакве гаранције. За више података, посетите "
+"<a href=\"%s\">%s</a>."
+
 #: src/utils/region.vala:59
 msgid "Asia"
 msgstr "Азија"
@@ -2978,8 +3096,8 @@ msgid "_Add Files"
 msgstr "_Додај датотеке"
 
 #: src/application.vala:413
-msgid "Alice Mikhaylenko"
-msgstr "Алис Михајленко"
+msgid "Alice Mikhaylenko https://nyaa.place/"
+msgstr "Алис Михајленко https://nyaa.place/"
 
 #: src/application.vala:414
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
@@ -2995,17 +3113,17 @@ msgstr ""
 msgid "_Chat"
 msgstr "_Ћаскање"
 
-#: src/application.vala:450
+#: src/application.vala:431
 #, c-format
 msgid "%s Shader"
 msgstr "Нијансер „%s“"
 
-#: src/application.vala:465
+#: src/application.vala:446
 #, c-format
 msgid "By %s"
 msgstr "Аутор: %s"
 
-#: src/application.vala:471
+#: src/application.vala:452
 msgid "LCD Color Correction Shaders"
 msgstr "Нијансери за исправку боје ЛЦД-а"
 
