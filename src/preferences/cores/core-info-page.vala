@@ -11,6 +11,10 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Label legal_label;
     [GtkChild]
+    private unowned Adw.ActionRow view_license_row;
+    [GtkChild]
+    private unowned Adw.PreferencesRow license_row;
+    [GtkChild]
     private unowned Adw.PreferencesGroup platforms_group;
 
     public Hs.CoreDescriptor core { get; construct; }
@@ -46,35 +50,43 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
             authors_group.add (row);
         }
 
-        var legal_builder = new StringBuilder ();
-
-        if (core.copyright != null) {
-            foreach (var copyright in core.copyright)
-                legal_builder.append_printf ("%s\n", copyright.strip ());
-
-            legal_builder.append_c ('\n');
-        }
-
         if (core.license_text != null) {
-            var text = Markup.escape_text (core.license_text);
+            view_license_row.visible = true;
+        } else {
+            var legal_builder = new StringBuilder ();
 
-            legal_builder.append (text);
-        } else if (core.license != null) {
-            var license = LicenseUtils.spdx_to_license (core.license);
-            var blurb = LicenseUtils.get_blurb (license);
+            if (core.copyright != null) {
+                foreach (var copyright in core.copyright)
+                    legal_builder.append_printf ("%s\n", copyright.strip ());
 
-            if (blurb != null)
-                legal_builder.append (blurb);
+                legal_builder.append_c ('\n');
+            }
+
+            if (core.license != null) {
+                var license = LicenseUtils.spdx_to_license (core.license);
+                var blurb = LicenseUtils.get_blurb (license);
+
+                if (blurb != null)
+                    legal_builder.append (blurb);
+            }
+
+            legal_label.label = legal_builder.free_and_steal ().strip ();
+            license_row.visible = true;
         }
-
-        legal_label.label = legal_builder.free_and_steal ().strip ();
     }
 
     static construct {
-        install_action ("version.copy", null, widget => {
+        install_action ("core.copy-version", null, widget => {
             var self = widget as CoreInfoPage;
 
             self.copy_version ();
+        });
+
+        install_action ("core.view-license", null, widget => {
+            var self = widget as CoreInfoPage;
+
+            var dialog = new CoreLicenseDialog (self.core);
+            dialog.present (self);
         });
     }
 

@@ -24,7 +24,7 @@ template $HighscoreCoreInfoPage: Adw.NavigationPage {
             icon-name: "edit-copy-symbolic";
             tooltip-text: _("Copy Version");
             valign: center;
-            action-name: "version.copy";
+            action-name: "core.copy-version";
 
             styles [
               "flat",
@@ -52,7 +52,20 @@ template $HighscoreCoreInfoPage: Adw.NavigationPage {
       Adw.PreferencesGroup legal_group {
         title: _("Legal");
 
-        Adw.PreferencesRow {
+        Adw.ActionRow view_license_row {
+          visible: false;
+          title: _("License Information");
+          action-name: "core.view-license";
+          activatable: true;
+
+          [suffix]
+          Image {
+            icon-name: "go-next-symbolic";
+          }
+        }
+
+        Adw.PreferencesRow license_row {
+          visible: false;
           activatable: false;
 
           child: Label legal_label {

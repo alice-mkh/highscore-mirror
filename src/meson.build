@@ -328,6 +328,7 @@ highscore_sources = [
   'preferences/backup-restore/preferences-backup-restore-page.vala',
 
   'preferences/cores/core-info-page.vala',
+  'preferences/cores/core-license-dialog.vala',
   'preferences/cores/preferences-cores-page.vala',
 
   'preferences/firmware/firmware-row.vala',
@@ -517,6 +518,7 @@ highscore_blueprints = [
   'preferences/backup-restore/preferences-backup-restore-page.blp',
 
   'preferences/cores/core-info-page.blp',
+  'preferences/cores/core-license-dialog.blp',
   'preferences/cores/preferences-cores-page.blp',
 
   'preferences/firmware/preferences-firmware-page.blp',

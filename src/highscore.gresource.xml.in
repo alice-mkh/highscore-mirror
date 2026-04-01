@@ -242,6 +242,7 @@
     <file preprocess="xml-stripblanks">preferences/backup-restore/preferences-backup-restore-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/cores/core-info-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/cores/core-license-dialog.ui</file>
     <file preprocess="xml-stripblanks">preferences/cores/preferences-cores-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/firmware/preferences-firmware-page.ui</file>

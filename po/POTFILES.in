@@ -143,6 +143,7 @@ src/preferences/backup-restore/preferences-backup-restore-page.blp
 src/preferences/backup-restore/preferences-backup-restore-page.vala
 src/preferences/cores/core-info-page.blp
 src/preferences/cores/core-info-page.vala
+src/preferences/cores/core-license-dialog.vala
 src/preferences/cores/preferences-cores-page.blp
 src/preferences/cores/preferences-cores-page.vala
 src/preferences/firmware/firmware-row.vala

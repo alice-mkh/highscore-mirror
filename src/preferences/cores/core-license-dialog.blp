@@ -1,0 +1,34 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreCoreLicenseDialog: Adw.Dialog {
+  content-width: 800;
+  content-height: 600;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: ScrolledWindow {
+      propagate-natural-width: true;
+      propagate-natural-height: true;
+
+      child: TextView text_view {
+        left-margin: 12;
+        right-margin: 12;
+        top-margin: 12;
+        bottom-margin: 12;
+        editable: false;
+
+        buffer: TextBuffer text_buffer {
+          enable-undo: false;
+        };
+
+        styles [
+          "monospace",
+          "inline",
+        ]
+      };
+    };
+  };
+}
