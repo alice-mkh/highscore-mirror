@@ -143,28 +143,4 @@ namespace Highscore.LicenseUtils {
             info.url, info.name
         );
     }
-
-    // Merge paragraphs into line
-    public string format_license (string license) {
-        var lines = license.split ("\n");
-        var result = new StringBuilder ();
-
-        for (int i = 0; i < lines.length; i++) {
-            result.append (lines[i].strip ());
-
-            if (lines[i].has_suffix ("  ")) {
-                result.append_c ('\n');
-                continue;
-            }
-
-            if (lines[i] == "") {
-                result.append ("\n\n");
-                continue;
-            }
-
-            result.append_c (' ');
-        }
-
-        return result.free_and_steal ().strip ();
-    }
 }

@@ -48,22 +48,23 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
 
         var legal_builder = new StringBuilder ();
 
-        foreach (var copyright in core.copyright)
-            legal_builder.append_printf ("%s\n", copyright.strip ());
-
-        if (core.license_text != null) {
-            var text = LicenseUtils.format_license (core.license_text);
+        if (core.copyright != null) {
+            foreach (var copyright in core.copyright)
+                legal_builder.append_printf ("%s\n", copyright.strip ());
 
             legal_builder.append_c ('\n');
+        }
+
+        if (core.license_text != null) {
+            var text = Markup.escape_text (core.license_text);
+
             legal_builder.append (text);
         } else if (core.license != null) {
             var license = LicenseUtils.spdx_to_license (core.license);
             var blurb = LicenseUtils.get_blurb (license);
 
-            if (blurb != null) {
-                legal_builder.append_c ('\n');
+            if (blurb != null)
                 legal_builder.append (blurb);
-            }
         }
 
         legal_label.label = legal_builder.free_and_steal ().strip ();
