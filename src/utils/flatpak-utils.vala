@@ -8,7 +8,7 @@ namespace Highscore.FlatpakUtils {
     }
 
     public async void show_extension (Gtk.Window window, string extension) throws Error {
-        var uri = "appstream:%s".printf (Config.APPLICATION_ID);
+        var uri = "appstream://%s".printf (Config.APPLICATION_ID);
         var launcher = new Gtk.UriLauncher (uri);
 
         try {
