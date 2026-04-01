@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-30 01:53+0000\n"
-"PO-Revision-Date: 2026-03-30 22:06+0300\n"
+"POT-Creation-Date: 2026-04-01 00:30+0000\n"
+"PO-Revision-Date: 2026-04-01 15:52+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -1156,8 +1156,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:932
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -2321,9 +2320,19 @@ msgstr "Подяки"
 msgid "Legal"
 msgstr "Правові відомості"
 
-#: src/preferences/cores/core-info-page.vala:119
+#: src/preferences/cores/core-info-page.blp:57
+msgid "License Information"
+msgstr "Дані щодо ліцензування"
+
+#: src/preferences/cores/core-info-page.vala:132
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
+
+#: src/preferences/cores/core-license-dialog.vala:15
+#, c-format
+#| msgid "BSD 2-Clause License"
+msgid "%s License"
+msgstr "Ліцензування %s"
 
 #: src/preferences/cores/preferences-cores-page.blp:7
 #: src/preferences/preferences-dialog.blp:68
@@ -2331,7 +2340,6 @@ msgid "Cores"
 msgstr "Ядра"
 
 #: src/preferences/cores/preferences-cores-page.blp:21
-#| msgid "Install _Extension"
 msgid "Extensions"
 msgstr "Розширення"
 
@@ -3107,7 +3115,6 @@ msgid "_Add Files"
 msgstr "_Додати файли"
 
 #: src/application.vala:413
-#| msgid "Alice Mikhaylenko"
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Еліс Михайленко https://nyaa.place/"
 
