@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-30 01:53+0000\n"
-"PO-Revision-Date: 2026-03-30 12:17+0200\n"
+"POT-Creation-Date: 2026-04-01 00:30+0000\n"
+"PO-Revision-Date: 2026-04-01 18:31+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2317,9 +2317,18 @@ msgstr "Zasluge"
 msgid "Legal"
 msgstr "Pravna opomba"
 
-#: src/preferences/cores/core-info-page.vala:119
+#: src/preferences/cores/core-info-page.blp:57
+msgid "License Information"
+msgstr "Podrobnosti dovoljenja"
+
+#: src/preferences/cores/core-info-page.vala:132
 msgid "Copied to clipboard"
 msgstr "Kopirano v odložišče"
+
+#: src/preferences/cores/core-license-dialog.vala:15
+#, c-format
+msgid "%s License"
+msgstr "Dovoljenje %s"
 
 #: src/preferences/cores/preferences-cores-page.blp:7
 #: src/preferences/preferences-dialog.blp:68
@@ -3105,7 +3114,6 @@ msgid "_Add Files"
 msgstr "_Dodaj datoteke"
 
 #: src/application.vala:413
-#| msgid "Alice Mikhaylenko"
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Alice Mikhaylenko https://nyaa.place/"
 
