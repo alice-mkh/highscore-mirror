@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore gnome-40\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-30 14:08+0000\n"
-"PO-Revision-Date: 2026-03-31 07:03+0500\n"
+"POT-Creation-Date: 2026-04-01 00:30+0000\n"
+"PO-Revision-Date: 2026-04-02 21:27+0500\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <Kazakh>\n"
 "Language: kk\n"
@@ -2298,9 +2298,18 @@ msgstr "Авторлар"
 msgid "Legal"
 msgstr "Заңды ақпарат"
 
-#: src/preferences/cores/core-info-page.vala:119
+#: src/preferences/cores/core-info-page.blp:57
+msgid "License Information"
+msgstr "Лицензия туралы ақпарат"
+
+#: src/preferences/cores/core-info-page.vala:132
 msgid "Copied to clipboard"
 msgstr "Алмасу буферіне көшірілді"
+
+#: src/preferences/cores/core-license-dialog.vala:15
+#, c-format
+msgid "%s License"
+msgstr "%s лицензиясы"
 
 #: src/preferences/cores/preferences-cores-page.blp:7
 #: src/preferences/preferences-dialog.blp:68
