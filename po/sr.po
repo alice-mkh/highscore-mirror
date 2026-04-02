@@ -2,14 +2,15 @@
 # Copyright (C) 2026 highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the highscore package.
 # Марко Костић <marko.m.kostic@gmail.com>,  2026.
+# Aceydot <aceydot@proton.me>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-30 01:53+0000\n"
-"PO-Revision-Date: 2026-03-30 18:46+0200\n"
-"Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
+"POT-Creation-Date: 2026-04-01 00:30+0000\n"
+"PO-Revision-Date: 2026-04-02 15:53+0200\n"
+"Last-Translator: Aceydot <aceydot@proton.me>\n"
 "Language-Team: Serbian <Serbian>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1? 3 : n%10==1 && n%100!=11 ? 0 : "
 "n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.8\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
@@ -2313,9 +2314,18 @@ msgstr "Заслуге"
 msgid "Legal"
 msgstr "Права"
 
-#: src/preferences/cores/core-info-page.vala:119
+#: src/preferences/cores/core-info-page.blp:57
+msgid "License Information"
+msgstr "Информације о лиценци"
+
+#: src/preferences/cores/core-info-page.vala:132
 msgid "Copied to clipboard"
 msgstr "Копирано у привременој меморији"
+
+#: src/preferences/cores/core-license-dialog.vala:15
+#, c-format
+msgid "%s License"
+msgstr "%s лиценца"
 
 #: src/preferences/cores/preferences-cores-page.blp:7
 #: src/preferences/preferences-dialog.blp:68
@@ -3107,6 +3117,8 @@ msgstr "Викторија Лакроа https://www.vtrlx.ca/about/"
 msgid "translator-credits"
 msgstr ""
 "Марко Костић <marko.m.kostic@gmail.com>\n"
+"Aceydot <aceydot@proton.me>\n"
+"\n"
 "Превод на српски језик https://гном.срб"
 
 #: src/application.vala:426
