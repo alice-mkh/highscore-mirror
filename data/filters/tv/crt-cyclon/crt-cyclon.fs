@@ -111,7 +111,6 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
   vec2 bpos = pos;
   vec2 ps = u_originalSize.zw;
-  vec2 dx = vec2(ps.x,0.0);
 
   // Quilez
   vec2 ogl2 = pos*u_originalSize.xy;
