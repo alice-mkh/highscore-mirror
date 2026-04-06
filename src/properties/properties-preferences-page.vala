@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-preferences-page.ui")]
-public class Highscore.PropertiesPreferencesPage : PropertiesPage {
+public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Label description;
     [GtkChild]
@@ -33,6 +33,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
     [GtkChild]
     private unowned PlaceholderModel handheld_video_filter_model;
 
+    public Game game { get; construct; }
     public string console_video_filter { get; set; }
     public string handheld_video_filter { get; set; }
 

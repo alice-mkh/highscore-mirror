@@ -355,7 +355,6 @@ highscore_sources = [
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',
   'properties/properties-main-page.vala',
-  'properties/properties-page.vala',
   'properties/properties-preferences-page.vala',
 
   'runner/layouts/focus-layout.vala',

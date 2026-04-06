@@ -1,12 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-main-page.ui")]
-public class Highscore.PropertiesMainPage : PropertiesPage {
+public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Box main_box;
     [GtkChild]
     private unowned Gtk.Label platform_label;
 
+    public Game game { get; construct; }
     public bool interframe_blending { get; set; }
 
     private Settings settings;
