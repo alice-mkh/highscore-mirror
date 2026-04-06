@@ -14,11 +14,12 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     construct {
         var item = sidebar.get_item (0) as PreferencesSidebarItem;
 
-        nav_view.push (item.page);
+        nav_view.push (item.create_page ());
     }
 
     public void show_page (string name) {
         var items = sidebar.items;
+
         for (uint i = 0; i < items.get_n_items (); i++) {
             var item = items.get_item (i) as PreferencesSidebarItem;
 
@@ -44,6 +45,6 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
         var item = sidebar.selected_item as PreferencesSidebarItem;
 
-        nav_view.replace ({ item.page });
+        nav_view.replace ({ item.create_page () });
     }
 }

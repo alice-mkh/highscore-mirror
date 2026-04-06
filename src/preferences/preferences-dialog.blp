@@ -34,21 +34,21 @@ template $HighscorePreferencesDialog: Adw.Dialog {
                 id: "general";
                 title: _("General");
                 icon-name: "preferences-general-symbolic";
-                page: $HighscorePreferencesGeneralPage {};
+                page-type: typeof<$HighscorePreferencesGeneralPage>;
               }
 
               $HighscorePreferencesSidebarItem {
                 id: "video";
                 title: _("Video");
                 icon-name: "preferences-video-symbolic";
-                page: $HighscorePreferencesVideoPage {};
+                page-type: typeof<$HighscorePreferencesVideoPage>;
               }
 
               $HighscorePreferencesSidebarItem {
                 id: "input";
                 title: _("Input");
                 icon-name: "preferences-input-symbolic";
-                page: $HighscorePreferencesInputPage {};
+                page-type: typeof<$HighscorePreferencesInputPage>;
               }
             }
 
@@ -57,14 +57,14 @@ template $HighscorePreferencesDialog: Adw.Dialog {
                 id: "cores";
                 title: _("Cores");
                 icon-name: "preferences-cores-symbolic";
-                page: $HighscorePreferencesCoresPage {};
+                page-type: typeof<$HighscorePreferencesCoresPage>;
               }
 
               $HighscorePreferencesSidebarItem {
                 id: "firmware";
                 title: _("Firmware");
                 icon-name: "preferences-firmware-symbolic";
-                page: $HighscorePreferencesFirmwarePage {};
+                page-type: typeof<$HighscorePreferencesFirmwarePage>;
               }
             }
 
@@ -73,14 +73,14 @@ template $HighscorePreferencesDialog: Adw.Dialog {
                 id: "performance";
                 title: _("Performance");
                 icon-name: "preferences-performance-symbolic";
-                page: $HighscorePreferencesPerformancePage {};
+                page-type: typeof<$HighscorePreferencesPerformancePage>;
               }
 
               $HighscorePreferencesSidebarItem {
                 id: "backup-restore";
                 title: _("Backup & Restore");
                 icon-name: "preferences-backup-restore-symbolic";
-                page: $HighscorePreferencesBackupRestorePage {};
+                page-type: typeof<$HighscorePreferencesBackupRestorePage>;
               }
             }
           };
