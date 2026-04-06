@@ -26,83 +26,69 @@ template $HighscorePreferencesDialog: Adw.Dialog {
           [top]
           Adw.HeaderBar {}
 
-          content: Adw.ViewSwitcherSidebar sidebar {
-            stack: stack;
+          content: Adw.Sidebar sidebar {
             activated => $sidebar_activated_cb();
+
+            Adw.SidebarSection {
+              $HighscorePreferencesSidebarItem {
+                id: "general";
+                title: _("General");
+                icon-name: "preferences-general-symbolic";
+                page: $HighscorePreferencesGeneralPage {};
+              }
+
+              $HighscorePreferencesSidebarItem {
+                id: "video";
+                title: _("Video");
+                icon-name: "preferences-video-symbolic";
+                page: $HighscorePreferencesVideoPage {};
+              }
+
+              $HighscorePreferencesSidebarItem {
+                id: "input";
+                title: _("Input");
+                icon-name: "preferences-input-symbolic";
+                page: $HighscorePreferencesInputPage {};
+              }
+            }
+
+            Adw.SidebarSection {
+              $HighscorePreferencesSidebarItem {
+                id: "cores";
+                title: _("Cores");
+                icon-name: "preferences-cores-symbolic";
+                page: $HighscorePreferencesCoresPage {};
+              }
+
+              $HighscorePreferencesSidebarItem {
+                id: "firmware";
+                title: _("Firmware");
+                icon-name: "preferences-firmware-symbolic";
+                page: $HighscorePreferencesFirmwarePage {};
+              }
+            }
+
+            Adw.SidebarSection {
+              $HighscorePreferencesSidebarItem {
+                id: "performance";
+                title: _("Performance");
+                icon-name: "preferences-performance-symbolic";
+                page: $HighscorePreferencesPerformancePage {};
+              }
+
+              $HighscorePreferencesSidebarItem {
+                id: "backup-restore";
+                title: _("Backup & Restore");
+                icon-name: "preferences-backup-restore-symbolic";
+                page: $HighscorePreferencesBackupRestorePage {};
+              }
+            }
           };
         };
       };
 
       content: Adw.NavigationPage {
-        title: bind stack.pages as <Adw.ViewStackPages>.selected-page.title;
-
         child: Adw.NavigationView nav_view {
-          Adw.NavigationPage root {
-            title: bind stack.pages as <Adw.ViewStackPages>.selected-page.title;
-            tag: "root";
-
-            child: Adw.ViewStack stack {
-              notify::visible-child => $stack_page_changed_cb();
-
-              Adw.ViewStackPage {
-                name: "general";
-                title: _("General");
-                icon-name: "preferences-general-symbolic";
-
-                child: $HighscorePreferencesGeneralPage {};
-              }
-
-              Adw.ViewStackPage {
-                name: "video";
-                title: _("Video");
-                icon-name: "preferences-video-symbolic";
-
-                child: $HighscorePreferencesVideoPage {};
-              }
-
-              Adw.ViewStackPage {
-                name: "input";
-                title: _("Input");
-                icon-name: "preferences-input-symbolic";
-
-                child: $HighscorePreferencesInputPage {};
-              }
-
-              Adw.ViewStackPage {
-                name: "cores";
-                title: _("Cores");
-                icon-name: "preferences-cores-symbolic";
-                starts-section: true;
-
-                child: $HighscorePreferencesCoresPage {};
-              }
-
-              Adw.ViewStackPage {
-                name: "firmware";
-                title: _("Firmware");
-                icon-name: "preferences-firmware-symbolic";
-
-                child: $HighscorePreferencesFirmwarePage {};
-              }
-
-              Adw.ViewStackPage {
-                name: "performance";
-                title: _("Performance");
-                icon-name: "preferences-performance-symbolic";
-                starts-section: true;
-
-                child: $HighscorePreferencesPerformancePage {};
-              }
-
-              Adw.ViewStackPage {
-                name: "backup-restore";
-                title: _("Backup & Restore");
-                icon-name: "preferences-backup-restore-symbolic";
-
-                child: $HighscorePreferencesBackupRestorePage {};
-              }
-            };
-          }
         };
       };
     };

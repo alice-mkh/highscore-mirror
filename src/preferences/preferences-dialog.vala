@@ -5,14 +5,29 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]
+    private unowned Adw.Sidebar sidebar;
+    [GtkChild]
     private unowned Adw.NavigationSplitView split_view;
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
-    [GtkChild]
-    private unowned Adw.ViewStack stack;
+
+    construct {
+        var item = sidebar.get_item (0) as PreferencesSidebarItem;
+
+        nav_view.push (item.page);
+    }
 
     public void show_page (string name) {
-        stack.visible_child_name = name;
+        var items = sidebar.items;
+        for (uint i = 0; i < items.get_n_items (); i++) {
+            var item = items.get_item (i) as PreferencesSidebarItem;
+
+            if (item.id == name) {
+                sidebar.selected = item.get_index ();
+                sidebar_activated_cb ();
+                return;
+            }
+        }
     }
 
     public void add_toast (Adw.Toast toast) {
@@ -26,10 +41,9 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkCallback]
     private void sidebar_activated_cb () {
         split_view.show_content = true;
-    }
 
-    [GtkCallback]
-    private void stack_page_changed_cb () {
-        nav_view.pop_to_tag ("root");
+        var item = sidebar.selected_item as PreferencesSidebarItem;
+
+        nav_view.replace ({ item.page });
     }
 }
