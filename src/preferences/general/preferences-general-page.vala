@@ -58,7 +58,7 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to select library folder: %s"), e.message
             ));
             return;

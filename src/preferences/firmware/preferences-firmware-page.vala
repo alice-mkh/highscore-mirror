@@ -79,7 +79,7 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
-            PreferencesUtils.show_toast (this, new Adw.Toast (e.message));
+            WidgetUtils.show_toast (this, new Adw.Toast (e.message));
             return;
         }
 
@@ -96,12 +96,12 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
             bool reinstalled = yield manager.install_firmware (file);
 
             if (reinstalled) {
-                PreferencesUtils.show_toast (
+                WidgetUtils.show_toast (
                     this, new Adw.Toast (_("Replaced existing firmware")
                 ));
             }
         } catch (Error e) {
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Error installing: %s"), e.message
             ));
         }

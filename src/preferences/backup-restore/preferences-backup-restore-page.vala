@@ -53,7 +53,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
     private async void backup_snapshots (Cancellable cancellable) throws Error {
         var saves_dir = SnapshotUtils.get_save_dir ();
         if (!saves_dir.query_exists ()) {
-            PreferencesUtils.show_toast (this, new Adw.Toast (_("No snapshots to back up")));
+            WidgetUtils.show_toast (this, new Adw.Toast (_("No snapshots to back up")));
             return;
         }
 
@@ -94,7 +94,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
                 return;
 
             cancellable.cancel ();
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Backup failed: %s"), e.message
             ));
         }
@@ -230,7 +230,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
                 return;
 
             cancellable.cancel ();
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Restore failed: %s"), e.message
             ));
         } finally {
@@ -245,7 +245,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
         var bios_dir = File.new_for_path (bios_path);
 
         if (!bios_dir.query_exists ()) {
-            PreferencesUtils.show_toast (this, new Adw.Toast (
+            WidgetUtils.show_toast (this, new Adw.Toast (
                 _("No firmware to back up")
             ));
             return;
@@ -289,7 +289,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
 
             critical ("Failed to show in Files: %s", e.message);
 
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to show in Files: %s"), e.message
             ));
         }
@@ -304,7 +304,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
             backup_created_show_in_files_cb.begin (file);
         });
 
-        PreferencesUtils.show_toast (this, toast);
+        WidgetUtils.show_toast (this, toast);
     }
 
     [GtkCallback]
@@ -318,7 +318,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
                 return;
 
             cancellable.cancel ();
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Backup failed: %s"), e.message
             ));
         }
@@ -381,7 +381,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
                 return;
 
             cancellable.cancel ();
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Restore failed: %s"), e.message
             ));
         }

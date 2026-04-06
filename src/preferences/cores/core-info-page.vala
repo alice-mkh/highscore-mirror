@@ -125,10 +125,6 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         var clipboard = get_clipboard ();
         clipboard.set_text (version_row.subtitle);
 
-        var dialog = get_ancestor (typeof (PreferencesDialog)) as PreferencesDialog;
-
-        assert (dialog != null);
-
-        dialog.add_toast (new Adw.Toast (_("Copied to clipboard")));
+        WidgetUtils.show_toast (this, new Adw.Toast (_("Copied to clipboard")));
     }
 }

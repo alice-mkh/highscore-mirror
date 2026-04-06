@@ -165,7 +165,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
         try {
             yield FlatpakUtils.show_extension (root as Gtk.Window, extension);
         } catch (Error e) {
-            PreferencesUtils.show_toast (this, new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to launch URI: %s"), e.message
             ));
         }

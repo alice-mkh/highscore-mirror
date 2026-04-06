@@ -80,4 +80,12 @@ namespace Highscore.WidgetUtils {
 
         return motion == 1;
     }
+
+    public void show_toast (Gtk.Widget widget, Adw.Toast toast) {
+        var overlay = widget.get_ancestor (typeof (Adw.ToastOverlay)) as Adw.ToastOverlay;
+
+        assert (overlay != null);
+
+        overlay.add_toast (toast);
+    }
 }

@@ -3,8 +3,6 @@
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-dialog.ui")]
 public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
-    private unowned Adw.ToastOverlay toast_overlay;
-    [GtkChild]
     private unowned Adw.Sidebar sidebar;
     [GtkChild]
     private unowned Adw.NavigationSplitView split_view;
@@ -29,10 +27,6 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
                 return;
             }
         }
-    }
-
-    public void add_toast (Adw.Toast toast) {
-        toast_overlay.add_toast (toast);
     }
 
     public void push_page (Adw.NavigationPage page) {
