@@ -35,6 +35,15 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
         var item = sidebar.selected_item as PreferencesSidebarItem;
 
+        var root = nav_view.navigation_stack.get_item (0) as Adw.NavigationPage;
+
+        assert (root != null);
+
+        if (root.get_type () == item.page_type) {
+            nav_view.pop_to_page (root);
+            return;
+        }
+
         nav_view.replace ({ item.create_page () });
     }
 }
