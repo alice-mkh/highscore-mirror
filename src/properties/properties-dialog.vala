@@ -5,8 +5,6 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     public Game game { get; construct; }
 
     [GtkChild]
-    private unowned Adw.ToastOverlay toast_overlay;
-    [GtkChild]
     private unowned Adw.NavigationView nav_view;
 
     public PropertiesDialog (Game game) {
@@ -15,10 +13,6 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
 
     construct {
         push_page (new PropertiesMainPage (game));
-    }
-
-    public void add_toast (Adw.Toast toast) {
-        toast_overlay.add_toast (toast);
     }
 
     public void push_page (Adw.NavigationPage page) {

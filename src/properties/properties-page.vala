@@ -11,10 +11,6 @@ public abstract class Highscore.PropertiesPage : Adw.NavigationPage {
         return dialog;
     }
 
-    protected void add_toast (Adw.Toast toast) {
-        get_dialog ().add_toast (toast);
-    }
-
     protected void push_page (Adw.NavigationPage page) {
         get_dialog ().push_page (page);
     }

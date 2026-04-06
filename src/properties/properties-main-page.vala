@@ -118,7 +118,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
                 else
                     library.rename_game (game, text);
             } catch (Error e) {
-                add_toast (new Adw.Toast.format (
+                WidgetUtils.show_toast (this, new Adw.Toast.format (
                     _("Failed to rename game: %s"), e.message
                 ));
             }
@@ -150,7 +150,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
-            add_toast (new Adw.Toast (e.message));
+            WidgetUtils.show_toast (this, new Adw.Toast (e.message));
             return;
         }
 
@@ -161,7 +161,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
             yield Library.get_instance ().override_cover (game, file);
         } catch (Error e) {
             warning ("Failed to set custom cover: %s", e.message);
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to set custom cover: %s"), e.message
             ));
         }
@@ -174,7 +174,7 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
             yield Library.get_instance ().remove_cover_override (game);
         } catch (Error e) {
             warning ("Failed to remove custom cover: %s", e.message);
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to remove custom cover: %s"), e.message
             ));
         }
