@@ -2,16 +2,4 @@
 
 public abstract class Highscore.PropertiesPage : Adw.NavigationPage {
     public Game game { get; construct; }
-
-    private inline PropertiesDialog get_dialog () {
-        var dialog = get_ancestor (typeof (PropertiesDialog)) as PropertiesDialog;
-
-        assert (dialog != null);
-
-        return dialog;
-    }
-
-    protected void pop () {
-        get_dialog ().pop_page ();
-    }
 }
