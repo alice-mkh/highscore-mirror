@@ -350,7 +350,7 @@ highscore_sources = [
   'preferences/video/video-filter-settings-page.vala',
 
   'preferences/preferences-dialog.vala',
-  'preferences/preferences-page.vala',
+  'preferences/preferences-utils.vala',
 
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',

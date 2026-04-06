@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/video/preferences-video-page.ui")]
-public class Highscore.PreferencesVideoPage : PreferencesPage {
+public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
     public string console_video_filter { get; set; }
     public bool crop_overscan { get; set; }
     public DeinterlacingMode deinterlacing { get; set; }
@@ -11,8 +11,6 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
 
     public bool interframe_blending { get; set; }
 
-    [GtkChild]
-    private unowned Adw.NavigationView nav_view;
     [GtkChild]
     private unowned Adw.ComboRow console_video_filter_row;
     [GtkChild]
@@ -83,10 +81,6 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         }
     }
 
-    public override void reset () {
-        nav_view.pop_to_tag ("root");
-    }
-
     private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
         return pref.get_value_name (item.value);
     }
@@ -139,7 +133,7 @@ public class Highscore.PreferencesVideoPage : PreferencesPage {
         else
             page = new VideoFilterSettingsPage (item.id, null);
 
-        nav_view.push (page);
+        PreferencesUtils.push_page (this, page);
     }
 
     [GtkCallback]

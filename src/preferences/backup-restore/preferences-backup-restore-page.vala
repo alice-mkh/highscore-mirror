@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/backup-restore/preferences-backup-restore-page.ui")]
-public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
+public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
     private async File? select_backup_destination (Cancellable cancellable, string name) throws Error {
         var file_filter = new Gtk.FileFilter ();
         file_filter.add_suffix ("tar.gz");
@@ -53,7 +53,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
     private async void backup_snapshots (Cancellable cancellable) throws Error {
         var saves_dir = SnapshotUtils.get_save_dir ();
         if (!saves_dir.query_exists ()) {
-            show_toast (new Adw.Toast (_("No snapshots to back up")));
+            PreferencesUtils.show_toast (this, new Adw.Toast (_("No snapshots to back up")));
             return;
         }
 
@@ -94,7 +94,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
                 return;
 
             cancellable.cancel ();
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Backup failed: %s"), e.message
             ));
         }
@@ -230,7 +230,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
                 return;
 
             cancellable.cancel ();
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Restore failed: %s"), e.message
             ));
         } finally {
@@ -245,7 +245,9 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
         var bios_dir = File.new_for_path (bios_path);
 
         if (!bios_dir.query_exists ()) {
-            show_toast (new Adw.Toast (_("No firmware to back up")));
+            PreferencesUtils.show_toast (this, new Adw.Toast (
+                _("No firmware to back up")
+            ));
             return;
         }
 
@@ -287,7 +289,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
 
             critical ("Failed to show in Files: %s", e.message);
 
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to show in Files: %s"), e.message
             ));
         }
@@ -302,7 +304,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
             backup_created_show_in_files_cb.begin (file);
         });
 
-        show_toast (toast);
+        PreferencesUtils.show_toast (this, toast);
     }
 
     [GtkCallback]
@@ -316,7 +318,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
                 return;
 
             cancellable.cancel ();
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Backup failed: %s"), e.message
             ));
         }
@@ -379,7 +381,7 @@ public class Highscore.PreferencesBackupRestorePage : PreferencesPage {
                 return;
 
             cancellable.cancel ();
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Restore failed: %s"), e.message
             ));
         }

@@ -36,65 +36,72 @@ template $HighscorePreferencesDialog: Adw.Dialog {
       content: Adw.NavigationPage {
         title: bind stack.pages as <Adw.ViewStackPages>.selected-page.title;
 
-        child: Adw.ViewStack stack {
-          notify::visible-child => $stack_page_changed_cb();
+        child: Adw.NavigationView nav_view {
+          Adw.NavigationPage root {
+            title: bind stack.pages as <Adw.ViewStackPages>.selected-page.title;
+            tag: "root";
 
-          Adw.ViewStackPage {
-            name: "general";
-            title: _("General");
-            icon-name: "preferences-general-symbolic";
+            child: Adw.ViewStack stack {
+              notify::visible-child => $stack_page_changed_cb();
 
-            child: $HighscorePreferencesGeneralPage {};
-          }
+              Adw.ViewStackPage {
+                name: "general";
+                title: _("General");
+                icon-name: "preferences-general-symbolic";
 
-          Adw.ViewStackPage {
-            name: "video";
-            title: _("Video");
-            icon-name: "preferences-video-symbolic";
+                child: $HighscorePreferencesGeneralPage {};
+              }
 
-            child: $HighscorePreferencesVideoPage {};
-          }
+              Adw.ViewStackPage {
+                name: "video";
+                title: _("Video");
+                icon-name: "preferences-video-symbolic";
 
-          Adw.ViewStackPage {
-            name: "input";
-            title: _("Input");
-            icon-name: "preferences-input-symbolic";
+                child: $HighscorePreferencesVideoPage {};
+              }
 
-            child: $HighscorePreferencesInputPage {};
-          }
+              Adw.ViewStackPage {
+                name: "input";
+                title: _("Input");
+                icon-name: "preferences-input-symbolic";
 
-          Adw.ViewStackPage {
-            name: "cores";
-            title: _("Cores");
-            icon-name: "preferences-cores-symbolic";
-            starts-section: true;
+                child: $HighscorePreferencesInputPage {};
+              }
 
-            child: $HighscorePreferencesCoresPage {};
-          }
+              Adw.ViewStackPage {
+                name: "cores";
+                title: _("Cores");
+                icon-name: "preferences-cores-symbolic";
+                starts-section: true;
 
-          Adw.ViewStackPage {
-            name: "firmware";
-            title: _("Firmware");
-            icon-name: "preferences-firmware-symbolic";
+                child: $HighscorePreferencesCoresPage {};
+              }
 
-            child: $HighscorePreferencesFirmwarePage {};
-          }
+              Adw.ViewStackPage {
+                name: "firmware";
+                title: _("Firmware");
+                icon-name: "preferences-firmware-symbolic";
 
-          Adw.ViewStackPage {
-            name: "performance";
-            title: _("Performance");
-            icon-name: "preferences-performance-symbolic";
-            starts-section: true;
+                child: $HighscorePreferencesFirmwarePage {};
+              }
 
-            child: $HighscorePreferencesPerformancePage {};
-          }
+              Adw.ViewStackPage {
+                name: "performance";
+                title: _("Performance");
+                icon-name: "preferences-performance-symbolic";
+                starts-section: true;
 
-          Adw.ViewStackPage {
-            name: "backup-restore";
-            title: _("Backup & Restore");
-            icon-name: "preferences-backup-restore-symbolic";
+                child: $HighscorePreferencesPerformancePage {};
+              }
 
-            child: $HighscorePreferencesBackupRestorePage {};
+              Adw.ViewStackPage {
+                name: "backup-restore";
+                title: _("Backup & Restore");
+                icon-name: "preferences-backup-restore-symbolic";
+
+                child: $HighscorePreferencesBackupRestorePage {};
+              }
+            };
           }
         };
       };

@@ -1,125 +1,119 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $HighscorePreferencesVideoPage: $HighscorePreferencesPage {
+template $HighscorePreferencesVideoPage: Adw.NavigationPage {
   console-video-filter: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
   handheld-video-filter: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
   deinterlacing: bind deinterlacing_row.selected-item as <Adw.EnumListItem>.value;
+  title: _("Video");
 
-  child: Adw.NavigationView nav_view {
-    Adw.NavigationPage {
-      title: _("Video");
-      tag: "root";
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
 
-      child: Adw.ToolbarView {
-        [top]
-        Adw.HeaderBar {}
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup {
+        title: _("Console");
 
-        content: Adw.PreferencesPage {
-          Adw.PreferencesGroup {
-            title: _("Console");
+        Adw.ComboRow console_video_filter_row {
+          title: _("Filter");
+          expression: expr item as <$HighscoreVideoFilterModelItem>.name;
 
-            Adw.ComboRow console_video_filter_row {
-              title: _("Filter");
-              expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+          model: $HighscoreVideoFilterModel console_video_filter_model {
+            category: console;
+          };
 
-              model: $HighscoreVideoFilterModel console_video_filter_model {
-                category: console;
-              };
-
-              header-factory: BuilderListItemFactory {
-                template ListHeader {
-                  child: Separator {
-                    visible: bind template.start;
-                  };
-                }
-              };
-
-              Button console_video_filter_settings {
-                valign: center;
-                icon-name: "video-filter-settings-symbolic";
-                tooltip-text: _("Settings");
-                clicked => $console_filter_settings_clicked_cb();
-
-                styles [
-                  "flat",
-                ]
-              }
-            }
-
-            Adw.ComboRow deinterlacing_row {
-              title: _("Deinterlacing");
-              expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
-              sensitive: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-deinterlacing;
-
-              model: Adw.EnumListModel deinterlacing_model {
-                enum-type: typeof<$HighscoreDeinterlacingMode>;
-              };
-
-              header-factory: BuilderListItemFactory {
-                template ListHeader {
-                  child: Separator {
-                    visible: bind template.start;
-                  };
-                }
+          header-factory: BuilderListItemFactory {
+            template ListHeader {
+              child: Separator {
+                visible: bind template.start;
               };
             }
+          };
 
-            Adw.SwitchRow {
-              title: _("Crop Overscan");
-              active: bind template.crop-overscan bidirectional;
-            }
+          Button console_video_filter_settings {
+            valign: center;
+            icon-name: "video-filter-settings-symbolic";
+            tooltip-text: _("Settings");
+            clicked => $console_filter_settings_clicked_cb();
+
+            styles [
+              "flat",
+            ]
           }
+        }
 
-          Adw.PreferencesGroup {
-            title: _("Handheld");
+        Adw.ComboRow deinterlacing_row {
+          title: _("Deinterlacing");
+          expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
+          sensitive: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-deinterlacing;
 
-            Adw.ComboRow handheld_video_filter_row {
-              title: _("Filter");
-              expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+          model: Adw.EnumListModel deinterlacing_model {
+            enum-type: typeof<$HighscoreDeinterlacingMode>;
+          };
 
-              model: $HighscoreVideoFilterModel handheld_video_filter_model {
-                category: handheld;
+          header-factory: BuilderListItemFactory {
+            template ListHeader {
+              child: Separator {
+                visible: bind template.start;
               };
+            }
+          };
+        }
 
-              header-factory: BuilderListItemFactory {
-                template ListHeader {
-                  child: Separator {
-                    visible: bind template.start;
-                  };
-                }
+        Adw.SwitchRow {
+          title: _("Crop Overscan");
+          active: bind template.crop-overscan bidirectional;
+        }
+      }
+
+      Adw.PreferencesGroup {
+        title: _("Handheld");
+
+        Adw.ComboRow handheld_video_filter_row {
+          title: _("Filter");
+          expression: expr item as <$HighscoreVideoFilterModelItem>.name;
+
+          model: $HighscoreVideoFilterModel handheld_video_filter_model {
+            category: handheld;
+          };
+
+          header-factory: BuilderListItemFactory {
+            template ListHeader {
+              child: Separator {
+                visible: bind template.start;
               };
-
-              Button handheld_video_filter_settings {
-                valign: center;
-                icon-name: "video-filter-settings-symbolic";
-                tooltip-text: _("Settings");
-                clicked => $handheld_filter_settings_clicked_cb();
-
-                styles [
-                  "flat",
-                ]
-              }
             }
+          };
 
-            Adw.ExpanderRow color_correction_row {
-              title: _("Color Correction");
-              expanded: true;
-            }
+          Button handheld_video_filter_settings {
+            valign: center;
+            icon-name: "video-filter-settings-symbolic";
+            tooltip-text: _("Settings");
+            clicked => $handheld_filter_settings_clicked_cb();
+
+            styles [
+              "flat",
+            ]
           }
+        }
 
-          Adw.PreferencesGroup {
-            title: _("Accessibility");
+        Adw.ExpanderRow color_correction_row {
+          title: _("Color Correction");
+          expanded: true;
+        }
+      }
 
-            Adw.SwitchRow {
-              title: _("_Blend Frames");
-              use-underline: true;
-              subtitle: _("Simulate screen ghosting to reduce flicker");
-              active: bind template.interframe-blending bidirectional;
-            }
-          }
-        };
-      };
-    }
+      Adw.PreferencesGroup {
+        title: _("Accessibility");
+
+        Adw.SwitchRow {
+          title: _("_Blend Frames");
+          use-underline: true;
+          subtitle: _("Simulate screen ghosting to reduce flicker");
+          active: bind template.interframe-blending bidirectional;
+        }
+      }
+    };
   };
 }

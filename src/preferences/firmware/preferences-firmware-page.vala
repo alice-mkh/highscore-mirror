@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/firmware/preferences-firmware-page.ui")]
-public class Highscore.PreferencesFirmwarePage : PreferencesPage {
+public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
 
@@ -79,7 +79,7 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
-            show_toast (new Adw.Toast (e.message));
+            PreferencesUtils.show_toast (this, new Adw.Toast (e.message));
             return;
         }
 
@@ -94,10 +94,14 @@ public class Highscore.PreferencesFirmwarePage : PreferencesPage {
 
         try {
             bool reinstalled = yield manager.install_firmware (file);
-            if (reinstalled)
-                show_toast (new Adw.Toast (_("Replaced existing firmware")));
+
+            if (reinstalled) {
+                PreferencesUtils.show_toast (
+                    this, new Adw.Toast (_("Replaced existing firmware")
+                ));
+            }
         } catch (Error e) {
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Error installing: %s"), e.message
             ));
         }

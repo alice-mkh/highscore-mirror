@@ -7,9 +7,9 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.NavigationSplitView split_view;
     [GtkChild]
+    private unowned Adw.NavigationView nav_view;
+    [GtkChild]
     private unowned Adw.ViewStack stack;
-
-    private PreferencesPage? last_page;
 
     public void show_page (string name) {
         stack.visible_child_name = name;
@@ -19,6 +19,10 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         toast_overlay.add_toast (toast);
     }
 
+    public void push_page (Adw.NavigationPage page) {
+        nav_view.push (page);
+    }
+
     [GtkCallback]
     private void sidebar_activated_cb () {
         split_view.show_content = true;
@@ -26,9 +30,6 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
     [GtkCallback]
     private void stack_page_changed_cb () {
-        if (last_page != null)
-            last_page.reset ();
-
-        last_page = stack.visible_child as PreferencesPage;
+        nav_view.pop_to_tag ("root");
     }
 }

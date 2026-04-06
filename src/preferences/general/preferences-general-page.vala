@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/general/preferences-general-page.ui")]
-public class Highscore.PreferencesGeneralPage : PreferencesPage {
+public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.ComboRow region_row;
 
@@ -58,7 +58,7 @@ public class Highscore.PreferencesGeneralPage : PreferencesPage {
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to select library folder: %s"), e.message
             ));
             return;

@@ -1,31 +1,26 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $HighscorePreferencesCoresPage: $HighscorePreferencesPage {
-  child: Adw.NavigationView nav_view {
-    Adw.NavigationPage {
-      title: _("Cores");
-      tag: "root";
+template $HighscorePreferencesCoresPage: Adw.NavigationPage {
+  title: _("Cores");
 
-      child: Adw.ToolbarView {
-        [top]
-        Adw.HeaderBar {}
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
 
-        content: Adw.PreferencesPage {
-          Adw.PreferencesGroup preferred_group {
-            visible: false;
-          }
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup preferred_group {
+        visible: false;
+      }
 
-          Adw.PreferencesGroup available_group {
-            visible: false;
-            title: _("Extensions");
-          }
+      Adw.PreferencesGroup available_group {
+        visible: false;
+        title: _("Extensions");
+      }
 
-          Adw.PreferencesGroup installed_group {
-            title: _("Installed");
-          }
-        };
-      };
-    }
+      Adw.PreferencesGroup installed_group {
+        title: _("Installed");
+      }
+    };
   };
 }

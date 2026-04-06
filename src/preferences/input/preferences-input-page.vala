@@ -1,15 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/input/preferences-input-page.ui")]
-public class Highscore.PreferencesInputPage : PreferencesPage {
+public class Highscore.PreferencesInputPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup gamepads_group;
     [GtkChild]
     private unowned Adw.PreferencesGroup no_gamepads_group;
     [GtkChild]
     private unowned Adw.PreferencesGroup devices_group;
-    [GtkChild]
-    private unowned Adw.NavigationView nav_view;
 
     public bool touch_controls { get; set; }
     public bool touch_feedback { get; set; }
@@ -40,9 +38,11 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
             row.activated.connect (() => {
                 var page = new PreferencesGamepadPage (gamepad);
 
-                page.push_page.connect (nav_view.push);
+                page.push_page.connect (p => {
+                    PreferencesUtils.push_page (this, p);
+                });
 
-                nav_view.push (page);
+                PreferencesUtils.push_page (this, page);
             });
 
             return row;
@@ -58,9 +58,5 @@ public class Highscore.PreferencesInputPage : PreferencesPage {
 
         for (uint i = 0; i < InputDeviceManager.N_PLAYERS; i++)
             devices_group.add (new InputDeviceRow (i));
-    }
-
-    public override void reset () {
-        nav_view.pop_to_tag ("root");
     }
 }

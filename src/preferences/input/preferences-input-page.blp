@@ -1,62 +1,57 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $HighscorePreferencesInputPage: $HighscorePreferencesPage {
-  child: Adw.NavigationView nav_view {
-    Adw.NavigationPage {
-      title: _("Input");
-      tag: "root";
+template $HighscorePreferencesInputPage: Adw.NavigationPage {
+  title: _("Input");
 
-      child: Adw.ToolbarView {
-        [top]
-        Adw.HeaderBar {}
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
 
-        content: Adw.PreferencesPage {
-          Adw.PreferencesGroup devices_group {
-            title: _("Input Devices");
-          }
+    content: Adw.PreferencesPage {
+      Adw.PreferencesGroup devices_group {
+        title: _("Input Devices");
+      }
 
-          Adw.PreferencesGroup gamepads_group {
-            title: _("Gamepads");
-          }
+      Adw.PreferencesGroup gamepads_group {
+        title: _("Gamepads");
+      }
 
-          Adw.PreferencesGroup no_gamepads_group {
-            title: _("Gamepads");
+      Adw.PreferencesGroup no_gamepads_group {
+        title: _("Gamepads");
 
-            ListBoxRow {
-              height-request: 54;
-              activatable: false;
+        ListBoxRow {
+          height-request: 54;
+          activatable: false;
 
-              child: Label {
-                label: _("No Gamepads");
-                justify: center;
-                wrap: true;
-                wrap-mode: word_char;
+          child: Label {
+            label: _("No Gamepads");
+            justify: center;
+            wrap: true;
+            wrap-mode: word_char;
 
-                styles [
-                  "dimmed",
-                ]
-              };
-            }
-          }
+            styles [
+              "dimmed",
+            ]
+          };
+        }
+      }
 
-          Adw.PreferencesGroup {
-            title: _("Touchscreen");
+      Adw.PreferencesGroup {
+        title: _("Touchscreen");
 
-            Adw.SwitchRow {
-              title: _("On-Screen Gamepad");
-              active: bind template.touch-controls bidirectional;
-            }
+        Adw.SwitchRow {
+          title: _("On-Screen Gamepad");
+          active: bind template.touch-controls bidirectional;
+        }
 
-            Adw.SwitchRow {
-              title: _("Haptic Feedback");
-              active: bind template.touch-feedback bidirectional;
-              sensitive: bind template.touch-controls;
-              visible: bind template.touch-feedback-available;
-            }
-          }
-        };
-      };
-    }
+        Adw.SwitchRow {
+          title: _("Haptic Feedback");
+          active: bind template.touch-feedback bidirectional;
+          sensitive: bind template.touch-controls;
+          visible: bind template.touch-feedback-available;
+        }
+      }
+    };
   };
 }

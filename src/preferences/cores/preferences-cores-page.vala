@@ -1,9 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/cores/preferences-cores-page.ui")]
-public class Highscore.PreferencesCoresPage : PreferencesPage {
-    [GtkChild]
-    private unowned Adw.NavigationView nav_view;
+public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup preferred_group;
     [GtkChild]
@@ -30,7 +28,7 @@ public class Highscore.PreferencesCoresPage : PreferencesPage {
             row.add_suffix (image);
 
             row.activated.connect (() => {
-                nav_view.push (new CoreInfoPage (core));
+                PreferencesUtils.push_page (this, new CoreInfoPage (core));
             });
 
             installed_group.add (row);
@@ -167,13 +165,9 @@ public class Highscore.PreferencesCoresPage : PreferencesPage {
         try {
             yield FlatpakUtils.show_extension (root as Gtk.Window, extension);
         } catch (Error e) {
-            show_toast (new Adw.Toast.format (
+            PreferencesUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to launch URI: %s"), e.message
             ));
         }
-    }
-
-    public override void reset () {
-        nav_view.pop_to_tag ("root");
     }
 }
