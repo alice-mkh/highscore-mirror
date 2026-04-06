@@ -13,12 +13,4 @@ public class Highscore.PlatformProperties : Adw.Bin {
         if (dialog != null)
             dialog.content_height = -1;
     }
-
-    protected void push_page (PropertiesPage page) {
-        var dialog = get_dialog ();
-
-        assert (dialog != null);
-
-        dialog.push_page (page);
-    }
 }

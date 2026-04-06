@@ -12,11 +12,7 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     }
 
     construct {
-        push_page (new PropertiesMainPage (game));
-    }
-
-    public void push_page (Adw.NavigationPage page) {
-        nav_view.push (page);
+        nav_view.push (new PropertiesMainPage (game));
     }
 
     public void pop_page () {

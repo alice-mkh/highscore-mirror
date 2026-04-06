@@ -38,7 +38,9 @@ public class Highscore.PropertiesMainPage : PropertiesPage {
         install_action ("properties.preferences", null, widget => {
             var self = widget as PropertiesMainPage;
 
-            self.push_page (new PropertiesPreferencesPage (self.game));
+            WidgetUtils.push_page (
+                self, new PropertiesPreferencesPage (self.game)
+            );
         });
 
         install_action ("game.edit-title", null, widget => {

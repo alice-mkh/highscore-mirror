@@ -287,7 +287,7 @@ public class Highscore.PropertiesPreferencesPage : PropertiesPage {
         else
             page = new VideoFilterSettingsPage (item.id, game);
 
-        push_page (page);
+        WidgetUtils.push_page (this, page);
     }
 
     [GtkCallback]
