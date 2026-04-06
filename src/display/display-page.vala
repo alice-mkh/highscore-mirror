@@ -5,7 +5,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private const int AUTOSAVE_DELAY_MS = 5 * 60 * 1000;
 
     public signal void error ();
-    public signal void add_toast (Adw.Toast toast);
 
     [GtkChild]
     private unowned Gtk.Stack stack;
@@ -346,7 +345,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             DBusError.strip_remote_error (e);
             critical ("Failed to save the game: %s", e.message);
 
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to save the game: %s"), e.message)
             );
         }
@@ -363,7 +362,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to save before loading: %s", e.message);
 
-                add_toast (new Adw.Toast.format (
+                WidgetUtils.show_toast (this, new Adw.Toast.format (
                     _("Failed to save before loading: %s"), e.message)
                 );
             }
@@ -521,7 +520,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             yield FlatpakUtils.show_extension (root as Gtk.Window, extension);
         } catch (Error e) {
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to launch URI: %s"), e.message
             ));
         }
@@ -751,7 +750,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         });
 
         runner.show_toast.connect (toast => {
-            add_toast (toast);
+            WidgetUtils.show_toast (this, toast);
         });
 
         this.runner = runner;
@@ -802,7 +801,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 DBusError.strip_remote_error (e);
                 critical ("Failed to load snapshot: %s", e.message);
 
-                add_toast (new Adw.Toast.format (
+                WidgetUtils.show_toast (this, new Adw.Toast.format (
                     _("Failed to load snapshot: %s"), e.message)
                 );
 
@@ -849,7 +848,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             DBusError.strip_remote_error (e);
             critical ("Failed to save data and stop: %s", e.message);
 
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to save data and stop: %s"), e.message)
             );
         }
@@ -1179,7 +1178,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 return;
             }
 
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to open screenshot: %s"), e.message)
             );
         }
@@ -1229,7 +1228,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             popup.title = _("Screenshot Saved");
             popup.description = _("Click to open");
         } catch (Error e) {
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to save screenshot: %s"),
                 e.message
             ));

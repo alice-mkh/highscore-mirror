@@ -65,7 +65,6 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
             return;
 
         display_page = new DisplayPage (game, false);
-        display_page.add_toast.connect (add_toast);
 
         display_page.shown.connect (() => {
             add_css_class ("display-window");
@@ -99,10 +98,5 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
     public async void run_game (Game game) {
         library_page.activate_game (game);
-    }
-
-    [GtkCallback]
-    private void add_toast (Adw.Toast toast) {
-        toast_overlay.add_toast (toast);
     }
 }

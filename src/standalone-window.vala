@@ -97,7 +97,6 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         }
 
         display_page = new DisplayPage (game, true);
-        display_page.add_toast.connect (add_toast);
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
@@ -161,9 +160,5 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     private void spinner_revealed_cb () {
         if (!loading_revealer.child_revealed)
             loading_revealer.visible = false;
-    }
-
-    private void add_toast (Adw.Toast toast) {
-        toast_overlay.add_toast (toast);
     }
 }

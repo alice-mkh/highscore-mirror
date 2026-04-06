@@ -100,7 +100,6 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-page.ui")]
 public class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game);
-    public signal void add_toast (Adw.Toast toast);
 
     [GtkChild]
     private unowned Gtk.Stack loading_stack;
@@ -379,7 +378,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         });
         library.deferred_error.connect ((message, error) => {
             critical (message);
-            add_toast (new Adw.Toast (message));
+            WidgetUtils.show_toast (this, new Adw.Toast (message));
         });
 
         set_focusing_sidebar (false);
@@ -519,7 +518,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             critical ("Failed to show in Files: %s", e.message);
 
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to show in Files: %s"), e.message
             ));
         }
@@ -924,7 +923,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             undo_toast.button_clicked.connect (undo_cb);
             undo_toast.dismissed.connect (undo_dismissed_cb);
 
-            add_toast (undo_toast);
+            WidgetUtils.show_toast (this, undo_toast);
         } else {
             switch (action) {
                 case REMOVE_FROM_RECENT:
@@ -952,7 +951,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                     assert_not_reached ();
             }
 
-            add_toast (undo_toast);
+            WidgetUtils.show_toast (this, undo_toast);
         }
     }
 
@@ -966,7 +965,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             yield library.star_game (game);
         } catch (Error e) {
             critical (e.message);
-            add_toast (new Adw.Toast (e.message));
+            WidgetUtils.show_toast (this, new Adw.Toast (e.message));
         }
     }
 
@@ -981,7 +980,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             yield library.unstar_game (game);
         } catch (Error e) {
             critical (e.message);
-            add_toast (new Adw.Toast (e.message));
+            WidgetUtils.show_toast (this, new Adw.Toast (e.message));
         }
     }
 
@@ -996,7 +995,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         try {
             can_trash = yield Library.get_instance ().can_trash (game);
         } catch (Error e) {
-            add_toast (new Adw.Toast.format (
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Failed to move to trash: %s"), e.message
             ));
             return;
@@ -1034,7 +1033,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             try {
                 yield library.delete_game (game);
             } catch (Error e) {
-                add_toast (new Adw.Toast.format (
+                WidgetUtils.show_toast (this, new Adw.Toast.format (
                     "Failed to delete '%s': %s",
                     Markup.escape_text (game.title),
                     e.message
