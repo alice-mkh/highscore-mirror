@@ -2,8 +2,6 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/input/preferences-gamepad-page.ui")]
 private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
-    public signal void push_page (Adw.NavigationPage page);
-
     public Gamepad gamepad { get; construct; }
 
     [GtkChild]
@@ -36,6 +34,7 @@ private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
 
             self.view.reset ();
         });
+
         install_action ("gamepad.forget", null, widget => {
             var self = widget as PreferencesGamepadPage;
 
@@ -43,10 +42,5 @@ private class Highscore.PreferencesGamepadPage : Adw.NavigationPage {
 
             self.activate_action ("navigation.pop", null, null);
         });
-    }
-
-    [GtkCallback]
-    private void push_page_cb (Adw.NavigationPage page) {
-        push_page (page);
     }
 }

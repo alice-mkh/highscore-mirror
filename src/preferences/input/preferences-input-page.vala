@@ -36,13 +36,7 @@ public class Highscore.PreferencesInputPage : Adw.NavigationPage {
             };
 
             row.activated.connect (() => {
-                var page = new PreferencesGamepadPage (gamepad);
-
-                page.push_page.connect (p => {
-                    PreferencesUtils.push_page (this, p);
-                });
-
-                PreferencesUtils.push_page (this, page);
+                WidgetUtils.push_page (this, new PreferencesGamepadPage (gamepad));
             });
 
             return row;

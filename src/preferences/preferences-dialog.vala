@@ -29,10 +29,6 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         }
     }
 
-    public void push_page (Adw.NavigationPage page) {
-        nav_view.push (page);
-    }
-
     [GtkCallback]
     private void sidebar_activated_cb () {
         split_view.show_content = true;

@@ -133,7 +133,7 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
         else
             page = new VideoFilterSettingsPage (item.id, null);
 
-        PreferencesUtils.push_page (this, page);
+        WidgetUtils.push_page (this, page);
     }
 
     [GtkCallback]

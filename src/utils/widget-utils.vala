@@ -88,4 +88,27 @@ namespace Highscore.WidgetUtils {
 
         overlay.add_toast (toast);
     }
+
+    private Adw.NavigationView? find_navigation_view (Gtk.Widget widget) {
+        while (true) {
+            widget = widget.get_ancestor (typeof (Adw.NavigationView));
+
+            // Ignore internal navigation views within split views
+            if (widget.parent != null && widget.parent is Adw.NavigationSplitView)
+                continue;
+
+            if (widget == null)
+                return null;
+
+            return widget as Adw.NavigationView;
+        }
+    }
+
+    public void push_page (Gtk.Widget widget, Adw.NavigationPage page) {
+        var view = find_navigation_view (widget);
+
+        assert (view != null);
+
+        view.push (page);
+    }
 }

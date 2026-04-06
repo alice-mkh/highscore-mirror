@@ -2,8 +2,6 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-preferences-view.ui")]
 public class Highscore.GamepadPreferencesView : Adw.Bin {
-    public signal void push_page (Adw.NavigationPage page);
-
     public Gamepad? gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
 
@@ -128,7 +126,7 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
                 "gamepad-type", page, "gamepad-type", SYNC_CREATE | BIDIRECTIONAL
             );
 
-            self.push_page (page);
+            WidgetUtils.push_page (self, page);
         });
     }
 

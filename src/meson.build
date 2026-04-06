@@ -351,7 +351,6 @@ highscore_sources = [
 
   'preferences/preferences-dialog.vala',
   'preferences/preferences-sidebar-item.vala',
-  'preferences/preferences-utils.vala',
 
   'properties/platform-properties.vala',
   'properties/properties-dialog.vala',

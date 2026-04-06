@@ -10,10 +10,10 @@ private class Highscore.WelcomeGamepadDialog : Adw.Dialog {
     construct {
         content_width = 640;
 
+        // This page will have subpages, so create a navigation view
         var nav_view = new Adw.NavigationView ();
         var page = new PreferencesGamepadPage (gamepad);
 
-        page.push_page.connect (nav_view.push);
         nav_view.push (page);
 
         child = nav_view;

@@ -28,7 +28,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
             row.add_suffix (image);
 
             row.activated.connect (() => {
-                PreferencesUtils.push_page (this, new CoreInfoPage (core));
+                WidgetUtils.push_page (this, new CoreInfoPage (core));
             });
 
             installed_group.add (row);
