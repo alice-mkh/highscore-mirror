@@ -2,7 +2,7 @@
 
 public class Highscore.BlurBin : Adw.Bin {
     private const int BLUR_TRANSITION_MS = 200;
-    private const float DOWNSCALE = 16;
+    private const float DOWNSCALE = 32;
     private const float BLUR_RADIUS = 5;
     private const float SATURATION_VALUE = 1.5f;
 
