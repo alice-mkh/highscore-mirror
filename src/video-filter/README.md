@@ -256,6 +256,16 @@ used as follows:
 #include "relative_path.inc"
 ```
 
+Alternatively, it's possible to include data from GResources, relative to the
+base path, as follows:
+
+```glsl
+#include <style.css>
+```
+
+This is only useful for internal filters, for reducing code duplication. There
+is no documentation, nor guarantees on which resources are provided.
+
 # Uniforms
 
 These uniforms are always available both from the vertex and fragment shader.

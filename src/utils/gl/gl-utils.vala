@@ -25,7 +25,7 @@ namespace Highscore.GLUtils {
         return (string) contents;
     }
 
-    public void preprocess_glsl_file (File file, GenericArray<string> result) throws Error {
+    private void preprocess_glsl_file (File file, GenericArray<string> result) throws Error {
         var source = read_file (file);
         var lines = source.split ("\n");
 
@@ -42,17 +42,30 @@ namespace Highscore.GLUtils {
                     continue;
                 }
 
+                File included_file;
+
                 var filename = parts[1].strip ();
-                if (!filename.has_prefix ("\"") || !filename.has_suffix ("\"")) {
+                if (filename.has_prefix ("\"") && filename.has_suffix ("\"")) {
+                    // Include file from a relative paths
+                    filename = filename.substring (1, filename.length - 2);
+
+                    var dir = file.get_parent ();
+                    included_file = File.new_build_filename (dir.peek_path (), filename);
+                } else if (filename.has_prefix ("<") && filename.has_suffix (">")) {
+                    // Include file from resources
+                    filename = filename.substring (1, filename.length - 2);
+
+                    var app = GLib.Application.get_default ();
+                    var path = app.get_resource_base_path ();
+
+                    var uri = @"resource://$path/$filename";
+                    print ("WTF %s\n", uri);
+                    included_file = File.new_for_uri (uri);
+                } else {
                     throw new GLShaderError.PREPROCESSOR_FAILURE (
                         "Malformed include: %s", line
                     );
                 }
-
-                filename = filename.substring (1, filename.length - 2);
-
-                var dir = file.get_parent ();
-                var included_file = File.new_build_filename (dir.peek_path (), filename);
 
                 result.add (@"// Start include: $filename");
                 preprocess_glsl_file (included_file, result);
