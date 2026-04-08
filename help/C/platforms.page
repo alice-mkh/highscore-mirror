@@ -55,10 +55,18 @@
   </tr>
   <tr>
    <td>
-    <p>Game Boy, Game Boy Color</p>
+    <p>Game Boy</p>
    </td>
    <td>
-    <p>*.gb, *.gbc, *.cgb, *.sgb</p>
+    <p>*.gb, *.sgb</p>
+   </td>
+  </tr>
+  <tr>
+   <td>
+    <p>Game Boy Color</p>
+   </td>
+   <td>
+    <p>*.gbc, *.cgb</p>
    </td>
   </tr>
   <tr>
@@ -87,10 +95,18 @@
   </tr>
   <tr>
    <td>
-    <p>Neo Geo Pocket, Neo Geo Pocket Color</p>
+    <p>Neo Geo Pocket</p>
    </td>
    <td>
-    <p>*.ngp, *.ngpc</p>
+    <p>*.ngp</p>
+   </td>
+  </tr>
+  <tr>
+   <td>
+    <p>Neo Geo Pocket Color</p>
+   </td>
+   <td>
+    <p>*.ngc</p>
    </td>
   </tr>
   <tr>
@@ -199,10 +215,18 @@
   </tr>
   <tr>
    <td>
-    <p>WonderSwan, WonderSwan Color</p>
+    <p>WonderSwan</p>
    </td>
    <td>
-    <p>*.ws, *.wsc</p>
+    <p>*.ws</p>
+   </td>
+  </tr>
+  <tr>
+   <td>
+    <p>WonderSwan Color</p>
+   </td>
+   <td>
+    <p>*.wsc</p>
    </td>
   </tr>
  </table>
