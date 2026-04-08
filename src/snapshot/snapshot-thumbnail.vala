@@ -463,9 +463,16 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             "/app/drey/Highscore/display/prepare.glsl"
         );
 
-        var main = ResourceUtils.load_to_string (
-            screen_set.get_filter_path ()
-        );
+        string main;
+
+        try {
+            var path = screen_set.get_filter_path ();
+            var file = File.new_for_uri (@"resource://$path");
+
+            main = GLUtils.preprocess_glsl (file);
+        } catch (Error e) {
+            error ("Failed to read platform shader: %s", e.message);
+        }
 
         try {
             platform_shader = new GLShader (context, @"$shared\n\n$main");
