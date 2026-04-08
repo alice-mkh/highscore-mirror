@@ -59,7 +59,6 @@ namespace Highscore.GLUtils {
                     var path = app.get_resource_base_path ();
 
                     var uri = @"resource://$path/$filename";
-                    print ("WTF %s\n", uri);
                     included_file = File.new_for_uri (uri);
                 } else {
                     throw new GLShaderError.PREPROCESSOR_FAILURE (
