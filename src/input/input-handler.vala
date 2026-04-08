@@ -224,8 +224,10 @@ public class Highscore.InputHandler : Object {
         if (!running)
             return;
 
-        if (button == HOME)
+        if (button == HOME) {
+            home_pressed ();
             return;
+        }
 
         var handler = gamepad_handlers[gamepad];
 
@@ -237,10 +239,8 @@ public class Highscore.InputHandler : Object {
         if (!running)
             return;
 
-        if (button == HOME) {
-            home_pressed ();
+        if (button == HOME)
             return;
-        }
 
         var handler = gamepad_handlers[gamepad];
 

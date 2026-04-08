@@ -212,6 +212,8 @@ public class Highscore.GamepadController : Object {
 
         if (button == HOME) {
             var data = find_player_data (gamepad);
+            if (!get_button_pressed (HOME))
+                home ();
             data.button_pressed[Button.HOME] = true;
             return;
         }
@@ -262,9 +264,6 @@ public class Highscore.GamepadController : Object {
         if (button == HOME) {
             var data = find_player_data (gamepad);
             data.button_pressed[Button.HOME] = false;
-
-            if (!get_button_pressed (HOME))
-                home ();
             return;
         }
 
