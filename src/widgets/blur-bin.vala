@@ -163,9 +163,8 @@ public class Highscore.BlurBin : Adw.Bin {
         }
 
         if (playing) {
-            snapshot.push_cross_fade (blur_animation.value);
             base.snapshot (snapshot);
-            snapshot.pop ();
+            snapshot.push_opacity (blur_animation.value);
         }
 
         Gdk.RGBA black = { 0, 0, 0, 1 };
