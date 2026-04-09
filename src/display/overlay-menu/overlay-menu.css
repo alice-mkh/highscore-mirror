@@ -1,6 +1,8 @@
 overlay-menu {
-  background: rgb(0 0 0 / var(--dim-opacity));
+  background: rgb(12 12 13 / var(--menu-opacity));
   color: white;
+
+  --menu-opacity: 60%;
 }
 
 overlay-menu actionbar > revealer > box,
@@ -103,6 +105,10 @@ overlay-menu.compact .overlay-menu-row {
 }
 
 @media(prefers-contrast: more) {
+  overlay-menu {
+    --menu-opacity: 80%;
+  }
+
   .overlay-menu-row:selected {
     background: white;
     color: black;
