@@ -5,8 +5,12 @@ public class Highscore.BlurBin : Adw.Bin {
     private const float DOWNSCALE = 32;
     private const float BLUR_RADIUS = 5;
     private const float SATURATION_VALUE = 1.5f;
+    private const float NOISE_OPACITY = 0.025f;
+    private const int NOISE_WIDTH = 256;
+    private const int NOISE_HEIGHT = 256;
 
     private Gdk.Texture blurred_texture;
+    private Gdk.Texture noise_texture;
     private Adw.TimedAnimation blur_animation;
 
     public bool blurred { get; set; }
@@ -42,6 +46,28 @@ public class Highscore.BlurBin : Adw.Bin {
 
             queue_draw ();
         });
+
+        noise_texture = create_noise_texture (NOISE_WIDTH, NOISE_HEIGHT);
+    }
+
+    private Gdk.Texture create_noise_texture (int w, int h) {
+        uint8[] data = new uint8[w * h * 2];
+
+        // Make sure it's deterministic
+        Random.set_seed (1);
+
+        for (int x = 0; x < w; x++) {
+            for (int y = 0; y < h; y++) {
+                // White noise
+                int color = Random.int_range (0, 512);
+                uint8 value = (uint8) (color >= 256 ? color - 256 : 256 - color);
+
+                data[(y * w + x) * 2 + 0] = (uint8) (color >> 1);
+                data[(y * w + x) * 2 + 1] = value;
+            }
+        }
+
+        return new Gdk.MemoryTexture (w, h, G8A8_PREMULTIPLIED, new Bytes.take (data), w * 2);
     }
 
     private void do_invalidate () {
@@ -54,6 +80,10 @@ public class Highscore.BlurBin : Adw.Bin {
         Gdk.Texture texture,
         Graphene.Rect bounds
     ) {
+        // GTK has a way to do mirrored repeats internally, and does these
+        // for backdrop-filter: blur(). We don't, so simulate it by
+        // rendering the same texture 9 times
+
         // Center
         snapshot.append_texture (texture, bounds);
 
@@ -111,11 +141,12 @@ public class Highscore.BlurBin : Adw.Bin {
         int v_inset = top_inset + bottom_inset;
 
         if (blurred_texture != null &&
-            (blurred_texture.width != w - h_inset ||
-            blurred_texture.height != h - v_inset)) {
+            (blurred_texture.width != w ||
+            blurred_texture.height != h)) {
             blurred_texture = null;
         }
 
+        Graphene.Rect full_bounds = {{ 0, 0 }, { w, h }};
         Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
         Graphene.Rect scaled_bounds = {
             { 0, 0 },
@@ -127,10 +158,6 @@ public class Highscore.BlurBin : Adw.Bin {
 
         if (blurred_texture == null) {
             var renderer = get_native ().get_renderer ();
-
-            // GTK has a way to do mirrored repeats internally, and does these
-            // for backdrop-filter: blur(). We don't, so simulate it by
-            // rendering the same texture 9 times
 
             var snapshot2 = new Gtk.Snapshot ();
             // Downscale the image first, we'll blur that so we get better performance
@@ -159,7 +186,51 @@ public class Highscore.BlurBin : Adw.Bin {
 
             node = snapshot2.free_to_node ();
 
-            blurred_texture = renderer.render_texture (node, scaled_bounds);
+            texture = renderer.render_texture (node, scaled_bounds);
+
+            snapshot2 = new Gtk.Snapshot ();
+
+            Gdk.RGBA black = { 0, 0, 0, 1 };
+
+            if (top_inset > 0) {
+                snapshot2.append_color (
+                    black, {{ 0, 0 }, { w, top_inset }}
+                );
+            }
+
+            if (bottom_inset > 0) {
+                snapshot2.append_color (
+                    black, {{ 0, h - bottom_inset }, { w, bottom_inset }}
+                );
+            }
+
+            if (left_inset > 0) {
+                snapshot2.append_color (
+                    black, {{ 0, top_inset }, { left_inset, h - v_inset }}
+                );
+            }
+
+            if (right_inset > 0) {
+                snapshot2.append_color (
+                    black,
+                    {{ w - right_inset, top_inset }, { right_inset, h - v_inset }}
+                );
+            }
+
+            snapshot2.translate ({ left_inset, top_inset });
+            snapshot2.append_texture (texture, bounds);
+
+            Graphene.Rect noise_bounds = {{ 0, 0 }, { noise_texture.width, noise_texture.height }};
+
+            snapshot2.push_repeat (bounds, noise_bounds);
+            snapshot2.push_opacity (NOISE_OPACITY);
+            snapshot2.append_texture (noise_texture, noise_bounds);
+            snapshot2.pop ();
+            snapshot2.pop ();
+
+            node = snapshot2.free_to_node ();
+
+            blurred_texture = renderer.render_texture (node, full_bounds);
         }
 
         if (playing) {
@@ -167,35 +238,7 @@ public class Highscore.BlurBin : Adw.Bin {
             snapshot.push_opacity (blur_animation.value);
         }
 
-        Gdk.RGBA black = { 0, 0, 0, 1 };
-
-        if (top_inset > 0) {
-            snapshot.append_color (
-                black, {{ 0, 0 }, { w, top_inset }}
-            );
-        }
-
-        if (bottom_inset > 0) {
-            snapshot.append_color (
-                black, {{ 0, h - bottom_inset }, { w, bottom_inset }}
-            );
-        }
-
-        if (left_inset > 0) {
-            snapshot.append_color (
-                black, {{ 0, top_inset }, { left_inset, h - v_inset }}
-            );
-        }
-
-        if (right_inset > 0) {
-            snapshot.append_color (
-                black,
-                {{ w - right_inset, top_inset }, { right_inset, h - v_inset }}
-            );
-        }
-
-        snapshot.translate ({ left_inset, top_inset });
-        snapshot.append_texture (blurred_texture, bounds);
+        snapshot.append_texture (blurred_texture, full_bounds);
 
         if (playing)
             snapshot.pop ();
