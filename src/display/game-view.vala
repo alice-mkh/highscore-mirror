@@ -77,7 +77,7 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     [GtkChild]
-    private unowned BlurBin blur_bin;
+    private unowned FastBlurBin blur_bin;
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
