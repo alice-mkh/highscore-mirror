@@ -52,6 +52,18 @@ public class Highscore.FastBlurBin : Adw.Bin {
         noise_texture = create_noise_texture (NOISE_WIDTH, NOISE_HEIGHT);
     }
 
+    public override void realize () {
+        base.realize ();
+
+        get_native ().get_surface ().notify["scale"].connect (do_invalidate);
+    }
+
+    public override void unrealize () {
+        get_native ().get_surface ().notify["scale"].disconnect (do_invalidate);
+
+        base.unrealize ();
+    }
+
     private Gdk.Texture create_noise_texture (int w, int h) {
         uint8[] data = new uint8[w * h * 2];
 
@@ -135,6 +147,8 @@ public class Highscore.FastBlurBin : Adw.Bin {
         int h_inset = left_inset + right_inset;
         int v_inset = top_inset + bottom_inset;
 
+        float scale = (float) get_native ().get_surface ().scale;
+
         Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
 
         Gdk.RGBA black = { 0, 0, 0, 1 };
@@ -167,7 +181,7 @@ public class Highscore.FastBlurBin : Adw.Bin {
         snapshot.translate ({ left_inset, top_inset });
         snapshot.append_texture (blurred_texture, bounds);
 
-        Graphene.Rect noise_bounds = {{ 0, 0 }, { noise_texture.width, noise_texture.height }};
+        Graphene.Rect noise_bounds = {{ 0, 0 }, { (float) noise_texture.width / scale, (float) noise_texture.height / scale }};
 
         snapshot.push_repeat (bounds, noise_bounds);
         snapshot.push_opacity (NOISE_OPACITY);
@@ -188,14 +202,15 @@ public class Highscore.FastBlurBin : Adw.Bin {
         int h = get_height ();
         int h_inset = left_inset + right_inset;
         int v_inset = top_inset + bottom_inset;
+        float scale = (float) get_native ().get_surface ().scale;
 
-        Graphene.Rect full_bounds = {{ 0, 0 }, { w, h }};
+        Graphene.Rect cached_bounds = {{ 0, 0 }, { w * scale, h * scale }};
         Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
         Graphene.Rect scaled_bounds = {
             { 0, 0 },
             {
-                Math.floorf (bounds.size.width / DOWNSCALE),
-                Math.floorf (bounds.size.height / DOWNSCALE)
+                Math.floorf (bounds.size.width / DOWNSCALE * scale),
+                Math.floorf (bounds.size.height / DOWNSCALE * scale)
             }
         };
 
@@ -222,6 +237,7 @@ public class Highscore.FastBlurBin : Adw.Bin {
 
             snapshot2 = new Gtk.Snapshot ();
 
+            snapshot2.scale (scale, scale);
             snapshot2.push_blur (BLUR_RADIUS);
             snapshot2.push_color_matrix (
                 MathUtils.get_saturation_matrix (SATURATION_VALUE),
@@ -259,11 +275,12 @@ public class Highscore.FastBlurBin : Adw.Bin {
             var renderer = get_native ().get_renderer ();
             var snapshot2 = new Gtk.Snapshot ();
 
+            snapshot2.scale (scale, scale);
             render_blurred_content (snapshot2);
 
             var node = snapshot2.free_to_node ();
 
-            cached_texture = renderer.render_texture (node, full_bounds);
+            cached_texture = renderer.render_texture (node, cached_bounds);
         }
 
         if (playing) {
@@ -271,10 +288,12 @@ public class Highscore.FastBlurBin : Adw.Bin {
             snapshot.push_opacity (blur_animation.value);
         }
 
-        if (cached_texture != null)
-            snapshot.append_texture (cached_texture, full_bounds);
-        else
+        if (cached_texture != null) {
+            snapshot.scale (1 / scale, 1 / scale);
+            snapshot.append_texture (cached_texture, cached_bounds);
+        } else {
             render_blurred_content (snapshot);
+        }
 
         if (playing)
             snapshot.pop ();
