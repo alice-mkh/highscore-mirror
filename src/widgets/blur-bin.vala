@@ -13,7 +13,6 @@ public class Highscore.BlurBin : Adw.Bin {
     private Gdk.Texture cached_texture;
     private Gdk.Texture noise_texture;
     private Adw.TimedAnimation blur_animation;
-    private bool invalidated;
 
     public bool blurred { get; set; }
 
@@ -51,7 +50,6 @@ public class Highscore.BlurBin : Adw.Bin {
         });
 
         noise_texture = create_noise_texture (NOISE_WIDTH, NOISE_HEIGHT);
-        invalidated = true;
     }
 
     private Gdk.Texture create_noise_texture (int w, int h) {
@@ -75,7 +73,7 @@ public class Highscore.BlurBin : Adw.Bin {
     }
 
     private void do_invalidate () {
-        invalidated = true;
+        blurred_texture = null;
         queue_draw ();
     }
 
@@ -201,24 +199,15 @@ public class Highscore.BlurBin : Adw.Bin {
             }
         };
 
-        if (invalidated) {
-            blurred_texture = null;
-            cached_texture = null;
-        }
-
         if (blurred_texture != null &&
             (blurred_texture.width != (int) scaled_bounds.size.width ||
              blurred_texture.height != (int) scaled_bounds.size.height)) {
             blurred_texture = null;
         }
 
-        if (cached_texture != null &&
-            (cached_texture.width != w ||
-             cached_texture.height != h)) {
-            cached_texture = null;
-        }
+        bool invalidated = false;
 
-        if (invalidated) {
+        if (blurred_texture == null) {
             var renderer = get_native ().get_renderer ();
 
             var snapshot2 = new Gtk.Snapshot ();
@@ -249,6 +238,15 @@ public class Highscore.BlurBin : Adw.Bin {
             node = snapshot2.free_to_node ();
 
             blurred_texture = renderer.render_texture (node, scaled_bounds);
+
+            cached_texture = null;
+            invalidated = true;
+        }
+
+        if (cached_texture != null &&
+            (cached_texture.width != w ||
+             cached_texture.height != h)) {
+            cached_texture = null;
         }
 
         // Cache the output if we're rendering it when the child hasn't changed
@@ -270,8 +268,6 @@ public class Highscore.BlurBin : Adw.Bin {
             base.snapshot (snapshot);
             snapshot.push_opacity (blur_animation.value);
         }
-
-        invalidated = false;
 
         if (cached_texture != null)
             snapshot.append_texture (cached_texture, full_bounds);
