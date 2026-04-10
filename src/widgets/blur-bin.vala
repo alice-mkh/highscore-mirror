@@ -10,8 +10,10 @@ public class Highscore.BlurBin : Adw.Bin {
     private const int NOISE_HEIGHT = 256;
 
     private Gdk.Texture blurred_texture;
+    private Gdk.Texture cached_texture;
     private Gdk.Texture noise_texture;
     private Adw.TimedAnimation blur_animation;
+    private bool invalidated;
 
     public bool blurred { get; set; }
 
@@ -34,6 +36,7 @@ public class Highscore.BlurBin : Adw.Bin {
         blur_animation.done.connect (() => {
             if (!blurred) {
                 blurred_texture = null;
+                cached_texture = null;
                 queue_draw ();
             }
         });
@@ -48,6 +51,7 @@ public class Highscore.BlurBin : Adw.Bin {
         });
 
         noise_texture = create_noise_texture (NOISE_WIDTH, NOISE_HEIGHT);
+        invalidated = true;
     }
 
     private Gdk.Texture create_noise_texture (int w, int h) {
@@ -71,7 +75,7 @@ public class Highscore.BlurBin : Adw.Bin {
     }
 
     private void do_invalidate () {
-        blurred_texture = null;
+        invalidated = true;
         queue_draw ();
     }
 
@@ -127,6 +131,53 @@ public class Highscore.BlurBin : Adw.Bin {
         snapshot.restore ();
     }
 
+    private void render_blurred_content (Gtk.Snapshot snapshot) {
+        int w = get_width ();
+        int h = get_height ();
+        int h_inset = left_inset + right_inset;
+        int v_inset = top_inset + bottom_inset;
+
+        Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
+
+        Gdk.RGBA black = { 0, 0, 0, 1 };
+
+        if (top_inset > 0) {
+            snapshot.append_color (
+                black, {{ 0, 0 }, { w, top_inset }}
+            );
+        }
+
+        if (bottom_inset > 0) {
+            snapshot.append_color (
+                black, {{ 0, h - bottom_inset }, { w, bottom_inset }}
+            );
+        }
+
+        if (left_inset > 0) {
+            snapshot.append_color (
+                black, {{ 0, top_inset }, { left_inset, h - v_inset }}
+            );
+        }
+
+        if (right_inset > 0) {
+            snapshot.append_color (
+                black,
+                {{ w - right_inset, top_inset }, { right_inset, h - v_inset }}
+            );
+        }
+
+        snapshot.translate ({ left_inset, top_inset });
+        snapshot.append_texture (blurred_texture, bounds);
+
+        Graphene.Rect noise_bounds = {{ 0, 0 }, { noise_texture.width, noise_texture.height }};
+
+        snapshot.push_repeat (bounds, noise_bounds);
+        snapshot.push_opacity (NOISE_OPACITY);
+        snapshot.append_texture (noise_texture, noise_bounds);
+        snapshot.pop ();
+        snapshot.pop ();
+    }
+
     protected override void snapshot (Gtk.Snapshot snapshot) {
         bool playing = (blur_animation.state == PLAYING);
 
@@ -140,12 +191,6 @@ public class Highscore.BlurBin : Adw.Bin {
         int h_inset = left_inset + right_inset;
         int v_inset = top_inset + bottom_inset;
 
-        if (blurred_texture != null &&
-            (blurred_texture.width != w ||
-            blurred_texture.height != h)) {
-            blurred_texture = null;
-        }
-
         Graphene.Rect full_bounds = {{ 0, 0 }, { w, h }};
         Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
         Graphene.Rect scaled_bounds = {
@@ -156,7 +201,24 @@ public class Highscore.BlurBin : Adw.Bin {
             }
         };
 
-        if (blurred_texture == null) {
+        if (invalidated) {
+            blurred_texture = null;
+            cached_texture = null;
+        }
+
+        if (blurred_texture != null &&
+            (blurred_texture.width != (int) scaled_bounds.size.width ||
+             blurred_texture.height != (int) scaled_bounds.size.height)) {
+            blurred_texture = null;
+        }
+
+        if (cached_texture != null &&
+            (cached_texture.width != w ||
+             cached_texture.height != h)) {
+            cached_texture = null;
+        }
+
+        if (invalidated) {
             var renderer = get_native ().get_renderer ();
 
             var snapshot2 = new Gtk.Snapshot ();
@@ -186,51 +248,22 @@ public class Highscore.BlurBin : Adw.Bin {
 
             node = snapshot2.free_to_node ();
 
-            texture = renderer.render_texture (node, scaled_bounds);
+            blurred_texture = renderer.render_texture (node, scaled_bounds);
+        }
 
-            snapshot2 = new Gtk.Snapshot ();
+        // Cache the output if we're rendering it when the child hasn't changed
+        // This way we speed up repeat drawing (like the transitions), but don't
+        // cache in situations where the screen refreshes every frame (where
+        // caching is slower than just drawing it from scratch)
+        if (!invalidated && cached_texture == null) {
+            var renderer = get_native ().get_renderer ();
+            var snapshot2 = new Gtk.Snapshot ();
 
-            Gdk.RGBA black = { 0, 0, 0, 1 };
+            render_blurred_content (snapshot2);
 
-            if (top_inset > 0) {
-                snapshot2.append_color (
-                    black, {{ 0, 0 }, { w, top_inset }}
-                );
-            }
+            var node = snapshot2.free_to_node ();
 
-            if (bottom_inset > 0) {
-                snapshot2.append_color (
-                    black, {{ 0, h - bottom_inset }, { w, bottom_inset }}
-                );
-            }
-
-            if (left_inset > 0) {
-                snapshot2.append_color (
-                    black, {{ 0, top_inset }, { left_inset, h - v_inset }}
-                );
-            }
-
-            if (right_inset > 0) {
-                snapshot2.append_color (
-                    black,
-                    {{ w - right_inset, top_inset }, { right_inset, h - v_inset }}
-                );
-            }
-
-            snapshot2.translate ({ left_inset, top_inset });
-            snapshot2.append_texture (texture, bounds);
-
-            Graphene.Rect noise_bounds = {{ 0, 0 }, { noise_texture.width, noise_texture.height }};
-
-            snapshot2.push_repeat (bounds, noise_bounds);
-            snapshot2.push_opacity (NOISE_OPACITY);
-            snapshot2.append_texture (noise_texture, noise_bounds);
-            snapshot2.pop ();
-            snapshot2.pop ();
-
-            node = snapshot2.free_to_node ();
-
-            blurred_texture = renderer.render_texture (node, full_bounds);
+            cached_texture = renderer.render_texture (node, full_bounds);
         }
 
         if (playing) {
@@ -238,7 +271,12 @@ public class Highscore.BlurBin : Adw.Bin {
             snapshot.push_opacity (blur_animation.value);
         }
 
-        snapshot.append_texture (blurred_texture, full_bounds);
+        invalidated = false;
+
+        if (cached_texture != null)
+            snapshot.append_texture (cached_texture, full_bounds);
+        else
+            render_blurred_content (snapshot);
 
         if (playing)
             snapshot.pop ();
