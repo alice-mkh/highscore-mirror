@@ -252,8 +252,10 @@ public class Highscore.BlurBin : Adw.Bin {
         // Cache the output if we're rendering it when the child hasn't changed
         // This way we speed up repeat drawing (like the transitions), but don't
         // cache in situations where the screen refreshes every frame (where
-        // caching is slower than just drawing it from scratch)
-        if (!invalidated && cached_texture == null) {
+        // caching is slower than just drawing it from scratch). Additionally,
+        // since we don't invalidate during transitions, always cache, so that
+        // it happens on the first frame instead of the second one.
+        if ((!invalidated || blur_animation.state == PLAYING) && cached_texture == null) {
             var renderer = get_native ().get_renderer ();
             var snapshot2 = new Gtk.Snapshot ();
 
