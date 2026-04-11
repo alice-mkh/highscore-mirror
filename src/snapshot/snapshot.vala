@@ -164,14 +164,23 @@ public class Highscore.Snapshot : Object {
         );
 
         var image = yield creator.create_async (null);
-        bytes = image.get_data ();
+        var encoded_bytes = image.get_data ();
 
         var file = get_screenshot_file ();
         yield file.replace_contents_bytes_async (
-            bytes, null, false, REPLACE_DESTINATION, null, null
+            encoded_bytes, null, false, REPLACE_DESTINATION, null, null
         );
 
-        screenshot = texture;
+        // Recreate the texture in case it's dmabuf-backend
+        if (texture is Gdk.MemoryTexture) {
+            screenshot = texture;
+        } else {
+            screenshot = new Gdk.MemoryTexture (
+                texture.width, texture.height,
+                B8G8R8A8_PREMULTIPLIED,
+                bytes, texture.width * 4
+            );
+        }
     }
 
     public void load_metadata () throws Error {
