@@ -171,10 +171,10 @@ public class Highscore.Snapshot : Object {
             encoded_bytes, null, false, REPLACE_DESTINATION, null, null
         );
 
-        // Recreate the texture in case it's dmabuf-backend
         if (texture is Gdk.MemoryTexture) {
             screenshot = texture;
         } else {
+            // Recreate the texture in case it's dmabuf-backed
             screenshot = new Gdk.MemoryTexture (
                 texture.width, texture.height,
                 B8G8R8A8_PREMULTIPLIED,
