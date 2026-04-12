@@ -32,5 +32,6 @@ curl --location --url "https://gitlab.gnome.org/api/v4/projects/16267/jobs/artif
 tar xf repo.tar
 rm -f repo.tar
 
+flatpak build-update-repo repo
 flatpak $FLATPAK_ARG remote-add highscore-nightly repo --no-gpg-verify
 flatpak $FLATPAK_ARG install highscore-nightly app.drey.Highscore.Devel

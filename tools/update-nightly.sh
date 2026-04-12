@@ -32,4 +32,5 @@ curl --location --url "https://gitlab.gnome.org/api/v4/projects/16267/jobs/artif
 tar xf repo.tar
 rm -f repo.tar
 
+flatpak build-update-repo repo
 flatpak update $FLATPAK_ARG app.drey.Highscore.Devel
