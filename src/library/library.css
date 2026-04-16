@@ -117,6 +117,10 @@ game-cover .empty {
   -gtk-icon-size: 24px;
 }
 
+.library-sidebar row > box {
+  border-spacing: 9px; /* Instead of the default 12px */
+}
+
 entry.search.rounded {
   border-radius: 999px;
   padding: 3px 12px;
