@@ -391,15 +391,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             bool is_active = info.id == active_element;
 
-            if ((interactive && info == hovered_element) || is_active) {
-                var manager = Adw.StyleManager.get_default ();
-                var accent = manager.accent_color;
-
-                rgba = accent.to_standalone_rgba (always_dark || manager.dark);
-
-                if (is_active)
-                    rgba.alpha *= 0.9f;
-            } else if (info.color != null) {
+            if (info.color != null) {
                 var manager = Adw.StyleManager.get_default ();
 
                 rgba = Adw.rgba_to_standalone (info.color, always_dark || manager.dark);
@@ -407,7 +399,11 @@ public class Highscore.InputDiagram : Gtk.Widget {
                 rgba = fg_color;
             }
 
-            if (info.dimmed)
+            if (is_active)
+                rgba.alpha *= info.dimmed ? 0.5f : 0.7f;
+            else if (interactive && info == hovered_element)
+                rgba.alpha *= info.dimmed ? 0.4f : 0.85f;
+            else if (info.dimmed)
                 rgba.alpha *= 0.3f;
 
             draw_element (snapshot, info.id, rgba, info.get_transform (this));
