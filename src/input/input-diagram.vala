@@ -5,6 +5,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private const float DPAD_TILT_PERSPECTIVE = 75;
     private const float DPAD_TILT_ANGLE = 10;
     private const float TRIGGER_TILT_ANGLE = 7.5f;
+    private const int ANIMATION_DURATION_MS = 100;
 
     public signal void element_clicked (string id);
 
@@ -58,7 +59,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
             for (int i = 0; i < animations.length; i++) {
                 var target = new Adw.CallbackAnimationTarget (diagram.queue_draw);
 
-                animations[i] = new Adw.TimedAnimation (diagram, 0, 0, 100, target) {
+                animations[i] = new Adw.TimedAnimation (diagram, 0, 0, ANIMATION_DURATION_MS, target) {
                     easing = EASE_OUT,
                 };
             }
@@ -67,6 +68,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         public override void reset () {
             foreach (var animation in animations) {
                 animation.pause ();
+                animation.value_from = 0;
                 animation.value_to = 0;
                 animation.reset ();
             }
@@ -121,13 +123,14 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             var target = new Adw.CallbackAnimationTarget (diagram.queue_draw);
 
-            animation = new Adw.TimedAnimation (diagram, 0, 0, 100, target) {
+            animation = new Adw.TimedAnimation (diagram, 0, 0, ANIMATION_DURATION_MS, target) {
                 easing = EASE_OUT,
             };
         }
 
         public override void reset () {
             animation.pause ();
+            animation.value_from = 0;
             animation.value_to = 0;
             animation.reset ();
         }
@@ -185,7 +188,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             var target = new Adw.CallbackAnimationTarget (diagram.queue_draw);
 
-            animation = new Adw.TimedAnimation (diagram, 0, 0, 100, target) {
+            animation = new Adw.TimedAnimation (diagram, 0, 0, ANIMATION_DURATION_MS, target) {
                 easing = EASE_OUT,
             };
         }
