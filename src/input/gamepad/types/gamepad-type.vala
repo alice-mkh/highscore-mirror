@@ -72,12 +72,12 @@ public abstract class Highscore.GamepadType : Object {
 
     protected void set_dpad (string dpad_name) {
         this.dpad_name = dpad_name;
-        this.dpad_icon = "gamepad-dpad-symbolic";
+        this.dpad_icon = "gamepad-dpad";
 
         foreach (var dir in InputDirection.all ()) {
             var button = dir.get_button ();
 
-            button_icons[button] = @"gamepad-dpad-$dir-symbolic";
+            button_icons[button] = get_dpad_icon_name (dir);
         }
     }
 
@@ -200,11 +200,20 @@ public abstract class Highscore.GamepadType : Object {
         return trigger_icons[trigger];
     }
 
-    public string? get_dpad_icon_name () {
-        return dpad_icon;
+    public string? get_dpad_icon_name (InputDirection? dir = null) {
+        if (dir != null)
+            return @"$dpad_icon-$dir-symbolic";
+
+        return @"$dpad_icon-symbolic";
     }
 
-    public string? get_dpad_name () {
+    public string? get_dpad_name (InputDirection? dir = null) {
+        if (dir != null) {
+            var dir_name = dir.get_symbol ();
+
+            return "%s (%s)".printf (dpad_name, dir_name);
+        }
+
         return dpad_name;
     }
 
@@ -221,9 +230,8 @@ public abstract class Highscore.GamepadType : Object {
     public string get_stick_icon_name (Gamepad.Stick stick, InputDirection? dir = null) {
         string icon_name = stick_icons[stick];
 
-        if (dir != null) {
+        if (dir != null)
             return @"$icon_name-$dir-symbolic";
-        }
 
         return @"$icon_name-symbolic";
     }
