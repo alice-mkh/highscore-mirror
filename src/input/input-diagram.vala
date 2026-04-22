@@ -11,7 +11,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     private Rsvg.Handle? handle;
     private Rsvg.Rectangle viewport;
-    private double global_scale;
+    public double scale { get; private set; }
 
     public enum ElementType {
         DECORATION,
@@ -336,28 +336,16 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
         viewport = { 0, 0, image_width, image_height };
 
-        global_scale = double.min (
+        scale = double.min (
             (double) height / viewport.height,
             (double) width / viewport.width
         );
 
-        viewport.width *= global_scale;
-        viewport.height *= global_scale;
+        viewport.width *= scale;
+        viewport.height *= scale;
 
         viewport.x = (width - viewport.width) / 2;
         viewport.y = (height - viewport.height) / 2;
-    }
-
-    protected override void realize () {
-        base.realize ();
-
-        get_native ().get_surface ().notify["scale"].connect (queue_draw);
-    }
-
-    protected override void unrealize () {
-        get_native ().get_surface ().notify["scale"].disconnect (queue_draw);
-
-        base.unrealize ();
     }
 
     private void reload_image () {
@@ -423,10 +411,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
             return null;
         }
 
-        ink_rect.x = (ink_rect.x - viewport.x) * global_scale + viewport.x;
-        ink_rect.y = (ink_rect.y - viewport.y) * global_scale + viewport.y;
-        ink_rect.width *= global_scale;
-        ink_rect.height *= global_scale;
+        ink_rect.x = (ink_rect.x - viewport.x) * scale + viewport.x;
+        ink_rect.y = (ink_rect.y - viewport.y) * scale + viewport.y;
+        ink_rect.width *= scale;
+        ink_rect.height *= scale;
 
         return ink_rect;
     }
