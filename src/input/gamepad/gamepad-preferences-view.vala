@@ -162,11 +162,8 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
             diagram.active_control = null;
         });
 
-        Graphene.Point start = bounds.origin;
-        Graphene.Point end = {
-            bounds.origin.x + bounds.size.width,
-            bounds.origin.y + bounds.size.height
-        };
+        Graphene.Point start = bounds.get_top_left ();
+        Graphene.Point end = bounds.get_bottom_right ();
 
         assert (diagram.compute_point (this, start, out start));
         assert (diagram.compute_point (this, end, out end));
