@@ -22,4 +22,23 @@ public class Highscore.PlatformControllerSet : Object {
     public PlatformController? get_controller (string id) {
         return controllers[id];
     }
+
+    public PlatformController[] get_controllers () {
+        PlatformController[] ret = {};
+        var list = new List<PlatformController> ();
+
+        foreach (var id in controllers.get_keys ()) {
+            if (id == default_controller)
+                ret += get_controller (id);
+            else
+                list.prepend (get_controller (id));
+        }
+
+        list.sort (PlatformController.compare);
+
+        foreach (var controller in list)
+            ret += controller;
+
+        return ret;
+    }
 }

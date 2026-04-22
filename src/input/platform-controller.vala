@@ -150,4 +150,8 @@ public class Highscore.PlatformController : Object {
         config.clear ();
         config.load_all ();
     }
+
+    public static int compare (PlatformController a, PlatformController b) {
+        return a.name.collate (b.name);
+    }
 }
