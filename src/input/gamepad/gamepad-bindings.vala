@@ -97,6 +97,50 @@ public class Highscore.GamepadBindings : Object {
 
             return strcmp (a.control, b.control);
         }
+
+        public static Binding for_dpad (string control) {
+            return {
+                type: DPAD,
+                button: null,
+                trigger: null,
+                stick: null,
+                direction: null,
+                control: control
+            };
+        }
+
+        public static Binding for_button (Gamepad.Button button, string control) {
+            return {
+                type: BUTTON,
+                button: button,
+                trigger: null,
+                stick: null,
+                direction: null,
+                control: control
+            };
+        }
+
+        public static Binding for_trigger (Gamepad.Trigger trigger, string control) {
+            return {
+                type: TRIGGER,
+                button: null,
+                trigger: trigger,
+                stick: null,
+                direction: null,
+                control: control
+            };
+        }
+
+        public static Binding for_stick (Gamepad.Stick stick, InputDirection? dir, string control) {
+            return {
+                type: STICK,
+                button: null,
+                trigger: null,
+                stick: stick,
+                direction: dir,
+                control: control
+            };
+        }
     }
 
     public struct Layer {
@@ -129,7 +173,7 @@ public class Highscore.GamepadBindings : Object {
         control_to_bindings[binding.control].add (binding);
     }
 
-    private void add_binding (Binding binding) {
+    public void add_binding (Binding binding) {
         assert ((binding.type == BUTTON) == (binding.button != null));
         assert ((binding.type == TRIGGER) == (binding.trigger != null));
         assert ((binding.type == STICK) == (binding.stick != null));
@@ -140,9 +184,9 @@ public class Highscore.GamepadBindings : Object {
 
         if (parts.length == 4) {
             for (int i = 0; i < 4; i++) {
-                var binding2 = binding;
-                binding2.control = parts[i];
-                binding2.direction = (InputDirection) i;
+                var binding2 = Binding.for_stick (
+                    binding.stick, (InputDirection) i, parts[i]
+                );
                 add_reverse_binding (binding2);
             }
         } else {
@@ -151,55 +195,23 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public void bind_button (Gamepad.Button button, string control) {
-        Binding binding = {
-            type: BUTTON,
-            button: button,
-            trigger: null,
-            stick: null,
-            direction: null,
-            control: control
-        };
-
-        add_binding (binding);
+        add_binding (Binding.for_button (button, control));
     }
 
     public void bind_dpad (string control) {
-        Binding binding = {
-            type: DPAD,
-            button: null,
-            trigger: null,
-            stick: null,
-            direction: null,
-            control: control
-        };
-
-        add_binding (binding);
+        add_binding (Binding.for_dpad (control));
     }
 
     public void bind_trigger (Gamepad.Trigger trigger, string control) {
-        Binding binding = {
-            type: TRIGGER,
-            button: null,
-            trigger: trigger,
-            stick: null,
-            direction: null,
-            control: control
-        };
-
-        add_binding (binding);
+        add_binding (Binding.for_trigger (trigger, control));
     }
 
     public void bind_stick (Gamepad.Stick stick, string control) {
-        Binding binding = {
-            type: STICK,
-            button: null,
-            trigger: null,
-            stick: stick,
-            direction: null,
-            control: control
-        };
+        add_binding (Binding.for_stick (stick, null, control));
+    }
 
-        add_binding (binding);
+    public void bind_stick_for_direction (Gamepad.Stick stick, InputDirection dir, string control) {
+        add_binding (Binding.for_stick (stick, dir, control));
     }
 
     public void bind_stick_to_buttons (
