@@ -63,7 +63,6 @@ public class Highscore.GamepadTypeRegister : Object {
 
     public ListModel list_types () {
         return new Gtk.FlattenListModel (categories);
-
     }
 
     public ListModel list_categories () {
