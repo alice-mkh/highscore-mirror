@@ -111,4 +111,45 @@ namespace Highscore.WidgetUtils {
 
         view.push (page);
     }
+
+    // Same thing as what AdwActionRow and AdwButtonRow do
+    // GtkListBoxRow doesn't know about its own activations, it's emitted on the
+    // list it's in. So, listen to that and transfer it back.
+    public void setup_row_activate_signal (Gtk.ListBoxRow row, string signal_name) {
+        row.notify["parent"].connect (() => {
+            var prev_parent = row.get_data<Gtk.ListBox?> ("parent-listbox");
+
+            if (prev_parent != null) {
+                ulong id = row.get_data<ulong> ("parent-listbox-activated-id");
+                prev_parent.disconnect (id);
+            }
+
+            if (row.parent != null && row.parent is Gtk.ListBox) {
+                var list = row.parent as Gtk.ListBox;
+                ulong id = list.row_activated.connect (row2 => {
+                    if (row != row2)
+                        return;
+
+                    Signal.emit_by_name (row, signal_name);
+                });
+                row.set_data<Gtk.ListBox?> ("parent-listbox", list);
+                row.set_data<ulong> ("parent-listbox-activated-id", id);
+            } else {
+                row.set_data<Gtk.ListBox?> ("parent-listbox", null);
+                row.set_data<ulong> ("parent-listbox-activated-id", 0);
+            }
+        });
+
+        row.destroy.connect (() => {
+            var prev_parent = row.get_data<Gtk.ListBox?> ("parent-listbox");
+
+            if (prev_parent != null) {
+                ulong id = row.get_data<ulong> ("parent-listbox-activated-id");
+                prev_parent.disconnect (id);
+
+                row.set_data<Gtk.ListBox?> ("parent-listbox", null);
+                row.set_data<ulong> ("parent-listbox-activated-id", 0);
+            }
+        });
+    }
 }
