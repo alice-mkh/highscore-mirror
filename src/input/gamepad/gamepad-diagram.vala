@@ -257,7 +257,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         diagram.reset_input ();
     }
 
-    private void element_clicked_cb (string id) {
+    private void element_clicked_cb (string id, double x, double y) {
         var bounds = diagram.get_bounds (id);
 
         if (id == "dpad") {

@@ -7,7 +7,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private const float TRIGGER_TILT_ANGLE = 7.5f;
     private const int ANIMATION_DURATION_MS = 100;
 
-    public signal void element_clicked (string id);
+    public signal void element_clicked (string id, double x, double y);
 
     private Rsvg.Handle? handle;
     private Rsvg.Rectangle viewport;
@@ -509,8 +509,14 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
         var info = find_element (x, y);
 
-        if (info != null)
-            element_clicked (info.id);
+        if (info != null) {
+            var bounds = get_element_bounds (info.id);
+
+            double relative_x = ((x - bounds.x) / bounds.width).clamp (0, 1);
+            double relative_y = ((y - bounds.y) / bounds.height).clamp (0, 1);
+
+            element_clicked (info.id, relative_x, relative_y);
+        }
     }
 
     private void motion_cb (double x, double y) {
