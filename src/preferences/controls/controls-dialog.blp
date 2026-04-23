@@ -13,8 +13,8 @@ template $HighscoreControlsDialog: Adw.Dialog {
     setters {
       view.layout-name: "narrow";
       title.visible: true;
-      diagram_group.visible: true;
-      message_revealer.visible: true;
+      diagram_toolbar.visible: true;
+      message_toolbar.visible: true;
     }
   }
 
@@ -93,8 +93,6 @@ template $HighscoreControlsDialog: Adw.Dialog {
         title: _("Controls");
 
         child: Adw.ToolbarView {
-          bottom-bar-style: raised;
-
           [top]
           Adw.HeaderBar {
             title-widget: Adw.WindowTitle title {
@@ -116,23 +114,40 @@ template $HighscoreControlsDialog: Adw.Dialog {
             }
           }
 
-          [bottom]
-          Revealer message_revealer {
+          [top]
+          Adw.Bin diagram_toolbar {
             visible: false;
-            transition-type: slide_up;
-            reveal-child: bind template.has-status-message;
+            styles [
+              "toolbar",
+            ]
 
-            child: Adw.Bin {
-              child: Label {
-                wrap: true;
-                wrap-mode: word_char;
-                height-request: 34; // Match buttons
-                label: bind template.status-message;
+            child: Adw.Clamp {
+              maximum-size: 300;
+
+              child: $HighscoreControlsDiagram narrow_diagram {
+                controller: bind template.controller;
+                height-for-width: true;
+                can-shrink: true;
+                interactive: true;
+                control-clicked => $control_clicked_cb();
               };
+            };
+          }
+
+          [top]
+          Revealer message_toolbar {
+            visible: false;
+            transition-type: none;
+            reveal-child: bind template.has-status-message;
 
               styles [
                 "toolbar",
               ]
+
+            child: Label {
+              wrap: true;
+              wrap-mode: word_char;
+              label: bind template.status-message;
             };
           }
 
@@ -140,18 +155,6 @@ template $HighscoreControlsDialog: Adw.Dialog {
             styles [
               "controls",
             ]
-
-            Adw.PreferencesGroup diagram_group {
-              visible: false;
-
-              $HighscoreControlsDiagram narrow_diagram {
-                controller: bind template.controller;
-                height-for-width: true;
-                can-shrink: true;
-                interactive: true;
-                control-clicked => $control_clicked_cb();
-              }
-            }
           }
         };
       }
