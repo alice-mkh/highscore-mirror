@@ -12,9 +12,6 @@ template $HighscoreControlsDialog: Adw.Dialog {
 
     setters {
       view.layout-name: "narrow";
-      title.visible: true;
-      diagram_toolbar.visible: true;
-      message_toolbar.visible: true;
     }
   }
 
@@ -48,33 +45,34 @@ template $HighscoreControlsDialog: Adw.Dialog {
             center-widget: Adw.Clamp {
               maximum-size: 500;
 
-              child: $HighscoreControlsDiagram wide_diagram {
-                controller: bind template.controller;
-                height-for-width: true;
-                can-shrink: true;
-                interactive: true;
-                control-clicked => $control_clicked_cb();
+              child: Adw.LayoutSlot {
+                id: "diagram";
               };
             };
 
-            end-widget: Gtk.Revealer {
-              reveal-child: bind template.has-status-message;
-              transition-type: none;
+            end-widget: Adw.LayoutSlot {
               vexpand: true;
-
-              child: Label {
-                margin-top: 6;
-                margin-bottom: 6;
-                wrap: true;
-                wrap-mode: word_char;
-                label: bind template.status-message;
-              };
+              margin-top: 6;
+              margin-bottom: 6;
+              id: "status";
             };
           };
         };
 
-        sidebar: Adw.LayoutSlot {
-          id: "contents";
+        sidebar: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            show-title: false;
+
+            [end]
+            Adw.LayoutSlot {
+              id: "reset";
+            }
+          }
+
+          content: Adw.LayoutSlot {
+            id: "list";
+          };
         };
       };
     }
@@ -82,82 +80,79 @@ template $HighscoreControlsDialog: Adw.Dialog {
     Adw.Layout {
       name: "narrow";
 
-      content: Adw.LayoutSlot {
-        id: "contents";
+      content: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+          [end]
+          Adw.LayoutSlot {
+            id: "reset";
+          }
+        }
+
+        [top]
+        Adw.Bin {
+          styles [
+            "toolbar",
+          ]
+
+          child: Adw.Clamp {
+            maximum-size: 300;
+
+            child: Adw.LayoutSlot {
+              id: "diagram";
+            };
+          };
+        }
+
+        [top]
+        Adw.LayoutSlot {
+          id: "status";
+
+          styles [
+            "toolbar",
+          ]
+        }
+
+        content: Adw.LayoutSlot {
+          id: "list";
+        };
       };
     }
 
-    [contents]
-    Adw.NavigationView nav_view {
-      Adw.NavigationPage {
-        title: _("Controls");
+    [reset]
+    Button {
+      tooltip-text: _("Reset to Defaults");
+      action-name: "controls.reset";
 
-        child: Adw.ToolbarView {
-          [top]
-          Adw.HeaderBar {
-            title-widget: Adw.WindowTitle title {
-              title: bind template.title;
-              visible: false;
-            };
+      child: Adw.ButtonContent {
+        icon-name: "document-revert-symbolic";
+        label: _("_Reset");
+        use-underline: true;
+        can-shrink: true;
+      };
+    }
 
-            [end]
-            Button {
-              tooltip-text: _("Reset to Defaults");
-              action-name: "controls.reset";
+    [diagram]
+    $HighscoreControlsDiagram diagram {
+      controller: bind template.controller;
+      height-for-width: true;
+      can-shrink: true;
+      interactive: true;
+      control-clicked => $control_clicked_cb();
+    }
 
-              child: Adw.ButtonContent {
-                icon-name: "document-revert-symbolic";
-                label: _("_Reset");
-                use-underline: true;
-                can-shrink: true;
-              };
-            }
-          }
+    [status]
+    Label {
+      wrap: true;
+      wrap-mode: word_char;
+      label: bind template.status-message;
+    }
 
-          [top]
-          Adw.Bin diagram_toolbar {
-            visible: false;
-            styles [
-              "toolbar",
-            ]
-
-            child: Adw.Clamp {
-              maximum-size: 300;
-
-              child: $HighscoreControlsDiagram narrow_diagram {
-                controller: bind template.controller;
-                height-for-width: true;
-                can-shrink: true;
-                interactive: true;
-                control-clicked => $control_clicked_cb();
-              };
-            };
-          }
-
-          [top]
-          Revealer message_toolbar {
-            visible: false;
-            transition-type: none;
-            reveal-child: bind template.has-status-message;
-
-              styles [
-                "toolbar",
-              ]
-
-            child: Label {
-              wrap: true;
-              wrap-mode: word_char;
-              label: bind template.status-message;
-            };
-          }
-
-          Adw.PreferencesPage contents {
-            styles [
-              "controls",
-            ]
-          }
-        };
-      }
+    [list]
+    Adw.PreferencesPage contents {
+      styles [
+        "controls",
+      ]
     }
   };
 }

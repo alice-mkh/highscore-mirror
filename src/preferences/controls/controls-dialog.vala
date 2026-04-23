@@ -10,14 +10,11 @@ public class Highscore.ControlsDialog : Adw.Dialog {
     public KeyboardBindings? keyboard_bindings { get; private set; }
 
     public string status_message { get; set; }
-    public bool has_status_message { get; set; }
 
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
     [GtkChild]
-    private unowned ControlsDiagram wide_diagram;
-    [GtkChild]
-    private unowned ControlsDiagram narrow_diagram;
+    private unowned ControlsDiagram diagram;
 
     private HashTable<string, Adw.PreferencesGroup> groups;
     private BindingRow[] rows;
@@ -146,18 +143,15 @@ public class Highscore.ControlsDialog : Adw.Dialog {
         if (row.editing) {
             if (current_row != null && current_row != row) {
                 current_row.editing = false;
-                wide_diagram.highlight_control (null, null);
-                narrow_diagram.highlight_control (null, null);
+                diagram.highlight_control (null, null);
             }
 
             current_row = row;
 
-            wide_diagram.highlight_control (current_row.control, current_row.qualifier);
-            narrow_diagram.highlight_control (current_row.control, current_row.qualifier);
+            diagram.highlight_control (current_row.control, current_row.qualifier);
         } else if (row == current_row) {
             current_row = null;
-            wide_diagram.highlight_control (null, null);
-            narrow_diagram.highlight_control (null, null);
+            diagram.highlight_control (null, null);
         }
 
         update_status_message ();
@@ -272,14 +266,16 @@ public class Highscore.ControlsDialog : Adw.Dialog {
     }
 
     private void update_status_message () {
-        bool editing = (current_row != null);
-        bool error = (error_message != null);
-
-        if (editing)
+        if (current_row != null) {
             status_message = _("Press a key or Escape to cancel");
-        else if (error)
-            status_message = error_message;
+            return;
+        }
 
-        has_status_message = editing || error;
+        if (error_message != null) {
+            status_message = error_message;
+            return;
+        }
+
+        status_message = "";
     }
 }
