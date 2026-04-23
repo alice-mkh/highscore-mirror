@@ -45,6 +45,7 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
       visible: bind template.editing inverted;
       icon-name: "view-more-symbolic";
       valign: center;
+
       menu-model: menu {
         section {
           item {
@@ -75,13 +76,11 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
 
   EventControllerKey {
     propagation-phase: capture;
-
     key-pressed => $key_pressed_cb();
   }
 
   EventControllerFocus {
     propagation-phase: capture;
-
     leave => $focus_leave_cb();
   }
 }
