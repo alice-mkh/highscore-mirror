@@ -57,13 +57,18 @@ template $HighscoreControlsDialog: Adw.Dialog {
               };
             };
 
-            end-widget: Label {
-              height-request: 46; // Match header bar
+            end-widget: Gtk.Revealer {
+              reveal-child: bind template.has-status-message;
+              transition-type: none;
               vexpand: true;
-              wrap: true;
-              wrap-mode: word_char;
-              label: bind template.status-message;
-              visible: bind template.has-status-message;
+
+              child: Label {
+                margin-top: 6;
+                margin-bottom: 6;
+                wrap: true;
+                wrap-mode: word_char;
+                label: bind template.status-message;
+              };
             };
           };
         };
