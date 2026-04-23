@@ -122,10 +122,12 @@ public class Highscore.ControlsConfig : Object {
     public void save_bindings () throws Error {
         var file = get_user_file ();
 
-        if (is_empty ())
-            file.delete ();
-        else
+        if (is_empty ()) {
+            if (file.query_exists ())
+                file.delete ();
+        } else {
             save_to_file (file);
+        }
 
         ControlsWatcher.get_instance ().controls_changed (id);
     }
@@ -133,10 +135,12 @@ public class Highscore.ControlsConfig : Object {
     public void save_bindings_for_game () throws Error requires (game != null) {
         var file = get_user_file_for_game (game);
 
-        if (is_empty ())
-            file.delete ();
-        else
+        if (is_empty ()) {
+            if (file.query_exists ())
+                file.delete ();
+        } else {
             save_to_file (file);
+        }
 
         ControlsWatcher.get_instance ().game_controls_changed (game, id);
     }
