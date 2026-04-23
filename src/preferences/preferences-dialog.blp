@@ -45,17 +45,17 @@ template $HighscorePreferencesDialog: Adw.Dialog {
               }
 
               $HighscorePreferencesSidebarItem {
-                id: "input";
-                title: _("Input");
-                icon-name: "preferences-input-symbolic";
-                page-type: typeof<$HighscorePreferencesInputPage>;
-              }
-
-              $HighscorePreferencesSidebarItem {
                 id: "controls";
                 title: _("Controls");
                 icon-name: "preferences-input-symbolic";
                 page-type: typeof<$HighscorePreferencesControlsPage>;
+              }
+
+              $HighscorePreferencesSidebarItem {
+                id: "input";
+                title: _("Input Devices");
+                icon-name: "preferences-input-symbolic";
+                page-type: typeof<$HighscorePreferencesInputPage>;
               }
             }
 

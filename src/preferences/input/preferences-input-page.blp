@@ -2,16 +2,14 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePreferencesInputPage: Adw.NavigationPage {
-  title: _("Input");
+  title: _("Input Devices");
 
   child: Adw.ToolbarView {
     [top]
     Adw.HeaderBar {}
 
     content: Adw.PreferencesPage {
-      Adw.PreferencesGroup devices_group {
-        title: _("Input Devices");
-      }
+      Adw.PreferencesGroup devices_group {}
 
       Adw.PreferencesGroup gamepads_group {
         title: _("Gamepads");
