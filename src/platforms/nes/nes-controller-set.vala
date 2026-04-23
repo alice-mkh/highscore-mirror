@@ -46,6 +46,11 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         });
         controller.add_control ("mic", toggle_mic_button);
 
+        if (!is_famicom) {
+            controller.get_control ("a").color = RED;
+            controller.get_control ("b").color = RED;
+        }
+
         add_controller (controller);
 
         // Zapper
@@ -88,6 +93,11 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, zapper);
 
         controller.touch_overlay_name = "nes";
+
+        if (!is_famicom) {
+            controller.get_control ("a").color = RED;
+            controller.get_control ("b").color = RED;
+        }
 
         add_controller (controller);
 
