@@ -48,6 +48,18 @@ public class Highscore.SuperNes.ControllerSet : PlatformControllerSet {
             null
         );
 
+        if (region == NORTH_AMERICA) {
+            controller.get_control ("a").color = DARK_PURPLE;
+            controller.get_control ("b").color = DARK_PURPLE;
+            controller.get_control ("x").color = LIGHT_PURPLE;
+            controller.get_control ("y").color = LIGHT_PURPLE;
+        } else {
+            controller.get_control ("a").color = RED;
+            controller.get_control ("b").color = YELLOW;
+            controller.get_control ("x").color = BLUE;
+            controller.get_control ("y").color = GREEN;
+        }
+
         add_controller (controller);
         default_controller = "super-nes";
     }

@@ -80,6 +80,10 @@ install_subdir('controls',
   install_dir: datadir / 'highscore'
 )
 
+install_subdir('controllers',
+  install_dir: datadir / 'highscore'
+)
+
 install_subdir('filters',
   install_dir: datadir / 'highscore'
 )
