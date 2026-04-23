@@ -1,0 +1,285 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/controls-dialog.ui")]
+public class Highscore.ControlsDialog : Adw.Dialog {
+    private const int N_BUILTIN_GROUPS = 1;
+
+    public Platform platform { get; construct; }
+    public PlatformController controller { get; construct; }
+
+    public KeyboardBindings? keyboard_bindings { get; private set; }
+
+    public string status_message { get; set; }
+    public bool has_status_message { get; set; }
+
+    [GtkChild]
+    private unowned Adw.PreferencesPage contents;
+    [GtkChild]
+    private unowned ControlsDiagram wide_diagram;
+    [GtkChild]
+    private unowned ControlsDiagram narrow_diagram;
+
+    private HashTable<string, Adw.PreferencesGroup> groups;
+    private BindingRow[] rows;
+    private ControlsConfig config;
+
+    private BindingRow? current_row;
+    private Settings settings;
+    private string? error_message;
+
+    public ControlsDialog (Platform platform, PlatformController controller) {
+        Object (platform: platform, controller: controller);
+    }
+
+    construct {
+        settings = new Settings ("app.drey.Highscore");
+
+        title = controller.name;
+
+        groups = new HashTable<string, Adw.PreferencesGroup> (str_hash, str_equal);
+        rows = {};
+
+        config = new ControlsConfig (controller.id, null);
+
+        setup_device ();
+        populate ();
+
+        var child = contents.get_first_child ().get_first_child ();
+
+        if (child is Gtk.Viewport) {
+            var viewport = child as Gtk.Viewport;
+            viewport.vscroll_policy = NATURAL;
+        }
+    }
+
+    static construct {
+        install_action ("controls.reset", null, widget => {
+            var self = widget as ControlsDialog;
+
+            self.reset_bindings ();
+        });
+    }
+
+    private void setup_device () {
+        keyboard_bindings = controller.get_keyboard_bindings ();
+    }
+
+    private void populate () {
+        foreach (var section in controller.list_sections ()) {
+            bool has_controls = false;
+
+            foreach (var control in section.list_controls ()) {
+                if (control.get_control_type () != POINTER) {
+                    has_controls = true;
+                    break;
+                }
+            }
+
+            if (!has_controls)
+                continue;
+
+            var group = new Adw.PreferencesGroup () {
+                title = section.title ?? "",
+            };
+
+            int index = (int) groups.size ();
+            contents.insert (group, N_BUILTIN_GROUPS + index);
+
+            groups[section.id] = group;
+
+            foreach (var control in section.list_controls ()) {
+                if (control.get_control_type () != POINTER)
+                    add_control (control);
+            }
+        }
+
+        reload_controls ();
+    }
+
+    private void add_control (Control control) {
+        var qualifiers = control.get_qualifiers ();
+
+        if (qualifiers.length == 0) {
+            add_control_with_qualifier (control, null);
+            return;
+        }
+
+        foreach (var qualifier in qualifiers)
+            add_control_with_qualifier (control, qualifier);
+    }
+
+    private void add_control_with_qualifier (Control control, string? qualifier) {
+        var group = groups[control.section.id];
+
+        assert (group != null);
+
+        var row = new BindingRow (control, qualifier);
+
+        row.notify["editing"].connect (() => {
+            notify_editing_cb (row);
+        });
+
+        group.add (row);
+
+        rows += row;
+
+        row.activated.connect (() => {
+            row.editing = true;
+        });
+
+        row.key_added.connect (key_added_cb);
+        row.keys_replaced.connect (keys_replaced_cb);
+    }
+
+    private void reload_controls () {
+        foreach (var row in rows) {
+            var control = row.control;
+            var qualifier = row.qualifier;
+
+            var keys = keyboard_bindings.get_keys_for_control (control.id, qualifier);
+
+            row.set_keyboard_bindings (keys);
+        }
+    }
+
+    private void notify_editing_cb (BindingRow row) {
+        if (row.editing) {
+            if (current_row != null && current_row != row) {
+                current_row.editing = false;
+                wide_diagram.highlight_control (null, null);
+                narrow_diagram.highlight_control (null, null);
+            }
+
+            current_row = row;
+
+            wide_diagram.highlight_control (current_row.control, current_row.qualifier);
+            narrow_diagram.highlight_control (current_row.control, current_row.qualifier);
+        } else if (row == current_row) {
+            current_row = null;
+            wide_diagram.highlight_control (null, null);
+            narrow_diagram.highlight_control (null, null);
+        }
+
+        update_status_message ();
+    }
+
+    private void save_bindings (BindingRow last_row) {
+        var key_to_row = new HashTable<Keyboard.Key, BindingRow> (direct_hash, direct_equal);
+
+        // Remove duplicates
+        foreach (var row in rows) {
+            foreach (var key in row.get_keys ()) {
+                if (key in key_to_row) {
+                    var other_row = key_to_row[key];
+
+                    // Prioritize keys from the last row, so that if we have
+                    // duplicates, we remove the keys from the other row,
+                    // not from this one
+                    if (other_row == last_row)
+                        other_row = row;
+
+                    Keyboard.Key[] filtered_keys = {};
+
+                    foreach (var k in other_row.get_keys ()) {
+                        if (k != key)
+                            filtered_keys += k;
+                    }
+
+                    other_row.set_keyboard_bindings (filtered_keys);
+                }
+
+                key_to_row[key] = row;
+            }
+        }
+
+        var bindings = new KeyboardBindings ();
+
+        foreach (var row in rows) {
+            string qualified_string;
+
+            if (row.qualifier != null)
+                qualified_string = @"$(row.control.id):$(row.qualifier)";
+            else
+                qualified_string = row.control.id;
+
+            foreach (var key in row.get_keys ())
+                bindings.bind (key, qualified_string);
+        }
+
+        keyboard_bindings = bindings;
+
+        config.set_keyboard_bindings (keyboard_bindings);
+
+        try {
+            config.save_bindings ();
+        } catch (Error e) {
+            critical ("Failed to save bindings: %s", e.message);
+            error_message = e.message;
+        }
+
+        update_status_message ();
+    }
+
+    private void reset_bindings () {
+        config.set_keyboard_bindings (null);
+        try {
+            config.save_bindings ();
+        } catch (Error e) {
+            critical ("Failed to save bindings: %s", e.message);
+            error_message = e.message;
+        }
+
+        update_status_message ();
+
+        setup_device ();
+        reload_controls ();
+    }
+
+    [GtkCallback]
+    private void control_clicked_cb (Control control, Graphene.Rect bounds, double x, double y) {
+        string? qualifier = null;
+        var type = control.get_control_type ();
+
+        if (type == DPAD || type == STICK) {
+            double dx = (x - 0.5) * 2;
+            double dy = (y - 0.5) * 2;
+            double distance = Math.sqrt (dx * dx + dy * dy);
+
+            if (distance < 0.5)
+                return;
+
+            double angle = Math.atan2 (dy, dx);
+
+            var dir = AnalogUtils.find_closest_direction (angle);
+            qualifier = dir.to_string ();
+        }
+
+        foreach (var row in rows) {
+            if (row.control == control && row.qualifier == qualifier) {
+                row.grab_focus ();
+                row.activate ();
+                break;
+            }
+        }
+    }
+
+    private void key_added_cb (BindingRow row, Keyboard.Key key) {
+        save_bindings (row);
+    }
+
+    private void keys_replaced_cb (BindingRow row) {
+        save_bindings (row);
+    }
+
+    private void update_status_message () {
+        bool editing = (current_row != null);
+        bool error = (error_message != null);
+
+        if (editing)
+            status_message = _("Press a key or Escape to cancel");
+        else if (error)
+            status_message = error_message;
+
+        has_status_message = editing || error;
+    }
+}

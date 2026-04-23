@@ -1,0 +1,155 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreControlsDialog: Adw.Dialog {
+  width-request: 360;
+  height-request: 200;
+  content-width: 900;
+  content-height: 600;
+
+  Adw.Breakpoint {
+    condition ("max-width: 550px")
+
+    setters {
+      view.layout-name: "narrow";
+      title.visible: true;
+      diagram_group.visible: true;
+      message_revealer.visible: true;
+    }
+  }
+
+  child: Adw.MultiLayoutView view {
+    Adw.Layout {
+      name: "wide";
+
+      content: Adw.OverlaySplitView {
+        sidebar-position: end;
+        enable-show-gesture: false;
+        enable-hide-gesture: false;
+        sidebar-width-fraction: 0.35;
+        min-sidebar-width: 240;
+        max-sidebar-width: 280;
+
+        content: Adw.ToolbarView {
+          extend-content-to-top-edge: true;
+
+          [top]
+          Adw.HeaderBar {}
+
+          content: CenterBox {
+            orientation: vertical;
+            margin-start: 24;
+            margin-end: 24;
+
+            start-widget: Adw.Bin {
+              height-request: 46; // Match header bar
+            };
+
+            center-widget: Adw.Clamp {
+              maximum-size: 500;
+
+              child: $HighscoreControlsDiagram wide_diagram {
+                controller: bind template.controller;
+                height-for-width: true;
+                can-shrink: true;
+                interactive: true;
+                control-clicked => $control_clicked_cb();
+              };
+            };
+
+            end-widget: Label {
+              height-request: 46; // Match header bar
+              vexpand: true;
+              wrap: true;
+              wrap-mode: word_char;
+              label: bind template.status-message;
+              visible: bind template.has-status-message;
+            };
+          };
+        };
+
+        sidebar: Adw.LayoutSlot {
+          id: "contents";
+        };
+      };
+    }
+
+    Adw.Layout {
+      name: "narrow";
+
+      content: Adw.LayoutSlot {
+        id: "contents";
+      };
+    }
+
+    [contents]
+    Adw.NavigationView nav_view {
+      Adw.NavigationPage {
+        title: _("Controls");
+
+        child: Adw.ToolbarView {
+          bottom-bar-style: raised;
+
+          [top]
+          Adw.HeaderBar {
+            title-widget: Adw.WindowTitle title {
+              title: bind template.title;
+              visible: false;
+            };
+
+            [end]
+            Button {
+              tooltip-text: _("Reset to Defaults");
+              action-name: "controls.reset";
+
+              child: Adw.ButtonContent {
+                icon-name: "document-revert-symbolic";
+                label: _("_Reset");
+                use-underline: true;
+                can-shrink: true;
+              };
+            }
+          }
+
+          [bottom]
+          Revealer message_revealer {
+            visible: false;
+            transition-type: slide_up;
+            reveal-child: bind template.has-status-message;
+
+            child: Adw.Bin {
+              child: Label {
+                wrap: true;
+                wrap-mode: word_char;
+                height-request: 34; // Match buttons
+                label: bind template.status-message;
+              };
+
+              styles [
+                "toolbar",
+              ]
+            };
+          }
+
+          Adw.PreferencesPage contents {
+            styles [
+              "controls",
+            ]
+
+            Adw.PreferencesGroup diagram_group {
+              visible: false;
+
+              $HighscoreControlsDiagram narrow_diagram {
+                controller: bind template.controller;
+                height-for-width: true;
+                can-shrink: true;
+                interactive: true;
+                control-clicked => $control_clicked_cb();
+              }
+            }
+          }
+        };
+      }
+    }
+  };
+}

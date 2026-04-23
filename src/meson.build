@@ -39,6 +39,7 @@ highscore_sources = [
   'input/controls/button-control.vala',
   'input/controls/button-handler.vala',
   'input/controls/control.vala',
+  'input/controls/control-color.vala',
   'input/controls/control-handler.vala',
   'input/controls/dpad-control.vala',
   'input/controls/dpad-handler.vala',
@@ -94,6 +95,7 @@ highscore_sources = [
   'input/control-helpers.vala',
   'input/control-section.vala',
   'input/controls-config.vala',
+  'input/controls-diagram.vala',
   'input/controls-watcher.vala',
   'input/feedbackd-rumble.vala',
   'input/input-device-manager.vala',
@@ -327,6 +329,10 @@ highscore_sources = [
 
   'preferences/backup-restore/preferences-backup-restore-page.vala',
 
+  'preferences/controls/binding-row.vala',
+  'preferences/controls/controls-dialog.vala',
+  'preferences/controls/preferences-controls-page.vala',
+
   'preferences/cores/core-info-page.vala',
   'preferences/cores/core-license-dialog.vala',
   'preferences/cores/preferences-cores-page.vala',
@@ -516,6 +522,10 @@ highscore_blueprints = [
 
   'preferences/backup-restore/preferences-backup-restore-page.blp',
 
+  'preferences/controls/binding-row.blp',
+  'preferences/controls/controls-dialog.blp',
+  'preferences/controls/preferences-controls-page.blp',
+
   'preferences/cores/core-info-page.blp',
   'preferences/cores/core-license-dialog.blp',
   'preferences/cores/preferences-cores-page.blp',
@@ -626,5 +636,3 @@ executable('highscore', highscore_sources,
   vala_args: highscore_vala_args,
   install: true,
 )
-
-

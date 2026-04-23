@@ -50,6 +50,13 @@ template $HighscorePreferencesDialog: Adw.Dialog {
                 icon-name: "preferences-input-symbolic";
                 page-type: typeof<$HighscorePreferencesInputPage>;
               }
+
+              $HighscorePreferencesSidebarItem {
+                id: "controls";
+                title: _("Controls");
+                icon-name: "preferences-input-symbolic";
+                page-type: typeof<$HighscorePreferencesControlsPage>;
+              }
             }
 
             Adw.SidebarSection {

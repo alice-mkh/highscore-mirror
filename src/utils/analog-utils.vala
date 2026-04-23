@@ -21,4 +21,17 @@ namespace Highscore.AnalogUtils {
                 assert_not_reached ();
         }
     }
+
+    public InputDirection find_closest_direction (double angle) {
+        if (angle <= Math.PI / 4 && angle >= -Math.PI / 4)
+            return RIGHT;
+
+        if (angle < 0 && angle >= -3 * Math.PI / 4)
+            return UP;
+
+        if (angle > 0 && angle <= 3 * Math.PI / 4)
+            return DOWN;
+
+        return LEFT;
+    }
 }

@@ -1,0 +1,87 @@
+using Gtk 4.0;
+
+template $HighscoreBindingRow: Gtk.ListBoxRow {
+  styles [
+    "binding",
+  ]
+
+  child: Box {
+    orientation: horizontal;
+
+    $HighscoreIconLabel label {
+      hexpand: true;
+      halign: start;
+    }
+
+    Stack stack {
+      hhomogeneous: false;
+      vhomogeneous: false;
+      valign: center;
+
+      Label placeholder {
+        label: _("None");
+
+        styles [
+          "dimmed",
+        ]
+      }
+
+      Box bindings_box {
+        orientation: horizontal;
+        spacing: 6;
+      }
+
+      Label editing_placeholder {
+        margin-end: 12;
+        label: _("Press a Key");
+
+        styles [
+          "dimmed",
+        ]
+      }
+    }
+
+    MenuButton {
+      visible: bind template.editing inverted;
+      icon-name: "view-more-symbolic";
+      valign: center;
+      menu-model: menu {
+        section {
+          item {
+            label: _("_Clear");
+            action: "binding.clear";
+          }
+
+          item {
+            label: _("_Add Key");
+            action: "binding.add-key";
+            hidden-when: "action-disabled";
+          }
+
+          item {
+            label: _("_Add Control");
+            action: "binding.add-control";
+            hidden-when: "action-disabled";
+          }
+        }
+      };
+
+      styles [
+        "flat",
+        "circular",
+      ]
+    }
+  };
+
+  EventControllerKey {
+    propagation-phase: capture;
+
+    key-pressed => $key_pressed_cb();
+  }
+
+  EventControllerFocus {
+    propagation-phase: capture;
+
+    leave => $focus_leave_cb();
+  }
+}

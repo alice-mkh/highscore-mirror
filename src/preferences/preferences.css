@@ -2,6 +2,10 @@
   margin: 6px;
 }
 
+.controller-icon {
+  -gtk-icon-size: 24px;
+}
+
 .menu header {
   padding: 0;
 }
@@ -12,4 +16,46 @@
 
 .legal {
   padding: 9px 12px;
+}
+
+/* Permanent focus ring for these */
+
+row.binding:focus {
+  outline-color: color-mix(in srgb, var(--accent-color) 50%, transparent);
+  outline-width: 2px;
+  outline-offset: -1px;
+}
+
+@media (prefers-contrast: more) {
+  row.binding:focus {
+    outline-color: color-mix(in srgb, var(--accent-color) 80%, transparent);
+  }
+}
+
+row.binding > box {
+  border-spacing: 6px;
+  min-height: 50px;
+}
+
+row.binding > box:dir(ltr) {
+  margin-left: 12px;
+  margin-right: 6px;
+}
+
+row.binding > box:dir(rtl) {
+  margin-right: 12px;
+  margin-left: 6px;
+}
+
+row.control > icon-label {
+  margin-left: 12px;
+  margin-right: 12px;
+  border-spacing: 6px;
+  min-height: 50px;
+}
+
+preferencespage.controls > scrolledwindow > viewport > clamp > box {
+  margin-top: 0;
+  margin-bottom: 12px;
+  border-spacing: 12px;
 }

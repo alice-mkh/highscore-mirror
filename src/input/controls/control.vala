@@ -31,6 +31,7 @@ public abstract class Highscore.Control : Object {
     public string name { get; construct; }
 
     public unowned ControlSection section { get; set; }
+    public ControlColor color { get; set; default = DEFAULT; }
 
     public abstract ControlType get_control_type ();
 
