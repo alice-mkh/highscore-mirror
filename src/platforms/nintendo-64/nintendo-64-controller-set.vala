@@ -58,6 +58,14 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             null
         );
 
+        controller.get_control ("a").color = BLUE;
+        controller.get_control ("b").color = GREEN;
+        controller.get_control ("c-up").color = YELLOW;
+        controller.get_control ("c-left").color = YELLOW;
+        controller.get_control ("c-down").color = YELLOW;
+        controller.get_control ("c-right").color = YELLOW;
+        controller.get_control ("start").color = RED;
+
         add_controller (controller);
         default_controller = "nintendo-64";
     }
