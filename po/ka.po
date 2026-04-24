@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-24 13:46+0000\n"
-"PO-Revision-Date: 2026-03-26 08:25+0100\n"
+"POT-Creation-Date: 2026-04-24 01:43+0000\n"
+"PO-Revision-Date: 2026-04-24 04:39+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -21,7 +21,7 @@ msgstr ""
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
-#: src/main-window.vala:80 src/standalone-window.blp:5
+#: src/main-window.vala:79 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "უმაღლესი ქულა"
 
@@ -210,14 +210,14 @@ msgstr "WonderSwan-ის ფერი"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/preferences-general-page.blp:13
+#: src/preferences/general/preferences-general-page.blp:14
 msgid "Library"
 msgstr "ბიბლიოთეკა"
 
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:821 src/library/library-page.vala:824
+#: src/library/library-page.vala:820 src/library/library-page.vala:823
 msgid "Back"
 msgstr "უკან"
 
@@ -282,111 +282,112 @@ msgstr "_დახმარება"
 msgid "_About Highscore"
 msgstr "Highscore-ის შეს_ახებ"
 
-#: src/display/display-page.vala:350
+#: src/display/display-page.vala:349
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:367
+#: src/display/display-page.vala:366
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr ""
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:524
+#: src/preferences/cores/preferences-cores-page.vala:169
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr ""
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:571
 msgid "Install firmware to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:589
+#: src/display/display-page.vala:573
 #, c-format
 msgid "Install %s to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:581
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:587
 msgid "Missing Firmware"
 msgstr ""
 
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:590
 msgid "Install _Firmware"
 msgstr ""
 
-#: src/display/display-page.vala:612 src/standalone-window.vala:75
+#: src/display/display-page.vala:596 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:613
+#: src/display/display-page.vala:597
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:686
+#: src/display/display-page.vala:670
 msgid "Unable to stop core"
 msgstr ""
 
-#: src/display/display-page.vala:717 src/display/display-page.vala:733
+#: src/display/display-page.vala:701 src/display/display-page.vala:717
 msgid "Missing Core"
 msgstr ""
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:702
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:720
+#: src/display/display-page.vala:704
 msgid "Install _Extension"
 msgstr ""
 
-#: src/display/display-page.vala:734
+#: src/display/display-page.vala:718
 #, c-format
 msgid "No %s core found"
 msgstr ""
 
-#: src/display/display-page.vala:755 src/display/secondary-window.vala:182
+#: src/display/display-page.vala:739 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "თამაში ავარიულად დასრულდა"
 
-#: src/display/display-page.vala:821
+#: src/display/display-page.vala:805
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:868
+#: src/display/display-page.vala:852
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "მონაცემების შენახვა და გაჩერება ჩავარდა: %s"
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:857
 msgid "Game Powered Off"
 msgstr ""
 
-#: src/display/display-page.vala:874
+#: src/display/display-page.vala:858
 msgid "Press Restart to continue"
 msgstr ""
 
-#: src/display/display-page.vala:876
+#: src/display/display-page.vala:860
 msgid "Restart"
 msgstr "გადატვირთვა"
 
-#: src/display/display-page.vala:927 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:911 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – შეჩერებულია"
 
-#: src/display/display-page.vala:929 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:913 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "შეჩერება"
 
-#: src/display/display-page.vala:953 src/display/secondary-window.vala:162
+#: src/display/display-page.vala:937 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -394,38 +395,38 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:972
 #, c-format
 msgid "Playing %s"
 msgstr "%s-ის დაკვრა"
 
-#: src/display/display-page.vala:1168
+#: src/display/display-page.vala:1152
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1172
+#: src/display/display-page.vala:1156
 msgid "Click to view controls"
 msgstr "დააწკაპუნეთ კონტროლის ელემენტების სანახავად"
 
-#: src/display/display-page.vala:1198
+#: src/display/display-page.vala:1182
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:1230
+#: src/display/display-page.vala:1214
 msgid "Saving Screenshot"
 msgstr "ეკრანის ანაბეჭდის შენახვა"
 
-#: src/display/display-page.vala:1244
+#: src/display/display-page.vala:1228
 msgid "Screenshot Saved"
 msgstr "ეკრანის ანაბეჭდი შენახულია"
 
-#: src/display/display-page.vala:1245
+#: src/display/display-page.vala:1229
 msgid "Click to open"
 msgstr "დააწკაპუნეთ გასახსნელად"
 
-#: src/display/display-page.vala:1248
+#: src/display/display-page.vala:1232
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr ""
@@ -450,7 +451,7 @@ msgstr "კლავიატურა"
 #: src/input/input-device-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48
 #: src/preferences/input/input-device-row.vala:60
-#: src/preferences/input/preferences-input-page.blp:44
+#: src/preferences/input/preferences-input-page.blp:39
 msgid "Touchscreen"
 msgstr "სენსორული ეკრანი"
 
@@ -471,7 +472,7 @@ msgid "Face Buttons"
 msgstr ""
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:223
+#: src/input/controls-config.vala:222
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "C ღილაკები"
@@ -513,17 +514,17 @@ msgstr ""
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:817
+#: src/library/library-page.vala:816
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
 #: src/platforms/nes/nes-controller-set.vala:38
-#: src/platforms/nes/nes-controller-set.vala:77
-#: src/platforms/nes/nes-controller-set.vala:114
+#: src/platforms/nes/nes-controller-set.vala:82
+#: src/platforms/nes/nes-controller-set.vala:124
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
 #: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
-#: src/preferences/preferences-backup-restore-page.vala:37
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:37
 msgid "Select"
 msgstr "არჩევა"
 
@@ -535,11 +536,11 @@ msgstr "ეკრანის ანაბეჭდები"
 msgid "Not a firmware"
 msgstr ""
 
-#: src/input/controls-config.vala:226
+#: src/input/controls-config.vala:225
 msgid "Control Pad and L"
 msgstr ""
 
-#: src/input/controls-config.vala:229
+#: src/input/controls-config.vala:228
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -552,7 +553,7 @@ msgstr ""
 msgid "Right Stick"
 msgstr ""
 
-#: src/input/controls-config.vala:232
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -626,8 +627,8 @@ msgstr "+დაწყება"
 #: src/platforms/game-boy/game-boy-controller-set.vala:33
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
 #: src/platforms/nes/nes-controller-set.vala:39
-#: src/platforms/nes/nes-controller-set.vala:78
-#: src/platforms/nes/nes-controller-set.vala:115
+#: src/platforms/nes/nes-controller-set.vala:83
+#: src/platforms/nes/nes-controller-set.vala:125
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
 #: src/platforms/super-nes/super-nes-controller-set.vala:47
@@ -773,7 +774,7 @@ msgstr ""
 #: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/nes/nes-controller-set.vala:24
-#: src/platforms/nes/nes-controller-set.vala:63
+#: src/platforms/nes/nes-controller-set.vala:68
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
@@ -936,6 +937,7 @@ msgstr "სცადეთ სხვა ძებნა"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/controls/binding-row.blp:22
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
 msgstr "არცერთი"
@@ -1033,8 +1035,8 @@ msgstr ""
 msgid "Scanning…"
 msgstr "სკანირება…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1019
-#: src/properties/properties-main-page.vala:66
+#: src/library/library-page.blp:65 src/library/library-page.vala:1018
+#: src/properties/properties-main-page.vala:69
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -1056,8 +1058,8 @@ msgstr "თამაშების ძებნა"
 msgid "Open Library Folder"
 msgstr ""
 
-#: src/library/library-page.blp:233 src/library/library-page.vala:654
-#: src/library/library-page.vala:685
+#: src/library/library-page.blp:233 src/library/library-page.vala:653
+#: src/library/library-page.vala:684
 msgid "No Games Found"
 msgstr ""
 
@@ -1065,16 +1067,16 @@ msgstr ""
 msgid "_Rescan Library"
 msgstr ""
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:652
+#: src/library/library-page.vala:25 src/library/library-page.vala:651
 #: src/application.vala:202
 msgid "All Games"
 msgstr ""
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:662
+#: src/library/library-page.vala:29 src/library/library-page.vala:661
 msgid "Recently Played"
 msgstr "ახლახანს დაკრული"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:672
+#: src/library/library-page.vala:33 src/library/library-page.vala:671
 msgid "Starred"
 msgstr "ვარსკვლავდასმული"
 
@@ -1082,107 +1084,107 @@ msgstr "ვარსკვლავდასმული"
 msgid "Firmware Missing"
 msgstr ""
 
-#: src/library/library-page.vala:523
-#: src/preferences/preferences-backup-restore-page.vala:291
+#: src/library/library-page.vala:522
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:293
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr ""
 
-#: src/library/library-page.vala:533 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:532 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:582 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:581 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "გაუქმება…"
 
-#: src/library/library-page.vala:636
+#: src/library/library-page.vala:635
 #, c-format
 msgid "Game file extensions: %s"
 msgstr ""
 
-#: src/library/library-page.vala:655 src/library/library-page.vala:686
+#: src/library/library-page.vala:654 src/library/library-page.vala:685
 msgid "Add some games to your library"
 msgstr ""
 
-#: src/library/library-page.vala:664
+#: src/library/library-page.vala:663
 msgid "No Recent Games"
 msgstr ""
 
-#: src/library/library-page.vala:665
+#: src/library/library-page.vala:664
 msgid "Games will appear here if you play them"
 msgstr ""
 
-#: src/library/library-page.vala:674
+#: src/library/library-page.vala:673
 msgid "No Starred Games"
 msgstr ""
 
-#: src/library/library-page.vala:675
+#: src/library/library-page.vala:674
 msgid "Starred games will appear here"
 msgstr ""
 
-#: src/library/library-page.vala:823
+#: src/library/library-page.vala:822
 msgid "Run"
 msgstr "გაშვება"
 
-#: src/library/library-page.vala:907
+#: src/library/library-page.vala:906
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr ""
 
-#: src/library/library-page.vala:910
+#: src/library/library-page.vala:909
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr ""
 
-#: src/library/library-page.vala:913
+#: src/library/library-page.vala:912
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr ""
 
-#: src/library/library-page.vala:921
+#: src/library/library-page.vala:920
 msgid "_Undo"
 msgstr "გა_უქმება"
 
-#: src/library/library-page.vala:932
+#: src/library/library-page.vala:931
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:939
+#: src/library/library-page.vala:938
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:946
+#: src/library/library-page.vala:945
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/library/library-page.vala:1000
+#: src/library/library-page.vala:999
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr ""
 
-#: src/library/library-page.vala:1015
+#: src/library/library-page.vala:1014
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr ""
 
-#: src/library/library-page.vala:1016
+#: src/library/library-page.vala:1015
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 
-#: src/library/library-page.vala:1020 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1019 src/snapshot/snapshot-row.blp:100
 msgid "_Delete"
 msgstr "_წაშლა"
 
@@ -1193,7 +1195,7 @@ msgstr ""
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:31
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:110
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:131
-#: src/platforms/nes/nes-controller-set.vala:108
+#: src/platforms/nes/nes-controller-set.vala:118
 msgid "Button"
 msgstr "ღილაკი"
 
@@ -1353,7 +1355,7 @@ msgstr "ჯოისტიკი"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
 #: src/platforms/nes/nes-controller-set.vala:32
-#: src/platforms/nes/nes-controller-set.vala:71
+#: src/platforms/nes/nes-controller-set.vala:76
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
 #: src/platforms/super-nes/super-nes-controller-set.vala:32
@@ -1368,7 +1370,7 @@ msgstr "A ღილაკი"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
 #: src/platforms/nes/nes-controller-set.vala:33
-#: src/platforms/nes/nes-controller-set.vala:72
+#: src/platforms/nes/nes-controller-set.vala:77
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
 #: src/platforms/super-nes/super-nes-controller-set.vala:33
@@ -1422,7 +1424,7 @@ msgstr "საჭიროებს გადატვირთვას"
 
 #. Translators: the %s will be either "Super Game Boy ROM"
 #. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
-#: src/platforms/game-boy/game-boy-properties.vala:124
+#: src/platforms/game-boy/game-boy-properties.vala:127
 #, c-format
 msgid "Requires %s"
 msgstr ""
@@ -1490,7 +1492,7 @@ msgid "Paddle Control"
 msgstr ""
 
 #: src/platforms/master-system/master-system-controller-set.vala:68
-#: src/platforms/nes/nes-controller-set.vala:104
+#: src/platforms/nes/nes-controller-set.vala:114
 msgid "Paddle"
 msgstr ""
 
@@ -1614,12 +1616,12 @@ msgstr "NES კონტროლერი"
 msgid "Toggle Mic"
 msgstr "მიკროფონის ჩართ/გამორთ"
 
-#: src/platforms/nes/nes-controller-set.vala:56
-#: src/platforms/nes/nes-controller-set.vala:82
+#: src/platforms/nes/nes-controller-set.vala:61
+#: src/platforms/nes/nes-controller-set.vala:87
 msgid "Zapper"
 msgstr "Zapper"
 
-#: src/platforms/nes/nes-controller-set.vala:99
+#: src/platforms/nes/nes-controller-set.vala:109
 msgid "Arkanoid Controller"
 msgstr "Arkanoid კონტროლერი"
 
@@ -1666,7 +1668,8 @@ msgid "C (→) Button"
 msgstr "ღილაკი C (→)"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-#: src/preferences/preferences-dialog.blp:84
+#: src/preferences/performance/preferences-performance-page.blp:5
+#: src/preferences/preferences-dialog.blp:81
 msgid "Performance"
 msgstr "წარმადობა"
 
@@ -2156,112 +2159,401 @@ msgstr ""
 msgid "Rotate to Landscape"
 msgstr ""
 
-#: src/preferences/input/input-device-row.vala:57
-#: src/preferences/preferences-general-page.vala:87
-msgid "Auto"
-msgstr "ავტო"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:5
+#: src/preferences/preferences-dialog.blp:88
+msgid "Backup & Restore"
+msgstr "მარქაფი და აღდგენა"
 
-#: src/preferences/input/preferences-input-page.blp:7
-#: src/preferences/preferences-dialog.blp:60
-msgid "Input"
-msgstr "შეყვანა"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:13
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "სწრაფი ასლები"
 
-#: src/preferences/input/preferences-input-page.blp:16
-msgid "Input Devices"
-msgstr "შეტანის მოწყობილობები"
-
-#: src/preferences/input/preferences-input-page.blp:20
-#: src/preferences/input/preferences-input-page.blp:24
-#: src/welcome/welcome-gamepads-page.blp:11
-msgid "Gamepads"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:14
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
 msgstr ""
 
-#: src/preferences/input/preferences-input-page.blp:31
-msgid "No Gamepads"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:18
+msgid "Create Snapshot Backup"
 msgstr ""
 
-#: src/preferences/input/preferences-input-page.blp:47
-msgid "On-Screen Gamepad"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:24
+msgid "Restore Snapshot Backup"
 msgstr ""
 
-#: src/preferences/input/preferences-input-page.blp:52
-msgid "Haptic Feedback"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:31
+#: src/preferences/firmware/preferences-firmware-page.blp:5
+#: src/preferences/preferences-dialog.blp:72
+msgid "Firmware"
+msgstr "მიკროკოდი"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:32
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
 msgstr ""
 
-#: src/preferences/input/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "დაკავშირებულია"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:36
+msgid "Create Firmware Backup"
+msgstr ""
 
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:42
+msgid "Restore Firmware Backup"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "მარქაფის შენახვა"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:98
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:322
+#, c-format
+msgid "Backup failed: %s"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:234
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:385
+#, c-format
+msgid "Restore failed: %s"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:249
+msgid "No firmware to back up"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:255
+msgid "Highscore Firmware"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:265
+msgid "Creating Firmware Backup"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:299
+msgid "Backup Created"
+msgstr ""
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:300
+msgid "Show in Files"
+msgstr "ფაილებში ჩვენება"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:339
+msgid "Extracting Firmware Backup"
+msgstr ""
+
+#: src/preferences/controls/controls-dialog.vala:279
+msgid "Press a key or Escape to cancel"
+msgstr ""
+
+#: src/preferences/controls/binding-row.blp:36
+msgid "Press a Key"
+msgstr "დააჭირეთ ღილაკს"
+
+#: src/preferences/controls/binding-row.blp:52
+msgid "_Clear"
+msgstr "_გასუფთავება"
+
+#: src/preferences/controls/binding-row.blp:57
+msgid "_Add Key"
+msgstr "ღილ_აკის დამატება"
+
+#: src/preferences/controls/binding-row.blp:63
+msgid "_Add Control"
+msgstr "მმართველის დ_ამატება"
+
+#: src/preferences/controls/controls-dialog.blp:124
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "ნაგულისხმევზე ჩამოყრა"
+
+#: src/preferences/controls/controls-dialog.blp:129
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "ჩამოყ_რა"
 
+#: src/preferences/controls/preferences-controls-page.blp:5
+#: src/preferences/preferences-dialog.blp:49
+msgid "Controls"
+msgstr "მმართველები"
+
+#: src/preferences/cores/core-info-page.blp:15
+msgid "Version"
+msgstr "ვერსია"
+
+#: src/preferences/cores/core-info-page.blp:25
+msgid "Copy Version"
+msgstr ""
+
+#: src/preferences/cores/core-info-page.blp:36
+msgid "Website"
+msgstr "ვებგვერდი"
+
+#: src/preferences/cores/core-info-page.blp:45
+msgid "Platforms"
+msgstr "პლატფორმები"
+
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Credits"
+msgstr "კრედიტები"
+
+#: src/preferences/cores/core-info-page.blp:53
+msgid "Legal"
+msgstr "იურიდიული ინფორმაცია"
+
+#: src/preferences/cores/core-info-page.blp:57
+msgid "License Information"
+msgstr "ინფორმაცია ლიცენზიის შესახებ"
+
+#: src/preferences/cores/core-info-page.vala:128
+msgid "Copied to clipboard"
+msgstr "დაკოპირდა გაცვლის ბაფერში"
+
+#: src/preferences/cores/core-license-dialog.vala:15
+#, c-format
+msgid "%s License"
+msgstr ""
+
+#: src/preferences/cores/preferences-cores-page.blp:5
+#: src/preferences/preferences-dialog.blp:65
+msgid "Cores"
+msgstr "ბირთვები"
+
+#: src/preferences/cores/preferences-cores-page.blp:18
+msgid "Extensions"
+msgstr "გაფართოებები"
+
+#: src/preferences/cores/preferences-cores-page.blp:22
+#: src/preferences/firmware/firmware-row.vala:29
+msgid "Installed"
+msgstr "დაყენებულია"
+
+#: src/preferences/cores/preferences-cores-page.vala:96
+#: src/preferences/firmware/firmware-row.vala:33
+msgid "Missing"
+msgstr "აკლია"
+
+#: src/preferences/cores/preferences-cores-page.vala:147
+#: src/preferences/general/preferences-general-page.vala:87
+#: src/preferences/input/input-device-row.vala:57
+msgid "Auto"
+msgstr "ავტო"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:15
+msgid "Drop Firmware to Install"
+msgstr ""
+
+#: src/preferences/firmware/preferences-firmware-page.blp:28
+msgid "_Install Firmware"
+msgstr ""
+
+#: src/preferences/firmware/preferences-firmware-page.vala:75
+msgid "Select Firmware"
+msgstr ""
+
+#: src/preferences/firmware/preferences-firmware-page.vala:100
+msgid "Replaced existing firmware"
+msgstr ""
+
+#: src/preferences/firmware/preferences-firmware-page.vala:105
+#, c-format
+msgid "Error installing: %s"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:6
+#: src/preferences/preferences-dialog.blp:35
+msgid "General"
+msgstr "ზოგადი"
+
+#: src/preferences/general/preferences-general-page.blp:17
+msgid "Library Folder"
+msgstr "ბიბლიოთეკის საქაღალდე"
+
+#: src/preferences/general/preferences-general-page.blp:18
+msgid "Browse…"
+msgstr "მოძიება…"
+
+#: src/preferences/general/preferences-general-page.blp:34
+msgid "Show Empty Platforms"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:39
+msgid "Always Use Dark Style"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:45
+#: src/properties/properties-preferences-page.blp:37
+msgid "Game"
+msgstr "თამაში"
+
+#: src/preferences/general/preferences-general-page.blp:48
+msgid "Pause When Inactive"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:53
+#: src/properties/properties-preferences-page.blp:40
+msgid "Load State on Startup"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:58
+msgid "Automatic Saving"
+msgstr "ავტომატური შენახვა"
+
+#: src/preferences/general/preferences-general-page.blp:59
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:65
+msgid "Region"
+msgstr "რეგიონი"
+
+#: src/preferences/general/preferences-general-page.blp:68
+msgid "Branding"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.vala:50
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "აირჩიეთ ბიბლიოთეკის საქაღალდე"
+
+#: src/preferences/general/preferences-general-page.vala:62
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr ""
+
+#: src/preferences/input/gamepad-row.vala:34
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+#: src/preferences/input/preferences-input-page.blp:5
+#: src/preferences/preferences-dialog.blp:56
+msgid "Input Devices"
+msgstr "შეტანის მოწყობილობები"
+
+#: src/preferences/input/preferences-input-page.blp:15
+#: src/preferences/input/preferences-input-page.blp:19
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr ""
+
+#: src/preferences/input/preferences-input-page.blp:26
+msgid "No Gamepads"
+msgstr ""
+
+#: src/preferences/input/preferences-input-page.blp:42
+msgid "On-Screen Gamepad"
+msgstr ""
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "Haptic Feedback"
+msgstr ""
+
 #: src/preferences/input/preferences-gamepad-page.blp:23
 msgid "_Forget"
 msgstr "_დავიწყება"
 
-#: src/preferences/performance/preferences-performance-page.blp:11
+#: src/preferences/performance/preferences-performance-page.blp:13
 msgid "Change these preferences if games slow down otherwise"
 msgstr ""
 
-#: src/preferences/video/preferences-video-page.blp:11
-#: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:77
-#: src/properties/properties-preferences-page.vala:80
+#: src/preferences/video/preferences-video-page.blp:8
+#: src/preferences/preferences-dialog.blp:42
+#: src/properties/properties-preferences-page.vala:78
+#: src/properties/properties-preferences-page.vala:81
 msgid "Video"
 msgstr "ვიდეო"
 
-#: src/preferences/video/preferences-video-page.blp:20
+#: src/preferences/video/preferences-video-page.blp:16
 msgid "Console"
 msgstr "კონსოლი"
 
-#: src/preferences/video/preferences-video-page.blp:23
-#: src/preferences/video/preferences-video-page.blp:78
+#: src/preferences/video/preferences-video-page.blp:19
+#: src/preferences/video/preferences-video-page.blp:74
 #: src/properties/properties-preferences-page.blp:48
 #: src/properties/properties-preferences-page.blp:107
 msgid "Filter"
 msgstr "ფილტრი"
 
-#: src/preferences/video/preferences-video-page.blp:41
-#: src/preferences/video/preferences-video-page.blp:96
+#: src/preferences/video/preferences-video-page.blp:37
+#: src/preferences/video/preferences-video-page.blp:92
 #: src/properties/properties-preferences-page.blp:69
 #: src/properties/properties-preferences-page.blp:128
 msgid "Settings"
 msgstr "მორგება"
 
-#: src/preferences/video/preferences-video-page.blp:51
+#: src/preferences/video/preferences-video-page.blp:47
 #: src/properties/properties-preferences-page.blp:79
 msgid "Deinterlacing"
 msgstr "დეინტერლეისინგის"
 
-#: src/preferences/video/preferences-video-page.blp:69
+#: src/preferences/video/preferences-video-page.blp:65
 #: src/properties/properties-preferences-page.blp:99
 msgid "Crop Overscan"
 msgstr ""
 
-#: src/preferences/video/preferences-video-page.blp:75
+#: src/preferences/video/preferences-video-page.blp:71
 msgid "Handheld"
 msgstr "ჯიბის"
 
-#: src/preferences/video/preferences-video-page.blp:106
+#: src/preferences/video/preferences-video-page.blp:102
 #: src/properties/properties-preferences-page.blp:138
 #: src/properties/properties-preferences-page.blp:145
 msgid "Color Correction"
 msgstr "ფერების კორექცია"
 
-#: src/preferences/video/preferences-video-page.blp:112
+#: src/preferences/video/preferences-video-page.blp:108
 #: src/properties/properties-preferences-page.blp:149
 msgid "Accessibility"
 msgstr "წვდომადობა"
 
-#: src/preferences/video/preferences-video-page.blp:115
+#: src/preferences/video/preferences-video-page.blp:111
 #: src/properties/properties-preferences-page.blp:152
 msgid "_Blend Frames"
 msgstr ""
 
-#: src/preferences/video/preferences-video-page.blp:117
+#: src/preferences/video/preferences-video-page.blp:113
 #: src/properties/properties-preferences-page.blp:154
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
@@ -2269,11 +2561,6 @@ msgstr ""
 #: src/preferences/video/tv-settings-page.blp:5
 msgid "TV Settings"
 msgstr ""
-
-#: src/preferences/video/tv-settings-page.blp:12
-#: src/preferences/video/video-filter-settings-page.blp:12
-msgid "Reset to Defaults"
-msgstr "ნაგულისხმევზე ჩამოყრა"
 
 #: src/preferences/video/tv-settings-page.blp:29
 #: src/preferences/video/video-filter-settings-page.blp:29
@@ -2313,215 +2600,6 @@ msgstr "ფილტრის მორგება"
 msgid "%s Settings"
 msgstr "%s-ის მორგება"
 
-#: src/preferences/preferences-backup-restore-page.blp:11
-#: src/snapshot/snapshot-list.blp:20
-msgid "Snapshots"
-msgstr "სწრაფი ასლები"
-
-#: src/preferences/preferences-backup-restore-page.blp:12
-msgid ""
-"Snapshot backups allow saved games to be resumed in Highscore on another "
-"device"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.blp:16
-msgid "Create Snapshot Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.blp:22
-msgid "Restore Snapshot Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.blp:29
-#: src/preferences/preferences-dialog.blp:68
-msgid "Firmware"
-msgstr "მიკროკოდი"
-
-#: src/preferences/preferences-backup-restore-page.blp:30
-msgid ""
-"Make the firmware you've installed here available to Highscore on another "
-"device"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.blp:34
-msgid "Create Firmware Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.blp:40
-msgid "Restore Firmware Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:14
-msgid "Save Backup"
-msgstr "მარქაფის შენახვა"
-
-#: src/preferences/preferences-backup-restore-page.vala:36
-msgid "Select Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:56
-msgid "No snapshots to back up"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:61
-msgid "Highscore Snapshots"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:74
-msgid "Creating Snapshot Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:98
-#: src/preferences/preferences-backup-restore-page.vala:320
-#, c-format
-msgid "Backup failed: %s"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:137
-msgid "Replace Existing Snapshots?"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:138
-msgid ""
-"Restoring a backup will delete all existing snapshots and cannot be undone. "
-"Continue anyway?"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:141
-msgid "_Keep Existing Snapshots"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:142
-msgid "_Replace Snapshots"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:221
-msgid "Restoring Snapshot Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:234
-#: src/preferences/preferences-backup-restore-page.vala:383
-#, c-format
-msgid "Restore failed: %s"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:248
-msgid "No firmware to back up"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:253
-msgid "Highscore Firmware"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:263
-msgid "Creating Firmware Backup"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:297
-msgid "Backup Created"
-msgstr ""
-
-#: src/preferences/preferences-backup-restore-page.vala:298
-msgid "Show in Files"
-msgstr "ფაილებში ჩვენება"
-
-#: src/preferences/preferences-backup-restore-page.vala:337
-msgid "Extracting Firmware Backup"
-msgstr ""
-
-#: src/preferences/preferences-dialog.blp:44
-msgid "General"
-msgstr "ზოგადი"
-
-#: src/preferences/preferences-dialog.blp:76
-msgid "Backup & Restore"
-msgstr "მარქაფი და აღდგენა"
-
-#: src/preferences/preferences-firmware-page.blp:13
-msgid "Drop Firmware to Install"
-msgstr ""
-
-#: src/preferences/preferences-firmware-page.blp:26
-msgid "_Install Firmware"
-msgstr ""
-
-#: src/preferences/preferences-firmware-page.vala:29
-msgid "Installed"
-msgstr "დაყენებულია"
-
-#: src/preferences/preferences-firmware-page.vala:33
-msgid "Missing"
-msgstr "აკლია"
-
-#: src/preferences/preferences-firmware-page.vala:120
-msgid "Select Firmware"
-msgstr ""
-
-#: src/preferences/preferences-firmware-page.vala:143
-msgid "Replaced existing firmware"
-msgstr ""
-
-#: src/preferences/preferences-firmware-page.vala:146
-#, c-format
-msgid "Error installing: %s"
-msgstr ""
-
-#: src/preferences/preferences-general-page.blp:16
-msgid "Library Folder"
-msgstr "ბიბლიოთეკის საქაღალდე"
-
-#: src/preferences/preferences-general-page.blp:17
-msgid "Browse…"
-msgstr "მოძიება…"
-
-#: src/preferences/preferences-general-page.blp:33
-msgid "Show Empty Platforms"
-msgstr ""
-
-#: src/preferences/preferences-general-page.blp:38
-msgid "Always Use Dark Style"
-msgstr ""
-
-#: src/preferences/preferences-general-page.blp:44
-#: src/properties/properties-preferences-page.blp:37
-msgid "Game"
-msgstr "თამაში"
-
-#: src/preferences/preferences-general-page.blp:47
-msgid "Pause When Inactive"
-msgstr ""
-
-#: src/preferences/preferences-general-page.blp:52
-#: src/properties/properties-preferences-page.blp:40
-msgid "Load State on Startup"
-msgstr ""
-
-#: src/preferences/preferences-general-page.blp:57
-msgid "Automatic Saving"
-msgstr "ავტომატური შენახვა"
-
-#: src/preferences/preferences-general-page.blp:58
-msgid "Take a snapshot every 5 minutes while the game is running"
-msgstr ""
-
-#: src/preferences/preferences-general-page.blp:64
-msgid "Region"
-msgstr "რეგიონი"
-
-#: src/preferences/preferences-general-page.blp:67
-msgid "Branding"
-msgstr ""
-
-#: src/preferences/preferences-general-page.vala:50
-#: src/welcome/welcome-library-page.vala:41
-msgid "Select Library Folder"
-msgstr "აირჩიეთ ბიბლიოთეკის საქაღალდე"
-
-#: src/preferences/preferences-general-page.vala:62
-#, c-format
-msgid "Failed to select library folder: %s"
-msgstr ""
-
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
 msgid "Properties"
@@ -2543,47 +2621,47 @@ msgstr "სათაურის ჩასწორება…"
 msgid "_Controls"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:62
+#: src/properties/properties-main-page.vala:65
 msgid "Edit Title"
 msgstr "სათაურის ჩასწორება"
 
-#: src/properties/properties-main-page.vala:63
+#: src/properties/properties-main-page.vala:66
 msgid "Enter a new title for this game"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:67 src/snapshot/snapshot-row.blp:95
+#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:95
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "_სახელის გადარქმევა"
 
-#: src/properties/properties-main-page.vala:77
+#: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:62
 msgid "Enter Name"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:83
+#: src/properties/properties-main-page.vala:86
 msgid "Reset title"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:122
+#: src/properties/properties-main-page.vala:125
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:133
+#: src/properties/properties-main-page.vala:136
 msgid "Select Cover"
 msgstr "აირჩიეთ ყდის სურათი"
 
-#: src/properties/properties-main-page.vala:138
+#: src/properties/properties-main-page.vala:141
 msgid "Image Files"
 msgstr "ასლის ფაილები"
 
-#: src/properties/properties-main-page.vala:165
+#: src/properties/properties-main-page.vala:168
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:178
+#: src/properties/properties-main-page.vala:181
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr ""
@@ -2596,18 +2674,18 @@ msgstr ""
 msgid "Handheld Video"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:49
+#: src/properties/properties-preferences-page.vala:50
 #, c-format
 msgid "Override preferences for %s"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:100
+#: src/properties/properties-preferences-page.vala:101
 msgid "Color Correction Mode"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:123
-#: src/properties/properties-preferences-page.vala:171
-#: src/properties/properties-preferences-page.vala:177
+#: src/properties/properties-preferences-page.vala:124
+#: src/properties/properties-preferences-page.vala:172
+#: src/properties/properties-preferences-page.vala:178
 msgid "Use Default"
 msgstr "ნაგულისხმების გამოყენება"
 
@@ -2765,6 +2843,81 @@ msgstr "←"
 #: src/utils/input-direction.vala:62
 msgid "→"
 msgstr "→"
+
+#: src/utils/license-utils.vala:14
+msgid "GNU General Public License, version 2 or later"
+msgstr "GNU Lesser General Public License Version 2"
+
+#: src/utils/license-utils.vala:20
+msgid "GNU General Public License, version 3 or later"
+msgstr "GNU Lesser General Public License Version 3"
+
+#: src/utils/license-utils.vala:26
+msgid "GNU Lesser General Public License, version 2.1 or later"
+msgstr "GNU Lesser General Public License Version 2.1"
+
+#: src/utils/license-utils.vala:32
+msgid "GNU Lesser General Public License, version 3 or later"
+msgstr "GNU Lesser General Public License Version 3"
+
+#: src/utils/license-utils.vala:38
+msgid "BSD 2-Clause License"
+msgstr "BSD 2-Clause License"
+
+#: src/utils/license-utils.vala:44
+msgid "The MIT License (MIT)"
+msgstr "The MIT License (MIT)"
+
+#: src/utils/license-utils.vala:50
+msgid "Artistic License 2.0"
+msgstr "Artistic ლიცენზია 2.0"
+
+#: src/utils/license-utils.vala:56
+msgid "GNU General Public License, version 2 only"
+msgstr "GNU Lesser General Public License Version 2"
+
+#: src/utils/license-utils.vala:62
+msgid "GNU General Public License, version 3 only"
+msgstr "GNU Lesser General Public License Version 3"
+
+#: src/utils/license-utils.vala:68
+msgid "GNU Lesser General Public License, version 2.1 only"
+msgstr "GNU Lesser General Public License Version 2.1"
+
+#: src/utils/license-utils.vala:74
+msgid "GNU Lesser General Public License, version 3 only"
+msgstr "GNU Lesser General Public License Version 3"
+
+#: src/utils/license-utils.vala:80
+msgid "GNU Affero General Public License, version 3 or later"
+msgstr "GNU Lesser General Public License Version 3"
+
+#: src/utils/license-utils.vala:86
+msgid "GNU Affero General Public License, version 3 only"
+msgstr "GNU General Public License Version 3"
+
+#: src/utils/license-utils.vala:92
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-Clause License"
+
+#: src/utils/license-utils.vala:98
+msgid "Apache License, Version 2.0"
+msgstr "Apache License, Version 2.0"
+
+#: src/utils/license-utils.vala:104
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Public License 2.0"
+
+#: src/utils/license-utils.vala:110
+msgid "BSD Zero-Clause License"
+msgstr ""
+
+#: src/utils/license-utils.vala:142
+#, c-format
+msgid ""
+"This software comes with absolutely no warranty. See the <a href=\"%s\">%s</"
+"a> for details."
+msgstr ""
 
 #: src/utils/region.vala:59
 msgid "Asia"
@@ -2962,7 +3115,7 @@ msgid "_Add Files"
 msgstr "_ფაილების დამატება"
 
 #: src/application.vala:413
-msgid "Alice Mikhaylenko"
+msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr ""
 
 #: src/application.vala:414
@@ -2977,17 +3130,17 @@ msgstr "თემური დოღონაძე"
 msgid "_Chat"
 msgstr "_ჩატი"
 
-#: src/application.vala:450
+#: src/application.vala:431
 #, c-format
 msgid "%s Shader"
 msgstr ""
 
-#: src/application.vala:465
+#: src/application.vala:446
 #, c-format
 msgid "By %s"
 msgstr "ავტორი: %s"
 
-#: src/application.vala:471
+#: src/application.vala:452
 msgid "LCD Color Correction Shaders"
 msgstr ""
 
@@ -3035,14 +3188,17 @@ msgstr "აპიდან გასვლა"
 msgid "_Open Game"
 msgstr "_თამაშის გახსნა"
 
-#: src/standalone-window.vala:150
+#: src/standalone-window.vala:149
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "თამაშის ჩამატება ჩავარდა: %s"
 
-#: src/standalone-window.vala:157
+#: src/standalone-window.vala:156
 msgid "Game Added"
 msgstr "თამაში დაემატა"
+
+#~ msgid "Input"
+#~ msgstr "შეყვანა"
 
 #~ msgid "A"
 #~ msgstr "A"
@@ -3160,9 +3316,6 @@ msgstr "თამაში დაემატა"
 
 #~ msgid "Rotate Screen"
 #~ msgstr "ეკრანის შემობრუნება"
-
-#~ msgid "Controllers"
-#~ msgstr "კონტროლერები"
 
 #~ msgctxt "keyboard label"
 #~ msgid "Meta"
