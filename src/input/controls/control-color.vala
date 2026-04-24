@@ -37,7 +37,7 @@ public enum Highscore.ControlColor {
                 ret.parse (dark ? "#A083FF" : "#6741CA");
                 break;
             default:
-                break;
+                assert_not_reached ();
         }
 
         return ret;
