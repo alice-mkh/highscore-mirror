@@ -440,4 +440,3 @@ public class Highscore.ControlsConfig : Object {
         );
     }
 }
-
