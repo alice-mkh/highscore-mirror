@@ -9,7 +9,7 @@ public enum Highscore.ControlColor {
     LIGHT_PURPLE,
     DARK_PURPLE;
 
-    public Gdk.RGBA to_rgba () {
+    private Gdk.RGBA get_base_rgba () {
         Gdk.RGBA ret = {};
 
         switch (this) {
@@ -42,5 +42,11 @@ public enum Highscore.ControlColor {
         }
 
         return ret;
+    }
+
+    public Gdk.RGBA to_rgba (bool dark) {
+        var rgba = get_base_rgba ();
+
+        return Adw.rgba_to_standalone (rgba, dark);
     }
 }

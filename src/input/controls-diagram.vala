@@ -106,7 +106,7 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                 var color = control.color;
 
                 if (color != DEFAULT)
-                    diagram.set_color (control.id, color.to_rgba ());
+                    diagram.set_color (control.id, color);
             }
         }
 

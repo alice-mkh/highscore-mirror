@@ -27,7 +27,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         public ElementType type;
         public bool hidden;
         public bool dimmed;
-        public Gdk.RGBA? color;
+        public ControlColor color = DEFAULT;
 
         public virtual void reset () {}
 
@@ -382,10 +382,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             bool is_active = info.id == active_element;
 
-            if (info.color != null) {
+            if (info.color != DEFAULT) {
                 var manager = Adw.StyleManager.get_default ();
 
-                rgba = Adw.rgba_to_standalone (info.color, always_dark || manager.dark);
+                rgba = info.color.to_rgba (always_dark || manager.dark);
             } else {
                 rgba = fg_color;
             }
@@ -676,10 +676,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
         set_animation (stick.animation, pressed);
     }
 
-    public void set_color (string id, Gdk.RGBA? rgba) {
+    public void set_color (string id, ControlColor color) {
         var info = id_to_element[id];
 
-        info.color = rgba;
+        info.color = color;
 
         queue_draw ();
     }
