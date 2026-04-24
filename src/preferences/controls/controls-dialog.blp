@@ -4,7 +4,7 @@ using Adw 1;
 template $HighscoreControlsDialog: Adw.Dialog {
   width-request: 360;
   height-request: 200;
-  content-width: 900;
+  content-width: 840;
   content-height: 600;
 
   Adw.Breakpoint {
@@ -12,6 +12,8 @@ template $HighscoreControlsDialog: Adw.Dialog {
 
     setters {
       view.layout-name: "narrow";
+      diagram.height-for-width: false;
+      diagram.height-request: 150;
     }
   }
 
@@ -43,7 +45,7 @@ template $HighscoreControlsDialog: Adw.Dialog {
             };
 
             center-widget: Adw.Clamp {
-              maximum-size: 500;
+              maximum-size: 432;
 
               child: Adw.LayoutSlot {
                 id: "diagram";
