@@ -9,44 +9,37 @@ public enum Highscore.ControlColor {
     LIGHT_PURPLE,
     DARK_PURPLE;
 
-    private Gdk.RGBA get_base_rgba () {
+    public Gdk.RGBA to_rgba (bool dark) {
         Gdk.RGBA ret = {};
 
         switch (this) {
             case DEFAULT:
-                ret.parse ("#000");
+                ret.parse (dark ? "#FFF" : "#000");
                 break;
             case BLUE:
-                ret.parse ("#3584E4");
+                ret.parse (dark ? "#62A0EA" : "#1C71D8");
                 break;
             case GREEN:
-                ret.parse ("#33D17A");
+                ret.parse (dark ? "#33D17A" : "#26A269");
                 break;
             case YELLOW:
-                ret.parse ("#F6D32D");
+                ret.parse (dark ? "#D2AF01" : "#C18200");
                 break;
             case RED:
-                ret.parse ("#E01B24");
+                ret.parse (dark ? "#ED333B" : "#C01C28");
                 break;
             case LIGHT_PURPLE:
-                // oklch(0.95 0.2 290), blue goes out of gamut
-                ret.parse ("#e3deff");
-                ret.blue = 1.377198f;
+                // oklch(0.85 0.2 290), oklch(0.65 0.2 290)
+                ret.parse (dark ? "#CCC3FF" : "#9172FE");
                 break;
             case DARK_PURPLE:
-                // oklch(0.4 0.2 290)
-                ret.parse ("#4e1ca8");
+                // oklch(0.7 0.2 290), oklch(0.5 0.2 290)
+                ret.parse (dark ? "#A083FF" : "#6741CA");
                 break;
             default:
-                assert_not_reached ();
+                break;
         }
 
         return ret;
-    }
-
-    public Gdk.RGBA to_rgba (bool dark) {
-        var rgba = get_base_rgba ();
-
-        return Adw.rgba_to_standalone (rgba, dark);
     }
 }
