@@ -36,7 +36,7 @@ public class Highscore.ControlsDialog : Adw.Dialog {
         groups = new HashTable<string, Adw.PreferencesGroup> (str_hash, str_equal);
         rows = {};
 
-        config = new ControlsConfig (controller.id, null);
+        config = new ControlsConfig (controller.id, controller.game);
 
         setup_device ();
         populate ();
