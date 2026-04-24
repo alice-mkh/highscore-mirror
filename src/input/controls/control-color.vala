@@ -23,7 +23,7 @@ public enum Highscore.ControlColor {
                 ret.parse (dark ? "#33D17A" : "#26A269");
                 break;
             case YELLOW:
-                ret.parse (dark ? "#D2AF01" : "#C18200");
+                ret.parse (dark ? "#DEBB24" : "#C18200");
                 break;
             case RED:
                 ret.parse (dark ? "#ED333B" : "#C01C28");
