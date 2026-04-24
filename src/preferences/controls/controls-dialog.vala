@@ -263,6 +263,15 @@ public class Highscore.ControlsDialog : Adw.Dialog {
 
     private void keys_replaced_cb (BindingRow row) {
         save_bindings (row);
+
+        for (int i = 0; i < rows.length; i++) {
+            if (rows[i] == row && i + 1 < rows.length) {
+                var next_row = rows[i + 1];
+
+                next_row.grab_focus ();
+                next_row.activate ();
+            }
+        }
     }
 
     private void update_status_message () {
