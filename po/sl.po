@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-04-23 16:01+0000\n"
-"PO-Revision-Date: 2026-04-23 19:06+0200\n"
+"POT-Creation-Date: 2026-04-25 21:04+0000\n"
+"PO-Revision-Date: 2026-04-26 01:00+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -455,7 +455,7 @@ msgstr "Tipkovnica"
 #: src/input/input-device-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48
 #: src/preferences/input/input-device-row.vala:60
-#: src/preferences/input/preferences-input-page.blp:41
+#: src/preferences/input/preferences-input-page.blp:39
 msgid "Touchscreen"
 msgstr "Zaslon na dotik"
 
@@ -476,7 +476,7 @@ msgid "Face Buttons"
 msgstr "Gumbi, obrnjeni proti igralcu"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:227
+#: src/input/controls-config.vala:222
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "Gumbi C"
@@ -540,11 +540,11 @@ msgstr "Posnetki zaslona"
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
-#: src/input/controls-config.vala:230
+#: src/input/controls-config.vala:225
 msgid "Control Pad and L"
 msgstr "Krmilna plošča in L"
 
-#: src/input/controls-config.vala:233
+#: src/input/controls-config.vala:228
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -557,7 +557,7 @@ msgstr "Krmilna plošča in L"
 msgid "Right Stick"
 msgstr "Desna palica"
 
-#: src/input/controls-config.vala:236
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -941,6 +941,7 @@ msgstr "Poskusite drugačno iskanje"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/controls/binding-row.blp:22
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
 msgstr "Brez"
@@ -2300,6 +2301,44 @@ msgstr "Pokaži v Datotekah"
 msgid "Extracting Firmware Backup"
 msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
 
+#: src/preferences/controls/controls-dialog.vala:279
+msgid "Press a key or Escape to cancel"
+msgstr "Pritisnite ubežnico (Esc) za preklic"
+
+#: src/preferences/controls/binding-row.blp:36
+msgid "Press a Key"
+msgstr "Pritisnite tipko"
+
+#: src/preferences/controls/binding-row.blp:52
+msgid "_Clear"
+msgstr "Po_čisti"
+
+#: src/preferences/controls/binding-row.blp:57
+msgid "_Add Key"
+msgstr "_Dodaj tipko"
+
+#: src/preferences/controls/binding-row.blp:63
+msgid "_Add Control"
+msgstr "_Dodaj krmilnik"
+
+#: src/preferences/controls/controls-dialog.blp:127
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Ponastavi na privzeto"
+
+#: src/preferences/controls/controls-dialog.blp:132
+#: src/preferences/input/preferences-gamepad-page.blp:11
+#: src/preferences/video/tv-settings-page.blp:17
+#: src/preferences/video/video-filter-settings-page.blp:17
+msgid "_Reset"
+msgstr "Po_nastavi"
+
+#: src/preferences/controls/preferences-controls-page.blp:5
+#: src/preferences/preferences-dialog.blp:49
+msgid "Controls"
+msgstr "Kontrolniki"
+
 #: src/preferences/cores/core-info-page.blp:15
 msgid "Version"
 msgstr "Različica"
@@ -2449,37 +2488,27 @@ msgid "Connected"
 msgstr "Povezano"
 
 #: src/preferences/input/preferences-input-page.blp:5
-#: src/preferences/preferences-dialog.blp:49
-msgid "Input"
-msgstr "Vhod"
-
-#: src/preferences/input/preferences-input-page.blp:13
+#: src/preferences/preferences-dialog.blp:56
 msgid "Input Devices"
 msgstr "Vhodne naprave"
 
-#: src/preferences/input/preferences-input-page.blp:17
-#: src/preferences/input/preferences-input-page.blp:21
+#: src/preferences/input/preferences-input-page.blp:15
+#: src/preferences/input/preferences-input-page.blp:19
 #: src/welcome/welcome-gamepads-page.blp:11
 msgid "Gamepads"
 msgstr "Igralne konzole"
 
-#: src/preferences/input/preferences-input-page.blp:28
+#: src/preferences/input/preferences-input-page.blp:26
 msgid "No Gamepads"
 msgstr "Brez igralnih konzol"
 
-#: src/preferences/input/preferences-input-page.blp:44
+#: src/preferences/input/preferences-input-page.blp:42
 msgid "On-Screen Gamepad"
 msgstr "igralna konzola na zaslonu"
 
-#: src/preferences/input/preferences-input-page.blp:49
+#: src/preferences/input/preferences-input-page.blp:47
 msgid "Haptic Feedback"
 msgstr "Haptična odzivnost"
-
-#: src/preferences/input/preferences-gamepad-page.blp:11
-#: src/preferences/video/tv-settings-page.blp:17
-#: src/preferences/video/video-filter-settings-page.blp:17
-msgid "_Reset"
-msgstr "Po_nastavi"
 
 #: src/preferences/input/preferences-gamepad-page.blp:23
 msgid "_Forget"
@@ -2555,11 +2584,6 @@ msgstr ""
 msgid "TV Settings"
 msgstr "Nastavitve televizorja"
 
-#: src/preferences/video/tv-settings-page.blp:12
-#: src/preferences/video/video-filter-settings-page.blp:12
-msgid "Reset to Defaults"
-msgstr "Ponastavi na privzeto"
-
 #: src/preferences/video/tv-settings-page.blp:29
 #: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
@@ -2597,10 +2621,6 @@ msgstr "Nastavitve filtra"
 #, c-format
 msgid "%s Settings"
 msgstr "Nastavitve %s"
-
-#: src/preferences/preferences-dialog.blp:56
-msgid "Controls"
-msgstr "Kontrolniki"
 
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
