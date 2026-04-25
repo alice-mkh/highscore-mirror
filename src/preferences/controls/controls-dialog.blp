@@ -48,8 +48,13 @@ template $HighscoreControlsDialog: Adw.Dialog {
             center-widget: Adw.Clamp {
               maximum-size: 432;
 
-              child: Adw.LayoutSlot {
-                id: "diagram";
+              child: Adw.Clamp {
+                orientation: vertical;
+                maximum-size: 432;
+
+                child: Adw.LayoutSlot {
+                  id: "diagram";
+                };
               };
             };
 
