@@ -50,6 +50,9 @@ public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
             null
         );
 
+        controller.get_control ("a").color = RED;
+        controller.get_control ("b").color = RED;
+
         add_controller (controller);
         default_controller = "virtual-boy";
     }
