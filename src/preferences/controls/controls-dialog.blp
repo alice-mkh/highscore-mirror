@@ -14,6 +14,7 @@ template $HighscoreControlsDialog: Adw.Dialog {
       view.layout-name: "narrow";
       diagram.height-for-width: false;
       diagram.height-request: 150;
+      template.content-height: 750;
     }
   }
 
@@ -98,7 +99,7 @@ template $HighscoreControlsDialog: Adw.Dialog {
           ]
 
           child: Adw.Clamp {
-            maximum-size: 300;
+            maximum-size: 348;
 
             child: Adw.LayoutSlot {
               id: "diagram";
