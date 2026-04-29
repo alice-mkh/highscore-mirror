@@ -8,6 +8,7 @@ public class Highscore.PlatformController : Object {
     public string name { get; construct; }
     public string? icon_name { get; construct; }
     public string? touch_overlay_name { get; set; }
+    public string? diagram_name { get; set; }
 
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
@@ -25,6 +26,7 @@ public class Highscore.PlatformController : Object {
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
 
         touch_overlay_name = id;
+        diagram_name = id;
     }
 
     construct {

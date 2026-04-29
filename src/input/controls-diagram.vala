@@ -62,7 +62,7 @@ public class Highscore.ControlsDiagram : Adw.Bin {
         diagram.clear ();
 
         diagram.file = File.new_build_filename (
-            Config.DATA_DIR, "controllers", @"$(controller.id).svg", null
+            Config.DATA_DIR, "controllers", @"$(controller.diagram_name).svg", null
         );
 
         add_controls ();
