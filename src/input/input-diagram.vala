@@ -2,9 +2,9 @@
 
 public class Highscore.InputDiagram : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
-    private const float DPAD_TILT_PERSPECTIVE_MULTIPLIER = 2;
+    private const float TILT_PERSPECTIVE_MULTIPLIER = 2;
     private const float DPAD_TILT_ANGLE = 10;
-    private const float TRIGGER_TILT_ANGLE = 7.5f;
+    private const float TRIGGER_TILT_ANGLE = 10;
     private const int ANIMATION_DURATION_MS = 100;
 
     public signal void element_clicked (string id, double x, double y);
@@ -109,7 +109,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
                 transform = transform.translate ({ -origin_x, -origin_y });
 
-                transform = transform.perspective (size * DPAD_TILT_PERSPECTIVE_MULTIPLIER);
+                transform = transform.perspective (size * TILT_PERSPECTIVE_MULTIPLIER);
                 transform = transform.rotate_3d (
                     x_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.y_axis ()
                 );
@@ -175,8 +175,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
             var transform = new Gsk.Transform ();
 
             var ink_rect = diagram.get_element_bounds (id);
+            float size = (float) (ink_rect.width + ink_rect.height) / 2.0f;
+
             transform = transform.translate ({ 0, (float) ink_rect.height });
-            transform = transform.perspective (75);
+            transform = transform.perspective (size * TILT_PERSPECTIVE_MULTIPLIER);
             transform = transform.rotate_3d (
                 (float) pressure * TRIGGER_TILT_ANGLE,
                 Graphene.Vec3.x_axis ()
