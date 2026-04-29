@@ -46,7 +46,9 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         });
         controller.add_control ("mic", toggle_mic_button);
 
-        if (!is_famicom) {
+        if (is_famicom) {
+            controller.diagram_name = "famicom";
+        } else {
             controller.get_control ("a").color = RED;
             controller.get_control ("b").color = RED;
         }
