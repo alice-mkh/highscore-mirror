@@ -2,7 +2,7 @@
 
 public class Highscore.InputDiagram : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
-    private const float DPAD_TILT_PERSPECTIVE = 75;
+    private const float DPAD_TILT_PERSPECTIVE_MULTIPLIER = 2;
     private const float DPAD_TILT_ANGLE = 10;
     private const float TRIGGER_TILT_ANGLE = 7.5f;
     private const int ANIMATION_DURATION_MS = 100;
@@ -85,9 +85,10 @@ public class Highscore.InputDiagram : Gtk.Widget {
             float x_tilt = (float) (right_value - left_value);
             float y_tilt = (float) (down_value - up_value);
 
+            var rect = diagram.get_element_bounds (id);
+
             if (is_thumbstick) {
                 var base_rect = diagram.get_element_bounds (@"$id-base");
-                var rect = diagram.get_element_bounds (id);
 
                 float distance = float.max (x_tilt.abs (), y_tilt.abs ());
                 float angle = Math.atan2f (y_tilt, x_tilt);
@@ -100,13 +101,23 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
                 transform = transform.translate ({ x, y });
             } else {
-                transform = transform.perspective (DPAD_TILT_PERSPECTIVE);
+                float angle = Math.atan2f (y_tilt, x_tilt);
+                float size = (float) (rect.width + rect.height) / 2.0f;
+
+                float origin_x = Math.cosf (angle) * size / 4.0f;
+                float origin_y = Math.sinf (angle) * size / 4.0f;
+
+                transform = transform.translate ({ -origin_x, -origin_y });
+
+                transform = transform.perspective (size * DPAD_TILT_PERSPECTIVE_MULTIPLIER);
                 transform = transform.rotate_3d (
                     x_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.y_axis ()
                 );
                 transform = transform.rotate_3d (
                     -y_tilt * DPAD_TILT_ANGLE, Graphene.Vec3.x_axis ()
                 );
+
+                transform = transform.translate ({ origin_x, origin_y });
             }
 
             return transform;
