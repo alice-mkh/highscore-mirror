@@ -4,8 +4,8 @@ public class Highscore.OverlayDpad : OverlayControl {
     private const double DEADZONE = 0.25;
     private const double CORNER_SIZE = 1f / 3f;
     private const uint TRANSITION_MS = 100;
-    private const float PERSPECTIVE_MULTIPLIER = 0.5f;
-    private const float TILT_ANGLE = 5;
+    private const float PERSPECTIVE_MULTIPLIER = 2;
+    private const float TILT_ANGLE = 10;
 
     public signal void direction_pressed (InputDirection direction);
     public signal void direction_released (InputDirection direction);
@@ -60,12 +60,16 @@ public class Highscore.OverlayDpad : OverlayControl {
             snapshot.translate ({ x * size, y * size });
         } else {
             float size = (w + h) / 2.0f;
+            float angle = Math.atan2f (y, x);
 
-            snapshot.translate ({ w / 2.0f, h / 2.0f });
+            float origin_x = Math.cosf (angle) * size / 4.0f;
+            float origin_y = Math.sinf (angle) * size / 4.0f;
+
+            snapshot.translate ({ w / 2.0f - origin_x, h / 2.0f - origin_y });
             snapshot.perspective (size * PERSPECTIVE_MULTIPLIER);
             snapshot.rotate_3d (x * TILT_ANGLE, Graphene.Vec3.y_axis ());
             snapshot.rotate_3d (-y * TILT_ANGLE, Graphene.Vec3.x_axis ());
-            snapshot.translate ({ -w / 2.0f, -h / 2.0f });
+            snapshot.translate ({ -w / 2.0f + origin_x, -h / 2.0f + origin_y });
         }
 
         base.snapshot (snapshot);
