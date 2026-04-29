@@ -36,6 +36,9 @@ public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
             null
         );
 
+        if (region != ASIA && region != FRANCE)
+            controller.diagram_name = "turbografx-16";
+
         add_controller (controller);
 
         // 6 button controller
