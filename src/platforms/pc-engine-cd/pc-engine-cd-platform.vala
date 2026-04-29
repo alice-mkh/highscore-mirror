@@ -13,6 +13,13 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
         return _("TurboGrafx-CD");
     }
 
+    public override string get_icon_name (Region region) {
+        if (region == ASIA || region == FRANCE)
+            return "platform-pc-engine-cd-symbolic";
+
+        return "platform-turbografx-cd-symbolic";
+    }
+
     public override string[] get_mime_types () {
         return { "application/x-cue" };
     }

@@ -168,6 +168,8 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-pc-engine-6button-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-playstation-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-playstation-dualshock-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-turbografx-16-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/platform-turbografx-cd-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-virtual-boy-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/platform-wonderswan-color-symbolic.svg</file>

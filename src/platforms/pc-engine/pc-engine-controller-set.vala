@@ -9,9 +9,11 @@ public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
         platform = PC_ENGINE;
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
+        bool is_tg16 = region != ASIA && region != FRANCE;
+
         // 2 button controller
         var controller = new PlatformController (
-            game, "pc-engine", _("Turbo Pad")
+            game, "pc-engine", is_tg16 ? _("Turbo Pad") : _("PC Engine Pad")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
@@ -36,7 +38,7 @@ public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
             null
         );
 
-        if (region != ASIA && region != FRANCE)
+        if (is_tg16)
             controller.diagram_name = "turbografx-16";
 
         add_controller (controller);

@@ -15,6 +15,13 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         return _("TurboGrafx-16");
     }
 
+    public override string get_icon_name (Region region) {
+        if (region == ASIA || region == FRANCE)
+            return "platform-pc-engine-symbolic";
+
+        return "platform-turbografx-16-symbolic";
+    }
+
     public override string[] get_mime_types () {
         return { "application/x-pc-engine-rom" };
     }
