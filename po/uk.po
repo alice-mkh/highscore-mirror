@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-04-23 17:53+0000\n"
-"PO-Revision-Date: 2026-04-23 21:27+0300\n"
+"POT-Creation-Date: 2026-04-30 01:49+0000\n"
+"PO-Revision-Date: 2026-04-30 09:31+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -153,7 +153,7 @@ msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #: search-provider/platform-list.vala:27
-#: src/platforms/pc-engine/pc-engine-platform.vala:15
+#: src/platforms/pc-engine/pc-engine-platform.vala:18
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
@@ -213,7 +213,7 @@ msgstr "WonderSwan Color"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/general/preferences-general-page.blp:14
+#: src/preferences/general/preferences-general-page.blp:16
 msgid "Library"
 msgstr "Бібліотека"
 
@@ -454,7 +454,7 @@ msgstr "Клавіатура"
 #: src/input/input-device-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48
 #: src/preferences/input/input-device-row.vala:60
-#: src/preferences/input/preferences-input-page.blp:41
+#: src/preferences/input/preferences-input-page.blp:39
 msgid "Touchscreen"
 msgstr "Сенсорний екран"
 
@@ -475,7 +475,7 @@ msgid "Face Buttons"
 msgstr "Кнопки переднього боку"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:227
+#: src/input/controls-config.vala:222
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "Кнопки C"
@@ -515,15 +515,15 @@ msgid "Controls can be viewed from menu at any time later"
 msgstr "Засоби керування можна буде будь-коли переглянути за допомогою меню"
 
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
 #: src/library/library-page.vala:816
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
 #: src/platforms/nes/nes-controller-set.vala:38
-#: src/platforms/nes/nes-controller-set.vala:82
-#: src/platforms/nes/nes-controller-set.vala:124
+#: src/platforms/nes/nes-controller-set.vala:84
+#: src/platforms/nes/nes-controller-set.vala:126
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
 #: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
@@ -539,12 +539,12 @@ msgstr "Знімки вікон"
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
 
-#: src/input/controls-config.vala:230
+#: src/input/controls-config.vala:225
 msgid "Control Pad and L"
 msgstr "Контрольний пульт і L"
 
-#: src/input/controls-config.vala:233
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
+#: src/input/controls-config.vala:228
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:28
@@ -556,7 +556,7 @@ msgstr "Контрольний пульт і L"
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: src/input/controls-config.vala:236
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -597,7 +597,7 @@ msgid "8BitDo NEOGEO"
 msgstr "8BitDo NEOGEO"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:159
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:23
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:51
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:79
@@ -608,30 +608,31 @@ msgid "Joystick"
 msgstr "Джойстик"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:66
 #: src/input/gamepad/types/gamepad-type-unknown.vala:11
 msgid "D-Pad"
 msgstr "D-панель"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:113
 msgid "-Select"
 msgstr "-Select"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:99
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:111
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:114
 msgid "+Start"
 msgstr "+Start"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
 #: src/input/gamepad/types/gamepad-type-unknown.vala:19
 #: src/input/gamepad/types/gamepad-type-xbox.vala:46
 #: src/platforms/game-boy/game-boy-controller-set.vala:33
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
 #: src/platforms/nes/nes-controller-set.vala:39
-#: src/platforms/nes/nes-controller-set.vala:83
-#: src/platforms/nes/nes-controller-set.vala:125
+#: src/platforms/nes/nes-controller-set.vala:85
+#: src/platforms/nes/nes-controller-set.vala:127
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
 #: src/platforms/super-nes/super-nes-controller-set.vala:47
@@ -639,40 +640,40 @@ msgstr "+Start"
 msgid "Start"
 msgstr "Start"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
 #: src/input/gamepad/types/gamepad-type-xbox.vala:48
 msgid "View"
 msgstr "Перегляд"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
 #: src/input/gamepad/types/gamepad-type-stadia.vala:19
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
 #: src/input/gamepad/types/gamepad-type-xbox.vala:49
 msgid "Menu"
 msgstr "Меню"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
 msgid "Z (Left)"
 msgstr "Z (ліва)"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:132
 msgid "Z (Right)"
 msgstr "Z (права)"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:155
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
 #: src/input/gamepad/types/gamepad-type-xbox.vala:67
 msgid "Xbox"
 msgstr "Xbox"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:154
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:157
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
 #: src/input/gamepad/types/gamepad-type-unknown.vala:30
 msgid "Home"
 msgstr "Home"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:161
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:164
 #: src/input/gamepad/types/gamepad-type-sony.vala:53
 #: src/input/gamepad/types/gamepad-type-stadia.vala:35
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
@@ -777,7 +778,7 @@ msgstr "Контролер Switch Pro"
 #: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/nes/nes-controller-set.vala:24
-#: src/platforms/nes/nes-controller-set.vala:68
+#: src/platforms/nes/nes-controller-set.vala:70
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
@@ -1157,8 +1158,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:931
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1202,7 +1202,7 @@ msgstr ""
 "Цю гру не можна пересунути до смітника. Чи слід натомість її вилучити "
 "остаточно?"
 
-#: src/library/library-page.vala:1019 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1019 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "В_илучити"
 
@@ -1213,7 +1213,7 @@ msgstr "Контролер джойстика"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:31
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:110
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:131
-#: src/platforms/nes/nes-controller-set.vala:118
+#: src/platforms/nes/nes-controller-set.vala:120
 msgid "Button"
 msgstr "Кнопка"
 
@@ -1339,8 +1339,8 @@ msgid "Pause Button"
 msgstr "Кнопка «Пауза»"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:74
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:34
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:36
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:76
 #: src/platforms/playstation/playstation-controller-set.vala:49
 #: src/platforms/playstation/playstation-controller-set.vala:107
 msgid "Select Button"
@@ -1373,7 +1373,7 @@ msgstr "Ігровий пульт"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
 #: src/platforms/nes/nes-controller-set.vala:32
-#: src/platforms/nes/nes-controller-set.vala:76
+#: src/platforms/nes/nes-controller-set.vala:78
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
 #: src/platforms/super-nes/super-nes-controller-set.vala:32
@@ -1388,7 +1388,7 @@ msgstr "Кнопка A"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
 #: src/platforms/nes/nes-controller-set.vala:33
-#: src/platforms/nes/nes-controller-set.vala:77
+#: src/platforms/nes/nes-controller-set.vala:79
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
 #: src/platforms/super-nes/super-nes-controller-set.vala:33
@@ -1510,7 +1510,7 @@ msgid "Paddle Control"
 msgstr "Падл-контрол"
 
 #: src/platforms/master-system/master-system-controller-set.vala:68
-#: src/platforms/nes/nes-controller-set.vala:114
+#: src/platforms/nes/nes-controller-set.vala:116
 msgid "Paddle"
 msgstr "Лопатка"
 
@@ -1634,12 +1634,12 @@ msgstr "Контролер NES"
 msgid "Toggle Mic"
 msgstr "Увімкнути або вимкнути мікрофон"
 
-#: src/platforms/nes/nes-controller-set.vala:61
-#: src/platforms/nes/nes-controller-set.vala:87
+#: src/platforms/nes/nes-controller-set.vala:63
+#: src/platforms/nes/nes-controller-set.vala:89
 msgid "Zapper"
 msgstr "Зепер"
 
-#: src/platforms/nes/nes-controller-set.vala:109
+#: src/platforms/nes/nes-controller-set.vala:111
 msgid "Arkanoid Controller"
 msgstr "Контролер Арканоїд"
 
@@ -1722,7 +1722,7 @@ msgstr "Гра уповільнюється, варто перейти у реж
 #: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
+#: src/properties/properties-preferences-page.blp:13
 msgid "Preferences"
 msgstr "Налаштування"
 
@@ -1811,53 +1811,63 @@ msgid "Open Lid"
 msgstr "Відкрийте кришку"
 
 #. 2 button controller
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:14
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
 msgid "Turbo Pad"
 msgstr "Turbo Pad"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:20
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:53
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
+#| msgid "PC Engine"
+msgid "PC Engine Pad"
+msgstr "PC Engine Pad"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:22
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:58
 msgid "Direction Key"
 msgstr "Кнопка напрямку"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:28
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:61
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:30
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
 msgid "Button I"
 msgstr "Кнопка I"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:29
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:62
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:31
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:67
 msgid "Button II"
 msgstr "Кнопка II"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:35
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:72
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:37
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:77
 msgid "Run Button"
 msgstr "Кнопка бігу"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:46
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:51
 msgid "Arcade Pad 6"
 msgstr "Arcade Pad 6"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:63
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:68
 msgid "Button III"
 msgstr "Кнопка III"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:64
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:69
 msgid "Button IV"
 msgstr "Кнопка IV"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:65
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:70
 msgid "Button V"
 msgstr "Кнопка V"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
 msgid "Button VI"
 msgstr "Кнопка VI"
 
 #: src/platforms/pc-engine/pc-engine-platform.vala:13
 msgid "PC Engine"
 msgstr "PC Engine"
+
+#: src/platforms/pc-engine/pc-engine-platform.vala:16
+#| msgid "TurboGrafx-16"
+msgid "TurboGrafx"
+msgstr "TurboGrafx"
 
 #: src/platforms/pc-engine/pc-engine-properties.blp:9
 msgid "Use 6 Button Controller"
@@ -2310,44 +2320,38 @@ msgid "Press a key or Escape to cancel"
 msgstr "Натисніть якусь клавішу або Escape, щоб скасувати"
 
 #: src/preferences/controls/binding-row.blp:36
-#| msgid "Press %s"
 msgid "Press a Key"
 msgstr "Натисніть клавішу"
 
 #: src/preferences/controls/binding-row.blp:52
-#| msgid "Clean"
 msgid "_Clear"
 msgstr "_Очистити"
 
 #: src/preferences/controls/binding-row.blp:57
-#| msgid "_Add Files"
 msgid "_Add Key"
 msgstr "_Додати клавішу"
 
 #: src/preferences/controls/binding-row.blp:63
-#| msgid "Paddle Control"
 msgid "_Add Control"
 msgstr "_Додати керування"
 
-#: src/preferences/controls/controls-dialog.blp:93
-#: src/preferences/controls/preferences-controls-page.blp:5
-#: src/preferences/preferences-dialog.blp:56
-#| msgid "_Controls"
-msgid "Controls"
-msgstr "Керування"
-
-#: src/preferences/controls/controls-dialog.blp:107
+#: src/preferences/controls/controls-dialog.blp:132
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
 msgid "Reset to Defaults"
 msgstr "Повернути типові значення"
 
-#: src/preferences/controls/controls-dialog.blp:112
+#: src/preferences/controls/controls-dialog.blp:137
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "С_кинути"
+
+#: src/preferences/controls/preferences-controls-page.blp:5
+#: src/preferences/preferences-dialog.blp:49
+msgid "Controls"
+msgstr "Керування"
 
 #: src/preferences/cores/core-info-page.blp:15
 msgid "Version"
@@ -2432,54 +2436,54 @@ msgstr "Замінено наявну мікропрограму"
 msgid "Error installing: %s"
 msgstr "Помилка під час встановлення: %s"
 
-#: src/preferences/general/preferences-general-page.blp:6
+#: src/preferences/general/preferences-general-page.blp:8
 #: src/preferences/preferences-dialog.blp:35
 msgid "General"
 msgstr "Загальні"
 
-#: src/preferences/general/preferences-general-page.blp:17
+#: src/preferences/general/preferences-general-page.blp:19
 msgid "Library Folder"
 msgstr "Тека бібліотеки"
 
-#: src/preferences/general/preferences-general-page.blp:18
+#: src/preferences/general/preferences-general-page.blp:20
 msgid "Browse…"
 msgstr "Вибрати…"
 
-#: src/preferences/general/preferences-general-page.blp:34
+#: src/preferences/general/preferences-general-page.blp:36
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
-#: src/preferences/general/preferences-general-page.blp:39
+#: src/preferences/general/preferences-general-page.blp:41
 msgid "Always Use Dark Style"
 msgstr "Завжди використовувати темний стиль"
 
-#: src/preferences/general/preferences-general-page.blp:45
-#: src/properties/properties-preferences-page.blp:37
+#: src/preferences/general/preferences-general-page.blp:47
+#: src/properties/properties-preferences-page.blp:43
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/general/preferences-general-page.blp:48
+#: src/preferences/general/preferences-general-page.blp:50
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: src/preferences/general/preferences-general-page.blp:53
-#: src/properties/properties-preferences-page.blp:40
+#: src/preferences/general/preferences-general-page.blp:55
+#: src/properties/properties-preferences-page.blp:46
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: src/preferences/general/preferences-general-page.blp:58
+#: src/preferences/general/preferences-general-page.blp:60
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/general/preferences-general-page.blp:59
+#: src/preferences/general/preferences-general-page.blp:61
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
 
-#: src/preferences/general/preferences-general-page.blp:65
+#: src/preferences/general/preferences-general-page.blp:67
 msgid "Region"
 msgstr "Регіон"
 
-#: src/preferences/general/preferences-general-page.blp:68
+#: src/preferences/general/preferences-general-page.blp:70
 msgid "Branding"
 msgstr "Брендінґ"
 
@@ -2498,29 +2502,25 @@ msgid "Connected"
 msgstr "З'єднано"
 
 #: src/preferences/input/preferences-input-page.blp:5
-#: src/preferences/preferences-dialog.blp:49
-msgid "Input"
-msgstr "Введення"
-
-#: src/preferences/input/preferences-input-page.blp:13
+#: src/preferences/preferences-dialog.blp:56
 msgid "Input Devices"
 msgstr "Пристрої введення"
 
-#: src/preferences/input/preferences-input-page.blp:17
-#: src/preferences/input/preferences-input-page.blp:21
+#: src/preferences/input/preferences-input-page.blp:15
+#: src/preferences/input/preferences-input-page.blp:19
 #: src/welcome/welcome-gamepads-page.blp:11
 msgid "Gamepads"
 msgstr "Ігрові пульти"
 
-#: src/preferences/input/preferences-input-page.blp:28
+#: src/preferences/input/preferences-input-page.blp:26
 msgid "No Gamepads"
 msgstr "Немає ігрових пультів"
 
-#: src/preferences/input/preferences-input-page.blp:44
+#: src/preferences/input/preferences-input-page.blp:42
 msgid "On-Screen Gamepad"
 msgstr "Екранна ігрова панель"
 
-#: src/preferences/input/preferences-input-page.blp:49
+#: src/preferences/input/preferences-input-page.blp:47
 msgid "Haptic Feedback"
 msgstr "Сенсорний зворотний відгук"
 
@@ -2544,51 +2544,51 @@ msgid "Console"
 msgstr "Консоль"
 
 #: src/preferences/video/preferences-video-page.blp:19
-#: src/preferences/video/preferences-video-page.blp:74
-#: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:107
+#: src/preferences/video/preferences-video-page.blp:76
+#: src/properties/properties-preferences-page.blp:54
+#: src/properties/properties-preferences-page.blp:123
 msgid "Filter"
 msgstr "Фільтр"
 
 #: src/preferences/video/preferences-video-page.blp:37
-#: src/preferences/video/preferences-video-page.blp:92
-#: src/properties/properties-preferences-page.blp:69
-#: src/properties/properties-preferences-page.blp:128
+#: src/preferences/video/preferences-video-page.blp:94
+#: src/properties/properties-preferences-page.blp:78
+#: src/properties/properties-preferences-page.blp:147
 msgid "Settings"
 msgstr "Параметри"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:79
+#: src/properties/properties-preferences-page.blp:88
 msgid "Deinterlacing"
 msgstr "Усування черезрядковості"
 
-#: src/preferences/video/preferences-video-page.blp:65
-#: src/properties/properties-preferences-page.blp:99
+#: src/preferences/video/preferences-video-page.blp:67
+#: src/properties/properties-preferences-page.blp:115
 msgid "Crop Overscan"
 msgstr "Обрізати поля"
 
-#: src/preferences/video/preferences-video-page.blp:71
+#: src/preferences/video/preferences-video-page.blp:73
 msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
-#: src/preferences/video/preferences-video-page.blp:102
-#: src/properties/properties-preferences-page.blp:138
-#: src/properties/properties-preferences-page.blp:145
+#: src/preferences/video/preferences-video-page.blp:104
+#: src/properties/properties-preferences-page.blp:157
+#: src/properties/properties-preferences-page.blp:169
 msgid "Color Correction"
 msgstr "Виправлення кольорів"
 
-#: src/preferences/video/preferences-video-page.blp:108
-#: src/properties/properties-preferences-page.blp:149
+#: src/preferences/video/preferences-video-page.blp:110
+#: src/properties/properties-preferences-page.blp:173
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/preferences/video/preferences-video-page.blp:111
-#: src/properties/properties-preferences-page.blp:152
+#: src/preferences/video/preferences-video-page.blp:113
+#: src/properties/properties-preferences-page.blp:176
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
-#: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:154
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:178
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
@@ -2663,7 +2663,7 @@ msgstr "Змінити заголовок"
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:95
+#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "Перей_менувати"
@@ -2700,11 +2700,11 @@ msgstr "Не вдалося встановити нетипову обклади
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/properties/properties-preferences-page.blp:45
+#: src/properties/properties-preferences-page.blp:51
 msgid "Console Video"
 msgstr "Консольне відео"
 
-#: src/properties/properties-preferences-page.blp:104
+#: src/properties/properties-preferences-page.blp:120
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
 
@@ -2739,7 +2739,7 @@ msgstr "Збережіть знімок, щоб почати"
 msgid "_New Snapshot"
 msgstr "_Новий знімок"
 
-#: src/snapshot/snapshot-list.blp:104
+#: src/snapshot/snapshot-list.blp:106
 msgid "_Load"
 msgstr "_Завантажити"
 
@@ -2753,7 +2753,7 @@ msgstr "Автозбереження"
 msgid "New Snapshot %s"
 msgstr "Новий знімок %s"
 
-#: src/snapshot/snapshot-row.blp:79
+#: src/snapshot/snapshot-row.blp:82
 msgid "More"
 msgstr "Більше"
 
@@ -3234,6 +3234,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:156
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Input"
+#~ msgstr "Введення"
 
 #~ msgid "NES Zapper"
 #~ msgstr "Зепер NES"
