@@ -15,7 +15,13 @@ public class Highscore.OverlayDpad : OverlayControl {
 
     private bool active_directions[InputDirection.N_DIRECTIONS];
 
-    private bool is_thumbstick;
+    private enum Behavior {
+        DEFAULT,
+        LOOSE,
+        THUMBSTICK,
+    }
+
+    private Behavior behavior;
 
     public OverlayDpad (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
         Object (handle: handle, desc: desc, suffix: suffix);
@@ -40,7 +46,10 @@ public class Highscore.OverlayDpad : OverlayControl {
             easing = EASE_OUT,
         };
 
-        is_thumbstick = desc.behavior == "thumbstick";
+        if (desc.behavior == "loose")
+            behavior = LOOSE;
+        else if (desc.behavior == "thumbstick")
+            behavior = THUMBSTICK;
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
@@ -49,7 +58,7 @@ public class Highscore.OverlayDpad : OverlayControl {
         int w = get_width ();
         int h = get_height ();
 
-        if (is_thumbstick) {
+        if (behavior == THUMBSTICK) {
             float distance = float.max (x.abs (), y.abs ());
             float angle = Math.atan2f (y, x);
 
@@ -70,6 +79,15 @@ public class Highscore.OverlayDpad : OverlayControl {
             snapshot.rotate_3d (x * TILT_ANGLE, Graphene.Vec3.y_axis ());
             snapshot.rotate_3d (-y * TILT_ANGLE, Graphene.Vec3.x_axis ());
             snapshot.translate ({ -w / 2.0f + origin_x, -h / 2.0f + origin_y });
+
+            if (behavior == LOOSE) {
+                float size2 = (w + h) / 64.0f;
+                float distance = float.max (x.abs (), y.abs ());
+                float offset_x = Math.cosf (angle) * distance * size2;
+                float offset_y = Math.sinf (angle) * distance * size2;
+
+                snapshot.translate ({ offset_x, offset_y });
+            }
         }
 
         base.snapshot (snapshot);

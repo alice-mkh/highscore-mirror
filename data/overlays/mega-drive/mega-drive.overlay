@@ -2,6 +2,9 @@
 Name=Mega Drive
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
+[Control dpad]
+Behavior=loose
+
 [Control a]
 Hitbox=round
 
