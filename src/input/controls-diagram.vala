@@ -81,7 +81,7 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                     case DPAD:
                         diagram.add_decoration (@"$(control.id)-base");
                         diagram.add_decoration (@"$(control.id)-decoration");
-                        diagram.add_dpad (control.id, control.name, false);
+                        diagram.add_dpad (control.id, control.name, DEFAULT);
                         break;
                     case STICK:
                         diagram.add_decoration (@"$(control.id)-base");

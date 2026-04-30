@@ -58,7 +58,10 @@ public class Highscore.GamepadType8BitDo : GamepadType {
 
         if (model == NEOGEO) {
             set_dpad (_("Joystick"));
-            dpad_is_thumbstick = true;
+            dpad_behavior = THUMBSTICK;
+        } else if (model == M30) {
+            set_dpad (_("D-Pad"));
+            dpad_behavior = LOOSE;
         } else {
             set_dpad (_("D-Pad"));
         }

@@ -23,11 +23,11 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
-     showgrid="true"
-     inkscape:zoom="2.0817874"
-     inkscape:cx="98.473072"
-     inkscape:cy="209.43541"
-     inkscape:current-layer="start"
+     showgrid="false"
+     inkscape:zoom="7.2800083"
+     inkscape:cx="60.027404"
+     inkscape:cy="61.263666"
+     inkscape:current-layer="layer1"
      showguides="true"
      inkscape:window-width="1720"
      inkscape:window-height="1371"
@@ -48,7 +48,7 @@
        dotted="false"
        gridanglex="30"
        gridanglez="30"
-       visible="true" /><sodipodi:guide
+       visible="false" /><sodipodi:guide
        position="108,16"
        orientation="1,0"
        id="guide14"
@@ -448,4 +448,9 @@
          width="24"
          height="12"
          x="96"
-         y="60" /></g></g></svg>
+         y="60" /><circle
+         style="font-variation-settings:'opsz' 32, 'wght' 800;fill:none;fill-opacity:0.5;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.15"
+         id="dpad-base"
+         cx="54.227142"
+         cy="66.195122"
+         r="26" /></g></g></svg>

@@ -93,7 +93,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         diagram.add_decoration ("dpad-base");
         diagram.add_decoration ("dpad-decoration");
         diagram.add_dpad (
-            "dpad", gamepad_type.get_dpad_name (), gamepad_type.dpad_is_thumbstick
+            "dpad", gamepad_type.get_dpad_name (), gamepad_type.dpad_behavior
         );
 
         foreach (var button in Gamepad.Button.all ()) {

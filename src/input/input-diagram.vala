@@ -48,12 +48,12 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     private class DpadInfo : ElementInfo {
         public Adw.TimedAnimation animations[InputDirection.N_DIRECTIONS];
-        public bool is_thumbstick;
+        public GamepadType.DpadBehavior behavior;
 
-        public DpadInfo (string id, string name, InputDiagram diagram, bool is_thumbstick) {
+        public DpadInfo (string id, string name, InputDiagram diagram, GamepadType.DpadBehavior behavior) {
             this.id = id;
             this.name = name;
-            this.is_thumbstick = is_thumbstick;
+            this.behavior = behavior;
             type = DPAD;
 
             for (int i = 0; i < animations.length; i++) {
@@ -87,7 +87,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             var rect = diagram.get_element_bounds (id);
 
-            if (is_thumbstick) {
+            if (behavior == THUMBSTICK) {
                 var base_rect = diagram.get_element_bounds (@"$id-base");
 
                 float distance = float.max (x_tilt.abs (), y_tilt.abs ());
@@ -118,6 +118,19 @@ public class Highscore.InputDiagram : Gtk.Widget {
                 );
 
                 transform = transform.translate ({ origin_x, origin_y });
+
+                if (behavior == LOOSE) {
+                    var base_rect = diagram.get_element_bounds (@"$id-base");
+
+                    float size_x = (float) (base_rect.width - rect.width) / 2.0f;
+                    float size_y = (float) (base_rect.height - rect.height) / 2.0f;
+
+                    float distance = float.max (x_tilt.abs (), y_tilt.abs ());
+                    float offset_x = Math.cosf (angle) * distance * size_x;
+                    float offset_y = Math.sinf (angle) * distance * size_y;
+
+                    transform = transform.translate ({ offset_x, offset_y });
+                }
             }
 
             return transform;
@@ -578,8 +591,8 @@ public class Highscore.InputDiagram : Gtk.Widget {
         add_element (new DecorationInfo (id));
     }
 
-    public void add_dpad (string id, string name, bool is_thumbstick) {
-        add_element (new DpadInfo (id, name, this, is_thumbstick));
+    public void add_dpad (string id, string name, GamepadType.DpadBehavior behavior) {
+        add_element (new DpadInfo (id, name, this, behavior));
     }
 
     public void add_button (string id, string name) {

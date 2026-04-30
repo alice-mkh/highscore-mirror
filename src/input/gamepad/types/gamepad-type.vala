@@ -11,13 +11,19 @@ public abstract class Highscore.GamepadType : Object {
         NONE;
     }
 
+    public enum DpadBehavior {
+        DEFAULT,
+        LOOSE,
+        THUMBSTICK,
+    }
+
     public string category_id { get; set; }
     public string category_name { get; set; }
 
     public string id { get; set; }
     public string name { get; set; }
 
-    public bool dpad_is_thumbstick { get; set; }
+    public DpadBehavior dpad_behavior { get; set; }
     public bool has_digital_triggers { get; set; }
     public bool east_is_select { get; set; }
     public bool left_stick_above_dpad { get; set; }
