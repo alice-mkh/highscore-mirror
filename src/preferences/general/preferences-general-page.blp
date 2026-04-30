@@ -2,7 +2,9 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
-  region: bind $get_region_str(region_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$Adw.EnumListItem>) as <string>;
+  region: bind $get_region_str(
+    region_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$Adw.EnumListItem>
+    ) as <string>;
   title: _("General");
 
   child: Adw.ToolbarView {
@@ -66,7 +68,9 @@ template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
 
         Adw.ComboRow region_row {
           title: _("Branding");
-          expression: expr $get_region_name(item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>) as <string>;
+          expression: expr $get_region_name(
+            item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>
+            ) as <string>;
 
           model: $HighscorePlaceholderModel {
             model: Adw.EnumListModel {

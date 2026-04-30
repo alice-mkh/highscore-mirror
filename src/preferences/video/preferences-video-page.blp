@@ -46,7 +46,9 @@ template $HighscorePreferencesVideoPage: Adw.NavigationPage {
         Adw.ComboRow deinterlacing_row {
           title: _("Deinterlacing");
           expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
-          sensitive: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-deinterlacing;
+          sensitive: bind console_video_filter_row
+            .selected-item as <$HighscoreVideoFilterModelItem>
+            .supports-deinterlacing;
 
           model: Adw.EnumListModel deinterlacing_model {
             enum-type: typeof<$HighscoreDeinterlacingMode>;
