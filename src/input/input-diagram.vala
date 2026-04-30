@@ -48,9 +48,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
     private class DpadInfo : ElementInfo {
         public Adw.TimedAnimation animations[InputDirection.N_DIRECTIONS];
-        public GamepadType.DpadBehavior behavior;
+        public DpadBehavior behavior;
 
-        public DpadInfo (string id, string name, InputDiagram diagram, GamepadType.DpadBehavior behavior) {
+        public DpadInfo (string id, string name, InputDiagram diagram, DpadBehavior behavior) {
             this.id = id;
             this.name = name;
             this.behavior = behavior;
@@ -591,7 +591,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         add_element (new DecorationInfo (id));
     }
 
-    public void add_dpad (string id, string name, GamepadType.DpadBehavior behavior) {
+    public void add_dpad (string id, string name, DpadBehavior behavior) {
         add_element (new DpadInfo (id, name, this, behavior));
     }
 

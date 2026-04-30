@@ -15,13 +15,7 @@ public class Highscore.OverlayDpad : OverlayControl {
 
     private bool active_directions[InputDirection.N_DIRECTIONS];
 
-    private enum Behavior {
-        DEFAULT,
-        LOOSE,
-        THUMBSTICK,
-    }
-
-    private Behavior behavior;
+    private DpadBehavior behavior;
 
     public OverlayDpad (Rsvg.Handle handle, OverlayDescription.ControlData desc, string suffix) {
         Object (handle: handle, desc: desc, suffix: suffix);
@@ -46,10 +40,7 @@ public class Highscore.OverlayDpad : OverlayControl {
             easing = EASE_OUT,
         };
 
-        if (desc.behavior == "loose")
-            behavior = LOOSE;
-        else if (desc.behavior == "thumbstick")
-            behavior = THUMBSTICK;
+        behavior = DpadBehavior.from_string (desc.behavior ?? "default");
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {

@@ -11,12 +11,6 @@ public abstract class Highscore.GamepadType : Object {
         NONE;
     }
 
-    public enum DpadBehavior {
-        DEFAULT,
-        LOOSE,
-        THUMBSTICK,
-    }
-
     public string category_id { get; set; }
     public string category_name { get; set; }
 
