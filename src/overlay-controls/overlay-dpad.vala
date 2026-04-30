@@ -5,7 +5,9 @@ public class Highscore.OverlayDpad : OverlayControl {
     private const double CORNER_SIZE = 1f / 3f;
     private const uint TRANSITION_MS = 100;
     private const float PERSPECTIVE_MULTIPLIER = 2;
-    private const float TILT_ANGLE = 10;
+    private const float TILT_ANGLE = 15;
+    private const float CENTER_AREA = 0.15f;
+    private const float LOOSE_SHIFT_AMOUNT = 0.05f;
 
     public signal void direction_pressed (InputDirection direction);
     public signal void direction_released (InputDirection direction);
@@ -62,8 +64,8 @@ public class Highscore.OverlayDpad : OverlayControl {
             float size = (w + h) / 2.0f;
             float angle = Math.atan2f (y, x);
 
-            float origin_x = Math.cosf (angle) * size / 4.0f;
-            float origin_y = Math.sinf (angle) * size / 4.0f;
+            float origin_x = Math.cosf (angle) * size / 2.0f * CENTER_AREA;
+            float origin_y = Math.sinf (angle) * size / 2.0f * CENTER_AREA;
 
             snapshot.translate ({ w / 2.0f - origin_x, h / 2.0f - origin_y });
             snapshot.perspective (size * PERSPECTIVE_MULTIPLIER);
@@ -72,10 +74,9 @@ public class Highscore.OverlayDpad : OverlayControl {
             snapshot.translate ({ -w / 2.0f + origin_x, -h / 2.0f + origin_y });
 
             if (behavior == LOOSE) {
-                float size2 = (w + h) / 64.0f;
                 float distance = float.max (x.abs (), y.abs ());
-                float offset_x = Math.cosf (angle) * distance * size2;
-                float offset_y = Math.sinf (angle) * distance * size2;
+                float offset_x = Math.cosf (angle) * distance * (size * LOOSE_SHIFT_AMOUNT);
+                float offset_y = Math.sinf (angle) * distance * (size * LOOSE_SHIFT_AMOUNT);
 
                 snapshot.translate ({ offset_x, offset_y });
             }

@@ -219,9 +219,9 @@
          width="24"
          height="12"
          x="96"
-         y="60" /><circle
-         style="font-variation-settings:'opsz' 32, 'wght' 800;fill:none;fill-opacity:0.5;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.15"
-         id="dpad-base"
-         cx="54.227142"
-         cy="66.195122"
-         r="26" /></g></g></svg>
+         y="60" /></g><circle
+       style="font-variation-settings:'opsz' 32, 'wght' 800;fill:none;fill-opacity:0.5;stroke:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.15"
+       id="dpad-base"
+       cx="54.144096"
+       cy="66.27758"
+       r="27" /></g></svg>

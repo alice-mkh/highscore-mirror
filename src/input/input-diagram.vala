@@ -3,7 +3,8 @@
 public class Highscore.InputDiagram : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
     private const float TILT_PERSPECTIVE_MULTIPLIER = 2;
-    private const float DPAD_TILT_ANGLE = 10;
+    private const float DPAD_TILT_ANGLE = 15;
+    private const float DPAD_CENTER_AREA = 0.15f;
     private const float TRIGGER_TILT_ANGLE = 10;
     private const int ANIMATION_DURATION_MS = 100;
 
@@ -103,9 +104,14 @@ public class Highscore.InputDiagram : Gtk.Widget {
             } else {
                 float angle = Math.atan2f (y_tilt, x_tilt);
                 float size = (float) (rect.width + rect.height) / 2.0f;
+                float origin_x, origin_y;
 
-                float origin_x = Math.cosf (angle) * size / 4.0f;
-                float origin_y = Math.sinf (angle) * size / 4.0f;
+                if (behavior == LOOSE) {
+                    origin_x = origin_y = 0;
+                } else {
+                    origin_x = Math.cosf (angle) * size / 2.0f * DPAD_CENTER_AREA;
+                    origin_y = Math.sinf (angle) * size / 2.0f * DPAD_CENTER_AREA;
+                }
 
                 transform = transform.translate ({ -origin_x, -origin_y });
 
