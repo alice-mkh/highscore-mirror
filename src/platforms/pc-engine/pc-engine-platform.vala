@@ -12,6 +12,9 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         if (region == ASIA || region == FRANCE)
             return _("PC Engine");
 
+        if (region == EUROPE)
+            return _("TurboGrafx");
+
         return _("TurboGrafx-16");
     }
 
