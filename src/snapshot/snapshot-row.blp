@@ -52,7 +52,10 @@ template $HighscoreSnapshotRow: Adw.Bin {
       margin-end: 6;
 
       Label {
-        label: bind $get_display_name(template.snapshot as <$HighscoreSnapshot>.name, template.snapshot as <$HighscoreSnapshot>.reason) as <string>;
+        label: bind $get_display_name(
+          template.snapshot as <$HighscoreSnapshot>.name,
+          template.snapshot as <$HighscoreSnapshot>.reason
+          ) as <string>;
         xalign: 0;
         wrap: true;
         lines: 2;

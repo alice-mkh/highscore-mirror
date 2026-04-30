@@ -73,7 +73,9 @@ template $HighscoreSnapshotList: Adw.Bin {
                   selectable: bind row.compatible;
 
                   child: Stack {
-                    visible-child-name: bind $get_row_page_cb(template.item as <$HighscorePlaceholderModelItem>.object) as <string>;
+                    visible-child-name: bind $get_row_page_cb(
+                      template.item as <$HighscorePlaceholderModelItem>.object
+                      ) as <string>;
 
                     StackPage {
                       name: "placeholder";
