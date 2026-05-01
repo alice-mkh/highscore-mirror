@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-04-25 21:04+0000\n"
-"PO-Revision-Date: 2026-04-26 01:00+0200\n"
+"POT-Creation-Date: 2026-04-30 01:49+0000\n"
+"PO-Revision-Date: 2026-05-01 13:50+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -154,7 +154,7 @@ msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #: search-provider/platform-list.vala:27
-#: src/platforms/pc-engine/pc-engine-platform.vala:15
+#: src/platforms/pc-engine/pc-engine-platform.vala:18
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
@@ -214,7 +214,7 @@ msgstr "WonderSwan Color"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/general/preferences-general-page.blp:14
+#: src/preferences/general/preferences-general-page.blp:16
 msgid "Library"
 msgstr "Knjižnica"
 
@@ -516,15 +516,15 @@ msgid "Controls can be viewed from menu at any time later"
 msgstr "Kontrolnike si lahko kadarkoli pozneje ogledate v meniju"
 
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
 #: src/library/library-page.vala:816
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
 #: src/platforms/nes/nes-controller-set.vala:38
-#: src/platforms/nes/nes-controller-set.vala:82
-#: src/platforms/nes/nes-controller-set.vala:124
+#: src/platforms/nes/nes-controller-set.vala:84
+#: src/platforms/nes/nes-controller-set.vala:126
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
 #: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
@@ -545,7 +545,7 @@ msgid "Control Pad and L"
 msgstr "Krmilna plošča in L"
 
 #: src/input/controls-config.vala:228
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:28
@@ -598,7 +598,7 @@ msgid "8BitDo NEOGEO"
 msgstr "8BitDo NEOGEO"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:159
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:23
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:51
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:79
@@ -609,30 +609,31 @@ msgid "Joystick"
 msgstr "Krmilna palica"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:66
 #: src/input/gamepad/types/gamepad-type-unknown.vala:11
 msgid "D-Pad"
 msgstr "Tipkovnik D-Pad"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:113
 msgid "-Select"
 msgstr "-Izberi"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:99
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:111
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:114
 msgid "+Start"
 msgstr "+Začni"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
 #: src/input/gamepad/types/gamepad-type-unknown.vala:19
 #: src/input/gamepad/types/gamepad-type-xbox.vala:46
 #: src/platforms/game-boy/game-boy-controller-set.vala:33
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
 #: src/platforms/nes/nes-controller-set.vala:39
-#: src/platforms/nes/nes-controller-set.vala:83
-#: src/platforms/nes/nes-controller-set.vala:125
+#: src/platforms/nes/nes-controller-set.vala:85
+#: src/platforms/nes/nes-controller-set.vala:127
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
 #: src/platforms/super-nes/super-nes-controller-set.vala:47
@@ -640,40 +641,40 @@ msgstr "+Začni"
 msgid "Start"
 msgstr "Začni"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
 #: src/input/gamepad/types/gamepad-type-xbox.vala:48
 msgid "View"
 msgstr "Pogled"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
 #: src/input/gamepad/types/gamepad-type-stadia.vala:19
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
 #: src/input/gamepad/types/gamepad-type-xbox.vala:49
 msgid "Menu"
 msgstr "Meni"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
 msgid "Z (Left)"
 msgstr "Z (levo)"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:132
 msgid "Z (Right)"
 msgstr "Z (desno)"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:155
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
 #: src/input/gamepad/types/gamepad-type-xbox.vala:67
 msgid "Xbox"
 msgstr "Xbox"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:154
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:157
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
 #: src/input/gamepad/types/gamepad-type-unknown.vala:30
 msgid "Home"
 msgstr "Domov"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:161
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:164
 #: src/input/gamepad/types/gamepad-type-sony.vala:53
 #: src/input/gamepad/types/gamepad-type-stadia.vala:35
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
@@ -778,7 +779,7 @@ msgstr "Krmilnik Switch Pro"
 #: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
 #: src/platforms/nes/nes-controller-set.vala:24
-#: src/platforms/nes/nes-controller-set.vala:68
+#: src/platforms/nes/nes-controller-set.vala:70
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
@@ -1198,7 +1199,7 @@ msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Te igre ni mogoče premakniti v koš. Jo želite namesto tega trajno izbrisati?"
 
-#: src/library/library-page.vala:1019 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1019 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -1209,7 +1210,7 @@ msgstr "Krmilnik igralne palice"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:31
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:110
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:131
-#: src/platforms/nes/nes-controller-set.vala:118
+#: src/platforms/nes/nes-controller-set.vala:120
 msgid "Button"
 msgstr "Gumb"
 
@@ -1335,8 +1336,8 @@ msgid "Pause Button"
 msgstr "Gumb »Ustavi«"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:74
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:34
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:36
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:76
 #: src/platforms/playstation/playstation-controller-set.vala:49
 #: src/platforms/playstation/playstation-controller-set.vala:107
 msgid "Select Button"
@@ -1369,7 +1370,7 @@ msgstr "Igralna konzola"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
 #: src/platforms/nes/nes-controller-set.vala:32
-#: src/platforms/nes/nes-controller-set.vala:76
+#: src/platforms/nes/nes-controller-set.vala:78
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
 #: src/platforms/super-nes/super-nes-controller-set.vala:32
@@ -1384,7 +1385,7 @@ msgstr "Gumb A"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
 #: src/platforms/nes/nes-controller-set.vala:33
-#: src/platforms/nes/nes-controller-set.vala:77
+#: src/platforms/nes/nes-controller-set.vala:79
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
 #: src/platforms/super-nes/super-nes-controller-set.vala:33
@@ -1506,7 +1507,7 @@ msgid "Paddle Control"
 msgstr "Krmilo vesla"
 
 #: src/platforms/master-system/master-system-controller-set.vala:68
-#: src/platforms/nes/nes-controller-set.vala:114
+#: src/platforms/nes/nes-controller-set.vala:116
 msgid "Paddle"
 msgstr "Veslo"
 
@@ -1630,12 +1631,12 @@ msgstr "Krmilnik NES"
 msgid "Toggle Mic"
 msgstr "Preklopi mikrofon"
 
-#: src/platforms/nes/nes-controller-set.vala:61
-#: src/platforms/nes/nes-controller-set.vala:87
+#: src/platforms/nes/nes-controller-set.vala:63
+#: src/platforms/nes/nes-controller-set.vala:89
 msgid "Zapper"
 msgstr "Zapper"
 
-#: src/platforms/nes/nes-controller-set.vala:109
+#: src/platforms/nes/nes-controller-set.vala:111
 msgid "Arkanoid Controller"
 msgstr "Krmilnik Arkanoid"
 
@@ -1718,7 +1719,7 @@ msgstr "Igra se upočasnjuje, razmislite o prehodu na način hitrega delovanja"
 #: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
+#: src/properties/properties-preferences-page.blp:13
 msgid "Preferences"
 msgstr "Možnosti"
 
@@ -1807,53 +1808,62 @@ msgid "Open Lid"
 msgstr "Odpri pokrov"
 
 #. 2 button controller
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:14
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
 msgid "Turbo Pad"
 msgstr "Turbo konzola"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:20
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:53
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
+msgid "PC Engine Pad"
+msgstr "Konzola PC Engine"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:22
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:58
 msgid "Direction Key"
 msgstr "Smerna tipka"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:28
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:61
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:30
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
 msgid "Button I"
 msgstr "Gumb I"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:29
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:62
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:31
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:67
 msgid "Button II"
 msgstr "Gumb II"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:35
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:72
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:37
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:77
 msgid "Run Button"
 msgstr "Gumb »Zaženi«"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:46
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:51
 msgid "Arcade Pad 6"
 msgstr "6-gumbna arkadna konzola"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:63
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:68
 msgid "Button III"
 msgstr "Gumb III"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:64
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:69
 msgid "Button IV"
 msgstr "Gumb IV"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:65
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:70
 msgid "Button V"
 msgstr "Gumb V"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
 msgid "Button VI"
 msgstr "Gumb VI"
 
 #: src/platforms/pc-engine/pc-engine-platform.vala:13
 msgid "PC Engine"
 msgstr "PC Engine"
+
+#: src/platforms/pc-engine/pc-engine-platform.vala:16
+#| msgid "TurboGrafx-16"
+msgid "TurboGrafx"
+msgstr "TurboGrafx"
 
 #: src/platforms/pc-engine/pc-engine-properties.blp:9
 msgid "Use 6 Button Controller"
@@ -2321,13 +2331,13 @@ msgstr "_Dodaj tipko"
 msgid "_Add Control"
 msgstr "_Dodaj krmilnik"
 
-#: src/preferences/controls/controls-dialog.blp:127
+#: src/preferences/controls/controls-dialog.blp:132
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
 msgid "Reset to Defaults"
 msgstr "Ponastavi na privzeto"
 
-#: src/preferences/controls/controls-dialog.blp:132
+#: src/preferences/controls/controls-dialog.blp:137
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
@@ -2422,54 +2432,54 @@ msgstr "Zamennjana vdelana programska oprema"
 msgid "Error installing: %s"
 msgstr "Napaka pri namestitvi: %s"
 
-#: src/preferences/general/preferences-general-page.blp:6
+#: src/preferences/general/preferences-general-page.blp:8
 #: src/preferences/preferences-dialog.blp:35
 msgid "General"
 msgstr "Splošno"
 
-#: src/preferences/general/preferences-general-page.blp:17
+#: src/preferences/general/preferences-general-page.blp:19
 msgid "Library Folder"
 msgstr "Mapa knjižnice"
 
-#: src/preferences/general/preferences-general-page.blp:18
+#: src/preferences/general/preferences-general-page.blp:20
 msgid "Browse…"
 msgstr "Prebrskaj …"
 
-#: src/preferences/general/preferences-general-page.blp:34
+#: src/preferences/general/preferences-general-page.blp:36
 msgid "Show Empty Platforms"
 msgstr "Pokaži prazne platforme"
 
-#: src/preferences/general/preferences-general-page.blp:39
+#: src/preferences/general/preferences-general-page.blp:41
 msgid "Always Use Dark Style"
 msgstr "Vedno uporabi temni slog"
 
-#: src/preferences/general/preferences-general-page.blp:45
-#: src/properties/properties-preferences-page.blp:37
+#: src/preferences/general/preferences-general-page.blp:47
+#: src/properties/properties-preferences-page.blp:43
 msgid "Game"
 msgstr "Igra"
 
-#: src/preferences/general/preferences-general-page.blp:48
+#: src/preferences/general/preferences-general-page.blp:50
 msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
-#: src/preferences/general/preferences-general-page.blp:53
-#: src/properties/properties-preferences-page.blp:40
+#: src/preferences/general/preferences-general-page.blp:55
+#: src/properties/properties-preferences-page.blp:46
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
-#: src/preferences/general/preferences-general-page.blp:58
+#: src/preferences/general/preferences-general-page.blp:60
 msgid "Automatic Saving"
 msgstr "Samodejno shranjevanje"
 
-#: src/preferences/general/preferences-general-page.blp:59
+#: src/preferences/general/preferences-general-page.blp:61
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Naredi posnetek stanja vsakih 5 minut, medtem ko igra poteka"
 
-#: src/preferences/general/preferences-general-page.blp:65
+#: src/preferences/general/preferences-general-page.blp:67
 msgid "Region"
 msgstr "Območje"
 
-#: src/preferences/general/preferences-general-page.blp:68
+#: src/preferences/general/preferences-general-page.blp:70
 msgid "Branding"
 msgstr "Blagovna znamka"
 
@@ -2530,51 +2540,51 @@ msgid "Console"
 msgstr "Konzola"
 
 #: src/preferences/video/preferences-video-page.blp:19
-#: src/preferences/video/preferences-video-page.blp:74
-#: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:107
+#: src/preferences/video/preferences-video-page.blp:76
+#: src/properties/properties-preferences-page.blp:54
+#: src/properties/properties-preferences-page.blp:123
 msgid "Filter"
 msgstr "Filtriraj"
 
 #: src/preferences/video/preferences-video-page.blp:37
-#: src/preferences/video/preferences-video-page.blp:92
-#: src/properties/properties-preferences-page.blp:69
-#: src/properties/properties-preferences-page.blp:128
+#: src/preferences/video/preferences-video-page.blp:94
+#: src/properties/properties-preferences-page.blp:78
+#: src/properties/properties-preferences-page.blp:147
 msgid "Settings"
 msgstr "Nastavitve"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:79
+#: src/properties/properties-preferences-page.blp:88
 msgid "Deinterlacing"
 msgstr "Razpletanje"
 
-#: src/preferences/video/preferences-video-page.blp:65
-#: src/properties/properties-preferences-page.blp:99
+#: src/preferences/video/preferences-video-page.blp:67
+#: src/properties/properties-preferences-page.blp:115
 msgid "Crop Overscan"
 msgstr "Obreži prekomerne vrstice"
 
-#: src/preferences/video/preferences-video-page.blp:71
+#: src/preferences/video/preferences-video-page.blp:73
 msgid "Handheld"
 msgstr "Iz roke"
 
-#: src/preferences/video/preferences-video-page.blp:102
-#: src/properties/properties-preferences-page.blp:138
-#: src/properties/properties-preferences-page.blp:145
+#: src/preferences/video/preferences-video-page.blp:104
+#: src/properties/properties-preferences-page.blp:157
+#: src/properties/properties-preferences-page.blp:169
 msgid "Color Correction"
 msgstr "Popravek barv"
 
-#: src/preferences/video/preferences-video-page.blp:108
-#: src/properties/properties-preferences-page.blp:149
+#: src/preferences/video/preferences-video-page.blp:110
+#: src/properties/properties-preferences-page.blp:173
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: src/preferences/video/preferences-video-page.blp:111
-#: src/properties/properties-preferences-page.blp:152
+#: src/preferences/video/preferences-video-page.blp:113
+#: src/properties/properties-preferences-page.blp:176
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
-#: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:154
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:178
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 "Simuliraj prikazovanje zakasnitve gibanja slikovnih točk na zaslonu za "
@@ -2651,7 +2661,7 @@ msgstr "Uredi naslov"
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:95
+#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "_Preimenuj"
@@ -2688,11 +2698,11 @@ msgstr "Naslovnice ni bilo mogoče določiti: %s"
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
-#: src/properties/properties-preferences-page.blp:45
+#: src/properties/properties-preferences-page.blp:51
 msgid "Console Video"
 msgstr "Konzolni videoposnetek"
 
-#: src/properties/properties-preferences-page.blp:104
+#: src/properties/properties-preferences-page.blp:120
 msgid "Handheld Video"
 msgstr "Videoposnetek iz roke"
 
@@ -2727,7 +2737,7 @@ msgstr "Shrani posnetek stanja za začetek"
 msgid "_New Snapshot"
 msgstr "_Nov posnetek stanja"
 
-#: src/snapshot/snapshot-list.blp:104
+#: src/snapshot/snapshot-list.blp:106
 msgid "_Load"
 msgstr "_Naloži"
 
@@ -2741,7 +2751,7 @@ msgstr "Samodejno shranjevanje"
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
 
-#: src/snapshot/snapshot-row.blp:79
+#: src/snapshot/snapshot-row.blp:82
 msgid "More"
 msgstr "Dodatno"
 
