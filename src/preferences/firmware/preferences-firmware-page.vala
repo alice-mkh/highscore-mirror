@@ -70,12 +70,12 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     private async void open_and_install_firmware () {
         var root = get_root () as Gtk.Window;
         var dialog = new Gtk.FileDialog ();
-        File? file = null;
+        ListModel? files = null;
 
         dialog.title = _("Select Firmware");
 
         try {
-            file = yield dialog.open (root, null);
+            files = yield dialog.open_multiple (root, null);
         } catch (Gtk.DialogError e) {
             return;
         } catch (Error e) {
@@ -83,10 +83,11 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
             return;
         }
 
-        if (file == null)
+        if (files == null)
             return;
 
-        yield install_file (file);
+        for (uint i = 0; i < files.get_n_items (); i++)
+            yield install_file (files.get_item (i) as File);
     }
 
     private async void install_file (File file) {
