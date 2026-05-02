@@ -72,6 +72,9 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
             null
         );
 
+        var dpad = controller.get_control ("dpad") as DpadControl;
+        dpad.behavior = LOOSE;
+
         if (region == ASIA) {
             controller.get_control ("start").label_id = "start-jp";
             controller.get_control ("start").color = BLUE;

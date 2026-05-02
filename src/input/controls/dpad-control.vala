@@ -3,6 +3,8 @@
 public class Highscore.DpadControl : Control {
     public signal void activate (Runner runner, uint player, InputDirection direction, bool pressed);
 
+    public DpadBehavior behavior { get; set; }
+
     public DpadControl (string id, string name) {
         Object (id: id, name: name);
     }
