@@ -4,6 +4,7 @@ public class Highscore.ButtonControl : Control {
     public signal void activate (Runner runner, uint player, bool pressed);
 
     public string? short_name { get; construct; }
+    public unowned StickControl associated_stick { get; set; }
 
     public ButtonControl (string id, string name, string? short_name = null) {
         Object (id: id, name: name, short_name: short_name);

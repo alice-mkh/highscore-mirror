@@ -239,8 +239,16 @@ public class Highscore.ControlsDialog : Adw.Dialog {
             double dy = (y - 0.5) * 2;
             double distance = Math.sqrt (dx * dx + dy * dy);
 
-            if (distance < 0.5)
+            if (distance < 0.5) {
+                if (type == STICK) {
+                    var stick = control as StickControl;
+
+                    if (stick.associated_button != null)
+                        control_clicked_cb (stick.associated_button, bounds, x, y);
+                }
+
                 return;
+            }
 
             double angle = Math.atan2 (dy, dx);
 

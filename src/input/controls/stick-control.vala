@@ -3,6 +3,8 @@
 public class Highscore.StickControl : Control {
     public signal void moved (Runner runner, uint player, double x, double y);
 
+    public unowned ButtonControl associated_button { get; set; }
+
     public StickControl (string id, string name) {
         Object (id: id, name: name);
     }

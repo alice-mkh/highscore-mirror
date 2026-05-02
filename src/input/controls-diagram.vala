@@ -75,6 +75,10 @@ public class Highscore.ControlsDiagram : Adw.Bin {
             foreach (var control in section.list_controls ()) {
                 switch (control.get_control_type ()) {
                     case BUTTON:
+                        var button = control as ButtonControl;
+                        if (button.associated_stick != null)
+                            break;
+
                         diagram.add_button (control.id, control.name);
                         diagram.add_decoration (@"$(control.id)-label");
                         break;
@@ -134,7 +138,11 @@ public class Highscore.ControlsDiagram : Adw.Bin {
 
         switch (highlighted_control.get_control_type ()) {
             case BUTTON:
-                diagram.set_button_pressed (highlighted_control.id, pressed);
+                var button = highlighted_control as ButtonControl;
+                if (button.associated_stick != null)
+                    diagram.set_stick_pressed (button.associated_stick.id, pressed);
+                else
+                    diagram.set_button_pressed (highlighted_control.id, pressed);
                 break;
             case DPAD:
                 var dir = InputDirection.from_string (highlighted_qualifier);
@@ -147,7 +155,6 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                     value * dir.get_x (),
                     value * dir.get_y ()
                 );
-//                diagram.set_stick_pressed (highlighted_control.id, false);
                 break;
             case TRIGGER:
                 diagram.set_trigger_pressure (highlighted_control.id, value);
@@ -183,8 +190,21 @@ public class Highscore.ControlsDiagram : Adw.Bin {
             foreach (var control in section.list_controls ()) {
                 bool dim = highlighted_control != null && highlighted_control != control;
 
+                if (highlighted_control != null && highlighted_control.get_control_type () == BUTTON) {
+                    var button = highlighted_control as ButtonControl;
+                    if (button.associated_stick == control)
+                        dim = false;
+                }
+
                 switch (control.get_control_type ()) {
                     case BUTTON:
+                        var button = control as ButtonControl;
+                        if (button.associated_stick != null)
+                            break;
+
+                        diagram.set_element_dimmed (control.id, dim);
+                        diagram.set_element_dimmed (@"$(control.id)-label", dim);
+                        break;
                     case TRIGGER:
                         diagram.set_element_dimmed (control.id, dim);
                         diagram.set_element_dimmed (@"$(control.id)-label", dim);

@@ -122,5 +122,11 @@ namespace Highscore.ControlHelpers {
             controller, button_callback,
             button_id, button_name, null, button, stick_id
         );
+
+        var btn = controller.get_control (button_id) as ButtonControl;
+        var stick = controller.get_control (stick_id) as StickControl;
+
+        btn.associated_stick = stick;
+        stick.associated_button = btn;
     }
 }
