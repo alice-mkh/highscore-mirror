@@ -32,6 +32,7 @@ public abstract class Highscore.Control : Object {
 
     public unowned ControlSection section { get; set; }
     public ControlColor color { get; set; default = DEFAULT; }
+    public string label_id { get; set; }
 
     public abstract ControlType get_control_type ();
 
@@ -39,4 +40,8 @@ public abstract class Highscore.Control : Object {
 
     public abstract string get_name_for_qualifier (string? qualifier);
     public abstract string get_short_name_for_qualifier (string? qualifier);
+
+    construct {
+        label_id = id;
+    }
 }

@@ -58,6 +58,11 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             null
         );
 
+        controller.get_control ("c-up").label_id = "c";
+        controller.get_control ("c-left").label_id = "c";
+        controller.get_control ("c-down").label_id = "c";
+        controller.get_control ("c-right").label_id = "c";
+
         controller.get_control ("a").color = BLUE;
         controller.get_control ("b").color = GREEN;
         controller.get_control ("c-up").color = YELLOW;

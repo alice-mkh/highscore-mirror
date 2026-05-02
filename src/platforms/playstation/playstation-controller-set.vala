@@ -51,6 +51,11 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             null
         );
 
+        controller.get_control ("l1").label_id = "l";
+        controller.get_control ("l2").label_id = "l";
+        controller.get_control ("r1").label_id = "r";
+        controller.get_control ("r2").label_id = "r";
+
         add_controller (controller);
 
         controller = new PlatformController (
@@ -108,6 +113,11 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             "start",  _("Start Button"),  Hs.PlayStationButton.START,
             null
         );
+
+        controller.get_control ("l1").label_id = "l";
+        controller.get_control ("l2").label_id = "l";
+        controller.get_control ("r1").label_id = "r";
+        controller.get_control ("r2").label_id = "r";
 
         add_controller (controller);
 

@@ -23,11 +23,14 @@ public class Highscore.ControlsDiagram : Adw.Bin {
 
     private ulong discrete_animation_done_id;
 
+    private HashTable<string, GenericSet<string?>> label_data;
+
     construct {
         settings = new Settings ("app.drey.Highscore");
 
         diagram = new InputDiagram ();
         child = diagram;
+        label_data = new HashTable<string, GenericSet<string>> (str_hash, str_equal);
 
         bind_property ("height-for-width", diagram, "height-for-width", SYNC_CREATE);
         bind_property ("natural-size", diagram, "natural-size", SYNC_CREATE);
@@ -60,6 +63,7 @@ public class Highscore.ControlsDiagram : Adw.Bin {
             return;
 
         diagram.clear ();
+        label_data.remove_all ();
 
         diagram.file = File.new_build_filename (
             Config.DATA_DIR, "controllers", @"$(controller.diagram_name).svg", null
@@ -80,7 +84,6 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                             break;
 
                         diagram.add_button (control.id, control.name);
-                        diagram.add_decoration (@"$(control.id)-label");
                         break;
                     case DPAD:
                         diagram.add_decoration (@"$(control.id)-base");
@@ -94,7 +97,6 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                         break;
                     case TRIGGER:
                         diagram.add_trigger (control.id, control.name);
-                        diagram.add_decoration (@"$(control.id)-label");
                         break;
                     case POINTER:
                         // Ignore
@@ -106,6 +108,16 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                     default:
                         assert_not_reached ();
                 }
+
+                var label_id = control.label_id;
+
+                if (!(label_id in label_data)) {
+                    label_data[label_id] = new GenericSet<string?> (str_hash, str_equal);
+
+                    diagram.add_decoration (@"$label_id-label");
+                }
+
+                label_data[label_id].add (control.id);
 
                 var color = control.color;
 
@@ -203,11 +215,9 @@ public class Highscore.ControlsDiagram : Adw.Bin {
                             break;
 
                         diagram.set_element_dimmed (control.id, dim);
-                        diagram.set_element_dimmed (@"$(control.id)-label", dim);
                         break;
                     case TRIGGER:
                         diagram.set_element_dimmed (control.id, dim);
-                        diagram.set_element_dimmed (@"$(control.id)-label", dim);
                         break;
                     case DPAD:
                     case STICK:
@@ -228,6 +238,32 @@ public class Highscore.ControlsDiagram : Adw.Bin {
             }
         }
 
+        foreach (var id in label_data.get_keys ()) {
+            bool dim = highlighted_control != null;
+
+            if (dim) {
+                var controls = label_data[id];
+
+                foreach (var control_id in controls) {
+                    var control = controller.get_control (control_id);
+
+                    if (highlighted_control.get_control_type () == BUTTON) {
+                        var button = highlighted_control as ButtonControl;
+                        if (button.associated_stick == control) {
+                            dim = false;
+                            break;
+                        }
+                    }
+
+                    if (highlighted_control == control) {
+                        dim = false;
+                        break;
+                    }
+                }
+            }
+
+            diagram.set_element_dimmed (@"$id-label", dim);
+        }
     }
 
     public void highlight_control (Control? control, string? qualifier) {
