@@ -72,6 +72,13 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
             null
         );
 
+        if (region == ASIA) {
+            controller.get_control ("start").label_id = "start-jp";
+            controller.get_control ("start").color = BLUE;
+        } else if (region != NORTH_AMERICA && region != BRAZIL) {
+            controller.get_control ("start").color = RED;
+        }
+
         add_controller (controller);
 
         default_controller = "mega-drive";
