@@ -46,6 +46,18 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
             null
         );
 
+        var dpad = controller.get_control ("dpad") as DpadControl;
+        dpad.behavior = LOOSE;
+
+        if (region == ASIA) {
+            controller.get_control ("a").color = GREEN;
+            controller.get_control ("b").color = YELLOW;
+            controller.get_control ("c").color = BLUE;
+            controller.get_control ("l").color = MAGENTA;
+            controller.get_control ("r").color = MAGENTA;
+            controller.get_control ("start").color = MAGENTA;
+        }
+
         add_controller (controller);
 
         controller = new PlatformController (

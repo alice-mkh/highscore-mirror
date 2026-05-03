@@ -6,6 +6,7 @@ public enum Highscore.ControlColor {
     GREEN,
     YELLOW,
     RED,
+    MAGENTA,
     LIGHT_PURPLE,
     DARK_PURPLE;
 
@@ -27,6 +28,10 @@ public enum Highscore.ControlColor {
                 break;
             case RED:
                 ret.parse (dark ? "#ED333B" : "#C01C28");
+                break;
+            case MAGENTA:
+                // oklch(0.65 0.16 352), oklch(0.55 0.16 352)
+                ret.parse (dark ? "#D56099" : "#B3417B");
                 break;
             case LIGHT_PURPLE:
                 // oklch(0.85 0.2 290), oklch(0.65 0.2 290)
