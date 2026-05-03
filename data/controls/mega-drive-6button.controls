@@ -21,7 +21,7 @@ east=c
 north=z
 l=x
 r=y
-select=mode
+r2=mode
 start=start
 
 [Gamepad nintendo-64]
@@ -33,7 +33,7 @@ c-right=c
 b=x
 c-left=y
 c-up=z
-select=mode
+z-right=mode
 start=start
 
 [Gamepad sega]
@@ -45,5 +45,5 @@ c=c
 x=x
 y=y
 z=z
-select=mode
+r=mode
 start=start
