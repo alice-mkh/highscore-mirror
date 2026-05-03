@@ -35,6 +35,14 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
             null
         );
 
+        var dpad = controller.get_control ("dpad") as DpadControl;
+        dpad.behavior = LOOSE;
+
+        if (region == ASIA)
+            controller.get_control ("start").color = BLUE;
+        else if (region != NORTH_AMERICA && region != BRAZIL)
+            controller.get_control ("start").color = RED;
+
         add_controller (controller);
 
         // 6-button controller
@@ -72,7 +80,7 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
             null
         );
 
-        var dpad = controller.get_control ("dpad") as DpadControl;
+        dpad = controller.get_control ("dpad") as DpadControl;
         dpad.behavior = LOOSE;
 
         if (region == ASIA) {
