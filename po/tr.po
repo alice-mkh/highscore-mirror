@@ -1,20 +1,20 @@
 # Turkish translation for Highscore.
 # Copyright (C) 2018-2020 gnome-games's COPYRIGHT HOLDER
-# Copyright (C) 2024-2025 Highscore's COPYRIGHT HOLDER
+# Copyright (C) 2024-2026 Highscore's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Highscore package.
 #
 # Ertan Kurt <ertank@gmail.com>, 2016.
 # Serdar Sağlam <teknomobil@yandex.com>, 2019.
 # Muhammet Kara <muhammetk@gmail.com>, 2025.
-# Sabri Ünal <yakushabb@gmail.com>, 2019-2020, 2024, 2025.
+# Sabri Ünal <yakushabb@gmail.com>, 2019-2020, 2024-2026.
 # Emin Tufan Çetin <etcetin@gmail.com>, 2018-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-03-09 13:27+0000\n"
-"PO-Revision-Date: 2026-03-11 08:00+0300\n"
+"POT-Creation-Date: 2026-05-03 18:23+0000\n"
+"PO-Revision-Date: 2026-05-04 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -22,12 +22,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.9\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
 #: src/library/library-page.blp:114 src/main-window.blp:5
-#: src/main-window.vala:80 src/standalone-window.blp:5
+#: src/main-window.vala:79 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -52,31 +52,30 @@ msgid "No description"
 msgstr "Açıklama yok"
 
 #: search-provider/platform-list.vala:9
-#: src/platforms/atari-2600/atari-2600-platform.vala:7
+#: src/platforms/atari-2600/atari-2600-platform.vala:12
 msgid "Atari 2600"
 msgstr "Atari 2600"
 
 #: search-provider/platform-list.vala:10
-#: src/platforms/atari-7800/atari-7800-platform.vala:7
+#: src/platforms/atari-7800/atari-7800-platform.vala:12
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
 #: search-provider/platform-list.vala:11
 #: src/platforms/atari-lynx/atari-lynx-controller-set.vala:12
-#: src/platforms/atari-lynx/atari-lynx-platform.vala:7
+#: src/platforms/atari-lynx/atari-lynx-platform.vala:12
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
-#. translators: only released in eastern Asia
-#: search-provider/platform-list.vala:12 src/platforms/fds/fds-platform.vala:8
+#: search-provider/platform-list.vala:12 src/platforms/fds/fds-platform.vala:10
 msgid "Famicom Disk System"
 msgstr "Famicom Disk Sistemi"
 
 #: search-provider/platform-list.vala:13
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:14
+#: src/platforms/game-boy/game-boy-platform.vala:12
+#: src/platforms/game-boy/game-boy-platform.vala:30
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -84,158 +83,149 @@ msgstr "Game Boy"
 
 #: search-provider/platform-list.vala:14
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy-color/game-boy-color-platform.vala:7
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:11
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: search-provider/platform-list.vala:15
 #: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/game-boy/game-boy-platform.vala:24
+#: src/platforms/game-boy/game-boy-platform.vala:22
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:12
-#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
-#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:15
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:13
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:21
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: search-provider/platform-list.vala:16
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
-#: src/platforms/game-gear/game-gear-platform.vala:7
+#: src/platforms/game-gear/game-gear-platform.vala:12
 msgid "Game Gear"
 msgstr "Game Gear"
 
-#. translators: also known as "Sega Mark III" in eastern Asia
 #: search-provider/platform-list.vala:17
-#: src/platforms/master-system/master-system-platform.vala:8
+#: src/platforms/master-system/master-system-platform.vala:15
 #: src/platforms/master-system/master-system-properties.blp:6
 msgid "Master System"
 msgstr "Ana Sistem"
 
-#. translators: known as "Mega Drive" in most of the world
 #: search-provider/platform-list.vala:18
-#: src/platforms/mega-drive/mega-drive-platform.vala:8
+#: src/platforms/mega-drive/mega-drive-platform.vala:13
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#. translators: known as "Mega Drive 32X", "Mega 32X" or "Super 32X" in other places
 #: search-provider/platform-list.vala:19
-#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:8
 msgid "Sega 32X"
 msgstr "Sega 32X"
 
-#. translators: known as "Mega-CD" in most of the world
 #: search-provider/platform-list.vala:20
-#: src/platforms/mega-cd/mega-cd-platform.vala:8
+#: src/platforms/mega-cd/mega-cd-platform.vala:11
 msgid "Sega CD"
 msgstr "Sega CD"
 
-#. translators: known as "Mega-CD 32X" or "Super 32X CD" in other places
 #: search-provider/platform-list.vala:21
-#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:8
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:16
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
 #: search-provider/platform-list.vala:22
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:7
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:12
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
 #: search-provider/platform-list.vala:23
-#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
+#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:12
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
-#. translators: known as "Famicom" in eastern Asia. "Nintendo (NES)"
-#. is used instead of "Nintendo Entertainment System" because the
+#. translators: "Nintendo (NES)" is used instead of
+#. "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
-#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:10
+#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:18
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
 #: search-provider/platform-list.vala:25
-#: src/platforms/nintendo-64/nintendo-64-platform.vala:7
+#: src/platforms/nintendo-64/nintendo-64-platform.vala:12
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
 #: search-provider/platform-list.vala:26
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:12
-#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:7
-#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:15
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:13
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:21
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
-#. translators: known as "PC Engine" in eastern Asia and France
 #: search-provider/platform-list.vala:27
-#: src/platforms/pc-engine/pc-engine-platform.vala:8
+#: src/platforms/pc-engine/pc-engine-platform.vala:18
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
 
-#. translators: known as "CD-ROM²" in eastern Asia and France
 #: search-provider/platform-list.vala:28
-#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:8
+#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:13
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
 #: search-provider/platform-list.vala:29
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
-#: src/platforms/playstation/playstation-platform.vala:7
+#: src/platforms/playstation/playstation-platform.vala:12
 #: src/platforms/playstation/playstation-properties.blp:9
 msgid "PlayStation"
 msgstr "PlayStation"
 
 #: search-provider/platform-list.vala:30
-#: src/platforms/sega-saturn/sega-saturn-platform.vala:7
+#: src/platforms/sega-saturn/sega-saturn-platform.vala:12
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
 
 #: search-provider/platform-list.vala:31
-#: src/platforms/sg-1000/sg-1000-platform.vala:7
+#: src/platforms/sg-1000/sg-1000-platform.vala:12
 msgid "SG-1000"
 msgstr "SG-1000"
 
-#. translators: known as "Super Famicom" in eastern Asia.
-#. "Super Nintendo (SNES)" is used instead of
+#. translators: "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
 #: search-provider/platform-list.vala:32
-#: src/platforms/super-nes/super-nes-platform.vala:11
+#: src/platforms/super-nes/super-nes-platform.vala:18
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: search-provider/platform-list.vala:33
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:10
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
 #: search-provider/platform-list.vala:34
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:12
-#: src/platforms/virtual-boy/virtual-boy-platform.vala:7
+#: src/platforms/virtual-boy/virtual-boy-platform.vala:12
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
 #: search-provider/platform-list.vala:35
-#: src/platforms/wonderswan/wonderswan-platform.vala:7
+#: src/platforms/wonderswan/wonderswan-platform.vala:12
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
 #: search-provider/platform-list.vala:36
-#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
+#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:12
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
-#: src/preferences/preferences-general-page.blp:11
+#: src/preferences/general/preferences-general-page.blp:16
 msgid "Library"
 msgstr "Kitaplık"
 
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:789 src/library/library-page.vala:792
+#: src/library/library-page.vala:820 src/library/library-page.vala:823
 msgid "Back"
 msgstr "Geri"
 
@@ -276,7 +266,7 @@ msgid "_Properties"
 msgstr "_Özellikler"
 
 #: src/display/display-page.blp:334 src/display/display-page.blp:388
-#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:137
+#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:136
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Tercihler"
@@ -300,111 +290,112 @@ msgstr "_Yardım"
 msgid "_About Highscore"
 msgstr "Highscore _Hakkında"
 
-#: src/display/display-page.vala:350
+#: src/display/display-page.vala:349
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Oyun kaydedilemedi: %s"
 
-#: src/display/display-page.vala:367
+#: src/display/display-page.vala:366
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Yüklemeden önce kaydedilemedi: %s"
 
-#: src/display/display-page.vala:540
+#: src/display/display-page.vala:524
+#: src/preferences/cores/preferences-cores-page.vala:169
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "URI başlatılamadı: %s"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:571
 msgid "Install firmware to run the game"
 msgstr "Oyunu çalıştırmak için donanım yazılımını kur"
 
-#: src/display/display-page.vala:589
+#: src/display/display-page.vala:573
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Oyunu çalıştırmak için %s kur"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:581
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Oyunu çalıştırmak için şu donanım yazılımını kur: %s"
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:587
 msgid "Missing Firmware"
 msgstr "Eksik Donanım Yazılımı"
 
-#: src/display/display-page.vala:606
+#: src/display/display-page.vala:590
 msgid "Install _Firmware"
 msgstr "_Donanım Yazılımını Kur"
 
-#: src/display/display-page.vala:612 src/standalone-window.vala:75
+#: src/display/display-page.vala:596 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "Oyun çalıştırılamadı"
 
-#: src/display/display-page.vala:613
+#: src/display/display-page.vala:597
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Oyun başlatılamadı: %s"
 
-#: src/display/display-page.vala:686
+#: src/display/display-page.vala:670
 msgid "Unable to stop core"
 msgstr "Çekirdek durdurulamadı"
 
-#: src/display/display-page.vala:717 src/display/display-page.vala:731
+#: src/display/display-page.vala:701 src/display/display-page.vala:717
 msgid "Missing Core"
 msgstr "Eksik Çekirdek"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:702
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Oyunu çalıştırmak için %s uzantısını kur"
 
-#: src/display/display-page.vala:720
+#: src/display/display-page.vala:704
 msgid "Install _Extension"
 msgstr "_Uzantı Kur"
 
-#: src/display/display-page.vala:732
+#: src/display/display-page.vala:718
 #, c-format
 msgid "No %s core found"
 msgstr "%s çekirdeği bulunamadı"
 
-#: src/display/display-page.vala:753 src/display/secondary-window.vala:182
+#: src/display/display-page.vala:739 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "Oyun Çöktü"
 
-#: src/display/display-page.vala:819
+#: src/display/display-page.vala:805
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Anlık görüntü yüklenemedi: %s"
 
-#: src/display/display-page.vala:866
+#: src/display/display-page.vala:852
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Veri kaydedilemedi ve durdu: %s"
 
-#: src/display/display-page.vala:871
+#: src/display/display-page.vala:857
 msgid "Game Powered Off"
 msgstr "Oyunun Gücü Kapatıldı"
 
-#: src/display/display-page.vala:872
+#: src/display/display-page.vala:858
 msgid "Press Restart to continue"
 msgstr "Sürdürmek için Yeniden Başlatʼa bas"
 
-#: src/display/display-page.vala:874
+#: src/display/display-page.vala:860
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
-#: src/display/display-page.vala:925 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:911 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Duraklatıldı"
 
-#: src/display/display-page.vala:927 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:913 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: src/display/display-page.vala:951 src/display/secondary-window.vala:162
+#: src/display/display-page.vala:937 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -412,71 +403,71 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:986
+#: src/display/display-page.vala:972
 #, c-format
 msgid "Playing %s"
 msgstr "%s oynatılıyor"
 
-#: src/display/display-page.vala:1164
+#: src/display/display-page.vala:1152
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1168
+#: src/display/display-page.vala:1156
 msgid "Click to view controls"
 msgstr "Denetimleri görüntülemek için tıkla"
 
-#: src/display/display-page.vala:1194
+#: src/display/display-page.vala:1182
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Ekran görüntüsü açılamadı: %s"
 
-#: src/display/display-page.vala:1226
+#: src/display/display-page.vala:1214
 msgid "Saving Screenshot"
 msgstr "Ekran Görüntüsü Kaydediliyor"
 
-#: src/display/display-page.vala:1240
+#: src/display/display-page.vala:1228
 msgid "Screenshot Saved"
 msgstr "Ekran Görüntüsü Kaydedildi"
 
-#: src/display/display-page.vala:1241
+#: src/display/display-page.vala:1229
 msgid "Click to open"
 msgstr "Açmak için tıkla"
 
-#: src/display/display-page.vala:1244
+#: src/display/display-page.vala:1232
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Ekran görüntüsü kaydedilemedi: %s"
 
 #: src/display/overlay-menu/controls/controls-preview.vala:25
-#: src/display/overlay-menu/controls/controls-preview.vala:178
-#: src/display/overlay-menu/controls/controls-preview.vala:186
+#: src/display/overlay-menu/controls/controls-preview.vala:181
+#: src/display/overlay-menu/controls/controls-preview.vala:189
 #: src/platforms/nintendo-64/nintendo-64-properties.vala:57
 #: src/preferences/input/input-device-row.vala:24
 #, c-format
 msgid "Player %u"
 msgstr "Oyuncu %u"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:118
+#: src/display/overlay-menu/controls/controls-preview.vala:120
 #: src/input/input-device-manager.vala:46
 #: src/preferences/input/input-device-row.vala:59
 msgid "Keyboard"
 msgstr "Klavye"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:128
-#: src/display/overlay-menu/controls/controls-preview.vala:133
+#: src/display/overlay-menu/controls/controls-preview.vala:130
+#: src/display/overlay-menu/controls/controls-preview.vala:135
 #: src/input/input-device-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48
 #: src/preferences/input/input-device-row.vala:60
-#: src/preferences/input/preferences-input-page.blp:44
+#: src/preferences/input/preferences-input-page.blp:39
 msgid "Touchscreen"
 msgstr "Dokunmatik Ekran"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:129
+#: src/display/overlay-menu/controls/controls-preview.vala:131
 msgid "Use on-screen controls to control the game"
 msgstr "Oyunu denetlemek için ekran üzerindeki denetimleri kullan"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:143
+#: src/display/overlay-menu/controls/controls-preview.vala:145
 msgid "No Controller"
 msgstr "Denetçi Yok"
 
@@ -489,7 +480,7 @@ msgid "Face Buttons"
 msgstr "Yüz Düğmeleri"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:223
+#: src/input/controls-config.vala:222
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "C Düğmeleri"
@@ -529,19 +520,19 @@ msgid "Controls can be viewed from menu at any time later"
 msgstr "Denetimler her zaman menüden görüntülenebilir"
 
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:785
+#: src/library/library-page.vala:816
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
-#: src/platforms/nes/nes-controller-set.vala:35
-#: src/platforms/nes/nes-controller-set.vala:74
-#: src/platforms/nes/nes-controller-set.vala:111
+#: src/platforms/nes/nes-controller-set.vala:38
+#: src/platforms/nes/nes-controller-set.vala:84
+#: src/platforms/nes/nes-controller-set.vala:126
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
-#: src/platforms/super-nes/super-nes-controller-set.vala:43
+#: src/platforms/super-nes/super-nes-controller-set.vala:46
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
-#: src/preferences/preferences-backup-restore-page.vala:37
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:37
 msgid "Select"
 msgstr "Seç"
 
@@ -553,12 +544,12 @@ msgstr "Ekran Görüntüleri"
 msgid "Not a firmware"
 msgstr "Donanım yazılımı değil"
 
-#: src/input/controls-config.vala:226
+#: src/input/controls-config.vala:225
 msgid "Control Pad and L"
 msgstr "Denetim Pedi ve L"
 
-#: src/input/controls-config.vala:229
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
+#: src/input/controls-config.vala:228
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:28
@@ -566,15 +557,15 @@ msgstr "Denetim Pedi ve L"
 #: src/input/gamepad/types/gamepad-type-unknown.vala:28
 #: src/input/gamepad/types/gamepad-type-unknown.vala:33
 #: src/input/gamepad/types/gamepad-type-xbox.vala:76
-#: src/platforms/playstation/playstation-controller-set.vala:82
+#: src/platforms/playstation/playstation-controller-set.vala:87
 msgid "Right Stick"
 msgstr "Sağ Çubuk"
 
-#: src/input/controls-config.vala:232
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:68
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:80
 msgid "Directional Pad"
 msgstr "Yön Pedi"
 
@@ -611,7 +602,7 @@ msgid "8BitDo NEOGEO"
 msgstr "8BitDo NEOGEO"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:159
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:23
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:51
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:79
@@ -622,71 +613,72 @@ msgid "Joystick"
 msgstr "Kumanda"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:63
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:66
 #: src/input/gamepad/types/gamepad-type-unknown.vala:11
 msgid "D-Pad"
 msgstr "D-Pad"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:98
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:101
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:110
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:113
 msgid "-Select"
 msgstr "-Seç"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:99
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:111
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:114
 msgid "+Start"
 msgstr "+Başlat"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:102
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
 #: src/input/gamepad/types/gamepad-type-unknown.vala:19
 #: src/input/gamepad/types/gamepad-type-xbox.vala:46
 #: src/platforms/game-boy/game-boy-controller-set.vala:33
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
-#: src/platforms/nes/nes-controller-set.vala:36
-#: src/platforms/nes/nes-controller-set.vala:75
-#: src/platforms/nes/nes-controller-set.vala:112
+#: src/platforms/nes/nes-controller-set.vala:39
+#: src/platforms/nes/nes-controller-set.vala:85
+#: src/platforms/nes/nes-controller-set.vala:127
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
-#: src/platforms/super-nes/super-nes-controller-set.vala:44
+#: src/platforms/super-nes/super-nes-controller-set.vala:47
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:49
 msgid "Start"
 msgstr "Başlat"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:107
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:18
 #: src/input/gamepad/types/gamepad-type-xbox.vala:48
 msgid "View"
 msgstr "Görünüm"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:105
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
 #: src/input/gamepad/types/gamepad-type-stadia.vala:19
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
 #: src/input/gamepad/types/gamepad-type-xbox.vala:49
 msgid "Menu"
 msgstr "Menü"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:128
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
 msgid "Z (Left)"
 msgstr "Z (Sol)"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:129
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:132
 msgid "Z (Right)"
 msgstr "Z (Sağ)"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:152
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:155
 #: src/input/gamepad/types/gamepad-type-xbox.vala:18
 #: src/input/gamepad/types/gamepad-type-xbox.vala:67
 msgid "Xbox"
 msgstr "Xbox"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:154
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:157
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:30
 #: src/input/gamepad/types/gamepad-type-unknown.vala:30
 msgid "Home"
 msgstr "Ev"
 
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:161
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:164
 #: src/input/gamepad/types/gamepad-type-sony.vala:53
 #: src/input/gamepad/types/gamepad-type-stadia.vala:35
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:27
@@ -694,7 +686,7 @@ msgstr "Ev"
 #: src/input/gamepad/types/gamepad-type-unknown.vala:27
 #: src/input/gamepad/types/gamepad-type-unknown.vala:32
 #: src/input/gamepad/types/gamepad-type-xbox.vala:75
-#: src/platforms/playstation/playstation-controller-set.vala:77
+#: src/platforms/playstation/playstation-controller-set.vala:82
 msgid "Left Stick"
 msgstr "Sol Çubuk"
 
@@ -790,12 +782,12 @@ msgstr "Switch Pro Denetçi"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:20
 #: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
-#: src/platforms/nes/nes-controller-set.vala:21
-#: src/platforms/nes/nes-controller-set.vala:60
+#: src/platforms/nes/nes-controller-set.vala:24
+#: src/platforms/nes/nes-controller-set.vala:70
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
-#: src/platforms/super-nes/super-nes-controller-set.vala:21
+#: src/platforms/super-nes/super-nes-controller-set.vala:24
 msgid "Control Pad"
 msgstr "Denetim Pedi"
 
@@ -954,6 +946,7 @@ msgstr "Başka arama dene"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
+#: src/preferences/controls/binding-row.blp:22
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
 msgstr "Hiçbiri"
@@ -1019,12 +1012,12 @@ msgstr "Şu ortam eksik: %s"
 msgid "Unsupported format"
 msgstr "Desteklenmeyen biçim"
 
-#: src/library/library.vala:769
+#: src/library/library.vala:771
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "'%s' çöp kutusuna taşınamadı: %s"
 
-#: src/library/library.vala:784
+#: src/library/library.vala:786
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "'%s' yıldızı kaldırılamadı: %s"
@@ -1053,8 +1046,8 @@ msgstr "Çöpe _Taşı"
 msgid "Scanning…"
 msgstr "Taranıyor…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:987
-#: src/properties/properties-main-page.vala:54
+#: src/library/library-page.blp:65 src/library/library-page.vala:1018
+#: src/properties/properties-main-page.vala:69
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -1076,8 +1069,8 @@ msgstr "Oyunları ara"
 msgid "Open Library Folder"
 msgstr "Kitaplık Klasörünü Aç"
 
-#: src/library/library-page.blp:233 src/library/library-page.vala:623
-#: src/library/library-page.vala:653
+#: src/library/library-page.blp:233 src/library/library-page.vala:653
+#: src/library/library-page.vala:684
 msgid "No Games Found"
 msgstr "Oyun Bulunamadı"
 
@@ -1085,122 +1078,122 @@ msgstr "Oyun Bulunamadı"
 msgid "_Rescan Library"
 msgstr "Kitaplığı _Yeniden Tara"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:621
+#: src/library/library-page.vala:25 src/library/library-page.vala:651
 #: src/application.vala:202
 msgid "All Games"
 msgstr "Tüm Oyunlar"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:631
+#: src/library/library-page.vala:29 src/library/library-page.vala:661
 msgid "Recently Played"
 msgstr "Son Oynananlar"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:641
+#: src/library/library-page.vala:33 src/library/library-page.vala:671
 msgid "Starred"
 msgstr "Yıldızlı"
 
-#: src/library/library-page.vala:64
+#: src/library/library-page.vala:65
 msgid "Firmware Missing"
 msgstr "Donanım Yazılımı Eksik"
 
-#: src/library/library-page.vala:492
-#: src/preferences/preferences-backup-restore-page.vala:291
+#: src/library/library-page.vala:522
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:293
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Dosyalarʼda gösterilemedi: %s"
 
-#: src/library/library-page.vala:502 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:532 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "%u oyun bulundu"
 
-#: src/library/library-page.vala:551 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:581 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "İptal Ediliyor…"
 
-#: src/library/library-page.vala:605
+#: src/library/library-page.vala:635
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Oyun dosyası uzantıları: %s"
 
-#: src/library/library-page.vala:624 src/library/library-page.vala:654
+#: src/library/library-page.vala:654 src/library/library-page.vala:685
 msgid "Add some games to your library"
 msgstr "Kitaplığınıza kimi oyunlar ekleyin"
 
-#: src/library/library-page.vala:633
+#: src/library/library-page.vala:663
 msgid "No Recent Games"
 msgstr "Son Oyunlar Yok"
 
-#: src/library/library-page.vala:634
+#: src/library/library-page.vala:664
 msgid "Games will appear here if you play them"
 msgstr "Oynadığınız oyunlar burada görünecek"
 
-#: src/library/library-page.vala:643
+#: src/library/library-page.vala:673
 msgid "No Starred Games"
 msgstr "Yıldızlı Oyun Yok"
 
-#: src/library/library-page.vala:644
+#: src/library/library-page.vala:674
 msgid "Starred games will appear here"
 msgstr "Yıldızlı oyunlar burada görünecek"
 
-#: src/library/library-page.vala:791
+#: src/library/library-page.vala:822
 msgid "Run"
 msgstr "Çalıştır"
 
-#: src/library/library-page.vala:875
+#: src/library/library-page.vala:906
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "‘%s’ son kullanılanlardan kaldırıldı"
 
-#: src/library/library-page.vala:878
+#: src/library/library-page.vala:909
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "‘%s’ çöpe taşındı"
 
-#: src/library/library-page.vala:881
+#: src/library/library-page.vala:912
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "‘%s’ yıldızı kaldırıldı"
 
-#: src/library/library-page.vala:889
+#: src/library/library-page.vala:920
 msgid "_Undo"
 msgstr "_Geri Al"
 
-#: src/library/library-page.vala:900
+#: src/library/library-page.vala:931
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] ""
 "<span font_features='tnum=1'>%d</span> oyun son kullanılanlardan kaldırıldı"
 
-#: src/library/library-page.vala:907
+#: src/library/library-page.vala:938
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "<span font_features='tnum=1'>%d</span> oyun çöpe taşındı"
 
-#: src/library/library-page.vala:914
+#: src/library/library-page.vala:945
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "<span font_features='tnum=1'>%d</span> oyunun yıldızı kaldırıldı"
 
-#: src/library/library-page.vala:968
+#: src/library/library-page.vala:999
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Çöp kutusuna taşınamadı: %s"
 
-#: src/library/library-page.vala:983
+#: src/library/library-page.vala:1014
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "‘%s’ silinsin mi?"
 
-#: src/library/library-page.vala:984
+#: src/library/library-page.vala:1015
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Bu oyun çöp kutusuna taşınamaz. Bunun yerine kalıcı olarak silinsin mi?"
 
-#: src/library/library-page.vala:988 src/snapshot/snapshot-row.blp:100
+#: src/library/library-page.vala:1019 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "_Sil"
 
@@ -1211,7 +1204,7 @@ msgstr "Kumanda Denetçileri"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:31
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:110
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:131
-#: src/platforms/nes/nes-controller-set.vala:105
+#: src/platforms/nes/nes-controller-set.vala:120
 msgid "Button"
 msgstr "Düğme"
 
@@ -1338,10 +1331,10 @@ msgid "Pause Button"
 msgstr "Duraklat Düğmesi"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:74
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:34
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:36
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:76
 #: src/platforms/playstation/playstation-controller-set.vala:49
-#: src/platforms/playstation/playstation-controller-set.vala:107
+#: src/platforms/playstation/playstation-controller-set.vala:112
 msgid "Select Button"
 msgstr "Seç Düğmesi"
 
@@ -1371,11 +1364,11 @@ msgstr "Joypad"
 #: src/platforms/game-boy/game-boy-controller-set.vala:26
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
-#: src/platforms/nes/nes-controller-set.vala:29
-#: src/platforms/nes/nes-controller-set.vala:68
+#: src/platforms/nes/nes-controller-set.vala:32
+#: src/platforms/nes/nes-controller-set.vala:78
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
-#: src/platforms/super-nes/super-nes-controller-set.vala:29
+#: src/platforms/super-nes/super-nes-controller-set.vala:32
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:36
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:37
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:84
@@ -1386,11 +1379,11 @@ msgstr "A Düğmesi"
 #: src/platforms/game-boy/game-boy-controller-set.vala:27
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
-#: src/platforms/nes/nes-controller-set.vala:30
-#: src/platforms/nes/nes-controller-set.vala:69
+#: src/platforms/nes/nes-controller-set.vala:33
+#: src/platforms/nes/nes-controller-set.vala:79
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
-#: src/platforms/super-nes/super-nes-controller-set.vala:30
+#: src/platforms/super-nes/super-nes-controller-set.vala:33
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:37
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:38
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:85
@@ -1441,7 +1434,7 @@ msgstr "Yeniden başlatma gerektirir"
 
 #. Translators: the %s will be either "Super Game Boy ROM"
 #. or "Super Game Boy 2 ROM" from super-game-boy-firmware-list.vala
-#: src/platforms/game-boy/game-boy-properties.vala:124
+#: src/platforms/game-boy/game-boy-properties.vala:127
 #, c-format
 msgid "Requires %s"
 msgstr "%s gerektirir"
@@ -1453,7 +1446,7 @@ msgstr "Game Boy Light"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:34
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:37
-#: src/platforms/super-nes/super-nes-controller-set.vala:37
+#: src/platforms/super-nes/super-nes-controller-set.vala:40
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:42
 msgid "L Button"
 msgstr "L Düğmesi"
@@ -1461,7 +1454,7 @@ msgstr "L Düğmesi"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:35
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:52
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:38
-#: src/platforms/super-nes/super-nes-controller-set.vala:38
+#: src/platforms/super-nes/super-nes-controller-set.vala:41
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:43
 msgid "R Button"
 msgstr "R Düğmesi"
@@ -1482,18 +1475,18 @@ msgstr "Koyu"
 #: src/platforms/game-gear/game-gear-controller-set.vala:18
 #: src/platforms/master-system/master-system-controller-set.vala:21
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:19
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:52
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:60
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:21
 msgid "Directional Button"
 msgstr "Yön Düğmesi"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:32
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:34
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:79
 #: src/platforms/playstation/playstation-controller-set.vala:50
-#: src/platforms/playstation/playstation-controller-set.vala:108
+#: src/platforms/playstation/playstation-controller-set.vala:113
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:45
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:95
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:107
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:43
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:90
 msgid "Start Button"
@@ -1509,13 +1502,17 @@ msgid "Paddle Control"
 msgstr "Tokaç Denetimi"
 
 #: src/platforms/master-system/master-system-controller-set.vala:68
-#: src/platforms/nes/nes-controller-set.vala:101
+#: src/platforms/nes/nes-controller-set.vala:116
 msgid "Paddle"
 msgstr "Tokaç"
 
 #: src/platforms/master-system/master-system-controller-set.vala:72
 msgid "Fire Button"
 msgstr "Ateş Düğmesi"
+
+#: src/platforms/master-system/master-system-platform.vala:13
+msgid "Sega Mark III"
+msgstr "Sega Mark III"
 
 #: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
@@ -1533,87 +1530,116 @@ msgstr "Mega-CD BIOS (Japonya)"
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Avrupa)"
 
+#: src/platforms/mega-cd/mega-cd-platform.vala:13
+msgid "Mega-CD"
+msgstr "Mega-CD"
+
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
+msgid "Super 32X CD"
+msgstr "Super 32X CD"
+
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:18
+msgid "Mega-CD 32X"
+msgstr "Mega-CD 32X"
+
 # A Button çevirisiyle karışmasın diye böyle anlamsız bir yol izlendi.
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:27
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:60
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:68
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:29
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:88
 msgid "Button A"
 msgstr "Düğme A"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:28
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:61
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:69
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:30
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:77
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
 msgid "Button B"
 msgstr "Düğme B"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:29
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:78
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:90
 msgid "Button C"
 msgstr "Düğme C"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:45
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:53
 msgid "Control Pad (6-Button)"
 msgstr "Denetim Pedi (6 Düğmeli)"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:63
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:79
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:91
 msgid "Button X"
 msgstr "Düğme X"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:64
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:72
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:33
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:80
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:92
 msgid "Button Y"
 msgstr "Düğme Y"
 
 # Z Button çevirisiyle karışmasın diye böyle anlamsız bir yol izlendi.
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:65
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:73
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:34
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:81
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:93
 msgid "Button Z"
 msgstr "Düğme Z"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:78
 msgid "Mode Button"
 msgstr "Kip Düğmesi"
+
+#: src/platforms/mega-drive/mega-drive-platform.vala:15
+msgid "Mega Drive"
+msgstr "Mega Drive"
+
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:14
+msgid "Super 32X"
+msgstr "Super 32X"
+
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:17
+msgid "Sega Genesis 32X"
+msgstr "Sega Genesis 32X"
+
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:20
+msgid "Mega 32X"
+msgstr "Mega 32X"
+
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:22
+msgid "Mega Drive 32X"
+msgstr "Mega Drive 32X"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:31
 msgid "Option Button"
 msgstr "Seçenek Düğmesi"
 
-#: src/platforms/nes/nes-controller-set.vala:15
+#: src/platforms/nes/nes-controller-set.vala:18
+msgid "Famicom Controller"
+msgstr "Famicom Denetleyici"
+
+#: src/platforms/nes/nes-controller-set.vala:18
 msgid "NES Controller"
 msgstr "NES Denetçisi"
 
-#: src/platforms/nes/nes-controller-set.vala:40
+#: src/platforms/nes/nes-controller-set.vala:43
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:61
 msgid "Toggle Mic"
 msgstr "Mikrofonu Aç/Kapat"
 
-#: src/platforms/nes/nes-controller-set.vala:53
-msgid "NES Zapper"
-msgstr "NES Zapper"
-
-#: src/platforms/nes/nes-controller-set.vala:79
+#: src/platforms/nes/nes-controller-set.vala:63
+#: src/platforms/nes/nes-controller-set.vala:89
 msgid "Zapper"
 msgstr "Zapper"
 
-#: src/platforms/nes/nes-controller-set.vala:96
+#: src/platforms/nes/nes-controller-set.vala:111
 msgid "Arkanoid Controller"
 msgstr "Arkanoid Denetçisi"
 
-#. translators: "NES" is known as "Famicom" in eastern Asia. This string
-#. must be *exactly* "nes" or "famicom" depending on which name you use
-#. elsewhere. This string selects an icon and only those two values are
-#. allowed.
-#: src/platforms/nes/nes-platform.vala:15
-msgid "nes"
-msgstr "nes"
+#: src/platforms/nes/nes-platform.vala:13
+msgid "Famicom"
+msgstr "Famicom"
 
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:13
 msgid "Nintendo 64 Controller"
@@ -1654,7 +1680,8 @@ msgid "C (→) Button"
 msgstr "C (→) Düğmesi"
 
 #: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
-#: src/preferences/preferences-dialog.blp:84
+#: src/preferences/performance/preferences-performance-page.blp:5
+#: src/preferences/preferences-dialog.blp:81
 msgid "Performance"
 msgstr "Başarım"
 
@@ -1689,17 +1716,17 @@ msgstr "Oyun yavaşlıyor, başarım kipine geçmeyi düşünün"
 #: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:23
-#: src/properties/properties-preferences-page.blp:7
+#: src/properties/properties-preferences-page.blp:13
 msgid "Preferences"
 msgstr "Tercihler"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:31
-#: src/platforms/super-nes/super-nes-controller-set.vala:31
+#: src/platforms/super-nes/super-nes-controller-set.vala:34
 msgid "X Button"
 msgstr "X Düğmesi"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:32
-#: src/platforms/super-nes/super-nes-controller-set.vala:32
+#: src/platforms/super-nes/super-nes-controller-set.vala:35
 msgid "Y Button"
 msgstr "Y Düğmesi"
 
@@ -1778,49 +1805,61 @@ msgid "Open Lid"
 msgstr "Kapağı Aç"
 
 #. 2 button controller
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:14
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
 msgid "Turbo Pad"
 msgstr "Turbo Pad"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:20
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:53
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
+msgid "PC Engine Pad"
+msgstr "PC Engine Pad"
+
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:22
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:58
 msgid "Direction Key"
 msgstr "Yön Anahtarı"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:28
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:61
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:30
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
 msgid "Button I"
 msgstr "Düğme I"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:29
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:62
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:31
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:67
 msgid "Button II"
 msgstr "Düğme II"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:35
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:72
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:37
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:77
 msgid "Run Button"
 msgstr "Çalıştır Düğmesi"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:46
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:51
 msgid "Arcade Pad 6"
 msgstr "Arcade Pad 6"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:63
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:68
 msgid "Button III"
 msgstr "Düğme III"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:64
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:69
 msgid "Button IV"
 msgstr "Düğme IV"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:65
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:70
 msgid "Button V"
 msgstr "Düğme V"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
 msgid "Button VI"
 msgstr "Düğme VI"
+
+#: src/platforms/pc-engine/pc-engine-platform.vala:13
+msgid "PC Engine"
+msgstr "PC Engine"
+
+#: src/platforms/pc-engine/pc-engine-platform.vala:16
+msgid "TurboGrafx"
+msgstr "TurboGrafx"
 
 #: src/platforms/pc-engine/pc-engine-properties.blp:9
 msgid "Use 6 Button Controller"
@@ -1829,6 +1868,10 @@ msgstr "6 Düğmeli Denetçi Kullan"
 #: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
 msgid "System Card 3.0 ROM"
 msgstr "System Card 3.0 ROM"
+
+#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:11
+msgid "PC Engine CD-ROM²"
+msgstr "PC Engine CD-ROM²"
 
 #: src/platforms/playstation/playstation-analog-mode.vala:34
 #: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
@@ -1850,63 +1893,63 @@ msgid "PlayStation Controller"
 msgstr "PlayStation Denetçisi"
 
 #: src/platforms/playstation/playstation-controller-set.vala:21
-#: src/platforms/playstation/playstation-controller-set.vala:69
+#: src/platforms/playstation/playstation-controller-set.vala:74
 msgid "Directional Buttons"
 msgstr "Yön Düğmeleri"
 
 #. Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controller-set.vala:30
-#: src/platforms/playstation/playstation-controller-set.vala:88
+#: src/platforms/playstation/playstation-controller-set.vala:93
 msgid "@PS_TRIANGLE@ Button"
 msgstr "@PS_TRIANGLE@ Düğmesi"
 
 #. Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controller-set.vala:32
-#: src/platforms/playstation/playstation-controller-set.vala:90
+#: src/platforms/playstation/playstation-controller-set.vala:95
 msgid "@PS_CIRCLE@ Button"
 msgstr "@PS_CIRCLE@ Düğmesi"
 
 #. Translators: @PS_X@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controller-set.vala:34
-#: src/platforms/playstation/playstation-controller-set.vala:92
+#: src/platforms/playstation/playstation-controller-set.vala:97
 msgid "@PS_X@ Button"
 msgstr "@PS_X@ Düğmesi"
 
 #. Translators: @PS_SQUARE@ will be shown as an icon, don't change it
 #: src/platforms/playstation/playstation-controller-set.vala:36
-#: src/platforms/playstation/playstation-controller-set.vala:94
+#: src/platforms/playstation/playstation-controller-set.vala:99
 msgid "@PS_SQUARE@ Button"
 msgstr "@PS_SQUARE@ Düğmesi"
 
 #: src/platforms/playstation/playstation-controller-set.vala:41
-#: src/platforms/playstation/playstation-controller-set.vala:99
+#: src/platforms/playstation/playstation-controller-set.vala:104
 msgid "L1 Button"
 msgstr "L1 Düğmesi"
 
 #: src/platforms/playstation/playstation-controller-set.vala:42
-#: src/platforms/playstation/playstation-controller-set.vala:100
+#: src/platforms/playstation/playstation-controller-set.vala:105
 msgid "L2 Button"
 msgstr "L2 Düğmesi"
 
 #: src/platforms/playstation/playstation-controller-set.vala:43
-#: src/platforms/playstation/playstation-controller-set.vala:101
+#: src/platforms/playstation/playstation-controller-set.vala:106
 msgid "R1 Button"
 msgstr "R1 Düğmesi"
 
 #: src/platforms/playstation/playstation-controller-set.vala:44
-#: src/platforms/playstation/playstation-controller-set.vala:102
+#: src/platforms/playstation/playstation-controller-set.vala:107
 msgid "R2 Button"
 msgstr "R2 Düğmesi"
 
-#: src/platforms/playstation/playstation-controller-set.vala:59
+#: src/platforms/playstation/playstation-controller-set.vala:64
 msgid "DualShock"
 msgstr "DualShock"
 
-#: src/platforms/playstation/playstation-controller-set.vala:78
+#: src/platforms/playstation/playstation-controller-set.vala:83
 msgid "L3 Button"
 msgstr "L3 Düğmesi"
 
-#: src/platforms/playstation/playstation-controller-set.vala:83
+#: src/platforms/playstation/playstation-controller-set.vala:88
 msgid "R3 Button"
 msgstr "R3 Düğmesi"
 
@@ -1950,19 +1993,19 @@ msgstr "Düğme L"
 msgid "Button R"
 msgstr "Düğme R"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:54
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:66
 msgid "3D Control Pad"
 msgstr "3B Denetim Pedi"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:64
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
 msgid "3D Directional Pad"
 msgstr "3B Yön Pedi"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:85
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:97
 msgid "Left Trigger"
 msgstr "Sol Tetik"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:101
 msgid "Right Trigger"
 msgstr "Sağ Tetik"
 
@@ -1986,9 +2029,17 @@ msgstr "Super Game Boy ROM"
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
-#: src/platforms/super-nes/super-nes-controller-set.vala:13
+#: src/platforms/super-nes/super-nes-controller-set.vala:16
+msgid "Super Famicom Controller"
+msgstr "Super Famicom Denetleyici"
+
+#: src/platforms/super-nes/super-nes-controller-set.vala:16
 msgid "Super NES Controller"
 msgstr "Super NES Denetçisi"
+
+#: src/platforms/super-nes/super-nes-platform.vala:13
+msgid "Super Famicom"
+msgstr "Super Famicom"
 
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:20
 msgid "Left Control Pad"
@@ -2129,123 +2180,414 @@ msgstr "WonderSwan (Dikey)"
 msgid "Rotate to Landscape"
 msgstr "Yataya Döndür"
 
-#: src/preferences/input/input-device-row.vala:57
-msgid "Auto"
-msgstr "Kendiliğinden"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:5
+#: src/preferences/preferences-dialog.blp:88
+msgid "Backup & Restore"
+msgstr "Yedekle ve Geri Yükle"
 
-#: src/preferences/input/preferences-input-page.blp:7
-#: src/preferences/preferences-dialog.blp:60
-msgid "Input"
-msgstr "Girdi"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:13
+#: src/snapshot/snapshot-list.blp:20
+msgid "Snapshots"
+msgstr "Anlık Görüntüler"
 
-#: src/preferences/input/preferences-input-page.blp:16
-msgid "Input Devices"
-msgstr "Giriş Aygıtları"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:14
+msgid ""
+"Snapshot backups allow saved games to be resumed in Highscore on another "
+"device"
+msgstr ""
+"Anlık görüntü yedekleri, kayıtlı oyunların başka aygıttaki Highscore’da "
+"sürdürülmesini sağlar"
 
-#: src/preferences/input/preferences-input-page.blp:20
-#: src/preferences/input/preferences-input-page.blp:24
-#: src/welcome/welcome-gamepads-page.blp:11
-msgid "Gamepads"
-msgstr "Oyun Kumandaları"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:18
+msgid "Create Snapshot Backup"
+msgstr "Anlık Görüntü Yedeği Oluştur"
 
-#: src/preferences/input/preferences-input-page.blp:31
-msgid "No Gamepads"
-msgstr "Oyun Kumandası Yok"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:24
+msgid "Restore Snapshot Backup"
+msgstr "Anlık Görüntü Yedeğini Geri Yükle"
 
-#: src/preferences/input/preferences-input-page.blp:47
-msgid "On-Screen Gamepad"
-msgstr "Ekran Üstü Oyun Kumandası"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:31
+#: src/preferences/firmware/preferences-firmware-page.blp:5
+#: src/preferences/preferences-dialog.blp:72
+msgid "Firmware"
+msgstr "Donanım Yazılımı"
 
-#: src/preferences/input/preferences-input-page.blp:52
-msgid "Haptic Feedback"
-msgstr "Dokunsal Geri Bildirim"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:32
+msgid ""
+"Make the firmware you've installed here available to Highscore on another "
+"device"
+msgstr ""
+"Burada kurduğunuz donanım yazılımının başka aygıttaki Highscore’da "
+"kullanılmasını sağlar"
 
-#: src/preferences/input/preferences-input-page.vala:18
-msgid "Connected"
-msgstr "Bağlı"
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:36
+msgid "Create Firmware Backup"
+msgstr "Donanım Yazılımı Yedeği Oluştur"
 
+#: src/preferences/backup-restore/preferences-backup-restore-page.blp:42
+msgid "Restore Firmware Backup"
+msgstr "Donanım Yazılımı Yedeğini Geri Yükle"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:14
+msgid "Save Backup"
+msgstr "Yedek Kaydet"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:36
+msgid "Select Backup"
+msgstr "Yedek Seç"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:56
+msgid "No snapshots to back up"
+msgstr "Yedeklenecek anlık görüntü yok"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:61
+msgid "Highscore Snapshots"
+msgstr "Highscore Anlık Görüntüleri"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:74
+msgid "Creating Snapshot Backup"
+msgstr "Anlık Görüntü Yedeği Oluşturuluyor"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:98
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:322
+#, c-format
+msgid "Backup failed: %s"
+msgstr "Yedekleme başarısız oldu: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:137
+msgid "Replace Existing Snapshots?"
+msgstr "Var Olan Anlık Görüntü Değiştirilsin Mi?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:138
+msgid ""
+"Restoring a backup will delete all existing snapshots and cannot be undone. "
+"Continue anyway?"
+msgstr ""
+"Yedeği geri yüklemek var olan tüm anlık görüntüleri silecek ve bu işlem geri "
+"alınamaz. Yine de sürdürülsün mü?"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:141
+msgid "_Keep Existing Snapshots"
+msgstr "Var Olan Anlık Görüntüleri _Koru"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:142
+msgid "_Replace Snapshots"
+msgstr "Anlık Görüntüleri _Değiştir"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:221
+msgid "Restoring Snapshot Backup"
+msgstr "Anlık Görüntü Yedeği Geri Yükleniyor"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:234
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:385
+#, c-format
+msgid "Restore failed: %s"
+msgstr "Geri yükleme başarısız oldu: %s"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:249
+msgid "No firmware to back up"
+msgstr "Yedeklenecek donanım yazılımı yok"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:255
+msgid "Highscore Firmware"
+msgstr "Highscore Donanım Yazılımı"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:265
+msgid "Creating Firmware Backup"
+msgstr "Donanım Yazılımı Yedeği Oluşturuluyor"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:299
+msgid "Backup Created"
+msgstr "Yedek Oluşturuldu"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:300
+msgid "Show in Files"
+msgstr "Dosyalarʼda Göster"
+
+#: src/preferences/backup-restore/preferences-backup-restore-page.vala:339
+msgid "Extracting Firmware Backup"
+msgstr "Donanım Yazılımı Yedeğini Çıkarılıyor"
+
+#: src/preferences/controls/controls-dialog.vala:287
+msgid "Press a key or Escape to cancel"
+msgstr "İptal etmek için bir tuşa ya da Esc’ye bas"
+
+#: src/preferences/controls/binding-row.blp:36
+msgid "Press a Key"
+msgstr "Bir Tuşa Bas"
+
+#: src/preferences/controls/binding-row.blp:52
+msgid "_Clear"
+msgstr "_Temizle"
+
+#: src/preferences/controls/binding-row.blp:57
+msgid "_Add Key"
+msgstr "Tuş _Ekle"
+
+#: src/preferences/controls/binding-row.blp:63
+msgid "_Add Control"
+msgstr "_Denetim Ekle"
+
+#: src/preferences/controls/controls-dialog.blp:132
+#: src/preferences/video/tv-settings-page.blp:12
+#: src/preferences/video/video-filter-settings-page.blp:12
+msgid "Reset to Defaults"
+msgstr "Öntanımlılara Sıfırla"
+
+#: src/preferences/controls/controls-dialog.blp:137
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
 msgid "_Reset"
 msgstr "_Sıfırla"
 
+#: src/preferences/controls/preferences-controls-page.blp:5
+#: src/preferences/preferences-dialog.blp:49
+msgid "Controls"
+msgstr "Denetimler"
+
+#: src/preferences/cores/core-info-page.blp:15
+msgid "Version"
+msgstr "Sürüm"
+
+#: src/preferences/cores/core-info-page.blp:25
+msgid "Copy Version"
+msgstr "Sürümü Kopyala"
+
+#: src/preferences/cores/core-info-page.blp:36
+msgid "Website"
+msgstr "Web Sitesi"
+
+#: src/preferences/cores/core-info-page.blp:45
+msgid "Platforms"
+msgstr "Platformlar"
+
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Credits"
+msgstr "Oluşturanlar"
+
+#: src/preferences/cores/core-info-page.blp:53
+msgid "Legal"
+msgstr "Yasal"
+
+#: src/preferences/cores/core-info-page.blp:57
+msgid "License Information"
+msgstr "Lisans Bilgisi"
+
+#: src/preferences/cores/core-info-page.vala:128
+msgid "Copied to clipboard"
+msgstr "Panoya kopyalandı"
+
+#: src/preferences/cores/core-license-dialog.vala:15
+#, c-format
+msgid "%s License"
+msgstr "%s Lisansı"
+
+#: src/preferences/cores/preferences-cores-page.blp:5
+#: src/preferences/preferences-dialog.blp:65
+msgid "Cores"
+msgstr "Çekirdekler"
+
+#: src/preferences/cores/preferences-cores-page.blp:18
+msgid "Extensions"
+msgstr "Uzantılar"
+
+#: src/preferences/cores/preferences-cores-page.blp:22
+#: src/preferences/firmware/firmware-row.vala:29
+msgid "Installed"
+msgstr "Kurulu"
+
+#: src/preferences/cores/preferences-cores-page.vala:96
+#: src/preferences/firmware/firmware-row.vala:33
+msgid "Missing"
+msgstr "Eksik"
+
+#: src/preferences/cores/preferences-cores-page.vala:147
+#: src/preferences/general/preferences-general-page.vala:87
+#: src/preferences/input/input-device-row.vala:57
+msgid "Auto"
+msgstr "Kendiliğinden"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:15
+msgid "Drop Firmware to Install"
+msgstr "Kurulacak Donanım Yazılımını Bırak"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:28
+msgid "_Install Firmware"
+msgstr "Donanım Yazılımını _Kur"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:75
+msgid "Select Firmware"
+msgstr "Donanım Yazılımı Seç"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:101
+msgid "Replaced existing firmware"
+msgstr "Var olan donanım yazılımı değiştirildi"
+
+#: src/preferences/firmware/preferences-firmware-page.vala:106
+#, c-format
+msgid "Error installing: %s"
+msgstr "Kurulum hatası: %s"
+
+#: src/preferences/general/preferences-general-page.blp:8
+#: src/preferences/preferences-dialog.blp:35
+msgid "General"
+msgstr "Genel"
+
+#: src/preferences/general/preferences-general-page.blp:19
+msgid "Library Folder"
+msgstr "Kitaplık Klasörü"
+
+#: src/preferences/general/preferences-general-page.blp:20
+msgid "Browse…"
+msgstr "Göz At…"
+
+#: src/preferences/general/preferences-general-page.blp:36
+msgid "Show Empty Platforms"
+msgstr "Boş Platformları Göster"
+
+#: src/preferences/general/preferences-general-page.blp:41
+msgid "Always Use Dark Style"
+msgstr "Her Zaman Koyu Biçim Kullan"
+
+#: src/preferences/general/preferences-general-page.blp:47
+#: src/properties/properties-preferences-page.blp:43
+msgid "Game"
+msgstr "Oyun"
+
+#: src/preferences/general/preferences-general-page.blp:50
+msgid "Pause When Inactive"
+msgstr "Etkin Değilken Duraklat"
+
+#: src/preferences/general/preferences-general-page.blp:55
+#: src/properties/properties-preferences-page.blp:46
+msgid "Load State on Startup"
+msgstr "Başlangıçta Durumu Yükle"
+
+#: src/preferences/general/preferences-general-page.blp:60
+msgid "Automatic Saving"
+msgstr "Kendiliğinden Kaydetme"
+
+#: src/preferences/general/preferences-general-page.blp:61
+msgid "Take a snapshot every 5 minutes while the game is running"
+msgstr "Oyun sürerken her 5 dakikada bir anlık görüntü al"
+
+#: src/preferences/general/preferences-general-page.blp:67
+msgid "Region"
+msgstr "Bölge"
+
+#: src/preferences/general/preferences-general-page.blp:70
+msgid "Branding"
+msgstr "Marka"
+
+#: src/preferences/general/preferences-general-page.vala:50
+#: src/welcome/welcome-library-page.vala:41
+msgid "Select Library Folder"
+msgstr "Kitaplık Klasörü Seç"
+
+#: src/preferences/general/preferences-general-page.vala:62
+#, c-format
+msgid "Failed to select library folder: %s"
+msgstr "Kitaplık klasörü seçilemedi: %s"
+
+#: src/preferences/input/gamepad-row.vala:34
+msgid "Connected"
+msgstr "Bağlı"
+
+#: src/preferences/input/preferences-input-page.blp:5
+#: src/preferences/preferences-dialog.blp:56
+msgid "Input Devices"
+msgstr "Giriş Aygıtları"
+
+#: src/preferences/input/preferences-input-page.blp:15
+#: src/preferences/input/preferences-input-page.blp:19
+#: src/welcome/welcome-gamepads-page.blp:11
+msgid "Gamepads"
+msgstr "Oyun Kumandaları"
+
+#: src/preferences/input/preferences-input-page.blp:26
+msgid "No Gamepads"
+msgstr "Oyun Kumandası Yok"
+
+#: src/preferences/input/preferences-input-page.blp:42
+msgid "On-Screen Gamepad"
+msgstr "Ekran Üstü Oyun Kumandası"
+
+#: src/preferences/input/preferences-input-page.blp:47
+msgid "Haptic Feedback"
+msgstr "Dokunsal Geri Bildirim"
+
 #: src/preferences/input/preferences-gamepad-page.blp:23
 msgid "_Forget"
 msgstr "_Unut"
 
-#: src/preferences/performance/preferences-performance-page.blp:11
+#: src/preferences/performance/preferences-performance-page.blp:13
 msgid "Change these preferences if games slow down otherwise"
 msgstr "Oyunlar yavaşlarsa bu tercihleri değiştirin"
 
-#: src/preferences/video/preferences-video-page.blp:11
-#: src/preferences/preferences-dialog.blp:52
-#: src/properties/properties-preferences-page.vala:77
-#: src/properties/properties-preferences-page.vala:80
+#: src/preferences/video/preferences-video-page.blp:8
+#: src/preferences/preferences-dialog.blp:42
+#: src/properties/properties-preferences-page.vala:78
+#: src/properties/properties-preferences-page.vala:81
 msgid "Video"
 msgstr "Video"
 
-#: src/preferences/video/preferences-video-page.blp:20
+#: src/preferences/video/preferences-video-page.blp:16
 msgid "Console"
 msgstr "Konsol"
 
-#: src/preferences/video/preferences-video-page.blp:23
-#: src/preferences/video/preferences-video-page.blp:78
-#: src/properties/properties-preferences-page.blp:48
-#: src/properties/properties-preferences-page.blp:107
+#: src/preferences/video/preferences-video-page.blp:19
+#: src/preferences/video/preferences-video-page.blp:76
+#: src/properties/properties-preferences-page.blp:54
+#: src/properties/properties-preferences-page.blp:123
 msgid "Filter"
 msgstr "Süz"
 
-#: src/preferences/video/preferences-video-page.blp:41
-#: src/preferences/video/preferences-video-page.blp:96
-#: src/properties/properties-preferences-page.blp:69
-#: src/properties/properties-preferences-page.blp:128
+#: src/preferences/video/preferences-video-page.blp:37
+#: src/preferences/video/preferences-video-page.blp:94
+#: src/properties/properties-preferences-page.blp:78
+#: src/properties/properties-preferences-page.blp:147
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/preferences/video/preferences-video-page.blp:51
-#: src/properties/properties-preferences-page.blp:79
+#: src/preferences/video/preferences-video-page.blp:47
+#: src/properties/properties-preferences-page.blp:88
 msgid "Deinterlacing"
 msgstr "Görüntü Ayrıştırma"
 
-#: src/preferences/video/preferences-video-page.blp:69
-#: src/properties/properties-preferences-page.blp:99
+#: src/preferences/video/preferences-video-page.blp:67
+#: src/properties/properties-preferences-page.blp:115
 msgid "Crop Overscan"
 msgstr "Aşırı Taramaları Kırp"
 
-#: src/preferences/video/preferences-video-page.blp:75
+#: src/preferences/video/preferences-video-page.blp:73
 msgid "Handheld"
 msgstr "Taşınabilir"
 
-#: src/preferences/video/preferences-video-page.blp:106
-#: src/properties/properties-preferences-page.blp:138
-#: src/properties/properties-preferences-page.blp:145
+#: src/preferences/video/preferences-video-page.blp:104
+#: src/properties/properties-preferences-page.blp:157
+#: src/properties/properties-preferences-page.blp:169
 msgid "Color Correction"
 msgstr "Renk Düzeltme"
 
-#: src/preferences/video/preferences-video-page.blp:112
-#: src/properties/properties-preferences-page.blp:149
+#: src/preferences/video/preferences-video-page.blp:110
+#: src/properties/properties-preferences-page.blp:173
 msgid "Accessibility"
 msgstr "Erişilebilirlik"
 
-#: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:152
+#: src/preferences/video/preferences-video-page.blp:113
+#: src/properties/properties-preferences-page.blp:176
 msgid "_Blend Frames"
 msgstr "Kareleri _Harmanla"
 
-#: src/preferences/video/preferences-video-page.blp:117
-#: src/properties/properties-preferences-page.blp:154
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:178
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Titremeyi azaltmak için ekran gölgelemesine öykün"
 
 #: src/preferences/video/tv-settings-page.blp:5
 msgid "TV Settings"
 msgstr "TV Ayarları"
-
-#: src/preferences/video/tv-settings-page.blp:12
-#: src/preferences/video/video-filter-settings-page.blp:12
-msgid "Reset to Defaults"
-msgstr "Öntanımlılara Sıfırla"
 
 #: src/preferences/video/tv-settings-page.blp:29
 #: src/preferences/video/video-filter-settings-page.blp:29
@@ -2285,213 +2627,6 @@ msgstr "Süzgeç Ayarları"
 msgid "%s Settings"
 msgstr "%s Ayarları"
 
-#: src/preferences/preferences-backup-restore-page.blp:11
-#: src/snapshot/snapshot-list.blp:20
-msgid "Snapshots"
-msgstr "Anlık Görüntüler"
-
-#: src/preferences/preferences-backup-restore-page.blp:12
-msgid ""
-"Snapshot backups allow saved games to be resumed in Highscore on another "
-"device"
-msgstr ""
-"Anlık görüntü yedekleri, kayıtlı oyunların başka aygıttaki Highscore’da "
-"sürdürülmesini sağlar"
-
-#: src/preferences/preferences-backup-restore-page.blp:16
-msgid "Create Snapshot Backup"
-msgstr "Anlık Görüntü Yedeği Oluştur"
-
-#: src/preferences/preferences-backup-restore-page.blp:22
-msgid "Restore Snapshot Backup"
-msgstr "Anlık Görüntü Yedeğini Geri Yükle"
-
-#: src/preferences/preferences-backup-restore-page.blp:29
-#: src/preferences/preferences-dialog.blp:68
-msgid "Firmware"
-msgstr "Donanım Yazılımı"
-
-#: src/preferences/preferences-backup-restore-page.blp:30
-msgid ""
-"Make the firmware you've installed here available to Highscore on another "
-"device"
-msgstr ""
-"Burada kurduğunuz donanım yazılımının başka aygıttaki Highscore’da "
-"kullanılmasını sağlar"
-
-#: src/preferences/preferences-backup-restore-page.blp:34
-msgid "Create Firmware Backup"
-msgstr "Donanım Yazılımı Yedeği Oluştur"
-
-#: src/preferences/preferences-backup-restore-page.blp:40
-msgid "Restore Firmware Backup"
-msgstr "Donanım Yazılımı Yedeğini Geri Yükle"
-
-#: src/preferences/preferences-backup-restore-page.vala:14
-msgid "Save Backup"
-msgstr "Yedek Kaydet"
-
-#: src/preferences/preferences-backup-restore-page.vala:36
-msgid "Select Backup"
-msgstr "Yedek Seç"
-
-#: src/preferences/preferences-backup-restore-page.vala:56
-msgid "No snapshots to back up"
-msgstr "Yedeklenecek anlık görüntü yok"
-
-#: src/preferences/preferences-backup-restore-page.vala:61
-msgid "Highscore Snapshots"
-msgstr "Highscore Anlık Görüntüleri"
-
-#: src/preferences/preferences-backup-restore-page.vala:74
-msgid "Creating Snapshot Backup"
-msgstr "Anlık Görüntü Yedeği Oluşturuluyor"
-
-#: src/preferences/preferences-backup-restore-page.vala:98
-#: src/preferences/preferences-backup-restore-page.vala:320
-#, c-format
-msgid "Backup failed: %s"
-msgstr "Yedekleme başarısız oldu: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:137
-msgid "Replace Existing Snapshots?"
-msgstr "Var Olan Anlık Görüntü Değiştirilsin Mi?"
-
-#: src/preferences/preferences-backup-restore-page.vala:138
-msgid ""
-"Restoring a backup will delete all existing snapshots and cannot be undone. "
-"Continue anyway?"
-msgstr ""
-"Yedeği geri yüklemek var olan tüm anlık görüntüleri silecek ve bu işlem geri "
-"alınamaz. Yine de sürdürülsün mü?"
-
-#: src/preferences/preferences-backup-restore-page.vala:141
-msgid "_Keep Existing Snapshots"
-msgstr "Var Olan Anlık Görüntüleri _Koru"
-
-#: src/preferences/preferences-backup-restore-page.vala:142
-msgid "_Replace Snapshots"
-msgstr "Anlık Görüntüleri _Değiştir"
-
-#: src/preferences/preferences-backup-restore-page.vala:221
-msgid "Restoring Snapshot Backup"
-msgstr "Anlık Görüntü Yedeği Geri Yükleniyor"
-
-#: src/preferences/preferences-backup-restore-page.vala:234
-#: src/preferences/preferences-backup-restore-page.vala:383
-#, c-format
-msgid "Restore failed: %s"
-msgstr "Geri yükleme başarısız oldu: %s"
-
-#: src/preferences/preferences-backup-restore-page.vala:248
-msgid "No firmware to back up"
-msgstr "Yedeklenecek donanım yazılımı yok"
-
-#: src/preferences/preferences-backup-restore-page.vala:253
-msgid "Highscore Firmware"
-msgstr "Highscore Donanım Yazılımı"
-
-#: src/preferences/preferences-backup-restore-page.vala:263
-msgid "Creating Firmware Backup"
-msgstr "Donanım Yazılımı Yedeği Oluşturuluyor"
-
-#: src/preferences/preferences-backup-restore-page.vala:297
-msgid "Backup Created"
-msgstr "Yedek Oluşturuldu"
-
-#: src/preferences/preferences-backup-restore-page.vala:298
-msgid "Show in Files"
-msgstr "Dosyalarʼda Göster"
-
-#: src/preferences/preferences-backup-restore-page.vala:337
-msgid "Extracting Firmware Backup"
-msgstr "Donanım Yazılımı Yedeğini Çıkarılıyor"
-
-#: src/preferences/preferences-dialog.blp:44
-msgid "General"
-msgstr "Genel"
-
-#: src/preferences/preferences-dialog.blp:76
-msgid "Backup & Restore"
-msgstr "Yedekle ve Geri Yükle"
-
-#: src/preferences/preferences-firmware-page.blp:13
-msgid "Drop Firmware to Install"
-msgstr "Kurulacak Donanım Yazılımını Bırak"
-
-#: src/preferences/preferences-firmware-page.blp:26
-msgid "_Install Firmware"
-msgstr "Donanım Yazılımını _Kur"
-
-#: src/preferences/preferences-firmware-page.vala:29
-msgid "Installed"
-msgstr "Kurulu"
-
-#: src/preferences/preferences-firmware-page.vala:33
-msgid "Missing"
-msgstr "Eksik"
-
-#: src/preferences/preferences-firmware-page.vala:101
-msgid "Select Firmware"
-msgstr "Donanım Yazılımı Seç"
-
-#: src/preferences/preferences-firmware-page.vala:124
-msgid "Replaced existing firmware"
-msgstr "Var olan donanım yazılımı değiştirildi"
-
-#: src/preferences/preferences-firmware-page.vala:127
-#, c-format
-msgid "Error installing: %s"
-msgstr "Kurulum hatası: %s"
-
-#: src/preferences/preferences-general-page.blp:14
-msgid "Library Folder"
-msgstr "Kitaplık Klasörü"
-
-#: src/preferences/preferences-general-page.blp:15
-msgid "Browse…"
-msgstr "Göz At…"
-
-#: src/preferences/preferences-general-page.blp:31
-msgid "Show Empty Platforms"
-msgstr "Boş Platformları Göster"
-
-#: src/preferences/preferences-general-page.blp:36
-msgid "Always Use Dark Style"
-msgstr "Her Zaman Koyu Biçim Kullan"
-
-#: src/preferences/preferences-general-page.blp:42
-#: src/properties/properties-preferences-page.blp:37
-msgid "Game"
-msgstr "Oyun"
-
-#: src/preferences/preferences-general-page.blp:45
-msgid "Pause When Inactive"
-msgstr "Etkin Değilken Duraklat"
-
-#: src/preferences/preferences-general-page.blp:50
-#: src/properties/properties-preferences-page.blp:40
-msgid "Load State on Startup"
-msgstr "Başlangıçta Durumu Yükle"
-
-#: src/preferences/preferences-general-page.blp:55
-msgid "Automatic Saving"
-msgstr "Kendiliğinden Kaydetme"
-
-#: src/preferences/preferences-general-page.blp:56
-msgid "Take a snapshot every 5 minutes while the game is running"
-msgstr "Oyun sürerken her 5 dakikada bir anlık görüntü al"
-
-#: src/preferences/preferences-general-page.vala:42
-#: src/welcome/welcome-library-page.vala:41
-msgid "Select Library Folder"
-msgstr "Kitaplık Klasörü Seç"
-
-#: src/preferences/preferences-general-page.vala:54
-#, c-format
-msgid "Failed to select library folder: %s"
-msgstr "Kitaplık klasörü seçilemedi: %s"
-
 #: src/properties/properties-dialog.blp:5
 #: src/properties/properties-main-page.blp:5
 msgid "Properties"
@@ -2509,75 +2644,75 @@ msgstr "Özel Kapak Belirle…"
 msgid "Edit Title…"
 msgstr "Başlığı Düzenle…"
 
-#: src/properties/properties-main-page.blp:126
+#: src/properties/properties-main-page.blp:125
 msgid "_Controls"
 msgstr "_Denetimler"
 
-#: src/properties/properties-main-page.vala:50
+#: src/properties/properties-main-page.vala:65
 msgid "Edit Title"
 msgstr "Başlığı Düzenle"
 
-#: src/properties/properties-main-page.vala:51
+#: src/properties/properties-main-page.vala:66
 msgid "Enter a new title for this game"
 msgstr "Oyun için yeni başlık gir"
 
-#: src/properties/properties-main-page.vala:55 src/snapshot/snapshot-row.blp:95
+#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "Yeniden _Adlandır"
 
-#: src/properties/properties-main-page.vala:65
+#: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:62
 msgid "Enter Name"
 msgstr "Ad Gir"
 
-#: src/properties/properties-main-page.vala:71
+#: src/properties/properties-main-page.vala:86
 msgid "Reset title"
 msgstr "Başlığı sıfırla"
 
-#: src/properties/properties-main-page.vala:110
+#: src/properties/properties-main-page.vala:125
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Oyun yeniden adlandırılamadı: %s"
 
-#: src/properties/properties-main-page.vala:121
+#: src/properties/properties-main-page.vala:136
 msgid "Select Cover"
 msgstr "Kapak Seç"
 
-#: src/properties/properties-main-page.vala:126
+#: src/properties/properties-main-page.vala:141
 msgid "Image Files"
 msgstr "Görüntü Dosyaları"
 
-#: src/properties/properties-main-page.vala:153
+#: src/properties/properties-main-page.vala:168
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Özel kapak ayarlanamadı: %s"
 
-#: src/properties/properties-main-page.vala:166
+#: src/properties/properties-main-page.vala:181
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Özel kapak kaldırılamadı: %s"
 
-#: src/properties/properties-preferences-page.blp:45
+#: src/properties/properties-preferences-page.blp:51
 msgid "Console Video"
 msgstr "Konsol Videosu"
 
-#: src/properties/properties-preferences-page.blp:104
+#: src/properties/properties-preferences-page.blp:120
 msgid "Handheld Video"
 msgstr "Taşınabilir Video"
 
-#: src/properties/properties-preferences-page.vala:49
+#: src/properties/properties-preferences-page.vala:50
 #, c-format
 msgid "Override preferences for %s"
 msgstr "%s için tercihleri geçersiz kıl"
 
-#: src/properties/properties-preferences-page.vala:100
+#: src/properties/properties-preferences-page.vala:101
 msgid "Color Correction Mode"
 msgstr "Renk Düzeltme Kipi"
 
-#: src/properties/properties-preferences-page.vala:123
-#: src/properties/properties-preferences-page.vala:171
-#: src/properties/properties-preferences-page.vala:177
+#: src/properties/properties-preferences-page.vala:124
+#: src/properties/properties-preferences-page.vala:172
+#: src/properties/properties-preferences-page.vala:178
 msgid "Use Default"
 msgstr "Öntanımlıyı Kullan"
 
@@ -2597,7 +2732,7 @@ msgstr "Başlamak için anlık görüntü kaydet"
 msgid "_New Snapshot"
 msgstr "_Yeni Anlık Görüntü"
 
-#: src/snapshot/snapshot-list.blp:104
+#: src/snapshot/snapshot-list.blp:106
 msgid "_Load"
 msgstr "_Yükle"
 
@@ -2611,7 +2746,7 @@ msgstr "Kendiliğinden Kaydet"
 msgid "New Snapshot %s"
 msgstr "Yeni Anlık Görüntü %s"
 
-#: src/snapshot/snapshot-row.blp:79
+#: src/snapshot/snapshot-row.blp:82
 msgid "More"
 msgstr "Daha Çok"
 
@@ -2736,6 +2871,114 @@ msgstr "←"
 #: src/utils/input-direction.vala:62
 msgid "→"
 msgstr "→"
+
+#: src/utils/license-utils.vala:14
+msgid "GNU General Public License, version 2 or later"
+msgstr "GNU Genel Kamu Lisansı, sürüm 2 ya da sonrası"
+
+#: src/utils/license-utils.vala:20
+msgid "GNU General Public License, version 3 or later"
+msgstr "GNU Genel Kamu Lisansı, sürüm 3 ya da sonrası"
+
+#: src/utils/license-utils.vala:26
+msgid "GNU Lesser General Public License, version 2.1 or later"
+msgstr "Kısıtlı GNU Genel Kamu Lisansı, sürüm 2.1 ya da sonrası"
+
+#: src/utils/license-utils.vala:32
+msgid "GNU Lesser General Public License, version 3 or later"
+msgstr "Kısıtlı GNU Genel Kamu Lisansı, sürüm 3 ya da sonrası"
+
+#: src/utils/license-utils.vala:38
+msgid "BSD 2-Clause License"
+msgstr "BSD 2-Clause Lisansı"
+
+#: src/utils/license-utils.vala:44
+msgid "The MIT License (MIT)"
+msgstr "MIT Lisansı (MIT)"
+
+#: src/utils/license-utils.vala:50
+msgid "Artistic License 2.0"
+msgstr "Sanatsal Lisans 2.0"
+
+#: src/utils/license-utils.vala:56
+msgid "GNU General Public License, version 2 only"
+msgstr "GNU Genel Kamu Lisansı, yalnızca sürüm 2"
+
+#: src/utils/license-utils.vala:62
+msgid "GNU General Public License, version 3 only"
+msgstr "GNU Genel Kamu Lisansı, yalnızca sürüm 3"
+
+#: src/utils/license-utils.vala:68
+msgid "GNU Lesser General Public License, version 2.1 only"
+msgstr "GNU Kısıtlı Genel Kamu Lisansı, yalnızca sürüm 2.1"
+
+#: src/utils/license-utils.vala:74
+msgid "GNU Lesser General Public License, version 3 only"
+msgstr "GNU Kısıtlı Genel Kamu Lisansı, yalnızca sürüm 3"
+
+#: src/utils/license-utils.vala:80
+msgid "GNU Affero General Public License, version 3 or later"
+msgstr "GNU Affero Genel Kamu Lisansı, sürüm 3 ya da sonrası"
+
+#: src/utils/license-utils.vala:86
+msgid "GNU Affero General Public License, version 3 only"
+msgstr "GNU Affero Genel Kamu Lisansı, yalnızca sürüm 3"
+
+#: src/utils/license-utils.vala:92
+msgid "BSD 3-Clause License"
+msgstr "BSD 3-Clause Lisansı"
+
+#: src/utils/license-utils.vala:98
+msgid "Apache License, Version 2.0"
+msgstr "Apache Lisansı, Sürüm 2.0"
+
+#: src/utils/license-utils.vala:104
+msgid "Mozilla Public License 2.0"
+msgstr "Mozilla Kamu Lisansı 2.0"
+
+#: src/utils/license-utils.vala:110
+msgid "BSD Zero-Clause License"
+msgstr "BSD Zero-Clause Lisansı"
+
+#: src/utils/license-utils.vala:142
+#, c-format
+msgid ""
+"This software comes with absolutely no warranty. See the <a href=\"%s\">%s</"
+"a> for details."
+msgstr ""
+"Bu yazılım kesinlikle hiçbir garanti vermiyor. Ayrıntılar için <a "
+"href=\"%s\">%s</a> bağlantısına bakın."
+
+#: src/utils/region.vala:59
+msgid "Asia"
+msgstr "Asya"
+
+#: src/utils/region.vala:61
+msgid "North America"
+msgstr "Kuzey Amerika"
+
+#: src/utils/region.vala:63
+msgid "Europe"
+msgstr "Avrupa"
+
+#: src/utils/region.vala:65
+msgid "France"
+msgstr "Fransa"
+
+#: src/utils/region.vala:67
+msgid "Brazil"
+msgstr "Brezilya"
+
+#. Translators: this string determines which region will the Auto
+#. setting use. Regions determine platform names, for example,
+#. whether it's Mega Drive or Sega Genesis.
+#. The available regions are: "region:asia", "region:north-america",
+#. "region:europe", "region:france", "region:brazil". Any other
+#. values are unsupported. If none of the regions fit, open an
+#. issue.
+#: src/utils/region.vala:87
+msgid "region:north-america"
+msgstr "region:europe"
 
 #: src/utils/rotary-direction.vala:42
 msgid "↺"
@@ -2888,49 +3131,49 @@ msgstr "Highscore sürümünü göster"
 msgid "[FILE…]"
 msgstr "[DOSYA…]"
 
-#: src/application.vala:189 src/application.vala:279
+#: src/application.vala:189 src/application.vala:281
 #, c-format
 msgid "Failed to open file: %s"
 msgstr "Dosya açılamadı: %s"
 
-#: src/application.vala:221
+#: src/application.vala:223
 msgid "Open Game"
 msgstr "Oyun Aç"
 
-#: src/application.vala:325
+#: src/application.vala:327
 msgid "_Add Files"
 msgstr "Dosya _Ekle"
 
-#: src/application.vala:411
-msgid "Alice Mikhaylenko"
-msgstr "Alice Mikhaylenko"
+#: src/application.vala:413
+msgid "Alice Mikhaylenko https://nyaa.place/"
+msgstr "Alice Mikhaylenko https://nyaa.place/"
 
-#: src/application.vala:412
+#: src/application.vala:414
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
 # Header bilgisinden güncellemeyi unutmayın.
-#: src/application.vala:419
+#: src/application.vala:421
 msgid "translator-credits"
 msgstr ""
 "Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Sabri Ünal <yakushabb@gmail.com>"
 
-#: src/application.vala:424
+#: src/application.vala:426
 msgid "_Chat"
 msgstr "_Konuşma"
 
-#: src/application.vala:448
+#: src/application.vala:431
 #, c-format
 msgid "%s Shader"
 msgstr "%s Gölgelendirici"
 
-#: src/application.vala:463
+#: src/application.vala:446
 #, c-format
 msgid "By %s"
 msgstr "%s tarafından"
 
-#: src/application.vala:469
+#: src/application.vala:452
 msgid "LCD Color Correction Shaders"
 msgstr "LCD Renk Düzeltme Gölgelendiricileri"
 
@@ -2978,129 +3221,12 @@ msgstr "Uygulamadan Çık"
 msgid "_Open Game"
 msgstr "Oyunu _Aç"
 
-#: src/standalone-window.vala:150
+#: src/standalone-window.vala:149
 #, c-format
 msgid "Failed to add game: %s"
 msgstr "Oyun eklenemedi: %s"
 
-#: src/standalone-window.vala:157
+#: src/standalone-window.vala:156
 msgid "Game Added"
 msgstr "Oyun Eklendi"
 
-#~ msgid "A"
-#~ msgstr "A"
-
-#~ msgid "B"
-#~ msgstr "B"
-
-#~ msgid "C"
-#~ msgstr "C"
-
-#~ msgid "Z"
-#~ msgstr "Z"
-
-#~ msgid "Up C"
-#~ msgstr "Yukarı C"
-
-#~ msgid "Down C"
-#~ msgstr "Aşağı C"
-
-#~ msgid "Left C"
-#~ msgstr "Sol C"
-
-#~ msgid "Right C"
-#~ msgstr "Sağ C"
-
-#~ msgid "D"
-#~ msgstr "D"
-
-# Sol anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "L"
-#~ msgstr "L"
-
-# Sağ anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "R"
-#~ msgstr "R"
-
-#~ msgid "LB"
-#~ msgstr "LB"
-
-#~ msgid "RB"
-#~ msgstr "RB"
-
-#~ msgid "LT"
-#~ msgstr "LT"
-
-#~ msgid "RT"
-#~ msgstr "RT"
-
-# Sol anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "L2"
-#~ msgstr "L2"
-
-# Sağ anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "R2"
-#~ msgstr "R2"
-
-#~ msgid "LS"
-#~ msgstr "LS"
-
-#~ msgid "RS"
-#~ msgstr "RS"
-
-# Sol anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "L3"
-#~ msgstr "L3"
-
-# Sağ anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "R3"
-#~ msgstr "R3"
-
-#~ msgid "P2"
-#~ msgstr "P2"
-
-#~ msgid "P1"
-#~ msgstr "P1"
-
-#~ msgid "L1"
-#~ msgstr "L1"
-
-#~ msgid "R1"
-#~ msgstr "R1"
-
-# Sol anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "L4"
-#~ msgstr "L4"
-
-# Sağ anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "R4"
-#~ msgstr "R4"
-
-# Sol anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "L5"
-#~ msgstr "L5"
-
-# Sağ anlamında fakat bizde Sol ve Sağ aynı harf ile başlıyor.
-#~ msgid "R5"
-#~ msgstr "R5"
-
-#~ msgid "-"
-#~ msgstr "-"
-
-#~ msgid "+"
-#~ msgstr "+"
-
-#~ msgid "ZL"
-#~ msgstr "ZL"
-
-#~ msgid "ZR"
-#~ msgstr "ZR"
-
-#~ msgid "Built-in"
-#~ msgstr "Yerleşik"
-
-#~ msgid "Shortcuts"
-#~ msgstr "Kısayollar"
-
-#~ msgid "Rotate Screen"
-#~ msgstr "Ekranı Döndür"
