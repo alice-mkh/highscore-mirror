@@ -32,6 +32,9 @@ public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
             null
         );
 
+        var joystick = controller.get_control ("joystick") as DpadControl;
+        joystick.behavior = THUMBSTICK;
+
         add_controller (controller);
         default_controller = "neo-geo-pocket";
     }
