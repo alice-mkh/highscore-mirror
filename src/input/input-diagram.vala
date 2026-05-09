@@ -511,6 +511,20 @@ public class Highscore.InputDiagram : Gtk.Widget {
         snapshot.restore ();
     }
 
+    private bool has_base (ElementInfo info) {
+        if (info.type == STICK)
+            return true;
+
+        if (info.type == DPAD) {
+            var dpad = info as DpadInfo;
+
+            if (dpad.behavior == THUMBSTICK)
+                return true;
+        }
+
+        return false;
+    }
+
     private ElementInfo? find_element (double x, double y, out Rsvg.Rectangle? bounds = null) {
         foreach (var info in elements) {
             if (info.hidden || info.type == DECORATION)
@@ -518,7 +532,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
 
             var effective_info = info;
 
-            if (info.type == STICK)
+            if (has_base (info))
                 effective_info = id_to_element[@"$(info.id)-base"];
 
             var rect = get_element_bounds (effective_info.id);
