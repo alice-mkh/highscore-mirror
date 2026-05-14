@@ -542,6 +542,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
                 return Gdk.EVENT_PROPAGATE;
             });
+
+            if (menu_revealer.reveal_child)
+                secondary_window.open_menu ();
         } else {
             if (secondary_window == null)
                 return;
