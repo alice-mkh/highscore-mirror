@@ -430,6 +430,7 @@ highscore_sources = [
   'utils/region.vala',
   'utils/resource-utils.vala',
   'utils/rotary-direction.vala',
+  'utils/time-utils.vala',
   'utils/widget-utils.vala',
 
   'video-filter/deinterlacing-mode.vala',

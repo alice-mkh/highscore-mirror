@@ -576,7 +576,8 @@ public class Highscore.Library : Object {
             game.default_title,
             game.metadata,
             game.last_played,
-            game.starred
+            game.starred,
+            game.played_time
         );
 
         imported_game.cover = imported_cover;
@@ -671,6 +672,10 @@ public class Highscore.Library : Object {
             recent_added ();
         else
             recent_changed ();
+    }
+
+    public void update_played_time (Game game) throws Error {
+        database.update_played_time (game);
     }
 
     public async void remove_from_recent (Game game) {

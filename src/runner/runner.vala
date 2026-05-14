@@ -384,6 +384,8 @@ public class Highscore.Runner : Object {
         yield proxy.start ();
 
         input_handler.start ();
+
+        game.start_playing ();
     }
 
     public async void stop () throws Error {
@@ -391,6 +393,8 @@ public class Highscore.Runner : Object {
             return;
 
         input_handler.stop_rumble ();
+
+        game.stop_playing ();
 
         yield process.stop ();
         proxy = null;
@@ -407,13 +411,14 @@ public class Highscore.Runner : Object {
     public async void reset (bool hard) throws Error requires (running) {
         input_handler.stop_rumble ();
 
+        game.update_played_time ();
+
         yield delegate.before_reset (hard);
 
         yield proxy.reset (hard);
         region = yield proxy.get_region ();
 
         yield delegate.after_reset (hard);
-
     }
 
     public async void pause () throws Error requires (running) {
@@ -425,11 +430,15 @@ public class Highscore.Runner : Object {
         yield delegate.pause ();
 
         input_handler.stop_rumble ();
+
+        game.stop_playing ();
     }
 
     public async void resume () throws Error requires (running) {
         if (!paused)
             return;
+
+        game.start_playing ();
 
         try {
             yield delegate.resume ();
@@ -536,6 +545,8 @@ public class Highscore.Runner : Object {
             firmware,
             platform_metadata
         );
+
+        game.update_played_time ();
     }
 
     public async Firmware[] get_used_firmware () throws Error {

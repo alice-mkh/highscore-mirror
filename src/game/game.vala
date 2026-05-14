@@ -9,6 +9,7 @@ public class Highscore.Game : Object {
     public DateTime? last_played { get; construct set; }
     public File? cover { get; set; }
     public bool starred { get; set; }
+    public TimeSpan played_time { get; set; }
 
     public bool needs_rescan { get; set; }
 
@@ -19,6 +20,8 @@ public class Highscore.Game : Object {
     public signal void cover_changed ();
     public signal void presentation_platform_changed ();
 
+    private DateTime? started_playing_at;
+
     public Game (
         Media[] media,
         Platform platform,
@@ -27,7 +30,8 @@ public class Highscore.Game : Object {
         string default_title,
         GameMetadata? metadata,
         DateTime? last_played,
-        bool starred
+        bool starred,
+        TimeSpan played_time
     ) {
         Object (
             platform: platform,
@@ -36,7 +40,8 @@ public class Highscore.Game : Object {
             default_title: default_title,
             metadata: metadata,
             last_played: last_played,
-            starred: starred
+            starred: starred,
+            played_time: played_time
         );
 
         this.media = media;
@@ -46,7 +51,9 @@ public class Highscore.Game : Object {
         title = game.title;
         last_played = game.last_played;
         starred = game.starred;
+        played_time = game.played_time;
         cover = game.cover;
+        started_playing_at = game.started_playing_at;
     }
 
     construct {
@@ -95,6 +102,37 @@ public class Highscore.Game : Object {
 
     public VideoFilterCategory get_filter_categories () {
         return platform.get_effective_filter_categories (this);
+    }
+
+    public void start_playing () {
+        if (started_playing_at != null)
+            return;
+
+        started_playing_at = new DateTime.now_utc ();
+    }
+
+    public void stop_playing () {
+        if (started_playing_at == null)
+            return;
+
+        update_played_time ();
+        started_playing_at = null;
+    }
+
+    public void update_played_time () {
+        if (started_playing_at == null)
+            return;
+
+        var current = new DateTime.now_utc ();
+        var new_played_time = current.difference (started_playing_at);
+
+        try {
+            played_time += new_played_time;
+            Library.get_instance ().update_played_time (this);
+            started_playing_at = current;
+        } catch (Error e) {
+            critical ("Failed to add played time: %s", e.message);
+        }
     }
 
     public static uint hash (Game key) {

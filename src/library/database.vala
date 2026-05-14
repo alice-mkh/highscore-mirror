@@ -59,6 +59,14 @@ private class Highscore.Database : Object {
         );
     """;
 
+    private const string CREATE_PLAYED_TIME_TABLE_QUERY = """
+        CREATE TABLE IF NOT EXISTS played_time (
+            id INTEGER PRIMARY KEY NOT NULL,
+            uid TEXT NOT NULL UNIQUE,
+            played_time INTEGER
+        );
+    """;
+
     private const string CREATE_GAMES_UID_INDEX_QUERY = """
         CREATE UNIQUE INDEX IF NOT EXISTS idx_games_uid ON games (uid);
     """;
@@ -81,6 +89,14 @@ private class Highscore.Database : Object {
 
     private const string CREATE_STARRED_UID_INDEX_QUERY = """
         CREATE UNIQUE INDEX IF NOT EXISTS idx_starred_uid ON starred (uid);
+    """;
+
+    private const string CREATE_PLAYED_TIME_UID_INDEX_QUERY = """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_played_time_uid ON played_time (uid);
+    """;
+
+    private const string CREATE_PLAYED_TIME_PLAYED_TIME_INDEX_QUERY = """
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_played_time_played_time ON played_time (played_time);
     """;
 
     private const string ADD_GAME_QUERY = """
@@ -133,12 +149,14 @@ private class Highscore.Database : Object {
             media.uid,
             media.path,
             media.extra_paths,
-            coalesce(starred.uid, '') != ''
+            coalesce(starred.uid, '') != '',
+            played_time.played_time
         FROM games
             LEFT JOIN titles ON games.uid == titles.uid
             LEFT JOIN recent ON games.uid == recent.uid
             LEFT JOIN media ON games.uid == media.game_uid
             LEFT JOIN starred ON games.uid == starred.uid
+            LEFT JOIN played_time ON games.uid == played_time.uid
         ORDER BY games.uid, media.position;
     """;
 
@@ -178,6 +196,12 @@ private class Highscore.Database : Object {
         DELETE FROM starred WHERE uid = $UID;
     """;
 
+    private const string UPDATE_PLAYED_TIME_QUERY = """
+        INSERT INTO played_time (uid, played_time)
+        VALUES ($UID, $PLAYED_TIME)
+        ON CONFLICT(uid) DO UPDATE SET played_time = $PLAYED_TIME;
+    """;
+
     private Sqlite.Statement add_game_query;
     private Sqlite.Statement update_game_query;
     private Sqlite.Statement remove_game_query;
@@ -195,6 +219,8 @@ private class Highscore.Database : Object {
 
     private Sqlite.Statement star_game_query;
     private Sqlite.Statement unstar_game_query;
+
+    private Sqlite.Statement update_played_time_query;
 
     private Sqlite.Statement find_game_by_media_query;
 
@@ -257,6 +283,10 @@ private class Highscore.Database : Object {
         DatabaseUtils.exec (database, CREATE_STARRED_TABLE_QUERY, null);
         DatabaseUtils.exec (database, CREATE_STARRED_UID_INDEX_QUERY, null);
 
+        DatabaseUtils.exec (database, CREATE_PLAYED_TIME_TABLE_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_PLAYED_TIME_UID_INDEX_QUERY, null);
+        DatabaseUtils.exec (database, CREATE_PLAYED_TIME_PLAYED_TIME_INDEX_QUERY, null);
+
         add_game_query = DatabaseUtils.prepare (database, ADD_GAME_QUERY);
         update_game_query = DatabaseUtils.prepare (database, UPDATE_GAME_QUERY);
         remove_game_query = DatabaseUtils.prepare (database, REMOVE_GAME_QUERY);
@@ -274,6 +304,8 @@ private class Highscore.Database : Object {
 
         star_game_query = DatabaseUtils.prepare (database, STAR_GAME_QUERY);
         unstar_game_query = DatabaseUtils.prepare (database, UNSTAR_GAME_QUERY);
+
+        update_played_time_query = DatabaseUtils.prepare (database, UPDATE_PLAYED_TIME_QUERY);
 
         find_game_by_media_query = DatabaseUtils.prepare (database, FIND_GAME_BY_MEDIA_QUERY);
     }
@@ -533,6 +565,7 @@ private class Highscore.Database : Object {
         string cover_path = null, metadata = null, last_played = null;
         int metadata_version = 0;
         bool starred = false;
+        int64 played_time = 0;
 
         while (list_games_query.step () == Sqlite.ROW) {
             var new_uid = list_games_query.column_text (0);
@@ -548,7 +581,8 @@ private class Highscore.Database : Object {
                         metadata,
                         metadata_version,
                         last_played,
-                        starred
+                        starred,
+                        played_time
                     );
 
                     if (cover_path != null)
@@ -583,6 +617,7 @@ private class Highscore.Database : Object {
             var extra_paths = list_games_query.column_text (10);
 
             starred = list_games_query.column_int (11) > 0;
+            played_time = list_games_query.column_int64 (12);
 
             try {
                 media += create_media (media_uid, path, extra_paths);
@@ -603,7 +638,8 @@ private class Highscore.Database : Object {
                     metadata,
                     metadata_version,
                     last_played,
-                    starred
+                    starred,
+                    played_time
                 );
 
                 if (cover_path != null)
@@ -661,7 +697,8 @@ private class Highscore.Database : Object {
         string? metadata_str,
         int metadata_version,
         string? last_played_str,
-        bool starred
+        bool starred,
+        int64 played_time
     ) throws DatabaseError {
         var platform = PlatformRegister.get_instance ().get_platform_by_id (platform_id);
         if (platform == null)
@@ -690,7 +727,8 @@ private class Highscore.Database : Object {
             default_title,
             metadata,
             last_played,
-            starred
+            starred,
+            played_time
         ) {
             needs_rescan = needs_rescan
         };
@@ -756,6 +794,21 @@ private class Highscore.Database : Object {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't update last played time for '%s' to '%s'",
                 game.title, last_played
+            );
+        }
+    }
+
+    public void update_played_time (Game game) throws DatabaseError {
+        update_played_time_query.reset ();
+        DatabaseUtils.bind_text (update_played_time_query, "$UID", game.uid);
+        DatabaseUtils.bind_int64 (update_played_time_query, "$PLAYED_TIME", game.played_time);
+
+        var result = update_played_time_query.step ();
+
+        if (result != Sqlite.DONE) {
+            throw new DatabaseError.EXECUTION_FAILED (
+                "Couldn't update played time for '%s' to %lld",
+                game.title, game.played_time
             );
         }
     }

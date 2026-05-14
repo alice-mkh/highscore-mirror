@@ -113,9 +113,25 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               wrap: true;
               wrap-mode: word_char;
               justify: center;
+              margin-bottom: 6;
 
               styles [
                 "dimmed",
+              ]
+            }
+          }
+
+          Adw.PreferencesGroup time_played_group {
+            visible: bind $has_played_time(template.game as <$HighscoreGame>.played-time);
+
+            Adw.ActionRow time_played_row {
+              title: _("_Time Played");
+              use-underline: true;
+              subtitle-selectable: true;
+              subtitle: bind $format_played_time(template.game as <$HighscoreGame>.played-time);
+
+              styles [
+                "property",
               ]
             }
           }

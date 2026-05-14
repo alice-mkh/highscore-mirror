@@ -101,6 +101,6 @@ public class Highscore.GameParser : Object {
             }
         }
 
-        return new Game (media, platform, uid, title, title, metadata, null, false);
+        return new Game (media, platform, uid, title, title, metadata, null, false, 0);
     }
 }

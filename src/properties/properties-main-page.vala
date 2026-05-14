@@ -33,6 +33,18 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
         settings.changed["region"].connect (() => {
             platform_label.label = game.platform.get_name (RegionUtils.get_current ());
         });
+
+        game.update_played_time ();
+    }
+
+    [GtkCallback]
+    private string format_played_time (TimeSpan played_time) {
+        return TimeUtils.format_time_span (game.played_time);
+    }
+
+    [GtkCallback]
+    private bool has_played_time (TimeSpan played_time) {
+        return played_time > 0;
     }
 
     static construct {
