@@ -69,7 +69,7 @@ overlay-menu.compact page separator {
 .overlay-menu-row {
   padding: 0;
   font-weight: 700;
-  font-size: 20pt;
+  font-size: 180%;
   border-radius: 12px;
   outline: none;
   -gtk-icon-size: 24px;
@@ -77,9 +77,11 @@ overlay-menu.compact page separator {
 }
 
 overlay-menu.compact .overlay-menu-row {
-  font-size: 14pt;
+  font-size: 110%;
+  font-weight: bold;
+  border-radius: 9px;
   -gtk-icon-size: 16px;
-  min-height: 48px;
+  min-height: 40px;
 }
 
 .overlay-menu-row:hover {
