@@ -9,8 +9,6 @@ public class Highscore.OverlayMenuProxy : Adw.Bin {
     construct {
         focusable = true;
 
-        add_css_class ("overlay-menu");
-
         settings = new Settings ("app.drey.Highscore");
 
         controller = new GamepadController (this);
@@ -48,6 +46,10 @@ public class Highscore.OverlayMenuProxy : Adw.Bin {
         ));
 
         add_controller (shortcut_controller);
+    }
+
+    static construct {
+        set_css_name ("overlay-menu");
     }
 
     private inline void add_arrow_shortcut (
