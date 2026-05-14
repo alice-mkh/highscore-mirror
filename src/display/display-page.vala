@@ -890,16 +890,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         var root = get_root () as Adw.ApplicationWindow;
 
-        if (root.is_active && root.visible_dialog == null)
-            return true;
+        bool has_dialog = root.visible_dialog != null;
+        bool is_active = root.is_active;
 
-        if (secondary_window != null &&
-            secondary_window.is_active &&
-            secondary_window.visible_dialog == null) {
-            return true;
+        if (secondary_window != null) {
+            is_active |= secondary_window.is_active;
+            has_dialog |= secondary_window.visible_dialog != null;
         }
 
-        return false;
+        return is_active && !has_dialog;
     }
 
     private string make_subtitle () {
