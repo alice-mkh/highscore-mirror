@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-05-05 17:49+0000\n"
-"PO-Revision-Date: 2026-05-06 19:30+0800\n"
+"POT-Creation-Date: 2026-05-14 23:50+0000\n"
+"PO-Revision-Date: 2026-05-15 08:54+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -261,7 +261,7 @@ msgid "_Properties"
 msgstr "属性(_P)"
 
 #: src/display/display-page.blp:334 src/display/display-page.blp:388
-#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:136
+#: src/library/library-page.blp:292 src/properties/properties-main-page.blp:152
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "首选项(_P)"
@@ -301,96 +301,96 @@ msgstr "加载前保存失败：%s"
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:571
+#: src/display/display-page.vala:574
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:573
+#: src/display/display-page.vala:576
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
 
-#: src/display/display-page.vala:581
+#: src/display/display-page.vala:584
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "安装下列固件以运行游戏：%s"
 
-#: src/display/display-page.vala:587
+#: src/display/display-page.vala:590
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:590
+#: src/display/display-page.vala:593
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:596 src/standalone-window.vala:75
+#: src/display/display-page.vala:599 src/standalone-window.vala:75
 #: src/standalone-window.vala:82
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:597
+#: src/display/display-page.vala:600
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:670
+#: src/display/display-page.vala:673
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:701 src/display/display-page.vala:717
+#: src/display/display-page.vala:704 src/display/display-page.vala:720
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:702
+#: src/display/display-page.vala:705
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:704
+#: src/display/display-page.vala:707
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:718
+#: src/display/display-page.vala:721
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:739 src/display/secondary-window.vala:182
+#: src/display/display-page.vala:742 src/display/secondary-window.vala:182
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:805
+#: src/display/display-page.vala:808
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:852
+#: src/display/display-page.vala:855
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:857
+#: src/display/display-page.vala:860
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:858
+#: src/display/display-page.vala:861
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:860
+#: src/display/display-page.vala:863
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:911 src/display/secondary-window.vala:148
+#: src/display/display-page.vala:913 src/display/secondary-window.vala:148
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:913 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:915 src/display/secondary-window.vala:150
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:937 src/display/secondary-window.vala:162
+#: src/display/display-page.vala:939 src/display/secondary-window.vala:162
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -398,38 +398,38 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:972
+#: src/display/display-page.vala:974
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1152
+#: src/display/display-page.vala:1154
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1156
+#: src/display/display-page.vala:1158
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1182
+#: src/display/display-page.vala:1184
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1214
+#: src/display/display-page.vala:1216
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1228
+#: src/display/display-page.vala:1230
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1229
+#: src/display/display-page.vala:1231
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1232
+#: src/display/display-page.vala:1234
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -1005,12 +1005,12 @@ msgstr "缺失媒体：%s"
 msgid "Unsupported format"
 msgstr "不支持的格式"
 
-#: src/library/library.vala:771
+#: src/library/library.vala:776
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "将“%s”移至回收站失败：%s"
 
-#: src/library/library.vala:786
+#: src/library/library.vala:791
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "取消收藏“%s”失败：%s"
@@ -1040,7 +1040,7 @@ msgid "Scanning…"
 msgstr "正在扫描…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1018
-#: src/properties/properties-main-page.vala:69
+#: src/properties/properties-main-page.vala:81
 #: src/snapshot/snapshot-row.vala:52 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -2625,51 +2625,55 @@ msgstr "设置自定义封面…"
 msgid "Edit Title…"
 msgstr "编辑标题…"
 
-#: src/properties/properties-main-page.blp:125
+#: src/properties/properties-main-page.blp:128
+msgid "_Time Played"
+msgstr "游玩时间(_T)"
+
+#: src/properties/properties-main-page.blp:141
 msgid "_Controls"
 msgstr "控制(_C)"
 
-#: src/properties/properties-main-page.vala:65
+#: src/properties/properties-main-page.vala:77
 msgid "Edit Title"
 msgstr "编辑标题"
 
-#: src/properties/properties-main-page.vala:66
+#: src/properties/properties-main-page.vala:78
 msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
-#: src/properties/properties-main-page.vala:70 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:82 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:53
 msgid "_Rename"
 msgstr "重命名(_R)"
 
-#: src/properties/properties-main-page.vala:80
+#: src/properties/properties-main-page.vala:92
 #: src/snapshot/snapshot-row.vala:62
 msgid "Enter Name"
 msgstr "输入名称"
 
-#: src/properties/properties-main-page.vala:86
+#: src/properties/properties-main-page.vala:98
 msgid "Reset title"
 msgstr "重置标题"
 
-#: src/properties/properties-main-page.vala:125
+#: src/properties/properties-main-page.vala:137
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "重命名游戏失败：%s"
 
-#: src/properties/properties-main-page.vala:136
+#: src/properties/properties-main-page.vala:148
 msgid "Select Cover"
 msgstr "选择封面"
 
-#: src/properties/properties-main-page.vala:141
+#: src/properties/properties-main-page.vala:153
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/properties/properties-main-page.vala:168
+#: src/properties/properties-main-page.vala:180
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "设置自定义封面失败：%s"
 
-#: src/properties/properties-main-page.vala:181
+#: src/properties/properties-main-page.vala:193
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "移除自定义封面失败：%s"
@@ -2965,6 +2969,36 @@ msgstr "↺"
 #: src/utils/rotary-direction.vala:44
 msgid "↻"
 msgstr "↻"
+
+#: src/utils/time-utils.vala:6
+msgid "Never"
+msgstr "从未"
+
+#. 1 second - 59 seconds
+#: src/utils/time-utils.vala:10
+msgid "Less than a minute"
+msgstr "不到一分钟"
+
+#. Translators: time interval, %lu represents the number of minutes
+#: src/utils/time-utils.vala:17 src/utils/time-utils.vala:29
+#, c-format
+msgid "%lu minute"
+msgid_plural "%lu minutes"
+msgstr[0] "%lu 分钟"
+
+#. Translators: time interval, %lu represents the number of hours
+#: src/utils/time-utils.vala:32
+#, c-format
+msgid "%lu hour, %s"
+msgid_plural "%lu hours, %s"
+msgstr[0] "%lu 小时，%s"
+
+#. Translators: time interval, %lu represents the number of hours
+#: src/utils/time-utils.vala:36
+#, c-format
+msgid "%lu hour"
+msgid_plural "%lu hours"
+msgstr[0] "%lu 小时"
 
 #: src/video-filter/deinterlacing-mode.vala:38
 msgid "Bob"
@@ -3422,9 +3456,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Yellow"
 #~ msgstr "黄色"
-
-#~ msgid "Reverse"
-#~ msgstr "反向"
 
 #~ msgid "Background"
 #~ msgstr "背景"
