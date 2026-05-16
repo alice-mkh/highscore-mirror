@@ -50,6 +50,8 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
 
     static construct {
         set_css_name ("controls-preview-page");
+
+        typeof (GamepadHintIcon).ensure ();
     }
 
     ~ControlsPreviewPage () {

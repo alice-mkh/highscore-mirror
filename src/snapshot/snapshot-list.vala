@@ -48,6 +48,9 @@ public class Highscore.SnapshotList : Adw.Bin {
             var self = widget as SnapshotList;
             self.save.begin ();
         });
+
+        typeof (SnapshotPlaceholderRow).ensure ();
+        typeof (SnapshotRow).ensure ();
     }
 
     [GtkCallback]

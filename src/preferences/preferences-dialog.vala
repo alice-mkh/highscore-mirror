@@ -15,6 +15,17 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         nav_view.push (item.create_page ());
     }
 
+    static construct {
+        typeof (PreferencesBackupRestorePage).ensure ();
+        typeof (PreferencesControlsPage).ensure ();
+        typeof (PreferencesCoresPage).ensure ();
+        typeof (PreferencesFirmwarePage).ensure ();
+        typeof (PreferencesGeneralPage).ensure ();
+        typeof (PreferencesInputPage).ensure ();
+        typeof (PreferencesPerformancePage).ensure ();
+        typeof (PreferencesVideoPage).ensure ();
+    }
+
     public void show_page (string name) {
         var items = sidebar.items;
 

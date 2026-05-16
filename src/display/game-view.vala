@@ -149,6 +149,8 @@ public class Highscore.GameView : Adw.Bin {
 
     static construct {
         set_css_name ("game-view");
+
+        typeof (RumbleIndicator).ensure ();
     }
 
     [GtkCallback]

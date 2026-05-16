@@ -40,6 +40,9 @@ public class Highscore.LibraryGridItem : Adw.Bin {
         });
 
         set_css_name ("library-grid-item");
+
+        typeof (GameCover).ensure ();
+        typeof (StarredIndicator).ensure ();
     }
 
     private void open_in_new_window () {

@@ -63,6 +63,8 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         });
 
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
+
+        typeof (FadeInSpinner).ensure ();
     }
 
     public void show_error (string message) {

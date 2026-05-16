@@ -23,6 +23,8 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
 
             self.open_and_install_firmware.begin ();
         });
+
+        typeof (DropOverlay).ensure ();
     }
 
     private void clear () {

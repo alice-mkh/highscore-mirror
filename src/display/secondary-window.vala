@@ -137,6 +137,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         });
 
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
+
+        typeof (FadeInSpinner).ensure ();
     }
 
     private string make_subtitle () {

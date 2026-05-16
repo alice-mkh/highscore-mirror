@@ -444,6 +444,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         add_binding_action (
             Gdk.Key.F, Gdk.ModifierType.CONTROL_MASK, "library.search", null
         );
+
+        typeof (FadeInSpinner).ensure ();
+        typeof (LibraryGridItem).ensure ();
     }
 
     protected override void map () {

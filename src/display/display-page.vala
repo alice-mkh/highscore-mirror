@@ -508,6 +508,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             self.show_extension.begin (param.get_string ());
         });
+
+        typeof (FadeInSpinner).ensure ();
     }
 
     private async void show_extension (string extension) {
