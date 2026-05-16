@@ -1,6 +1,7 @@
 if get_option('tests')
 
 tests = [
+  'utils/test-time-utils',
 ]
 
 test_env = {
