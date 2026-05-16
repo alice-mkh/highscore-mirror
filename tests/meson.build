@@ -2,6 +2,7 @@ if get_option('tests')
 
 tests = [
   'utils/test-analog-utils',
+  'utils/test-filename',
   'utils/test-time-utils',
 ]
 
