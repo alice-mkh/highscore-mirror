@@ -95,9 +95,16 @@ subdir('runner')
 subdir('src')
 subdir('search-provider')
 subdir('po')
+subdir('tests')
 
 gnome.post_install(
      glib_compile_schemas: true,
     gtk_update_icon_cache: true,
   update_desktop_database: true,
 )
+
+summary(
+  {
+    'Profile': get_option('profile'),
+    'Tests': get_option('tests'),
+  }, section: 'Options')

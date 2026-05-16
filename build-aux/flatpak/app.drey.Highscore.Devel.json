@@ -94,7 +94,8 @@
             "buildsystem" : "meson",
             "config-opts" : [
                 "--libdir=/app/lib",
-                "-Dprofile=development"
+                "-Dprofile=development",
+                "-Dtests=true"
             ],
             "sources" : [
                 {

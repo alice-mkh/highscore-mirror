@@ -469,8 +469,6 @@ highscore_sources = [
   'main-window.vala',
   'runner-window.vala',
   'standalone-window.vala',
-
-  'main.vala',
 ]
 
 highscore_blueprints = [
@@ -606,7 +604,7 @@ blueprints = custom_target('blueprints',
   command: [find_program('blueprint-compiler'), 'batch-compile', '@OUTDIR@', '@CURRENT_SOURCE_DIR@', '@INPUT@'],
 )
 
-highscore_sources += gnome.compile_resources('highscore-resources',
+highscore_resources = gnome.compile_resources('highscore-resources',
   configure_file(
     input: 'highscore.gresource.xml.in',
     output: 'highscore.gresource.xml',
@@ -630,10 +628,36 @@ highscore_vala_args = [
   '--disable-since-check',
 ]
 
-executable('highscore', highscore_sources,
-  dependencies: highscore_deps,
-  include_directories: confinc,
-  c_args: highscore_c_args,
-  vala_args: highscore_vala_args,
-  install: true,
-)
+if get_option('tests')
+  highscore_lib = static_library(
+    'highscore',
+    highscore_sources + highscore_resources,
+    dependencies: highscore_deps,
+    include_directories: confinc,
+    c_args: highscore_c_args,
+    vala_args: highscore_vala_args,
+    install: false,
+  )
+
+  highscore_dep = declare_dependency(
+    dependencies: highscore_deps,
+    include_directories: [confinc, '.'],
+    link_with: highscore_lib,
+  )
+
+  executable('highscore',
+    highscore_resources + [ 'main.vala' ],
+    dependencies: highscore_dep,
+    c_args: highscore_c_args,
+    vala_args: highscore_vala_args,
+    install: true,
+  )
+else
+  executable('highscore',
+    highscore_sources + highscore_resources + [ 'main.vala' ],
+    dependencies: highscore_deps,
+    c_args: highscore_c_args,
+    vala_args: highscore_vala_args,
+    install: true,
+  )
+endif
