@@ -3,26 +3,21 @@
 namespace Highscore.Filename {
     private Regex filename_ext_regex = null;
 
-    public string get_title (File file) throws Error {
-        var file_info = file.query_info (
-            FileAttribute.STANDARD_DISPLAY_NAME,
-            NONE,
-            null
-        );
-        var name = file_info.get_display_name ();
+    public string get_title (string name) {
+        string filtered_name;
 
         try {
             if (filename_ext_regex == null)
                 filename_ext_regex = /\.\w+$/;
 
-            name = filename_ext_regex.replace (name, name.length, 0, "");
+            filtered_name = filename_ext_regex.replace (name, name.length, 0, "");
         } catch (RegexError e) {
             error ("Regex replacement failed: %s", e.message);
         }
 
-        name = name.split ("(")[0];
-        name = name.strip ();
+        filtered_name = filtered_name.split ("(")[0];
+        filtered_name = filtered_name.strip ();
 
-        return name;
+        return filtered_name;
     }
 }

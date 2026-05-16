@@ -69,7 +69,14 @@ public class Highscore.GameParser : Object {
     }
 
     public string get_title () throws Error {
-        return Filename.get_title (file);
+        var file_info = file.query_info (
+            FileAttribute.STANDARD_DISPLAY_NAME,
+            NONE,
+            null
+        );
+        var name = file_info.get_display_name ();
+
+        return Filename.get_title (name);
     }
 
     public virtual GameMetadata? get_metadata () throws Error {
