@@ -36,6 +36,8 @@ public class Highscore.SnapshotRow : Adw.Bin {
 
             self.delete.begin ();
         });
+
+        typeof (SnapshotThumbnail).ensure ();
     }
 
     private async void rename () {
