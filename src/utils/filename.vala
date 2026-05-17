@@ -46,6 +46,7 @@ namespace Highscore.Filename {
         }
 
         filtered_name = filtered_name.split ("(")[0];
+        filtered_name = filtered_name.split ("[")[0];
         filtered_name = filtered_name.strip ();
 
         return filtered_name;
