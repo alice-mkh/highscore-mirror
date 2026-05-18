@@ -14,11 +14,11 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
     }
 
     public override string[] get_mime_types () {
-        return { "application/x-cue" };
+        return { "application/x-cue", "application/x-mame-chd" };
     }
 
     public override string[] get_extensions () {
-        return { "bin+cue" };
+        return { "bin+cue", "chd" };
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

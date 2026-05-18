@@ -138,7 +138,7 @@
     <p>PlayStation</p>
    </td>
    <td>
-    <p>*.bin + *.cue, *.bin + *.cue + *.sbi</p>
+    <p>*.bin + *.cue, *.bin + *.cue + *.sbi, *.chd</p>
    </td>
   </tr>
   <tr>
@@ -154,7 +154,7 @@
     <p>Sega CD</p>
    </td>
    <td>
-    <p>*.bin + *.cue</p>
+    <p>*.bin + *.cue, *.chd</p>
    </td>
   </tr>
   <tr>
@@ -170,7 +170,7 @@
     <p>Sega Saturn</p>
    </td>
    <td>
-    <p>*.bin + *.cue</p>
+    <p>*.bin + *.cue, *.chd</p>
    </td>
   </tr>
   <tr>
@@ -202,7 +202,7 @@
     <p>TurboGrafx-CD</p>
    </td>
    <td>
-    <p>*.bin + *.cue</p>
+    <p>*.bin + *.cue, *.chd</p>
    </td>
   </tr>
   <tr>

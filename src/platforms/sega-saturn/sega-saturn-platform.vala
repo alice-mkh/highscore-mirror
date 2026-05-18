@@ -13,11 +13,11 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
     }
 
     public override string[] get_mime_types () {
-        return { "application/x-cue" };
+        return { "application/x-cue", "application/x-mame-chd" };
     }
 
     public override string[] get_extensions () {
-        return { "bin+cue" };
+        return { "bin+cue", "chd" };
     }
 
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {

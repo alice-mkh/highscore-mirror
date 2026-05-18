@@ -11,6 +11,7 @@ mime_types = [
   'application/x-genesis-rom',
   'application/x-genesis-32x-rom',
   'application/x-gba-rom',
+  'application/x-mame-chd',
   'application/x-n64-rom',
   'application/x-neo-geo-pocket-rom',
   'application/x-neo-geo-pocket-color-rom',

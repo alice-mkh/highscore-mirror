@@ -13,11 +13,11 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
     }
 
     public override string[] get_mime_types () {
-        return { "application/x-cue" };
+        return { "application/x-cue", "application/x-mame-chd" };
     }
 
     public override string[] get_extensions () {
-        return { "bin+cue", "bin+cue+sbi" };
+        return { "bin+cue", "bin+cue+sbi", "chd" };
     }
 
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {

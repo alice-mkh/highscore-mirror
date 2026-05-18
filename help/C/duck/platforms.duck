@@ -54,19 +54,19 @@ Highscore allows to run games from the following platforms:
 * *.nes, *.nez
 [tr]
 * PlayStation
-* *.bin + *.cue, *.bin + *.cue + *.sbi
+* *.bin + *.cue, *.bin + *.cue + *.sbi, *.chd
 [tr]
 * Sega 32X
 * *.32x, *.mdx
 [tr]
 * Sega CD
-* *.bin + *.cue
+* *.bin + *.cue, *.chd
 [tr]
 * Sega Genesis
 * *.gen, *.smd, *.sgd
 [tr]
 * Sega Saturn
-* *.bin + *.cue
+* *.bin + *.cue, *.chd
 [tr]
 * SG-1000
 * *.sg
@@ -78,7 +78,7 @@ Highscore allows to run games from the following platforms:
 * *.pce
 [tr]
 * TurboGrafx-CD
-* *.bin + *.cue
+* *.bin + *.cue, *.chd
 [tr]
 * Virtual Boy
 * *.vb
