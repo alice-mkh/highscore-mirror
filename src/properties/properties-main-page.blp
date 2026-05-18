@@ -30,11 +30,8 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
 
               child: $HighscoreGameCover {
                 width-for-height: true;
+                minimum-size: 160;
                 game: bind template.game;
-
-                styles [
-                  "properties",
-                ]
               };
 
               [overlay]

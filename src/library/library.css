@@ -13,6 +13,11 @@
   box-shadow: none;
 }
 
+.library-list {
+  background: none;
+  color: inherit;
+}
+
 library-grid-item {
   padding: 3px;
   margin: 12px;
@@ -43,9 +48,12 @@ starred-indicator.high-visibility > image {
   opacity: 0;
 }
 
+=
 game-cover {
-  min-width: 160px;
-  border-radius: 12px;
+  --radius: 12px;
+  --icon-size: 72px;
+
+  border-radius: var(--radius);
 
   transition-property: outline, outline-width, outline-offset, outline-color;
   transition-duration: 100ms;
@@ -56,17 +64,22 @@ game-cover {
 }
 
 game-cover .empty {
-  -gtk-icon-size: 72px;
+  -gtk-icon-size: var(--icon-size);
   color: color-mix(in srgb, currentColor 35%, transparent);
   background: color-mix(in srgb, currentColor 30%, transparent);
-  border-radius: 12px;
+  border-radius: var(--radius);
+}
+
+game-cover.small {
+  --radius: 6px;
+  --icon-size: 24px;
 }
 
 @media not (prefers-color-scheme: dark) or (prefers-contrast: more) {
   game-cover scalable-image {
     outline: 1px solid var(--border-color);
     outline-offset: -1px;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 }
 
@@ -81,6 +94,15 @@ game-cover .empty {
 
 .library-grid.compact game-cover {
   min-width: 128px;
+}
+
+.library-list row {
+  border-radius: 12px;
+  margin: 0 3px;
+}
+
+.library-list row cell {
+  padding: 6px;
 }
 
 .library .library-grid child:selected game-cover {

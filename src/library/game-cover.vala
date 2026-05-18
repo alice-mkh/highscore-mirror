@@ -41,6 +41,8 @@ private class Highscore.GameCover : Gtk.Widget {
 
     public bool width_for_height { get; set; }
 
+    public int minimum_size { get; set; }
+
     private Gtk.Stack stack;
     private Adw.Bin empty_bin;
     private Gtk.Image empty;
@@ -204,12 +206,12 @@ private class Highscore.GameCover : Gtk.Widget {
     ) {
         stack.measure (orientation, for_size, out minimum, null, null, null);
 
-        minimum = int.max (minimum, 64);
+        minimum = int.max (minimum, minimum_size);
 
         if ((orientation == HORIZONTAL) == width_for_height)
-            natural = for_size >= 0 ? for_size : 64;
+            natural = for_size >= 0 ? for_size : minimum_size;
         else
-            natural = int.min (minimum, 64);
+            natural = int.min (minimum, minimum_size);
 
         minimum_baseline = natural_baseline = -1;
     }

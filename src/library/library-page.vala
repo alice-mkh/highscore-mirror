@@ -118,6 +118,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.WindowTitle content_title;
     [GtkChild]
+    private unowned Gtk.Button mode_button;
+    [GtkChild]
     private unowned Gtk.SearchBar search_bar;
     [GtkChild]
     private unowned Gtk.SearchEntry search_entry;
@@ -130,7 +132,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Label rom_hint;
     [GtkChild]
+    private unowned Gtk.Stack mode_stack;
+    [GtkChild]
     private unowned Gtk.GridView grid_view;
+    [GtkChild]
+    private unowned Gtk.ColumnView column_view;
     [GtkChild]
     private unowned GamepadHintBar gamepad_hint_bar;
 
@@ -150,8 +156,14 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     private Game? last_game;
 
+    public enum LibraryView {
+        GRID,
+        LIST,
+    }
+
     public bool compact { get; set; }
     public bool search_mode { get; set; }
+    public LibraryView view { get; set; }
 
     public bool show_empty_platforms { get; set; }
 
@@ -232,12 +244,25 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
             var focus_dir = dir.get_focus_direction ();
 
-            if (!grid_view.child_focus (focus_dir)) {
+            Gtk.Widget content;
+
+            switch (view) {
+                case GRID:
+                    content = grid_view;
+                    break;
+                case LIST:
+                    content = column_view;
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            if (!content.child_focus (focus_dir)) {
                 get_display ().beep ();
                 return;
             }
 
-            var list_item = grid_view.get_focus_child ();
+            var list_item = content.get_focus_child ();
             if (list_item == null)
                 return;
 
@@ -250,7 +275,16 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             uint position;
             child.get ("position", out position, null);
 
-            grid_view.scroll_to (position, SELECT, null);
+            switch (view) {
+                case GRID:
+                    grid_view.scroll_to (position, SELECT, null);
+                    break;
+                case LIST:
+                    column_view.scroll_to (position, null, SELECT, null);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
         });
 
         controller.select.connect (() => {
@@ -263,7 +297,16 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             if (selected == Gtk.INVALID_LIST_POSITION)
                 return;
 
-            grid_view.activate (selected);
+            switch (view) {
+                case GRID:
+                    grid_view.activate (selected);
+                    break;
+                case LIST:
+                    column_view.activate (selected);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
         });
 
         controller.cancel.connect (() => {
@@ -384,6 +427,27 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         set_focusing_sidebar (false);
 
         notify["show-empty-platforms"].connect (update_visibility);
+
+        update_view ();
+
+        notify["view"].connect (update_view);
+    }
+
+    private void update_view () {
+        switch (view) {
+            case GRID:
+                mode_stack.visible_child_name = "grid";
+                mode_button.icon_name = "view-list-symbolic";
+                mode_button.tooltip_text = _("List View");
+                break;
+            case LIST:
+                mode_stack.visible_child_name = "list";
+                mode_button.icon_name = "view-grid-symbolic";
+                mode_button.tooltip_text = _("Grid View");
+                break;
+            default:
+                assert_not_reached ();
+        }
     }
 
     private void reload_platforms () {
@@ -416,6 +480,21 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     static construct {
+        install_action ("library.toggle-view", null, widget => {
+            var self = widget as LibraryPage;
+
+            switch (self.view) {
+                case GRID:
+                    self.view = LIST;
+                    break;
+                case LIST:
+                    self.view = GRID;
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+        });
+
         install_action ("library.open-folder", null, widget => {
             var self = widget as LibraryPage;
             self.open_library_folder.begin ();
@@ -488,10 +567,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     [GtkCallback]
-    private void grid_activate_cb (uint position) {
-        var model = grid_view.model;
-
-        var game = model.get_item (position) as Game;
+    private void activate_cb (uint position) {
+        var game = selection.get_item (position) as Game;
 
         activate_game (game);
     }
@@ -566,6 +643,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         }
 
         grid_view.model = null;
+        column_view.model = null;
         model = null;
 
         yield library.rescan (update_scan_progress, rescan_cancellable);
@@ -585,7 +663,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     public void show_games () {
-        if (grid_view.model != null)
+        if (grid_view.model != null || column_view.model != null)
             return;
 
         model = Library.get_instance ().model;
@@ -614,6 +692,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         });
 
         grid_view.model = selection;
+        column_view.model = selection;
 
         loading_stack.visible_child_name = "content";
 
@@ -680,10 +759,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 rom_hint.visible = false;
                 break;
             case PLATFORM:
-                var region = RegionUtils.get_current ();
                 current_platform = item.platform;
-                content_title.title = item.platform.get_name (region);
-                empty_page.icon_name = current_platform.get_icon_name (region);
+                content_title.title = item.platform.get_name (RegionUtils.get_current ());
+                empty_page.icon_name = current_platform.get_icon_name (RegionUtils.get_current ());
                 empty_page.title = _("No Games Found");
                 empty_page.description = _("Add some games to your library");
                 empty_page_child.visible = true;
@@ -699,8 +777,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         if ((current_view_type == RECENT) != (last_view_type == RECENT))
             game_sorter.changed (DIFFERENT);
 
-        if (selection != null && selection.n_items > 0)
-            grid_view.scroll_to (0, SELECT, null);
+        if (selection != null && selection.n_items > 0) {
+            switch (view) {
+                case GRID:
+                    grid_view.scroll_to (0, SELECT, null);
+                    break;
+                case LIST:
+                    column_view.scroll_to (0, null, SELECT, null);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+        }
 
         if (current_view_type == STARRED)
             add_css_class ("starred");
@@ -732,8 +820,19 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
             return;
 
         selection.set_selected (0);
-        grid_view.grab_focus ();
-        grid_activate_cb (0);
+
+        switch (view) {
+            case GRID:
+                grid_view.grab_focus ();
+                break;
+            case LIST:
+                column_view.grab_focus ();
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        activate_cb (0);
     }
 
     private void update_visibility () {
@@ -843,12 +942,31 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private void focus_grid () {
         set_focusing_sidebar (false);
 
-        grid_view.grab_focus ();
+        switch (view) {
+            case GRID:
+                grid_view.grab_focus ();
+                break;
+            case LIST:
+                column_view.grab_focus ();
+                break;
+            default:
+                assert_not_reached ();
+        }
 
         uint selected = selection.selected;
 
-        if (selected == Gtk.INVALID_LIST_POSITION && selection.n_items > 0)
-            grid_view.scroll_to (0, SELECT, null);
+        if (selected == Gtk.INVALID_LIST_POSITION && selection.n_items > 0) {
+            switch (view) {
+                case GRID:
+                    grid_view.scroll_to (0, SELECT, null);
+                    break;
+                case LIST:
+                    column_view.scroll_to (0, null, SELECT, null);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+        }
 
         if (split_view.collapsed)
             split_view.show_sidebar = false;
@@ -897,8 +1015,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 assert_not_reached ();
         }
 
-        if (n_items > 1)
-            grid_view.scroll_to (position, FOCUS, null);
+        if (n_items > 1) {
+            switch (view) {
+                case GRID:
+                    grid_view.scroll_to (position, FOCUS, null);
+                    break;
+                case LIST:
+                    column_view.scroll_to (position, null, FOCUS, null);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+        }
 
         if (undo_toast == null) {
             var title = Markup.escape_text (game.title);
@@ -1045,8 +1173,18 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 return;
             }
 
-            if (n_items > 1)
-                grid_view.scroll_to (position, FOCUS, null);
+            if (n_items > 1) {
+                switch (view) {
+                    case GRID:
+                        grid_view.scroll_to (position, FOCUS, null);
+                        break;
+                    case LIST:
+                        column_view.scroll_to (position, null, FOCUS, null);
+                        break;
+                    default:
+                        assert_not_reached ();
+                }
+            }
         }
     }
 
@@ -1054,5 +1192,15 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         last_game = game;
 
         game_activated (game);
+    }
+
+    [GtkCallback]
+    private string get_platform_name (Platform platform) {
+        return platform.get_name (RegionUtils.get_current ());
+    }
+
+    [GtkCallback]
+    private string format_played_time (TimeSpan played_time) {
+        return TimeUtils.format_time_span (played_time);
     }
 }

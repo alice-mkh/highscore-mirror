@@ -170,6 +170,11 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
                 tooltip-text: _("Search");
                 active: bind template.search-mode bidirectional;
               }
+
+              [end]
+              Button mode_button {
+                action-name: "library.toggle-view";
+              }
             }
 
             [top]
@@ -242,31 +247,112 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
               StackPage {
                 name: "content";
 
-                child: ScrolledWindow {
-                  hscrollbar-policy: never;
+                child: Stack mode_stack {
+                  StackPage {
+                    name: "grid";
+                    child: ScrolledWindow {
+                      hscrollbar-policy: never;
 
-                  child: GridView grid_view {
-                    vscroll-policy: natural;
-                    min-columns: 2;
-                    max-columns: 999;
-                    tab-behavior: item;
-                    activate => $grid_activate_cb();
+                      child: GridView grid_view {
+                        vscroll-policy: natural;
+                        min-columns: 2;
+                        max-columns: 999;
+                        tab-behavior: item;
+                        activate => $activate_cb();
 
-                    styles [
-                      "library-grid",
-                    ]
+                        styles [
+                          "library-grid",
+                        ]
 
-                    factory: BuilderListItemFactory {
-                      template ListItem {
-                        accessible-label: bind template.item as <$HighscoreGame>.title;
+                        factory: BuilderListItemFactory {
+                          template ListItem {
+                            accessible-label: bind template.item as <$HighscoreGame>.title;
 
-                        child: $HighscoreLibraryGridItem {
-                          game: bind template.item;
-                          position: bind template.position;
+                            child: $HighscoreLibraryGridItem {
+                              game: bind template.item;
+                              position: bind template.position;
+                            };
+                          }
                         };
-                      }
+                      };
                     };
-                  };
+                  }
+
+                  StackPage {
+                    name: "list";
+
+                    child: ScrolledWindow {
+                      hscrollbar-policy: never;
+
+                      child: Adw.ClampScrollable {
+                        maximum-size: 1200;
+
+                        child: ColumnView column_view {
+                          reorderable: false;
+                          tab-behavior: item;
+                          activate => $activate_cb();
+
+                          styles [
+                            "library-list",
+                          ]
+
+                          ColumnViewColumn {
+                            title: _("Title");
+                            resizable: false;
+                            expand: true;
+                            factory: BuilderListItemFactory {
+                              template ListItem {
+                                child: Box {
+                                  orientation: horizontal;
+                                  spacing: 6;
+
+                                  $HighscoreGameCover {
+                                    game: bind template.item;
+                                    minimum-size: 40;
+
+                                    styles [
+                                      "small",
+                                    ]
+                                  }
+
+                                  Inscription {
+                                     text: bind template.item as <$HighscoreGame>.title;
+                                     hexpand: true;
+                                  }
+                                };
+                              }
+                            };
+                          }
+
+                          ColumnViewColumn {
+                            title: _("Platform");
+                            resizable: false;
+                            fixed-width: 200;
+                            factory: BuilderListItemFactory {
+                              template ListItem {
+                                child: Inscription inscription {
+                                   text: bind $get_platform_name(template.item as <$HighscoreGame>.platform);
+                                };
+                              }
+                            };
+                          }
+
+                          ColumnViewColumn {
+                            title: _("Time Played");
+                            resizable: false;
+                            fixed-width: 200;
+                            factory: BuilderListItemFactory {
+                              template ListItem {
+                                child: Inscription inscription {
+                                   text: bind $format_played_time(template.item as <$HighscoreGame>.played-time);
+                                };
+                              }
+                            };
+                          }
+                        };
+                      };
+                    };
+                  }
                 };
               }
             };
