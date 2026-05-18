@@ -59,10 +59,10 @@
         "lib/highscore/cores/extensions"
     ],
     "modules" : [
+        "libchdr.json",
         "libmirage.json",
         "libfeedback.json",
         "libmanette.json",
-        "libchdr.json",
         "libhighscore.json",
         "cores/bsnes.json",
         "cores/mednafen.json",
