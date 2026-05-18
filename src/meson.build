@@ -658,6 +658,7 @@ else
     dependencies: highscore_deps,
     c_args: highscore_c_args,
     vala_args: highscore_vala_args,
+    include_directories: confinc,
     install: true,
   )
 endif
