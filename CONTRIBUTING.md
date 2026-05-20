@@ -3,6 +3,20 @@
 Clone the project with [GNOME Builder](https://flathub.org/apps/org.gnome.Builder),
 and run it with the ▶️ button.
 
+# Running Highscore using Foundry
+
+Clone the project:
+
+```
+git clone https://gitlab.gnome.org/World/highscore.git
+```
+
+Build and run it:
+
+```
+foundry run
+```
+
 # Hacking on libhighscore and cores
 
 ## Toolbox method
