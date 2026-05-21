@@ -10,9 +10,14 @@ private class Highscore.GameLoader : Object {
 
     private GenericSet<string> uris;
 
+    private Platform? platform;
+    private string[]? media_set;
+    private HashTable<string, Media> existing_media;
+
     construct {
         files = {};
         uris = new GenericSet<string> (str_hash, str_equal);
+        existing_media = new HashTable<string, Media> (str_hash, str_equal);
     }
 
     public void add_files (File[] new_files) {
@@ -63,11 +68,31 @@ private class Highscore.GameLoader : Object {
                     return;
                 }
 
-                var platforms = PlatformRegister.get_instance ().list_platforms_for_mime_type (mime_type);
+                // Skip files we already parsed
+                if (media_set != null) {
+                    foreach (var media_id in media_set) {
+                        if (!(media_id in existing_media))
+                            continue;
 
-                foreach (var platform in platforms) {
+                        var media = existing_media[media_id];
+
+                        if (media.file == file)
+                            return;
+                    }
+                }
+
+                List<Platform> platforms;
+
+                if (platform != null) {
+                    platforms = new List<Platform> ();
+                    platforms.prepend (platform);
+                } else {
+                    platforms = PlatformRegister.get_instance ().list_platforms_for_mime_type (mime_type);
+                }
+
+                foreach (var p in platforms) {
                     try {
-                        var parser = platform.create_parser (file);
+                        var parser = p.create_parser (file);
 
                         if (parser.parse ()) {
                             if (parser.get_incomplete ()) {
@@ -119,18 +144,29 @@ private class Highscore.GameLoader : Object {
 
         yield;
 
-        if (main_parser != null) {
+        if (main_parser != null || media_set != null) {
             Media[] media = {};
 
-            var media_set = main_parser.get_media_set ();
+            if (media_set == null) {
+                media_set = main_parser.get_media_set ();
+                platform = main_parser.platform;
+            }
+
             foreach (var id in media_set) {
+                if (id in existing_media) {
+                    media += existing_media[id];
+                    continue;
+                }
+
                 if (!(id in media_set_parsers)) {
                     media += null;
                     continue;
                 }
 
                 try {
-                    media += media_set_parsers[id].create_media ();
+                    var m = media_set_parsers[id].create_media ();
+                    media += m;
+                    existing_media[id] = m;
                 } catch (Error e) {
                     critical ("Failed to create media: %s", e.message);
                 }
