@@ -13,6 +13,7 @@ private class Highscore.GameLoader : Object {
     private Platform? platform;
     private string[]? media_set;
     private HashTable<string, Media> existing_media;
+    private GameParser? main_parser;
 
     construct {
         files = {};
@@ -45,7 +46,6 @@ private class Highscore.GameLoader : Object {
 
         Game game = null;
         var media_set_parsers = new HashTable<string, GameParser> (str_hash, str_equal);
-        GameParser main_parser = null;
 
         var pool = new ThreadPool<File>.with_owned_data (
             file => {
