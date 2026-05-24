@@ -36,6 +36,11 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
 
             self.close ();
         });
+
+        typeof (WelcomeStartPage).ensure ();
+        typeof (WelcomeLibraryPage).ensure ();
+        typeof (WelcomeGamepadsPage).ensure ();
+        typeof (WelcomeFinishPage).ensure ();
     }
 
     private void update_navigation () {
