@@ -3,7 +3,9 @@
     "buildsystem" : "cmake-ninja",
     "config-opts" : [
         "-DCMAKE_BUILD_TYPE=Release",
-        "-DWITH_SYSTEM_ZLIB=ON"
+        "-DWITH_SYSTEM_ZLIB=ON",
+        "-DWITH_SYSTEM_ZSTD=ON",
+        "-DBUILD_LTO=ON"
     ],
     "sources" : [
         {
