@@ -70,13 +70,32 @@ namespace Highscore.CdUtils {
         return false;
     }
 
+    private bool get_is_chd (Mirage.Disc disc) throws Error {
+        var filenames = disc.get_filenames ();
+
+        if (filenames.length != 1)
+            return false;
+
+        var file = File.new_for_path (filenames[0]);
+        var info = file.query_info (
+            FileAttribute.STANDARD_CONTENT_TYPE,
+            NONE,
+            null
+        );
+        var content_type = info.get_content_type ();
+        var mime_type = ContentType.get_mime_type (content_type);
+
+        return mime_type == "application/x-mame-chd";
+    }
+
     public string get_disc_checksum (Mirage.Disc disc) throws Error {
         var builder = new StringBuilder ();
+        bool is_chd = get_is_chd (disc);
 
         disc.enumerate_sessions (session => {
             return session.enumerate_tracks (track => {
                 try {
-                    uint32 crc = get_track_crc (track);
+                    uint32 crc = get_track_crc (track, is_chd);
 
                     if (crc == 0)
                         return true;
@@ -149,7 +168,7 @@ namespace Highscore.CdUtils {
         return last_pos;
     }
 
-    private uint32 get_track_crc (Mirage.Track track) throws Error {
+    private uint32 get_track_crc (Mirage.Track track, bool is_chd) throws Error {
         int start = track.get_track_start ();
         int length = track.layout_get_length ();
 
@@ -178,15 +197,21 @@ namespace Highscore.CdUtils {
                 fragment = new_fragment;
                 fragment_start = fragment.get_address ();
 
-                int new_size = fragment.main_data_get_size ();
-                if (main_buffer == null || new_size != main_buffer.length)
-                    main_buffer = new uint8[new_size];
+                if (!is_chd) {
+                    int new_size = fragment.main_data_get_size ();
+                    if (main_buffer == null || new_size != main_buffer.length)
+                        main_buffer = new uint8[new_size];
 
-                var filename = fragment.main_data_get_filename ();
-                stream = fragment.create_input_stream (filename);
+                    var filename = fragment.main_data_get_filename ();
+                    stream = fragment.create_input_stream (filename);
+                }
             }
 
-            last_pos = read_main_data_fast (fragment, stream, i - fragment_start, main_buffer, last_pos);
+            // FIXME: libmirage needs to have a fast way of reading sectors
+            if (is_chd)
+                fragment.read_main_data (i - fragment_start, out main_buffer);
+            else
+                last_pos = read_main_data_fast (fragment, stream, i - fragment_start, main_buffer, last_pos);
 
             mirage_sector_feed_data (
                 sector,
