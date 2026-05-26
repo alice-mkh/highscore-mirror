@@ -628,37 +628,26 @@ highscore_vala_args = [
   '--disable-since-check',
 ]
 
-if get_option('tests')
-  highscore_lib = static_library(
-    'highscore',
-    highscore_sources + highscore_resources,
-    dependencies: highscore_deps,
-    include_directories: confinc,
-    c_args: highscore_c_args,
-    vala_args: highscore_vala_args,
-    install: false,
-  )
+highscore_lib = static_library(
+  'highscore',
+  highscore_sources + highscore_resources,
+  dependencies: highscore_deps,
+  include_directories: confinc,
+  c_args: highscore_c_args,
+  vala_args: highscore_vala_args,
+  install: false,
+)
 
-  highscore_dep = declare_dependency(
-    dependencies: highscore_deps,
-    include_directories: [confinc, '.'],
-    link_with: highscore_lib,
-  )
+highscore_dep = declare_dependency(
+  dependencies: highscore_deps,
+  include_directories: [confinc, '.'],
+  link_with: highscore_lib,
+)
 
-  executable('highscore',
-    highscore_resources + [ 'main.vala' ],
-    dependencies: highscore_dep,
-    c_args: highscore_c_args,
-    vala_args: highscore_vala_args,
-    install: true,
-  )
-else
-  executable('highscore',
-    highscore_sources + highscore_resources + [ 'main.vala' ],
-    dependencies: highscore_deps,
-    c_args: highscore_c_args,
-    vala_args: highscore_vala_args,
-    include_directories: confinc,
-    install: true,
-  )
-endif
+executable('highscore',
+  highscore_resources + [ 'main.vala' ],
+  dependencies: highscore_dep,
+  c_args: highscore_c_args,
+  vala_args: highscore_vala_args,
+  install: true,
+)
