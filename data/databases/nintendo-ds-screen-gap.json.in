@@ -1,22 +1,13 @@
 {
     /* 3-character game code prefix -> screen gap in pixels */
     "YAA": 100, /* Arkanoid DS */
-    "YAW": 0,   /* Away - Shuffle Dungeon */
     "CBB": 64,  /* Big Bang Mini */
-    "AB6": 0,   /* Bubble Bobble Revolution / Bubble Bobble DS */
-    "ACV": 0,   /* Castlevania - Dawn of Sorrow */
-    "YR9": 0,   /* Castlevania - Order of Ecclesia */
-    "ACB": 0,   /* Castlevania - Portrait of Ruin */
     "YCT": 50,  /* Contra 4 */
     "YIV": 15,  /* Dragon Quest IV */
     "YV5": 15,  /* Dragon Quest V */
     "YVI": 15,  /* Dragon Quest VI */
-    "CQ7": 0,   /* Henry Hatsworth in the Puzzling Adventure */
     "YLK": 64,  /* Legend of Kage 2, The */
     "AP2": 50,  /* Metroid Prime Pinball */
-    "ARI": 0,   /* Rainbow Islands Revolution / New Rainbow Islands */
-    "BZE": 0,   /* Sillybandz DS */
-    "YSZ": 0,   /* Simpsons Game, The */
     "BXS": 80,  /* Sonic Colors */
     "ASC": 80,  /* Sonic Rush */
     "AYW": 64,  /* Yoshi's Island DS */
