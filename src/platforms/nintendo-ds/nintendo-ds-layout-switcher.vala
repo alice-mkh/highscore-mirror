@@ -3,6 +3,7 @@
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/nintendo-ds/nintendo-ds-layout-switcher.ui")]
 public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
     public LayoutMode layout_mode { get; set; }
+    public bool screen_gap { get; set; }
     public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
@@ -20,6 +21,8 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
 
     static construct {
         install_property_action ("ds.layout-mode", "layout-mode");
+
+        install_property_action ("ds.screen-gap", "screen-gap");
 
         install_action ("ds.swap-screens", null, widget => {
             var switcher = widget as LayoutSwitcher;
@@ -54,6 +57,7 @@ public class Highscore.NintendoDs.LayoutSwitcher : Adw.Bin {
             "ds.swap-screens",
             layout_mode == SIDE_BY_SIDE || layout_mode == SEPARATE_WINDOWS
         );
+        action_set_enabled ("ds.screen-gap", layout_mode == VERTICAL || layout_mode == BOOK);
         action_set_enabled ("ds.flip", layout_mode == BOOK);
         action_set_enabled ("ds.change-screen", layout_mode == SINGLE_SCREEN);
         action_set_enabled ("ds.close-lid", !lid_closed);

@@ -81,6 +81,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public const int TOUCH_ID = 1;
 
     public LayoutMode layout_mode { get; set; }
+    public bool screen_gap { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool flipped { get; set; }
@@ -96,6 +97,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
     construct {
         notify["layout-mode"].connect (() => update_layout (true));
+        notify["screen-gap"].connect (() => update_layout (true));
         notify["bottom-screen-left"].connect (() => update_layout (true));
         notify["show-bottom-screen"].connect (() => update_layout (true));
         notify["flipped"].connect (() => update_layout (true));
@@ -127,6 +129,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
             settings, "layout-mode", this, "layout-mode", GET
         );
 
+        settings.bind ("screen-gap",         this, "screen-gap",         GET);
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", GET);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
@@ -151,7 +154,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
     private void update_layout (bool animate) {
         var metadata = game.metadata as Metadata;
-        float gap = metadata.get_screen_gap ();
+        float gap = screen_gap ? metadata.get_screen_gap () : 0;
 
         switch (layout_mode) {
             case VERTICAL:

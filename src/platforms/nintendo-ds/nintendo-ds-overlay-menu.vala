@@ -2,11 +2,13 @@
 
 public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
     public LayoutMode layout_mode { get; set; }
+    public bool screen_gap { get; set; }
     public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
     public bool lid_closed { get; set; }
 
+    private SimpleAction screen_gap_action;
     private SimpleAction flip_action;
     private SimpleAction swap_screens_action;
     private SimpleAction change_screen_action;
@@ -22,6 +24,15 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
         );
 
         add_action (new PropertyAction ("layout-mode", this, "layout-mode"));
+
+        screen_gap_action = new SimpleAction.stateful ("screen-gap", null, screen_gap);
+        screen_gap_action.change_state.connect (state => {
+            screen_gap = state.get_boolean ();
+        });
+        notify["screen-gap"].connect (() => {
+            screen_gap_action.set_state (screen_gap);
+        });
+        add_action (screen_gap_action);
 
         flip_action = new SimpleAction ("flip", null);
         flip_action.activate.connect (() => flipped = !flipped);
@@ -56,6 +67,7 @@ public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
     }
 
     private void update_actions () {
+        screen_gap_action.set_enabled (layout_mode == VERTICAL || layout_mode == BOOK);
         flip_action.set_enabled (layout_mode == BOOK);
         swap_screens_action.set_enabled (
             layout_mode == SIDE_BY_SIDE || layout_mode == SEPARATE_WINDOWS

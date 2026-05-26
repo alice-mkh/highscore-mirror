@@ -23,6 +23,9 @@
     <key name="layout-mode" enum="app.drey.Highscore.platforms.nintendo-ds.layout-mode">
       <default>'vertical'</default>
     </key>
+    <key name="screen-gap" type="b">
+      <default>true</default>
+    </key>
     <key name="bottom-screen-left" type="b">
       <default>false</default>
     </key>

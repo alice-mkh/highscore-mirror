@@ -39,6 +39,12 @@ menu menu {
 
       section {
         item {
+          label: _("Screen Gap");
+          action: "ds.screen-gap";
+          hidden-when: "action-disabled";
+        }
+
+        item {
           label: _("Flip");
           action: "ds.flip";
           hidden-when: "action-disabled";

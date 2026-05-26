@@ -45,6 +45,12 @@ menu menu {
 
   section {
     item {
+      label: _("Screen Gap");
+      action: "ds.screen-gap";
+      hidden-when: "action-disabled";
+    }
+
+    item {
       label: _("Swap Screens");
       action: "ds.swap-screens";
       hidden-when: "action-disabled";

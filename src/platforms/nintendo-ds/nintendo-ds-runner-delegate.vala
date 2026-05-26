@@ -2,6 +2,7 @@
 
 public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public LayoutMode layout_mode { get; set; }
+    public bool screen_gap { get; set; }
     public bool flipped { get; set; }
     public bool bottom_screen_left { get; set; }
     public bool show_bottom_screen { get; set; }
@@ -51,6 +52,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             settings, "layout-mode", this, "layout-mode", DEFAULT
         );
 
+        settings.bind ("screen-gap",         this, "screen-gap",         DEFAULT);
         settings.bind ("flipped",            this, "flipped",            DEFAULT);
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", DEFAULT);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", DEFAULT);
@@ -125,6 +127,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
             "layout-mode", switcher, "layout-mode", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
+            "screen-gap", switcher, "screen-gap", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
             "flipped", switcher, "flipped", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
@@ -145,6 +150,9 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         bind_property (
             "layout-mode", menu, "layout-mode", SYNC_CREATE | BIDIRECTIONAL
+        );
+        bind_property (
+            "screen-gap", menu, "screen-gap", SYNC_CREATE | BIDIRECTIONAL
         );
         bind_property (
             "flipped", menu, "flipped", SYNC_CREATE | BIDIRECTIONAL
