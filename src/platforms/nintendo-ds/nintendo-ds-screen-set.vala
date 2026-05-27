@@ -154,18 +154,18 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
 
     private void update_layout (bool animate) {
         var metadata = game.metadata as Metadata;
-        float gap = screen_gap ? metadata.get_screen_gap () : 0;
+        float gap = metadata.get_screen_gap ();
 
         switch (layout_mode) {
             case VERTICAL:
-                layout = new VerticalLayout (gap);
+                layout = new VerticalLayout (screen_gap ? gap : 0);
                 secondary_layout = null;
                 break;
             case BOOK:
                 if (flipped)
-                    layout = new VerticalLayout (gap, 90_DEG);
+                    layout = new VerticalLayout (screen_gap ? gap : 0, 90_DEG);
                 else
-                    layout = new VerticalLayout (gap, 270_DEG);
+                    layout = new VerticalLayout (screen_gap ? gap : 0, 270_DEG);
                 secondary_layout = null;
                 break;
             case SIDE_BY_SIDE:
