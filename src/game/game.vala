@@ -154,7 +154,7 @@ public class Highscore.Game : Object {
     }
 
     public static int compare (Game a, Game b) {
-        var ret = a.title.collate (b.title);
+        var ret = Filename.compare_titles (a.title, b.title);
         if (ret != 0)
             return ret;
 

@@ -91,7 +91,7 @@ public class Highscore.SearchProvider : Gtk.Application {
             var a_data = game_data[a];
             var b_data = game_data[b];
 
-            int ret = a_data.title.collate (b_data.title);
+            int ret = compare_titles (a_data.title, b_data.title);
             if (ret != 0)
                 return ret;
 
@@ -232,5 +232,30 @@ public class Highscore.SearchProvider : Gtk.Application {
         }
 
         return true;
+    }
+
+    // Keep in sync with filename.vala
+    private static int compare_titles (string a, string b) {
+        unowned string aa, bb;
+
+        if (a.has_prefix ("The "))
+            aa = a.offset (4);
+        else if (a.has_prefix ("An "))
+            aa = a.offset (3);
+        else if (a.has_prefix ("A "))
+            aa = a.offset (2);
+        else
+            aa = a;
+
+        if (b.has_prefix ("The "))
+            bb = b.offset (4);
+        else if (b.has_prefix ("An "))
+            bb = b.offset (3);
+        else if (b.has_prefix ("A "))
+            bb = b.offset (2);
+        else
+            bb = b;
+
+        return aa.collate (bb);
     }
 }
