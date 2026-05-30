@@ -48,7 +48,10 @@ public class Highscore.Game : Object {
     }
 
     public void populate_data_from_previous (Game game) {
-        title = game.title;
+        // Transfer over custom titles only
+        if (game.title != game.default_title)
+            title = game.title;
+
         last_played = game.last_played;
         starred = game.starred;
         played_time = game.played_time;
