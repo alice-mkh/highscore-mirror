@@ -54,7 +54,7 @@ namespace Highscore.FileUtils {
         }
 
         basename = name.substring (0, pos);
-        extension = name.substring (pos + 1, -1);
+        extension = name.substring (pos + 1);
     }
 
     public File replace_extension (File file, string new_extension) {

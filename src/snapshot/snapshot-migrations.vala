@@ -77,7 +77,7 @@ namespace Highscore.SnapshotMigrations {
             else
                 assert_not_reached ();
 
-            var uid_base = game.uid.substring (game.platform.id.length, -1);
+            var uid_base = game.uid.offset (game.platform.id.length);
             var old_uid = @"$(old_platform.id)$uid_base";
 
             var old_dir = save_dir.get_child (old_uid);
@@ -165,7 +165,7 @@ namespace Highscore.SnapshotMigrations {
 
         // We don't need to change the actual metadata, so just rename the directories
         foreach (var game in games) {
-            var uid_base = game.uid.substring (game.platform.id.length, -1);
+            var uid_base = game.uid.offset (game.platform.id.length);
             var old_uid = @"$(old_platform.id)$uid_base";
 
             var old_dir = save_dir.get_child (old_uid);

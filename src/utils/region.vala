@@ -87,7 +87,7 @@ namespace Highscore.RegionUtils {
             var auto_region_str = _("region:north-america");
 
             if (auto_region_str.has_prefix ("region:")) {
-                var region = Region.from_string (auto_region_str.substring (7));
+                var region = Region.from_string (auto_region_str.offset (7));
 
                 if (region != null)
                     return region;
