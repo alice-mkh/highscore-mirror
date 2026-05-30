@@ -256,7 +256,7 @@ public class Highscore.SearchProvider : Gtk.Application {
         "Die And ",
     };
 
-    private static string make_search_key (string title) {
+    private static string trim_article (string title) {
         foreach (var article in ARTICLES) {
             string article_with_space;
 
@@ -264,7 +264,7 @@ public class Highscore.SearchProvider : Gtk.Application {
             if (article == "Die") {
                 foreach (var exception in TITLES_WITH_DIE) {
                     if (title.has_prefix (exception))
-                        return title.collate_key ();
+                        return title;
                 }
             }
 
@@ -274,15 +274,15 @@ public class Highscore.SearchProvider : Gtk.Application {
                 article_with_space = article + " ";
 
             if (title.has_prefix (article_with_space))
-                return title.offset (article_with_space.length).collate_key ();
+                return title.offset (article_with_space.length);
         }
 
-        return title.collate_key ();
+        return title;
     }
 
     private static int compare_titles (string a, string b) {
-        var aa = make_search_key (a);
-        var bb = make_search_key (b);
+        var aa = trim_article (a).collate_key ();
+        var bb = trim_article (b).collate_key ();
 
         return strcmp (aa, bb);
     }

@@ -121,7 +121,7 @@ namespace Highscore.Filename {
     }
 
     // Keep in sync with search provider
-    public string make_search_key (string title) {
+    public string trim_article (string title) {
         foreach (var article in ARTICLES) {
             string article_with_space;
 
@@ -129,7 +129,7 @@ namespace Highscore.Filename {
             if (article == "Die") {
                 foreach (var exception in TITLES_WITH_DIE) {
                     if (title.has_prefix (exception))
-                        return title.collate_key ();
+                        return title;
                 }
             }
 
@@ -139,9 +139,13 @@ namespace Highscore.Filename {
                 article_with_space = article + " ";
 
             if (title.has_prefix (article_with_space))
-                return title.offset (article_with_space.length).collate_key ();
+                return title.offset (article_with_space.length);
         }
 
-        return title.collate_key ();
+        return title;
+    }
+
+    public string make_search_key (string title) {
+       return trim_article (title).collate_key ();
     }
 }
