@@ -93,7 +93,6 @@ subdir('help')
 subdir('shared')
 subdir('runner')
 subdir('src')
-subdir('search-provider')
 subdir('po')
 subdir('tests')
 
