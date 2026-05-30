@@ -246,14 +246,8 @@ public class Highscore.SearchProvider : Gtk.Application {
         "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
     };
 
-    private static int compare_titles (string a, string b) {
-        unowned string aa = a, bb = b;
-        bool found_a = false, found_b = false;
-
+    private static string make_search_key (string title) {
         foreach (var article in ARTICLES) {
-            if (found_a && found_b)
-                break;
-
             string article_with_space;
 
             if (article.has_suffix ("'"))
@@ -261,17 +255,17 @@ public class Highscore.SearchProvider : Gtk.Application {
             else
                 article_with_space = article + " ";
 
-            if (!found_a && a.has_prefix (article_with_space)) {
-                aa = a.offset (article_with_space.length);
-                found_a = true;
-            }
-
-            if (!found_b && b.has_prefix (article_with_space)) {
-                bb = b.offset (article_with_space.length);
-                found_b = true;
-            }
+            if (title.has_prefix (article_with_space))
+                return title.offset (article_with_space.length).collate_key ();
         }
 
-        return aa.collate (bb);
+        return title.collate_key ();
+    }
+
+    private static int compare_titles (string a, string b) {
+        var aa = make_search_key (a);
+        var bb = make_search_key (b);
+
+        return strcmp (aa, bb);
     }
 }

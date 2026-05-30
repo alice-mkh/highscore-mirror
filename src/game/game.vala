@@ -21,6 +21,7 @@ public class Highscore.Game : Object {
     public signal void presentation_platform_changed ();
 
     private DateTime? started_playing_at;
+    private string? search_key;
 
     public Game (
         Media[] media,
@@ -45,6 +46,8 @@ public class Highscore.Game : Object {
         );
 
         this.media = media;
+
+        notify["title"].connect (reset_search_key_cb);
     }
 
     public void populate_data_from_previous (Game game) {
@@ -138,6 +141,15 @@ public class Highscore.Game : Object {
         }
     }
 
+    private void reset_search_key_cb () {
+        search_key = null;
+    }
+
+    private void ensure_search_key () {
+        if (search_key == null)
+            search_key = Filename.make_search_key (title);
+    }
+
     public static uint hash (Game key) {
         return str_hash (key.uid);
     }
@@ -157,7 +169,10 @@ public class Highscore.Game : Object {
     }
 
     public static int compare (Game a, Game b) {
-        var ret = Filename.compare_titles (a.title, b.title);
+        a.ensure_search_key ();
+        b.ensure_search_key ();
+
+        var ret = strcmp (a.search_key, b.search_key);
         if (ret != 0)
             return ret;
 
