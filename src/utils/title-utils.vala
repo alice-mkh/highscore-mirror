@@ -1,20 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.TitleUtils {
-    private const string[] TITLES_WITH_NUMBERS = {
-        "1869 - Erlebte",
-        "1941 - Counter",
-        "1943 - The Battle",
-        "1943 - Battle",
-        "1943 - One Year After",
-        "1985 - The Day After",
-        "1994 - Ten Years After",
-        "1999 - Hore",
-        "2010 - Street",
-        "2010 - The Graphic",
-        "2010 - Graphic",
-    };
-
     private const string[] TITLES_WITH_DIE = {
         "Die Hard",
         "Die After ",
@@ -34,6 +20,21 @@ namespace Highscore.TitleUtils {
 
         // French, Italian, Spanish
         "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
+    };
+
+#if UI_PROCESS
+    private const string[] TITLES_WITH_NUMBERS = {
+        "1869 - Erlebte",
+        "1941 - Counter",
+        "1943 - The Battle",
+        "1943 - Battle",
+        "1943 - One Year After",
+        "1985 - The Day After",
+        "1994 - Ten Years After",
+        "1999 - Hore",
+        "2010 - Street",
+        "2010 - The Graphic",
+        "2010 - Graphic",
     };
 
     private Regex number_regex = null;
@@ -119,6 +120,7 @@ namespace Highscore.TitleUtils {
 
         return filtered_name;
     }
+#endif
 
     public string trim_article (string title) {
         foreach (var article in ARTICLES) {

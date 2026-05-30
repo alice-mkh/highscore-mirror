@@ -655,12 +655,12 @@ executable('highscore',
 search_provider_c_args = [
   '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
   '-DG_LOG_DOMAIN="HighscoreSearchProvider"',
+  '-DSEARCH_PROVIDER',
 ]
 
 search_provider_sources = [
   'search-provider/platform-list.vala',
   'search-provider/search-provider.vala',
-  'utils/file-utils.vala',
   'utils/title-utils.vala',
 ]
 
