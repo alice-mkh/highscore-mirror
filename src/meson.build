@@ -417,7 +417,6 @@ highscore_sources = [
   'utils/crc-utils.c',
   'utils/crc-utils.vala',
   'utils/debug-info.vala',
-  'utils/filename.vala',
   'utils/file-utils.vala',
   'utils/fingerprint.vala',
   'utils/flatpak-utils.vala',
@@ -431,6 +430,7 @@ highscore_sources = [
   'utils/resource-utils.vala',
   'utils/rotary-direction.vala',
   'utils/time-utils.vala',
+  'utils/title-utils.vala',
   'utils/widget-utils.vala',
 
   'video-filter/deinterlacing-mode.vala',

@@ -2,8 +2,8 @@ if get_option('tests')
 
 tests = [
   'utils/test-analog-utils',
-  'utils/test-filename',
   'utils/test-time-utils',
+  'utils/test-title-utils',
 ]
 
 test_env = {

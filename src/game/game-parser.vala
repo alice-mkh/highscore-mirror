@@ -76,7 +76,7 @@ public class Highscore.GameParser : Object {
         );
         var name = file_info.get_display_name ();
 
-        return Filename.get_title (name);
+        return TitleUtils.get_title (name);
     }
 
     public virtual GameMetadata? get_metadata () throws Error {

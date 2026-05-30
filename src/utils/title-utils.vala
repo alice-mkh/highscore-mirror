@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-namespace Highscore.Filename {
+namespace Highscore.TitleUtils {
     private const string[] TITLES_WITH_NUMBERS = {
         "1869 - Erlebte",
         "1941 - Counter",

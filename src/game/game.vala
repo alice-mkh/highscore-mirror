@@ -147,7 +147,7 @@ public class Highscore.Game : Object {
 
     private void ensure_search_key () {
         if (search_key == null)
-            search_key = Filename.make_search_key (title);
+            search_key = TitleUtils.make_search_key (title);
     }
 
     public static uint hash (Game key) {
