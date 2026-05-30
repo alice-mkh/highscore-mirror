@@ -57,16 +57,20 @@ namespace Highscore.Filename {
         filtered_name = filtered_name.split ("[")[0];
         filtered_name = filtered_name.strip ();
 
-        MatchInfo article_info;
+        try {
+            MatchInfo article_info;
 
-        if (article_regex.match_full (filtered_name, -1, 0, DEFAULT, out article_info)) {
-            var article = article_info.fetch (1);
-            int start, end;
+            if (article_regex.match_full (filtered_name, -1, 0, DEFAULT, out article_info)) {
+                var article = article_info.fetch (1);
+                int start, end;
 
-            assert (article_info.fetch_pos (0, out start, out end));
+                assert (article_info.fetch_pos (0, out start, out end));
 
-            filtered_name = filtered_name.splice (start, end);
-            filtered_name = @"$article $filtered_name";
+                filtered_name = filtered_name.splice (start, end);
+                filtered_name = @"$article $filtered_name";
+            }
+        } catch (RegexError e) {
+            critical ("Failed to replace articles in '%s': %s", filtered_name, e.message);
         }
 
         return filtered_name;
