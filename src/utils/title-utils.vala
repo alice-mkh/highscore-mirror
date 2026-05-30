@@ -120,7 +120,6 @@ namespace Highscore.TitleUtils {
         return filtered_name;
     }
 
-    // Keep in sync with search provider
     public string trim_article (string title) {
         foreach (var article in ARTICLES) {
             string article_with_space;

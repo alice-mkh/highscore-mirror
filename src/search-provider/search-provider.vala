@@ -234,55 +234,9 @@ public class Highscore.SearchProvider : Gtk.Application {
         return true;
     }
 
-    // Keep in sync with filename.vala
-    private const string[] ARTICLES = {
-        // English
-        "The", "An", "A",
-
-        //  German
-        "Der", "Die", "Das",
-
-        // French, Italian, Spanish
-        "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
-    };
-
-    private const string[] TITLES_WITH_DIE = {
-        "Die Hard",
-        "Die After ",
-        "Die For ",
-        "Die In ",
-        "Die Young",
-        "Die By ",
-        "Die And ",
-    };
-
-    private static string trim_article (string title) {
-        foreach (var article in ARTICLES) {
-            string article_with_space;
-
-            // This can be both a german article and an english word
-            if (article == "Die") {
-                foreach (var exception in TITLES_WITH_DIE) {
-                    if (title.has_prefix (exception))
-                        return title;
-                }
-            }
-
-            if (article.has_suffix ("'"))
-                article_with_space = article;
-            else
-                article_with_space = article + " ";
-
-            if (title.has_prefix (article_with_space))
-                return title.offset (article_with_space.length);
-        }
-
-        return title;
-    }
-
     private static int compare_titles (string a, string b) {
-        var aa = trim_article (a).collate_key ();
-        var bb = trim_article (b).collate_key ();
+        var aa = TitleUtils.trim_article (a).collate_key ();
+        var bb = TitleUtils.trim_article (b).collate_key ();
 
         return strcmp (aa, bb);
     }

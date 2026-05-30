@@ -660,6 +660,8 @@ search_provider_c_args = [
 search_provider_sources = [
   'search-provider/platform-list.vala',
   'search-provider/search-provider.vala',
+  'utils/file-utils.vala',
+  'utils/title-utils.vala',
 ]
 
 search_provider_deps = [
