@@ -235,26 +235,42 @@ public class Highscore.SearchProvider : Gtk.Application {
     }
 
     // Keep in sync with filename.vala
+    private const string[] ARTICLES = {
+        // English
+        "The", "An", "A",
+
+        //  German
+        "Der", "Die", "Das",
+
+        // French, Italian, Spanish
+        "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
+    };
+
     private static int compare_titles (string a, string b) {
-        unowned string aa, bb;
+        unowned string aa = a, bb = b;
+        bool found_a = false, found_b = false;
 
-        if (a.has_prefix ("The "))
-            aa = a.offset (4);
-        else if (a.has_prefix ("An "))
-            aa = a.offset (3);
-        else if (a.has_prefix ("A "))
-            aa = a.offset (2);
-        else
-            aa = a;
+        foreach (var article in ARTICLES) {
+            if (found_a && found_b)
+                break;
 
-        if (b.has_prefix ("The "))
-            bb = b.offset (4);
-        else if (b.has_prefix ("An "))
-            bb = b.offset (3);
-        else if (b.has_prefix ("A "))
-            bb = b.offset (2);
-        else
-            bb = b;
+            string article_with_space;
+
+            if (article.has_suffix ("'"))
+                article_with_space = article;
+            else
+                article_with_space = article + " ";
+
+            if (!found_a && a.has_prefix (article_with_space)) {
+                aa = a.offset (article_with_space.length);
+                found_a = true;
+            }
+
+            if (!found_b && b.has_prefix (article_with_space)) {
+                bb = b.offset (article_with_space.length);
+                found_b = true;
+            }
+        }
 
         return aa.collate (bb);
     }

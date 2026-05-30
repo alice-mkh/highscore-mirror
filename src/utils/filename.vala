@@ -15,27 +15,57 @@ namespace Highscore.Filename {
         "2010 - Graphic",
     };
 
+    private const string[] ARTICLES = {
+        // English
+        "The", "An", "A",
+
+        //  German
+        "Der", "Die", "Das",
+
+        // French, Italian, Spanish
+        "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
+    };
+
     private Regex number_regex = null;
     private Regex article_regex = null;
+
+    private inline void init_regexes () {
+        try {
+            // "1234 - " at the beginning of the string
+            number_regex = new Regex ("^\\d{4} - ");
+        } catch (RegexError e) {
+            error ("Invalid regex: %s", e.message);
+        }
+
+        try {
+            // ", The|An|A|etc" with a word break afterwards
+            string[] article_strings = {};
+
+            foreach (var article in ARTICLES) {
+                // Apostrophe isn't counted as part of a word, so instead
+                // of e.g. "The\b", we instead do "L\b'"
+                if (article.has_suffix ("'")) {
+                    var without_apostrophe = article.substring (0, article.length - 1);
+                    article_strings += @"$without_apostrophe\\b\\'";
+                    continue;
+                }
+
+                article_strings += @"$article\\b";
+            }
+
+            var articles = string.joinv ("|", article_strings);
+
+            article_regex = new Regex (@", ($articles)");
+        } catch (RegexError e) {
+            error ("Invalid regex: %s", e.message);
+        }
+    }
 
     public string get_title (string name) {
         string filtered_name;
 
-        if (number_regex == null) {
-            try {
-                // "1234 - " at the beginning of the string
-                number_regex = new Regex ("^\\d{4} - ");
-            } catch (RegexError e) {
-                error ("Invalid regex: %s", e.message);
-            }
-
-            try {
-                // ", The|An|A" with a word break afterwards
-                article_regex = new Regex (", (The|An|A)\\b");
-            } catch (RegexError e) {
-                error ("Invalid regex: %s", e.message);
-            }
-        }
+        if (number_regex == null || article_regex == null)
+            init_regexes ();
 
         FileUtils.split_filename (name, out filtered_name, null);
 
@@ -67,7 +97,11 @@ namespace Highscore.Filename {
                 assert (article_info.fetch_pos (0, out start, out end));
 
                 filtered_name = filtered_name.splice (start, end);
-                filtered_name = @"$article $filtered_name";
+
+                if (article.has_suffix ("'"))
+                    filtered_name = @"$article$filtered_name";
+                else
+                    filtered_name = @"$article $filtered_name";
             }
         } catch (RegexError e) {
             critical ("Failed to replace articles in '%s': %s", filtered_name, e.message);
@@ -78,25 +112,30 @@ namespace Highscore.Filename {
 
     // Keep in sync with search provider
     public int compare_titles (string a, string b) {
-        unowned string aa, bb;
+        unowned string aa = a, bb = b;
+        bool found_a = false, found_b = false;
 
-        if (a.has_prefix ("The "))
-            aa = a.offset (4);
-        else if (a.has_prefix ("An "))
-            aa = a.offset (3);
-        else if (a.has_prefix ("A "))
-            aa = a.offset (2);
-        else
-            aa = a;
+        foreach (var article in ARTICLES) {
+            if (found_a && found_b)
+                break;
 
-        if (b.has_prefix ("The "))
-            bb = b.offset (4);
-        else if (b.has_prefix ("An "))
-            bb = b.offset (3);
-        else if (b.has_prefix ("A "))
-            bb = b.offset (2);
-        else
-            bb = b;
+            string article_with_space;
+
+            if (article.has_suffix ("'"))
+                article_with_space = article;
+            else
+                article_with_space = article + " ";
+
+            if (!found_a && a.has_prefix (article_with_space)) {
+                aa = a.offset (article_with_space.length);
+                found_a = true;
+            }
+
+            if (!found_b && b.has_prefix (article_with_space)) {
+                bb = b.offset (article_with_space.length);
+                found_b = true;
+            }
+        }
 
         return aa.collate (bb);
     }
