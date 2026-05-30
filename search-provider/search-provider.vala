@@ -246,9 +246,27 @@ public class Highscore.SearchProvider : Gtk.Application {
         "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
     };
 
+    private const string[] TITLES_WITH_DIE = {
+        "Die Hard",
+        "Die After ",
+        "Die For ",
+        "Die In ",
+        "Die Young",
+        "Die By ",
+        "Die And ",
+    };
+
     private static string make_search_key (string title) {
         foreach (var article in ARTICLES) {
             string article_with_space;
+
+            // This can be both a german article and an english word
+            if (article == "Die") {
+                foreach (var exception in TITLES_WITH_DIE) {
+                    if (title.has_prefix (exception))
+                        return title.collate_key ();
+                }
+            }
 
             if (article.has_suffix ("'"))
                 article_with_space = article;

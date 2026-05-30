@@ -15,6 +15,16 @@ namespace Highscore.Filename {
         "2010 - Graphic",
     };
 
+    private const string[] TITLES_WITH_DIE = {
+        "Die Hard",
+        "Die After ",
+        "Die For ",
+        "Die In ",
+        "Die Young",
+        "Die By ",
+        "Die And ",
+    };
+
     private const string[] ARTICLES = {
         // English
         "The", "An", "A",
@@ -114,6 +124,14 @@ namespace Highscore.Filename {
     public string make_search_key (string title) {
         foreach (var article in ARTICLES) {
             string article_with_space;
+
+            // This can be both a german article and an english word
+            if (article == "Die") {
+                foreach (var exception in TITLES_WITH_DIE) {
+                    if (title.has_prefix (exception))
+                        return title.collate_key ();
+                }
+            }
 
             if (article.has_suffix ("'"))
                 article_with_space = article;
