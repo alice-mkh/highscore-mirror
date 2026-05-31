@@ -21,6 +21,7 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
         return { "bin+cue", "chd" };
     }
 
+#if UI_PROCESS
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
     }
@@ -28,4 +29,5 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
     }
+#endif
 }

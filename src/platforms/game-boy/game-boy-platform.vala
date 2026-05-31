@@ -6,6 +6,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         id = "game-boy";
         filter_platform = VideoFilterPlatform.GAME_BOY;
 
+#if UI_PROCESS
         add_color_correction_preference (new ColorCorrectionPreference (
             GAME_BOY,
             "color-correction-mode",
@@ -24,6 +25,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             value => ((GameBoyAdvance.ColorCorrectionMode) value).get_display_name (),
             GameBoyAdvance.ColorCorrectionMode.bind_settings
         ));
+#endif
     }
 
     public override string get_name (Region region) {
@@ -38,6 +40,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         return { "gb", "sgb" };
     }
 
+#if UI_PROCESS
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {
         return new ControllerSet (game, region);
     }
@@ -100,4 +103,5 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     public override SnapshotPlatformMetadata? create_snapshot_metadata () {
         return new SnapshotMetadata ();
     }
+#endif
 }

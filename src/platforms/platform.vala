@@ -9,11 +9,15 @@ public abstract class Highscore.Platform : Object {
 
     public Platform guest { get; private set; }
 
+#if UI_PROCESS
     private ColorCorrectionPreference[] color_correction_preferences;
+#endif
     private Platform[] adapter_platforms;
 
     construct {
+#if UI_PROCESS
         color_correction_preferences = {};
+#endif
         adapter_platforms = {};
     }
 
@@ -27,6 +31,7 @@ public abstract class Highscore.Platform : Object {
 
     public abstract string[] get_extensions ();
 
+#if UI_PROCESS
     public abstract PlatformControllerSet create_controller_set (Game? game, Region region);
 
     public virtual FirmwareList? create_firmware_list () {
@@ -117,6 +122,7 @@ public abstract class Highscore.Platform : Object {
 
         return result;
     }
+#endif
 
     public void add_adapter_platform (Platform platform) {
         adapter_platforms += platform;

@@ -20,6 +20,7 @@ public class Highscore.Atari2600.Platform : Highscore.Platform {
         return { "a26" };
     }
 
+#if UI_PROCESS
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {
         return new ControllerSet (game, region);
     }
@@ -31,4 +32,5 @@ public class Highscore.Atari2600.Platform : Highscore.Platform {
     public override SnapshotPlatformMetadata? create_snapshot_metadata () {
         return new SnapshotMetadata ();
     }
+#endif
 }

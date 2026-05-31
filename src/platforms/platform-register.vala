@@ -36,6 +36,7 @@ private class Highscore.PlatformRegister : Object {
         platforms_by_id[platform.id] = platform;
     }
 
+#if UI_PROCESS
     public List<Platform> get_all_platforms (Region? region, ListPlatformsFlags flags = DEFAULT) {
         var values = platforms.get_values ();
 
@@ -54,6 +55,7 @@ private class Highscore.PlatformRegister : Object {
 
         return result;
     }
+#endif
 
     public Platform? get_platform (Hs.Platform platform) {
         return platforms[platform];
@@ -63,6 +65,7 @@ private class Highscore.PlatformRegister : Object {
         return platforms_by_id[id];
     }
 
+#if UI_PROCESS
     public List<Platform> list_platforms_for_mime_type (string mime) {
         var values = platforms.get_values ();
         var result = new List<Platform> ();
@@ -114,6 +117,7 @@ private class Highscore.PlatformRegister : Object {
 
         return result;
     }
+#endif
 
     private void init_platforms () {
         add_platform (new Atari2600.Platform ());

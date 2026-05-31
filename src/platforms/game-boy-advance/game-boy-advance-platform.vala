@@ -7,6 +7,7 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.GAME_BOY_ADVANCE;
 
+#if UI_PROCESS
         add_color_correction_preference (new ColorCorrectionPreference (
             GAME_BOY_ADVANCE,
             "color-correction-mode",
@@ -15,6 +16,7 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+#endif
     }
 
     public override string get_name (Region region) {
@@ -29,6 +31,7 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         return { "gba", "agb" };
     }
 
+#if UI_PROCESS
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {
         return new ControllerSet (game, region);
     }
@@ -45,4 +48,5 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
     }
+#endif
 }

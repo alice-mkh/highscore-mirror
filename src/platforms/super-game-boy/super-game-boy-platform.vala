@@ -18,6 +18,7 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         return {};
     }
 
+#if UI_PROCESS
     public override Highscore.Platform get_effective_platform (Game game) {
         return GameBoy.Model.get_effective_platform (game);
     }
@@ -49,4 +50,5 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
     public override SnapshotPlatformMetadata? create_snapshot_metadata () {
         return new GameBoy.SnapshotMetadata ();
     }
+#endif
 }

@@ -7,6 +7,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NINTENDO_DS;
 
+#if UI_PROCESS
         add_color_correction_preference (new ColorCorrectionPreference (
             NINTENDO_DS,
             "color-correction-mode",
@@ -15,6 +16,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
         ));
+#endif
     }
 
     public override string get_name (Region region) {
@@ -29,6 +31,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         return { "nds" };
     }
 
+#if UI_PROCESS
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {
         return new ControllerSet (game, region);
     }
@@ -57,4 +60,5 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
     public override SnapshotPlatformMetadata? create_snapshot_metadata () {
         return new SnapshotMetadata ();
     }
+#endif
 }

@@ -171,7 +171,6 @@ src/properties/properties-main-page.blp
 src/properties/properties-main-page.vala
 src/properties/properties-preferences-page.blp
 src/properties/properties-preferences-page.vala
-src/search-provider/platform-list.vala
 src/snapshot/snapshot-list.blp
 src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.blp

@@ -28,6 +28,7 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
         return { "bin+cue", "chd" };
     }
 
+#if UI_PROCESS
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
     }
@@ -35,4 +36,5 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
     public override GameParser create_parser (File file) {
         return new Parser (this, file);
     }
+#endif
 }

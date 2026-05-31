@@ -20,6 +20,7 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         return { "gg" };
     }
 
+#if UI_PROCESS
     public override PlatformControllerSet create_controller_set (Game? game, Region region) {
         return new ControllerSet (game, region);
     }
@@ -40,4 +41,5 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
     }
+#endif
 }

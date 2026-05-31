@@ -659,17 +659,50 @@ search_provider_c_args = [
 ]
 
 search_provider_sources = [
-  'search-provider/platform-list.vala',
+  'platforms/atari-2600/atari-2600-platform.vala',
+  'platforms/atari-7800/atari-7800-platform.vala',
+  'platforms/atari-lynx/atari-lynx-platform.vala',
+  'platforms/fds/fds-platform.vala',
+  'platforms/game-boy/game-boy-platform.vala',
+  'platforms/game-boy-advance/game-boy-advance-platform.vala',
+  'platforms/game-boy-color/game-boy-color-platform.vala',
+  'platforms/game-gear/game-gear-platform.vala',
+  'platforms/master-system/master-system-platform.vala',
+  'platforms/mega-cd/mega-cd-platform.vala',
+  'platforms/mega-cd-32x/mega-cd-32x-platform.vala',
+  'platforms/mega-drive/mega-drive-platform.vala',
+  'platforms/mega-drive-32x/mega-drive-32x-platform.vala',
+  'platforms/neo-geo-pocket/neo-geo-pocket-platform.vala',
+  'platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala',
+  'platforms/nes/nes-platform.vala',
+  'platforms/nintendo-64/nintendo-64-platform.vala',
+  'platforms/nintendo-ds/nintendo-ds-platform.vala',
+  'platforms/pc-engine/pc-engine-platform.vala',
+  'platforms/pc-engine-cd/pc-engine-cd-platform.vala',
+  'platforms/playstation/playstation-platform.vala',
+  'platforms/sega-saturn/sega-saturn-platform.vala',
+  'platforms/sg-1000/sg-1000-platform.vala',
+  'platforms/super-game-boy/super-game-boy-platform.vala',
+  'platforms/super-nes/super-nes-platform.vala',
+  'platforms/virtual-boy/virtual-boy-platform.vala',
+  'platforms/wonderswan/wonderswan-platform.vala',
+  'platforms/wonderswan-color/wonderswan-color-platform.vala',
+  'platforms/platform.vala',
+  'platforms/platform-register.vala',
   'search-provider/search-provider.vala',
+  'video-filter/video-filter-platform.vala',
+  'utils/region.vala',
   'utils/title-utils.vala',
 ]
 
 search_provider_deps = [
   config_dep,
 
+  gee,
   gio,
   gtk,
   sqlite,
+  libhighscore,
 ]
 
 executable ('highscore-search-provider',

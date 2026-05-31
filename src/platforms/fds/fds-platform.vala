@@ -22,6 +22,7 @@ public class Highscore.Fds.Platform : Nes.Platform {
         return { "fds" };
     }
 
+#if UI_PROCESS
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
     }
@@ -33,4 +34,5 @@ public class Highscore.Fds.Platform : Nes.Platform {
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
     }
+#endif
 }

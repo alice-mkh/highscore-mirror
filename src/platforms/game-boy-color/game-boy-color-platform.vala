@@ -19,6 +19,7 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         return { "gbc", "cgb" };
     }
 
+#if UI_PROCESS
     public override Highscore.ScreenSet? create_screen_set (
         Highscore.ScreenSet.Mode mode,
         Game game,
@@ -27,4 +28,5 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
     }
+#endif
 }
