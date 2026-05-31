@@ -689,10 +689,11 @@ search_provider_sources = [
   'platforms/wonderswan-color/wonderswan-color-platform.vala',
   'platforms/platform.vala',
   'platforms/platform-register.vala',
-  'search-provider/search-provider.vala',
   'video-filter/video-filter-platform.vala',
   'utils/region.vala',
   'utils/title-utils.vala',
+
+  'search-provider.vala',
 ]
 
 search_provider_deps = [
