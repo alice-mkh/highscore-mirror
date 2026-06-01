@@ -223,9 +223,9 @@ bonus_discs = [
   # Included in: Dino Crisis - [ 2 Discs ] [E]
   'SLUS-90064',
 
-  # Ridge Racer Hi-Spec Demo
-  # Included in: Ridge Racer Type 4 - [ 2 Discs ] [E][F][G][I][S]
-  'SCED-01832',
+  # Ridge Racer Hi-Spec Demo / Ridge Racer Bonus Turbo Mode Disc
+  # Included in: Ridge Racer Type 4 - [ 2 Discs ]
+  'SCED-01832', 'SCPS-45355', 'SCPS-45357', 'SLPS-01801', 'SLPS-01799', 'SLUS-90049',
 
   # SquareSoft '98 Collector's CD Vol.1 - Xenogears (DEMO)
   # Included in: Parasite Eve - [3 Discs] [E]

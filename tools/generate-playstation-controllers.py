@@ -157,6 +157,11 @@ bonus_discs = [
 
   # Included in: Ridge Racer Type 4 - [ 2 Discs ] [E][F][G][I][S]
   ('SCED-01832', 'Ridge Racer Hi-Spec Demo [E][F][G][I][S]', 'games/P/R/SCES-01706.html'),
+  ('SCPS-45355', 'Ridge Racer Hi-Spec Ver. [J]', 'games/J/R/SCPS-45354.html'),
+  ('SCPS-45357', 'Ridge Racer Hi-Spec Ver. [J]', 'games/J/R/SCPS-45356.html'),
+  ('SLPS-01801', 'Ridge Racer Hi-Spec Ver. [J]', 'games/J/R/SLPS-01800.html'),
+  ('SLPS-01799', 'Ridge Racer Hi-Spec Ver. [J]', 'games/J/R/SLPS-01798.html'),
+  ('SLUS-90049', 'Ridge Racer Bonus Turbo Mode Disc [E]', 'games/U/R/SLUS-00797.html'),
 
   # Included in: Parasite Eve - [3 Discs] [E]
   # Accidentally included in: Parasite Eve 2 - [2 Discs] [E]
