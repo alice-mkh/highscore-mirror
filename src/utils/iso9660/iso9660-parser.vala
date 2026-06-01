@@ -33,30 +33,30 @@ public class Highscore.ISO9660.Parser : Object {
         start_sector = track.get_track_start ();
     }
 
-    private inline Mirage.Sector get_sector (uint32 address) throws Error {
-        return track.get_sector ((int) (start_sector + address), false);
-    }
-
-    private uint8[] read_sector (uint32 address) throws Error {
-        var sector = get_sector (address);
-
-        uint8[] buffer;
-        if (!sector.get_data (out buffer)) {
-            throw new ParserError.CANNOT_READ_SECTOR (
-                "Failed to read sector %u", address
-            );
-        }
-
-        return buffer;
+    private inline bool read_sector (uint32 address, Mirage.Sector sector) throws Error {
+        return track.read_sector ((int) (start_sector + address), false, sector);
     }
 
     private uint8[] read_sectors (uint32 address, uint length) throws Error {
         var buffer = new Array<uint8> (false, false);
 
-        for (uint i = 0; i < length; i++) {
-            var sector = read_sector (address + i);
+        var sector = Object.new (typeof (Mirage.Sector), null) as Mirage.Sector;
+        unowned uint8[] sector_data;
 
-            buffer.append_vals (sector, sector.length);
+        for (uint i = 0; i < length; i++) {
+            if (!read_sector (address + i, sector)) {
+                throw new ParserError.CANNOT_READ_SECTOR (
+                    "Failed to read sector %u", address
+                );
+            }
+
+            if (!sector.get_data (out sector_data)) {
+                throw new ParserError.CANNOT_READ_SECTOR (
+                    "Failed to extract data from the sector %u", address
+                );
+            }
+
+            buffer.append_vals (sector_data, sector_data.length);
         }
 
         return buffer.data;
@@ -65,12 +65,24 @@ public class Highscore.ISO9660.Parser : Object {
     private inline uint8[] read_blocks (uint32 address, uint length) throws Error {
         var buffer = new Array<uint8> (false, false);
 
+        var sector = Object.new (typeof (Mirage.Sector), null) as Mirage.Sector;
+        unowned uint8[] sector_data;
+
         uint i = 0;
 
         while (buffer.length < length * block_size) {
-            var sector = read_sector (address + i);
+            if (!read_sector (address + i, sector)) {
+                throw new ParserError.CANNOT_READ_SECTOR (
+                    "Failed to read sector %u", address
+                );
+            }
 
-            buffer.append_vals (sector, sector.length);
+            if (!sector.get_data (out sector_data)) {
+                throw new ParserError.CANNOT_READ_SECTOR (
+                    "Failed to extract data from the sector %u", address
+                );
+            }
+            buffer.append_vals (sector_data, sector_data.length);
 
             i++;
         }
@@ -79,7 +91,7 @@ public class Highscore.ISO9660.Parser : Object {
     }
 
     public void parse () throws Error {
-        descriptor = (VolumeDescriptor?) read_sector (SYSTEM_AREA_SIZE);
+        descriptor = (VolumeDescriptor?) read_sectors (SYSTEM_AREA_SIZE, 1);
 
         if (descriptor.standard_id != MAGIC_STRING)
             throw new ParserError.NOT_ISO9660 ("Not an ISO9660 filesystem");
