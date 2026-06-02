@@ -44,7 +44,12 @@ void main() {
   vec4 color1 = texture(u_frame1, v_texCoord);
   vec4 color2 = texture(u_frame2, v_texCoord);
 
+  color1.rgb *= color1.rgb;
+  color2.rgb *= color2.rgb;
+
   outputColor = mix(color1, color2, 0.5);
+
+  outputColor.rgb = sqrt(outputColor.rgb);
 }
 
 #endif
