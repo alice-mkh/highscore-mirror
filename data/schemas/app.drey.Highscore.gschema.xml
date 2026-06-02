@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="highscore">
   <enum id="app.drey.Highscore.deinterlacing-mode">
-    <value nick="bob" value="0"/>
-    <value nick="weave" value="1"/>
-    <value nick="blend" value="2"/>
+    <value nick="weave" value="0"/>
+    <value nick="bob" value="1"/>
+    <value nick="linear" value="2"/>
+    <value nick="mean" value="3"/>
+    <value nick="blend" value="4"/>
+    <value nick="odd-only" value="5"/>
+    <value nick="even-only" value="6"/>
   </enum>
 
   <enum id="app.drey.Highscore.tv-signal">

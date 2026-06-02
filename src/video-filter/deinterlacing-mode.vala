@@ -1,32 +1,52 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public enum Highscore.DeinterlacingMode {
-    BOB,
     WEAVE,
-    BLEND;
+    BOB,
+    LINEAR,
+    MEAN,
+    BLEND,
+    ODD_ONLY,
+    EVEN_ONLY;
 
     public static DeinterlacingMode[] all () {
-        return { BOB, WEAVE, BLEND };
+        return { BOB, WEAVE, BLEND, ODD_ONLY, EVEN_ONLY };
     }
 
     public static DeinterlacingMode? from_string (string str) {
-        if (str == "bob")
-            return BOB;
         if (str == "weave")
             return WEAVE;
+        if (str == "bob")
+            return BOB;
+        if (str == "linear")
+            return LINEAR;
+        if (str == "mean")
+            return MEAN;
         if (str == "blend")
             return BLEND;
+        if (str == "odd-only")
+            return ODD_ONLY;
+        if (str == "even-only")
+            return EVEN_ONLY;
         return null;
     }
 
     public string to_string () {
         switch (this) {
-            case BOB:
-                return "bob";
             case WEAVE:
                 return "weave";
+            case BOB:
+                return "bob";
+            case LINEAR:
+                return "linear";
+            case MEAN:
+                return "mean";
             case BLEND:
                 return "blend";
+            case ODD_ONLY:
+                return "odd-only";
+            case EVEN_ONLY:
+                return "even-only";
             default:
                 assert_not_reached ();
         }
@@ -34,12 +54,20 @@ public enum Highscore.DeinterlacingMode {
 
     public string get_display_name () {
         switch (this) {
-            case BOB:
-                return _("Bob");
             case WEAVE:
                 return _("Weave");
+            case BOB:
+                return _("Bob");
+            case LINEAR:
+                return _("Linear");
+            case MEAN:
+                return _("Mean");
             case BLEND:
                 return _("Blend");
+            case ODD_ONLY:
+                return _("Top Only");
+            case EVEN_ONLY:
+                return _("Bottom Only");
             default:
                 assert_not_reached ();
         }
@@ -48,8 +76,12 @@ public enum Highscore.DeinterlacingMode {
     public float get_height () {
         switch (this) {
             case BOB:
+            case MEAN:
+            case ODD_ONLY:
+            case EVEN_ONLY:
                 return 0.5f;
             case WEAVE:
+            case LINEAR:
                 return 1.0f;
             case BLEND:
                 return 2.0f;
