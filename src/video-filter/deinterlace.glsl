@@ -16,6 +16,17 @@ vec4 getField(int which, float scanlineOffset) {
   return texture(u_source, uv);
 }
 
+vec4 mixLinear(vec4 color1, vec4 color2, float t) {
+  color1.rgb = color1.rgb * color1.rgb;
+  color2.rgb = color2.rgb * color2.rgb;
+
+  vec4 ret = mix(color1, color2, t);
+
+  ret.rgb = sqrt(ret.rgb);
+
+  return ret;
+}
+
 vec4 hs_main() {
   if (u_interlaced) {
     if (u_deinterlacingMode == BOB)
@@ -28,7 +39,7 @@ vec4 hs_main() {
     }
 
     if (u_deinterlacingMode == BLEND)
-      return mix(getField(FIELD_ODD, 1.0), getField(FIELD_EVEN, -1.0), 0.5);
+      return mixLinear(getField(FIELD_ODD, 1.0), getField(FIELD_EVEN, -1.0), 0.5);
   }
 
   return texture(u_source, v_texCoord);
