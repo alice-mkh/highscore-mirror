@@ -34,6 +34,7 @@ uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
 // Geometry
 uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
 
+uniform bool BlendFields;
 uniform float BlendStrength;
 
 in vec2 letterboxingScale;
@@ -154,17 +155,29 @@ vec4 hs_main() {
   vec3 res;
   float l;
   if (u_interlaced) {
-    vec4 odd  = process_field(0.5, 0.0, 1.5);
-    vec4 even = process_field(0.5, 0.5, 0.5);
-    vec4 mixed;
+    if (BlendFields) {
+      vec4 odd  = process_field(0.5, 0.0, 1.5);
+      vec4 even = process_field(0.5, 0.5, 0.5);
+      vec4 mixed;
 
-    if (u_dominantField == FIELD_ODD)
-      mixed = mix(odd, even, BlendStrength * 0.5);
-    else
-      mixed = mix(even, odd, BlendStrength * 0.5);
+      if (u_dominantField == FIELD_ODD)
+        mixed = mix(odd, even, BlendStrength * 0.5);
+      else
+        mixed = mix(even, odd, BlendStrength * 0.5);
 
-    res = mixed.rgb;
-    l = mixed.w;
+      res = mixed.rgb;
+      l = mixed.w;
+    } else {
+      vec4 field;
+
+      if (u_dominantField == FIELD_ODD)
+        field = process_field(0.5, 0.0, 1.5);
+      else
+        field = process_field(0.5, 0.5, 0.5);
+
+      res = field.rgb;
+      l = field.w;
+    }
   } else {
     vec4 field = process_field(1.0, 0.0, 0.0);
 

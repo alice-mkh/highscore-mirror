@@ -14,6 +14,7 @@ Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.7
 Uniform Warp=vec2(0.0, 0.02)
 Uniform TVAspectRatio=1.333333333
+Uniform BlendFields=true
 Uniform BlendStrength=0.75
 
 [Pass 1]
