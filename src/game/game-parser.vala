@@ -2,6 +2,7 @@
 
 public errordomain Highscore.ParserError {
     INCOMPLETE_GAME,
+    IO_ERROR,
 }
 
 public class Highscore.GameParser : Object {

@@ -1,8 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Reference: https://retrocomputing.stackexchange.com/questions/27518/did-the-pc-engine-turbografx-super-cd-rom-have-a-standardized-file-system
+// https://docs.retroachievements.org/developer-docs/game-identification.html#nec
 public class Highscore.PcEngineCd.Parser : GameParser {
-    private const string CD_MAGIC_VALUE = "PC Engine CD-ROM SYSTEM";
+    private const string MAGIC_STRING = "PC Engine CD-ROM SYSTEM";
+    private const int MAGIC_OFFSET = 32;
 
     private string[] data_paths;
     private string checksum;
@@ -31,9 +33,21 @@ public class Highscore.PcEngineCd.Parser : GameParser {
             return false;
         }
 
-        if (!CdUtils.find_magic_string (track, CD_MAGIC_VALUE)) {
-            parser_debug ("Failed to find magic string, discarding");
-            return false;
+        // Get the first sector
+        int start = track.get_track_start ();
+        var sector = track.get_sector (start + 1, false);
+        if (sector == null)
+            throw new ParserError.IO_ERROR ("Failed to get sector 1");
+
+        unowned uint8[] data;
+        if (!sector.get_data (out data))
+            throw new ParserError.IO_ERROR ("Failed to read sector data");
+
+        for (int i = 0; i < MAGIC_STRING.length; i++) {
+            if (data[MAGIC_OFFSET + i] != ((uint8[]) MAGIC_STRING)[i]) {
+                parser_debug ("Didn't find magic string, discarding");
+                return false;
+            }
         }
 
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);

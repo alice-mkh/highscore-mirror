@@ -23,36 +23,6 @@ namespace Highscore.CdUtils {
         return filenames.to_array ();
     }
 
-    public bool find_magic_string (Mirage.Track track, string magic) throws Error {
-        var start = track.get_track_start ();
-        var length = track.layout_get_length ();
-
-        var sector = Object.new (typeof (Mirage.Sector), null) as Mirage.Sector;
-        unowned uint8[] buffer;
-
-        for (int i = start; i < length; i++) {
-            if (!track.read_sector (i, false, sector))
-                return false;
-
-            if (!sector.get_data (out buffer))
-                return false;
-
-            if (find_magic_in_buffer (buffer, magic))
-                return true;
-        }
-
-        return false;
-    }
-
-    private bool find_magic_in_buffer (uint8[] data, string magic) {
-        for (int i = 0; i < data.length - magic.length; i++) {
-            if (Posix.memcmp (&data[i], magic, magic.length) == 0)
-                return true;
-        }
-
-        return false;
-    }
-
     public string get_disc_checksum (Mirage.Disc disc) throws Error {
         var builder = new StringBuilder ();
 
