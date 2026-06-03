@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-05-26 17:21+0000\n"
-"PO-Revision-Date: 2026-05-27 21:30+0300\n"
+"POT-Creation-Date: 2026-06-02 22:01+0000\n"
+"PO-Revision-Date: 2026-06-03 16:15+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -45,171 +45,6 @@ msgstr ""
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "Немає опису"
-
-#: search-provider/platform-list.vala:9
-#: src/platforms/atari-2600/atari-2600-platform.vala:12
-msgid "Atari 2600"
-msgstr "Atari 2600"
-
-#: search-provider/platform-list.vala:10
-#: src/platforms/atari-7800/atari-7800-platform.vala:12
-msgid "Atari 7800"
-msgstr "Atari 7800"
-
-#: search-provider/platform-list.vala:11
-#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:12
-#: src/platforms/atari-lynx/atari-lynx-platform.vala:12
-msgid "Atari Lynx"
-msgstr "Atari Lynx"
-
-#: search-provider/platform-list.vala:12 src/platforms/fds/fds-platform.vala:10
-msgid "Famicom Disk System"
-msgstr "Famicom Disk System"
-
-#: search-provider/platform-list.vala:13
-#: src/platforms/game-boy/game-boy-controller-set.vala:12
-#: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-platform.vala:12
-#: src/platforms/game-boy/game-boy-platform.vala:30
-#: src/platforms/game-boy/game-boy-properties.blp:6
-#: src/platforms/game-boy/game-boy-screen-set.vala:11
-msgid "Game Boy"
-msgstr "Game Boy"
-
-#: search-provider/platform-list.vala:14
-#: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy-color/game-boy-color-platform.vala:11
-msgid "Game Boy Color"
-msgstr "Game Boy Color"
-
-#: search-provider/platform-list.vala:15
-#: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/game-boy/game-boy-platform.vala:22
-#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:12
-#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:13
-#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:21
-msgid "Game Boy Advance"
-msgstr "Game Boy Advance"
-
-#: search-provider/platform-list.vala:16
-#: src/platforms/game-gear/game-gear-controller-set.vala:12
-#: src/platforms/game-gear/game-gear-platform.vala:12
-msgid "Game Gear"
-msgstr "Game Gear"
-
-#: search-provider/platform-list.vala:17
-#: src/platforms/master-system/master-system-platform.vala:15
-#: src/platforms/master-system/master-system-properties.blp:6
-msgid "Master System"
-msgstr "Master System"
-
-#: search-provider/platform-list.vala:18
-#: src/platforms/mega-drive/mega-drive-platform.vala:13
-msgid "Sega Genesis"
-msgstr "Sega Genesis"
-
-#: search-provider/platform-list.vala:19
-msgid "Sega 32X"
-msgstr "Sega 32X"
-
-#: search-provider/platform-list.vala:20
-#: src/platforms/mega-cd/mega-cd-platform.vala:11
-msgid "Sega CD"
-msgstr "Sega CD"
-
-#: search-provider/platform-list.vala:21
-#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:16
-msgid "Sega CD 32X"
-msgstr "Sega CD 32X"
-
-#: search-provider/platform-list.vala:22
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:12
-msgid "Neo Geo Pocket"
-msgstr "Neo Geo Pocket"
-
-#: search-provider/platform-list.vala:23
-#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:12
-msgid "Neo Geo Pocket Color"
-msgstr "Neo Geo Pocket Color"
-
-#. translators: "Nintendo (NES)" is used instead of
-#. "Nintendo Entertainment System" because the
-#. full name doesn't fit into the sidebar
-#: search-provider/platform-list.vala:24 src/platforms/nes/nes-platform.vala:18
-msgid "Nintendo (NES)"
-msgstr "Nintendo (NES)"
-
-#: search-provider/platform-list.vala:25
-#: src/platforms/nintendo-64/nintendo-64-platform.vala:12
-msgid "Nintendo 64"
-msgstr "Nintendo 64"
-
-#: search-provider/platform-list.vala:26
-#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:12
-#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:13
-#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:21
-msgid "Nintendo DS"
-msgstr "Nintendo DS"
-
-#: search-provider/platform-list.vala:27
-#: src/platforms/pc-engine/pc-engine-platform.vala:18
-#: src/platforms/pc-engine/pc-engine-properties.blp:6
-msgid "TurboGrafx-16"
-msgstr "TurboGrafx-16"
-
-#: search-provider/platform-list.vala:28
-#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:13
-msgid "TurboGrafx-CD"
-msgstr "TurboGrafx-CD"
-
-#: search-provider/platform-list.vala:29
-#: src/input/gamepad/types/gamepad-type-sony.vala:51
-#: src/platforms/playstation/playstation-platform.vala:12
-#: src/platforms/playstation/playstation-properties.blp:9
-msgid "PlayStation"
-msgstr "PlayStation"
-
-#: search-provider/platform-list.vala:30
-#: src/platforms/sega-saturn/sega-saturn-platform.vala:12
-#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
-msgid "Sega Saturn"
-msgstr "Sega Saturn"
-
-#: search-provider/platform-list.vala:31
-#: src/platforms/sg-1000/sg-1000-platform.vala:12
-msgid "SG-1000"
-msgstr "SG-1000"
-
-#. translators: "Super Nintendo (SNES)" is used instead of
-#. "Super Nintendo Entertainment System" because the full name
-#. doesn't fit into the sidebar
-#: search-provider/platform-list.vala:32
-#: src/platforms/super-nes/super-nes-platform.vala:18
-msgid "Super Nintendo (SNES)"
-msgstr "Super Nintendo (SNES)"
-
-#: search-provider/platform-list.vala:33
-#: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:10
-msgid "Super Game Boy"
-msgstr "Super Game Boy"
-
-#: search-provider/platform-list.vala:34
-#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:12
-#: src/platforms/virtual-boy/virtual-boy-platform.vala:12
-msgid "Virtual Boy"
-msgstr "Virtual Boy"
-
-#: search-provider/platform-list.vala:35
-#: src/platforms/wonderswan/wonderswan-platform.vala:12
-msgid "WonderSwan"
-msgstr "WonderSwan"
-
-#: search-provider/platform-list.vala:36
-#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:12
-msgid "WonderSwan Color"
-msgstr "WonderSwan Color"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/library/library-page.blp:5
@@ -708,6 +543,12 @@ msgstr "Оприлюднення"
 #: src/input/gamepad/types/gamepad-type-stadia.vala:18
 msgid "Options"
 msgstr "Параметри"
+
+#: src/input/gamepad/types/gamepad-type-sony.vala:51
+#: src/platforms/playstation/playstation-platform.vala:12
+#: src/platforms/playstation/playstation-properties.blp:9
+msgid "PlayStation"
+msgstr "PlayStation"
 
 #. Translators: Up until PS5 PlayStation controllers used the ⭕ button
 #. as select and the ❌ button as cancel in Japan, and the other way
@@ -1286,6 +1127,10 @@ msgstr "Вибір гри"
 msgid "Game Reset"
 msgstr "Скидання гри"
 
+#: src/platforms/atari-2600/atari-2600-platform.vala:12
+msgid "Atari 2600"
+msgstr "Atari 2600"
+
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:12
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:12
 msgid "Switches"
@@ -1351,6 +1196,10 @@ msgstr "Кнопка вибору"
 msgid "Reset Button"
 msgstr "Кнопка скидання"
 
+#: src/platforms/atari-7800/atari-7800-platform.vala:12
+msgid "Atari 7800"
+msgstr "Atari 7800"
+
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:56
 #: src/platforms/atari-lynx/atari-lynx-controller-set.vala:30
 msgid "Pause"
@@ -1364,6 +1213,11 @@ msgstr "Скинути"
 #: src/platforms/atari-lynx/atari-lynx-firmware-list.vala:11
 msgid "Lynx boot ROM"
 msgstr "ROM завантаження Lynx"
+
+#: src/platforms/atari-lynx/atari-lynx-controller-set.vala:12
+#: src/platforms/atari-lynx/atari-lynx-platform.vala:12
+msgid "Atari Lynx"
+msgstr "Atari Lynx"
 
 #: src/platforms/atari-lynx/atari-lynx-controller-set.vala:16
 msgid "Joypad"
@@ -1411,6 +1265,10 @@ msgstr "Параметр 2"
 msgid "Famicom Disk System BIOS"
 msgstr "BIOS Системного диска Famicom"
 
+#: src/platforms/fds/fds-platform.vala:10
+msgid "Famicom Disk System"
+msgstr "Famicom Disk System"
+
 #: src/platforms/fds/fds-runner-delegate.vala:15
 #: src/platforms/fds/fds-runner-delegate.vala:35
 #, c-format
@@ -1422,10 +1280,37 @@ msgstr "Сторона %c"
 msgid "Switch Disk Side"
 msgstr "Перемкнути бік диска"
 
+#: src/platforms/game-boy/game-boy-controller-set.vala:12
+#: src/platforms/game-boy/game-boy-model.vala:44
+#: src/platforms/game-boy/game-boy-platform.vala:13
+#: src/platforms/game-boy/game-boy-platform.vala:32
+#: src/platforms/game-boy/game-boy-properties.blp:6
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
+msgid "Game Boy"
+msgstr "Game Boy"
+
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
+
+#: src/platforms/game-boy/game-boy-model.vala:48
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:11
+msgid "Game Boy Color"
+msgstr "Game Boy Color"
+
+#: src/platforms/game-boy/game-boy-model.vala:50
+#: src/platforms/game-boy/game-boy-platform.vala:23
+#: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:12
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:14
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:23
+msgid "Game Boy Advance"
+msgstr "Game Boy Advance"
+
+#: src/platforms/game-boy/game-boy-model.vala:52
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:10
+msgid "Super Game Boy"
+msgstr "Super Game Boy"
 
 #: src/platforms/game-boy/game-boy-model.vala:54
 msgid "Super Game Boy 2"
@@ -1481,6 +1366,11 @@ msgstr "Оригінал"
 msgid "Dark"
 msgstr "Темний"
 
+#: src/platforms/game-gear/game-gear-controller-set.vala:12
+#: src/platforms/game-gear/game-gear-platform.vala:12
+msgid "Game Gear"
+msgstr "Game Gear"
+
 #: src/platforms/game-gear/game-gear-controller-set.vala:18
 #: src/platforms/master-system/master-system-controller-set.vala:21
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:19
@@ -1523,6 +1413,11 @@ msgstr "Кнопка «Вогонь»"
 msgid "Sega Mark III"
 msgstr "Sega Mark III"
 
+#: src/platforms/master-system/master-system-platform.vala:15
+#: src/platforms/master-system/master-system-properties.blp:6
+msgid "Master System"
+msgstr "Master System"
+
 #: src/platforms/master-system/master-system-properties.blp:9
 msgid "FM Audio"
 msgstr "FM-звук"
@@ -1539,6 +1434,10 @@ msgstr "Mega-CD BIOS (Японія)"
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Європа)"
 
+#: src/platforms/mega-cd/mega-cd-platform.vala:11
+msgid "Sega CD"
+msgstr "Sega CD"
+
 #: src/platforms/mega-cd/mega-cd-platform.vala:13
 msgid "Mega-CD"
 msgstr "Mega-CD"
@@ -1546,6 +1445,10 @@ msgstr "Mega-CD"
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
 msgid "Super 32X CD"
 msgstr "Super 32X CD"
+
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:16
+msgid "Sega CD 32X"
+msgstr "Sega CD 32X"
 
 #: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:18
 msgid "Mega-CD 32X"
@@ -1598,6 +1501,10 @@ msgstr "Кнопка Z"
 msgid "Mode Button"
 msgstr "Кнопка режиму"
 
+#: src/platforms/mega-drive/mega-drive-platform.vala:13
+msgid "Sega Genesis"
+msgstr "Sega Genesis"
+
 #: src/platforms/mega-drive/mega-drive-platform.vala:15
 msgid "Mega Drive"
 msgstr "Mega Drive"
@@ -1618,9 +1525,18 @@ msgstr "Mega 32X"
 msgid "Mega Drive 32X"
 msgstr "Mega Drive 32X"
 
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:12
+msgid "Neo Geo Pocket"
+msgstr "Neo Geo Pocket"
+
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:31
 msgid "Option Button"
 msgstr "Кнопка «Параметр»"
+
+#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:12
+msgid "Neo Geo Pocket Color"
+msgstr "Neo Geo Pocket Color"
 
 #: src/platforms/nes/nes-controller-set.vala:18
 msgid "Famicom Controller"
@@ -1647,6 +1563,13 @@ msgstr "Контролер Арканоїд"
 #: src/platforms/nes/nes-platform.vala:13
 msgid "Famicom"
 msgstr "Famicom"
+
+#. translators: "Nintendo (NES)" is used instead of
+#. "Nintendo Entertainment System" because the
+#. full name doesn't fit into the sidebar
+#: src/platforms/nes/nes-platform.vala:18
+msgid "Nintendo (NES)"
+msgstr "Nintendo (NES)"
 
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:13
 msgid "Nintendo 64 Controller"
@@ -1712,6 +1635,10 @@ msgstr "Режим емуляції"
 msgid "Accurate mode is unavailable on this device"
 msgstr "На цьому пристрої не можна скористатися точним режимом"
 
+#: src/platforms/nintendo-64/nintendo-64-platform.vala:12
+msgid "Nintendo 64"
+msgstr "Nintendo 64"
+
 #: src/platforms/nintendo-64/nintendo-64-properties.blp:8
 msgid "Accessories"
 msgstr "Інструменти"
@@ -1726,6 +1653,12 @@ msgstr "Гра уповільнюється, варто перейти у реж
 #: src/properties/properties-preferences-page.blp:13
 msgid "Preferences"
 msgstr "Налаштування"
+
+#: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:12
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:14
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:23
+msgid "Nintendo DS"
+msgstr "Nintendo DS"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:31
 #: src/platforms/super-nes/super-nes-controller-set.vala:34
@@ -1772,7 +1705,6 @@ msgstr "Окремі вікна"
 
 #: src/platforms/nintendo-ds/nintendo-ds-layout-switcher.blp:48
 #: src/platforms/nintendo-ds/nintendo-ds-overlay-menu.blp:42
-#| msgid "On-Screen Gamepad"
 msgid "Screen Gap"
 msgstr "Прогалина екрана"
 
@@ -1874,6 +1806,11 @@ msgstr "PC Engine"
 msgid "TurboGrafx"
 msgstr "TurboGrafx"
 
+#: src/platforms/pc-engine/pc-engine-platform.vala:18
+#: src/platforms/pc-engine/pc-engine-properties.blp:6
+msgid "TurboGrafx-16"
+msgstr "TurboGrafx-16"
+
 #: src/platforms/pc-engine/pc-engine-properties.blp:9
 msgid "Use 6 Button Controller"
 msgstr "Використовувати 6-кнопковий контролер"
@@ -1885,6 +1822,10 @@ msgstr "System Card 3.0 ROM"
 #: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:11
 msgid "PC Engine CD-ROM²"
 msgstr "PC Engine CD-ROM²"
+
+#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:13
+msgid "TurboGrafx-CD"
+msgstr "TurboGrafx-CD"
 
 #: src/platforms/playstation/playstation-analog-mode.vala:34
 #: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
@@ -2030,9 +1971,18 @@ msgstr "Sega Saturn BIOS (Японія)"
 msgid "Sega Saturn BIOS (US, Europe)"
 msgstr "Sega Saturn BIOS (США, Європа)"
 
+#: src/platforms/sega-saturn/sega-saturn-platform.vala:12
+#: src/platforms/sega-saturn/sega-saturn-properties.blp:9
+msgid "Sega Saturn"
+msgstr "Sega Saturn"
+
 #: src/platforms/sg-1000/sg-1000-controller-set.vala:13
 msgid "SG-1000 Joystick"
 msgstr "Джойстик SG-1000"
+
+#: src/platforms/sg-1000/sg-1000-platform.vala:12
+msgid "SG-1000"
+msgstr "SG-1000"
 
 #: src/platforms/super-game-boy/super-game-boy-firmware-list.vala:11
 msgid "Super Game Boy ROM"
@@ -2053,6 +2003,18 @@ msgstr "Контролер Super NES"
 #: src/platforms/super-nes/super-nes-platform.vala:13
 msgid "Super Famicom"
 msgstr "Super Famicom"
+
+#. translators: "Super Nintendo (SNES)" is used instead of
+#. "Super Nintendo Entertainment System" because the full name
+#. doesn't fit into the sidebar
+#: src/platforms/super-nes/super-nes-platform.vala:18
+msgid "Super Nintendo (SNES)"
+msgstr "Super Nintendo (SNES)"
+
+#: src/platforms/virtual-boy/virtual-boy-controller-set.vala:12
+#: src/platforms/virtual-boy/virtual-boy-platform.vala:12
+msgid "Virtual Boy"
+msgstr "Virtual Boy"
 
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:20
 msgid "Left Control Pad"
@@ -2191,6 +2153,14 @@ msgstr "WonderSwan (книжковий)"
 #: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
 msgid "Rotate to Landscape"
 msgstr "Обертати до альбомної"
+
+#: src/platforms/wonderswan/wonderswan-platform.vala:12
+msgid "WonderSwan"
+msgstr "WonderSwan"
+
+#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:12
+msgid "WonderSwan Color"
+msgstr "WonderSwan Color"
 
 #: src/preferences/backup-restore/preferences-backup-restore-page.blp:5
 #: src/preferences/preferences-dialog.blp:88
@@ -3045,17 +3015,34 @@ msgstr[1] "%lu години"
 msgstr[2] "%lu годин"
 msgstr[3] "%lu година"
 
-#: src/video-filter/deinterlacing-mode.vala:38
-msgid "Bob"
-msgstr "Боб"
-
-#: src/video-filter/deinterlacing-mode.vala:40
+#: src/video-filter/deinterlacing-mode.vala:58
 msgid "Weave"
 msgstr "Переплетення"
 
-#: src/video-filter/deinterlacing-mode.vala:42
+#: src/video-filter/deinterlacing-mode.vala:60
+msgid "Bob"
+msgstr "Боб"
+
+#: src/video-filter/deinterlacing-mode.vala:62
+msgid "Linear"
+msgstr "Лінійний"
+
+#: src/video-filter/deinterlacing-mode.vala:64
+msgid "Mean"
+msgstr "Усереднення"
+
+#: src/video-filter/deinterlacing-mode.vala:66
 msgid "Blend"
 msgstr "Накладення"
+
+#: src/video-filter/deinterlacing-mode.vala:68
+msgid "Top Only"
+msgstr "Лише верх"
+
+#: src/video-filter/deinterlacing-mode.vala:70
+#| msgid "Bottom"
+msgid "Bottom Only"
+msgstr "Лише низ"
 
 #: src/video-filter/tv-signal.vala:38
 msgid "Composite"
@@ -3283,6 +3270,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:158
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Sega 32X"
+#~ msgstr "Sega 32X"
 
 #~ msgid "Input"
 #~ msgstr "Введення"
