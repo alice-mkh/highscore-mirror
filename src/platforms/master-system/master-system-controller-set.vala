@@ -91,6 +91,9 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
             set_pause_button_pressed (runner, pressed);
         });
         controller.add_control ("system", pause_button);
+
+        if (region == ASIA)
+            pause_button.color = YELLOW;
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
