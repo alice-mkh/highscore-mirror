@@ -138,7 +138,7 @@ public class Highscore.OverlayStick : OverlayControl {
         snapshot.translate ({ w / 2.0f, h / 2.0f });
         snapshot.perspective (size * PERSPECTIVE_MULTIPLIER);
         snapshot.rotate_3d ((float) (x / RADIUS) * TILT_ANGLE, Graphene.Vec3.y_axis ());
-        snapshot.rotate_3d (-(float) (y / RADIUS) * TILT_ANGLE, Graphene.Vec3.x_axis ());
+        snapshot.rotate_3d ((float) (-y / RADIUS) * TILT_ANGLE, Graphene.Vec3.x_axis ());
         snapshot.translate ({ -w / 2.0f, -h / 2.0f });
 
         x = Math.round (w * x * scale) / scale;

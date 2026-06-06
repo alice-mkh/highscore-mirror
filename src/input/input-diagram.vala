@@ -253,7 +253,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
                 (float) this.x * STICK_TILT_ANGLE, Graphene.Vec3.y_axis ()
             );
             transform = transform.rotate_3d (
-                -(float) this.y * STICK_TILT_ANGLE, Graphene.Vec3.x_axis ()
+                (float) (-this.y) * STICK_TILT_ANGLE, Graphene.Vec3.x_axis ()
             );
 
             transform = transform.translate ({ x, y });
