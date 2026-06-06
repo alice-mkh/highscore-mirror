@@ -131,9 +131,23 @@ notification-popup > .card {
   min-width: 300px;
 }
 
+.display overlay-split-view > widget.background,
+.display bottom-sheet sheet {
+  background-color: rgb(from var(--window-bg-color) r g b / 70%);
+  color: var(--window-fg-color);
+  backdrop-filter: contrast(85%) saturate(200%) blur(15px);
+}
+
 @media (prefers-contrast: more) {
   notification-popup > .card {
     background-color: var(--popover-bg-color);
+    backdrop-filter: none;
+  }
+
+  .display overlay-split-view > widget.background,
+  .display bottom-sheet sheet {
+    background: var(--window-bg-color);
+    color: var(--window-fg-color);
     backdrop-filter: none;
   }
 }
