@@ -6,6 +6,9 @@ public class Highscore.OverlayStick : OverlayControl {
 
     private const double SNAP_DISTANCE = Math.PI / 24.0;
 
+    private const float PERSPECTIVE_MULTIPLIER = 2;
+    private const float TILT_ANGLE = 15;
+
     public signal void stick_moved (double x, double y);
 
     private enum State {
@@ -126,10 +129,17 @@ public class Highscore.OverlayStick : OverlayControl {
     protected override void snapshot (Gtk.Snapshot snapshot) {
         int w = get_width ();
         int h = get_height ();
+        float size = (w + h) / 2.0f;
         double scale = get_native ().get_surface ().scale;
         double x, y;
 
         get_stick_coords (out x, out y);
+
+        snapshot.translate ({ w / 2.0f, h / 2.0f });
+        snapshot.perspective (size * PERSPECTIVE_MULTIPLIER);
+        snapshot.rotate_3d ((float) (x / RADIUS) * TILT_ANGLE, Graphene.Vec3.y_axis ());
+        snapshot.rotate_3d (-(float) (y / RADIUS) * TILT_ANGLE, Graphene.Vec3.x_axis ());
+        snapshot.translate ({ -w / 2.0f, -h / 2.0f });
 
         x = Math.round (w * x * scale) / scale;
         y = Math.round (h * y * scale) / scale;
