@@ -32,6 +32,10 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
         );
 
         add_pause (controller);
+
+        if (region == ASIA)
+            controller.diagram_name = "sega-mark-iii";
+
         add_controller (controller);
 
         // light phaser
