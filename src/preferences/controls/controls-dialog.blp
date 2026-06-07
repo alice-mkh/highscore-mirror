@@ -97,32 +97,30 @@ template $HighscoreControlsDialog: Adw.Dialog {
           }
         }
 
-        [top]
-        Adw.Bin {
-          styles [
-            "toolbar",
-          ]
+        content: Box {
+          orientation: vertical;
 
-          child: Adw.Clamp {
+          Adw.Clamp {
             maximum-size: 348;
+            margin-start: 6;
+            margin-end: 6;
 
             child: Adw.LayoutSlot {
               id: "diagram";
             };
-          };
-        }
+          }
 
-        [top]
-        Adw.LayoutSlot {
-          id: "status";
+          Adw.LayoutSlot {
+            id: "status";
+            margin-start: 6;
+            margin-end: 6;
+            margin-top: 6;
+            margin-bottom: 6;
+          }
 
-          styles [
-            "toolbar",
-          ]
-        }
-
-        content: Adw.LayoutSlot {
-          id: "list";
+          Adw.LayoutSlot {
+            id: "list";
+          }
         };
       };
     }
