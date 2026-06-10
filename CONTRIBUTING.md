@@ -27,7 +27,7 @@ First, install [Toolbx (toolbox)](https://containertoolbx.org/) or
 [Distrobox](https://distrobox.it/).
 
 Create a container with reasonably new system. The rest of the guide will assume
-Fedora 43, but use whatever you're comfortable with.
+Fedora 44, but use whatever you're comfortable with.
 
 Install dependencies:
 
