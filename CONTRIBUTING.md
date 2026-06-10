@@ -47,7 +47,8 @@ Switch to a directory you'll use for the dependencies.
 
 ### libchdr
 
-Build libchdr. Highscore itself won't use it, but some of the cores depend on it.
+Build libchdr. This library provides CHD image support, libmirage and some of
+the cores will depend on it.
 
 ```sh
 git clone https://github.com/rtissera/libchdr
