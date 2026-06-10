@@ -45,6 +45,21 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
 
 Switch to a directory you'll use for the dependencies.
 
+### libchdr
+
+Build libchdr. Highscore itself won't use it, but some of the cores depend on it.
+
+```sh
+git clone https://github.com/rtissera/libchdr
+cd libchdr
+mkdir build
+cd build
+cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+    -DWITH_SYSTEM_ZLIB=ON -DWITH_SYSTEM_ZSTD=ON
+cmake --build . --parallel
+sudo cmake --install .
+```
+
 ### libmirage
 
 Build or install libmirage. Fedora doesn't have it, so we need to build it:
@@ -81,20 +96,6 @@ cd libhighscore
 meson setup build --prefix=/usr
 meson compile -C build
 sudo meson install -C build
-```
-
-### libchdr
-
-Build libchdr. Highscore itself won't use it, but some of the cores depend on it.
-
-```sh
-git clone https://github.com/rtissera/libchdr
-cd libchdr
-mkdir build
-cd build
-cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DWITH_SYSTEM_ZLIB=ON
-cmake --build . --parallel
-sudo cmake --install .
 ```
 
 ### Highscore
