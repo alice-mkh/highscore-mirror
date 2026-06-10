@@ -116,7 +116,7 @@ directory:
 
 - `clone-cores.sh` to clone main cores
 - `build-cores.sh` to build and install them
-- `clone-extra-cores.sh` to clone unstable cores
+- `clone-extra-cores.sh` to clone extra cores
 - `build-extra-cores.sh` to build and install them
 
 Copy them into a directory where you want to place the checkouts (e.g. the same
@@ -127,7 +127,7 @@ directory as for dependencies), then run:
 ./build-cores.sh
 ```
 
-If you want to hack on unstable cores (currently melonDS and Kronos), run:
+If you want to hack on extra cores (that aren't included into the app), run:
 
 ```sh
 ./clone-extra-cores.sh
