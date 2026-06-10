@@ -31,6 +31,9 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
             null
         );
 
+        var dpad = controller.get_control ("dpad") as DpadControl;
+        dpad.behavior = LOOSE;
+
         add_pause (controller);
 
         if (region == ASIA)
