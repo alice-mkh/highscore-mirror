@@ -37,10 +37,10 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     "pkgconfig(libadwaita-1)" "pkgconfig(glycin-2)" "pkgconfig(glycin-gtk4-2)" \
     "pkgconfig(sqlite3)" "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" \
     "pkgconfig(flac)" "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" \
-    "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" "pkgconfig(libarchive)" \
-    "pkgconfig(libzstd)" "pkgconfig(glycin-2)" "pkgconfig(glycin-gtk4-2)" \
-    "pkgconfig(libenet)" desktop-file-utils itstool ducktype yelp \
-    blueprint-compiler
+    "pkgconfig(json-glib-1.0)" "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" \
+    "pkgconfig(libarchive)" "pkgconfig(libzstd)" "pkgconfig(glycin-2)" \
+    "pkgconfig(glycin-gtk4-2)" "pkgconfig(libenet)" desktop-file-utils itstool \
+    ducktype yelp blueprint-compiler
 ```
 
 Switch to a directory you'll use for the dependencies.
