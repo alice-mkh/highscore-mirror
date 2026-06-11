@@ -2,6 +2,9 @@
 Name=SG-1000
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
+[Control joystick]
+Behavior=loose
+
 [Control one]
 Hitbox=round
 ID=left

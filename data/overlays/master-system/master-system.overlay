@@ -2,6 +2,9 @@
 Name=Master System
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
+[Control dpad]
+Behavior=loose
+
 [Control one]
 Hitbox=round
 
