@@ -5,15 +5,18 @@
 #define NOT(fl) (1.0 - fl)
 #define YES(fl) fl
 
-vec4 vpow(vec4 n, float e) {
-  return vec4(pow(n.x, e), pow(n.y, e), pow(n.z, e), pow(n.w, e));
-}
-
 vec4 getLQV(vec3 mine) {
   return vec4(
     mine.r, mine.g, mine.b,
     mine.r * 0.2989 + mine.g * 0.5870 + mine.b * 0.1140
   );
+}
+
+vec4 getPoint(vec2 uv) {
+  vec3 rgb = texture(u_source, uv).rgb;
+  rgb *= rgb;
+
+  return getLQV(rgb);
 }
 
 vec3 fromLQV(vec4 mine) {
@@ -38,7 +41,6 @@ vec3 percent(float ssize, float tsize, float coord) {
 }
 
 vec4 hs_main() {
-  float cheapsrgb = 2.1;
   float gamma = 3.0;
   vec3 xstuff = percent(u_sourceSize.x, u_outputSize.x, v_texCoord.x);
   vec3 ystuff = percent(u_sourceSize.y, u_outputSize.y, v_texCoord.y);
@@ -47,10 +49,10 @@ vec4 hs_main() {
   float ykeep = ystuff[0];
 
   // get points to interpolate across, in linear rgb
-  vec4 a = getLQV(vpow(texture(u_source, vec2(xstuff[1], ystuff[1])), cheapsrgb).rgb);
-  vec4 b = getLQV(vpow(texture(u_source, vec2(xstuff[2], ystuff[1])), cheapsrgb).rgb);
-  vec4 c = getLQV(vpow(texture(u_source, vec2(xstuff[1], ystuff[2])), cheapsrgb).rgb);
-  vec4 d = getLQV(vpow(texture(u_source, vec2(xstuff[2], ystuff[2])), cheapsrgb).rgb);
+  vec4 a = getPoint(vec2(xstuff[1], ystuff[1]));
+  vec4 b = getPoint(vec2(xstuff[2], ystuff[1]));
+  vec4 c = getPoint(vec2(xstuff[1], ystuff[2]));
+  vec4 d = getPoint(vec2(xstuff[2], ystuff[2]));
 
   // use perceptual gamma for luminance component
   a.w = pow(a.w, 1.0 / gamma);
@@ -69,5 +71,5 @@ vec4 hs_main() {
   LQVresult.w = pow(gammaLQVresult.w, gamma);
 
   // convert back to srgb; lqv -> lrgb -> srgb
-  return vpow(vec4(fromLQV(LQVresult), 1), 1.0 / cheapsrgb);
+  return vec4(sqrt(fromLQV(LQVresult)), 1);
 }
