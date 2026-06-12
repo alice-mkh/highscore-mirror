@@ -2,7 +2,7 @@ overlay-menu {
   background: rgb(12 12 13 / var(--menu-opacity));
   color: white;
 
-  --menu-opacity: 55%;
+  --menu-opacity: 45%;
 }
 
 overlay-menu actionbar > revealer > box,
