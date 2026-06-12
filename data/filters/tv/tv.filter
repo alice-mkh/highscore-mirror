@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 Grayscale=false
 DeinterlaceAfter=Finalize
-Passes=8
+Passes=9
 
 Uniform Padding=1.0
 
@@ -122,3 +122,8 @@ Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
+
+[Pass 9]
+Filter=nearest
+Wrap=edge
+Fragment=../aann/aann.fs
