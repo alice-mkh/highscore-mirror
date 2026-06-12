@@ -2,9 +2,9 @@
 
 public class Highscore.FastBlurBin : Adw.Bin {
     private const int BLUR_TRANSITION_MS = 200;
-    private const float DOWNSCALE = 32;
+    private const float DOWNSCALE = 16;
     private const float BLUR_RADIUS = 5;
-    private const float SATURATION_VALUE = 1.8f;
+    private const float SATURATION_VALUE = 1.5f;
     private const float NOISE_OPACITY = 0.035f;
     private const int NOISE_WIDTH = 256;
     private const int NOISE_HEIGHT = 256;
