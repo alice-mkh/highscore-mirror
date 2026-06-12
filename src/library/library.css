@@ -22,7 +22,6 @@ library-grid-item {
 
 starred-indicator {
   margin: 6px;
-  --star-border-color: rgb(0 0 0 / var(--dim-opacity));
 }
 
 starred-indicator > image {
@@ -33,10 +32,11 @@ starred-indicator > image {
 
 starred-indicator.high-visibility > image {
   color: white;
-  -gtk-icon-shadow: 0 1px 1px var(--star-border-color),
-                    0 -1px 1px var(--star-border-color),
-                    1px 0 1px var(--star-border-color),
-                    -1px 0 1px var(--star-border-color);
+  -gtk-icon-shadow: 0    1px 1px rgb(0 0 0 / var(--border-opacity)),
+                    0px -1px 1px rgb(0 0 0 / var(--border-opacity)),
+                    1px  0   1px rgb(0 0 0 / var(--border-opacity)),
+                   -1px  0   1px rgb(0 0 0 / var(--border-opacity)),
+                    0    1px 3px rgb(0 0 0 / var(--dim-opacity));
 }
 
 .starred starred-indicator {
