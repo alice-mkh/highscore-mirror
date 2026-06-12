@@ -1,5 +1,5 @@
 overlay-menu {
-  background: rgb(12 12 13 / var(--menu-opacity));
+  background: rgb(0 0 0 / var(--menu-opacity));
   color: white;
 
   --menu-opacity: 45%;
