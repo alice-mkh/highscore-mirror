@@ -29,6 +29,12 @@ public class Highscore.Sg1000.ControllerSet : PlatformControllerSet {
             null
         );
 
+        var joystick = controller.get_control ("joystick") as DpadControl;
+        joystick.behavior = THUMBSTICK;
+
+        controller.get_control ("left").color = RED;
+        controller.get_control ("right").color = RED;
+
         add_pause (controller);
         add_controller (controller);
         default_controller = "sg-1000";
@@ -41,6 +47,7 @@ public class Highscore.Sg1000.ControllerSet : PlatformControllerSet {
         pause_button.activate.connect ((runner, player, pressed) => {
             set_pause_button_pressed (runner, pressed);
         });
+        pause_button.color = RED;
         controller.add_control ("system", pause_button);
     }
 
