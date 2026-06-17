@@ -43,4 +43,3 @@ public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
         });
     }
 }
-

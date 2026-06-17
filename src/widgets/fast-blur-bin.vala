@@ -181,7 +181,9 @@ public class Highscore.FastBlurBin : Adw.Bin {
         snapshot.translate ({ left_inset, top_inset });
         snapshot.append_texture (blurred_texture, bounds);
 
-        Graphene.Rect noise_bounds = {{ 0, 0 }, { (float) noise_texture.width / scale, (float) noise_texture.height / scale }};
+        float w = (float) noise_texture.width / scale;
+        float h = (float) noise_texture.height / scale;
+        Graphene.Rect noise_bounds = {{ 0, 0 }, { w, h }};
 
         snapshot.push_repeat (bounds, noise_bounds);
         snapshot.push_opacity (NOISE_OPACITY);

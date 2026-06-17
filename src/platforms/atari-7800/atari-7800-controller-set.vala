@@ -141,4 +141,3 @@ public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
             runner.reset.begin (false);
     }
 }
-

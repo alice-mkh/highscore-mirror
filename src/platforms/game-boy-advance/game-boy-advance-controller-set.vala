@@ -52,4 +52,3 @@ public class Highscore.GameBoyAdvance.ControllerSet : PlatformControllerSet {
         });
     }
 }
-

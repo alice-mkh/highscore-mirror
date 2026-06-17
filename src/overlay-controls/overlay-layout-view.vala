@@ -265,4 +265,3 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
             plane.refresh_enabled ();
     }
 }
-

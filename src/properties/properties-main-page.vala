@@ -189,4 +189,3 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
         action_set_enabled ("game.remove-custom-cover", false);
     }
 }
-

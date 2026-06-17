@@ -85,4 +85,3 @@ public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
         set_pressed (runner, player, button, pressed);
     }
 }
-

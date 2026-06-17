@@ -352,4 +352,3 @@ public class Highscore.ControlsPreview : Adw.Bin {
         next_player ();
     }
 }
-
