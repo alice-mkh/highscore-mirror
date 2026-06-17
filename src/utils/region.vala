@@ -105,7 +105,7 @@ namespace Highscore.RegionUtils {
         if (region == null)
             warning ("Unknown region: %s", region_str);
 
-        return null;
+        return region;
     }
 
     public void init_current () {
