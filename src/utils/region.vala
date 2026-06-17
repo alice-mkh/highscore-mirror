@@ -72,7 +72,9 @@ public enum Highscore.Region {
 }
 
 namespace Highscore.RegionUtils {
-    public Region get_current () {
+    private Region? current;
+
+    private Region? determine_current () {
         var settings = new Settings ("app.drey.Highscore");
         var region_str = settings.get_string ("region");
 
@@ -95,16 +97,27 @@ namespace Highscore.RegionUtils {
 
             warning ("Whoever translated \"region:north-america\" did so wrongly.");
 
-            return NORTH_AMERICA;
+            return null;
         }
 
         var region = Region.from_string (region_str);
 
-        if (region != null)
-            return region;
+        if (region == null)
+            warning ("Unknown region: %s", region_str);
 
-        warning ("Unknown region: %s", region_str);
+        return null;
+    }
 
-        return ASIA;
+    public void init_current () {
+        current = determine_current ();
+
+        if (current == null)
+            current = NORTH_AMERICA;
+    }
+
+    public Region get_current () {
+        assert (current != null);
+
+        return current;
     }
 }

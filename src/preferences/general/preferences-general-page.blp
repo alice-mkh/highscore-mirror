@@ -68,6 +68,7 @@ template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
 
         Adw.ComboRow region_row {
           title: _("Branding");
+          subtitle: _("Requires restart");
           expression: expr $get_region_name(
             item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>
             ) as <string>;
