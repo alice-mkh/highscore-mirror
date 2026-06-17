@@ -83,8 +83,11 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
 
     [GtkCallback]
     private string get_region_name (Adw.EnumListItem? item) {
-        if (item == null)
-            return _("Auto");
+        if (item == null) {
+            var region = RegionUtils.get_current ();
+
+            return _("Auto (%s)".printf (region.get_display_name ()));
+        }
 
         var region = (Region) item.value;
 
