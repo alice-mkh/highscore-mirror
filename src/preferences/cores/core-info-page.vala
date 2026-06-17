@@ -105,8 +105,8 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         platforms.sort_with_data ((a, b) => Platform.compare_name (a, b, region));
 
         foreach (var platform in platforms) {
-            var name = platform.get_name (region);
-            var icon_name = platform.get_icon_name (region);
+            var name = platform.get_name ();
+            var icon_name = platform.get_icon_name ();
 
             var row = new Adw.ActionRow () {
                 title = name,

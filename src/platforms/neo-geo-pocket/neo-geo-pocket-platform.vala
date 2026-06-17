@@ -8,7 +8,7 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Neo Geo Pocket");
     }
 

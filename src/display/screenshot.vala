@@ -95,7 +95,7 @@ public class Highscore.Screenshot : Object {
 
         current_time = new DateTime.now_local ();
         game_title = game.title;
-        platform_name = game.platform.get_name (RegionUtils.get_current ());
+        platform_name = game.platform.get_name ();
     }
 
     public async File save () throws Error {

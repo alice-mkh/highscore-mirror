@@ -8,7 +8,9 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.MASTER_SYSTEM;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA)
             return _("Sega Mark III");
 

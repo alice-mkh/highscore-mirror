@@ -7,8 +7,10 @@ public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
         filter_platform = VideoFilterPlatform.MEGA_DRIVE_32X;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         // See https://segaretro.org/Sega_32X
+
+        var region = RegionUtils.get_current ();
 
         if (region == ASIA)
             return _("Super 32X");

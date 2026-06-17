@@ -6,7 +6,7 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         id = "super-game-boy";
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Super Game Boy");
     }
 

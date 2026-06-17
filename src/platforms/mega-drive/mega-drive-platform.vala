@@ -8,7 +8,9 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.MEGA_DRIVE;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == NORTH_AMERICA)
             return _("Sega Genesis");
 

@@ -8,7 +8,9 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.SUPER_NES;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA)
             return _("Super Famicom");
 

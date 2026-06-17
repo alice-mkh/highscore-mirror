@@ -7,7 +7,7 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         filter_platform = VideoFilterPlatform.GAME_BOY_COLOR;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Game Boy Color");
     }
 

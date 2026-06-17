@@ -8,7 +8,7 @@ public class Highscore.NeoGeoPocketColor.Platform : NeoGeoPocket.Platform {
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET_COLOR;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Neo Geo Pocket Color");
     }
 

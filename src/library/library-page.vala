@@ -34,10 +34,9 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
                 icon_name = "starred-games-symbolic";
                 break;
             case PLATFORM:
-                var region = RegionUtils.get_current ();
                 assert (platform != null);
-                title = platform.get_name (region);
-                icon_name = platform.get_icon_name (region);
+                title = platform.get_name ();
+                icon_name = platform.get_icon_name ();
                 break;
             default:
                 assert_not_reached ();
@@ -680,10 +679,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 rom_hint.visible = false;
                 break;
             case PLATFORM:
-                var region = RegionUtils.get_current ();
                 current_platform = item.platform;
-                content_title.title = item.platform.get_name (region);
-                empty_page.icon_name = current_platform.get_icon_name (region);
+                content_title.title = item.platform.get_name ();
+                empty_page.icon_name = current_platform.get_icon_name ();
                 empty_page.title = _("No Games Found");
                 empty_page.description = _("Add some games to your library");
                 empty_page_child.visible = true;

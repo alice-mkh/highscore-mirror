@@ -8,7 +8,7 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.GAME_GEAR;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Game Gear");
     }
 

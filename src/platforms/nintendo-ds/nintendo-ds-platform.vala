@@ -19,7 +19,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
 #endif
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Nintendo DS");
     }
 

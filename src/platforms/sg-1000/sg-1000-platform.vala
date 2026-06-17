@@ -8,7 +8,7 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.SG1000;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("SG-1000");
     }
 

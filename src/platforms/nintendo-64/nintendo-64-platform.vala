@@ -8,7 +8,7 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.NINTENDO_64;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Nintendo 64");
     }
 

@@ -8,7 +8,7 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.VIRTUAL_BOY;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Virtual Boy");
     }
 

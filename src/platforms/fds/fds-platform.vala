@@ -6,11 +6,11 @@ public class Highscore.Fds.Platform : Nes.Platform {
         id = "fds";
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Famicom Disk System");
     }
 
-    public override string get_icon_name (Region region) {
+    public override string get_icon_name () {
         return "platform-fds-symbolic";
     }
 

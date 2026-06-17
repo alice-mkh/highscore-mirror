@@ -8,7 +8,7 @@ public class Highscore.Atari2600.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.ATARI_2600;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Atari 2600");
     }
 

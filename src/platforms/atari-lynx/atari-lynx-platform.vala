@@ -8,7 +8,7 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.ATARI_LYNX;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Atari Lynx");
     }
 

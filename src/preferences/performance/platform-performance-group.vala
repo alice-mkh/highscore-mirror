@@ -4,6 +4,6 @@ public class Highscore.PlatformPerformanceGroup : Adw.PreferencesGroup {
     public Platform platform { get; construct; }
 
     construct {
-        title = platform.get_name (RegionUtils.get_current ());
+        title = platform.get_name ();
     }
 }

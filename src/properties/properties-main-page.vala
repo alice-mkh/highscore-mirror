@@ -26,12 +26,12 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
             Library.get_instance ().has_cover_override (game)
         );
 
-        platform_label.label = game.platform.get_name (RegionUtils.get_current ());
+        platform_label.label = game.platform.get_name ();
 
         settings = new Settings ("app.drey.Highscore");
 
         settings.changed["region"].connect (() => {
-            platform_label.label = game.platform.get_name (RegionUtils.get_current ());
+            platform_label.label = game.platform.get_name ();
         });
 
         game.update_played_time ();

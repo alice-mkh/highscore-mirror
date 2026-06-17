@@ -8,7 +8,7 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.SEGA_SATURN;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("Sega Saturn");
     }
 

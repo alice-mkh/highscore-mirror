@@ -8,7 +8,7 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.WONDERSWAN;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("WonderSwan");
     }
 

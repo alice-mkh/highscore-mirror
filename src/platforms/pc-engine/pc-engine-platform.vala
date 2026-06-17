@@ -8,7 +8,9 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.PC_ENGINE;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA || region == FRANCE)
             return _("PC Engine");
 
@@ -18,7 +20,9 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         return _("TurboGrafx-16");
     }
 
-    public override string get_icon_name (Region region) {
+    public override string get_icon_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA || region == FRANCE)
             return "platform-pc-engine-symbolic";
 

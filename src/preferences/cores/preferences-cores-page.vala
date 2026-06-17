@@ -79,8 +79,8 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
             if (cores.length == 1)
                 continue;
 
-            var name = platform.get_name (region);
-            var icon_name = platform.get_icon_name (region);
+            var name = platform.get_name ();
+            var icon_name = platform.get_icon_name ();
 
             var icon = new Gtk.Image.from_icon_name (icon_name) {
                 pixel_size = 24,

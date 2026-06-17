@@ -21,9 +21,9 @@ public abstract class Highscore.Platform : Object {
         adapter_platforms = {};
     }
 
-    public abstract string get_name (Region region);
+    public abstract string get_name ();
 
-    public virtual string get_icon_name (Region region) {
+    public virtual string get_icon_name () {
         return @"platform-$id-symbolic";
     }
 
@@ -147,8 +147,8 @@ public abstract class Highscore.Platform : Object {
     }
 
     public static int compare_name (Platform a, Platform b, Region region) {
-        var a_name = a.get_name (region);
-        var b_name = b.get_name (region);
+        var a_name = a.get_name ();
+        var b_name = b.get_name ();
 
         return a_name.collate (b_name);
     }

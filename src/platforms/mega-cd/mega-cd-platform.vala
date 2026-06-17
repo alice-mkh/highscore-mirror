@@ -6,7 +6,9 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
         id = "mega-cd";
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == NORTH_AMERICA)
             return _("Sega CD");
 

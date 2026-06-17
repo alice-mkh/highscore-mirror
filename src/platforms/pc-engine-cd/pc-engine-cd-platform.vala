@@ -6,14 +6,18 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
         id = "pc-engine-cd";
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA || region == FRANCE)
             return _("PC Engine CD-ROM²");
 
         return _("TurboGrafx-CD");
     }
 
-    public override string get_icon_name (Region region) {
+    public override string get_icon_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA || region == FRANCE)
             return "platform-pc-engine-cd-symbolic";
 

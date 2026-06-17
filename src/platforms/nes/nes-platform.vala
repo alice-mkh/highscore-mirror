@@ -8,7 +8,9 @@ public class Highscore.Nes.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.NES;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA)
             return _("Famicom");
 
@@ -18,7 +20,9 @@ public class Highscore.Nes.Platform : Highscore.Platform {
         return _("Nintendo (NES)");
     }
 
-    public override string get_icon_name (Region region) {
+    public override string get_icon_name () {
+        var region = RegionUtils.get_current ();
+
         if (region == ASIA)
             return "platform-famicom-symbolic";
 

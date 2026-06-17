@@ -716,7 +716,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 }
             }
 
-            var platform_name = platform.get_name (RegionUtils.get_current ());
+            var platform_name = platform.get_name ();
 
             error_page.show_error (
                 _("Missing Core"),
@@ -1155,7 +1155,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (
-            controller.icon_name ?? platform.get_icon_name (region),
+            controller.icon_name ?? platform.get_icon_name (),
             title,
             _("Click to view controls")
         );

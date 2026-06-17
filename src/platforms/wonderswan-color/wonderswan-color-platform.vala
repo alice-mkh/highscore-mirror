@@ -8,7 +8,7 @@ public class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
         filter_platform = VideoFilterPlatform.WONDERSWAN_COLOR;
     }
 
-    public override string get_name (Region region) {
+    public override string get_name () {
         return _("WonderSwan Color");
     }
 
