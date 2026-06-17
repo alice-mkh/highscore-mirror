@@ -95,14 +95,13 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
             platforms_group.remove (platforms_group.get_row (0));
 
         var register = PlatformRegister.get_instance ();
-        var region = RegionUtils.get_current ();
 
         var platforms = new List<Platform> ();
 
         foreach (var platform in core.get_platforms ())
             platforms.prepend (register.get_platform (platform));
 
-        platforms.sort_with_data ((a, b) => Platform.compare_name (a, b, region));
+        platforms.sort (Platform.compare_name);
 
         foreach (var platform in platforms) {
             var name = platform.get_name ();

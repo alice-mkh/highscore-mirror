@@ -37,11 +37,9 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     private void reload () {
         clear ();
 
-        var region = RegionUtils.get_current ();
-
         var manager = FirmwareManager.get_instance ();
         var platforms = PlatformRegister.get_instance ().get_all_platforms (
-            region, INCLUDE_ADAPTERS
+            INCLUDE_ADAPTERS
         );
 
         foreach (var platform in platforms) {

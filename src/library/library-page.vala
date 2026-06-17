@@ -398,9 +398,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         platforms_section.remove_all ();
 
-        var platforms = PlatformRegister.get_instance ().get_all_platforms (
-            RegionUtils.get_current ()
-        );
+        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
 
         foreach (var platform in platforms) {
             var item = new LibrarySidebarItem (PLATFORM, platform);

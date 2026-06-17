@@ -207,8 +207,7 @@ public class Highscore.Application : Adw.Application {
 
         filters.append (all_filter);
 
-        var region = RegionUtils.get_current ();
-        var platforms = register.get_all_platforms (region);
+        var platforms = register.get_all_platforms ();
         foreach (var platform in platforms) {
             var filter = new Gtk.FileFilter ();
             filter.name = platform.get_name ();

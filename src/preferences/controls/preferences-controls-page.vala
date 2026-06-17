@@ -24,7 +24,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         clear ();
 
         var region = RegionUtils.get_current ();
-        var platforms = PlatformRegister.get_instance ().get_all_platforms (region);
+        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
 
         foreach (var platform in platforms) {
             var controller_set = platform.create_controller_set (null, region);

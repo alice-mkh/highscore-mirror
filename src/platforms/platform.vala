@@ -146,7 +146,7 @@ public abstract class Highscore.Platform : Object {
         return a == b || a.platform == b.platform;
     }
 
-    public static int compare_name (Platform a, Platform b, Region region) {
+    public static int compare_name (Platform a, Platform b) {
         var a_name = a.get_name ();
         var b_name = b.get_name ();
 

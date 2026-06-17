@@ -69,9 +69,8 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
 
         var core_register = CoreRegister.get_instance ();
         var platform_register = PlatformRegister.get_instance ();
-        var region = RegionUtils.get_current ();
         var platforms = platform_register.get_all_platforms (
-            region, INCLUDE_ADAPTERS
+            INCLUDE_ADAPTERS
         );
 
         foreach (var platform in platforms) {

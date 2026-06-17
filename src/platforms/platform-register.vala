@@ -4,7 +4,8 @@ private class Highscore.PlatformRegister : Object {
     [Flags]
     public enum ListPlatformsFlags {
         DEFAULT = 0,
-        INCLUDE_ADAPTERS
+        INCLUDE_ADAPTERS,
+        SORT_BY_ID,
     }
 
     private static PlatformRegister instance;
@@ -37,7 +38,7 @@ private class Highscore.PlatformRegister : Object {
     }
 
 #if UI_PROCESS
-    public List<Platform> get_all_platforms (Region? region, ListPlatformsFlags flags = DEFAULT) {
+    public List<Platform> get_all_platforms (ListPlatformsFlags flags = DEFAULT) {
         var values = platforms.get_values ();
 
         var result = new List<Platform> ();
@@ -48,10 +49,10 @@ private class Highscore.PlatformRegister : Object {
             result.prepend (platform);
         }
 
-        if (region != null)
-            result.sort_with_data ((a, b) => Platform.compare_name (a, b, region));
-        else
+        if (SORT_BY_ID in flags)
             result.sort (Platform.compare);
+        else
+            result.sort (Platform.compare_name);
 
         return result;
     }
