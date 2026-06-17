@@ -9,8 +9,6 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup installed_group;
 
-    private Settings settings;
-
     construct {
         var register = CoreRegister.get_instance ();
         var cores = register.get_cores ();
@@ -34,7 +32,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
             installed_group.add (row);
         }
 
-        rebuild_preferred ();
+        create_preferred ();
 
         if (FlatpakUtils.is_flatpak ()) {
             var suggested = register.get_suggested_cores ();
@@ -58,15 +56,9 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
                 available_group.visible = true;
             }
         }
-
-        settings = new Settings ("app.drey.Highscore");
-        settings.changed["region"].connect (rebuild_preferred);
     }
 
-    private void rebuild_preferred () {
-        while (preferred_group.get_row (0) != null)
-            preferred_group.remove (preferred_group.get_row (0));
-
+    private void create_preferred () {
         var core_register = CoreRegister.get_instance ();
         var platform_register = PlatformRegister.get_instance ();
         var platforms = platform_register.get_all_platforms (

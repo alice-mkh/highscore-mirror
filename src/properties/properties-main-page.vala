@@ -10,8 +10,6 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     public Game game { get; construct; }
     public bool interframe_blending { get; set; }
 
-    private Settings settings;
-
     public PropertiesMainPage (Game game) {
         Object (game: game);
     }
@@ -27,12 +25,6 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
         );
 
         platform_label.label = game.platform.get_name ();
-
-        settings = new Settings ("app.drey.Highscore");
-
-        settings.changed["region"].connect (() => {
-            platform_label.label = game.platform.get_name ();
-        });
 
         game.update_played_time ();
     }
@@ -197,3 +189,4 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
         action_set_enabled ("game.remove-custom-cover", false);
     }
 }
+

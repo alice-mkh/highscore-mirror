@@ -15,7 +15,6 @@ public class Highscore.ControlsDiagram : Adw.Bin {
     public PlatformController? controller { get; set; }
 
     private InputDiagram diagram;
-    private Settings settings;
     private Adw.TimedAnimation highlight_animation;
 
     private Control? highlighted_control;
@@ -26,8 +25,6 @@ public class Highscore.ControlsDiagram : Adw.Bin {
     private HashTable<string, GenericSet<string?>> label_data;
 
     construct {
-        settings = new Settings ("app.drey.Highscore");
-
         diagram = new InputDiagram ();
         child = diagram;
         label_data = new HashTable<string, GenericSet<string>> (str_hash, str_equal);
@@ -43,8 +40,6 @@ public class Highscore.ControlsDiagram : Adw.Bin {
         notify["controller"].connect (reload);
 
         reload ();
-
-        settings.changed["region"].connect (reload);
 
         var target = new Adw.CallbackAnimationTarget (animation_cb);
         highlight_animation = new Adw.TimedAnimation (

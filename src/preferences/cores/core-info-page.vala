@@ -19,8 +19,6 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
 
     public Hs.CoreDescriptor core { get; construct; }
 
-    private Settings settings;
-
     public CoreInfoPage (Hs.CoreDescriptor core) {
         Object (core: core);
     }
@@ -37,10 +35,7 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         else
             website_row.visible = false;
 
-        rebuild_platforms ();
-
-        settings = new Settings ("app.drey.Highscore");
-        settings.changed["region"].connect (rebuild_platforms);
+        create_platforms ();
 
         foreach (var author in core.authors) {
             var row = new Adw.ActionRow () {
@@ -90,10 +85,7 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         });
     }
 
-    private void rebuild_platforms () {
-        while (platforms_group.get_row (0) != null)
-            platforms_group.remove (platforms_group.get_row (0));
-
+    private void create_platforms () {
         var register = PlatformRegister.get_instance ();
 
         var platforms = new List<Platform> ();

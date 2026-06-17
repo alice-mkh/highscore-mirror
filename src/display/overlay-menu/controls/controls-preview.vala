@@ -167,7 +167,6 @@ public class Highscore.ControlsPreview : Adw.Bin {
 
     private uint n_players;
     private ControlsPreviewPage[] previews;
-    private Settings settings;
 
     public ControlsPreview (GamepadController controller, Runner runner) {
         Object (controller: controller, runner: runner);
@@ -196,15 +195,13 @@ public class Highscore.ControlsPreview : Adw.Bin {
 
         var manager = InputDeviceManager.get_instance ();
 
-        reload ();
+        for (uint i = 0; i < n_players; i++)
+            set_page_for_player (i);
+
         sync_actions ();
 
         manager.device_changed.connect (device_changed_cb);
         runner.controller_type_changed.connect (controller_type_changed_cb);
-
-        settings = new Settings ("app.drey.Highscore");
-
-        settings.changed["region"].connect (reload);
     }
 
     ~ControlsPreview () {
@@ -218,11 +215,6 @@ public class Highscore.ControlsPreview : Adw.Bin {
 
     static construct {
         set_css_name ("controls-preview");
-    }
-
-    private void reload () {
-        for (uint i = 0; i < n_players; i++)
-            set_page_for_player (i);
     }
 
     public void prev_player () {
@@ -360,3 +352,4 @@ public class Highscore.ControlsPreview : Adw.Bin {
         next_player ();
     }
 }
+

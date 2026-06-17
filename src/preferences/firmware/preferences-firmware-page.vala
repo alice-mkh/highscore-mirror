@@ -5,38 +5,7 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
 
-    private HashTable<Firmware, FirmwareRow> rows;
-    private Settings settings;
-
     construct {
-        rows = new HashTable<Firmware, FirmwareRow> (direct_hash, direct_equal);
-        settings = new Settings ("app.drey.Highscore");
-
-        settings.changed["region"].connect (reload);
-
-        reload ();
-    }
-
-    static construct {
-        install_action ("firmware.install", null, widget => {
-            var self = widget as PreferencesFirmwarePage;
-
-            self.open_and_install_firmware.begin ();
-        });
-
-        typeof (DropOverlay).ensure ();
-    }
-
-    private void clear () {
-        while (contents.get_group (0) != null)
-            contents.remove (contents.get_group (0));
-
-        rows.remove_all ();
-    }
-
-    private void reload () {
-        clear ();
-
         var manager = FirmwareManager.get_instance ();
         var platforms = PlatformRegister.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
@@ -53,7 +22,6 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
 
             foreach (var f in list.list_firmware ()) {
                 var row = new FirmwareRow (f);
-                rows[f] = row;
                 group.add (row);
 
                 try {
@@ -65,6 +33,16 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
 
             contents.add (group);
         }
+    }
+
+    static construct {
+        install_action ("firmware.install", null, widget => {
+            var self = widget as PreferencesFirmwarePage;
+
+            self.open_and_install_firmware.begin ();
+        });
+
+        typeof (DropOverlay).ensure ();
     }
 
     private async void open_and_install_firmware () {

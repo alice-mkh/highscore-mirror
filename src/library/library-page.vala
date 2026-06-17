@@ -330,20 +330,13 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         starred_item = new LibrarySidebarItem (STARRED, null);
         main_section.append (starred_item);
 
-        settings.changed["region"].connect (() => {
-            reload_platforms ();
+        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
 
-            if (sidebar.selected_item != null) {
-                var item = sidebar.selected_item as LibrarySidebarItem;
+        foreach (var platform in platforms) {
+            var item = new LibrarySidebarItem (PLATFORM, platform);
 
-                show_platform (item);
-            }
-        });
-
-        reload_platforms ();
-
-        sidebar.selected = all_games_item.get_index ();
-        show_platform (all_games_item);
+            platforms_section.append (item);
+        }
 
         var library = Library.get_instance ();
         library.game_added.connect (() => {
@@ -383,33 +376,11 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         set_focusing_sidebar (false);
 
         notify["show-empty-platforms"].connect (update_visibility);
-    }
-
-    private void reload_platforms () {
-        var selected = sidebar.selected_item;
-        Platform? prev_platform = null;
-
-        if (selected != null) {
-            var item = selected as LibrarySidebarItem;
-
-            if (item.view_type == PLATFORM)
-                prev_platform = item.platform;
-        }
-
-        platforms_section.remove_all ();
-
-        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
-
-        foreach (var platform in platforms) {
-            var item = new LibrarySidebarItem (PLATFORM, platform);
-
-            platforms_section.append (item);
-
-            if (item.platform == prev_platform)
-                sidebar.selected = item.get_index ();
-        }
 
         update_visibility ();
+
+        sidebar.selected = all_games_item.get_index ();
+        show_platform (all_games_item);
     }
 
     static construct {

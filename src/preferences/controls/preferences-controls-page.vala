@@ -5,24 +5,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
 
-    private Settings settings;
-
     construct {
-        settings = new Settings ("app.drey.Highscore");
-
-        settings.changed["region"].connect (reload);
-
-        reload ();
-    }
-
-    private void clear () {
-        while (contents.get_group (0) != null)
-            contents.remove (contents.get_group (0));
-    }
-
-    private void reload () {
-        clear ();
-
         var platforms = PlatformRegister.get_instance ().get_all_platforms ();
 
         foreach (var platform in platforms) {

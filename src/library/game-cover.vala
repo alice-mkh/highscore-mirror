@@ -50,7 +50,6 @@ private class Highscore.GameCover : Gtk.Widget {
     private uint map_idle_id;
     private Cancellable cancellable;
     private bool has_cover;
-    private Settings settings;
 
     construct {
         overflow = HIDDEN;
@@ -83,9 +82,6 @@ private class Highscore.GameCover : Gtk.Widget {
         notify["width-for-height"].connect (queue_resize);
 
         cancellable = new Cancellable ();
-        settings = new Settings ("app.drey.Highscore");
-
-        settings.changed["region"].connect (reload_icon);
     }
 
     static construct {
