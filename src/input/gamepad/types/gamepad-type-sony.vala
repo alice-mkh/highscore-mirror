@@ -57,19 +57,11 @@ public class Highscore.GamepadTypeSony : GamepadType {
         start_position = TOP_RIGHT;
 
         if (model == DUALSHOCK_4) {
-            // Translators: Up until PS5 PlayStation controllers used the ⭕ button
-            // as select and the ❌ button as cancel in Japan, and the other way
-            // around in the rest of the world. This string can be "circle" if the
-            // ⭕ button should be used as select (Japan) or "cross" if ❌ is
-            // select. Other values are unsupported.
-            var playstation_select = _("cross");
+            var region = RegionUtils.get_current ();
 
-            if (playstation_select == "cross")
-                east_is_select = false;
-            else if (playstation_select == "circle")
-                east_is_select = true;
-            else
-                error ("Unsupported DualShock 4 select button value");
+            // Up until PS5 PlayStation controllers used the circle button as
+            // select and the x button as cancel in Japan
+            east_is_select = (region == ASIA);
         }
     }
 
