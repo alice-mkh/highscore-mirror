@@ -3,8 +3,8 @@
 public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
-    public ControllerSet (Game? game, Region region) {
-        Object (game: game, region: region);
+    public ControllerSet (Game? game) {
+        Object (game: game);
     }
 
     construct {
@@ -36,7 +36,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
 
         add_pause (controller);
 
-        if (region == ASIA)
+        if (RegionUtils.get_current () == ASIA)
             controller.diagram_name = "sega-mark-iii";
 
         add_controller (controller);
@@ -95,7 +95,7 @@ public class Highscore.MasterSystem.ControllerSet : PlatformControllerSet {
         });
         controller.add_control ("system", pause_button);
 
-        if (region == ASIA)
+        if (RegionUtils.get_current () == ASIA)
             pause_button.color = YELLOW;
     }
 

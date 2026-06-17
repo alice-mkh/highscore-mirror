@@ -3,14 +3,15 @@
 public class Highscore.Nes.ControllerSet : PlatformControllerSet {
     private const double PADDLE_SPEED = 4;
 
-    public ControllerSet (Game? game, Region region) {
-        Object (game: game, region: region);
+    public ControllerSet (Game? game) {
+        Object (game: game);
     }
 
     construct {
         platform = NES;
         n_players = Hs.NES_MAX_PLAYERS;
 
+        var region = RegionUtils.get_current ();
         bool is_famicom = region == ASIA;
 
         var controller = new PlatformController (

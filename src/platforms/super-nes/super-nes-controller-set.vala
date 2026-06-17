@@ -1,14 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SuperNes.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game, Region region) {
-        Object (game: game, region: region);
+    public ControllerSet (Game? game) {
+        Object (game: game);
     }
 
     construct {
         platform = SUPER_NES;
         n_players = Hs.SUPER_NES_MAX_PLAYERS;
 
+        var region = RegionUtils.get_current ();
         bool is_famicom = region == ASIA;
 
         var controller = new PlatformController (

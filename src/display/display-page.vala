@@ -1127,9 +1127,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var region = RegionUtils.get_current ();
-
-        var controller_set = runner.platform.create_controller_set (game, region);
+        var controller_set = runner.platform.create_controller_set (game);
         var controller_type = runner.get_controller_type (0);
         var controller = controller_set.get_controller (controller_type);
 

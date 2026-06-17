@@ -22,10 +22,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     construct {
-        controller_set = platform.create_controller_set (
-            game, RegionUtils.get_current ()
-        );
-
+        controller_set = platform.create_controller_set (game);
         controller_type = controller_set.default_controller;
 
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);

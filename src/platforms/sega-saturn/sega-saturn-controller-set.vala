@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game, Region region) {
-        Object (game: game, region: region);
+    public ControllerSet (Game? game) {
+        Object (game: game);
     }
 
     construct {
@@ -49,6 +49,7 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
         var dpad = controller.get_control ("dpad") as DpadControl;
         dpad.behavior = LOOSE;
 
+        var region = RegionUtils.get_current ();
         if (region == ASIA) {
             controller.get_control ("a").color = GREEN;
             controller.get_control ("b").color = YELLOW;

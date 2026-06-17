@@ -32,7 +32,7 @@ public abstract class Highscore.Platform : Object {
     public abstract string[] get_extensions ();
 
 #if UI_PROCESS
-    public abstract PlatformControllerSet create_controller_set (Game? game, Region region);
+    public abstract PlatformControllerSet create_controller_set (Game? game);
 
     public virtual FirmwareList? create_firmware_list () {
         return null;

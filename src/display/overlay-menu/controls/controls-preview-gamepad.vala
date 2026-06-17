@@ -755,10 +755,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             "gamepad-type", diagram, "gamepad-type", SYNC_CREATE
         );
 
-        controller_set = platform.create_controller_set (
-            game, RegionUtils.get_current ()
-        );
-
+        controller_set = platform.create_controller_set (game);
         controller_type = controller_set.default_controller;
 
         foreach (var section in sections) {

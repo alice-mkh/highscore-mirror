@@ -23,11 +23,10 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     private void reload () {
         clear ();
 
-        var region = RegionUtils.get_current ();
         var platforms = PlatformRegister.get_instance ().get_all_platforms ();
 
         foreach (var platform in platforms) {
-            var controller_set = platform.create_controller_set (null, region);
+            var controller_set = platform.create_controller_set (null);
 
             if (controller_set.platform != platform.platform)
                 continue;

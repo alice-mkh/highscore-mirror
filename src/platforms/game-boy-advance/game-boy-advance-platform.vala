@@ -32,8 +32,8 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
     }
 
 #if UI_PROCESS
-    public override PlatformControllerSet create_controller_set (Game? game, Region region) {
-        return new ControllerSet (game, region);
+    public override PlatformControllerSet create_controller_set (Game? game) {
+        return new ControllerSet (game);
     }
 
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {

@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game, Region region) {
-        Object (game: game, region: region);
+    public ControllerSet (Game? game) {
+        Object (game: game);
     }
 
     construct {
@@ -85,3 +85,4 @@ public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
         set_pressed (runner, player, button, pressed);
     }
 }
+

@@ -1,14 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game, Region region) {
-        Object (game: game, region: region);
+    public ControllerSet (Game? game) {
+        Object (game: game);
     }
 
     construct {
         platform = PC_ENGINE;
         n_players = Hs.PC_ENGINE_MAX_PLAYERS;
 
+        var region = RegionUtils.get_current ();
         bool is_tg16 = region != ASIA && region != FRANCE;
 
         // 2 button controller

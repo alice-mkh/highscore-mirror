@@ -55,9 +55,7 @@ public class Highscore.InputHandler : Object {
         for (int i = 0; i < player_data.length; i++)
             player_data[i] = new PlayerData ();
 
-        controller_set = runner.platform.create_controller_set (
-            runner.game, RegionUtils.get_current ()
-        );
+        controller_set = runner.platform.create_controller_set (runner.game);
 
         // We don't refresh controller set when region changes, just assume that
         // the actual controls will stay the same
