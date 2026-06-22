@@ -1,0 +1,17 @@
+highscore_sources += files([
+  'button-control.vala',
+  'button-handler.vala',
+  'control.vala',
+  'control-color.vala',
+  'control-handler.vala',
+  'dpad-control.vala',
+  'dpad-handler.vala',
+  'pointer-control.vala',
+  'pointer-handler.vala',
+  'rotary-control.vala',
+  'rotary-handler.vala',
+  'stick-control.vala',
+  'stick-handler.vala',
+  'trigger-control.vala',
+  'trigger-handler.vala',
+])

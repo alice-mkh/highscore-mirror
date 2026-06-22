@@ -1,0 +1,16 @@
+highscore_sources += files([
+  'deinterlacing-mode.vala',
+  'tv-signal.vala',
+  'video-filter.vala',
+  'video-filter-description.vala',
+  'video-filter-model.vala',
+  'video-filter-platform.vala',
+  'video-filter-register.vala',
+  'video-filter-setting.vala',
+  'video-filter-uniform.vala',
+  'video-filter-utils.vala',
+])
+
+search_provider_sources += files([
+  'video-filter-platform.vala',
+])

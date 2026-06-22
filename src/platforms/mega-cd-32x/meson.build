@@ -1,0 +1,7 @@
+highscore_sources += files([
+  'mega-cd-32x-platform.vala',
+])
+
+search_provider_sources += files([
+  'mega-cd-32x-platform.vala',
+])
