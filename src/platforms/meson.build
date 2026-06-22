@@ -1,13 +1,3 @@
-highscore_sources += files([
-  'platform.vala',
-  'platform-register.vala',
-])
-
-search_provider_sources += files([
-  'platform.vala',
-  'platform-register.vala',
-])
-
 subdir('atari-2600')
 subdir('atari-7800')
 subdir('atari-lynx')

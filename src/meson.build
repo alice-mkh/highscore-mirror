@@ -4,6 +4,8 @@ highscore_sources = [
   'application.vala',
   'core-register.vala',
   'main-window.vala',
+  'platform.vala',
+  'platform-register.vala',
   'runner-window.vala',
   'standalone-window.vala',
 ]
@@ -15,6 +17,8 @@ highscore_blueprints = [
 ]
 
 search_provider_sources = [
+  'platform.vala',
+  'platform-register.vala',
   'search-provider.vala',
 ]
 
