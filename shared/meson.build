@@ -1,6 +1,4 @@
 shared_sources = files([
-  'dmabuf.c',
-  'dmabuf.vala',
   'platform-server-factory.vala',
   'util.vala',
 ])
