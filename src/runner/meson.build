@@ -8,4 +8,5 @@ highscore_sources += files([
 ])
 
 subdir('layouts')
+subdir('process')
 subdir('screen')

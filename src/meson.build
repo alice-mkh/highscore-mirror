@@ -16,6 +16,10 @@ highscore_blueprints = [
   'standalone-window.blp',
 ]
 
+runner_sources = [
+  shared_sources,
+]
+
 search_provider_sources = [
   'platform.vala',
   'platform-register.vala',
@@ -39,7 +43,10 @@ subdir('welcome')
 subdir('widgets')
 
 highscore_deps = [
-  shared_deps,
+  config_dep,
+
+  egl,
+  epoxy,
   gee,
   gio,
   gio_unix,
@@ -58,7 +65,36 @@ highscore_deps = [
   sqlite,
   gl,
   vulkan,
+  posix_ext,
+  m,
   valac.find_library('linux'),
+]
+
+runner_deps = [
+  config_dep,
+
+  egl,
+  epoxy,
+  gio,
+  gio_unix,
+  gl,
+  gtk,
+  gmodule,
+  libhighscore,
+  pulse,
+  m,
+  valac.find_library('posix'),
+  posix_ext,
+]
+
+search_provider_deps = [
+  config_dep,
+
+  gee,
+  gio,
+  gtk,
+  sqlite,
+  libhighscore,
 ]
 
 resource_conf = configuration_data()
@@ -99,6 +135,25 @@ highscore_vala_args = [
   '--disable-since-check',
 ]
 
+runner_c_args = [
+  '-DRUNNER_PROCESS',
+  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
+  '-DG_LOG_DOMAIN="Highscore-Runner"',
+  '-Wno-unused-parameter',
+]
+
+runner_vala_args = [
+  '-D', 'RUNNER_PROCESS',
+  '--vapidir=@0@'.format(vapidir),
+  '--disable-since-check',
+]
+
+search_provider_c_args = [
+  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
+  '-DG_LOG_DOMAIN="HighscoreSearchProvider"',
+  '-DSEARCH_PROVIDER',
+]
+
 highscore_lib = static_library(
   'highscore',
   highscore_sources + highscore_resources,
@@ -123,21 +178,14 @@ executable('highscore',
   install: true,
 )
 
-search_provider_c_args = [
-  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
-  '-DG_LOG_DOMAIN="HighscoreSearchProvider"',
-  '-DSEARCH_PROVIDER',
-]
-
-search_provider_deps = [
-  config_dep,
-
-  gee,
-  gio,
-  gtk,
-  sqlite,
-  libhighscore,
-]
+executable('highscore-runner', runner_sources,
+  dependencies: runner_deps,
+  include_directories: confinc,
+  c_args: runner_c_args,
+  vala_args: runner_vala_args,
+  install_dir: libexecdir,
+  install: true,
+)
 
 executable ('highscore-search-provider',
   search_provider_sources,

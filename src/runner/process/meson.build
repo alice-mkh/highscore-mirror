@@ -1,6 +1,4 @@
-runner_sources = [
-  shared_sources,
-
+runner_sources += files([
   'platforms/atari-2600.vala',
   'platforms/atari-7800.vala',
   'platforms/game-boy.vala',
@@ -28,36 +26,4 @@ runner_sources = [
   'runner.vala',
   'runner-server.vala',
   'software-renderer.vala',
-]
-
-runner_deps = [
-  shared_deps,
-  gio,
-  gio_unix,
-  gtk,
-  gmodule,
-  pulse,
-  valac.find_library('posix'),
-]
-
-runner_c_args = [
-  '-DRUNNER_PROCESS',
-  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
-  '-DG_LOG_DOMAIN="Highscore-Runner"',
-  '-Wno-unused-parameter',
-]
-
-runner_vala_args = [
-  '-D', 'RUNNER_PROCESS',
-  '--vapidir=@0@'.format(vapidir),
-  '--disable-since-check',
-]
-
-executable('highscore-runner', runner_sources,
-  dependencies: runner_deps,
-  include_directories: confinc,
-  c_args: runner_c_args,
-  vala_args: runner_vala_args,
-  install_dir: libexecdir,
-  install: true,
-)
+])
