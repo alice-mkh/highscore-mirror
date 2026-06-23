@@ -3,6 +3,10 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER_PROCESS
 public class Highscore.NintendoDs.Server : PlatformServer {
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     public async void set_lid_closed (bool closed) throws Error {
         var ds_core = core as Hs.NintendoDsCore;
         ds_core.set_lid_closed (closed);

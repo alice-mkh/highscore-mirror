@@ -118,11 +118,7 @@ public class Highscore.RunnerProcess : Object {
             DO_NOT_LOAD_PROPERTIES
         );
 
-        platform_proxies[platform] = yield create_platform_proxy (
-            platform,
-            connection,
-            "/app/drey/Highscore/Runner/"
-        );
+        platform_proxies[platform] = yield create_platform_proxy (platform);
 
         var last_platform = platform;
         while (true) {
@@ -131,9 +127,7 @@ public class Highscore.RunnerProcess : Object {
                 break;
 
             platform_proxies[base_platform] = yield create_platform_proxy (
-                base_platform,
-                connection,
-                "/app/drey/Highscore/Runner/"
+                base_platform
             );
 
             last_platform = base_platform;
@@ -142,13 +136,21 @@ public class Highscore.RunnerProcess : Object {
         var guest_platform = platform.get_guest_platform ();
         if (guest_platform != UNKNOWN && !(guest_platform in platform_proxies)) {
             platform_proxies[guest_platform] = yield create_platform_proxy (
-                guest_platform,
-                connection,
-                "/app/drey/Highscore/Runner/"
+                guest_platform
             );
         }
 
         running = true;
+    }
+
+    private async Object? create_platform_proxy (Hs.Platform platform) throws Error {
+        var register = PlatformRegister.get_instance ();
+        var p = register.get_platform (platform);
+        var name = platform.get_name ();
+
+        return yield p.create_proxy (
+            connection, @"/app/drey/Highscore/Runner/$name"
+        );
     }
 
     public Object? get_platform_proxy (Hs.Platform platform) {

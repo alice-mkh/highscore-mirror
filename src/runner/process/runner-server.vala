@@ -62,10 +62,7 @@ public class Highscore.RunnerServer : Object {
 
         Hs.Platform[] registered_platforms = {};
 
-        register_platform_server (
-            runner, platform, connection,
-            "/app/drey/Highscore/Runner/"
-        );
+        register_platform_server (platform, connection);
         registered_platforms += platform;
 
         var last_platform = platform;
@@ -74,22 +71,25 @@ public class Highscore.RunnerServer : Object {
             if (base_platform == last_platform)
                 break;
 
-            register_platform_server (
-                runner, base_platform, connection,
-                "/app/drey/Highscore/Runner/"
-            );
+            register_platform_server (base_platform, connection);
 
             registered_platforms += base_platform;
             last_platform = base_platform;
         }
 
         var guest_platform = platform.get_guest_platform ();
-        if (guest_platform != UNKNOWN && !(guest_platform in registered_platforms)) {
-            register_platform_server (
-                runner, guest_platform, connection,
-                "/app/drey/Highscore/Runner/"
-            );
-        }
+        if (guest_platform != UNKNOWN && !(guest_platform in registered_platforms))
+            register_platform_server (guest_platform, connection);
+    }
+
+    private uint register_platform_server (Hs.Platform platform, DBusConnection connection) throws Error {
+        var register = PlatformRegister.get_instance ();
+        var p = register.get_platform (platform);
+        var name = platform.get_name ();
+
+        return p.register_server (
+            runner, connection, @"/app/drey/Highscore/Runner/$name"
+        );
     }
 
     public async void load_rom (string[] rom_paths, string save_path) throws Error {

@@ -66,6 +66,18 @@ public abstract class Highscore.Platform : Object {
         return null;
     }
 
+    public virtual async Object? create_proxy (DBusConnection connection, string path) throws Error {
+        return null;
+    }
+#endif
+
+#if RUNNER_PROCESS
+    public virtual uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
+        return 0;
+    }
+#endif
+
+#if UI_PROCESS
     public virtual Platform get_effective_platform (Game game) {
         return game.platform;
     }

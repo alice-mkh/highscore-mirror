@@ -41,5 +41,15 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
     public override SnapshotPlatformMetadata? create_snapshot_metadata () {
         return new SnapshotMetadata ();
     }
+
+    public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
+        return yield connection.get_proxy<Proxy> (null, path);
+    }
+#endif
+
+#if RUNNER_PROCESS
+    public override uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
+        return connection.register_object<Server> (path, new Server (runner));
+    }
 #endif
 }

@@ -62,9 +62,11 @@ private class Highscore.PlatformRegister : Object {
         return platforms[platform];
     }
 
+#if !RUNNER_PROCESS
     public Platform? get_platform_by_id (string id) {
         return platforms_by_id[id];
     }
+#endif
 
 #if UI_PROCESS
     public List<Platform> list_platforms_for_mime_type (string mime) {

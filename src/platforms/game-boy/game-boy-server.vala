@@ -3,6 +3,10 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER_PROCESS
 public class Highscore.GameBoy.Server : PlatformServer {
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     public async void set_model (Hs.GameBoyModel model) throws Error {
         var gb_core = core as Hs.GameBoyCore;
         gb_core.set_model (model);

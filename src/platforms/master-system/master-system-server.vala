@@ -3,6 +3,10 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER_PROCESS
 public class Highscore.MasterSystem.Server : PlatformServer {
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     public async uint get_players () throws Error {
         var sms_core = core as Hs.MasterSystemCore;
         return sms_core.get_players ();

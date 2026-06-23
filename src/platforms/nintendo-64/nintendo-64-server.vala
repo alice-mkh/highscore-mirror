@@ -3,6 +3,10 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER_PROCESS
 public class Highscore.Nintendo64.Server : PlatformServer {
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     public async uint get_players () throws Error {
         var n64_core = core as Hs.Nintendo64Core;
         return n64_core.get_players ();

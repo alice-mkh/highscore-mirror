@@ -36,5 +36,15 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
     }
+
+    public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
+        return yield connection.get_proxy<Proxy> (null, path);
+    }
+#endif
+
+#if RUNNER_PROCESS
+    public override uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
+        return connection.register_object<Server> (path, new Server (runner));
+    }
 #endif
 }

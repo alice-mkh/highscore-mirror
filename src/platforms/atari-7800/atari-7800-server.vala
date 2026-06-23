@@ -3,6 +3,10 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER_PROCESS
 public class Highscore.Atari7800.Server : PlatformServer {
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     public async Hs.Atari7800Controller get_controller (uint player) throws Error {
         var atari_core = core as Hs.Atari7800Core;
         return atari_core.get_controller (player);

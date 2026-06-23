@@ -5,6 +5,10 @@
 public class Highscore.PlayStation.Server : PlatformServer {
     public signal void dualshock_mode_changed (uint player);
 
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     construct {
         var psx_core = core as Hs.PlayStationCore;
         psx_core.dualshock_mode_changed.connect (player => {

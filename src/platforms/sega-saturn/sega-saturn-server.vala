@@ -3,6 +3,10 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER_PROCESS
 public class Highscore.SegaSaturn.Server : PlatformServer {
+    public Server (Runner runner) {
+        Object (runner: runner);
+    }
+
     public async uint get_players () throws Error {
         var saturn_core = core as Hs.SegaSaturnCore;
         return saturn_core.get_players ();
