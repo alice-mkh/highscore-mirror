@@ -12,7 +12,6 @@ data/schemas/platform.gschema.xml
 data/schemas/state.gschema.xml
 data/app.drey.Highscore.desktop.in.in
 data/app.drey.Highscore.metainfo.xml.in.in
-runner/main.vala
 src/display/display-page.blp
 src/display/display-page.vala
 src/display/overlay-menu/controls/controls-preview.vala
@@ -171,6 +170,7 @@ src/properties/properties-main-page.blp
 src/properties/properties-main-page.vala
 src/properties/properties-preferences-page.blp
 src/properties/properties-preferences-page.vala
+src/runner/process/main.vala
 src/snapshot/snapshot-list.blp
 src/snapshot/snapshot-manager.vala
 src/snapshot/snapshot-row.blp
