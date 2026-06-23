@@ -90,6 +90,16 @@ python3 = python.find_installation('python3')
 # FIXME: Remove this once meson is fixed
 add_global_arguments('-w', language: 'c')
 
+add_global_arguments(
+  '-DGETTEXT_PACKAGE="@0@"'.format(meson.project_name()),
+  language: 'c'
+)
+
+add_global_arguments(
+  '--vapidir=@0@'.format(vapidir),
+  language: 'vala'
+)
+
 subdir('data')
 subdir('help')
 subdir('shared')

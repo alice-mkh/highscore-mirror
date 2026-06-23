@@ -124,34 +124,27 @@ highscore_resources = gnome.compile_resources('highscore-resources',
 
 highscore_c_args = [
   '-DUI_PROCESS',
-  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
   '-DG_LOG_DOMAIN="Highscore"',
   '-DLIBFEEDBACK_USE_UNSTABLE_API',
 ]
 
 highscore_vala_args = [
   '-D', 'UI_PROCESS',
-  '--vapidir=@0@'.format(vapidir),
-  '--disable-since-check',
 ]
 
 runner_c_args = [
   '-DRUNNER_PROCESS',
-  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
   '-DG_LOG_DOMAIN="Highscore-Runner"',
   '-Wno-unused-parameter',
 ]
 
 runner_vala_args = [
   '-D', 'RUNNER_PROCESS',
-  '--vapidir=@0@'.format(vapidir),
-  '--disable-since-check',
 ]
 
 search_provider_c_args = [
-  '-DGETTEXT_PACKAGE="' + meson.project_name () + '"',
-  '-DG_LOG_DOMAIN="HighscoreSearchProvider"',
   '-DSEARCH_PROVIDER',
+  '-DG_LOG_DOMAIN="Highscore-SearchProvider"',
 ]
 
 highscore_lib = static_library(
