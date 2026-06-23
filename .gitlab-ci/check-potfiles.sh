@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
-srcdirs="src shared runner search-provider"
+srcdirs="src"
 uidirs="src"
-desktopdirs="data search-provider"
+blpdirs="src"
+desktopdirs="data"
 
 # find source files that contain gettext keywords
 files=$(grep -lR --include='*.c' --include='*.vala' '\(gettext\|[^I_)]_\)(' $srcdirs)
