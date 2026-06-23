@@ -3,6 +3,7 @@ highscore_sources += files([
   'cd-utils.vala',
   'crc-utils.c',
   'crc-utils.vala',
+  'debug.vala',
   'debug-info.vala',
   'file-utils.vala',
   'fingerprint.vala',
@@ -19,6 +20,10 @@ highscore_sources += files([
   'time-utils.vala',
   'title-utils.vala',
   'widget-utils.vala',
+])
+
+runner_sources += files([
+  'debug.vala',
 ])
 
 search_provider_sources += files([
