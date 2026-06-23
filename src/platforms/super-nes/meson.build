@@ -9,6 +9,7 @@ highscore_sources += files([
 ])
 
 runner_sources += files([
+  'super-nes-platform.vala',
   'super-nes-server.vala',
 ])
 

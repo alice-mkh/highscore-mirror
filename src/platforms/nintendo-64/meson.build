@@ -20,6 +20,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'nintendo-64-platform.vala',
   'nintendo-64-server.vala',
 ])
 

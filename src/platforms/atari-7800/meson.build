@@ -12,6 +12,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'atari-7800-platform.vala',
   'atari-7800-server.vala',
 ])
 

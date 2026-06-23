@@ -6,6 +6,10 @@ highscore_sources += files([
   'game-gear-screen-set.vala',
 ])
 
+runner_sources += files([
+  'game-gear-platform.vala',
+])
+
 search_provider_sources += files([
   'game-gear-platform.vala',
 ])

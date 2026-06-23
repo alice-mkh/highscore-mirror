@@ -5,6 +5,10 @@ highscore_sources += files([
   'game-boy-advance-screen-set.vala',
 ])
 
+runner_sources += files([
+  'game-boy-advance-platform.vala',
+])
+
 search_provider_sources += files([
   'game-boy-advance-platform.vala',
 ])

@@ -3,6 +3,10 @@ highscore_sources += files([
   'game-boy-color-screen-set.vala',
 ])
 
+runner_sources += files([
+  'game-boy-color-platform.vala',
+])
+
 search_provider_sources += files([
   'game-boy-color-platform.vala',
 ])

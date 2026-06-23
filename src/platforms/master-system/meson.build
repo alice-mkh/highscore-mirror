@@ -15,6 +15,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'master-system-platform.vala',
   'master-system-server.vala',
 ])
 

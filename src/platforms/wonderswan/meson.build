@@ -8,6 +8,10 @@ highscore_sources += files([
   'wonderswan-screen-set.vala',
 ])
 
+runner_sources += files([
+  'wonderswan-platform.vala',
+])
+
 search_provider_sources += files([
   'wonderswan-platform.vala',
 ])

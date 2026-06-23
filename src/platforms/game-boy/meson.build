@@ -16,6 +16,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'game-boy-platform.vala',
   'game-boy-server.vala',
 ])
 

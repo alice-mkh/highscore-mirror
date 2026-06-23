@@ -36,6 +36,7 @@ runner_sources += files([
   'fd-utils.vala',
   'memfd.c',
   'memfd.vala',
+  'region.vala',
 ])
 
 search_provider_sources += files([

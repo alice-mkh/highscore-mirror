@@ -15,6 +15,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'sega-saturn-platform.vala',
   'sega-saturn-server.vala',
 ])
 

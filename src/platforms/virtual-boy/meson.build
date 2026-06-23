@@ -14,6 +14,10 @@ highscore_blueprints += files([
   'virtual-boy-stereo-switcher.blp',
 ])
 
+runner_sources += files([
+  'virtual-boy-platform.vala',
+])
+
 search_provider_sources += files([
   'virtual-boy-platform.vala',
 ])

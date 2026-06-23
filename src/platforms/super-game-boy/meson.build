@@ -5,6 +5,10 @@ highscore_sources += files([
   'super-game-boy-runner-delegate.vala',
 ])
 
+runner_sources += files([
+  'super-game-boy-platform.vala',
+])
+
 search_provider_sources += files([
   'super-game-boy-platform.vala',
 ])

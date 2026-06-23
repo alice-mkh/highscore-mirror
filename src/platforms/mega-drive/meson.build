@@ -8,6 +8,7 @@ highscore_sources += files([
 ])
 
 runner_sources += files([
+  'mega-drive-platform.vala',
   'mega-drive-server.vala',
 ])
 

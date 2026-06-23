@@ -6,6 +6,7 @@ highscore_sources += files([
 ])
 
 runner_sources += files([
+  'sg-1000-platform.vala',
   'sg-1000-server.vala',
 ])
 

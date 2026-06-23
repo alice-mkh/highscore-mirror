@@ -12,6 +12,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'pc-engine-platform.vala',
   'pc-engine-server.vala',
 ])
 

@@ -16,6 +16,8 @@ highscore_blueprints = [
 ]
 
 runner_sources = [
+  'platform.vala',
+  'platform-register.vala',
   'platform-server-factory.vala',
 ]
 

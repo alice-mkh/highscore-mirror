@@ -18,6 +18,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'nintendo-ds-platform.vala',
   'nintendo-ds-server.vala',
 ])
 

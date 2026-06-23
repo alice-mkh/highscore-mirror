@@ -9,6 +9,10 @@ highscore_sources += files([
   'atari-lynx-screen-set.vala',
 ])
 
+runner_sources += files([
+  'atari-lynx-platform.vala',
+])
+
 search_provider_sources += files([
   'atari-lynx-platform.vala',
 ])

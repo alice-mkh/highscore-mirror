@@ -6,6 +6,10 @@ highscore_sources += files([
   'neo-geo-pocket-screen-set.vala',
 ])
 
+runner_sources += files([
+  'neo-geo-pocket-platform.vala',
+])
+
 search_provider_sources += files([
   'neo-geo-pocket-platform.vala',
 ])

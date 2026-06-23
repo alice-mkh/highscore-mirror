@@ -11,6 +11,10 @@ highscore_sources += files([
   'video-filter-utils.vala',
 ])
 
+runner_sources += files([
+  'video-filter-platform.vala',
+])
+
 search_provider_sources += files([
   'video-filter-platform.vala',
 ])

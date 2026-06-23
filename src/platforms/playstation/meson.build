@@ -16,6 +16,7 @@ highscore_blueprints += files([
 ])
 
 runner_sources += files([
+  'playstation-platform.vala',
   'playstation-server.vala',
 ])
 
