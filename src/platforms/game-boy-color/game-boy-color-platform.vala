@@ -11,7 +11,7 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         filter_platform = VideoFilterPlatform.GAME_BOY_COLOR;
     }
 
-#if UI_PROCESS
+#if APP
     public override Highscore.ScreenSet? create_screen_set (
         Highscore.ScreenSet.Mode mode,
         Game game,

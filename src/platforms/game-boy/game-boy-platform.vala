@@ -10,7 +10,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         extensions = { "gb", "sgb" };
         filter_platform = VideoFilterPlatform.GAME_BOY;
 
-#if UI_PROCESS
+#if APP
         add_color_correction_preference (new ColorCorrectionPreference (
             GAME_BOY,
             "color-correction-mode",
@@ -32,7 +32,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 #endif
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }
@@ -101,7 +101,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     }
 #endif
 
-#if RUNNER_PROCESS
+#if RUNNER
     public override uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
         return connection.register_object<Server> (path, new Server (runner));
     }

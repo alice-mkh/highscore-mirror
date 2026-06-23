@@ -15,7 +15,7 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
         extensions = { "bin+cue", "chd" };
     }
 
-#if UI_PROCESS
+#if APP
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
     }

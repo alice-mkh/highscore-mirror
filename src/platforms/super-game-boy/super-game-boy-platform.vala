@@ -10,7 +10,7 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         extensions = {};
     }
 
-#if UI_PROCESS
+#if APP
     public override Highscore.Platform get_effective_platform (Game game) {
         return GameBoy.Model.get_effective_platform (game);
     }

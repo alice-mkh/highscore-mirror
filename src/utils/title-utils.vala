@@ -22,7 +22,7 @@ namespace Highscore.TitleUtils {
         "Le", "Les", "La", "El", "Las", "Los", "Lo", "I", "Il", "Gli", "L'"
     };
 
-#if UI_PROCESS
+#if APP
     private const string[] TITLES_WITH_NUMBERS = {
         "1869 - Erlebte",
         "1941 - Counter",

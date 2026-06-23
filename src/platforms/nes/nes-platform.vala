@@ -22,7 +22,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.NES;
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }
@@ -44,7 +44,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
     }
 #endif
 
-#if RUNNER_PROCESS
+#if RUNNER
     public override uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
         return connection.register_object<Server> (path, new Server (runner));
     }

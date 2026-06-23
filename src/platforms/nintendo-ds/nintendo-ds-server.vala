@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [DBus (name = "app.drey.Highscore.Runner")]
-#if RUNNER_PROCESS
+#if RUNNER
 public class Highscore.NintendoDs.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);

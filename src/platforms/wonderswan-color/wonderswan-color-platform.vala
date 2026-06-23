@@ -12,7 +12,7 @@ public class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
         filter_platform = VideoFilterPlatform.WONDERSWAN_COLOR;
     }
 
-#if UI_PROCESS
+#if APP
     public override Highscore.ScreenSet? create_screen_set (
         Highscore.ScreenSet.Mode mode,
         Game game,

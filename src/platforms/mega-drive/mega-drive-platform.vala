@@ -17,7 +17,7 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.MEGA_DRIVE;
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }
@@ -39,7 +39,7 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
     }
 #endif
 
-#if RUNNER_PROCESS
+#if RUNNER
     public override uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
         return connection.register_object<Server> (path, new Server (runner));
     }

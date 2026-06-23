@@ -122,28 +122,32 @@ highscore_resources = gnome.compile_resources('highscore-resources',
 )
 
 highscore_c_args = [
-  '-DUI_PROCESS',
+  '-DAPP',
   '-DG_LOG_DOMAIN="Highscore"',
   '-DLIBFEEDBACK_USE_UNSTABLE_API',
 ]
 
 highscore_vala_args = [
-  '-D', 'UI_PROCESS',
+  '-D', 'APP',
 ]
 
 runner_c_args = [
-  '-DRUNNER_PROCESS',
+  '-DRUNNER',
   '-DG_LOG_DOMAIN="Highscore-Runner"',
   '-Wno-unused-parameter',
 ]
 
 runner_vala_args = [
-  '-D', 'RUNNER_PROCESS',
+  '-D', 'RUNNER',
 ]
 
 search_provider_c_args = [
   '-DSEARCH_PROVIDER',
   '-DG_LOG_DOMAIN="Highscore-SearchProvider"',
+]
+
+search_provider_vala_args = [
+  '-D', 'SEARCH_PROVIDER',
 ]
 
 highscore_lib = static_library(
@@ -183,6 +187,7 @@ executable ('highscore-search-provider',
   search_provider_sources,
   dependencies: search_provider_deps,
   c_args: search_provider_c_args,
+  vala_args: search_provider_vala_args,
   include_directories: confinc,
   install: true,
   install_dir: libexecdir

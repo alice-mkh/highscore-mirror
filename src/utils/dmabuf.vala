@@ -16,7 +16,7 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
     private int stride;
     private int fd;
 
-#if RUNNER_PROCESS
+#if RUNNER
     public Dmabuf.export (GLuint texture) throws DmabufError {
         if (NO_DMABUF in Debug.get_flags ())
             throw new DmabufError.UNAVAILABLE ("Dmabuf support disabled");
@@ -67,7 +67,7 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
             Posix.close (fd);
     }
 
-#if RUNNER_PROCESS
+#if RUNNER
     public Variant serialize_metadata () {
         return new Variant (
             "(iiitii)", width, height, fourcc, modifier, offset, stride
@@ -87,7 +87,7 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
         return fd;
     }
 
-#if RUNNER_PROCESS
+#if RUNNER
     private static extern bool check_available ();
 
     private static extern bool export_dmabuf (

@@ -12,7 +12,7 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.GAME_GEAR;
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }

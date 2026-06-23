@@ -12,7 +12,7 @@ public class Highscore.NeoGeoPocketColor.Platform : NeoGeoPocket.Platform {
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET_COLOR;
     }
 
-#if UI_PROCESS
+#if APP
     public override Highscore.ScreenSet? create_screen_set (
         Highscore.ScreenSet.Mode mode,
         Game game,

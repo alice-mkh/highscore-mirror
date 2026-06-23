@@ -14,19 +14,19 @@ public abstract class Highscore.Platform : Object {
 
     public Platform guest { get; private set; }
 
-#if UI_PROCESS
+#if APP
     private ColorCorrectionPreference[] color_correction_preferences;
 #endif
     private Platform[] adapter_platforms;
 
     construct {
-#if UI_PROCESS
+#if APP
         color_correction_preferences = {};
 #endif
         adapter_platforms = {};
     }
 
-#if UI_PROCESS
+#if APP
     public abstract PlatformControllerSet create_controller_set (Game? game);
 
     public virtual FirmwareList? create_firmware_list () {
@@ -71,13 +71,13 @@ public abstract class Highscore.Platform : Object {
     }
 #endif
 
-#if RUNNER_PROCESS
+#if RUNNER
     public virtual uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
         return 0;
     }
 #endif
 
-#if UI_PROCESS
+#if APP
     public virtual Platform get_effective_platform (Game game) {
         return game.platform;
     }

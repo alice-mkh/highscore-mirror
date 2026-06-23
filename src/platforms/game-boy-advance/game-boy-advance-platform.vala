@@ -11,7 +11,7 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.GAME_BOY_ADVANCE;
 
-#if UI_PROCESS
+#if APP
         add_color_correction_preference (new ColorCorrectionPreference (
             GAME_BOY_ADVANCE,
             "color-correction-mode",
@@ -23,7 +23,7 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
 #endif
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }

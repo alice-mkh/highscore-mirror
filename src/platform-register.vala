@@ -37,7 +37,7 @@ private class Highscore.PlatformRegister : Object {
         platforms_by_id[platform.id] = platform;
     }
 
-#if UI_PROCESS
+#if APP
     public List<Platform> get_all_platforms (ListPlatformsFlags flags = DEFAULT) {
         var values = platforms.get_values ();
 
@@ -62,13 +62,13 @@ private class Highscore.PlatformRegister : Object {
         return platforms[platform];
     }
 
-#if !RUNNER_PROCESS
+#if !RUNNER
     public Platform? get_platform_by_id (string id) {
         return platforms_by_id[id];
     }
 #endif
 
-#if UI_PROCESS
+#if APP
     public List<Platform> list_platforms_for_mime_type (string mime) {
         var values = platforms.get_values ();
         var result = new List<Platform> ();

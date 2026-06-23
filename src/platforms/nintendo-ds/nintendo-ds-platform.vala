@@ -11,7 +11,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NINTENDO_DS;
 
-#if UI_PROCESS
+#if APP
         add_color_correction_preference (new ColorCorrectionPreference (
             NINTENDO_DS,
             "color-correction-mode",
@@ -23,7 +23,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
 #endif
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }
@@ -58,7 +58,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
     }
 #endif
 
-#if RUNNER_PROCESS
+#if RUNNER
     public override uint register_server (Runner runner, DBusConnection connection, string path) throws Error {
         return connection.register_object<Server> (path, new Server (runner));
     }

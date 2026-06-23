@@ -6,7 +6,7 @@
 #include <epoxy/egl.h>
 #include <unistd.h>
 
-#if RUNNER_PROCESS
+#if RUNNER
 
 gboolean
 highscore_dmabuf_check_available (void)

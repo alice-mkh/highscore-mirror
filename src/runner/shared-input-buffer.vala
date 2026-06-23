@@ -13,7 +13,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     private Metadata* metadata;
     private Hs.InputState* input_state;
 
-#if RUNNER_PROCESS
+#if RUNNER
     public SharedInputBuffer (Hs.Platform platform) {
         fd = Memfd.create ("[highscore-runner input buffer]");
 
@@ -31,7 +31,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
 #endif
 
     ~SharedInputBuffer () {
-#if RUNNER_PROCESS
+#if RUNNER
             if (metadata.semaphore.destroy () != 0)
                 critical ("Failed to destroy semaphore: %s", strerror (Posix.errno));
 #endif
@@ -83,7 +83,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
             critical ("Failed to unlock semaphore: %s", strerror (Posix.errno));
     }
 
-#if RUNNER_PROCESS
+#if RUNNER
     public Hs.InputState copy_input_state () {
         @lock ();
         var ret = *input_state;

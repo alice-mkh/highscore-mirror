@@ -12,7 +12,7 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET;
     }
 
-#if UI_PROCESS
+#if APP
     public override PlatformControllerSet create_controller_set (Game? game) {
         return new ControllerSet (game);
     }

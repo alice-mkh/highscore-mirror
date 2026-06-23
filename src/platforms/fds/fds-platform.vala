@@ -10,7 +10,7 @@ public class Highscore.Fds.Platform : Nes.Platform {
         extensions = { "fds" };
     }
 
-#if UI_PROCESS
+#if APP
     public override Highscore.FirmwareList? create_firmware_list () {
         return new FirmwareList ();
     }

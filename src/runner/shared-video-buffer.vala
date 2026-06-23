@@ -28,7 +28,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
     private Metadata* metadata;
     private uint8* pixels;
 
-#if RUNNER_PROCESS
+#if RUNNER
     public SharedVideoBuffer () {
         fd = Memfd.create ("[highscore-runner video buffer]");
 
@@ -46,7 +46,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 #endif
 
     ~SharedVideoBuffer () {
-#if RUNNER_PROCESS
+#if RUNNER
         if (metadata.semaphore.destroy () != 0)
             critical ("Failed to destroy semaphore: %s", strerror (Posix.errno));
 #endif
@@ -55,7 +55,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Posix.close (fd);
     }
 
-#if RUNNER_PROCESS
+#if RUNNER
     public void resize (size_t size) {
 #else
     private void resize (size_t size) {
@@ -102,7 +102,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
             critical ("Failed to unlock semaphore: %s", strerror (Posix.errno));
     }
 
-#if UI_PROCESS
+#if APP
     public Hs.PixelFormat get_pixel_format () {
         return metadata.format;
     }
@@ -145,14 +145,14 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 #endif
 
     public uint8* get_pixels () {
-#if UI_PROCESS
+#if APP
         resize (metadata.size);
 #endif
 
         return pixels;
     }
 
-#if RUNNER_PROCESS
+#if RUNNER
     public void set_frame_data (
         Hs.PixelFormat format,
         Hs.Rectangle area,
