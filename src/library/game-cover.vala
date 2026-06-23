@@ -93,7 +93,7 @@ private class Highscore.GameCover : Gtk.Widget {
             return;
 
         var platform = game.get_presentation_platform ();
-        empty.icon_name = platform.get_icon_name ();
+        empty.icon_name = platform.icon_name;
     }
 
     private void reload_cover_cb () {

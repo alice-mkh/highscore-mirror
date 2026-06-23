@@ -4,12 +4,10 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
     construct {
         platform = NEO_GEO_POCKET;
         id = "neo-geo-pocket";
+        name = _("Neo Geo Pocket");
+        icon_name = "platform-neo-geo-pocket-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET;
-    }
-
-    public override string get_name () {
-        return _("Neo Geo Pocket");
     }
 
     public override string[] get_mime_types () {

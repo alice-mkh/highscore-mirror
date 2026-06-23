@@ -4,29 +4,20 @@ public class Highscore.Nes.Platform : Highscore.Platform {
     construct {
         platform = NES;
         id = "nes";
+
+        if (RegionUtils.get_current () == ASIA) {
+            name = _("Famicom");
+            icon_name = "platform-famicom-symbolic";
+        } else {
+            /* translators: "Nintendo (NES)" is used instead of
+               "Nintendo Entertainment System" because the
+               full name doesn't fit into the sidebar */
+            name = _("Nintendo (NES)");
+            icon_name = "platform-nes-symbolic";
+        }
+
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.NES;
-    }
-
-    public override string get_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA)
-            return _("Famicom");
-
-        /* translators: "Nintendo (NES)" is used instead of
-           "Nintendo Entertainment System" because the
-           full name doesn't fit into the sidebar */
-        return _("Nintendo (NES)");
-    }
-
-    public override string get_icon_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA)
-            return "platform-famicom-symbolic";
-
-        return "platform-nes-symbolic";
     }
 
     public override string[] get_mime_types () {

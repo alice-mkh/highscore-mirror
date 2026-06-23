@@ -17,7 +17,7 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
                 continue;
 
             var group = new Adw.PreferencesGroup () {
-                title = platform.get_name ()
+                title = platform.name
             };
 
             foreach (var f in list.list_firmware ()) {

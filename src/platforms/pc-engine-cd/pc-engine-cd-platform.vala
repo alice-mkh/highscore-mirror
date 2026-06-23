@@ -4,24 +4,15 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
     construct {
         platform = PC_ENGINE_CD;
         id = "pc-engine-cd";
-    }
 
-    public override string get_name () {
         var region = RegionUtils.get_current ();
-
-        if (region == ASIA || region == FRANCE)
-            return _("PC Engine CD-ROM²");
-
-        return _("TurboGrafx-CD");
-    }
-
-    public override string get_icon_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA || region == FRANCE)
-            return "platform-pc-engine-cd-symbolic";
-
-        return "platform-turbografx-cd-symbolic";
+        if (region == ASIA || region == FRANCE) {
+            name = _("PC Engine CD-ROM²");
+            icon_name = "platform-pc-engine-cd-symbolic";
+        } else {
+            name = _("TurboGrafx-CD");
+            icon_name = "platform-turbografx-cd-symbolic";
+        }
     }
 
     public override string[] get_mime_types () {

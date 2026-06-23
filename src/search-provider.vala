@@ -81,7 +81,7 @@ public class Highscore.SearchProvider : Gtk.Application {
 
             var platform = register.get_platform_by_id (platform_id);
 
-            game_data[uid] = { platform.get_name (), title };
+            game_data[uid] = { platform.name, title };
 
             results += uid;
         }

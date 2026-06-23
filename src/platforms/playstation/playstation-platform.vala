@@ -4,12 +4,10 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
     construct {
         platform = PLAYSTATION;
         id = "playstation";
+        name = _("PlayStation");
+        icon_name = "platform-playstation-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.PLAYSTATION;
-    }
-
-    public override string get_name () {
-        return _("PlayStation");
     }
 
     public override string[] get_mime_types () {

@@ -4,12 +4,10 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
     construct {
         platform = SEGA_SATURN;
         id = "sega-saturn";
+        name = _("Sega Saturn");
+        icon_name = "platform-sega-saturn-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SEGA_SATURN;
-    }
-
-    public override string get_name () {
-        return _("Sega Saturn");
     }
 
     public override string[] get_mime_types () {

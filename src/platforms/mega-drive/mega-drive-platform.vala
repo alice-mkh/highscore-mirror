@@ -4,17 +4,15 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
     construct {
         platform = MEGA_DRIVE;
         id = "mega-drive";
+
+        if (RegionUtils.get_current () == NORTH_AMERICA)
+            name = _("Sega Genesis");
+        else
+            name = _("Mega Drive");
+
+        icon_name = "platform-mega-drive-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.MEGA_DRIVE;
-    }
-
-    public override string get_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == NORTH_AMERICA)
-            return _("Sega Genesis");
-
-        return _("Mega Drive");
     }
 
     public override string[] get_mime_types () {

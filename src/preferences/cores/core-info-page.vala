@@ -96,14 +96,11 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         platforms.sort (Platform.compare_name);
 
         foreach (var platform in platforms) {
-            var name = platform.get_name ();
-            var icon_name = platform.get_icon_name ();
-
             var row = new Adw.ActionRow () {
-                title = name,
+                title = platform.name,
             };
 
-            var icon = new Gtk.Image.from_icon_name (icon_name) {
+            var icon = new Gtk.Image.from_icon_name (platform.icon_name) {
                 pixel_size = 24,
             };
             row.add_prefix (icon);

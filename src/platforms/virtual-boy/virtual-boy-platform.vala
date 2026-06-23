@@ -4,12 +4,10 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
     construct {
         platform = VIRTUAL_BOY;
         id = "virtual-boy";
+        name = _("Virtual Boy");
+        icon_name = "platform-virtual-boy-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.VIRTUAL_BOY;
-    }
-
-    public override string get_name () {
-        return _("Virtual Boy");
     }
 
     public override string[] get_mime_types () {

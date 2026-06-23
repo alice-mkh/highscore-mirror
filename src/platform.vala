@@ -3,6 +3,8 @@
 public abstract class Highscore.Platform : Object {
     public Hs.Platform platform { get; protected set; }
     public string id { get; protected set; }
+    public string name { get; protected set; }
+    public string icon_name { get; protected set; }
 
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
     public VideoFilterPlatform filter_platform { get; protected set; default = UNKNOWN; }
@@ -19,12 +21,6 @@ public abstract class Highscore.Platform : Object {
         color_correction_preferences = {};
 #endif
         adapter_platforms = {};
-    }
-
-    public abstract string get_name ();
-
-    public virtual string get_icon_name () {
-        return @"platform-$id-symbolic";
     }
 
     public abstract string[] get_mime_types ();
@@ -147,10 +143,7 @@ public abstract class Highscore.Platform : Object {
     }
 
     public static int compare_name (Platform a, Platform b) {
-        var a_name = a.get_name ();
-        var b_name = b.get_name ();
-
-        return a_name.collate (b_name);
+        return a.name.collate (b.name);
     }
 
     public static int compare (Platform a, Platform b) {

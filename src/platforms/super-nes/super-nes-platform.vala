@@ -4,20 +4,19 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
     construct {
         platform = SUPER_NES;
         id = "snes";
+
+        if (RegionUtils.get_current () == ASIA) {
+            name = _("Super Famicom");
+        } else {
+            /* translators: "Super Nintendo (SNES)" is used instead of
+               "Super Nintendo Entertainment System" because the full name
+               doesn't fit into the sidebar */
+            name = _("Super Nintendo (SNES)");
+        }
+
+        icon_name = "platform-snes-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SUPER_NES;
-    }
-
-    public override string get_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA)
-            return _("Super Famicom");
-
-        /* translators: "Super Nintendo (SNES)" is used instead of
-           "Super Nintendo Entertainment System" because the full name
-           doesn't fit into the sidebar */
-        return _("Super Nintendo (SNES)");
     }
 
     public override string[] get_mime_types () {

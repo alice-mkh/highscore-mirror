@@ -4,12 +4,10 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
     construct {
         platform = WONDERSWAN;
         id = "wonderswan";
+        name = _("WonderSwan");
+        icon_name = "platform-wonderswan-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.WONDERSWAN;
-    }
-
-    public override string get_name () {
-        return _("WonderSwan");
     }
 
     public override string[] get_mime_types () {

@@ -4,12 +4,10 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
     construct {
         platform = ATARI_7800;
         id = "atari-7800";
+        name = _("Atari 7800");
+        icon_name = "platform-atari-7800-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.ATARI_7800;
-    }
-
-    public override string get_name () {
-        return _("Atari 7800");
     }
 
     public override string[] get_mime_types () {

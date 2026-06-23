@@ -4,15 +4,13 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
     construct {
         platform = MEGA_CD;
         id = "mega-cd";
-    }
 
-    public override string get_name () {
-        var region = RegionUtils.get_current ();
+        if (RegionUtils.get_current () == NORTH_AMERICA)
+            name = _("Sega CD");
+        else
+            name = _("Mega-CD");
 
-        if (region == NORTH_AMERICA)
-            return _("Sega CD");
-
-        return _("Mega-CD");
+        icon_name = "platform-mega-cd-symbolic";
     }
 
     public override string[] get_mime_types () {

@@ -4,29 +4,22 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
     construct {
         platform = PC_ENGINE;
         id = "pc-engine";
+
+        var region = RegionUtils.get_current ();
+        if (region == ASIA || region == FRANCE) {
+            name = _("PC Engine");
+            icon_name = "platform-pc-engine-symbolic";
+        } else {
+            if (region == EUROPE)
+                name = _("TurboGrafx");
+            else
+                name = _("TurboGrafx-16");
+
+            icon_name = "platform-turbografx-16-symbolic";
+        }
+
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.PC_ENGINE;
-    }
-
-    public override string get_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA || region == FRANCE)
-            return _("PC Engine");
-
-        if (region == EUROPE)
-            return _("TurboGrafx");
-
-        return _("TurboGrafx-16");
-    }
-
-    public override string get_icon_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA || region == FRANCE)
-            return "platform-pc-engine-symbolic";
-
-        return "platform-turbografx-16-symbolic";
     }
 
     public override string[] get_mime_types () {

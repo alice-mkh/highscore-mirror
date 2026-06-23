@@ -35,8 +35,8 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
                 break;
             case PLATFORM:
                 assert (platform != null);
-                title = platform.get_name ();
-                icon_name = platform.get_icon_name ();
+                title = platform.name;
+                icon_name = platform.icon_name;
                 break;
             default:
                 assert_not_reached ();
@@ -649,8 +649,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 break;
             case PLATFORM:
                 current_platform = item.platform;
-                content_title.title = item.platform.get_name ();
-                empty_page.icon_name = current_platform.get_icon_name ();
+                content_title.title = item.platform.name;
+                empty_page.icon_name = current_platform.icon_name;
                 empty_page.title = _("No Games Found");
                 empty_page.description = _("Add some games to your library");
                 empty_page_child.visible = true;

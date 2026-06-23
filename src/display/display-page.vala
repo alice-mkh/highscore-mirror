@@ -716,11 +716,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 }
             }
 
-            var platform_name = platform.get_name ();
-
             error_page.show_error (
                 _("Missing Core"),
-                _("No %s core found").printf (platform_name),
+                _("No %s core found").printf (platform.name),
                 "application-x-addon-symbolic"
             );
             set_page ("error");
@@ -1153,7 +1151,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (
-            controller.icon_name ?? platform.get_icon_name (),
+            controller.icon_name ?? platform.icon_name,
             title,
             _("Click to view controls")
         );

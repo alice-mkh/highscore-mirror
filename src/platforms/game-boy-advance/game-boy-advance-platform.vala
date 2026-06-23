@@ -4,6 +4,8 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
     construct {
         platform = GAME_BOY_ADVANCE;
         id = "game-boy-advance";
+        name = _("Game Boy Advance");
+        icon_name = "platform-game-boy-advance-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.GAME_BOY_ADVANCE;
 
@@ -17,10 +19,6 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
             ColorCorrectionMode.bind_settings
         ));
 #endif
-    }
-
-    public override string get_name () {
-        return _("Game Boy Advance");
     }
 
     public override string[] get_mime_types () {

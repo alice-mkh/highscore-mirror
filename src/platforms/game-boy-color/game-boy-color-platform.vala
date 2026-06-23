@@ -4,11 +4,9 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
     construct {
         platform = GAME_BOY_COLOR;
         id = "game-boy-color";
+        name = _("Game Boy Color");
+        icon_name = "platform-game-boy-color-symbolic";
         filter_platform = VideoFilterPlatform.GAME_BOY_COLOR;
-    }
-
-    public override string get_name () {
-        return _("Game Boy Color");
     }
 
     public override string[] get_mime_types () {

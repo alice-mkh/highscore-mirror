@@ -4,17 +4,15 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
     construct {
         platform = MASTER_SYSTEM;
         id = "master-system";
+
+        if (RegionUtils.get_current () == ASIA)
+            name = _("Sega Mark III");
+        else
+            name = _("Master System");
+
+        icon_name = "platform-master-system-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.MASTER_SYSTEM;
-    }
-
-    public override string get_name () {
-        var region = RegionUtils.get_current ();
-
-        if (region == ASIA)
-            return _("Sega Mark III");
-
-        return _("Master System");
     }
 
     public override string[] get_mime_types () {

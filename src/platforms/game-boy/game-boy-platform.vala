@@ -4,6 +4,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     construct {
         platform = GAME_BOY;
         id = "game-boy";
+        name = _("Game Boy");
+        icon_name = "platform-game-boy-symbolic";
         filter_platform = VideoFilterPlatform.GAME_BOY;
 
 #if UI_PROCESS
@@ -26,10 +28,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             GameBoyAdvance.ColorCorrectionMode.bind_settings
         ));
 #endif
-    }
-
-    public override string get_name () {
-        return _("Game Boy");
     }
 
     public override string[] get_mime_types () {

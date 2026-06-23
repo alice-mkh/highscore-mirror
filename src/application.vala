@@ -209,8 +209,9 @@ public class Highscore.Application : Adw.Application {
 
         var platforms = register.get_all_platforms ();
         foreach (var platform in platforms) {
-            var filter = new Gtk.FileFilter ();
-            filter.name = platform.get_name ();
+            var filter = new Gtk.FileFilter () {
+                name = platform.name,
+            };
 
             foreach (var mime_type in platform.get_mime_types ())
                 filter.add_mime_type (mime_type);

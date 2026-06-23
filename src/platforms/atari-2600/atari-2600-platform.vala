@@ -4,12 +4,10 @@ public class Highscore.Atari2600.Platform : Highscore.Platform {
     construct {
         platform = ATARI_2600;
         id = "atari-2600";
+        name = _("Atari 2600");
+        icon_name = "platform-atari-2600-symbolic";
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.ATARI_2600;
-    }
-
-    public override string get_name () {
-        return _("Atari 2600");
     }
 
     public override string[] get_mime_types () {

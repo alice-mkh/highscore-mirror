@@ -4,12 +4,10 @@ public class Highscore.GameGear.Platform : Highscore.Platform {
     construct {
         platform = GAME_GEAR;
         id = "game-gear";
+        name = _("Game Gear");
+        icon_name = "platform-game-gear-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.GAME_GEAR;
-    }
-
-    public override string get_name () {
-        return _("Game Gear");
     }
 
     public override string[] get_mime_types () {

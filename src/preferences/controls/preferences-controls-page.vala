@@ -17,7 +17,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             var controllers = controller_set.get_controllers ();
 
             var group = new Adw.PreferencesGroup () {
-                title = platform.get_name ()
+                title = platform.name
             };
 
             foreach (var controller in controllers) {
@@ -36,10 +36,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             activatable = true,
         };
 
-        string? icon_name = controller.icon_name;
-
-        if (icon_name == null)
-            icon_name = platform.get_icon_name ();
+        var icon_name = controller.icon_name ?? platform.icon_name;
 
         var icon = new Gtk.Image.from_icon_name (icon_name) {
             valign = CENTER

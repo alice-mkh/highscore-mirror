@@ -70,16 +70,13 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
             if (cores.length == 1)
                 continue;
 
-            var name = platform.get_name ();
-            var icon_name = platform.get_icon_name ();
-
-            var icon = new Gtk.Image.from_icon_name (icon_name) {
+            var icon = new Gtk.Image.from_icon_name (platform.icon_name) {
                 pixel_size = 24,
             };
 
             if (cores.length == 0) {
                 var row = new Adw.ActionRow () {
-                    title = name,
+                    title = platform.name,
                 };
 
                 row.add_prefix (icon);
@@ -92,7 +89,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
                 preferred_group.add (row);
             } else {
                 var row = new Adw.ComboRow () {
-                    title = name,
+                    title = platform.name,
                 };
 
                 row.add_prefix (icon);

@@ -4,6 +4,8 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
     construct {
         platform = NINTENDO_DS;
         id = "nintendo-ds";
+        name = _("Nintendo DS");
+        icon_name = "platform-nintendo-ds-symbolic";
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NINTENDO_DS;
 
@@ -17,10 +19,6 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
             ColorCorrectionMode.bind_settings
         ));
 #endif
-    }
-
-    public override string get_name () {
-        return _("Nintendo DS");
     }
 
     public override string[] get_mime_types () {
