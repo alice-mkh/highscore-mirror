@@ -4,8 +4,6 @@ shared_sources = files([
   'dmabuf.vala',
   'memfd-util.c',
   'platform-server-factory.vala',
-  'shared-input-buffer.vala',
-  'shared-video-buffer.vala',
   'util.vala',
 ])
 
