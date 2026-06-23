@@ -1,5 +1,4 @@
 shared_sources = files([
-  'platform-server-factory.vala',
   'util.vala',
 ])
 
