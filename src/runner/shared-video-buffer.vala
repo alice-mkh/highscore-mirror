@@ -30,7 +30,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 
 #if RUNNER_PROCESS
     public SharedVideoBuffer () {
-        fd = memfd_create ("[highscore-runner video buffer]");
+        fd = Memfd.create ("[highscore-runner video buffer]");
 
         resize (0);
 

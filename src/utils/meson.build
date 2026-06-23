@@ -13,6 +13,8 @@ highscore_sources += files([
   'input-direction.vala',
   'license-utils.vala',
   'math-utils.vala',
+  'memfd.c',
+  'memfd.vala',
   'placeholder-model.vala',
   'region.vala',
   'resource-utils.vala',
@@ -24,6 +26,8 @@ highscore_sources += files([
 
 runner_sources += files([
   'debug.vala',
+  'memfd.c',
+  'memfd.vala',
 ])
 
 search_provider_sources += files([

@@ -15,7 +15,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
 
 #if RUNNER_PROCESS
     public SharedInputBuffer (Hs.Platform platform) {
-        fd = memfd_create ("[highscore-runner input buffer]");
+        fd = Memfd.create ("[highscore-runner input buffer]");
 
         resize (sizeof (Hs.InputState));
 

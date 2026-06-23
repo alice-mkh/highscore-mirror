@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore {
-    public extern int memfd_create (string name);
-
     public Bytes create_bytes_real (uint8[] data) {
         return new Bytes (data);
     }
