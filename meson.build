@@ -34,7 +34,6 @@ libexecdir = prefix / get_option('libexecdir')
 datadir = prefix / get_option('datadir')
 localedir = prefix / get_option ('localedir')
 
-shared_dir = meson.project_source_root () / 'shared'
 srcdir = meson.project_source_root () / 'src'
 vapidir = meson.project_source_root () / 'vapi'
 
@@ -52,7 +51,7 @@ config_h.set_quoted('RUNNER_PATH', libexecdir / 'highscore-runner')
 
 configure_file(output: 'config.h', configuration: config_h)
 
-config_dep = valac.find_library('config', dirs: shared_dir)
+config_dep = valac.find_library('config', dirs: srcdir)
 
 confinc = include_directories('.')
 
