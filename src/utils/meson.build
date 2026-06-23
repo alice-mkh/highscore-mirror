@@ -1,5 +1,6 @@
 highscore_sources += files([
   'analog-utils.vala',
+  'bytes-utils.vala',
   'cd-utils.vala',
   'crc-utils.c',
   'crc-utils.vala',
@@ -7,6 +8,7 @@ highscore_sources += files([
   'debug-info.vala',
   'dmabuf.c',
   'dmabuf.vala',
+  'fd-utils.vala',
   'file-utils.vala',
   'fingerprint.vala',
   'flatpak-utils.vala',
@@ -27,9 +29,11 @@ highscore_sources += files([
 ])
 
 runner_sources += files([
+  'bytes-utils.vala',
   'debug.vala',
   'dmabuf.c',
   'dmabuf.vala',
+  'fd-utils.vala',
   'memfd.c',
   'memfd.vala',
 ])

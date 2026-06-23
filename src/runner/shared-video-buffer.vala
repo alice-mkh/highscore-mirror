@@ -39,7 +39,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
     }
 #else
     public SharedVideoBuffer (UnixInputStream stream) {
-        fd = unwrap_fd (stream);
+        fd = FdUtils.unwrap (stream);
 
         resize (0);
     }

@@ -101,7 +101,6 @@ add_global_arguments(
 
 subdir('data')
 subdir('help')
-subdir('shared')
 subdir('src')
 subdir('po')
 subdir('tests')

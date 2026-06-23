@@ -101,17 +101,17 @@ public class Highscore.RunnerServer : Object {
     }
 
     public async UnixInputStream get_input_buffer () throws Error {
-        return wrap_fd (input_buffer);
+        return FdUtils.wrap (input_buffer);
     }
 
     public async UnixInputStream get_video_buffer () throws Error {
-        return wrap_fd (video_buffer);
+        return FdUtils.wrap (video_buffer);
     }
 
     public async UnixInputStream get_dmabuf (out Variant metadata) throws Error {
         metadata = dmabuf.serialize_metadata ();
 
-        return wrap_fd (dmabuf);
+        return FdUtils.wrap (dmabuf);
     }
 
     public async void stop () throws Error {

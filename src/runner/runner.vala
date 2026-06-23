@@ -253,7 +253,7 @@ public class Highscore.Runner : Object {
         try {
             if (is_dmabuf) {
                 Variant metadata;
-                int fd = unwrap_fd (yield proxy.get_dmabuf (out metadata));
+                int fd = FdUtils.unwrap (yield proxy.get_dmabuf (out metadata));
 
                 dmabuf = new Dmabuf (fd, metadata);
             } else {

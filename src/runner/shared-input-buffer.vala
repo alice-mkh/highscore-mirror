@@ -24,7 +24,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     }
 #else
     public SharedInputBuffer (UnixInputStream stream) {
-        fd = unwrap_fd (stream);
+        fd = FdUtils.unwrap (stream);
 
         resize (size);
     }

@@ -1,6 +1,4 @@
 highscore_sources = [
-  shared_sources,
-
   'application.vala',
   'core-register.vala',
   'main-window.vala',
@@ -18,7 +16,6 @@ highscore_blueprints = [
 ]
 
 runner_sources = [
-  shared_sources,
   'platform-server-factory.vala',
 ]
 
