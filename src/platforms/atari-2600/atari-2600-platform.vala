@@ -6,16 +6,10 @@ public class Highscore.Atari2600.Platform : Highscore.Platform {
         id = "atari-2600";
         name = _("Atari 2600");
         icon_name = "platform-atari-2600-symbolic";
+        mime_types = { "application/x-atari-2600-rom" };
+        extensions = { "a26" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.ATARI_2600;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-atari-2600-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "a26" };
     }
 
 #if UI_PROCESS

@@ -18,16 +18,10 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
             icon_name = "platform-turbografx-16-symbolic";
         }
 
+        mime_types = { "application/x-pc-engine-rom" };
+        extensions = { "pce" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.PC_ENGINE;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-pc-engine-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "pce" };
     }
 
 #if UI_PROCESS

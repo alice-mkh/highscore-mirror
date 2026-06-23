@@ -17,14 +17,8 @@ public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
             name = _("Mega Drive 32X");
 
         icon_name = "platform-mega-drive-32x-symbolic";
+        mime_types = { "application/x-genesis-32x-rom" };
+        extensions = { "32x", "mdx" };
         filter_platform = VideoFilterPlatform.MEGA_DRIVE_32X;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-genesis-32x-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "32x", "mdx" };
     }
 }

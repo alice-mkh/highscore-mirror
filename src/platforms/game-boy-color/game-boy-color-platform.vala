@@ -6,15 +6,9 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
         id = "game-boy-color";
         name = _("Game Boy Color");
         icon_name = "platform-game-boy-color-symbolic";
+        mime_types = { "application/x-gameboy-color-rom" };
+        extensions = { "gbc", "cgb" };
         filter_platform = VideoFilterPlatform.GAME_BOY_COLOR;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-gameboy-color-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "gbc", "cgb" };
     }
 
 #if UI_PROCESS

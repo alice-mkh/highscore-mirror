@@ -13,14 +13,9 @@ public class Highscore.PcEngineCd.Platform : PcEngine.Platform {
             name = _("TurboGrafx-CD");
             icon_name = "platform-turbografx-cd-symbolic";
         }
-    }
 
-    public override string[] get_mime_types () {
-        return { "application/x-cue", "application/x-mame-chd" };
-    }
-
-    public override string[] get_extensions () {
-        return { "bin+cue", "chd" };
+        mime_types = { "application/x-cue", "application/x-mame-chd" };
+        extensions = { "bin+cue", "chd" };
     }
 
 #if UI_PROCESS

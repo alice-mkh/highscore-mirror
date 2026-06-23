@@ -6,16 +6,10 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         id = "sega-saturn";
         name = _("Sega Saturn");
         icon_name = "platform-sega-saturn-symbolic";
+        mime_types = { "application/x-cue", "application/x-mame-chd" };
+        extensions = { "bin+cue", "chd" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SEGA_SATURN;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-cue", "application/x-mame-chd" };
-    }
-
-    public override string[] get_extensions () {
-        return { "bin+cue", "chd" };
     }
 
 #if UI_PROCESS

@@ -6,16 +6,10 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         id = "neo-geo-pocket";
         name = _("Neo Geo Pocket");
         icon_name = "platform-neo-geo-pocket-symbolic";
+        mime_types = { "application/x-neo-geo-pocket-rom" };
+        extensions = { "ngp" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-neo-geo-pocket-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "ngp" };
     }
 
 #if UI_PROCESS

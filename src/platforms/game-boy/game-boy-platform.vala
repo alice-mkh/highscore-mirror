@@ -6,6 +6,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         id = "game-boy";
         name = _("Game Boy");
         icon_name = "platform-game-boy-symbolic";
+        mime_types = { "application/x-gameboy-rom" };
+        extensions = { "gb", "sgb" };
         filter_platform = VideoFilterPlatform.GAME_BOY;
 
 #if UI_PROCESS
@@ -28,14 +30,6 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             GameBoyAdvance.ColorCorrectionMode.bind_settings
         ));
 #endif
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-gameboy-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "gb", "sgb" };
     }
 
 #if UI_PROCESS

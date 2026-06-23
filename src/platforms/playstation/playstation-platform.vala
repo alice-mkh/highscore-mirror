@@ -6,16 +6,10 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         id = "playstation";
         name = _("PlayStation");
         icon_name = "platform-playstation-symbolic";
+        mime_types = { "application/x-cue", "application/x-mame-chd" };
+        extensions = { "bin+cue", "bin+cue+sbi", "chd" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.PLAYSTATION;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-cue", "application/x-mame-chd" };
-    }
-
-    public override string[] get_extensions () {
-        return { "bin+cue", "bin+cue+sbi", "chd" };
     }
 
 #if UI_PROCESS

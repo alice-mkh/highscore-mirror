@@ -75,9 +75,7 @@ private class Highscore.PlatformRegister : Object {
             if (platform.guest != null)
                 continue;
 
-            var mime_types = platform.get_mime_types ();
-
-            if (mime in mime_types)
+            if (mime in platform.mime_types)
                 result.prepend (platform);
         }
 
@@ -90,11 +88,8 @@ private class Highscore.PlatformRegister : Object {
         var values = platforms.get_values ();
         var ret = new Gee.TreeSet<string> ();
 
-        foreach (var platform in values) {
-            var mime_types = platform.get_mime_types ();
-
-            ret.add_all_array (mime_types);
-        }
+        foreach (var platform in values)
+            ret.add_all_array (platform.mime_types);
 
         return ret;
     }

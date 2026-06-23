@@ -11,16 +11,10 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
             name = _("Master System");
 
         icon_name = "platform-master-system-symbolic";
+        mime_types = { "application/x-sms-rom" };
+        extensions = { "sms" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.MASTER_SYSTEM;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-sms-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "sms" };
     }
 
 #if UI_PROCESS

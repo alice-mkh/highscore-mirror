@@ -11,14 +11,8 @@ public class Highscore.MegaCd.Platform : MegaDrive.Platform {
             name = _("Mega-CD");
 
         icon_name = "platform-mega-cd-symbolic";
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-cue", "application/x-mame-chd" };
-    }
-
-    public override string[] get_extensions () {
-        return { "bin+cue", "chd" };
+        mime_types = { "application/x-cue", "application/x-mame-chd" };
+        extensions = { "bin+cue", "chd" };
     }
 
 #if UI_PROCESS

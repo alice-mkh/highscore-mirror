@@ -15,16 +15,10 @@ public class Highscore.SuperNes.Platform : Highscore.Platform {
         }
 
         icon_name = "platform-snes-symbolic";
+        mime_types = { "application/vnd.nintendo.snes.rom" };
+        extensions = { "sfc", "smc" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SUPER_NES;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/vnd.nintendo.snes.rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "sfc", "smc" };
     }
 
 #if UI_PROCESS

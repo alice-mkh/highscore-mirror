@@ -6,6 +6,9 @@ public abstract class Highscore.Platform : Object {
     public string name { get; protected set; }
     public string icon_name { get; protected set; }
 
+    public string[] mime_types { get; protected set; }
+    public string[] extensions { get; protected set; }
+
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
     public VideoFilterPlatform filter_platform { get; protected set; default = UNKNOWN; }
 
@@ -22,10 +25,6 @@ public abstract class Highscore.Platform : Object {
 #endif
         adapter_platforms = {};
     }
-
-    public abstract string[] get_mime_types ();
-
-    public abstract string[] get_extensions ();
 
 #if UI_PROCESS
     public abstract PlatformControllerSet create_controller_set (Game? game);

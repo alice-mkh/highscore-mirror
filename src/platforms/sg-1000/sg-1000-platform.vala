@@ -6,16 +6,10 @@ public class Highscore.Sg1000.Platform : Highscore.Platform {
         id = "sg-1000";
         name = _("SG-1000");
         icon_name = "platform-sg-1000-symbolic";
+        mime_types = { "application/x-sg1000-rom" };
+        extensions = { "sg" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.SG1000;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-sg1000-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "sg" };
     }
 
 #if UI_PROCESS

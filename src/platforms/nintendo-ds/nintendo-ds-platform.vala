@@ -6,6 +6,8 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         id = "nintendo-ds";
         name = _("Nintendo DS");
         icon_name = "platform-nintendo-ds-symbolic";
+        mime_types = { "application/x-nintendo-ds-rom" };
+        extensions = { "nds" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NINTENDO_DS;
 
@@ -19,14 +21,6 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
             ColorCorrectionMode.bind_settings
         ));
 #endif
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-nintendo-ds-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "nds" };
     }
 
 #if UI_PROCESS

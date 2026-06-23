@@ -596,11 +596,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     }
 
     private string get_platform_hint (Platform platform) {
-        var extensions = platform.get_extensions ();
-
         string[] bold_extensions = {};
 
-        foreach (var ext in extensions)
+        foreach (var ext in platform.extensions)
             bold_extensions += @"<b>$ext</b>";
 
         return _("Game file extensions: %s").printf (

@@ -6,16 +6,10 @@ public class Highscore.VirtualBoy.Platform : Highscore.Platform {
         id = "virtual-boy";
         name = _("Virtual Boy");
         icon_name = "platform-virtual-boy-symbolic";
+        mime_types = { "application/x-virtual-boy-rom" };
+        extensions = { "vb" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.VIRTUAL_BOY;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-virtual-boy-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "vb" };
     }
 
 #if UI_PROCESS

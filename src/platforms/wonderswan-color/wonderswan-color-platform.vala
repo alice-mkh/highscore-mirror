@@ -6,16 +6,10 @@ public class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
         id = "wonderswan-color";
         name = _("WonderSwan Color");
         icon_name = "platform-wonderswan-color-symbolic";
+        mime_types = { "application/x-wonderswan-color-rom" };
+        extensions = { "wsc" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.WONDERSWAN_COLOR;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-wonderswan-color-rom", };
-    }
-
-    public override string[] get_extensions () {
-        return { "wsc" };
     }
 
 #if UI_PROCESS

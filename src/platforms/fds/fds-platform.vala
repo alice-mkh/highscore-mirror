@@ -6,14 +6,8 @@ public class Highscore.Fds.Platform : Nes.Platform {
         id = "fds";
         name = _("Famicom Disk System");
         icon_name = "platform-fds-symbolic";
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-fds-disk" };
-    }
-
-    public override string[] get_extensions () {
-        return { "fds" };
+        mime_types = { "application/x-fds-disk" };
+        extensions = { "fds" };
     }
 
 #if UI_PROCESS

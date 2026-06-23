@@ -6,16 +6,10 @@ public class Highscore.Nintendo64.Platform : Highscore.Platform {
         id = "nintendo-64";
         name = _("Nintendo 64");
         icon_name = "platform-nintendo-64-symbolic";
+        mime_types = { "application/x-n64-rom" };
+        extensions = { "n64", "z64", "v64" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.NINTENDO_64;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-n64-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "n64", "z64", "v64" };
     }
 
 #if UI_PROCESS

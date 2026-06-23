@@ -16,16 +16,10 @@ public class Highscore.Nes.Platform : Highscore.Platform {
             icon_name = "platform-nes-symbolic";
         }
 
+        mime_types = { "application/x-nes-rom" };
+        extensions = { "nes", "nez" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.NES;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-nes-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "nes", "nez" };
     }
 
 #if UI_PROCESS

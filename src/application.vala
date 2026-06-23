@@ -213,7 +213,7 @@ public class Highscore.Application : Adw.Application {
                 name = platform.name,
             };
 
-            foreach (var mime_type in platform.get_mime_types ())
+            foreach (var mime_type in platform.mime_types)
                 filter.add_mime_type (mime_type);
 
             filters.append (filter);

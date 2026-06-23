@@ -6,16 +6,10 @@ public class Highscore.NeoGeoPocketColor.Platform : NeoGeoPocket.Platform {
         id = "neo-geo-pocket-color";
         name = _("Neo Geo Pocket Color");
         icon_name = "platform-neo-geo-pocket-color-symbolic";
+        mime_types = { "application/x-neo-geo-pocket-color-rom" };
+        extensions = { "ngc" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NEO_GEO_POCKET_COLOR;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-neo-geo-pocket-color-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "ngc" };
     }
 
 #if UI_PROCESS

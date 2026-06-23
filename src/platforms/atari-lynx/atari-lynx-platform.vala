@@ -6,16 +6,10 @@ public class Highscore.AtariLynx.Platform : Highscore.Platform {
         id = "atari-lynx";
         name = _("Atari Lynx");
         icon_name = "platform-atari-lynx-symbolic";
+        mime_types = { "application/x-atari-lynx-rom" };
+        extensions = { "lnx" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.ATARI_LYNX;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-atari-lynx-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "lnx" };
     }
 
 #if UI_PROCESS

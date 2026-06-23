@@ -11,16 +11,10 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
             name = _("Mega Drive");
 
         icon_name = "platform-mega-drive-symbolic";
+        mime_types = { "application/x-genesis-rom" };
+        extensions = { "gen", "smd", "sgd" };
         filter_categories = CONSOLE;
         filter_platform = VideoFilterPlatform.MEGA_DRIVE;
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-genesis-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "gen", "smd", "sgd" };
     }
 
 #if UI_PROCESS

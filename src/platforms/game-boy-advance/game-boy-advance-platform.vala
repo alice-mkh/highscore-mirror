@@ -6,6 +6,8 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         id = "game-boy-advance";
         name = _("Game Boy Advance");
         icon_name = "platform-game-boy-advance-symbolic";
+        mime_types = { "application/x-gba-rom" };
+        extensions = { "gba", "agb" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.GAME_BOY_ADVANCE;
 
@@ -19,14 +21,6 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
             ColorCorrectionMode.bind_settings
         ));
 #endif
-    }
-
-    public override string[] get_mime_types () {
-        return { "application/x-gba-rom" };
-    }
-
-    public override string[] get_extensions () {
-        return { "gba", "agb" };
     }
 
 #if UI_PROCESS

@@ -6,14 +6,8 @@ public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
         id = "super-game-boy";
         name = _("Super Game Boy");
         icon_name = "platform-super-game-boy-symbolic";
-    }
-
-    public override string[] get_mime_types () {
-        return {};
-    }
-
-    public override string[] get_extensions () {
-        return {};
+        mime_types = {};
+        extensions = {};
     }
 
 #if UI_PROCESS
