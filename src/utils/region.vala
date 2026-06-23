@@ -108,15 +108,13 @@ namespace Highscore.RegionUtils {
         return region;
     }
 
-    public void init_current () {
-        current = determine_current ();
-
-        if (current == null)
-            current = NORTH_AMERICA;
-    }
-
     public Region get_current () {
-        assert (current != null);
+        if (current == null) {
+            current = determine_current ();
+
+            if (current == null)
+                current = NORTH_AMERICA;
+        }
 
         return current;
     }

@@ -48,7 +48,6 @@ public class Highscore.Application : Adw.Application {
 
         FeedbackdRumble.get_instance ().start.begin ();
         ImageUtils.init_glycin ();
-        RegionUtils.init_current ();
     }
 
     private void update_color_scheme () {
