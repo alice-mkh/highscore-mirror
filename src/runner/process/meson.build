@@ -1,18 +1,4 @@
 runner_sources += files([
-  'platforms/atari-2600.vala',
-  'platforms/atari-7800.vala',
-  'platforms/game-boy.vala',
-  'platforms/master-system.vala',
-  'platforms/mega-drive.vala',
-  'platforms/nes.vala',
-  'platforms/nintendo-64.vala',
-  'platforms/nintendo-ds.vala',
-  'platforms/pc-engine.vala',
-  'platforms/playstation.vala',
-  'platforms/sega-saturn.vala',
-  'platforms/sg-1000.vala',
-  'platforms/super-nes.vala',
-
   'core-module.vala',
   'frame-source.vala',
   'frontend-impl.vala',

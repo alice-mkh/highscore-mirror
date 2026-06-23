@@ -7,12 +7,16 @@ highscore_sources += files([
   'playstation-parser.vala',
   'playstation-platform.vala',
   'playstation-properties.vala',
-  'playstation-proxy.vala',
   'playstation-runner-delegate.vala',
+  'playstation-server.vala',
 ])
 
 highscore_blueprints += files([
   'playstation-properties.blp',
+])
+
+runner_sources += files([
+  'playstation-server.vala',
 ])
 
 search_provider_sources += files([

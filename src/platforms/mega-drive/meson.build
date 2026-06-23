@@ -3,8 +3,12 @@ highscore_sources += files([
   'mega-drive-metadata.vala',
   'mega-drive-parser.vala',
   'mega-drive-platform.vala',
-  'mega-drive-proxy.vala',
   'mega-drive-runner-delegate.vala',
+  'mega-drive-server.vala',
+])
+
+runner_sources += files([
+  'mega-drive-server.vala',
 ])
 
 search_provider_sources += files([

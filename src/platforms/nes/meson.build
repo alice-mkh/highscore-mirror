@@ -5,9 +5,13 @@ highscore_sources += files([
   'nes-metadata.vala',
   'nes-parser.vala',
   'nes-platform.vala',
-  'nes-proxy.vala',
   'nes-runner-delegate.vala',
+  'nes-server.vala',
   'nes-system.vala',
+])
+
+runner_sources += files([
+  'nes-server.vala',
 ])
 
 search_provider_sources += files([

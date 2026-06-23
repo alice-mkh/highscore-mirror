@@ -1,6 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [DBus (name = "app.drey.Highscore.Runner")]
+#if RUNNER_PROCESS
 public class Highscore.Atari7800.Server : PlatformServer {
     public async Hs.Atari7800Controller get_controller (uint player) throws Error {
         var atari_core = core as Hs.Atari7800Core;
@@ -24,3 +25,11 @@ public class Highscore.Atari7800.Server : PlatformServer {
         });
     }
 }
+#else
+public interface Highscore.Atari7800.Proxy : Object {
+    public abstract async Hs.Atari7800Controller get_controller (uint player) throws Error;
+    public abstract async Hs.Atari7800Difficulty get_default_difficulty (uint player) throws Error;
+    public abstract async void press_pause () throws Error;
+    public abstract async void press_select () throws Error;
+}
+#endif
