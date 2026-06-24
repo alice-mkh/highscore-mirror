@@ -101,14 +101,16 @@ vec2 warp(vec2 pos) {
   return pos;
 }
 
-vec4 process_field(float multiplier, float offset, float scanlineOffset) {
-  vec2 pos = warp(v_texCoord - vec2(0.0, scanlineOffset * u_originalSize.w));
+vec4 getField(vec2 uv, float multiplier, float offset) {
+  vec2 pos = warp(uv);
   float bounds = 1.0;
 
-  float scanline = u_originalSize.w * multiplier;
-  bounds = max(0.0, min(1.0, min (pos.y, 1.0 - pos.y) / scanline + 0.5));
+  if (multiplier < 1.0) {
+    float scanline = u_originalSize.w * multiplier;
+    bounds = max(0.0, min(1.0, min(pos.y, 1.0 - pos.y) / scanline + 0.5));
 
-  pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
+    pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
+  }
 
   vec2 bpos = pos;
   vec2 ps = u_originalSize.zw;
@@ -124,7 +126,7 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
   vec3 res = texture(u_source,pos).rgb;
 
   // Vignette
-  float x = v_texCoord.x-0.5;
+  float x = uv.x-0.5;
   x = x*x;
 
   // Assume all phosphors have the same relative brightness
@@ -132,7 +134,9 @@ vec4 process_field(float multiplier, float offset, float scanlineOffset) {
 
   // Color Spaces
   res *= res;
-  res = mix(vec3(0.0), res, vec3(bounds));
+
+  if (multiplier < 1.0)
+    res = mix(vec3(0.0), res, vec3(bounds));
 
   float s = fract(bpos.y*u_originalSize.y-0.5);
 
@@ -156,8 +160,9 @@ vec4 hs_main() {
   float l;
   if (u_interlaced) {
     if (BlendFields) {
-      vec4 odd  = process_field(0.5, 0.0, 1.5);
-      vec4 even = process_field(0.5, 0.5, 0.5);
+      vec2 dy = vec2(0.0, u_originalSize.w);
+      vec4 odd  = getField(v_texCoord - dy * 1.5, 0.5, 0.0);
+      vec4 even = getField(v_texCoord - dy * 0.5, 0.5, 0.5);
       vec4 mixed;
 
       if (u_dominantField == FIELD_ODD)
@@ -168,18 +173,19 @@ vec4 hs_main() {
       res = mixed.rgb;
       l = mixed.w;
     } else {
+      vec2 dy = vec2(0.0, u_originalSize.w);
       vec4 field;
 
       if (u_dominantField == FIELD_ODD)
-        field = process_field(0.5, 0.0, 1.5);
+        field = getField(v_texCoord - dy * 1.5, 0.5, 0.0);
       else
-        field = process_field(0.5, 0.5, 0.5);
+        field = getField(v_texCoord - dy * 0.5, 0.5, 0.5);
 
       res = field.rgb;
       l = field.w;
     }
   } else {
-    vec4 field = process_field(1.0, 0.0, 0.0);
+    vec4 field = getField(v_texCoord, 1.0, 0.0);
 
     res = field.rgb;
     l = field.w;
