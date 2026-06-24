@@ -138,7 +138,6 @@ Fragment=ntsc/finalize.fs
 [Pass 9]
 Width=100%
 Height=100%
-Format=rgba16f
 Filter=nearest
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
