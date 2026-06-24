@@ -1,5 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+[GtkTemplate (ui = "/app/drey/Highscore/library/game-cover.ui")]
 private class Highscore.GameCover : Gtk.Widget {
     private const int MAX_COVER_SIZE = 256;
 
@@ -41,44 +42,22 @@ private class Highscore.GameCover : Gtk.Widget {
 
     public bool width_for_height { get; set; }
 
-    private Gtk.Stack stack;
-    private Adw.Bin empty_bin;
-    private Gtk.Image empty;
-    private ScalableImage cover1;
-    private ScalableImage cover2;
+    [GtkChild]
+    private unowned Gtk.Stack stack;
+    [GtkChild]
+    private unowned Adw.Bin empty_bin;
+    [GtkChild]
+    private unowned Gtk.Image empty;
+    [GtkChild]
+    private unowned ScalableImage cover1;
+    [GtkChild]
+    private unowned ScalableImage cover2;
 
     private uint map_idle_id;
     private Cancellable cancellable;
     private bool has_cover;
 
     construct {
-        overflow = HIDDEN;
-
-        stack = new Gtk.Stack () {
-            transition_type = CROSSFADE,
-        };
-
-        empty = new Gtk.Image () {
-            halign = CENTER,
-            valign = CENTER,
-        };
-
-        empty_bin = new Adw.Bin () {
-            child = empty,
-        };
-        empty_bin.add_css_class ("empty");
-        stack.add_child (empty_bin);
-
-        cover1 = new ScalableImage ();
-        stack.add_child (cover1);
-
-        cover2 = new ScalableImage ();
-        stack.add_child (cover2);
-
-        stack.visible_child = empty_bin;
-
-        stack.set_parent (this);
-
         notify["width-for-height"].connect (queue_resize);
 
         cancellable = new Cancellable ();
@@ -171,14 +150,8 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void dispose () {
-        if (stack != null) {
+        if (stack != null)
             stack.unparent ();
-            stack = null;
-            empty = null;
-            empty_bin = null;
-            cover1 = null;
-            cover2 = null;
-        }
 
         base.dispose ();
     }

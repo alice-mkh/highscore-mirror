@@ -15,6 +15,7 @@ highscore_sources += files([
 ])
 
 highscore_blueprints += files([
+  'game-cover.blp',
   'library-grid-item.blp',
   'library-page.blp',
 ])

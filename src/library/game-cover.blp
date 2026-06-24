@@ -1,0 +1,26 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreGameCover: Widget {
+  overflow: hidden;
+
+  Stack stack {
+    transition-type: crossfade;
+    visible-child: empty_bin;
+
+    Adw.Bin empty_bin {
+      styles [
+        "empty",
+      ]
+
+      child: Image empty {
+        halign: center;
+        valign: center;
+      };
+    }
+
+    $HighscoreScalableImage cover1 {}
+
+    $HighscoreScalableImage cover2 {}
+  }
+}

@@ -211,6 +211,7 @@
 
     <file>input/input.css</file>
 
+    <file preprocess="xml-stripblanks">library/game-cover.ui</file>
     <file preprocess="xml-stripblanks">library/library-grid-item.ui</file>
     <file preprocess="xml-stripblanks">library/library-page.ui</file>
     <file>library/library.css</file>
