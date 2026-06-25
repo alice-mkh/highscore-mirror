@@ -41,7 +41,7 @@ private class Highscore.GameCover : Gtk.Widget {
     [GtkChild]
     private unowned Gtk.Overlay overlay;
     [GtkChild]
-    private unowned Gtk.Stack stack;
+    private unowned Adw.ViewStack stack;
     [GtkChild]
     private unowned Adw.Bin empty_bin;
     [GtkChild]
