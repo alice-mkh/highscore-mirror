@@ -30,13 +30,17 @@ starred-indicator > image {
   transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-starred-indicator.high-visibility > image {
+game-cover.cover starred-indicator > image {
   color: white;
   -gtk-icon-shadow: 0    1px 1px rgb(0 0 0 / var(--border-opacity)),
                     0px -1px 1px rgb(0 0 0 / var(--border-opacity)),
                     1px  0   1px rgb(0 0 0 / var(--border-opacity)),
                    -1px  0   1px rgb(0 0 0 / var(--border-opacity)),
                     0    1px 3px rgb(0 0 0 / var(--dim-opacity));
+}
+
+game-cover.drop starred-indicator > image {
+  color: transparent;
 }
 
 .starred starred-indicator {

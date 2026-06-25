@@ -35,15 +35,11 @@ private class Highscore.GameCover : Gtk.Widget {
         }
     }
 
-    public bool showing_cover {
-        get {
-            return stack.visible_child == cover1 ||
-                   stack.visible_child == cover2;
-        }
-    }
-
     public bool width_for_height { get; set; }
+    public bool show_starred { get; set; default = true; }
 
+    [GtkChild]
+    private unowned Gtk.Overlay overlay;
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]
@@ -81,11 +77,18 @@ private class Highscore.GameCover : Gtk.Widget {
         else
             stack.visible_child = current_page;
 
-        notify_property ("showing-cover");
+        bool is_empty = stack.visible_child == empty_bin;
+        bool is_drop = stack.visible_child == drop_indicator;
+
+        WidgetUtils.toggle_css_class (this, "empty", is_empty);
+        WidgetUtils.toggle_css_class (this, "drop",  is_drop);
+        WidgetUtils.toggle_css_class (this, "cover", !is_empty && !is_drop);
     }
 
     static construct {
         set_css_name ("game-cover");
+
+        typeof (StarredIndicator).ensure ();
     }
 
     private void reload_icon () {
@@ -177,8 +180,8 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void dispose () {
-        if (stack != null)
-            stack.unparent ();
+        if (overlay != null)
+            overlay.unparent ();
 
         base.dispose ();
     }
@@ -198,7 +201,7 @@ private class Highscore.GameCover : Gtk.Widget {
         out int minimum_baseline,
         out int natural_baseline
     ) {
-        stack.measure (orientation, for_size, out minimum, null, null, null);
+        overlay.measure (orientation, for_size, out minimum, null, null, null);
 
         minimum = int.max (minimum, 64);
 
@@ -211,7 +214,7 @@ private class Highscore.GameCover : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        stack.allocate (width, height, baseline, null);
+        overlay.allocate (width, height, baseline, null);
    }
 
     [GtkCallback]

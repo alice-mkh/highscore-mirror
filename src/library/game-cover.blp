@@ -4,40 +4,54 @@ using Adw 1;
 template $HighscoreGameCover: Widget {
   overflow: hidden;
 
-  Stack stack {
-    transition-type: crossfade;
-    visible-child: empty_bin;
+  styles [
+    "empty",
+  ]
 
-    Adw.Bin empty_bin {
-      styles [
-        "empty",
-      ]
+  Overlay overlay {
+    child: Stack stack {
+      transition-type: crossfade;
+      visible-child: empty_bin;
 
-      child: Image empty {
-        halign: center;
-        valign: center;
-      };
-    }
+      Adw.Bin empty_bin {
+        styles [
+          "empty",
+        ]
 
-    $HighscoreScalableImage cover1 {}
+        child: Image empty {
+          halign: center;
+          valign: center;
+        };
+      }
 
-    $HighscoreScalableImage cover2 {}
+      $HighscoreScalableImage cover1 {}
 
-    Adw.Bin drop_indicator {
-      styles [
-        "drop",
-      ]
+      $HighscoreScalableImage cover2 {}
 
-      child: Image {
-        icon-name: "image-x-generic-symbolic";
-        halign: center;
-        valign: center;
-      };
+      Adw.Bin drop_indicator {
+        styles [
+          "drop",
+        ]
+
+        child: Image {
+          icon-name: "image-x-generic-symbolic";
+          halign: center;
+          valign: center;
+        };
+      }
+    };
+
+    [overlay]
+    $HighscoreStarredIndicator {
+      visible: bind template.show-starred;
+      revealed: bind template.game as <$HighscoreGame>.starred;
+      halign: end;
+      valign: start;
     }
   }
 
   DropTarget target {
-    formats: "GFile";
+    formats: "GdkTexture GFile";
     actions: copy;
     preload: true;
 

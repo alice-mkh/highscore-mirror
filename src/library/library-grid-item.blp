@@ -16,18 +16,8 @@ template $HighscoreLibraryGridItem: Adw.Bin {
       orientation: vertical;
       spacing: 6;
 
-      Overlay {
-        child: $HighscoreGameCover cover {
-          game: bind template.game;
-        };
-
-        [overlay]
-        $HighscoreStarredIndicator {
-          revealed: bind template.game as <$HighscoreGame>.starred;
-          halign: end;
-          valign: start;
-          high-visibility: bind cover.showing-cover;
-        }
+      $HighscoreGameCover cover {
+        game: bind template.game;
       }
 
       Inscription {

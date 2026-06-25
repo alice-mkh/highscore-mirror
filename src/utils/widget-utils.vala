@@ -104,6 +104,13 @@ namespace Highscore.WidgetUtils {
         view.push (page);
     }
 
+    public inline void toggle_css_class (Gtk.Widget widget, string css_class, bool enabled) {
+        if (enabled)
+            widget.add_css_class (css_class);
+        else
+            widget.remove_css_class (css_class);
+    }
+
     // Same thing as what AdwActionRow and AdwButtonRow do
     // GtkListBoxRow doesn't know about its own activations, it's emitted on the
     // list it's in. So, listen to that and transfer it back.
