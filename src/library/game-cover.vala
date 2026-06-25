@@ -20,12 +20,11 @@ private class Highscore.GameCover : Gtk.Widget {
 
             if (game != null) {
                 reload_icon ();
-                stack.visible_child = empty_bin;
+                current_page = empty_bin;
                 cover1.texture = null;
                 cover2.texture = null;
 
-                notify_property ("is-empty");
-
+                update_stack_page ();
                 reload_cover_cb ();
 
                 game.cover_changed.connect (reload_cover_cb);
@@ -36,8 +35,11 @@ private class Highscore.GameCover : Gtk.Widget {
         }
     }
 
-    public bool is_empty {
-        get { return stack.visible_child == empty_bin; }
+    public bool showing_cover {
+        get {
+            return stack.visible_child == cover1 ||
+                   stack.visible_child == cover2;
+        }
     }
 
     public bool width_for_height { get; set; }
@@ -52,15 +54,34 @@ private class Highscore.GameCover : Gtk.Widget {
     private unowned ScalableImage cover1;
     [GtkChild]
     private unowned ScalableImage cover2;
+    [GtkChild]
+    private unowned Adw.Bin drop_indicator;
+    [GtkChild]
+    private unowned Gtk.DropTarget target;
 
     private uint map_idle_id;
     private Cancellable cancellable;
     private bool has_cover;
 
+    private unowned Gtk.Widget current_page;
+    private bool has_drop;
+    private bool changing_cover;
+
     construct {
+        current_page = empty_bin;
+
         notify["width-for-height"].connect (queue_resize);
 
         cancellable = new Cancellable ();
+    }
+
+    private void update_stack_page () {
+        if (has_drop || changing_cover)
+            stack.visible_child = drop_indicator;
+        else
+            stack.visible_child = current_page;
+
+        notify_property ("showing-cover");
     }
 
     static construct {
@@ -78,8 +99,12 @@ private class Highscore.GameCover : Gtk.Widget {
     private void reload_cover_cb () {
         has_cover = false;
 
-        if (get_mapped ())
+        if (get_mapped ()) {
             start_loading_cover.begin ();
+        } else if (changing_cover) {
+            changing_cover = false;
+            update_stack_page ();
+        }
     }
 
     private async void start_loading_cover () {
@@ -96,15 +121,17 @@ private class Highscore.GameCover : Gtk.Widget {
         );
 
         if (texture == null) {
-            stack.visible_child = empty_bin;
+            current_page = empty_bin;
         } else {
-            var new_cover = (stack.visible_child == cover1) ? cover2 : cover1;
+            var new_cover = (current_page == cover1) ? cover2 : cover1;
 
             new_cover.texture = texture;
-            stack.visible_child = new_cover;
+            current_page = new_cover;
         }
 
-        notify_property ("is-empty");
+        changing_cover = false;
+
+        update_stack_page ();
 
         has_cover = true;
     }
@@ -185,5 +212,76 @@ private class Highscore.GameCover : Gtk.Widget {
 
     protected override void size_allocate (int width, int height, int baseline) {
         stack.allocate (width, height, baseline, null);
+   }
+
+    [GtkCallback]
+    private void drop_notify_value_cb () {
+        if (game == null)
+            return;
+
+        var value = target.get_value ();
+
+        if (value == null)
+            return;
+
+        var file = value.get_object () as File;
+
+        string mime_type;
+
+        try {
+            var info = file.query_info (
+                FileAttribute.STANDARD_CONTENT_TYPE, NONE
+            );
+            var content_type = info.get_content_type ();
+            mime_type = ContentType.get_mime_type (content_type);
+        } catch (Error e) {
+            critical ("Failed to get MIME type: %s", e.message);
+            return;
+        }
+
+        if (mime_type in ImageUtils.get_mime_types ()) {
+            if (!has_drop) {
+                has_drop = true;
+                update_stack_page ();
+            }
+        } else {
+            target.reject ();
+        }
+    }
+
+    [GtkCallback]
+    private void drag_leave_cb () {
+        if (has_drop) {
+            has_drop = false;
+            update_stack_page ();
+        }
+    }
+
+    [GtkCallback]
+    private bool drop_cb (Value value, double x, double y) {
+        if (game == null)
+            return false;
+
+        var file = value.get_object () as File;
+
+        if (!file.get_uri ().has_prefix ("file://"))
+            return false;
+
+        changing_cover = true;
+
+        handle_drop_cover.begin (file);
+        return true;
+   }
+
+   private async void handle_drop_cover (File file) {
+        try {
+            yield Library.get_instance ().override_cover (game, file);
+        } catch (Error e) {
+            WidgetUtils.show_toast (this, new Adw.Toast (e.message));
+            critical ("Failed to change cover: %s", e.message);
+        }
+
+        has_drop = false;
+        update_stack_page ();
    }
 }

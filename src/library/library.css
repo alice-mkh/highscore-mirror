@@ -53,6 +53,9 @@ game-cover {
 
   outline: 0 solid transparent;
   outline-offset: 2px;
+
+  /* Disable the ugly default dropshadow */
+  box-shadow: none;
 }
 
 game-cover .empty {
@@ -63,6 +66,18 @@ game-cover .empty {
 
 game-cover .empty image {
   opacity: 35%;
+}
+
+game-cover .drop {
+  -gtk-icon-size: 64px;
+  color: var(--accent-color);
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  border: 2px dashed color-mix(in srgb, currentColor var(--dim-opacity), transparent);
+  border-radius: 12px;
+}
+
+game-cover .drop image {
+  opacity: var(--dim-opacity);
 }
 
 @media not (prefers-color-scheme: dark) or (prefers-contrast: more) {

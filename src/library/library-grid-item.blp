@@ -26,7 +26,7 @@ template $HighscoreLibraryGridItem: Adw.Bin {
           revealed: bind template.game as <$HighscoreGame>.starred;
           halign: end;
           valign: start;
-          high-visibility: bind cover.is-empty inverted;
+          high-visibility: bind cover.showing-cover;
         }
       }
 

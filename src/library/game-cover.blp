@@ -22,5 +22,27 @@ template $HighscoreGameCover: Widget {
     $HighscoreScalableImage cover1 {}
 
     $HighscoreScalableImage cover2 {}
+
+    Adw.Bin drop_indicator {
+      styles [
+        "drop",
+      ]
+
+      child: Image {
+        icon-name: "image-x-generic-symbolic";
+        halign: center;
+        valign: center;
+      };
+    }
+  }
+
+  DropTarget target {
+    formats: "GFile";
+    actions: copy;
+    preload: true;
+
+    notify::value => $drop_notify_value_cb();
+    leave => $drag_leave_cb();
+    drop => $drop_cb();
   }
 }
