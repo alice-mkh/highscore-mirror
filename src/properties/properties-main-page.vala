@@ -19,14 +19,17 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
         if (platform_props != null)
             main_box.append (platform_props);
 
-        action_set_enabled (
-            "game.remove-custom-cover",
-            Library.get_instance ().has_cover_override (game)
-        );
+        update_cover_cb ();
+
+        game.cover_changed.connect (update_cover_cb);
 
         platform_label.label = game.platform.name;
 
         game.update_played_time ();
+    }
+
+    ~PropertiesMainPage () {
+        game.cover_changed.disconnect (update_cover_cb);
     }
 
     [GtkCallback]
@@ -173,7 +176,7 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
             ));
         }
 
-        action_set_enabled ("game.remove-custom-cover", true);
+        update_cover_cb ();
     }
 
     private async void remove_custom_cover () {
@@ -186,6 +189,13 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
             ));
         }
 
-        action_set_enabled ("game.remove-custom-cover", false);
+        update_cover_cb ();
+    }
+
+    private void update_cover_cb () {
+        action_set_enabled (
+            "game.remove-custom-cover",
+            Library.get_instance ().has_cover_override (game)
+        );
     }
 }
