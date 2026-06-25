@@ -170,6 +170,30 @@ namespace Highscore.FileUtils {
         if (candidate == null)
             return null;
 
+        // Check if the directory is empty except for our files
+        var enumerator = yield candidate.enumerate_children_async (
+            FileAttribute.STANDARD_NAME, NONE
+        );
+
+        for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+            var child_name = info.get_name ();
+            var child = candidate.get_child (child_name);
+
+            bool can_delete = false;
+
+            foreach (var c in files) {
+                if (child.equal (c)) {
+                    can_delete = true;
+                    break;
+                }
+            }
+
+            if (!can_delete) {
+                // It's not empty, so not a parent
+                return null;
+            }
+        }
+
         // Check if this parent is inside another dir with only that file and
         // nothing else, recursively
         while (true) {
@@ -177,7 +201,7 @@ namespace Highscore.FileUtils {
             if (parent == null || parent == limit)
                 break;
 
-            var enumerator = yield parent.enumerate_children_async (
+            enumerator = yield parent.enumerate_children_async (
                 FileAttribute.STANDARD_NAME, NONE
             );
 
