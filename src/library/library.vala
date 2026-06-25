@@ -436,6 +436,33 @@ public class Highscore.Library : Object {
         yield invalidate_cover_cache (game);
     }
 
+    public async void override_cover_with_texture (Game game, Gdk.Texture texture) throws Error {
+        var override_file = LibraryUtils.get_cover_override (game);
+
+        var parent = override_file.get_parent ();
+        if (!parent.query_exists ())
+            parent.make_directory_with_parents ();
+
+        uint8[] data = new uint8[texture.width * texture.height * 4];
+        texture.download (data, texture.width * 4);
+
+        var bytes = new Bytes.take (data);
+
+        var creator = new Gly.Creator ("image/png");
+        creator.add_frame (
+            texture.width, texture.height, B8G8R8A8_PREMULTIPLIED, bytes
+        );
+
+        var image = creator.create ();
+        bytes = image.get_data ();
+
+        yield override_file.replace_contents_async (
+            bytes.get_data (), null, false, REPLACE_DESTINATION, null, null
+        );
+
+        yield invalidate_cover_cache (game);
+    }
+
     public async void remove_cover_override (Game game) throws Error {
         var override_file = LibraryUtils.get_cover_override (game);
 

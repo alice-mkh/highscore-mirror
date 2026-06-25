@@ -224,28 +224,35 @@ private class Highscore.GameCover : Gtk.Widget {
         if (value == null)
             return;
 
-        var file = value.get_object () as File;
-
-        string mime_type;
-
-        try {
-            var info = file.query_info (
-                FileAttribute.STANDARD_CONTENT_TYPE, NONE
-            );
-            var content_type = info.get_content_type ();
-            mime_type = ContentType.get_mime_type (content_type);
-        } catch (Error e) {
-            critical ("Failed to get MIME type: %s", e.message);
-            return;
-        }
-
-        if (mime_type in ImageUtils.get_mime_types ()) {
+        if (value.holds (typeof (Gdk.Texture))) {
             if (!has_drop) {
                 has_drop = true;
                 update_stack_page ();
             }
-        } else {
-            target.reject ();
+        } else if (value.holds (typeof (File))) {
+            var file = value.get_object () as File;
+
+            string mime_type;
+
+            try {
+                var info = file.query_info (
+                    FileAttribute.STANDARD_CONTENT_TYPE, NONE
+                );
+                var content_type = info.get_content_type ();
+                mime_type = ContentType.get_mime_type (content_type);
+            } catch (Error e) {
+                critical ("Failed to get MIME type: %s", e.message);
+                return;
+            }
+
+            if (mime_type in ImageUtils.get_mime_types ()) {
+                if (!has_drop) {
+                    has_drop = true;
+                    update_stack_page ();
+                }
+            } else {
+                target.reject ();
+            }
         }
     }
 
@@ -262,6 +269,15 @@ private class Highscore.GameCover : Gtk.Widget {
         if (game == null)
             return false;
 
+        if (value.holds (typeof (Gdk.Texture))) {
+            var texture = value.get_object () as Gdk.Texture;
+
+            changing_cover = true;
+
+            handle_drop_texture.begin (texture);
+            return true;
+        }
+
         var file = value.get_object () as File;
 
         if (!file.get_uri ().has_prefix ("file://"))
@@ -269,16 +285,30 @@ private class Highscore.GameCover : Gtk.Widget {
 
         changing_cover = true;
 
-        handle_drop_cover.begin (file);
+        handle_drop_file.begin (file);
         return true;
    }
 
-   private async void handle_drop_cover (File file) {
+   private async void handle_drop_file (File file) {
         try {
             yield Library.get_instance ().override_cover (game, file);
         } catch (Error e) {
             WidgetUtils.show_toast (this, new Adw.Toast (e.message));
             critical ("Failed to change cover: %s", e.message);
+            changing_cover = false;
+        }
+
+        has_drop = false;
+        update_stack_page ();
+   }
+
+   private async void handle_drop_texture (Gdk.Texture texture) {
+        try {
+            yield Library.get_instance ().override_cover_with_texture (game, texture);
+        } catch (Error e) {
+            WidgetUtils.show_toast (this, new Adw.Toast (e.message));
+            critical ("Failed to change cover: %s", e.message);
+            changing_cover = false;
         }
 
         has_drop = false;
