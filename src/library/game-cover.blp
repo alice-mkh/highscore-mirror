@@ -54,7 +54,6 @@ template $HighscoreGameCover: Widget {
     formats: "GdkTexture GFile";
     actions: copy;
     preload: true;
-
     notify::value => $drop_notify_value_cb();
     leave => $drag_leave_cb();
     drop => $drop_cb();
