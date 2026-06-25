@@ -148,7 +148,8 @@ public class Highscore.CoverLoader : Object {
 
         snapshot.append_color ({ 0, 0, 0, 1 }, {{ 0, 0 }, { size, size }});
 
-        if (width < size || height < size) {
+        bool is_opaque = ImageUtils.is_opaque (cover.get_format ());
+        if (!is_opaque || width < size || height < size) {
             Graphene.Rect outer_rect = {};
 
             float blur_radius = size / 4;

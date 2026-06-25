@@ -23,6 +23,25 @@ namespace Highscore.ImageUtils {
         return mime_types;
     }
 
+    public bool is_opaque (Gdk.MemoryFormat format) {
+        switch (format) {
+            case R8G8B8:
+            case B8G8R8:
+            case R16G16B16:
+            case R16G16B16_FLOAT:
+            case R32G32B32_FLOAT:
+            case G8:
+            case G16:
+            case B8G8R8X8:
+            case X8R8G8B8:
+            case R8G8B8X8:
+            case X8B8G8R8:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     public string? get_extension_for_mime_type (string mime_type) {
         if (extensions == null) {
             extensions = new HashTable<string, string> (str_hash, str_equal);
