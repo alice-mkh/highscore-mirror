@@ -16,13 +16,13 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
 vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
   vec2 dx = vec2(size.z * 0.5, 0.0);
 
-  // Leave a bit of rainbowing for MD, remove it entirely for 32X and Saturn
-  float strength = (u_platform == PLATFORM_MEGA_DRIVE) ? 0.6 : 0.5;
+  // Leave a bit of rainbowing for MD and Saturn, remove it entirely for 32X
+  float yStrength = (u_platform == PLATFORM_MEGA_DRIVE_32X) ? 0.5 : 0.6;
 
   return mix(
     getTexel(tex, size, uv - dx),
     getTexel(tex, size, uv + dx),
-    strength
+    vec4(yStrength, 0.5, 0.5, 0.5)
   );
 }
 
