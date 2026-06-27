@@ -6,7 +6,7 @@ float getNominalWidth() {
 
   // See https://www.youtube.com/watch?v=g51QqurGqg0
   if (u_platform == PLATFORM_PC_ENGINE && (width > 340.0 && width < 342.0))
-    return 341.25;
+    return 341.3333333;
 
   return width;
 }
