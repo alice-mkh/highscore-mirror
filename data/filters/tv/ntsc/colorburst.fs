@@ -99,7 +99,7 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
       chroma_phase = -PI / 2.0 * mod(line + phase, 4.0);
     } else {
       px_per_cycle = 2048.0 / width / 12.0;
-      chroma_phase = PI * mod(line + phase, 2.0) - PI / 2.0;
+      chroma_phase = PI / 2.0 - PI * mod(line + phase, 2.0);
     }
   }
 
