@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cy
 Overscan=blank
 Deinterlace=false
 
-Uniform ScanlineWeight=0.3
+Uniform ScanlineWeight=0.2
 Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.7
 Uniform Warp=vec2(0.0, 0.02)
