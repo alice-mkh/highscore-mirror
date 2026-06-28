@@ -477,7 +477,9 @@ public class Highscore.Runner : Object {
             yield delegate.before_load_state (snapshot.platform_metadata);
 
             var savestate_path = snapshot.get_savestate_path ();
+            yield proxy.set_state_video_data (snapshot.colorburst_phase);
             yield proxy.load_state (savestate_path);
+            yield proxy.reset_state_video_data ();
             region = yield proxy.get_region ();
 
             yield delegate.after_load_state (snapshot.platform_metadata);

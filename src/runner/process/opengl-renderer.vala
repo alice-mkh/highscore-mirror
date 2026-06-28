@@ -252,4 +252,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         return ret;
     }
+
+    public int get_colorburst_phase () {
+        return colorburst_phase;
+    }
 }

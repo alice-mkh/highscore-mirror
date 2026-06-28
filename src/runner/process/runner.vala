@@ -19,6 +19,9 @@ public class Highscore.Runner : Object {
 
     public bool flipped { get; private set; }
 
+    public bool restoring_state { get; private set; }
+    public int state_colorburst_phase { get; private set; }
+
     private FrameSource? frame_source;
     private uint main_loop;
 
@@ -203,6 +206,10 @@ public class Highscore.Runner : Object {
         return core.get_region ();
     }
 
+    public Renderer get_renderer () {
+        return renderer;
+    }
+
     public void schedule_adjust_input_state (AdjustInputStateFunc func) {
         scheduled_adjusts.append ((void*) func);
     }
@@ -225,5 +232,15 @@ public class Highscore.Runner : Object {
 
     public uint get_media_length () {
         return core.get_media_length ();
+    }
+
+    public void set_state_video_data (int colorburst_phase) throws Error {
+        state_colorburst_phase = colorburst_phase;
+        restoring_state = true;
+    }
+
+    public void reset_state_video_data () throws Error {
+        restoring_state = false;
+        state_colorburst_phase = 0;
     }
 }

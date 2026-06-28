@@ -83,4 +83,8 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         buffer.unlock ();
         return true;
     }
+
+    public int get_colorburst_phase () {
+        return colorburst_phase;
+    }
 }

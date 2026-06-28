@@ -44,6 +44,18 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         return renderer;
     }
 
+    public int get_colorburst_phase () {
+        if (runner.restoring_state)
+            return runner.state_colorburst_phase;
+
+        var renderer = runner.get_renderer ();
+
+        if (renderer != null)
+            return renderer.get_colorburst_phase ();
+
+        return 0;
+    }
+
     public string get_cache_path () {
         return Path.build_filename (
             Environment.get_user_cache_dir (),
