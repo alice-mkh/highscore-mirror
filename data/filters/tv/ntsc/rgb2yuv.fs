@@ -27,6 +27,50 @@ vec3 get_rgb(vec2 uv) {
     rgb = texture(u_texturePCELut, lut_uv).rgb;
   }
 
+  if (u_platform == PLATFORM_MASTER_SYSTEM && SignalType != SIGNAL_RGB) {
+    // See https://docs.google.com/document/d/1MrPrSDpp6PmHPx45LzxTVJt2uCfl0MajA8GVtpWcois/edit?tab=t.0
+    // This is the desaturated palette from there
+    vec3 levels[4];
+
+    levels[0] = vec3(0.0);
+    levels[1] = vec3(vec2(0.31372549), 0.384313725);
+    levels[2] = vec3(0.62745098);
+    levels[3] = vec3(0.941176471);
+
+    ivec3 index = ivec3(floor(rgb * 255.0 / 85.0 + vec3(0.5)));
+    index = clamp(index, 0, 3);
+
+    rgb = vec3(levels[index.r].r, levels[index.g].g, levels[index.b].b);
+  }
+
+  if (u_platform == PLATFORM_MEGA_DRIVE && SignalType != SIGNAL_RGB) {
+    float levels[15];
+
+    // Values are from https://github.com/ekeeke/Genesis-Plus-GX/issues/345#issuecomment-731610968
+    // divided by 255
+    levels[0]  = 0.0;
+    levels[1]  = 0.105882353;
+    levels[2]  = 0.192156863;
+    levels[3]  = 0.278431373;
+    levels[4]  = 0.341176471;
+    levels[5]  = 0.403921569;
+    levels[6]  = 0.466666667;
+    levels[7]  = 0.509803922;
+    levels[8]  = 0.572549020;
+    levels[9]  = 0.615686275;
+    levels[10] = 0.682352941;
+    levels[11] = 0.745098039;
+    levels[12] = 0.807843137;
+    levels[13] = 0.894117647;
+    levels[14] = 1.0;
+
+    ivec3 index = ivec3(floor(rgb * 255.0 / 17.0 + vec3(0.5)));
+    // The brightest color we get is 238, not 255, so 238/17 = 14
+    index = clamp(index, 0, 14);
+
+    rgb = vec3(levels[index.r], levels[index.g], levels[index.b]);
+  }
+
   return rgb;
 }
 
