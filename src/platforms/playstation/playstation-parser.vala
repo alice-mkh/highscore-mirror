@@ -204,14 +204,16 @@ public class Highscore.PlayStation.Parser : GameParser {
             return true;
         }
 
-        try {
-            if (!parser.file_exists ("/PSX.EXE;1")) {
-                parser_debug ("PSX.EXE doesn't exist, discarding");
+        if (boot_line == null) {
+            try {
+                if (!parser.file_exists ("/PSX.EXE;1")) {
+                    parser_debug ("PSX.EXE doesn't exist, discarding");
+                    return false;
+                }
+            } catch (Error e) {
+                parser_debug ("Failed to check PSX.EXE (%s), discarding", e.message);
                 return false;
             }
-        } catch (Error e) {
-            parser_debug ("Failed to check PSX.EXE (%s), discarding", e.message);
-            return false;
         }
 
         ensure_checksum (disc);
