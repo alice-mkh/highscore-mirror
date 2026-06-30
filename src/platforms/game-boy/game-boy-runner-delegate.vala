@@ -27,7 +27,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void before_reset (bool hard) throws Error {
-        yield reset_model ();
+        if (hard)
+            yield reset_model ();
     }
 
     public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
