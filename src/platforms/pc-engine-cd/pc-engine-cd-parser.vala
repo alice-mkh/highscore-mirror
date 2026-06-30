@@ -22,39 +22,45 @@ public class Highscore.PcEngineCd.Parser : GameParser {
             return false;
         }
 
-        if (disc.get_number_of_tracks () < 2) {
-            parser_debug ("Game must have at least 2 tracks, discarding");
+        if (disc.get_number_of_tracks () < 1) {
+            parser_debug ("Game must have at least 1 track, discarding");
             return false;
         }
 
-        var track = disc.get_track_by_index (1);
-        if (track.get_sector_type () != MODE1) {
-            parser_debug ("Track 2 is not Mode 1, discarding");
-            return false;
-        }
+        int n = disc.get_number_of_tracks ();
 
-        // Get the first sector
-        int start = track.get_track_start ();
-        var sector = track.get_sector (start + 1, false);
-        if (sector == null)
-            throw new ParserError.IO_ERROR ("Failed to get sector 1");
+        for (int track_index = 0; track_index < n; track_index++) {
+            var track = disc.get_track_by_index (track_index);
+            if (track.get_sector_type () != MODE1)
+                continue;
 
-        unowned uint8[] data;
-        if (!sector.get_data (out data))
-            throw new ParserError.IO_ERROR ("Failed to read sector data");
+            // Get the first sector
+            int start = track.get_track_start ();
+            var sector = track.get_sector (start + 1, false);
+            if (sector == null)
+                throw new ParserError.IO_ERROR ("Failed to get sector 1");
 
-        for (int i = 0; i < MAGIC_STRING.length; i++) {
-            if (data[MAGIC_OFFSET + i] != ((uint8[]) MAGIC_STRING)[i]) {
-                parser_debug ("Didn't find magic string, discarding");
-                return false;
+            unowned uint8[] data;
+            if (!sector.get_data (out data))
+                throw new ParserError.IO_ERROR ("Failed to read sector data");
+
+            for (int i = 0; i < MAGIC_STRING.length; i++) {
+                if (data[MAGIC_OFFSET + i] != ((uint8[]) MAGIC_STRING)[i]) {
+                    parser_debug ("Didn't find magic string, discarding");
+                    return false;
+                }
             }
+
+            data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
+            checksum = CdUtils.get_disc_checksum (disc);
+
+            parser_debug ("Success");
+            return true;
         }
 
-        data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
-        checksum = CdUtils.get_disc_checksum (disc);
+        parser_debug ("Failed to find a MODE1 track, discarding");
 
-        parser_debug ("Success");
-        return true;
+        return false;
     }
 
     public override string get_media_uid () throws Error {
