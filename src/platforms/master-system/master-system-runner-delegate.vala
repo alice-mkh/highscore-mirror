@@ -40,7 +40,8 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     public override async void before_reset (bool hard) throws Error {
-        yield reset_fm_audio ();
+        if (hard)
+            yield reset_fm_audio ();
     }
 
     private async void reset_fm_audio () throws Error {
