@@ -11,7 +11,7 @@ namespace Highscore.Fingerprint {
         size_t size;
         if (length == null) {
             file_stream.seek (0, SeekType.END);
-            size = (size_t) file_stream.tell ();
+            size = (size_t) file_stream.tell () - start;
         } else {
             size = length;
         }
@@ -28,7 +28,7 @@ namespace Highscore.Fingerprint {
         return @"$prefix-$fingerprint";
     }
 
-    public string get_uid_for_chunk (File file, string prefix, size_t start, size_t length) throws Error {
+    public string get_uid_for_chunk (File file, string prefix, size_t start, size_t? length = null) throws Error {
         var fingerprint = Fingerprint.get_for_file (file, start, length);
 
         return @"$prefix-$fingerprint";

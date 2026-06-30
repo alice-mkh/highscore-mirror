@@ -8,7 +8,14 @@ public class Highscore.PcEngine.Parser : GameParser {
     }
 
     public override bool parse () throws Error {
-        fingerprint = Fingerprint.get_uid (file, platform.id);
+        var info = file.query_info (FileAttribute.STANDARD_SIZE, NONE);
+        int64 size = info.get_size ();
+
+        bool has_header = (size & 0x200) == 0x200;
+
+        fingerprint = Fingerprint.get_uid_for_chunk (
+            file, platform.id, has_header ? 0x200 : 0
+        );
 
         var checksum = fingerprint.replace ("pc-engine-", "");
 
