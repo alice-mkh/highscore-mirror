@@ -1,10 +1,12 @@
 highscore_sources += files([
   'pc-engine-controller-set.vala',
+  'pc-engine-databases.vala',
   'pc-engine-parser.vala',
   'pc-engine-platform.vala',
   'pc-engine-properties.vala',
   'pc-engine-runner-delegate.vala',
   'pc-engine-server.vala',
+  'pc-engine-snapshot-metadata.vala',
 ])
 
 highscore_blueprints += files([

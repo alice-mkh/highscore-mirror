@@ -4,5 +4,8 @@
     <key name="six-button-controller" type="b">
       <default>false</default>
     </key>
+    <key name="use-sgx" type="b">
+      <default>true</default>
+    </key>
   </schema>
 </schemalist>

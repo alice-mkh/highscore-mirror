@@ -9,5 +9,13 @@ template $HighscorePcEngineProperties: $HighscorePlatformProperties {
       title: _("Use 6 Button Controller");
       active: bind template.six-button-controller bidirectional;
     }
+
+    Adw.SwitchRow {
+      // Translators: https://en.wikipedia.org/wiki/PC_Engine_SuperGrafx
+      title: _("Run on SuperGrafx");
+      subtitle: _("Requires restart");
+      active: bind template.use-sgx bidirectional;
+      visible: bind template.can-toggle-sgx;
+    }
   };
 }

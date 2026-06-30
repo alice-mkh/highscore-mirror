@@ -1,0 +1,14 @@
+{
+    /* md5 -> required|optional */
+    /* SuperGrafx-only games */
+    "30686dba4795521174658de2492e0046": "required", /* 1941 - Counter Attack */
+    "8ce21667658ef9c025ad007f65147c6d": "required", /* Aldynes - The Misson Code for Rage Crisis */
+    "fc0053c0c050353b87886b1b89349168": "required", /* Battle Ace */
+    "6d9ff6f70608166c88fd2553d44ca17a": "required", /* Daimakai Mura */
+    "7e1e489c50fc6213196e6dbb704f6671": "required", /* Madou King Granzort */
+
+    /* Games with SGX support that still work without it */
+    /* Patched version, see https://www.reddit.com/r/TurboGrafx/comments/1ptjya0/comment/nvjlr8y/ */
+    "f98df7740f72fbab06e9252a0160a807": "optional", /* Darius Alpha */
+    "3274eee61dae966e15822558940e5d4d": "optional"  /* Darius Plus */
+}

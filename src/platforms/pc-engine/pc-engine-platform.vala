@@ -41,6 +41,10 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
         return new RunnerDelegate (runner);
     }
 
+    public override SnapshotPlatformMetadata? create_snapshot_metadata () {
+        return new SnapshotMetadata ();
+    }
+
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }

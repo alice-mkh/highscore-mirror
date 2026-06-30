@@ -12,6 +12,7 @@ highscore_databases = [
   'playstation-quirks',
   'playstation-sbi-games',
   'super-game-boy-multitap',
+  'supergrafx-games',
   'super-nes-multitap',
   'super-nes-title-overrides',
 ]

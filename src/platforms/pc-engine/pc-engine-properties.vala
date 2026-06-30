@@ -5,6 +5,9 @@ public class Highscore.PcEngine.Properties : PlatformProperties {
     private Settings settings;
 
     public bool six_button_controller { get; set; }
+    public bool use_sgx { get; set; }
+
+    public bool can_toggle_sgx { get; private set; }
 
     public Properties (Game game) {
         Object (game: game);
@@ -14,5 +17,11 @@ public class Highscore.PcEngine.Properties : PlatformProperties {
         settings = new GameSettings (game).get_platform (PC_ENGINE);
 
         settings.bind ("six-button-controller", this, "six-button-controller", DEFAULT);
+
+        var support = Databases.get_supergrafx_support (game);
+        can_toggle_sgx = support == OPTIONAL;
+
+        if (can_toggle_sgx)
+            settings.bind ("use-sgx", this, "use-sgx", DEFAULT);
     }
 }
