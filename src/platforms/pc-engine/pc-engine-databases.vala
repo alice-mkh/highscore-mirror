@@ -13,7 +13,7 @@ namespace Highscore.PcEngine.Databases {
         if (sgx_db == null)
             sgx_db = new GameDatabase ("supergrafx-games");
 
-        var md5 = game.uid.replace ("pc-engine-", "");
+        var md5 = game.uid.replace ("pc-engine-cd-", "").replace ("pc-engine-", "");
 
         if (!sgx_db.has_record (md5))
             return NONE;
