@@ -9,7 +9,7 @@
         {
             "type" : "git",
             "url" : "https://github.com/highscore-emu/stella.git",
-            "commit" : "d4e5a1f26fd62766e2ff9eb070f59efa89d68ed6"
+            "branch" : "highscore-stable"
         }
     ]
 }
