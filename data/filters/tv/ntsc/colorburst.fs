@@ -36,16 +36,16 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
 
   bool PAL = (u_region == REGION_PAL);
 
-  float chroma_phase;
+  float phase_offset;
   float px_per_cycle;
 
   if (u_platform == PLATFORM_ATARI_2600) {
     px_per_cycle = 1.0;
-    chroma_phase = 0.0;
+    phase_offset = phase;
   }
 
   else if (u_platform == PLATFORM_ATARI_7800) {
-    px_per_cycle = PAL ? 0.625 : 0.5;
+    px_per_cycle = PAL ? 1.6 : 2.0;
 
     // Atari 7800 changes artifact color phase between colorful and greyscale
     // stripes. Notably, in Tower Toppler the first tower should be blueish grey
@@ -57,60 +57,60 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
     // - https://www.youtube.com/watch?v=VhROjEIFWd0
     // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
     if (!PAL && (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05))
-      chroma_phase = PI / 3.0;
+      phase_offset = 1.0 / 6.0;
     else
-      chroma_phase = 0.0;
+      phase_offset = phase;
   }
 
   else if (u_platform == PLATFORM_SG1000 || u_platform == PLATFORM_MASTER_SYSTEM) {
     if (PAL) {
-      px_per_cycle = 2560.0 / width / 12.0;
-      chroma_phase = 0.0;
+      px_per_cycle = width * 3.0 / 640.0;
+      phase_offset = 0.0;
     } else {
-      px_per_cycle = 2048.0 / width / 12.0;
-      chroma_phase = -PI / 3.0;
+      px_per_cycle = width * 3.0 / 512.0;
+      phase_offset = -1.0 / 6.0 + phase;
     }
   }
 
   else if (u_platform == PLATFORM_MEGA_DRIVE || u_platform == PLATFORM_MEGA_DRIVE_32X) {
     if (PAL)
-      px_per_cycle = 2560.0 / width / 12.0;
+      px_per_cycle = width * 3.0 / 640.0;
     else
-      px_per_cycle = 2048.0 / width / 12.0;
+      px_per_cycle = width * 3.0 / 512.0;
 
-    chroma_phase = PI / 2.0;
+    phase_offset = 0.25 + phase;
   }
 
   else if (u_platform == PLATFORM_SEGA_SATURN) {
     if (PAL)
-      px_per_cycle = 2560.0 / width / 12.0;
+      px_per_cycle = width * 3.0 / 640.0;
     else
-      px_per_cycle = 2048.0 / width / 12.0;
+      px_per_cycle = width * 3.0 / 512.0;
 
-    chroma_phase = PI * mod(line + phase, 2.0);
+    phase_offset = (line + phase) / 2.0;
   }
 
   else if (u_platform == PLATFORM_NES || u_platform == PLATFORM_SUPER_NES) {
     if (PAL) {
-      px_per_cycle = 2560.0 / width / 12.0;
-      chroma_phase = PI / 3.0 * mod(line + phase, 6.0);
+      px_per_cycle = width * 3.0 / 640.0;
+      phase_offset = (line + phase) / 6.0;
     } else {
-      px_per_cycle = 2048.0 / width / 12.0;
-      chroma_phase = 2.0 * PI / 3.0 * mod(line + phase, 3.0);
+      px_per_cycle = width * 3.0 / 512.0;
+      phase_offset = (line + phase) / 3.0;
     }
   }
 
   else { // PLATFORM_NINTENDO_64, PLATFORM_PC_ENGINE, PLATFORM_PLAYSTATION
     if (PAL) {
-      px_per_cycle = 2560.0 / width / 12.0;
-      chroma_phase = -PI / 2.0 * mod(line + phase, 4.0);
+      px_per_cycle = width * 3.0 / 640.0;
+      phase_offset = -(line + phase) / 4.0;
     } else {
-      px_per_cycle = 2048.0 / width / 12.0;
-      chroma_phase = PI / 2.0 - PI * mod(line + phase, 2.0);
+      px_per_cycle = width * 3.0 / 512.0;
+      phase_offset = 0.25 - (line + phase) / 2.0;
     }
   }
 
-  return chroma_phase + pix_no.x * px_per_cycle * 2.0 * PI;
+  return (pix_no.x / px_per_cycle + phase_offset) * 2.0 * PI;
 }
 
 float getVPhase(vec2 uv) {
