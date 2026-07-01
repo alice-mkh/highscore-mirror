@@ -25,6 +25,13 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   else if (!u_interlaced && u_originalSize.y > 300.0)
     line /= 2.0;
 
+  if (u_interlaced) {
+    if (u_dominantField == FIELD_ODD && uv.y > 0.5)
+      phase += 0.5;
+    else if (u_dominantField == FIELD_EVEN && uv.y < 0.5)
+      phase -= 0.5;
+  }
+
   line = floor(line + 0.25);
 
   bool PAL = (u_region == REGION_PAL);
