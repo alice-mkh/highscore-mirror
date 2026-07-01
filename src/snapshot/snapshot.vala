@@ -38,7 +38,7 @@ public class Highscore.Snapshot : Object {
     public double aspect_ratio { get; private set; }
     public Hs.InterlacingMode interlacing { get; private set; }
     public Hs.Border overscan { get; private set; }
-    public Colorburst colorburst { get; private set; }
+    public Colorburst? colorburst { get; private set; }
 
     public HashTable<string, FirmwareChecksums?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
@@ -308,19 +308,36 @@ public class Highscore.Snapshot : Object {
                 interlacing = NONE;
             }
 
-            Colorburst colorburst = {};
-
             if (keyfile.has_group ("Colorburst")) {
+                Colorburst colorburst = {};
+
                 colorburst.cycle_length = keyfile.get_double ("Colorburst", "Cycle Length");
                 colorburst.line_offset  = keyfile.get_double ("Colorburst", "Line Offset");
                 colorburst.frame_offset = keyfile.get_double ("Colorburst", "Frame Offset");
-            } else {
-                colorburst.cycle_length = 1;
-                colorburst.line_offset = 0;
-                colorburst.frame_offset = 0;
-            }
 
-            this.colorburst = colorburst;
+                this.colorburst = colorburst;
+            } else {
+                if (!get_screenshot_file ().query_exists ()) {
+                    colorburst = { 0, 0, 0 };
+                } else {
+                    var screen_set = platform.create_screen_set (
+                        DISPLAY, manager.game, null, this
+                    );
+
+                    int phase;
+
+                    if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
+                        phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
+                    else
+                        phase = 0;
+
+                    int width = get_screenshot ().width;
+
+                    colorburst = Colorburst.get_fallback (
+                        screen_set, region, phase, width
+                    );
+                }
+            }
 
             Hs.Border overscan = {};
 
