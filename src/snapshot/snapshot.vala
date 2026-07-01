@@ -38,7 +38,7 @@ public class Highscore.Snapshot : Object {
     public double aspect_ratio { get; private set; }
     public Hs.InterlacingMode interlacing { get; private set; }
     public Hs.Border overscan { get; private set; }
-    public int colorburst_phase { get; private set; }
+    public Colorburst colorburst { get; private set; }
 
     public HashTable<string, FirmwareChecksums?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
@@ -295,11 +295,6 @@ public class Highscore.Snapshot : Object {
             flipped = keyfile.get_boolean ("Screenshot", "Flipped");
             aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
 
-            if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
-                colorburst_phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
-            else
-                colorburst_phase = 0;
-
             if (keyfile.has_key ("Screenshot", "Interlacing")) {
                 int field = keyfile.get_integer ("Screenshot", "Interlacing");
 
@@ -312,6 +307,20 @@ public class Highscore.Snapshot : Object {
             } else {
                 interlacing = NONE;
             }
+
+            Colorburst colorburst = {};
+
+            if (keyfile.has_group ("Colorburst")) {
+                colorburst.cycle_length = keyfile.get_double ("Colorburst", "Cycle Length");
+                colorburst.line_offset  = keyfile.get_double ("Colorburst", "Line Offset");
+                colorburst.frame_offset = keyfile.get_double ("Colorburst", "Frame Offset");
+            } else {
+                colorburst.cycle_length = 1;
+                colorburst.line_offset = 0;
+                colorburst.frame_offset = 0;
+            }
+
+            this.colorburst = colorburst;
 
             Hs.Border overscan = {};
 
@@ -349,7 +358,7 @@ public class Highscore.Snapshot : Object {
             controllers = {};
             flipped = false;
             aspect_ratio = 0.0;
-            colorburst_phase = 0;
+            colorburst = { 1, 0, 0 };
             interlacing = NONE;
             overscan.init (0, 0);
         }
@@ -367,7 +376,7 @@ public class Highscore.Snapshot : Object {
         double aspect_ratio,
         Hs.InterlacingMode interlacing,
         Hs.Border overscan,
-        int colorburst_phase,
+        Colorburst colorburst,
         Firmware[] firmware,
         SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
@@ -387,7 +396,7 @@ public class Highscore.Snapshot : Object {
         this.aspect_ratio = aspect_ratio;
         this.interlacing = interlacing;
         this.overscan = overscan;
-        this.colorburst_phase = colorburst_phase;
+        this.colorburst = colorburst;
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware)
@@ -448,7 +457,10 @@ public class Highscore.Snapshot : Object {
 
             keyfile.set_boolean ("Screenshot", "Flipped", flipped);
             keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
-            keyfile.set_integer ("Screenshot", "Colorburst Phase", colorburst_phase);
+
+            keyfile.set_double ("Colorburst", "Cycle Length", colorburst.cycle_length);
+            keyfile.set_double ("Colorburst", "Line Offset",  colorburst.line_offset);
+            keyfile.set_double ("Colorburst", "Frame Offset", colorburst.frame_offset);
 
             switch (interlacing) {
                 case ODD_FIELD:

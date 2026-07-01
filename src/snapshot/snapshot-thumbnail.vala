@@ -38,7 +38,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 aspect_ratio = snapshot.aspect_ratio;
                 flipped = snapshot.flipped;
                 overscan = snapshot.overscan;
-                colorburst_phase = snapshot.colorburst_phase;
+                colorburst = snapshot.colorburst;
 
                 try {
                     current_frame = snapshot.get_screenshot ();
@@ -110,7 +110,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private double aspect_ratio;
     private bool flipped;
     private Hs.Border overscan;
-    private int colorburst_phase;
+    private Colorburst colorburst;
 
     private bool context_recreated;
 
@@ -323,7 +323,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_bool ("u_correctColors", false);
 
                 platform_shader.set_uniform_bool (
-                    "u_grayscale", colorburst_phase < 0
+                    "u_grayscale", colorburst.is_grayscale ()
                 );
             } else /* HANDHELD */ {
                 platform_shader.set_uniform_bool ("u_interlaced", false);

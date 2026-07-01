@@ -12,8 +12,6 @@ in vec2 originalTexCoord;
 
 float getColorburstPhase(vec2 uv, vec3 yuv) {
   vec2 pix_no = uv * u_originalSize.xy;
-  float width = getNominalWidth();
-  float phase = float(u_colorburstPhase);
   float line = pix_no.y;
 
   // Prevent rounding errors
@@ -25,28 +23,16 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   else if (!u_interlaced && u_originalSize.y > 300.0)
     line /= 2.0;
 
-  if (u_interlaced) {
-    if (u_dominantField == FIELD_ODD && uv.y > 0.5)
-      phase += 0.5;
-    else if (u_dominantField == FIELD_EVEN && uv.y < 0.5)
-      phase -= 0.5;
-  }
-
   line = floor(line + 0.25);
 
-  bool PAL = (u_region == REGION_PAL);
+  if (u_interlaced && uv.y > 0.5)
+    line += 0.5;
 
-  float phase_offset;
-  float px_per_cycle;
+  float cycleLength = u_colorburst.x;
+  float lineOffset = u_colorburst.y;
+  float frameOffset = u_colorburst.z;
 
-  if (u_platform == PLATFORM_ATARI_2600) {
-    px_per_cycle = 1.0;
-    phase_offset = phase;
-  }
-
-  else if (u_platform == PLATFORM_ATARI_7800) {
-    px_per_cycle = PAL ? 1.6 : 2.0;
-
+  if (u_platform == PLATFORM_ATARI_7800 && u_region == REGION_NTSC) {
     // Atari 7800 changes artifact color phase between colorful and greyscale
     // stripes. Notably, in Tower Toppler the first tower should be blueish grey
     // (blue + orange artifacting), second tower is red/orange (pink + orange
@@ -56,66 +42,15 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
     // - https://www.youtube.com/watch?v=qHfC0gwkW4k
     // - https://www.youtube.com/watch?v=VhROjEIFWd0
     // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
-    if (!PAL && (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05))
-      phase_offset = 1.0 / 6.0;
-    else
-      phase_offset = phase;
+    if (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05)
+      frameOffset += 1.0 / 6.0;
   }
 
-  else if (u_platform == PLATFORM_SG1000 || u_platform == PLATFORM_MASTER_SYSTEM) {
-    if (PAL) {
-      px_per_cycle = width * 3.0 / 640.0;
-      phase_offset = 0.0;
-    } else {
-      px_per_cycle = width * 3.0 / 512.0;
-      phase_offset = -1.0 / 6.0 + phase;
-    }
-  }
-
-  else if (u_platform == PLATFORM_MEGA_DRIVE || u_platform == PLATFORM_MEGA_DRIVE_32X) {
-    if (PAL)
-      px_per_cycle = width * 3.0 / 640.0;
-    else
-      px_per_cycle = width * 3.0 / 512.0;
-
-    phase_offset = 0.25 + phase;
-  }
-
-  else if (u_platform == PLATFORM_SEGA_SATURN) {
-    if (PAL)
-      px_per_cycle = width * 3.0 / 640.0;
-    else
-      px_per_cycle = width * 3.0 / 512.0;
-
-    phase_offset = (line + phase) / 2.0;
-  }
-
-  else if (u_platform == PLATFORM_NES || u_platform == PLATFORM_SUPER_NES) {
-    if (PAL) {
-      px_per_cycle = width * 3.0 / 640.0;
-      phase_offset = (line + phase) / 6.0;
-    } else {
-      px_per_cycle = width * 3.0 / 512.0;
-      phase_offset = (line + phase) / 3.0;
-    }
-  }
-
-  else { // PLATFORM_NINTENDO_64, PLATFORM_PC_ENGINE, PLATFORM_PLAYSTATION
-    if (PAL) {
-      px_per_cycle = width * 3.0 / 640.0;
-      phase_offset = -(line + phase) / 4.0;
-    } else {
-      px_per_cycle = width * 3.0 / 512.0;
-      phase_offset = 0.25 - (line + phase) / 2.0;
-    }
-  }
-
-  return (pix_no.x / px_per_cycle + phase_offset) * 2.0 * PI;
+  return (pix_no.x / cycleLength + lineOffset * line + frameOffset) * 2.0 * PI;
 }
 
 float getVPhase(vec2 uv) {
   float y = uv.y * u_originalSize.y;
-  float phase = float(u_colorburstPhase);
   float line = y;
 
   // Switch field and restart line count for the bottom half when interlaced
@@ -124,7 +59,7 @@ float getVPhase(vec2 uv) {
 
   line = floor(line + 0.25);
 
-  return mod(line + phase, 2.0);
+  return mod(line, 2.0);
 }
 
 float getDifferentialPhaseDistortion(float luma) {
@@ -135,7 +70,7 @@ float getDifferentialPhaseDistortion(float luma) {
 }
 
 vec4 hs_main() {
-  if (SignalType == SIGNAL_RGB || u_colorburstPhase < 0)
+  if (SignalType == SIGNAL_RGB || u_colorburst.x <= 0.0)
     return vec4(0.0);
 
   vec3 yuv = texture(u_source, v_texCoord).xyz;

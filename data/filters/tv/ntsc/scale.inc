@@ -4,10 +4,6 @@ float getNominalWidth() {
   if (u_platform == PLATFORM_NINTENDO_64 && width < 480.0)
     return width * 0.5;
 
-  // See https://www.youtube.com/watch?v=g51QqurGqg0
-  if (u_platform == PLATFORM_PC_ENGINE && (width > 340.0 && width < 342.0))
-    return 341.3333333;
-
   return width;
 }
 

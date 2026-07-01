@@ -33,7 +33,7 @@ uniform vec4 u_overscan;
 uniform bool u_cropOverscan;
 uniform bool u_interlaced;
 uniform int u_dominantField;
-uniform int u_colorburstPhase;
+uniform vec3 u_colorburst;
 
 #define REGION_UNKNOWN 0
 #define REGION_NTSC 1

@@ -146,12 +146,12 @@ public class Highscore.RunnerServer : Object {
         yield runner.load_state (path);
     }
 
-    public async void set_state_video_data (int colorburst_phase) throws Error {
-        runner.set_state_video_data (colorburst_phase);
+    public async void set_state_colorburst (Colorburst colorburst) throws Error {
+        runner.state_colorburst = colorburst;
     }
 
-    public async void reset_state_video_data () throws Error {
-        runner.reset_state_video_data ();
+    public async void reset_state_colorburst () throws Error {
+        runner.state_colorburst = null;
     }
 
     public async Hs.Region get_region () throws Error {

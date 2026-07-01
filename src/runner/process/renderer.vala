@@ -4,5 +4,5 @@ public interface Highscore.Renderer : Object {
     public abstract void start_frame ();
     public abstract bool end_frame ();
 
-    public abstract int get_colorburst_phase ();
+    public abstract Colorburst get_colorburst ();
 }

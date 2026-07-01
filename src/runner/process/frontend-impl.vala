@@ -44,14 +44,14 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         return renderer;
     }
 
-    public int get_colorburst_phase () {
-        if (runner.restoring_state)
-            return runner.state_colorburst_phase;
+    public float get_colorburst_offset () {
+        if (runner.state_colorburst != null)
+            return (float) runner.state_colorburst.frame_offset;
 
         var renderer = runner.get_renderer ();
 
         if (renderer != null)
-            return renderer.get_colorburst_phase ();
+            return (float) renderer.get_colorburst ().frame_offset;
 
         return 0;
     }

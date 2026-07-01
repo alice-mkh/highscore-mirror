@@ -23,7 +23,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
-    private int colorburst_phase;
+    private Colorburst colorburst;
 
     private bool invalidated;
 
@@ -223,9 +223,13 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         buffer.unlock ();
     }
 
-    public void set_colorburst_phase (int phase) {
+    public void set_colorburst (float cycle_length, float line_offset, float frame_offset) {
         buffer.lock ();
-        colorburst_phase = phase;
+        colorburst = {
+            cycle_length,
+            line_offset,
+            frame_offset,
+        };
         buffer.unlock ();
     }
 
@@ -243,7 +247,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         buffer.lock ();
         buffer.set_frame_data (
             R8G8B8X8, area, width * 4, FLIPPED in flags,
-            interlacing_mode, overscan, colorburst_phase
+            interlacing_mode, overscan, colorburst
         );
 
         bool ret = invalidated;
@@ -253,7 +257,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         return ret;
     }
 
-    public int get_colorburst_phase () {
-        return colorburst_phase;
+    public Colorburst get_colorburst () {
+        return colorburst;
     }
 }

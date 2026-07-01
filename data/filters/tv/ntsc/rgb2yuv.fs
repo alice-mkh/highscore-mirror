@@ -79,7 +79,7 @@ vec4 hs_main() {
     vec3 rgb = get_rgb(v_texCoord);
 
     // Simulate grayscale when the colorburst is off
-    if (u_colorburstPhase < 0) {
+    if (u_colorburst.x < -0.25) {
       float luma = dot(rgb, yiq_mat[0]);
 
       rgb = vec3(luma);

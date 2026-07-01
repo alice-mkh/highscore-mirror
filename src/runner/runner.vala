@@ -37,7 +37,7 @@ public class Highscore.Runner : Object {
     public bool flipped { get; private set; }
     public Hs.InterlacingMode interlacing_mode { get; private set; }
     public Hs.Border overscan { get; private set; }
-    public int colorburst_phase { get; private set; }
+    public Colorburst colorburst { get; private set; }
     public Gdk.Texture? texture { get; private set; }
 
     private RunnerProcess process;
@@ -285,7 +285,7 @@ public class Highscore.Runner : Object {
         flipped = video_buffer.get_flipped ();
         interlacing_mode = video_buffer.get_interlacing_mode ();
         overscan = video_buffer.get_overscan ();
-        colorburst_phase = video_buffer.get_colorburst_phase ();
+        colorburst = video_buffer.get_colorburst ();
 
         if (dmabuf != null) {
             video_buffer.unlock ();
@@ -477,9 +477,9 @@ public class Highscore.Runner : Object {
             yield delegate.before_load_state (snapshot.platform_metadata);
 
             var savestate_path = snapshot.get_savestate_path ();
-            yield proxy.set_state_video_data (snapshot.colorburst_phase);
+            yield proxy.set_state_colorburst (snapshot.colorburst);
             yield proxy.load_state (savestate_path);
-            yield proxy.reset_state_video_data ();
+            yield proxy.reset_state_colorburst ();
             region = yield proxy.get_region ();
 
             yield delegate.after_load_state (snapshot.platform_metadata);
@@ -543,7 +543,7 @@ public class Highscore.Runner : Object {
             get_aspect_ratio (),
             interlacing_mode,
             overscan,
-            colorburst_phase,
+            colorburst,
             firmware,
             platform_metadata
         );

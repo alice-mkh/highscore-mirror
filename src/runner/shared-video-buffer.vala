@@ -22,7 +22,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 
         Hs.InterlacingMode interlacing_mode;
         Hs.Border overscan;
-        int colorburst_phase;
+        Colorburst colorburst;
     }
 
     private Metadata* metadata;
@@ -135,8 +135,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.overscan;
     }
 
-    public int get_colorburst_phase () {
-        return metadata.colorburst_phase;
+    public Colorburst get_colorburst () {
+        return metadata.colorburst;
     }
 
     public bool is_empty () {
@@ -160,7 +160,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         bool flipped,
         Hs.InterlacingMode interlacing_mode,
         Hs.Border overscan,
-        int colorburst_phase
+        Colorburst colorburst
     ) {
         metadata.frame_number++;
 
@@ -173,7 +173,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         metadata.flipped = flipped;
         metadata.interlacing_mode = interlacing_mode;
         metadata.overscan = overscan;
-        metadata.colorburst_phase = colorburst_phase;
+        metadata.colorburst = colorburst;
     }
 
     public void set_aspect_ratio (double aspect_ratio) {

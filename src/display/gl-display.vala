@@ -38,7 +38,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     flipped = runner.flipped;
                     interlacing_mode = runner.interlacing_mode;
                     overscan = runner.overscan;
-                    colorburst_phase = runner.colorburst_phase;
+                    colorburst = runner.colorburst;
                     next_texture = runner.texture;
 
                     if (will_clear_snapshot) {
@@ -59,7 +59,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     flipped = runner.flipped;
                     interlacing_mode = runner.interlacing_mode;
                     overscan = runner.overscan;
-                    colorburst_phase = runner.colorburst_phase;
+                    colorburst = runner.colorburst;
                     next_texture = runner.texture;
 
                     frame_changed = true;
@@ -87,7 +87,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private bool flipped;
     private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
-    private int colorburst_phase;
+    private Colorburst colorburst;
 
     private int last_width;
     private int last_height;
@@ -817,7 +817,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             prepare_shader.set_uniform_bool (
                 "u_grayscale",
-                video_filter.grayscale && colorburst_phase < 0
+                video_filter.grayscale && colorburst.is_grayscale ()
             );
         } else /* HANDHELD */ {
             prepare_shader.set_uniform_bool ("u_interlaced", false);
@@ -1051,7 +1051,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         video_filter.resize (sizes, interlacing_mode, deinterlacing, (float) scale);
 
         video_filter.set_metadata (
-            overscan, crop_overscan, colorburst_phase, filter_platform, region
+            overscan, crop_overscan, colorburst, filter_platform, region
         );
 
         int[] indices = new int[screens.length];
@@ -1441,7 +1441,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             flipped = snapshot.flipped;
             interlacing_mode = snapshot.interlacing;
             overscan = snapshot.overscan;
-            colorburst_phase = snapshot.colorburst_phase;
+            colorburst = snapshot.colorburst;
 
             next_texture = snapshot.get_screenshot ();
             enable_frame_history = false;
@@ -1465,7 +1465,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             flipped = runner.flipped;
             interlacing_mode = runner.interlacing_mode;
             overscan = runner.overscan;
-            colorburst_phase = runner.colorburst_phase;
+            colorburst = runner.colorburst;
             frame_number = runner.get_frame_number ();
 
             next_texture = runner.texture;

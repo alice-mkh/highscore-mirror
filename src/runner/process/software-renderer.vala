@@ -11,7 +11,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
     private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
-    private int colorburst_phase;
+    private Colorburst colorburst;
 
     private bool invalidated;
 
@@ -48,8 +48,12 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         this.overscan = overscan;
     }
 
-    public void set_colorburst_phase (int phase) {
-        colorburst_phase = phase;
+    public void set_colorburst (float cycle_length, float line_offset, float frame_offset) {
+        colorburst = {
+            cycle_length,
+            line_offset,
+            frame_offset,
+        };
     }
 
     public void* acquire_framebuffer () {
@@ -78,13 +82,13 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         invalidated = false;
         buffer.set_frame_data (
             format, area, row_stride, false,
-            interlacing_mode, overscan, colorburst_phase
+            interlacing_mode, overscan, colorburst
         );
         buffer.unlock ();
         return true;
     }
 
-    public int get_colorburst_phase () {
-        return colorburst_phase;
+    public Colorburst get_colorburst () {
+        return colorburst;
     }
 }

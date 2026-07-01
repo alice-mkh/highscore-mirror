@@ -71,7 +71,7 @@ Sources=https://example.org;
 
 # Whether to handle grayscale for console games when they don't have a
 # colorburst. If not, the filter is supposed to handle it itself, via the
-# u_colorburstPhase uniform.
+# u_colorburst uniform.
 # Grayscale=true
 
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1]
@@ -339,12 +339,14 @@ uniform bool u_interlaced;
 #define FIELD_EVEN 1
 uniform int u_dominantField;
 
-// Colorburst phase for the current frame; will vary between 0-1 for platforms
-// like PlayStation, and between 0-2 for platforms like NES.
-// Will be set to 0 for systems that never alternate phase, or don't use
-// colorbursts; or -1 when colorburst is disabled (so the output is in grayscale)
+// Colorburst for the current frame, as a vector with the following values:
+// x: how many pixels fit into a single chroma cycle (cycle length)
+// y: how much the colorburst phase shifts between each line (line offset)
+// z: how much is colorburst phase shifted for the entire frame (frame offset)
+// Cycle length can be 0 for systems that don't produce TV signals, or negative
+// when the colorburst is disabled (so the output is in grayscale)
 // Filters that wish to handle colorburst will likely want to set Grayscale=false
-uniform int u_colorburstPhase;
+uniform vec3 u_colorburst;
 
 // Scale factor of the viewport - e.g. 1.0 on LoDPI systems and 2.0 on HiDPI
 uniform float u_scaleFactor;

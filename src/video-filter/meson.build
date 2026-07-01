@@ -1,4 +1,5 @@
 highscore_sources += files([
+  'colorburst.vala',
   'deinterlacing-mode.vala',
   'tv-signal.vala',
   'video-filter.vala',
@@ -12,6 +13,7 @@ highscore_sources += files([
 ])
 
 runner_sources += files([
+  'colorburst.vala',
   'video-filter-platform.vala',
 ])
 
