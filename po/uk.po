@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-06-02 22:01+0000\n"
-"PO-Revision-Date: 2026-06-03 16:15+0300\n"
+"POT-Creation-Date: 2026-06-30 17:17+0000\n"
+"PO-Revision-Date: 2026-07-02 20:15+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -20,9 +20,9 @@ msgstr ""
 "X-Generator: Lokalize 23.04.3\n"
 
 #: data/app.drey.Highscore.desktop.in.in:2
-#: data/app.drey.Highscore.metainfo.xml.in.in:12 runner/main.vala:13
-#: src/library/library-page.blp:114 src/main-window.blp:5
-#: src/main-window.vala:79 src/standalone-window.blp:5
+#: data/app.drey.Highscore.metainfo.xml.in.in:12
+#: src/library/library-page.blp:114 src/runner/process/main.vala:13
+#: src/main-window.blp:5 src/main-window.vala:79 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Highscore"
 
@@ -55,7 +55,7 @@ msgstr "Бібліотека"
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:823 src/library/library-page.vala:826
+#: src/library/library-page.vala:788 src/library/library-page.vala:791
 msgid "Back"
 msgstr "Назад"
 
@@ -91,12 +91,12 @@ msgid "_Screenshot"
 msgstr "З_німок вікна"
 
 #: src/display/display-page.blp:326 src/display/display-page.blp:373
-#: src/library/library-grid-item.blp:83
+#: src/library/library-grid-item.blp:73
 msgid "_Properties"
 msgstr "В_ластивості"
 
 #: src/display/display-page.blp:334 src/display/display-page.blp:388
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:152
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:153
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Налаштування"
@@ -131,7 +131,7 @@ msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
 #: src/display/display-page.vala:526
-#: src/preferences/cores/preferences-cores-page.vala:169
+#: src/preferences/cores/preferences-cores-page.vala:157
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
@@ -172,7 +172,7 @@ msgstr "Не вдалося запустити гру: %s"
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:706 src/display/display-page.vala:722
+#: src/display/display-page.vala:706 src/display/display-page.vala:720
 msgid "Missing Core"
 msgstr "Немає ядра"
 
@@ -185,47 +185,47 @@ msgstr "Встановіть розширення %s, щоб почати гру
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:723
+#: src/display/display-page.vala:721
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:744 src/display/secondary-window.vala:184
+#: src/display/display-page.vala:742 src/display/secondary-window.vala:184
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:810
+#: src/display/display-page.vala:808
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:857
+#: src/display/display-page.vala:855
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:862
+#: src/display/display-page.vala:860
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:863
+#: src/display/display-page.vala:861
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:865
+#: src/display/display-page.vala:863
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:915 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:913 src/display/secondary-window.vala:150
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:917 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:915 src/display/secondary-window.vala:152
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:941 src/display/secondary-window.vala:164
+#: src/display/display-page.vala:939 src/display/secondary-window.vala:164
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -233,59 +233,59 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:976
+#: src/display/display-page.vala:974
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1156
+#: src/display/display-page.vala:1152
 #, c-format
 msgid "%s"
 msgstr "%s"
 
-#: src/display/display-page.vala:1160
+#: src/display/display-page.vala:1156
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1186
+#: src/display/display-page.vala:1182
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1218
+#: src/display/display-page.vala:1214
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1232
+#: src/display/display-page.vala:1228
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1233
+#: src/display/display-page.vala:1229
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1236
+#: src/display/display-page.vala:1232
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
 
 #: src/display/overlay-menu/controls/controls-preview.vala:25
-#: src/display/overlay-menu/controls/controls-preview.vala:183
-#: src/display/overlay-menu/controls/controls-preview.vala:191
+#: src/display/overlay-menu/controls/controls-preview.vala:180
+#: src/display/overlay-menu/controls/controls-preview.vala:188
 #: src/platforms/nintendo-64/nintendo-64-properties.vala:57
 #: src/preferences/input/input-device-row.vala:24
 #, c-format
 msgid "Player %u"
 msgstr "Гравець %u"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:122
+#: src/display/overlay-menu/controls/controls-preview.vala:120
 #: src/input/input-device-manager.vala:46
 #: src/preferences/input/input-device-row.vala:59
 msgid "Keyboard"
 msgstr "Клавіатура"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:132
-#: src/display/overlay-menu/controls/controls-preview.vala:137
+#: src/display/overlay-menu/controls/controls-preview.vala:130
+#: src/display/overlay-menu/controls/controls-preview.vala:135
 #: src/input/input-device-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:48
 #: src/preferences/input/input-device-row.vala:60
@@ -293,11 +293,11 @@ msgstr "Клавіатура"
 msgid "Touchscreen"
 msgstr "Сенсорний екран"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:133
+#: src/display/overlay-menu/controls/controls-preview.vala:131
 msgid "Use on-screen controls to control the game"
 msgstr "Використовувати екранні засоби керування для керування грою"
 
-#: src/display/overlay-menu/controls/controls-preview.vala:147
+#: src/display/overlay-menu/controls/controls-preview.vala:145
 msgid "No Controller"
 msgstr "Немає контролера"
 
@@ -352,15 +352,15 @@ msgstr "Засоби керування можна буде будь-коли п
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:819
+#: src/library/library-page.vala:784
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
-#: src/platforms/nes/nes-controller-set.vala:38
-#: src/platforms/nes/nes-controller-set.vala:84
-#: src/platforms/nes/nes-controller-set.vala:126
+#: src/platforms/nes/nes-controller-set.vala:39
+#: src/platforms/nes/nes-controller-set.vala:85
+#: src/platforms/nes/nes-controller-set.vala:127
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:43
-#: src/platforms/super-nes/super-nes-controller-set.vala:46
+#: src/platforms/super-nes/super-nes-controller-set.vala:47
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:48
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:37
 msgid "Select"
@@ -395,7 +395,7 @@ msgstr "Правий стік"
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:80
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:81
 msgid "Directional Pad"
 msgstr "Кнопки напрямку"
 
@@ -465,12 +465,12 @@ msgstr "+Start"
 #: src/input/gamepad/types/gamepad-type-xbox.vala:46
 #: src/platforms/game-boy/game-boy-controller-set.vala:33
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:41
-#: src/platforms/nes/nes-controller-set.vala:39
-#: src/platforms/nes/nes-controller-set.vala:85
-#: src/platforms/nes/nes-controller-set.vala:127
+#: src/platforms/nes/nes-controller-set.vala:40
+#: src/platforms/nes/nes-controller-set.vala:86
+#: src/platforms/nes/nes-controller-set.vala:128
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:57
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:44
-#: src/platforms/super-nes/super-nes-controller-set.vala:47
+#: src/platforms/super-nes/super-nes-controller-set.vala:48
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:49
 msgid "Start"
 msgstr "Start"
@@ -545,19 +545,10 @@ msgid "Options"
 msgstr "Параметри"
 
 #: src/input/gamepad/types/gamepad-type-sony.vala:51
-#: src/platforms/playstation/playstation-platform.vala:12
+#: src/platforms/playstation/playstation-platform.vala:7
 #: src/platforms/playstation/playstation-properties.blp:9
 msgid "PlayStation"
 msgstr "PlayStation"
-
-#. Translators: Up until PS5 PlayStation controllers used the ⭕ button
-#. as select and the ❌ button as cancel in Japan, and the other way
-#. around in the rest of the world. This string can be "circle" if the
-#. ⭕ button should be used as select (Japan) or "cross" if ❌ is
-#. select. Other values are unsupported.
-#: src/input/gamepad/types/gamepad-type-sony.vala:65
-msgid "cross"
-msgstr "cross"
 
 #: src/input/gamepad/types/gamepad-type-stadia.vala:6
 #: src/input/gamepad/types/gamepad-type-stadia.vala:30
@@ -618,12 +609,12 @@ msgstr "Контролер Switch Pro"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:20
 #: src/platforms/master-system/master-system-controller-set.vala:15
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:13
-#: src/platforms/nes/nes-controller-set.vala:24
-#: src/platforms/nes/nes-controller-set.vala:70
+#: src/platforms/nes/nes-controller-set.vala:25
+#: src/platforms/nes/nes-controller-set.vala:71
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:28
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:21
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:13
-#: src/platforms/super-nes/super-nes-controller-set.vala:24
+#: src/platforms/super-nes/super-nes-controller-set.vala:25
 msgid "Control Pad"
 msgstr "Контрольний пульт"
 
@@ -788,6 +779,7 @@ msgid "None"
 msgstr "Немає"
 
 #: src/input/input-device-manager.vala:58
+#: src/preferences/general/preferences-general-page.vala:89
 #, c-format
 msgid "Auto (%s)"
 msgstr "Авто (%s)"
@@ -846,33 +838,33 @@ msgstr "Не вистачає таких носіїв: %s"
 msgid "Unsupported format"
 msgstr "Непідтримуваний формат"
 
-#: src/library/library.vala:776
+#: src/library/library.vala:803
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "Не вдалося пересунути «%s» до смітника: %s"
 
-#: src/library/library.vala:791
+#: src/library/library.vala:818
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "Не вдалося скасувати зірочки «%s»: %s"
 
-#: src/library/library-grid-item.blp:51
+#: src/library/library-grid-item.blp:41
 msgid "_Open in New Window"
 msgstr "_Відкрити у новому вікні"
 
-#: src/library/library-grid-item.blp:58
+#: src/library/library-grid-item.blp:48
 msgid "_Star"
 msgstr "П_означити зірочками"
 
-#: src/library/library-grid-item.blp:64
+#: src/library/library-grid-item.blp:54
 msgid "_Unstar"
 msgstr "_Скасувати зірочки"
 
-#: src/library/library-grid-item.blp:70
+#: src/library/library-grid-item.blp:60
 msgid "_Remove from Recent"
 msgstr "Ви_лучити із нещодавніх"
 
-#: src/library/library-grid-item.blp:76
+#: src/library/library-grid-item.blp:66
 msgid "_Move to Trash"
 msgstr "П_ересунути до смітника"
 
@@ -880,8 +872,8 @@ msgstr "П_ересунути до смітника"
 msgid "Scanning…"
 msgstr "Сканування…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1021
-#: src/properties/properties-main-page.vala:81
+#: src/library/library-page.blp:65 src/library/library-page.vala:986
+#: src/properties/properties-main-page.vala:76
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -903,8 +895,8 @@ msgstr "Пошук ігор"
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:656
-#: src/library/library-page.vala:687
+#: src/library/library-page.blp:237 src/library/library-page.vala:622
+#: src/library/library-page.vala:652
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
@@ -912,30 +904,30 @@ msgstr "Не знайдено жодної гри"
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:654
+#: src/library/library-page.vala:25 src/library/library-page.vala:620
 #: src/application.vala:202
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:664
+#: src/library/library-page.vala:29 src/library/library-page.vala:630
 msgid "Recently Played"
 msgstr "Нещодавно зіграні"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:674
+#: src/library/library-page.vala:33 src/library/library-page.vala:640
 msgid "Starred"
 msgstr "З зірочками"
 
-#: src/library/library-page.vala:65
+#: src/library/library-page.vala:64
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:525
+#: src/library/library-page.vala:493
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:293
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Не вдалося показати у «Файлах»: %s"
 
-#: src/library/library-page.vala:535 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:503 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -944,59 +936,59 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:584 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:552 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "Скасування…"
 
-#: src/library/library-page.vala:638
+#: src/library/library-page.vala:604
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:657 src/library/library-page.vala:688
+#: src/library/library-page.vala:623 src/library/library-page.vala:653
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.vala:666
+#: src/library/library-page.vala:632
 msgid "No Recent Games"
 msgstr "Немає нещодавніх ігор"
 
-#: src/library/library-page.vala:667
+#: src/library/library-page.vala:633
 msgid "Games will appear here if you play them"
 msgstr "Тут буде показано ігри, у які ви зіграли"
 
-#: src/library/library-page.vala:676
+#: src/library/library-page.vala:642
 msgid "No Starred Games"
 msgstr "Немає ігор з зірочками"
 
-#: src/library/library-page.vala:677
+#: src/library/library-page.vala:643
 msgid "Starred games will appear here"
 msgstr "Тут буде показано ігри, у які ви оцінили зірочками"
 
-#: src/library/library-page.vala:825
+#: src/library/library-page.vala:790
 msgid "Run"
 msgstr "Запустити"
 
-#: src/library/library-page.vala:909
+#: src/library/library-page.vala:874
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "«%s» вилучено з нещодавніх"
 
-#: src/library/library-page.vala:912
+#: src/library/library-page.vala:877
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "«%s» пересунуто до смітника"
 
-#: src/library/library-page.vala:915
+#: src/library/library-page.vala:880
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "Знято позначення зірочками «%s»"
 
-#: src/library/library-page.vala:923
+#: src/library/library-page.vala:888
 msgid "_Undo"
 msgstr "_Скасувати"
 
-#: src/library/library-page.vala:934
+#: src/library/library-page.vala:899
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural ""
@@ -1006,7 +998,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з н�
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 
-#: src/library/library-page.vala:941
+#: src/library/library-page.vala:906
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1015,7 +1007,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри пересунуто д
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор пересунуто до смітника"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру пересунуто до смітника"
 
-#: src/library/library-page.vala:948
+#: src/library/library-page.vala:913
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
@@ -1028,23 +1020,23 @@ msgstr[2] ""
 msgstr[3] ""
 "З <span font_features='tnum=1'>%d</span> гри знято позначенням зірочками"
 
-#: src/library/library-page.vala:1002
+#: src/library/library-page.vala:967
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Не вдалося пересунути до смітника: %s"
 
-#: src/library/library-page.vala:1017
+#: src/library/library-page.vala:982
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Вилучити «%s»?"
 
-#: src/library/library-page.vala:1018
+#: src/library/library-page.vala:983
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Цю гру не можна пересунути до смітника. Чи слід натомість її вилучити "
 "остаточно?"
 
-#: src/library/library-page.vala:1022 src/snapshot/snapshot-row.blp:103
+#: src/library/library-page.vala:987 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "В_илучити"
 
@@ -1055,7 +1047,7 @@ msgstr "Контролер джойстика"
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:31
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:110
 #: src/platforms/atari-2600/atari-2600-controller-set.vala:131
-#: src/platforms/nes/nes-controller-set.vala:120
+#: src/platforms/nes/nes-controller-set.vala:121
 msgid "Button"
 msgstr "Кнопка"
 
@@ -1127,7 +1119,7 @@ msgstr "Вибір гри"
 msgid "Game Reset"
 msgstr "Скидання гри"
 
-#: src/platforms/atari-2600/atari-2600-platform.vala:12
+#: src/platforms/atari-2600/atari-2600-platform.vala:7
 msgid "Atari 2600"
 msgstr "Atari 2600"
 
@@ -1179,14 +1171,14 @@ msgid "Light Gun"
 msgstr "Світлова рушниця"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:70
-#: src/platforms/master-system/master-system-controller-set.vala:85
-#: src/platforms/sg-1000/sg-1000-controller-set.vala:40
+#: src/platforms/master-system/master-system-controller-set.vala:92
+#: src/platforms/sg-1000/sg-1000-controller-set.vala:46
 msgid "Pause Button"
 msgstr "Кнопка «Пауза»"
 
 #: src/platforms/atari-7800/atari-7800-controller-set.vala:74
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:36
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:76
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:37
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:77
 #: src/platforms/playstation/playstation-controller-set.vala:49
 #: src/platforms/playstation/playstation-controller-set.vala:112
 msgid "Select Button"
@@ -1196,7 +1188,7 @@ msgstr "Кнопка вибору"
 msgid "Reset Button"
 msgstr "Кнопка скидання"
 
-#: src/platforms/atari-7800/atari-7800-platform.vala:12
+#: src/platforms/atari-7800/atari-7800-platform.vala:7
 msgid "Atari 7800"
 msgstr "Atari 7800"
 
@@ -1215,7 +1207,7 @@ msgid "Lynx boot ROM"
 msgstr "ROM завантаження Lynx"
 
 #: src/platforms/atari-lynx/atari-lynx-controller-set.vala:12
-#: src/platforms/atari-lynx/atari-lynx-platform.vala:12
+#: src/platforms/atari-lynx/atari-lynx-platform.vala:7
 msgid "Atari Lynx"
 msgstr "Atari Lynx"
 
@@ -1227,11 +1219,11 @@ msgstr "Ігровий пульт"
 #: src/platforms/game-boy/game-boy-controller-set.vala:26
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:28
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:25
-#: src/platforms/nes/nes-controller-set.vala:32
-#: src/platforms/nes/nes-controller-set.vala:78
+#: src/platforms/nes/nes-controller-set.vala:33
+#: src/platforms/nes/nes-controller-set.vala:79
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:36
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:29
-#: src/platforms/super-nes/super-nes-controller-set.vala:32
+#: src/platforms/super-nes/super-nes-controller-set.vala:33
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:36
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:37
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:84
@@ -1242,11 +1234,11 @@ msgstr "Кнопка A"
 #: src/platforms/game-boy/game-boy-controller-set.vala:27
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:29
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:26
-#: src/platforms/nes/nes-controller-set.vala:33
-#: src/platforms/nes/nes-controller-set.vala:79
+#: src/platforms/nes/nes-controller-set.vala:34
+#: src/platforms/nes/nes-controller-set.vala:80
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:37
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:30
-#: src/platforms/super-nes/super-nes-controller-set.vala:33
+#: src/platforms/super-nes/super-nes-controller-set.vala:34
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:37
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:38
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:85
@@ -1265,7 +1257,7 @@ msgstr "Параметр 2"
 msgid "Famicom Disk System BIOS"
 msgstr "BIOS Системного диска Famicom"
 
-#: src/platforms/fds/fds-platform.vala:10
+#: src/platforms/fds/fds-platform.vala:7
 msgid "Famicom Disk System"
 msgstr "Famicom Disk System"
 
@@ -1282,8 +1274,8 @@ msgstr "Перемкнути бік диска"
 
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
-#: src/platforms/game-boy/game-boy-platform.vala:13
-#: src/platforms/game-boy/game-boy-platform.vala:32
+#: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:17
 #: src/platforms/game-boy/game-boy-properties.blp:6
 #: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
@@ -1295,20 +1287,20 @@ msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
 #: src/platforms/game-boy/game-boy-model.vala:48
-#: src/platforms/game-boy-color/game-boy-color-platform.vala:11
+#: src/platforms/game-boy-color/game-boy-color-platform.vala:7
 msgid "Game Boy Color"
 msgstr "Game Boy Color"
 
 #: src/platforms/game-boy/game-boy-model.vala:50
-#: src/platforms/game-boy/game-boy-platform.vala:23
+#: src/platforms/game-boy/game-boy-platform.vala:27
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:12
-#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:14
-#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:23
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:7
+#: src/platforms/game-boy-advance/game-boy-advance-platform.vala:18
 msgid "Game Boy Advance"
 msgstr "Game Boy Advance"
 
 #: src/platforms/game-boy/game-boy-model.vala:52
-#: src/platforms/super-game-boy/super-game-boy-platform.vala:10
+#: src/platforms/super-game-boy/super-game-boy-platform.vala:7
 msgid "Super Game Boy"
 msgstr "Super Game Boy"
 
@@ -1323,6 +1315,8 @@ msgstr "Модель"
 #: src/platforms/game-boy/game-boy-properties.blp:29
 #: src/platforms/master-system/master-system-properties.blp:15
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
+#: src/platforms/pc-engine/pc-engine-properties.blp:16
+#: src/preferences/general/preferences-general-page.blp:71
 msgid "Requires restart"
 msgstr "Потребує перезапуску"
 
@@ -1340,7 +1334,7 @@ msgstr "Game Boy Light"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:34
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:51
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:37
-#: src/platforms/super-nes/super-nes-controller-set.vala:40
+#: src/platforms/super-nes/super-nes-controller-set.vala:41
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:42
 msgid "L Button"
 msgstr "Кнопка L"
@@ -1348,7 +1342,7 @@ msgstr "Кнопка L"
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:35
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:52
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:38
-#: src/platforms/super-nes/super-nes-controller-set.vala:41
+#: src/platforms/super-nes/super-nes-controller-set.vala:42
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:43
 msgid "R Button"
 msgstr "Кнопка R"
@@ -1367,53 +1361,53 @@ msgid "Dark"
 msgstr "Темний"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
-#: src/platforms/game-gear/game-gear-platform.vala:12
+#: src/platforms/game-gear/game-gear-platform.vala:7
 msgid "Game Gear"
 msgstr "Game Gear"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:18
 #: src/platforms/master-system/master-system-controller-set.vala:21
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:19
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:60
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:62
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:21
 msgid "Directional Button"
 msgstr "Кнопка напрямку"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:32
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:34
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:79
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:81
 #: src/platforms/playstation/playstation-controller-set.vala:50
 #: src/platforms/playstation/playstation-controller-set.vala:113
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:45
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:107
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:108
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:43
 #: src/platforms/wonderswan/wonderswan-controller-set.vala:90
 msgid "Start Button"
 msgstr "Кнопка «Старт»"
 
-#: src/platforms/master-system/master-system-controller-set.vala:42
-#: src/platforms/master-system/master-system-controller-set.vala:47
+#: src/platforms/master-system/master-system-controller-set.vala:49
+#: src/platforms/master-system/master-system-controller-set.vala:54
 msgid "Light Phaser"
 msgstr "Світловий пістолет"
 
-#: src/platforms/master-system/master-system-controller-set.vala:63
+#: src/platforms/master-system/master-system-controller-set.vala:70
 msgid "Paddle Control"
 msgstr "Падл-контрол"
 
-#: src/platforms/master-system/master-system-controller-set.vala:68
-#: src/platforms/nes/nes-controller-set.vala:116
+#: src/platforms/master-system/master-system-controller-set.vala:75
+#: src/platforms/nes/nes-controller-set.vala:117
 msgid "Paddle"
 msgstr "Лопатка"
 
-#: src/platforms/master-system/master-system-controller-set.vala:72
+#: src/platforms/master-system/master-system-controller-set.vala:79
 msgid "Fire Button"
 msgstr "Кнопка «Вогонь»"
 
-#: src/platforms/master-system/master-system-platform.vala:13
+#: src/platforms/master-system/master-system-platform.vala:9
 msgid "Sega Mark III"
 msgstr "Sega Mark III"
 
-#: src/platforms/master-system/master-system-platform.vala:15
+#: src/platforms/master-system/master-system-platform.vala:11
 #: src/platforms/master-system/master-system-properties.blp:6
 msgid "Master System"
 msgstr "Master System"
@@ -1434,99 +1428,99 @@ msgstr "Mega-CD BIOS (Японія)"
 msgid "Mega-CD BIOS (Europe)"
 msgstr "Mega-CD BIOS (Європа)"
 
-#: src/platforms/mega-cd/mega-cd-platform.vala:11
+#: src/platforms/mega-cd/mega-cd-platform.vala:9
 msgid "Sega CD"
 msgstr "Sega CD"
 
-#: src/platforms/mega-cd/mega-cd-platform.vala:13
+#: src/platforms/mega-cd/mega-cd-platform.vala:11
 msgid "Mega-CD"
 msgstr "Mega-CD"
 
-#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:11
 msgid "Super 32X CD"
 msgstr "Super 32X CD"
 
-#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:16
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:13
 msgid "Sega CD 32X"
 msgstr "Sega CD 32X"
 
-#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:18
+#: src/platforms/mega-cd-32x/mega-cd-32x-platform.vala:15
 msgid "Mega-CD 32X"
 msgstr "Mega-CD 32X"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:27
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:68
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:29
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:88
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
 msgid "Button A"
 msgstr "Кнопка A"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:28
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:69
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:30
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:89
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:90
 msgid "Button B"
 msgstr "Кнопка B"
 
 #: src/platforms/mega-drive/mega-drive-controller-set.vala:29
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:70
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:72
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:31
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:90
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:91
 msgid "Button C"
 msgstr "Кнопка C"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:53
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:55
 msgid "Control Pad (6-Button)"
 msgstr "Контрольний пульт (6 кнопок)"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:71
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:73
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:32
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:91
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:92
 msgid "Button X"
 msgstr "Кнопка X"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:72
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:74
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:33
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:92
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:93
 msgid "Button Y"
 msgstr "Кнопка Y"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:73
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:75
 #: src/platforms/sega-saturn/sega-saturn-controller-set.vala:34
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:93
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:94
 msgid "Button Z"
 msgstr "Кнопка Z"
 
-#: src/platforms/mega-drive/mega-drive-controller-set.vala:78
+#: src/platforms/mega-drive/mega-drive-controller-set.vala:80
 msgid "Mode Button"
 msgstr "Кнопка режиму"
 
-#: src/platforms/mega-drive/mega-drive-platform.vala:13
+#: src/platforms/mega-drive/mega-drive-platform.vala:9
 msgid "Sega Genesis"
 msgstr "Sega Genesis"
 
-#: src/platforms/mega-drive/mega-drive-platform.vala:15
+#: src/platforms/mega-drive/mega-drive-platform.vala:11
 msgid "Mega Drive"
 msgstr "Mega Drive"
 
-#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:14
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:11
 msgid "Super 32X"
 msgstr "Super 32X"
 
-#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:17
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:13
 msgid "Sega Genesis 32X"
 msgstr "Sega Genesis 32X"
 
-#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:20
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:15
 msgid "Mega 32X"
 msgstr "Mega 32X"
 
-#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:22
+#: src/platforms/mega-drive-32x/mega-drive-32x-platform.vala:17
 msgid "Mega Drive 32X"
 msgstr "Mega Drive 32X"
 
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-set.vala:11
-#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:12
+#: src/platforms/neo-geo-pocket/neo-geo-pocket-platform.vala:7
 msgid "Neo Geo Pocket"
 msgstr "Neo Geo Pocket"
 
@@ -1534,40 +1528,40 @@ msgstr "Neo Geo Pocket"
 msgid "Option Button"
 msgstr "Кнопка «Параметр»"
 
-#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:12
+#: src/platforms/neo-geo-pocket-color/neo-geo-pocket-color-platform.vala:7
 msgid "Neo Geo Pocket Color"
 msgstr "Neo Geo Pocket Color"
 
-#: src/platforms/nes/nes-controller-set.vala:18
+#: src/platforms/nes/nes-controller-set.vala:19
 msgid "Famicom Controller"
 msgstr "Контролер Famicom"
 
-#: src/platforms/nes/nes-controller-set.vala:18
+#: src/platforms/nes/nes-controller-set.vala:19
 msgid "NES Controller"
 msgstr "Контролер NES"
 
-#: src/platforms/nes/nes-controller-set.vala:43
+#: src/platforms/nes/nes-controller-set.vala:44
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:61
 msgid "Toggle Mic"
 msgstr "Увімкнути або вимкнути мікрофон"
 
-#: src/platforms/nes/nes-controller-set.vala:63
-#: src/platforms/nes/nes-controller-set.vala:89
+#: src/platforms/nes/nes-controller-set.vala:64
+#: src/platforms/nes/nes-controller-set.vala:90
 msgid "Zapper"
 msgstr "Зепер"
 
-#: src/platforms/nes/nes-controller-set.vala:111
+#: src/platforms/nes/nes-controller-set.vala:112
 msgid "Arkanoid Controller"
 msgstr "Контролер Арканоїд"
 
-#: src/platforms/nes/nes-platform.vala:13
+#: src/platforms/nes/nes-platform.vala:9
 msgid "Famicom"
 msgstr "Famicom"
 
 #. translators: "Nintendo (NES)" is used instead of
 #. "Nintendo Entertainment System" because the
 #. full name doesn't fit into the sidebar
-#: src/platforms/nes/nes-platform.vala:18
+#: src/platforms/nes/nes-platform.vala:15
 msgid "Nintendo (NES)"
 msgstr "Nintendo (NES)"
 
@@ -1635,7 +1629,7 @@ msgstr "Режим емуляції"
 msgid "Accurate mode is unavailable on this device"
 msgstr "На цьому пристрої не можна скористатися точним режимом"
 
-#: src/platforms/nintendo-64/nintendo-64-platform.vala:12
+#: src/platforms/nintendo-64/nintendo-64-platform.vala:7
 msgid "Nintendo 64"
 msgstr "Nintendo 64"
 
@@ -1655,18 +1649,18 @@ msgid "Preferences"
 msgstr "Налаштування"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:12
-#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:14
-#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:23
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:7
+#: src/platforms/nintendo-ds/nintendo-ds-platform.vala:18
 msgid "Nintendo DS"
 msgstr "Nintendo DS"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:31
-#: src/platforms/super-nes/super-nes-controller-set.vala:34
+#: src/platforms/super-nes/super-nes-controller-set.vala:35
 msgid "X Button"
 msgstr "Кнопка X"
 
 #: src/platforms/nintendo-ds/nintendo-ds-controller-set.vala:32
-#: src/platforms/super-nes/super-nes-controller-set.vala:35
+#: src/platforms/super-nes/super-nes-controller-set.vala:36
 msgid "Y Button"
 msgstr "Кнопка Y"
 
@@ -1750,63 +1744,63 @@ msgid "Open Lid"
 msgstr "Відкрийте кришку"
 
 #. 2 button controller
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:17
 msgid "Turbo Pad"
 msgstr "Turbo Pad"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:16
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:17
 msgid "PC Engine Pad"
 msgstr "PC Engine Pad"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:22
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:58
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:23
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:59
 msgid "Direction Key"
 msgstr "Кнопка напрямку"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:30
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:66
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:31
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:67
 msgid "Button I"
 msgstr "Кнопка I"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:31
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:67
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:32
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:68
 msgid "Button II"
 msgstr "Кнопка II"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:37
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:77
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:38
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:78
 msgid "Run Button"
 msgstr "Кнопка бігу"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:51
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:52
 msgid "Arcade Pad 6"
 msgstr "Arcade Pad 6"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:68
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:69
 msgid "Button III"
 msgstr "Кнопка III"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:69
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:70
 msgid "Button IV"
 msgstr "Кнопка IV"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:70
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
 msgid "Button V"
 msgstr "Кнопка V"
 
-#: src/platforms/pc-engine/pc-engine-controller-set.vala:71
+#: src/platforms/pc-engine/pc-engine-controller-set.vala:72
 msgid "Button VI"
 msgstr "Кнопка VI"
 
-#: src/platforms/pc-engine/pc-engine-platform.vala:13
+#: src/platforms/pc-engine/pc-engine-platform.vala:10
 msgid "PC Engine"
 msgstr "PC Engine"
 
-#: src/platforms/pc-engine/pc-engine-platform.vala:16
+#: src/platforms/pc-engine/pc-engine-platform.vala:14
 msgid "TurboGrafx"
 msgstr "TurboGrafx"
 
-#: src/platforms/pc-engine/pc-engine-platform.vala:18
+#: src/platforms/pc-engine/pc-engine-platform.vala:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:6
 msgid "TurboGrafx-16"
 msgstr "TurboGrafx-16"
@@ -1815,11 +1809,16 @@ msgstr "TurboGrafx-16"
 msgid "Use 6 Button Controller"
 msgstr "Використовувати 6-кнопковий контролер"
 
+#. Translators: https://en.wikipedia.org/wiki/PC_Engine_SuperGrafx
+#: src/platforms/pc-engine/pc-engine-properties.blp:15
+msgid "Run on SuperGrafx"
+msgstr "Запустити на SuperGrafx"
+
 #: src/platforms/pc-engine-cd/pc-engine-cd-firmware-list.vala:11
 msgid "System Card 3.0 ROM"
 msgstr "System Card 3.0 ROM"
 
-#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:11
+#: src/platforms/pc-engine-cd/pc-engine-cd-platform.vala:10
 msgid "PC Engine CD-ROM²"
 msgstr "PC Engine CD-ROM²"
 
@@ -1947,19 +1946,19 @@ msgstr "Кнопка L"
 msgid "Button R"
 msgstr "Кнопка R"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:66
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:67
 msgid "3D Control Pad"
 msgstr "Просторовий контрольний пульт"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:76
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:77
 msgid "3D Directional Pad"
 msgstr "Просторова панель напрямів"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:97
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:98
 msgid "Left Trigger"
 msgstr "Лівий перемикач"
 
-#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:101
+#: src/platforms/sega-saturn/sega-saturn-controller-set.vala:102
 msgid "Right Trigger"
 msgstr "Правий перемикач"
 
@@ -1971,7 +1970,7 @@ msgstr "Sega Saturn BIOS (Японія)"
 msgid "Sega Saturn BIOS (US, Europe)"
 msgstr "Sega Saturn BIOS (США, Європа)"
 
-#: src/platforms/sega-saturn/sega-saturn-platform.vala:12
+#: src/platforms/sega-saturn/sega-saturn-platform.vala:7
 #: src/platforms/sega-saturn/sega-saturn-properties.blp:9
 msgid "Sega Saturn"
 msgstr "Sega Saturn"
@@ -1980,7 +1979,7 @@ msgstr "Sega Saturn"
 msgid "SG-1000 Joystick"
 msgstr "Джойстик SG-1000"
 
-#: src/platforms/sg-1000/sg-1000-platform.vala:12
+#: src/platforms/sg-1000/sg-1000-platform.vala:7
 msgid "SG-1000"
 msgstr "SG-1000"
 
@@ -1992,27 +1991,27 @@ msgstr "Super Game Boy ROM"
 msgid "Super Game Boy 2 ROM"
 msgstr "Super Game Boy 2 ROM"
 
-#: src/platforms/super-nes/super-nes-controller-set.vala:16
+#: src/platforms/super-nes/super-nes-controller-set.vala:17
 msgid "Super Famicom Controller"
 msgstr "Контролер Super Famicom"
 
-#: src/platforms/super-nes/super-nes-controller-set.vala:16
+#: src/platforms/super-nes/super-nes-controller-set.vala:17
 msgid "Super NES Controller"
 msgstr "Контролер Super NES"
 
-#: src/platforms/super-nes/super-nes-platform.vala:13
+#: src/platforms/super-nes/super-nes-platform.vala:9
 msgid "Super Famicom"
 msgstr "Super Famicom"
 
 #. translators: "Super Nintendo (SNES)" is used instead of
 #. "Super Nintendo Entertainment System" because the full name
 #. doesn't fit into the sidebar
-#: src/platforms/super-nes/super-nes-platform.vala:18
+#: src/platforms/super-nes/super-nes-platform.vala:14
 msgid "Super Nintendo (SNES)"
 msgstr "Super Nintendo (SNES)"
 
 #: src/platforms/virtual-boy/virtual-boy-controller-set.vala:12
-#: src/platforms/virtual-boy/virtual-boy-platform.vala:12
+#: src/platforms/virtual-boy/virtual-boy-platform.vala:7
 msgid "Virtual Boy"
 msgstr "Virtual Boy"
 
@@ -2154,11 +2153,11 @@ msgstr "WonderSwan (книжковий)"
 msgid "Rotate to Landscape"
 msgstr "Обертати до альбомної"
 
-#: src/platforms/wonderswan/wonderswan-platform.vala:12
+#: src/platforms/wonderswan/wonderswan-platform.vala:7
 msgid "WonderSwan"
 msgstr "WonderSwan"
 
-#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:12
+#: src/platforms/wonderswan-color/wonderswan-color-platform.vala:7
 msgid "WonderSwan Color"
 msgstr "WonderSwan Color"
 
@@ -2310,13 +2309,13 @@ msgstr "_Додати клавішу"
 msgid "_Add Control"
 msgstr "_Додати керування"
 
-#: src/preferences/controls/controls-dialog.blp:132
+#: src/preferences/controls/controls-dialog.blp:130
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
 msgid "Reset to Defaults"
 msgstr "Повернути типові значення"
 
-#: src/preferences/controls/controls-dialog.blp:137
+#: src/preferences/controls/controls-dialog.blp:135
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
@@ -2356,7 +2355,7 @@ msgstr "Правові відомості"
 msgid "License Information"
 msgstr "Дані щодо ліцензування"
 
-#: src/preferences/cores/core-info-page.vala:128
+#: src/preferences/cores/core-info-page.vala:116
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
 
@@ -2379,13 +2378,12 @@ msgstr "Розширення"
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/preferences/cores/preferences-cores-page.vala:96
+#: src/preferences/cores/preferences-cores-page.vala:84
 #: src/preferences/firmware/firmware-row.vala:33
 msgid "Missing"
 msgstr "Немає"
 
-#: src/preferences/cores/preferences-cores-page.vala:147
-#: src/preferences/general/preferences-general-page.vala:87
+#: src/preferences/cores/preferences-cores-page.vala:135
 #: src/preferences/input/input-device-row.vala:57
 msgid "Auto"
 msgstr "Авто"
@@ -2398,15 +2396,15 @@ msgstr "Скиньте мікропрограму для встановленн�
 msgid "_Install Firmware"
 msgstr "_Встановити мікропрограму"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:77
+#: src/preferences/firmware/preferences-firmware-page.vala:53
 msgid "Select Firmware"
 msgstr "Виберіть мікропрограми"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:103
+#: src/preferences/firmware/preferences-firmware-page.vala:79
 msgid "Replaced existing firmware"
 msgstr "Замінено наявну мікропрограму"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:108
+#: src/preferences/firmware/preferences-firmware-page.vala:84
 #, c-format
 msgid "Error installing: %s"
 msgstr "Помилка під час встановлення: %s"
@@ -2614,67 +2612,67 @@ msgstr "Параметри %s"
 msgid "Properties"
 msgstr "Властивості"
 
-#: src/properties/properties-main-page.blp:48
+#: src/properties/properties-main-page.blp:49
 msgid "Remove Custom Cover"
 msgstr "Вилучити нетипову обкладинку"
 
-#: src/properties/properties-main-page.blp:69
+#: src/properties/properties-main-page.blp:70
 msgid "Set Custom Cover…"
 msgstr "Встановити власну обкладинку…"
 
-#: src/properties/properties-main-page.blp:101
+#: src/properties/properties-main-page.blp:102
 msgid "Edit Title…"
 msgstr "Змінити заголовок…"
 
-#: src/properties/properties-main-page.blp:128
+#: src/properties/properties-main-page.blp:129
 msgid "_Time Played"
 msgstr "_Час у грі"
 
-#: src/properties/properties-main-page.blp:141
+#: src/properties/properties-main-page.blp:142
 msgid "_Controls"
 msgstr "_Керування"
 
-#: src/properties/properties-main-page.vala:77
+#: src/properties/properties-main-page.vala:72
 msgid "Edit Title"
 msgstr "Змінити заголовок"
 
-#: src/properties/properties-main-page.vala:78
+#: src/properties/properties-main-page.vala:73
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties/properties-main-page.vala:82 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:77 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "Перей_менувати"
 
-#: src/properties/properties-main-page.vala:92
+#: src/properties/properties-main-page.vala:87
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "Введіть назву"
 
-#: src/properties/properties-main-page.vala:98
+#: src/properties/properties-main-page.vala:93
 msgid "Reset title"
 msgstr "Скинути заголовок"
 
-#: src/properties/properties-main-page.vala:137
+#: src/properties/properties-main-page.vala:132
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
 
-#: src/properties/properties-main-page.vala:148
+#: src/properties/properties-main-page.vala:143
 msgid "Select Cover"
 msgstr "Виберіть обкладинку"
 
-#: src/properties/properties-main-page.vala:153
+#: src/properties/properties-main-page.vala:148
 msgid "Image Files"
 msgstr "Файли зображень"
 
-#: src/properties/properties-main-page.vala:180
+#: src/properties/properties-main-page.vala:175
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Не вдалося встановити нетипову обкладинку: %s"
 
-#: src/properties/properties-main-page.vala:193
+#: src/properties/properties-main-page.vala:188
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
@@ -2963,7 +2961,7 @@ msgstr "Бразилія"
 #. "region:europe", "region:france", "region:brazil". Any other
 #. values are unsupported. If none of the regions fit, open an
 #. issue.
-#: src/utils/region.vala:87
+#: src/utils/region.vala:89
 msgid "region:north-america"
 msgstr "region:europe"
 
@@ -3040,7 +3038,6 @@ msgid "Top Only"
 msgstr "Лише верх"
 
 #: src/video-filter/deinterlacing-mode.vala:70
-#| msgid "Bottom"
 msgid "Bottom Only"
 msgstr "Лише низ"
 
@@ -3270,6 +3267,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:158
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "cross"
+#~ msgstr "cross"
 
 #~ msgid "Sega 32X"
 #~ msgstr "Sega 32X"
