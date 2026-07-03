@@ -13,6 +13,8 @@ Passes=10
 
 # NTSC uniforms
 Uniform Padding=1.0
+# Allow it to go slightly out of range for CRT
+Uniform ClampLimit=1.25
 
 # CRT uniforms
 Uniform ScanlineWeight=0.2
@@ -139,6 +141,7 @@ Fragment=ntsc/finalize.fs
 Width=100%
 Height=100%
 Filter=nearest
+Format=rgba16f
 Fragment=../shared/blank-overscan/blank-overscan.fs
 
 [Pass 10]

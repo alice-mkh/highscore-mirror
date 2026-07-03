@@ -12,6 +12,7 @@ DeinterlaceAfter=Finalize
 Passes=9
 
 Uniform Padding=1.0
+Uniform ClampLimit=1.0
 
 [Setting SignalType]
 Name=Signal Type

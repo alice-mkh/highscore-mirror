@@ -3,6 +3,7 @@
 uniform float Brightness;
 uniform float Contrast;
 uniform float Saturation;
+uniform float ClampLimit;
 
 #include "yuv.inc"
 
@@ -25,7 +26,7 @@ vec4 hs_main() {
     rgb = yuv2rgb(yuv);
   }
 
-  rgb = clamp(rgb, 0.0, 1.0);
+  rgb = clamp(rgb, 0.0, ClampLimit);
 
   return vec4(rgb, 0.0);
 }
