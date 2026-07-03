@@ -4,7 +4,6 @@
 // Heavily modified to improve accuracy and add PAL support
 
 #include "defs.inc"
-#include "scale.inc"
 
 uniform float Tint;
 
