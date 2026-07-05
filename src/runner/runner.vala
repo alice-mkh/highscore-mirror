@@ -69,6 +69,12 @@ public class Highscore.Runner : Object {
 
     private uint frame_number;
 
+    private bool pausing;
+    private bool resuming;
+
+    private bool wants_to_pause;
+    private bool wants_to_resume;
+
     public Runner (
         Hs.CoreDescriptor core,
         Platform platform,
@@ -422,30 +428,56 @@ public class Highscore.Runner : Object {
     }
 
     public async void pause () throws Error requires (running) {
+        if (wants_to_pause || resuming) {
+            wants_to_pause = true;
+            return;
+        }
+
         if (paused)
             return;
 
-        paused = true;
+        pausing = true;
         yield proxy.pause ();
         yield delegate.pause ();
 
         input_handler.stop_rumble ();
 
         game.stop_playing ();
+
+        pausing = false;
+        paused = true;
+
+        if (wants_to_resume) {
+            wants_to_resume = false;
+            yield resume ();
+        }
     }
 
     public async void resume () throws Error requires (running) {
+        if (wants_to_resume || pausing) {
+            wants_to_resume = true;
+            return;
+        }
+
         if (!paused)
             return;
 
+        resuming = true;
         game.start_playing ();
 
         try {
             yield delegate.resume ();
             yield proxy.resume ();
-            paused = false;
         } catch (Error e) {
             stopped (e.message);
+        }
+
+        resuming = false;
+        paused = false;
+
+        if (wants_to_pause) {
+            wants_to_pause = false;
+            yield pause ();
         }
     }
 
