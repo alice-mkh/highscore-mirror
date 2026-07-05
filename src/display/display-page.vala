@@ -47,6 +47,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     public bool loading { get; set; }
 
+    public int top_inset { get; set; }
+    public int bottom_inset { get; set; }
+
     private GameView view;
 
     private SecondaryWindow? secondary_window;
@@ -78,11 +81,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view = new GameView (game, false);
         main_overlay.child = view;
 
-        view.bind_property ("top-inset",    loading_revealer, "margin-top",    SYNC_CREATE);
-        view.bind_property ("bottom-inset", loading_revealer, "margin-bottom", SYNC_CREATE);
-
-        view.bind_property ("top-inset",    menu_revealer, "margin-top",    SYNC_CREATE);
-        view.bind_property ("bottom-inset", menu_revealer, "margin-bottom", SYNC_CREATE);
+        bind_property ("top-inset",    view, "top-inset",    SYNC_CREATE);
+        bind_property ("bottom-inset", view, "bottom-inset", SYNC_CREATE);
 
         menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
 
@@ -232,7 +232,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         if (top_inset_binding == null) {
             top_inset_binding = fullscreen_view.bind_property (
-                "top-bar-height", view, "top-inset", SYNC_CREATE
+                "top-bar-height", this, "top-inset", SYNC_CREATE
             );
         }
     }

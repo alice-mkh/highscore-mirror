@@ -97,7 +97,10 @@ template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
                 "loading",
               ]
 
-              child: $HighscoreFadeInSpinner {};
+              child: $HighscoreFadeInSpinner {
+                margin-top: bind template.top-inset;
+                margin-bottom: bind template.bottom-inset;
+              };
             };
           }
 

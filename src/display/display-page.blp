@@ -228,6 +228,8 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
 
                   child: $HighscoreFadeInSpinner {
                     visible: bind template.standalone inverted;
+                    margin-top: bind template.top-inset;
+                    margin-bottom: bind template.bottom-inset;
                   };
                 };
               }
@@ -242,6 +244,8 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
 
                 child: $HighscoreOverlayMenu overlay_menu {
                   runner: bind template.runner;
+                  top-inset: bind template.top-inset;
+                  bottom-inset: bind template.bottom-inset;
                   resume => $menu_resume_cb();
 
                   styles [

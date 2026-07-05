@@ -90,8 +90,6 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         overlay.add_overlay (revealer);
 
         toolbar_view = new Adw.ToolbarView () {
-            top_bar_style = RAISED_BORDER,
-            bottom_bar_style = RAISED_BORDER,
             extend_content_to_top_edge = true,
             extend_content_to_bottom_edge = true,
             content = overlay,
@@ -292,15 +290,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     }
 
     private void update_style () {
-        if (autohide && fullscreen) {
-            revealer.visible = true;
-            toolbar_view.top_bar_style = FLAT;
-            toolbar_view.bottom_bar_style = FLAT;
-        } else {
-            revealer.visible = false;
-            toolbar_view.top_bar_style = RAISED_BORDER;
-            toolbar_view.bottom_bar_style = RAISED_BORDER;
-        }
+        revealer.visible = autohide && fullscreen;
     }
 
     public void add_top_bar (Gtk.Widget widget) {

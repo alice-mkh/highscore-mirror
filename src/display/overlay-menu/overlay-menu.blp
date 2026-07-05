@@ -7,6 +7,8 @@ template $HighscoreOverlayMenu: Adw.Bin {
   child: Adw.BreakpointBin {
     width-request: 360;
     height-request: 150;
+    margin-top: bind template.top-inset;
+    margin-bottom: bind template.bottom-inset;
 
     Adw.Breakpoint {
       condition ("max-width: 400pt or max-height: 400pt")

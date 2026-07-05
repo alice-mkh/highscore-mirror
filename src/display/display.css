@@ -3,11 +3,6 @@
   --window-fg-color: #f2f2f2;
   --shade-color: rgb(0 0 6 / 25%);
 
-  --headerbar-fg-color: inherit;
-  --headerbar-bg-color: rgb(16 16 18 / 90%);
-  --headerbar-backdrop-color: rgb(8 8 9 / 90%);
-  --headerbar-darker-shade-color: rgb(0 0 0 / 90%);
-
   --popover-bg-color: rgb(24 24 28 / 90%);
   --popover-fg-color: white;
   --popover-shade-color: rgb(0 0 6 / 25%);
@@ -79,14 +74,13 @@ fullscreen-view .top-bar {
   background-image: none;
 }
 
-fullscreen-view .top-bar:not(.raised) {
+window.fullscreen .top-bar {
   text-shadow: 0 0 16px rgb(0 0 0 / 70%);
   -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
 }
 
 @media (prefers-contrast: more) {
   fullscreen-view {
-    --headerbar-bg-color: rgb(24 24 28);
     --popover-bg-color: rgb(24 24 28);
   }
 
@@ -94,17 +88,16 @@ fullscreen-view .top-bar:not(.raised) {
     background: none;
   }
 
-  fullscreen-view .top-bar:not(.raised) {
+  fullscreen-view .top-bar {
     text-shadow: none;
     -gtk-icon-shadow: none;
-    background: var(--headerbar-bg-color);
-    color: var(--headerbar-fg-color);
+    background: rgb(24 24 28);
     box-shadow: inset 0 -1px var(--border-color);
   }
-}
 
-fullscreen-view .top-bar.raised.border {
-  margin-bottom: 1px;
+  fullscreen-view .top-bar:backdrop {
+    background: rgb(8 8 9);
+  }
 }
 
 .loading {
