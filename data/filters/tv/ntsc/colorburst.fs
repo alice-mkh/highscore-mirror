@@ -9,7 +9,7 @@ uniform float Tint;
 
 in vec2 originalTexCoord;
 
-float getColorburstPhase(vec2 uv, vec3 yuv) {
+float getColorburstPhase(vec2 uv) {
   vec2 pix_no = uv * u_originalSize.xy;
   float line = pix_no.y;
 
@@ -30,20 +30,6 @@ float getColorburstPhase(vec2 uv, vec3 yuv) {
   float cycleLength = u_colorburst.x;
   float lineOffset = u_colorburst.y;
   float frameOffset = u_colorburst.z;
-
-  if (u_platform == PLATFORM_ATARI_7800 && u_region == REGION_NTSC) {
-    // Atari 7800 changes artifact color phase between colorful and greyscale
-    // stripes. Notably, in Tower Toppler the first tower should be blueish grey
-    // (blue + orange artifacting), second tower is red/orange (pink + orange
-    // artifacting), but the Broken Path is green even though the stripes are
-    // light grey. So, we use orange/blue artifacting for color, but
-    // green/magenta for grayscale. References for how it should look like:
-    // - https://www.youtube.com/watch?v=qHfC0gwkW4k
-    // - https://www.youtube.com/watch?v=VhROjEIFWd0
-    // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
-    if (abs(yuv.y) > 0.05 || abs(yuv.z) > 0.05)
-      frameOffset += 1.0 / 6.0;
-  }
 
   return (pix_no.x / cycleLength + lineOffset * line + frameOffset) * 2.0 * PI;
 }
@@ -72,11 +58,10 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_RGB || u_colorburst.x <= 0.0)
     return vec4(0.0);
 
-  vec3 yuv = texture(u_source, v_texCoord).xyz;
-
   float phase, phaseDec;
-  phase = phaseDec = getColorburstPhase(v_texCoord, yuv);
+  phase = phaseDec = getColorburstPhase(v_texCoord);
 
+  vec3 yuv = texture(u_source, v_texCoord).xyz;
   phase += getDifferentialPhaseDistortion(yuv.x);
 
   float vPhase;

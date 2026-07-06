@@ -33,12 +33,24 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
     // workaround for imprecise Y/C separation resulting in more artifacting
     // than it would be otherwise + some effects require a comb filter
 
-    // The first tower in Tower Toppler is grey, not yellow nor blue. See:
+    // The first tower in Tower Toppler is blueish grey (blue + orange
+    // artifacting), not yellow nor blue, the second tower is red/orange (pink +
+    // orange artifacting), but the Broken Path is green even though the stripes
+    // are light grey. So, we use orange/blue artifacting for color, but
+    // green/magenta for grayscale. References for how it should look like:
     // - https://www.youtube.com/watch?v=qHfC0gwkW4k
     // - https://www.youtube.com/watch?v=VhROjEIFWd0
     // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
-    if (u_platform == PLATFORM_ATARI_7800)
-      return texture(u_passOutputYUV, v_texCoord);
+    if (u_platform == PLATFORM_ATARI_7800 && u_region == REGION_NTSC) {
+      vec4 test = texture(u_passOutputYUV, v_texCoord);
+
+      if (abs(test.y) < 0.01 && abs(test.z) < 0.01)
+        return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+
+      vec2 dx = vec2(u_passOutputYUVSize.z * -0.4, 0.0);
+
+      return texture(u_passOutputYUV, v_texCoord + dx);
+    }
 
     // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
     // and Saturn. Sources:
