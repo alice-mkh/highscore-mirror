@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.RumbleIndicator : Adw.Bin {
+    private const double SMOOTHING = 0.5;
+
     private Runner _runner;
     public Runner runner {
         get { return _runner; }
@@ -9,7 +11,7 @@ public class Highscore.RumbleIndicator : Adw.Bin {
                 runner.weak_unref (runner_weak_notify_cb);
 
                 runner.notify["n-rumble-indicators"].disconnect (update_n_indicators);
-                runner.rumble_indicators_changed.disconnect (rumble_indicators_changed);
+                runner.redraw.disconnect (redraw_cb);
             }
 
             _runner = value;
@@ -18,7 +20,7 @@ public class Highscore.RumbleIndicator : Adw.Bin {
                 runner.weak_ref (runner_weak_notify_cb);
 
                 runner.notify["n-rumble-indicators"].connect (update_n_indicators);
-                runner.rumble_indicators_changed.connect (rumble_indicators_changed);
+                runner.redraw.connect (redraw_cb);
             }
 
             update_n_indicators ();
@@ -74,10 +76,10 @@ public class Highscore.RumbleIndicator : Adw.Bin {
 
         visible = runner.n_rumble_indicators > 0;
 
-        rumble_indicators_changed ();
+        redraw_cb ();
     }
 
-    private void rumble_indicators_changed () {
+    private void redraw_cb () {
         if (runner == null)
             return;
 
@@ -85,7 +87,10 @@ public class Highscore.RumbleIndicator : Adw.Bin {
             double strong_mag, weak_mag;
             runner.get_rumble_indicator (i, out strong_mag, out weak_mag);
 
-            indicators[i].opacity = (strong_mag + weak_mag) / 2;
+            double prev_level = indicators[i].opacity;
+            double level = (strong_mag + weak_mag) / 2;
+
+            indicators[i].opacity = Adw.lerp (prev_level, level, SMOOTHING);
         }
     }
 }

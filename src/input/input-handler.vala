@@ -2,7 +2,6 @@
 
 public class Highscore.InputHandler : Object {
     public signal void home_pressed ();
-    public signal void rumble_indicators_changed ();
     public signal void pointer_input_changed ();
 
     public unowned Runner runner { get; construct; }
@@ -406,7 +405,6 @@ public class Highscore.InputHandler : Object {
             data.handler.rumble (0, 0, 0);
 
         update_rumble_indicator ();
-        rumble_indicators_changed ();
     }
 
     public void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
@@ -416,9 +414,6 @@ public class Highscore.InputHandler : Object {
             return;
 
         handler.rumble (strong_magnitude, weak_magnitude, milliseconds);
-
-        if (handler in needs_rumble_indicator)
-            rumble_indicators_changed ();
     }
 
     public void stop_rumble () {
@@ -428,8 +423,6 @@ public class Highscore.InputHandler : Object {
 
             data.handler.rumble (0, 0, 0);
         }
-
-        rumble_indicators_changed ();
     }
 
     private void update_touch_overlay () {

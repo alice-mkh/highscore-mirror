@@ -9,7 +9,6 @@ public class Highscore.Runner : Object {
     public signal void stopped (string? error);
     public signal void redraw ();
     public signal void loading_snapshot (Snapshot snapshot);
-    public signal void rumble_indicators_changed ();
     public signal void controller_type_changed (uint player);
     public signal void controls_enabled_changed (uint player);
     public signal void show_toast (Adw.Toast toast);
@@ -121,10 +120,6 @@ public class Highscore.Runner : Object {
         });
 
         input_handler.pointer_input_changed.connect (update_pointer_input);
-
-        input_handler.rumble_indicators_changed.connect (() => {
-            rumble_indicators_changed ();
-        });
 
         input_handler.home_pressed.connect (() => {
             if (!paused)
