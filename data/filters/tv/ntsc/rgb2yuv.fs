@@ -29,18 +29,18 @@ vec3 get_rgb(vec2 uv) {
 
   if (u_platform == PLATFORM_MASTER_SYSTEM && SignalType != SIGNAL_RGB) {
     // See https://docs.google.com/document/d/1MrPrSDpp6PmHPx45LzxTVJt2uCfl0MajA8GVtpWcois/edit?tab=t.0
-    // This is the desaturated palette from there
-    vec3 levels[4];
+    // SMS has non-linear blue - 0, 104, 170, 255 instead of 0, 85, 170, 255
+    float levels[4];
 
-    levels[0] = vec3(0.0);
-    levels[1] = vec3(vec2(0.31372549), 0.384313725);
-    levels[2] = vec3(0.62745098);
-    levels[3] = vec3(0.941176471);
+    levels[0] = 0.0;
+    levels[1] = 0.407843137; // Instead of 0.333333333
+    levels[2] = 0.666666667;
+    levels[3] = 1.0;
 
-    ivec3 index = ivec3(floor(rgb * 255.0 / 85.0 + vec3(0.5)));
+    int index = int(floor(rgb.b * 255.0 / 85.0 + 0.5));
     index = clamp(index, 0, 3);
 
-    rgb = vec3(levels[index.r].r, levels[index.g].g, levels[index.b].b);
+    rgb.b = levels[index];
   }
 
   if (u_platform == PLATFORM_MEGA_DRIVE && SignalType != SIGNAL_RGB) {
