@@ -16,17 +16,7 @@ public class Highscore.FastBlurBin : Adw.Bin {
 
     public bool blurred { get; set; }
 
-    public int top_inset { get; set; }
-    public int bottom_inset { get; set; }
-    public int left_inset { get; set; }
-    public int right_inset { get; set; }
-
     construct {
-        notify["top-inset"].connect (do_invalidate);
-        notify["left-inset"].connect (do_invalidate);
-        notify["right-inset"].connect (do_invalidate);
-        notify["bottom-inset"].connect (do_invalidate);
-
         var target = new Adw.CallbackAnimationTarget (queue_draw);
         blur_animation = new Adw.TimedAnimation (this, 0, 1, BLUR_TRANSITION_MS, target) {
             easing = EASE_OUT_CUBIC,
@@ -144,41 +134,11 @@ public class Highscore.FastBlurBin : Adw.Bin {
     private void render_blurred_content (Gtk.Snapshot snapshot) {
         int w = get_width ();
         int h = get_height ();
-        int h_inset = left_inset + right_inset;
-        int v_inset = top_inset + bottom_inset;
 
         float scale = (float) get_native ().get_surface ().scale;
 
-        Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
+        Graphene.Rect bounds = {{ 0, 0 }, { w, h }};
 
-        Gdk.RGBA black = { 0, 0, 0, 1 };
-
-        if (top_inset > 0) {
-            snapshot.append_color (
-                black, {{ 0, 0 }, { w, top_inset }}
-            );
-        }
-
-        if (bottom_inset > 0) {
-            snapshot.append_color (
-                black, {{ 0, h - bottom_inset }, { w, bottom_inset }}
-            );
-        }
-
-        if (left_inset > 0) {
-            snapshot.append_color (
-                black, {{ 0, top_inset }, { left_inset, h - v_inset }}
-            );
-        }
-
-        if (right_inset > 0) {
-            snapshot.append_color (
-                black,
-                {{ w - right_inset, top_inset }, { right_inset, h - v_inset }}
-            );
-        }
-
-        snapshot.translate ({ left_inset, top_inset });
         snapshot.append_texture (blurred_texture, bounds);
 
         float noise_w = (float) noise_texture.width / scale;
@@ -202,12 +162,10 @@ public class Highscore.FastBlurBin : Adw.Bin {
 
         int w = get_width ();
         int h = get_height ();
-        int h_inset = left_inset + right_inset;
-        int v_inset = top_inset + bottom_inset;
         float scale = (float) get_native ().get_surface ().scale;
 
         Graphene.Rect cached_bounds = {{ 0, 0 }, { w * scale, h * scale }};
-        Graphene.Rect bounds = {{ 0, 0 }, { w - h_inset, h - v_inset }};
+        Graphene.Rect bounds = {{ 0, 0 }, { w, h }};
         Graphene.Rect scaled_bounds = {
             { 0, 0 },
             {
@@ -230,7 +188,6 @@ public class Highscore.FastBlurBin : Adw.Bin {
             var snapshot2 = new Gtk.Snapshot ();
             // Downscale the image first, we'll blur that so we get better performance
             snapshot2.scale (1.0f / DOWNSCALE, 1.0f / DOWNSCALE);
-            snapshot2.translate ({ -left_inset, -top_inset });
             base.snapshot (snapshot2);
             var node = snapshot2.free_to_node ();
 
