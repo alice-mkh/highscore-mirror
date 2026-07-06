@@ -11,7 +11,8 @@ namespace Highscore.Debug {
         NO_USER_FILTERS,
         PARSERS,
         PERFORMANCE,
-        PERFORMANCE_PROMPTS;
+        PERFORMANCE_PROMPTS,
+        NO_CORES;
 
         public string get_name () {
             switch (this) {
@@ -33,6 +34,8 @@ namespace Highscore.Debug {
                     return "performance";
                 case PERFORMANCE_PROMPTS:
                     return "performance-prompts";
+                case NO_CORES:
+                    return "no-cores";
                 default:
                     assert_not_reached ();
             }
@@ -58,6 +61,8 @@ namespace Highscore.Debug {
                     return "Print information about game performance";
                 case PERFORMANCE_PROMPTS:
                     return "Always show prompts for performance preferences";
+                case NO_CORES:
+                    return "Ignore installed cores";
                 default:
                     assert_not_reached ();
             }
@@ -82,6 +87,8 @@ namespace Highscore.Debug {
                 return PERFORMANCE;
             if (name == "performance-prompts")
                 return PERFORMANCE_PROMPTS;
+            if (name == "no-cores")
+                return NO_CORES;
 
             return null;
         }
@@ -90,6 +97,7 @@ namespace Highscore.Debug {
             return {
                 BACKTRACE, VALGRIND, WELCOME, NO_DMABUF, INTERNAL_FILTERS,
                 NO_USER_FILTERS, PARSERS, PERFORMANCE, PERFORMANCE_PROMPTS,
+                NO_CORES,
             };
         }
     }

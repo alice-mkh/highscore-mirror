@@ -25,6 +25,9 @@ public class Highscore.CoreRegister : Object {
     }
 
     private void scan_directory (File directory) throws Error {
+        if (NO_CORES in Debug.get_flags ())
+            return;
+
         if (!directory.query_exists ())
             return;
 
