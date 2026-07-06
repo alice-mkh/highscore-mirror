@@ -38,6 +38,7 @@ public class Highscore.Runner : Object {
     public Hs.Border overscan { get; private set; }
     public Colorburst colorburst { get; private set; }
     public Gdk.Texture? texture { get; private set; }
+    public double volume { get; private set; }
 
     private RunnerProcess process;
     private RunnerProxy proxy;
@@ -287,6 +288,7 @@ public class Highscore.Runner : Object {
         interlacing_mode = video_buffer.get_interlacing_mode ();
         overscan = video_buffer.get_overscan ();
         colorburst = video_buffer.get_colorburst ();
+        volume = video_buffer.get_volume ();
 
         if (dmabuf != null) {
             video_buffer.unlock ();

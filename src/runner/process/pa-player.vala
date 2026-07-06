@@ -23,6 +23,8 @@ public class Highscore.PaPlayer : Object {
 
     private bool paused;
 
+    private double volume;
+
     private struct AudioBatch {
         int16[] samples;
         bool stop;
@@ -193,6 +195,10 @@ public class Highscore.PaPlayer : Object {
         paused = false;
     }
 
+    public double get_volume () {
+        return volume;
+    }
+
     public void add_samples (int16[] samples) {
         if (paused)
             return;
@@ -200,5 +206,14 @@ public class Highscore.PaPlayer : Object {
         AudioBatch batch = { samples, false };
 
         batch_queue.push (batch);
+
+        double sum = 0;
+
+        int n_samples = int.min (100 * channels, samples.length);
+
+        for (int i = 0; i < n_samples; i++)
+            sum += ((double) samples[samples.length - i - 1] / (double) int16.MAX);
+
+        volume = ((double) sum / (double) n_samples).abs ();
     }
 }

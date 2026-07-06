@@ -39,6 +39,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     interlacing_mode = runner.interlacing_mode;
                     overscan = runner.overscan;
                     colorburst = runner.colorburst;
+                    volume = runner.volume;
                     next_texture = runner.texture;
 
                     if (will_clear_snapshot) {
@@ -60,6 +61,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     interlacing_mode = runner.interlacing_mode;
                     overscan = runner.overscan;
                     colorburst = runner.colorburst;
+                    volume = runner.volume;
+
                     next_texture = runner.texture;
 
                     frame_changed = true;
@@ -88,6 +91,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Hs.InterlacingMode interlacing_mode;
     private Hs.Border overscan;
     private Colorburst colorburst;
+    private double volume;
 
     private int last_width;
     private int last_height;
@@ -1051,7 +1055,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         video_filter.resize (sizes, interlacing_mode, deinterlacing, (float) scale);
 
         video_filter.set_metadata (
-            overscan, crop_overscan, colorburst, filter_platform, region
+            overscan, crop_overscan, colorburst, filter_platform, region, volume
         );
 
         int[] indices = new int[screens.length];
@@ -1442,6 +1446,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             interlacing_mode = snapshot.interlacing;
             overscan = snapshot.overscan;
             colorburst = snapshot.colorburst;
+            volume = 0;
 
             next_texture = snapshot.get_screenshot ();
             enable_frame_history = false;
@@ -1466,6 +1471,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             interlacing_mode = runner.interlacing_mode;
             overscan = runner.overscan;
             colorburst = runner.colorburst;
+            volume = runner.volume;
             frame_number = runner.get_frame_number ();
 
             next_texture = runner.texture;

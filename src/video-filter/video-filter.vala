@@ -124,6 +124,7 @@ public class Highscore.VideoFilter : Object {
     private Colorburst colorburst;
     private VideoFilterPlatform platform;
     private Hs.Region region;
+    private double volume;
 
     private bool realized;
 
@@ -674,6 +675,8 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_int ("u_platform", platform);
         shader.set_uniform_int ("u_region", region);
 
+        shader.set_uniform_float ("u_volume", (float) volume);
+
         var uniforms = description.get_uniforms ();
         if (uniforms != null) {
             foreach (unowned var uniform in uniforms)
@@ -793,13 +796,15 @@ public class Highscore.VideoFilter : Object {
         bool crop_overscan,
         Colorburst colorburst,
         VideoFilterPlatform platform,
-        Hs.Region region
+        Hs.Region region,
+        double volume
     ) {
         this.overscan = overscan;
         this.crop_overscan = crop_overscan;
         this.colorburst = colorburst;
         this.platform = platform;
         this.region = region;
+        this.volume = volume;
     }
 
     public GLFramebuffer get_output (int screen) {

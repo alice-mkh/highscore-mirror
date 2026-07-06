@@ -135,6 +135,7 @@ public class Highscore.Runner : Object {
         if (renderer != null && renderer.end_frame ()) {
             video_buffer.lock ();
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
+            video_buffer.set_volume (player.get_volume ());
             video_buffer.unlock ();
 
             redraw ();

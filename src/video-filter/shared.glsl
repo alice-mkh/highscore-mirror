@@ -34,6 +34,7 @@ uniform bool u_cropOverscan;
 uniform bool u_interlaced;
 uniform int u_dominantField;
 uniform vec3 u_colorburst;
+uniform float u_volume;
 
 #define REGION_UNKNOWN 0
 #define REGION_NTSC 1

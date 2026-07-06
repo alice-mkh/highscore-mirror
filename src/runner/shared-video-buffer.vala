@@ -23,6 +23,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Hs.InterlacingMode interlacing_mode;
         Hs.Border overscan;
         Colorburst colorburst;
+
+        double volume;
     }
 
     private Metadata* metadata;
@@ -139,6 +141,10 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.colorburst;
     }
 
+    public double get_volume () {
+        return metadata.volume;
+    }
+
     public bool is_empty () {
         return metadata.size <= sizeof (Metadata);
     }
@@ -178,6 +184,10 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 
     public void set_aspect_ratio (double aspect_ratio) {
         metadata.aspect_ratio = aspect_ratio;
+    }
+
+    public void set_volume (double volume) {
+        metadata.volume = volume;
     }
 #endif
 }
