@@ -30,6 +30,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
             });
 
             installed_group.add (row);
+            installed_group.visible = true;
         }
 
         create_preferred ();
