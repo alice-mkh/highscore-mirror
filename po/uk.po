@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-06-30 17:17+0000\n"
-"PO-Revision-Date: 2026-07-02 20:15+0300\n"
+"POT-Creation-Date: 2026-07-07 08:32+0000\n"
+"PO-Revision-Date: 2026-07-07 20:41+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -73,49 +73,49 @@ msgstr "Відновити"
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/display/display-page.blp:296 src/display/display-page.blp:343
+#: src/display/display-page.blp:300 src/display/display-page.blp:347
 msgid "_Restart"
 msgstr "_Перезапустити"
 
-#: src/display/display-page.blp:302 src/display/display-page.blp:349
+#: src/display/display-page.blp:306 src/display/display-page.blp:353
 msgid "_Snapshots"
 msgstr "З_німки вікон"
 
-#: src/display/display-page.blp:310 src/display/display-page.blp:357
-#: src/display/overlay-menu/overlay-menu.blp:80
+#: src/display/display-page.blp:314 src/display/display-page.blp:361
+#: src/display/overlay-menu/overlay-menu.blp:82
 msgid "Show Con_trols"
 msgstr "Показати засоби _керування"
 
-#: src/display/display-page.blp:318 src/display/display-page.blp:365
+#: src/display/display-page.blp:322 src/display/display-page.blp:369
 msgid "_Screenshot"
 msgstr "З_німок вікна"
 
-#: src/display/display-page.blp:326 src/display/display-page.blp:373
+#: src/display/display-page.blp:330 src/display/display-page.blp:377
 #: src/library/library-grid-item.blp:73
 msgid "_Properties"
 msgstr "В_ластивості"
 
-#: src/display/display-page.blp:334 src/display/display-page.blp:388
+#: src/display/display-page.blp:338 src/display/display-page.blp:392
 #: src/library/library-page.blp:297 src/properties/properties-main-page.blp:153
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.blp:381 src/library/library-page.blp:283
+#: src/display/display-page.blp:385 src/library/library-page.blp:283
 msgid "_Open Game…"
 msgstr "_Відкрити гру…"
 
-#: src/display/display-page.blp:393 src/library/library-page.blp:302
+#: src/display/display-page.blp:397 src/library/library-page.blp:302
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.blp:398 src/library/library-page.blp:307
+#: src/display/display-page.blp:402 src/library/library-page.blp:307
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "_Довідка"
 
-#: src/display/display-page.blp:403 src/library/library-page.blp:312
+#: src/display/display-page.blp:407 src/library/library-page.blp:312
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
@@ -131,7 +131,7 @@ msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
 #: src/display/display-page.vala:526
-#: src/preferences/cores/preferences-cores-page.vala:157
+#: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
@@ -190,7 +190,7 @@ msgstr "Встановити _розширення"
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:742 src/display/secondary-window.vala:184
+#: src/display/display-page.vala:742 src/display/secondary-window.vala:183
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
@@ -216,16 +216,16 @@ msgstr "Натисніть «Перезапустити», щоб продовж
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:913 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:913 src/display/secondary-window.vala:149
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:915 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:915 src/display/secondary-window.vala:151
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:939 src/display/secondary-window.vala:164
+#: src/display/display-page.vala:939 src/display/secondary-window.vala:163
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -320,23 +320,23 @@ msgstr "Кнопки C"
 msgid "Pointer"
 msgstr "Вказівник"
 
-#: src/display/overlay-menu/overlay-menu.blp:52
+#: src/display/overlay-menu/overlay-menu.blp:54
 msgid "_Resume"
 msgstr "_Відновити"
 
-#: src/display/overlay-menu/overlay-menu.blp:57
+#: src/display/overlay-menu/overlay-menu.blp:59
 msgid "R_estart"
 msgstr "П_ерезапустити"
 
-#: src/display/overlay-menu/overlay-menu.blp:64
+#: src/display/overlay-menu/overlay-menu.blp:66
 msgid "Quick _Save"
 msgstr "Швидке з_береження"
 
-#: src/display/overlay-menu/overlay-menu.blp:69
+#: src/display/overlay-menu/overlay-menu.blp:71
 msgid "Quick _Load"
 msgstr "_Швидке завантаження"
 
-#: src/display/overlay-menu/overlay-menu.blp:87
+#: src/display/overlay-menu/overlay-menu.blp:89
 #: src/welcome/welcome-finish-page.blp:11
 msgid "_Close"
 msgstr "_Закрити"
@@ -991,8 +991,7 @@ msgstr "_Скасувати"
 #: src/library/library-page.vala:899
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
-msgid_plural ""
-"<span font_features='tnum=1'>%d</span> games removed from recent"
+msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з нещодавніх"
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
@@ -1129,7 +1128,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:92
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -2373,17 +2372,17 @@ msgstr "Ядра"
 msgid "Extensions"
 msgstr "Розширення"
 
-#: src/preferences/cores/preferences-cores-page.blp:22
+#: src/preferences/cores/preferences-cores-page.blp:23
 #: src/preferences/firmware/firmware-row.vala:29
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/preferences/cores/preferences-cores-page.vala:84
+#: src/preferences/cores/preferences-cores-page.vala:85
 #: src/preferences/firmware/firmware-row.vala:33
 msgid "Missing"
 msgstr "Немає"
 
-#: src/preferences/cores/preferences-cores-page.vala:135
+#: src/preferences/cores/preferences-cores-page.vala:136
 #: src/preferences/input/input-device-row.vala:57
 msgid "Auto"
 msgstr "Авто"
@@ -2578,23 +2577,27 @@ msgstr "Типові значення"
 msgid "Signal"
 msgstr "Сигнал"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:49
+msgid "Noise"
+msgstr "Шум"
+
+#: src/preferences/video/tv-settings-page.blp:66
 msgid "Brightness"
 msgstr "Яскравість"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Contrast"
 msgstr "Контрастність"
 
-#: src/preferences/video/tv-settings-page.blp:78
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Sharpness"
 msgstr "Різкість"
 
-#: src/preferences/video/tv-settings-page.blp:106
+#: src/preferences/video/tv-settings-page.blp:120
 msgid "Tint"
 msgstr "Зміна відтінку"
 
-#: src/preferences/video/tv-settings-page.blp:107
+#: src/preferences/video/tv-settings-page.blp:121
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
@@ -3041,15 +3044,20 @@ msgstr "Лише верх"
 msgid "Bottom Only"
 msgstr "Лише низ"
 
-#: src/video-filter/tv-signal.vala:38
+#: src/video-filter/tv-signal.vala:43
+#| msgid "R"
+msgid "RF"
+msgstr "RF"
+
+#: src/video-filter/tv-signal.vala:45
 msgid "Composite"
 msgstr "Композитний"
 
-#: src/video-filter/tv-signal.vala:40
+#: src/video-filter/tv-signal.vala:47
 msgid "S-Video"
 msgstr "S-відео"
 
-#: src/video-filter/tv-signal.vala:42
+#: src/video-filter/tv-signal.vala:49
 msgid "RGB"
 msgstr "RGB"
 
@@ -3315,9 +3323,6 @@ msgstr "Додано гру"
 
 #~ msgid "L"
 #~ msgstr "L"
-
-#~ msgid "R"
-#~ msgstr "R"
 
 #~ msgid "LB"
 #~ msgstr "LB"
