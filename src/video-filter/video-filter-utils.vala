@@ -47,7 +47,8 @@ namespace Highscore.VideoFilterUtils {
         double contrast,
         double saturation,
         double sharpness,
-        double tint
+        double tint,
+        double noise
     ) {
         var builder = new VariantBuilder (new VariantType ("a{sv}"));
 
@@ -57,6 +58,7 @@ namespace Highscore.VideoFilterUtils {
         builder.add ("{sv}", "Saturation", new Variant.double (saturation));
         builder.add ("{sv}", "Sharpness",  new Variant.double (sharpness));
         builder.add ("{sv}", "Tint",       new Variant.double (tint));
+        builder.add ("{sv}", "Noise",      new Variant.double (noise));
 
         return builder.end ();
     }

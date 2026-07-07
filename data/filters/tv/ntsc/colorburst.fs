@@ -4,6 +4,7 @@
 // Heavily modified to improve accuracy and add PAL support
 
 #include "defs.inc"
+#include "noise.inc"
 
 uniform float Tint;
 
@@ -63,6 +64,9 @@ vec4 hs_main() {
 
   vec3 yuv = texture(u_source, v_texCoord).xyz;
   phase += getDifferentialPhaseDistortion(yuv.x);
+
+  if (SignalType == SIGNAL_RF)
+    phase += getRFNoise(vec2(0.0, v_texCoord.y));
 
   float vPhase;
   if (u_region == REGION_PAL)

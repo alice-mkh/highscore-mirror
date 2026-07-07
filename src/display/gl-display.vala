@@ -212,6 +212,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public double tv_sharpness { get; set; }
     public double tv_saturation { get; set; }
     public double tv_tint { get; set; }
+    public double tv_noise { get; set; }
 
     public bool dmabuf_changed;
     private GLTexture? dmabuf_texture;
@@ -238,6 +239,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("tv-sharpness", this, "tv-sharpness", SYNC_CREATE);
         settings.bind_property ("tv-saturation", this, "tv-saturation", SYNC_CREATE);
         settings.bind_property ("tv-tint", this, "tv-tint", SYNC_CREATE);
+        settings.bind_property ("tv-noise", this, "tv-noise", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter_name);
         notify["handheld-video-filter-name"].connect (update_filter_name);
@@ -249,6 +251,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["tv-saturation"].connect (update_tv_filter);
         notify["tv-sharpness"].connect (update_tv_filter);
         notify["tv-tint"].connect (update_tv_filter);
+        notify["tv-noise"].connect (update_tv_filter);
         notify["interframe-blending"].connect (() => {
             blending_changed = true;
             invalidate_and_queue_render ();
@@ -337,7 +340,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (VideoFilterUtils.is_tv_filter (effective)) {
             values = VideoFilterUtils.create_tv_settings (
                 tv_signal, tv_brightness, tv_contrast,
-                tv_saturation, tv_sharpness, tv_tint
+                tv_saturation, tv_sharpness, tv_tint, tv_noise
             );
         } else {
             values = settings.get_filter_settings_values (effective);

@@ -1,15 +1,18 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public enum Highscore.TVSignal {
+    RF,
     COMPOSITE,
     SVIDEO,
     RGB;
 
     public static TVSignal[] all () {
-        return { COMPOSITE, SVIDEO, RGB };
+        return { RF, COMPOSITE, SVIDEO, RGB };
     }
 
     public static TVSignal? from_string (string str) {
+        if (str == "rf")
+            return RF;
         if (str == "composite")
             return COMPOSITE;
         if (str == "svideo")
@@ -21,6 +24,8 @@ public enum Highscore.TVSignal {
 
     public string to_string () {
         switch (this) {
+            case RF:
+                return "rf";
             case COMPOSITE:
                 return "composite";
             case SVIDEO:
@@ -34,6 +39,8 @@ public enum Highscore.TVSignal {
 
     public string get_display_name () {
         switch (this) {
+            case RF:
+                return _("RF");
             case COMPOSITE:
                 return _("Composite");
             case SVIDEO:

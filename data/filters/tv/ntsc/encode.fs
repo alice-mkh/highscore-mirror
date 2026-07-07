@@ -4,6 +4,7 @@
 // Heavily modified to improve accuracy and add PAL support
 
 #include "defs.inc"
+#include "noise.inc"
 
 in vec2 originalTexCoord;
 
@@ -27,7 +28,7 @@ vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
 }
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
-  if (SignalType == SIGNAL_COMPOSITE) {
+  if (SignalType <= SIGNAL_COMPOSITE) {
     // Reduce artifacting when using composite for some platforms. Some of them
     // likely do some preprocessing, but for the large part this is just a
     // workaround for imprecise Y/C separation resulting in more artifacting
@@ -42,14 +43,14 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
     // - https://www.youtube.com/watch?v=VhROjEIFWd0
     // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
     if (u_platform == PLATFORM_ATARI_7800 && u_region == REGION_NTSC) {
-      vec4 test = texture(u_passOutputYUV, v_texCoord);
+      vec4 test = texture(u_passOutputYUV, uv);
 
       if (abs(test.y) < 0.01 && abs(test.z) < 0.01)
-        return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+        return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 
       vec2 dx = vec2(u_passOutputYUVSize.z * -0.4, 0.0);
 
-      return texture(u_passOutputYUV, v_texCoord + dx);
+      return texture(u_passOutputYUV, uv + dx);
     }
 
     // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
@@ -65,11 +66,11 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
     if (u_platform == PLATFORM_MEGA_DRIVE ||
         u_platform == PLATFORM_MEGA_DRIVE_32X ||
         u_platform == PLATFORM_SEGA_SATURN) {
-      return getBlend(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+      return getBlend(u_passOutputYUV, u_passOutputYUVSize, uv);
     }
   }
 
-  return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 }
 
 vec4 hs_main() {
@@ -79,8 +80,11 @@ vec4 hs_main() {
   vec3 yuv = getYUV(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
   vec2 colorburst = texture(u_passOutputColorburst, originalTexCoord).xy;
 
-  if (SignalType == SIGNAL_COMPOSITE) {
+  if (SignalType <= SIGNAL_COMPOSITE) {
     float signal = dot(yuv, vec3(1.0, colorburst));
+
+    if (SignalType == SIGNAL_RF)
+      signal += getRFNoise(v_texCoord);
 
     return vec4(signal, 0.0, 0.0, 0.0);
   }

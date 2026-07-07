@@ -6,7 +6,7 @@ vec4 hs_main() {
 
   vec3 yiq = texture(u_source, v_texCoord).xyz;
 
-  if (SignalType == SIGNAL_COMPOSITE) {
+  if (SignalType <= SIGNAL_COMPOSITE) {
     vec2 colorburst = texture(u_passOutputColorburst, v_texCoord).zw;
 
     // Re-modulate chroma and subtract it from luma to cancel out crosstalk

@@ -43,6 +43,20 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
             enum-type: typeof<$HighscoreTVSignal>;
           };
         }
+
+        $HighscoreSliderRow {
+          visible: bind template.is-rf;
+          title: _("Noise");
+          show-mark: true;
+          mark: 1;
+
+          adjustment: Adjustment {
+            lower: 0;
+            upper: 2;
+            step-increment: 0.1;
+            value: bind template.noise bidirectional;
+          };
+        }
       }
 
       Adw.PreferencesGroup {

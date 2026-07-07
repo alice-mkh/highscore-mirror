@@ -11,9 +11,10 @@
   </enum>
 
   <enum id="app.drey.Highscore.tv-signal">
-    <value nick="composite" value="0"/>
-    <value nick="svideo" value="1"/>
-    <value nick="rgb" value="2"/>
+    <value nick="rf" value="0"/>
+    <value nick="composite" value="1"/>
+    <value nick="svideo" value="2"/>
+    <value nick="rgb" value="3"/>
   </enum>
 
   <enum id="app.drey.Highscore.region">
@@ -85,6 +86,9 @@
     </key>
     <key name="tv-tint" type="d">
       <default>0.0</default>
+    </key>
+    <key name="tv-noise" type="d">
+      <default>1.0</default>
     </key>
 
     <!-- Input -->

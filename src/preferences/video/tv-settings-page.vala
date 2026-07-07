@@ -11,7 +11,9 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double sharpness { get; set; }
     public double saturation { get; set; }
     public double tint { get; set; }
+    public double noise { get; set; }
 
+    public bool is_rf { get; private set; }
     public bool is_rgb { get; private set; }
     public bool use_defaults { get; set; }
 
@@ -27,6 +29,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
         settings.bind ("tv-sharpness",  this, "sharpness",  DEFAULT);
         settings.bind ("tv-saturation", this, "saturation", DEFAULT);
         settings.bind ("tv-tint",       this, "tint",       DEFAULT);
+        settings.bind ("tv-noise",      this, "noise",      DEFAULT);
 
         if (show_use_default)
             settings.bind ("tv-defaults", this, "use-defaults", DEFAULT);
@@ -37,6 +40,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
         notify["sharpness"].connect (update);
         notify["saturation"].connect (update);
         notify["tint"].connect (update);
+        notify["noise"].connect (update);
 
         update ();
     }
@@ -51,10 +55,12 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             self.settings.reset ("tv-sharpness");
             self.settings.reset ("tv-saturation");
             self.settings.reset ("tv-tint");
+            self.settings.reset ("tv-noise");
         });
     }
 
     private void update () {
+        is_rf = signal_type == TVSignal.RF;
         is_rgb = signal_type == TVSignal.RGB;
 
         action_set_enabled (
@@ -64,7 +70,8 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.get_user_value ("tv-contrast") != null ||
             settings.get_user_value ("tv-sharpness") != null ||
             settings.get_user_value ("tv-saturation") != null ||
-            settings.get_user_value ("tv-tint") != null
+            settings.get_user_value ("tv-tint") != null ||
+            settings.get_user_value ("tv-noise") != null
         );
     }
 
