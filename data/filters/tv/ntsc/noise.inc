@@ -10,12 +10,12 @@ float getRFNoise(vec2 uv) {
 
   if (Noise > 1.0) {
     float volumeFloor = 2.0 - Noise;
-    float interference = max(0.0, (u_volume * u_volume - volumeFloor)) / (1.0 - volumeFloor);
+    float interference = (u_volume * u_volume - volumeFloor) / (1.0 - volumeFloor);
+    interference = clamp(interference, 0.0, 1.0);
 
-    interference *= 0.125;
-
-    uv *= (1.0 + sin(interference * 2.0 * PI) * 100.0);
+    if (interference > 0.0)
+      uv *= (0.03 - interference * 0.02999);
   }
 
-  return noiseLevel * rand(uv * float(u_phase + 1000));
+  return noiseLevel * rand(uv + float(u_phase));
 }
