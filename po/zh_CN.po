@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-06-30 17:17+0000\n"
-"PO-Revision-Date: 2026-07-01 08:10+0800\n"
+"POT-Creation-Date: 2026-07-07 08:32+0000\n"
+"PO-Revision-Date: 2026-07-08 08:35+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -73,49 +73,49 @@ msgstr "还原"
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: src/display/display-page.blp:296 src/display/display-page.blp:343
+#: src/display/display-page.blp:300 src/display/display-page.blp:347
 msgid "_Restart"
 msgstr "重启(_R)"
 
-#: src/display/display-page.blp:302 src/display/display-page.blp:349
+#: src/display/display-page.blp:306 src/display/display-page.blp:353
 msgid "_Snapshots"
 msgstr "快照(_S)"
 
-#: src/display/display-page.blp:310 src/display/display-page.blp:357
-#: src/display/overlay-menu/overlay-menu.blp:80
+#: src/display/display-page.blp:314 src/display/display-page.blp:361
+#: src/display/overlay-menu/overlay-menu.blp:82
 msgid "Show Con_trols"
 msgstr "显示控制(_T)"
 
-#: src/display/display-page.blp:318 src/display/display-page.blp:365
+#: src/display/display-page.blp:322 src/display/display-page.blp:369
 msgid "_Screenshot"
 msgstr "截图(_S)"
 
-#: src/display/display-page.blp:326 src/display/display-page.blp:373
+#: src/display/display-page.blp:330 src/display/display-page.blp:377
 #: src/library/library-grid-item.blp:73
 msgid "_Properties"
 msgstr "属性(_P)"
 
-#: src/display/display-page.blp:334 src/display/display-page.blp:388
+#: src/display/display-page.blp:338 src/display/display-page.blp:392
 #: src/library/library-page.blp:297 src/properties/properties-main-page.blp:153
 #: src/standalone-window.blp:95
 msgid "_Preferences"
 msgstr "首选项(_P)"
 
-#: src/display/display-page.blp:381 src/library/library-page.blp:283
+#: src/display/display-page.blp:385 src/library/library-page.blp:283
 msgid "_Open Game…"
 msgstr "打开游戏(_O)…"
 
-#: src/display/display-page.blp:393 src/library/library-page.blp:302
+#: src/display/display-page.blp:397 src/library/library-page.blp:302
 #: src/standalone-window.blp:100
 msgid "_Keyboard Shortcuts"
 msgstr "键盘快捷键(_K)"
 
-#: src/display/display-page.blp:398 src/library/library-page.blp:307
+#: src/display/display-page.blp:402 src/library/library-page.blp:307
 #: src/standalone-window.blp:105
 msgid "_Help"
 msgstr "帮助(_H)"
 
-#: src/display/display-page.blp:403 src/library/library-page.blp:312
+#: src/display/display-page.blp:407 src/library/library-page.blp:312
 #: src/standalone-window.blp:110
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
@@ -131,7 +131,7 @@ msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
 #: src/display/display-page.vala:526
-#: src/preferences/cores/preferences-cores-page.vala:157
+#: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
@@ -190,7 +190,7 @@ msgstr "安装扩展(_E)"
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:742 src/display/secondary-window.vala:184
+#: src/display/display-page.vala:742 src/display/secondary-window.vala:183
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
@@ -216,16 +216,16 @@ msgstr "按重启键以继续"
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:913 src/display/secondary-window.vala:150
+#: src/display/display-page.vala:913 src/display/secondary-window.vala:149
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:915 src/display/secondary-window.vala:152
+#: src/display/display-page.vala:915 src/display/secondary-window.vala:151
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:939 src/display/secondary-window.vala:164
+#: src/display/display-page.vala:939 src/display/secondary-window.vala:163
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -320,23 +320,23 @@ msgstr "C 按钮"
 msgid "Pointer"
 msgstr "指针"
 
-#: src/display/overlay-menu/overlay-menu.blp:52
+#: src/display/overlay-menu/overlay-menu.blp:54
 msgid "_Resume"
 msgstr "恢复(_R)"
 
-#: src/display/overlay-menu/overlay-menu.blp:57
+#: src/display/overlay-menu/overlay-menu.blp:59
 msgid "R_estart"
 msgstr "重启(_E)"
 
-#: src/display/overlay-menu/overlay-menu.blp:64
+#: src/display/overlay-menu/overlay-menu.blp:66
 msgid "Quick _Save"
 msgstr "快速保存(_S)"
 
-#: src/display/overlay-menu/overlay-menu.blp:69
+#: src/display/overlay-menu/overlay-menu.blp:71
 msgid "Quick _Load"
 msgstr "快速载入(_L)"
 
-#: src/display/overlay-menu/overlay-menu.blp:87
+#: src/display/overlay-menu/overlay-menu.blp:89
 #: src/welcome/welcome-finish-page.blp:11
 msgid "_Close"
 msgstr "关闭(_C)"
@@ -1110,7 +1110,7 @@ msgid "Switches"
 msgstr "开关"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:92
+#: src/preferences/video/tv-settings-page.blp:106
 msgid "Color"
 msgstr "彩色"
 
@@ -2348,17 +2348,17 @@ msgstr "核心"
 msgid "Extensions"
 msgstr "扩展"
 
-#: src/preferences/cores/preferences-cores-page.blp:22
+#: src/preferences/cores/preferences-cores-page.blp:23
 #: src/preferences/firmware/firmware-row.vala:29
 msgid "Installed"
 msgstr "已安装"
 
-#: src/preferences/cores/preferences-cores-page.vala:84
+#: src/preferences/cores/preferences-cores-page.vala:85
 #: src/preferences/firmware/firmware-row.vala:33
 msgid "Missing"
 msgstr "缺失"
 
-#: src/preferences/cores/preferences-cores-page.vala:135
+#: src/preferences/cores/preferences-cores-page.vala:136
 #: src/preferences/input/input-device-row.vala:57
 msgid "Auto"
 msgstr "自动"
@@ -2553,23 +2553,27 @@ msgstr "使用默认值"
 msgid "Signal"
 msgstr "信号"
 
-#: src/preferences/video/tv-settings-page.blp:52
+#: src/preferences/video/tv-settings-page.blp:49
+msgid "Noise"
+msgstr "噪点"
+
+#: src/preferences/video/tv-settings-page.blp:66
 msgid "Brightness"
 msgstr "亮度"
 
-#: src/preferences/video/tv-settings-page.blp:65
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Contrast"
 msgstr "对比度"
 
-#: src/preferences/video/tv-settings-page.blp:78
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Sharpness"
 msgstr "锐度"
 
-#: src/preferences/video/tv-settings-page.blp:106
+#: src/preferences/video/tv-settings-page.blp:120
 msgid "Tint"
 msgstr "色调"
 
-#: src/preferences/video/tv-settings-page.blp:107
+#: src/preferences/video/tv-settings-page.blp:121
 msgid "Only applies to NTSC games"
 msgstr "仅应用于 NTSC 游戏"
 
@@ -3003,15 +3007,19 @@ msgstr "仅顶部"
 msgid "Bottom Only"
 msgstr "仅底部"
 
-#: src/video-filter/tv-signal.vala:38
+#: src/video-filter/tv-signal.vala:43
+msgid "RF"
+msgstr "RF"
+
+#: src/video-filter/tv-signal.vala:45
 msgid "Composite"
 msgstr "合成"
 
-#: src/video-filter/tv-signal.vala:40
+#: src/video-filter/tv-signal.vala:47
 msgid "S-Video"
 msgstr "S-端子"
 
-#: src/video-filter/tv-signal.vala:42
+#: src/video-filter/tv-signal.vala:49
 msgid "RGB"
 msgstr "RGB"
 
@@ -3281,9 +3289,6 @@ msgstr "游戏已添加"
 
 #~ msgid "L"
 #~ msgstr "L"
-
-#~ msgid "R"
-#~ msgstr "R"
 
 #~ msgid "LB"
 #~ msgstr "LB"
