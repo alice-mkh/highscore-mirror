@@ -53,12 +53,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
         install_property_action ("gb.model", "model");
     }
 
-    public override void map () {
-        base.map ();
-
-        reset_height ();
-    }
-
     private void setup_models () {
         var metadata = game.metadata as Metadata;
         var models = metadata.get_supported_models ();

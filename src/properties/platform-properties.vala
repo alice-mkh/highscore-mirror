@@ -11,6 +11,6 @@ public class Highscore.PlatformProperties : Adw.Bin {
         var dialog = get_dialog ();
 
         if (dialog != null)
-            dialog.content_height = -1;
+            dialog.animate_reset_size ();
     }
 }
