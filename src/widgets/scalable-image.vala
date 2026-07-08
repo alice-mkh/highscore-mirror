@@ -15,9 +15,6 @@ private class Highscore.ScalableImage : Gtk.Widget {
         if (texture == null)
             return;
 
-        int w = get_width ();
-        int h = get_height ();
-
-        snapshot.append_texture (texture, {{ 0, 0 }, { w, h }});
+        texture.snapshot (snapshot, get_width (), get_height ());
     }
 }
