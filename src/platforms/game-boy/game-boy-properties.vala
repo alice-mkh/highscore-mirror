@@ -104,7 +104,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     private void update_error () {
         if (model != SUPER_GAME_BOY && model != SUPER_GAME_BOY_2) {
             error_message.visible = false;
-            reset_height ();
+            resize_dialog ();
             return;
         }
 
@@ -127,6 +127,6 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             error_message.visible = true;
         }
 
-        reset_height ();
+        resize_dialog ();
     }
 }

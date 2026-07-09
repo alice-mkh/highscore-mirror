@@ -7,10 +7,10 @@ public class Highscore.PlatformProperties : Adw.Bin {
         return get_ancestor (typeof (PropertiesDialog)) as PropertiesDialog;
     }
 
-    protected void reset_height () {
+    protected void resize_dialog () {
         var dialog = get_dialog ();
 
         if (dialog != null)
-            dialog.animate_reset_size ();
+            dialog.resize ();
     }
 }

@@ -7,6 +7,7 @@ highscore_sources += files([
   'media-switcher.vala',
   'progress-dialog.vala',
   'reset-switch-row.vala',
+  'resizing-dialog.vala',
   'scalable-image.vala',
   'slider-row.vala',
   'starred-indicator.vala',
