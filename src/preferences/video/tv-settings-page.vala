@@ -73,6 +73,13 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.get_user_value ("tv-tint") != null ||
             settings.get_user_value ("tv-noise") != null
         );
+
+        var dialog = get_ancestor (typeof (PropertiesDialog));
+        if (dialog != null) {
+            var props = dialog as PropertiesDialog;
+
+            props.resize ();
+        }
     }
 
     [GtkCallback]
