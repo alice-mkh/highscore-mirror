@@ -3,6 +3,8 @@
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/game-boy/game-boy-properties.ui")]
 public class Highscore.GameBoy.Properties : PlatformProperties {
     [GtkChild]
+    private unowned Adw.PreferencesGroup group;
+    [GtkChild]
     private unowned Adw.ComboRow model_row;
     [GtkChild]
     private unowned Gtk.Label error_message;
@@ -30,11 +32,12 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         settings.bind ("model", this, "model", DEFAULT);
 
-        var platform = PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
+        var register = PlatformRegister.get_instance ();
         var manager = FirmwareManager.get_instance ();
 
-        firmware_list = manager.list_firmware_for_platform (platform);
+        var sgb_platform = register.get_platform (SUPER_GAME_BOY);
 
+        firmware_list = manager.list_firmware_for_platform (sgb_platform);
         firmware_list.changed.connect (update_error);
 
         update_error ();
@@ -43,6 +46,8 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             game.presentation_platform_changed ();
             update_error ();
         });
+
+        group.title = register.get_platform (GAME_BOY).name;
     }
 
     ~Properties () {

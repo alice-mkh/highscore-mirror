@@ -2,9 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePcEngineProperties: $HighscorePlatformProperties {
-  child: Adw.PreferencesGroup {
-    title: _("TurboGrafx-16");
-
+  child: Adw.PreferencesGroup group {
     Adw.SwitchRow {
       title: _("Use 6 Button Controller");
       active: bind template.six-button-controller bidirectional;

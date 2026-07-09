@@ -6,8 +6,6 @@ template $HighscorePlayStationProperties: $HighscorePlatformProperties {
   analog_mode: bind analog_mode_row.selected-item as <Adw.EnumListItem>.value;
 
   child: Adw.PreferencesGroup controller_group {
-    title: _("PlayStation");
-
     Adw.ComboRow analog_mode_row {
       title: _("Analog Mode");
       expression: expr $get_analog_mode_name(item as <Adw.EnumListItem>.value) as <string>;

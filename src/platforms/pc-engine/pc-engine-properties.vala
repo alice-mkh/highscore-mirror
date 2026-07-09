@@ -2,6 +2,9 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/pc-engine/pc-engine-properties.ui")]
 public class Highscore.PcEngine.Properties : PlatformProperties {
+    [GtkChild]
+    private unowned Adw.PreferencesGroup group;
+
     private Settings settings;
 
     public bool six_button_controller { get; set; }
@@ -23,5 +26,9 @@ public class Highscore.PcEngine.Properties : PlatformProperties {
 
         if (can_toggle_sgx)
             settings.bind ("use-sgx", this, "use-sgx", DEFAULT);
+
+        var register = PlatformRegister.get_instance ();
+
+        group.title = register.get_platform (PC_ENGINE).name;
     }
 }

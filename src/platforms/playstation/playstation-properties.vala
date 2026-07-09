@@ -5,6 +5,8 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
     public AnalogMode analog_mode { get; set; }
 
     [GtkChild]
+    private unowned Adw.PreferencesGroup controller_group;
+    [GtkChild]
     private unowned Adw.ComboRow analog_mode_row;
     [GtkChild]
     private unowned Adw.EnumListModel analog_mode_model;
@@ -31,6 +33,10 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
             notify["analog-mode"].connect (update);
             update ();
         }
+
+        var register = PlatformRegister.get_instance ();
+
+        controller_group.title = register.get_platform (PLAYSTATION).name;
     }
 
     private void update () {
