@@ -43,7 +43,7 @@ vec4 apply_monochrome_colors(vec4 rgba) {
 }
 
 vec4 hs_main(vec2 uv) {
-  vec4 rgba = texture(u_source, uv);
+  vec4 rgba = hs_texture(u_source, uv);
 
   if (u_correctColors)
     rgba = apply_monochrome_colors(rgba);

@@ -14,7 +14,7 @@ uniform int u_gbaColorCorrectionMode;
 #define COLOR_CORRECTION_DARK     2
 
 vec4 hs_main(vec2 uv) {
-  vec4 color = texture(u_source, uv);
+  vec4 color = hs_texture(u_source, uv);
 
   if (u_correctColors) {
     if (u_isGBA) {

@@ -9,6 +9,8 @@ public class Highscore.GLTexture : Object {
     private GLuint tex;
     private bool is_dmabuf;
 
+    private bool need_rb_swizzle;
+
     public GLTexture () {
         glGenTextures (1, (GLuint[]) &tex);
     }
@@ -37,6 +39,10 @@ public class Highscore.GLTexture : Object {
         return tex;
     }
 
+    public bool get_need_rb_swizzle () {
+        return need_rb_swizzle;
+    }
+
     public void upload (Gdk.Texture texture) requires (!is_dmabuf) {
         var downloader = new Gdk.TextureDownloader (texture);
 
@@ -44,6 +50,13 @@ public class Highscore.GLTexture : Object {
 
         int pixel_size;
         GLenum gl_format, internal_format;
+
+        // HACK: We get black screen with GL_BGRA on nvidia. We'll swizzle this
+        // later in a shader. There must be a better way to do this, but I don't
+        // have nvidia myself, nor care enough to go obtain one. This will do
+        // for now, and maybe someday someone will come along who has nvidia and
+        // knows how to fix this
+        need_rb_swizzle = format == B8G8R8X8 && GLUtils.get_is_nvidia ();
 
         switch (format) {
             case R8G8B8:
@@ -62,7 +75,12 @@ public class Highscore.GLTexture : Object {
             case B8G8R8A8_PREMULTIPLIED:
             case B8G8R8X8:
                 pixel_size = 4;
-                gl_format = GL_BGRA;
+
+                if (need_rb_swizzle)
+                    gl_format = GL_RGBA;
+                else
+                    gl_format = GL_BGRA;
+
                 internal_format = GL_RGBA;
                 break;
             default:

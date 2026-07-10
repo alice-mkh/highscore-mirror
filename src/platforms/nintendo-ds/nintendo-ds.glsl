@@ -12,7 +12,7 @@ uniform int u_colorCorrectionMode;
 #define COLOR_CORRECTION_ORIGINAL 1
 
 vec4 hs_main(vec2 uv) {
-  vec4 color = texture(u_source, uv);
+  vec4 color = hs_texture(u_source, uv);
 
   if (u_correctColors) {
     if (u_colorCorrectionMode == COLOR_CORRECTION_ORIGINAL)

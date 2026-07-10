@@ -310,6 +310,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             source_size.init (texture.width, texture.height);
             platform_shader.set_uniform_vec2 ("u_sourceSize", source_size);
 
+            platform_shader.set_uniform_bool (
+                "u_swizzleRB", texture.get_need_rb_swizzle ()
+            );
+
             var filter_platform = screen_set.get_filter_platform ();
             var category = filter_platform.get_category ();
             if (category == CONSOLE) {

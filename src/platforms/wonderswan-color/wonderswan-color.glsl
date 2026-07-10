@@ -7,7 +7,7 @@ void hs_main() {}
 #include <video-filter/lcd-color-correction.inc>
 
 vec4 hs_main(vec2 uv) {
-  vec4 color = texture(u_source, uv);
+  vec4 color = hs_texture(u_source, uv);
 
   if (u_correctColors)
     return correct_color(color, WONDERSWAN_COLOR_PROFILE);

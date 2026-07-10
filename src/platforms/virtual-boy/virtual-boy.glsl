@@ -15,7 +15,7 @@ vec4 hs_main(vec2 uv) {
     0.0, 0.0, 0.0, 1.0
   );
 
-  return colorMatrix * texture(u_source, uv);
+  return colorMatrix * hs_texture(u_source, uv);
 }
 
 #endif

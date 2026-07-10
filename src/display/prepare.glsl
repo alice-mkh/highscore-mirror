@@ -64,6 +64,8 @@ uniform bool u_interlaced;
 uniform bool u_correctColors;
 uniform bool u_grayscale;
 
+uniform bool u_swizzleRB;
+
 #define OVERSCAN_KEEP 0
 #define OVERSCAN_BLANK 1
 #define OVERSCAN_CLAMP 2
@@ -73,6 +75,15 @@ uniform bool u_grayscale;
 #define FIELD_EVEN 1
 
 vec4 hs_main(vec2 uv);
+
+vec4 hs_texture(sampler2D tex, vec2 uv) {
+  vec4 rgba = texture(tex, uv);
+
+  if (u_swizzleRB)
+    rgba.rb = rgba.br;
+
+  return rgba;
+}
 
 bool is_overscan(vec2 uv, float top, float bottom) {
   return uv.x < u_screenPosition.x * u_sourceSize.x + u_overscan.x ||

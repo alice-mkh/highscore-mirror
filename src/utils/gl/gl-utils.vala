@@ -84,4 +84,15 @@ namespace Highscore.GLUtils {
 
         return string.joinv ("\n", result.data);
     }
+
+    public bool get_is_nvidia () {
+        if (is_nvidia == null)
+            is_nvidia = get_vendor () == "NVIDIA";
+
+        return is_nvidia;
+    }
+
+    private static bool? is_nvidia;
+
+    private static extern string? get_vendor ();
 }

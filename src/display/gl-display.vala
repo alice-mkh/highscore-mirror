@@ -805,6 +805,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         prepare_shader.set_uniform_bool ("u_flipped", flipped);
         prepare_shader.set_uniform_matrix ("u_mvp", mvp);
 
+        prepare_shader.set_uniform_bool (
+            "u_swizzleRB", frame.texture.get_need_rb_swizzle ()
+        );
+
         var category = filter_platform.get_category ();
         if (category == CONSOLE) {
             Graphene.Vec4 overscan_vec = {};
@@ -1798,3 +1802,4 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         invalidated ();
     }
 }
+
