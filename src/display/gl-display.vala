@@ -1802,4 +1802,3 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         invalidated ();
     }
 }
-
