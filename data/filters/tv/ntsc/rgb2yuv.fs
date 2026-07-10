@@ -37,10 +37,10 @@ vec3 get_rgb(vec2 uv) {
     levels[2] = 0.666666667;
     levels[3] = 1.0;
 
-    int index = int(floor(rgb.b * 255.0 / 85.0 + 0.5));
-    index = clamp(index, 0, 3);
+    float index = floor(rgb.b * 255.0 / 85.0 + 0.5);
+    index = clamp(index, 0.0, 3.0);
 
-    rgb.b = levels[index];
+    rgb.b = levels[int(index)];
   }
 
   if (u_platform == PLATFORM_MEGA_DRIVE && SignalType != SIGNAL_RGB) {
@@ -64,11 +64,11 @@ vec3 get_rgb(vec2 uv) {
     levels[13] = 0.894117647;
     levels[14] = 1.0;
 
-    ivec3 index = ivec3(floor(rgb * 255.0 / 17.0 + vec3(0.5)));
+    vec3 index = floor(rgb * 255.0 / 17.0 + vec3(0.5));
     // The brightest color we get is 238, not 255, so 238/17 = 14
-    index = clamp(index, 0, 14);
+    index = clamp(index, 0.0, 14.0);
 
-    rgb = vec3(levels[index.r], levels[index.g], levels[index.b]);
+    rgb = vec3(levels[int(index.r)], levels[int(index.g)], levels[int(index.b)]);
   }
 
   return rgb;
