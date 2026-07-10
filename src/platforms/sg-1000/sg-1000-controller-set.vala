@@ -10,7 +10,7 @@ public class Highscore.Sg1000.ControllerSet : PlatformControllerSet {
         n_players = Hs.SG1000_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            game, "sg-1000", _("SG-1000 Joystick")
+            platform, game, "sg-1000", _("SG-1000 Joystick")
         );
         controller.add_sections ("joystick", "buttons", null);
 

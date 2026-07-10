@@ -9,7 +9,7 @@ public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
         platform = VIRTUAL_BOY;
 
         var controller = new PlatformController (
-            game, "virtual-boy", _("Virtual Boy")
+            platform, game, "virtual-boy", _("Virtual Boy")
         );
         controller.add_sections (
             "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null

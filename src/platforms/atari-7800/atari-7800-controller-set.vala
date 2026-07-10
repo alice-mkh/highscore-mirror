@@ -10,7 +10,7 @@ public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
         n_players = Hs.ATARI_7800_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            game, "atari-7800", _("Pro-Line Joystick")
+            platform, game, "atari-7800", _("Pro-Line Joystick")
         );
         controller.add_sections ("joystick", "buttons", null);
 
@@ -35,7 +35,7 @@ public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
         // lightgun
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "atari-7800-lightgun",
             _("Light Gun"),
             "platform-atari-7800-lightgun-symbolic"

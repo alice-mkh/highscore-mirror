@@ -9,7 +9,7 @@ public class Highscore.GameBoy.ControllerSet : PlatformControllerSet {
         platform = GAME_BOY;
 
         var controller = new PlatformController (
-            game, "game-boy", _("Game Boy")
+            platform, game, "game-boy", _("Game Boy")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 

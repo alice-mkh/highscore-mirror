@@ -9,7 +9,7 @@ public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
         platform = ATARI_LYNX;
 
         var controller = new PlatformController (
-            game, "atari-lynx", _("Atari Lynx")
+            platform, game, "atari-lynx", _("Atari Lynx")
         );
         controller.add_sections ("joypad", "face-buttons", "menu", null);
 

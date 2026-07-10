@@ -9,7 +9,7 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
         platform = WONDERSWAN;
 
         var controller = new PlatformController (
-            game, "wonderswan-landscape", _("WonderSwan (Landscape)")
+            platform, game, "wonderswan-landscape", _("WonderSwan (Landscape)")
         );
         controller.add_sections ("x", "y", "ab", "menu", "shortcuts", null);
 
@@ -53,7 +53,7 @@ public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
         // portrait
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "wonderswan-portrait",
             _("WonderSwan (Portrait)"),
             "platform-wonderswan-portrait-symbolic"

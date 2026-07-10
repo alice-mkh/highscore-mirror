@@ -10,7 +10,7 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
         n_players = Hs.SEGA_SATURN_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            game, "sega-saturn", _("Control Pad")
+            platform, game, "sega-saturn", _("Control Pad")
         );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
@@ -62,7 +62,7 @@ public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
         add_controller (controller);
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "sega-saturn-3d-pad",
             _("3D Control Pad"),
             "platform-sega-saturn-3d-pad-symbolic"

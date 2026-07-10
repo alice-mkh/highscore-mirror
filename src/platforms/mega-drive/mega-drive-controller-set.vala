@@ -10,7 +10,7 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
         n_players = Hs.MEGA_DRIVE_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            game, "mega-drive", _("Control Pad")
+            platform, game, "mega-drive", _("Control Pad")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
@@ -50,7 +50,7 @@ public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
         // 6-button controller
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "mega-drive-6button",
             _("Control Pad (6-Button)"),
             "platform-mega-drive-6button-symbolic"

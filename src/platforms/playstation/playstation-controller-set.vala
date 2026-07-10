@@ -10,7 +10,7 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
         n_players = Hs.PLAYSTATION_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            game, "playstation", _("PlayStation Controller")
+            platform, game, "playstation", _("PlayStation Controller")
         );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
@@ -59,7 +59,7 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
         add_controller (controller);
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "playstation-dualshock",
             _("DualShock"),
             "platform-playstation-dualshock-symbolic"

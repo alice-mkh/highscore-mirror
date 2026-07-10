@@ -14,7 +14,7 @@ public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
 
         // 2 button controller
         var controller = new PlatformController (
-            game, "pc-engine", is_tg16 ? _("Turbo Pad") : _("PC Engine Pad")
+            platform, game, "pc-engine", is_tg16 ? _("Turbo Pad") : _("PC Engine Pad")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
@@ -47,7 +47,7 @@ public class Highscore.PcEngine.ControllerSet : PlatformControllerSet {
         // 6 button controller
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "pc-engine-6button",
             _("Arcade Pad 6"),
             "platform-pc-engine-6button-symbolic"

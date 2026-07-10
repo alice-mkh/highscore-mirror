@@ -9,7 +9,7 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
         platform = NINTENDO_DS;
 
         var controller = new PlatformController (
-            game, "nintendo-ds", _("Nintendo DS")
+            platform, game, "nintendo-ds", _("Nintendo DS")
         );
         controller.add_sections (
             "dpad", "face-buttons", "shoulder-buttons",

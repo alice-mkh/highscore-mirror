@@ -13,7 +13,7 @@ public class Highscore.SuperNes.ControllerSet : PlatformControllerSet {
         bool is_famicom = region == ASIA;
 
         var controller = new PlatformController (
-            game, "super-nes",
+            platform, game, "super-nes",
             is_famicom ? _("Super Famicom Controller") : _("Super NES Controller")
         );
         controller.add_sections (

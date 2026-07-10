@@ -15,7 +15,7 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         bool is_famicom = region == ASIA;
 
         var controller = new PlatformController (
-            game, "nes",
+            platform, game, "nes",
             is_famicom ? _("Famicom Controller") : _("NES Controller")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
@@ -59,7 +59,7 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         // Zapper
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "nes-zapper",
             _("Zapper"),
             "platform-nes-zapper-symbolic"
@@ -107,7 +107,7 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         // Arkanoid paddle controller
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "nes-paddle",
             _("Arkanoid Controller"),
             "platform-nes-arkanoid-symbolic"

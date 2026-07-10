@@ -8,7 +8,7 @@ public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
     construct {
         platform = NEO_GEO_POCKET;
         var controller = new PlatformController (
-            game, "neo-geo-pocket", _("Neo Geo Pocket")
+            platform, game, "neo-geo-pocket", _("Neo Geo Pocket")
         );
         controller.add_sections ("joystick", "face-buttons", "menu", null);
 

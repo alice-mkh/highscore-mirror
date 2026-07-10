@@ -3,6 +3,7 @@
 public class Highscore.PlatformController : Object {
     public signal void bindings_changed ();
 
+    public Hs.Platform platform { get; construct; }
     public Game? game { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
@@ -17,8 +18,8 @@ public class Highscore.PlatformController : Object {
 
     private ControlsConfig config;
 
-    public PlatformController (Game? game, string id, string name, string? icon_name = null) {
-        Object (game: game, id: id, name: name, icon_name: icon_name);
+    public PlatformController (Hs.Platform platform, Game? game, string id, string name, string? icon_name = null) {
+        Object (platform: platform, game: game, id: id, name: name, icon_name: icon_name);
 
         sections = {};
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);

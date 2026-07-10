@@ -10,7 +10,7 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
         n_players = Hs.NINTENDO_64_MAX_PLAYERS;
 
         var controller = new PlatformController (
-            game, "nintendo-64", _("Nintendo 64 Controller")
+            platform, game, "nintendo-64", _("Nintendo 64 Controller")
         );
         controller.add_sections (
             "stick", "dpad", "c-buttons", "buttons",

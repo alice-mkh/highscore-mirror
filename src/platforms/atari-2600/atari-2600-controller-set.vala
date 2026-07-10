@@ -14,7 +14,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 
         var controller = new PlatformController (
-            game, "atari-2600", _("Joystick Controller")
+            platform, game, "atari-2600", _("Joystick Controller")
         );
         controller.add_sections ("joystick", "buttons", null);
 
@@ -39,7 +39,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         // genesis controller (2 buttons)
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "atari-2600-2button",
             _("Sega Genesis Controller"),
             "platform-mega-drive-symbolic"
@@ -67,7 +67,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         // 3-button joysticks (joy2bplus and boostergrip)
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "atari-2600-3button",
             _("Three-Button Joystick"),
             "platform-atari-2600-3button-symbolic"
@@ -96,7 +96,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         // paddle
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "atari-2600-paddle",
             _("Paddle Controller"),
             "platform-atari-2600-paddle-symbolic"
@@ -117,7 +117,7 @@ public class Highscore.Atari2600.ControllerSet : PlatformControllerSet {
         // driving
 
         controller = new PlatformController (
-            game,
+            platform, game,
             "atari-2600-driving",
             _("Driving Controller"),
             "platform-atari-2600-paddle-symbolic"

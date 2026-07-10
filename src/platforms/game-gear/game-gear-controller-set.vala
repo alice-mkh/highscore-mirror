@@ -9,7 +9,7 @@ public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
         platform = GAME_GEAR;
 
         var controller = new PlatformController (
-            game, "game-gear", _("Game Gear")
+            platform, game, "game-gear", _("Game Gear")
         );
         controller.add_sections ("dpad", "face-buttons", "menu", null);
 
