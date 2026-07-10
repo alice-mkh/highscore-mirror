@@ -1,165 +1,166 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $HighscoreControlsDialog: Adw.Dialog {
+template $HighscoreControlsDialog: Adw.NavigationPage {
   title: _("Controls");
-  width-request: 360;
-  height-request: 200;
-  content-width: 840;
-  content-height: 600;
 
-  Adw.Breakpoint {
-    condition ("max-width: 550px")
+  child: Adw.BreakpointBin {
+    width-request: 360;
+    height-request: 150;
 
-    setters {
-      view.layout-name: "narrow";
-      diagram.height-for-width: false;
-      diagram.height-request: 150;
-      template.content-height: 750;
+    Adw.Breakpoint {
+      condition ("max-width: 550px")
+
+      setters {
+        view.layout-name: "narrow";
+        diagram.height-for-width: false;
+        diagram.height-request: 150;
+      }
     }
-  }
 
-  child: Adw.MultiLayoutView view {
-    Adw.Layout {
-      name: "wide";
+    child: Adw.MultiLayoutView view {
+      Adw.Layout {
+        name: "wide";
 
-      content: Adw.OverlaySplitView {
-        sidebar-position: end;
-        enable-show-gesture: false;
-        enable-hide-gesture: false;
-        sidebar-width-fraction: 0.35;
-        min-sidebar-width: 240;
-        max-sidebar-width: 280;
+        content: Adw.OverlaySplitView {
+          sidebar-position: end;
+          enable-show-gesture: false;
+          enable-hide-gesture: false;
+          sidebar-width-fraction: 0.35;
+          min-sidebar-width: 240;
+          max-sidebar-width: 280;
 
-        content: Adw.ToolbarView {
-          extend-content-to-top-edge: true;
+          content: Adw.ToolbarView {
+            extend-content-to-top-edge: true;
 
-          [top]
-          Adw.HeaderBar {}
+            [top]
+            Adw.HeaderBar {}
 
-          content: CenterBox {
-            orientation: vertical;
-            margin-start: 24;
-            margin-end: 24;
+            content: CenterBox {
+              orientation: vertical;
+              margin-start: 24;
+              margin-end: 24;
 
-            start-widget: Adw.Bin {
-              height-request: 46; // Match header bar
-            };
+              start-widget: Adw.Bin {
+                height-request: 46; // Match header bar
+              };
 
-            center-widget: Adw.Clamp {
-              maximum-size: 432;
-
-              child: Adw.Clamp {
-                orientation: vertical;
+              center-widget: Adw.Clamp {
                 maximum-size: 432;
 
-                child: Adw.LayoutSlot {
-                  id: "diagram";
+                child: Adw.Clamp {
+                  orientation: vertical;
+                  maximum-size: 432;
+
+                  child: Adw.LayoutSlot {
+                    id: "diagram";
+                  };
                 };
               };
-            };
 
-            end-widget: Adw.LayoutSlot {
-              vexpand: true;
-              margin-top: 6;
-              margin-bottom: 6;
-              id: "status";
+              end-widget: Adw.LayoutSlot {
+                vexpand: true;
+                margin-top: 6;
+                margin-bottom: 6;
+                id: "status";
+              };
+            };
+          };
+
+          sidebar: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              show-title: false;
+              show-back-button: false;
+
+              [end]
+              Adw.LayoutSlot {
+                id: "reset";
+              }
+            }
+
+            content: Adw.LayoutSlot {
+              id: "list";
             };
           };
         };
+      }
 
-        sidebar: Adw.ToolbarView {
+      Adw.Layout {
+        name: "narrow";
+
+        content: Adw.ToolbarView {
           [top]
           Adw.HeaderBar {
-            show-title: false;
-
             [end]
             Adw.LayoutSlot {
               id: "reset";
             }
           }
 
-          content: Adw.LayoutSlot {
-            id: "list";
+          content: Box {
+            orientation: vertical;
+
+            Adw.Clamp {
+              maximum-size: 348;
+              margin-start: 6;
+              margin-end: 6;
+
+              child: Adw.LayoutSlot {
+                id: "diagram";
+              };
+            }
+
+            Adw.LayoutSlot {
+              id: "status";
+              margin-start: 6;
+              margin-end: 6;
+              margin-top: 6;
+              margin-bottom: 6;
+            }
+
+            Adw.LayoutSlot {
+              id: "list";
+            }
           };
         };
-      };
-    }
+      }
 
-    Adw.Layout {
-      name: "narrow";
+      [reset]
+      Button {
+        tooltip-text: _("Reset to Defaults");
+        action-name: "controls.reset";
 
-      content: Adw.ToolbarView {
-        [top]
-        Adw.HeaderBar {
-          [end]
-          Adw.LayoutSlot {
-            id: "reset";
-          }
-        }
-
-        content: Box {
-          orientation: vertical;
-
-          Adw.Clamp {
-            maximum-size: 348;
-            margin-start: 6;
-            margin-end: 6;
-
-            child: Adw.LayoutSlot {
-              id: "diagram";
-            };
-          }
-
-          Adw.LayoutSlot {
-            id: "status";
-            margin-start: 6;
-            margin-end: 6;
-            margin-top: 6;
-            margin-bottom: 6;
-          }
-
-          Adw.LayoutSlot {
-            id: "list";
-          }
+        child: Adw.ButtonContent {
+          icon-name: "document-revert-symbolic";
+          label: _("_Reset");
+          use-underline: true;
+          can-shrink: true;
         };
-      };
-    }
+      }
 
-    [reset]
-    Button {
-      tooltip-text: _("Reset to Defaults");
-      action-name: "controls.reset";
-
-      child: Adw.ButtonContent {
-        icon-name: "document-revert-symbolic";
-        label: _("_Reset");
-        use-underline: true;
+      [diagram]
+      $HighscoreControlsDiagram diagram {
+        controller: bind template.controller;
+        height-for-width: true;
         can-shrink: true;
-      };
-    }
+        interactive: true;
+        control-clicked => $control_clicked_cb();
+      }
 
-    [diagram]
-    $HighscoreControlsDiagram diagram {
-      controller: bind template.controller;
-      height-for-width: true;
-      can-shrink: true;
-      interactive: true;
-      control-clicked => $control_clicked_cb();
-    }
+      [status]
+      Label {
+        wrap: true;
+        wrap-mode: word_char;
+        label: bind template.status-message;
+      }
 
-    [status]
-    Label {
-      wrap: true;
-      wrap-mode: word_char;
-      label: bind template.status-message;
-    }
-
-    [list]
-    Adw.PreferencesPage contents {
-      styles [
-        "controls",
-      ]
-    }
+      [list]
+      Adw.PreferencesPage contents {
+        styles [
+          "controls",
+        ]
+      }
+    };
   };
 }

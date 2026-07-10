@@ -20,82 +20,88 @@ template $HighscorePreferencesDialog: Adw.Dialog {
   child: Adw.ToastOverlay toast_overlay {
     child: Adw.NavigationSplitView split_view {
       sidebar: Adw.NavigationPage {
-        title: _("Preferences");
 
-        child: Adw.ToolbarView {
-          [top]
-          Adw.HeaderBar {}
+        child: Adw.NavigationView sidebar_nav_view {
+          Adw.NavigationPage {
+            title: _("Preferences");
 
-          content: Adw.Sidebar sidebar {
-            activated => $sidebar_activated_cb();
+            child: Adw.ToolbarView {
+              [top]
+              Adw.HeaderBar {}
 
-            Adw.SidebarSection {
-              $HighscorePreferencesSidebarItem {
-                id: "general";
-                title: _("General");
-                icon-name: "preferences-general-symbolic";
-                page-type: typeof<$HighscorePreferencesGeneralPage>;
-              }
+              content: Adw.Sidebar sidebar {
+                activated => $sidebar_activated_cb();
 
-              $HighscorePreferencesSidebarItem {
-                id: "video";
-                title: _("Video");
-                icon-name: "preferences-video-symbolic";
-                page-type: typeof<$HighscorePreferencesVideoPage>;
-              }
+                Adw.SidebarSection {
+                  $HighscorePreferencesSidebarItem {
+                    id: "general";
+                    title: _("General");
+                    icon-name: "preferences-general-symbolic";
+                    page-type: typeof<$HighscorePreferencesGeneralPage>;
+                  }
 
-              $HighscorePreferencesSidebarItem {
-                id: "controls";
-                title: _("Controls");
-                icon-name: "preferences-controls-symbolic";
-                page-type: typeof<$HighscorePreferencesControlsPage>;
-              }
+                  $HighscorePreferencesSidebarItem {
+                    id: "video";
+                    title: _("Video");
+                    icon-name: "preferences-video-symbolic";
+                    page-type: typeof<$HighscorePreferencesVideoPage>;
+                  }
 
-              $HighscorePreferencesSidebarItem {
-                id: "input";
-                title: _("Input Devices");
-                icon-name: "preferences-input-symbolic";
-                page-type: typeof<$HighscorePreferencesInputPage>;
-              }
-            }
+                  $HighscorePreferencesSidebarItem {
+                    id: "controls";
+                    title: _("Controls");
+                    icon-name: "preferences-controls-symbolic";
+                    page-type: typeof<$HighscoreControlsDialog>;
+                    subpage-type: typeof<$HighscoreControlsSidebar>;
+                  }
 
-            Adw.SidebarSection {
-              $HighscorePreferencesSidebarItem {
-                id: "cores";
-                title: _("Cores");
-                icon-name: "preferences-cores-symbolic";
-                page-type: typeof<$HighscorePreferencesCoresPage>;
-              }
+                  $HighscorePreferencesSidebarItem {
+                    id: "input";
+                    title: _("Input Devices");
+                    icon-name: "preferences-input-symbolic";
+                    page-type: typeof<$HighscorePreferencesInputPage>;
+                  }
+                }
 
-              $HighscorePreferencesSidebarItem {
-                id: "firmware";
-                title: _("Firmware");
-                icon-name: "preferences-firmware-symbolic";
-                page-type: typeof<$HighscorePreferencesFirmwarePage>;
-              }
-            }
+                Adw.SidebarSection {
+                  $HighscorePreferencesSidebarItem {
+                    id: "cores";
+                    title: _("Cores");
+                    icon-name: "preferences-cores-symbolic";
+                    page-type: typeof<$HighscorePreferencesCoresPage>;
+                  }
 
-            Adw.SidebarSection {
-              $HighscorePreferencesSidebarItem {
-                id: "performance";
-                title: _("Performance");
-                icon-name: "preferences-performance-symbolic";
-                page-type: typeof<$HighscorePreferencesPerformancePage>;
-              }
+                  $HighscorePreferencesSidebarItem {
+                    id: "firmware";
+                    title: _("Firmware");
+                    icon-name: "preferences-firmware-symbolic";
+                    page-type: typeof<$HighscorePreferencesFirmwarePage>;
+                  }
+                }
 
-              $HighscorePreferencesSidebarItem {
-                id: "backup-restore";
-                title: _("Backup & Restore");
-                icon-name: "preferences-backup-restore-symbolic";
-                page-type: typeof<$HighscorePreferencesBackupRestorePage>;
-              }
-            }
-          };
+                Adw.SidebarSection {
+                  $HighscorePreferencesSidebarItem {
+                    id: "performance";
+                    title: _("Performance");
+                    icon-name: "preferences-performance-symbolic";
+                    page-type: typeof<$HighscorePreferencesPerformancePage>;
+                  }
+
+                  $HighscorePreferencesSidebarItem {
+                    id: "backup-restore";
+                    title: _("Backup & Restore");
+                    icon-name: "preferences-backup-restore-symbolic";
+                    page-type: typeof<$HighscorePreferencesBackupRestorePage>;
+                  }
+                }
+              };
+            };
+          }
         };
       };
 
       content: Adw.NavigationPage {
-        child: Adw.NavigationView nav_view {};
+        child: Adw.NavigationView content_nav_view {};
       };
     };
   };

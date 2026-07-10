@@ -2,7 +2,12 @@
   margin: 6px;
 }
 
-.controller-icon {
+.controller-icon,
+sidebar.controls .icon {
+  -gtk-icon-size: 24px;
+}
+
+.controller-sidebar {
   -gtk-icon-size: 24px;
 }
 

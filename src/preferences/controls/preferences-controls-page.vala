@@ -47,9 +47,9 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         row.add_suffix (arrow);
 
         row.activated.connect (() => {
-            var dialog = new ControlsDialog (controller);
+//            var dialog = new ControlsDialog (controller);
 
-            dialog.present (this);
+//            dialog.present (this);
         });
 
         return row;

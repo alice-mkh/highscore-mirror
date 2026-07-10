@@ -1,0 +1,20 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreControlsSidebar: Adw.NavigationPage {
+  title: _("Controls");
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {}
+
+    content: Adw.Sidebar sidebar {
+      mode: bind template.mode;
+      activated => $activated_cb();
+
+      styles [
+        "controls",
+      ]
+    };
+  };
+}
