@@ -30,7 +30,7 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
     static construct {
         typeof (PreferencesBackupRestorePage).ensure ();
-        typeof (ControlsDialog).ensure ();
+        typeof (PreferencesControlsPage).ensure ();
         typeof (PreferencesCoresPage).ensure ();
         typeof (PreferencesFirmwarePage).ensure ();
         typeof (PreferencesGeneralPage).ensure ();

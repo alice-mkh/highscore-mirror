@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-[GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/controls-dialog.ui")]
-public class Highscore.ControlsDialog : Adw.NavigationPage {
+[GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/preferences-controls-page.ui")]
+public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     private const int N_BUILTIN_GROUPS = 1;
 
     public PlatformController controller { get; set; }
@@ -78,7 +78,7 @@ public class Highscore.ControlsDialog : Adw.NavigationPage {
 
     static construct {
         install_action ("controls.reset", null, widget => {
-            var self = widget as ControlsDialog;
+            var self = widget as PreferencesControlsPage;
 
             self.reset_bindings ();
         });

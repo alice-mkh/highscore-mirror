@@ -247,7 +247,7 @@
     <file preprocess="xml-stripblanks">preferences/backup-restore/preferences-backup-restore-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/controls/binding-row.ui</file>
-    <file preprocess="xml-stripblanks">preferences/controls/controls-dialog.ui</file>
+    <file preprocess="xml-stripblanks">preferences/controls/preferences-controls-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/cores/core-info-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/cores/core-license-dialog.ui</file>
