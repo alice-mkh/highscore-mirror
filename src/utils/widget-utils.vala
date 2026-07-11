@@ -151,4 +151,49 @@ namespace Highscore.WidgetUtils {
             }
         });
     }
+
+    // HACK: Don't try this at home. We could have this cleanly in AdwSidebar directly
+    public void set_sidebar_compact (Adw.Sidebar sidebar, bool compact) {
+        if (sidebar.mode != SIDEBAR)
+            return;
+
+        var list = sidebar.get_first_child ().get_first_child ().get_first_child ();
+
+        if (!(list is Gtk.ListBox))
+            return;
+
+        var listbox = list as Gtk.ListBox;
+
+        for (int i = 0; true; i++) {
+            var row = listbox.get_row_at_index (i);
+            if (row == null)
+                break;
+
+            var box = row.get_first_child ();
+            var image = box.get_first_child ();
+            var labels = image.get_next_sibling ();
+
+            if (compact) {
+                image.hexpand = true;
+                image.halign = CENTER;
+                labels.visible = false;
+            } else {
+                image.hexpand = false;
+                image.halign = FILL;
+                labels.visible = true;
+            }
+        }
+
+        var items = sidebar.get_items ();
+        uint n = items.get_n_items ();
+
+        for (uint i = 0; i < n; i++) {
+            var item = items.get_item (i) as Adw.SidebarItem;
+
+            if (compact)
+                item.tooltip = item.title;
+            else
+                item.tooltip = null;
+        }
+    }
 }
