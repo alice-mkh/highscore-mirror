@@ -9,16 +9,18 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
 
-    private bool _icons_only;
-    public bool icons_only {
-        get { return _icons_only; }
+    public bool content_is_wide { get; private set; }
+
+    private bool _compact_sidebar;
+    public bool compact_sidebar {
+        get { return _compact_sidebar; }
         set {
-            if (icons_only == value)
+            if (compact_sidebar == value)
                 return;
 
-            _icons_only = value;
+            _compact_sidebar = value;
 
-            update_icon_only_sidebar ();
+            update_compact_sidebar ();
         }
     }
 
@@ -26,6 +28,8 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         var item = sidebar.get_item (0) as PreferencesSidebarItem;
 
         nav_view.push (item.create_page ());
+
+        content_is_wide = item.wide;
     }
 
     static construct {
@@ -70,21 +74,21 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
         nav_view.replace ({ item.create_page () });
 
-        icons_only = item.wide;
+        content_is_wide = item.wide;
     }
 
     [GtkCallback]
-    private void sidebar_mode_changed_cb () {
-        update_icon_only_sidebar ();
+    private void update_sidebar () {
+        compact_sidebar = content_is_wide && sidebar.mode == SIDEBAR;
     }
 
-    private void update_icon_only_sidebar () {
+    private void update_compact_sidebar () {
         if (sidebar.mode != SIDEBAR)
             return;
 
-        WidgetUtils.set_sidebar_compact (sidebar, icons_only);
+        WidgetUtils.set_sidebar_compact (sidebar, compact_sidebar);
 
-        if (icons_only) {
+        if (compact_sidebar) {
             split_view.min_sidebar_width = 0;
             split_view.sidebar_width_fraction = 0;
         } else {

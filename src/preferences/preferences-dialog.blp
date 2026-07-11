@@ -7,6 +7,7 @@ template $HighscorePreferencesDialog: Adw.Dialog {
   content-height: 770;
   width-request: 360;
   height-request: 150;
+  notify::content-is-wide => $update_sidebar();
 
   Adw.Breakpoint {
     condition ("max-width: 450sp")
@@ -25,12 +26,12 @@ template $HighscorePreferencesDialog: Adw.Dialog {
         child: Adw.ToolbarView {
           [top]
           Adw.HeaderBar {
-            show-title: bind template.icons-only inverted;
+            show-title: bind template.compact-sidebar inverted;
           }
 
           content: Adw.Sidebar sidebar {
             activated => $sidebar_activated_cb();
-            notify::mode => $sidebar_mode_changed_cb();
+            notify::mode => $update_sidebar();
 
             Adw.SidebarSection {
               $HighscorePreferencesSidebarItem {
