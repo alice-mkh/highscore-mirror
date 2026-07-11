@@ -2,6 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscoreControlsDialog: Adw.Dialog {
+  controller: bind controllers_dropdown.selected-item;
   title: _("Controls");
   width-request: 360;
   height-request: 200;
@@ -31,9 +32,7 @@ template $HighscoreControlsDialog: Adw.Dialog {
         min-sidebar-width: 240;
         max-sidebar-width: 280;
 
-        content: Adw.ToolbarView {
-          extend-content-to-top-edge: true;
-
+        content: Adw.ToolbarView left_toolbar_view {
           [top]
           Adw.HeaderBar {}
 
@@ -42,8 +41,17 @@ template $HighscoreControlsDialog: Adw.Dialog {
             margin-start: 24;
             margin-end: 24;
 
-            start-widget: Adw.Bin {
-              height-request: 46; // Match header bar
+            start-widget: Adw.Clamp {
+              valign: center;
+              hexpand: true;
+              maximum-size: 400;
+              margin-start: 12;
+              margin-end: 12;
+              margin-bottom: 12;
+
+              child: Adw.LayoutSlot {
+                id: "dropdown";
+              };
             };
 
             center-widget: Adw.Clamp {
@@ -72,6 +80,7 @@ template $HighscoreControlsDialog: Adw.Dialog {
           [top]
           Adw.HeaderBar {
             show-title: false;
+            show-back-button: false;
 
             [end]
             Adw.LayoutSlot {
@@ -102,6 +111,17 @@ template $HighscoreControlsDialog: Adw.Dialog {
           orientation: vertical;
 
           Adw.Clamp {
+            maximum-size: 400;
+            margin-start: 12;
+            margin-end: 12;
+            margin-bottom: 12;
+
+            child: Adw.LayoutSlot {
+              id: "dropdown";
+            };
+          }
+
+          Adw.Clamp {
             maximum-size: 348;
             margin-start: 6;
             margin-end: 6;
@@ -123,6 +143,53 @@ template $HighscoreControlsDialog: Adw.Dialog {
             id: "list";
           }
         };
+      };
+    }
+
+    [dropdown]
+    DropDown controllers_dropdown {
+      expression: expr item as <$HighscorePlatformController>.name;
+      enable-search: true;
+      search-match-mode: substring;
+
+      styles [
+        "controllers",
+      ]
+
+      factory: BuilderListItemFactory {
+        template ListItem {
+          child: Box {
+            orientation: horizontal;
+            spacing: 6;
+            Image {
+              icon-name: bind template.item as <$HighscorePlatformController>.icon_name;
+
+              styles [
+                "controller-icon",
+              ]
+            }
+
+            Label {
+              label: bind template.item as <$HighscorePlatformController>.name;
+              xalign: 0;
+              ellipsize: end;
+            }
+          };
+        }
+      };
+
+      header-factory: BuilderListItemFactory {
+        template ListHeader {
+          child: Label {
+            label: bind $get_platform_name(template.item as <$HighscorePlatformController>.platform);
+            xalign: 0;
+            ellipsize: end;
+
+            styles [
+              "heading",
+            ]
+          };
+        }
       };
     }
 
