@@ -195,5 +195,10 @@ namespace Highscore.WidgetUtils {
             else
                 item.tooltip = null;
         }
+
+        if (compact)
+            sidebar.add_css_class ("compact");
+        else
+            sidebar.remove_css_class ("compact");
     }
 }
