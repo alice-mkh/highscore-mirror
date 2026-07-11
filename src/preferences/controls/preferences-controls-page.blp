@@ -10,6 +10,14 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
     height-request: 150;
 
     Adw.Breakpoint {
+      condition ("max-height: 330px")
+
+      setters {
+        view.layout-name: "short";
+      }
+    }
+
+    Adw.Breakpoint {
       condition ("max-width: 550px")
 
       setters {
@@ -31,7 +39,7 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
           min-sidebar-width: 240;
           max-sidebar-width: 280;
 
-          content: Adw.ToolbarView left_toolbar_view {
+          content: Adw.ToolbarView {
             [top]
             Adw.HeaderBar {}
 
@@ -72,6 +80,76 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
                 margin-bottom: 6;
                 id: "status";
               };
+            };
+          };
+
+          sidebar: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              show-title: false;
+              show-back-button: false;
+
+              [end]
+              Adw.LayoutSlot {
+                id: "reset";
+              }
+            }
+
+            content: Adw.LayoutSlot {
+              id: "list";
+            };
+          };
+        };
+      }
+
+      Adw.Layout {
+        name: "short";
+
+        content: Adw.OverlaySplitView {
+          sidebar-position: end;
+          enable-show-gesture: false;
+          enable-hide-gesture: false;
+          sidebar-width-fraction: 0.35;
+          min-sidebar-width: 240;
+          max-sidebar-width: 280;
+
+          content: Adw.ToolbarView {
+            [top]
+            Adw.HeaderBar {
+              title-widget: Adw.Clamp {
+                valign: center;
+                hexpand: true;
+                maximum-size: 400;
+
+                child: Adw.LayoutSlot {
+                  id: "dropdown";
+
+                  styles [
+                    "compact",
+                  ]
+                };
+              };
+            }
+
+            content: Box {
+              orientation: vertical;
+              margin-start: 24;
+              margin-end: 24;
+
+              Adw.Clamp {
+                maximum-size: 432;
+                vexpand: true;
+
+                child: Adw.LayoutSlot {
+                  id: "diagram";
+                };
+              }
+
+              Adw.LayoutSlot {
+                margin-top: 6;
+                margin-bottom: 6;
+                id: "status";
+              }
             };
           };
 

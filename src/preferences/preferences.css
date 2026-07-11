@@ -11,6 +11,19 @@ dropdown.controllers button {
   padding-bottom: 9px;
 }
 
+.compact dropdown.controllers button {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.compact dropdown.controllers button:dir(ltr) {
+  padding-left: 7px;
+}
+
+.compact dropdown.controllers button:dir(rtl) {
+  padding-right: 7px;
+}
+
 dropdown.controllers row > box {
   border-spacing: 3px;
 }
