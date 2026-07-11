@@ -10,7 +10,7 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
     height-request: 150;
 
     Adw.Breakpoint {
-      condition ("max-height: 330px")
+      condition ("max-height: 350px")
 
       setters {
         view.layout-name: "short";
@@ -24,6 +24,14 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
         view.layout-name: "narrow";
         diagram.height-for-width: false;
         diagram.height-request: 150;
+      }
+    }
+
+    Adw.Breakpoint {
+      condition ("max-height: 350px and max-width: 550px")
+
+      setters {
+        view.layout-name: "tiny";
       }
     }
 
@@ -185,24 +193,27 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
             }
           }
 
+          [top]
+          Adw.Clamp {
+            maximum-size: 400;
+
+            styles [
+              "toolbar",
+            ]
+
+            child: Adw.LayoutSlot {
+              id: "dropdown";
+            };
+          }
+
           content: Box {
             orientation: vertical;
-
-            Adw.Clamp {
-              maximum-size: 400;
-              margin-start: 12;
-              margin-end: 12;
-              margin-bottom: 12;
-
-              child: Adw.LayoutSlot {
-                id: "dropdown";
-              };
-            }
 
             Adw.Clamp {
               maximum-size: 348;
               margin-start: 6;
               margin-end: 6;
+              margin-top: 6;
 
               child: Adw.LayoutSlot {
                 id: "diagram";
@@ -220,6 +231,38 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
             Adw.LayoutSlot {
               id: "list";
             }
+          };
+        };
+      }
+
+      Adw.Layout {
+        name: "tiny";
+
+        content: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            [end]
+            Adw.LayoutSlot {
+              id: "reset";
+            }
+          }
+
+          [top]
+          Adw.Clamp {
+            maximum-size: 400;
+
+            styles [
+              "toolbar",
+              "compact",
+            ]
+
+            child: Adw.LayoutSlot {
+              id: "dropdown";
+            };
+          }
+
+          content: Adw.LayoutSlot {
+            id: "list";
           };
         };
       }
