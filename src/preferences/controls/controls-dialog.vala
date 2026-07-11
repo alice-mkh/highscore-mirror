@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/controls-dialog.ui")]
-public class Highscore.ControlsDialog : Adw.Dialog {
+public class Highscore.ControlsDialog : Adw.NavigationPage {
     private const int N_BUILTIN_GROUPS = 1;
 
     public PlatformController controller { get; set; }
@@ -24,10 +24,6 @@ public class Highscore.ControlsDialog : Adw.Dialog {
     private BindingRow? current_row;
     private Settings settings;
     private string? error_message;
-
-    public ControlsDialog (PlatformController controller) {
-        Object (controller: controller);
-    }
 
     construct {
         settings = new Settings ("app.drey.Highscore");

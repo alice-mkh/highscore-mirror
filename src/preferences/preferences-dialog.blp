@@ -51,7 +51,8 @@ template $HighscorePreferencesDialog: Adw.Dialog {
                 id: "controls";
                 title: _("Controls");
                 icon-name: "preferences-controls-symbolic";
-                page-type: typeof<$HighscorePreferencesControlsPage>;
+                page-type: typeof<$HighscoreControlsDialog>;
+                wide: true;
               }
 
               $HighscorePreferencesSidebarItem {
