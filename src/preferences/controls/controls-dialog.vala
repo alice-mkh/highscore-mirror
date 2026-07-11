@@ -4,7 +4,7 @@
 public class Highscore.ControlsDialog : Adw.Dialog {
     private const int N_BUILTIN_GROUPS = 1;
 
-    public PlatformController controller { get; construct; }
+    public PlatformController controller { get; set; }
 
     public KeyboardBindings? keyboard_bindings { get; private set; }
 
@@ -30,15 +30,12 @@ public class Highscore.ControlsDialog : Adw.Dialog {
     construct {
         settings = new Settings ("app.drey.Highscore");
 
-        title = controller.name;
-
         groups = new HashTable<string, Adw.PreferencesGroup> (str_hash, str_equal);
         rows = {};
 
-        config = new ControlsConfig (controller.id, controller.game);
+        update_controller ();
 
-        setup_device ();
-        populate ();
+        notify["controller"].connect (update_controller);
 
         var child = contents.get_first_child ().get_first_child ();
 
@@ -54,6 +51,27 @@ public class Highscore.ControlsDialog : Adw.Dialog {
 
             self.reset_bindings ();
         });
+    }
+
+    private void update_controller () {
+        Adw.PreferencesGroup? group;
+        while ((group = contents.get_group (0)) != null)
+            contents.remove (group);
+
+        groups.remove_all ();
+        rows = {};
+
+        if (controller == null) {
+            config = null;
+            return;
+        }
+
+        title = controller.name;
+
+        config = new ControlsConfig (controller.id, controller.game);
+
+        setup_device ();
+        populate ();
     }
 
     private void setup_device () {
