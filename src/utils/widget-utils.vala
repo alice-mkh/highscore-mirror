@@ -191,7 +191,7 @@ namespace Highscore.WidgetUtils {
             var item = items.get_item (i) as Adw.SidebarItem;
 
             if (compact)
-                item.tooltip = item.title;
+                item.tooltip = Markup.escape_text (item.title);
             else
                 item.tooltip = null;
         }
