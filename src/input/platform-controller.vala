@@ -7,7 +7,7 @@ public class Highscore.PlatformController : Object {
     public Game? game { get; construct; }
     public string id { get; construct; }
     public string name { get; construct; }
-    public string? icon_name { get; construct; }
+    public string icon_name { get; construct; }
     public string? touch_overlay_name { get; set; }
     public string? diagram_name { get; set; }
 
@@ -19,7 +19,16 @@ public class Highscore.PlatformController : Object {
     private ControlsConfig config;
 
     public PlatformController (Hs.Platform platform, Game? game, string id, string name, string? icon_name = null) {
-        Object (platform: platform, game: game, id: id, name: name, icon_name: icon_name);
+        string real_icon_name;
+
+        if (icon_name != null) {
+            real_icon_name = icon_name;
+        } else {
+            var register = PlatformRegister.get_instance ();
+            real_icon_name = register.get_platform (platform).icon_name;
+        }
+
+        Object (platform: platform, game: game, id: id, name: name, icon_name: real_icon_name);
 
         sections = {};
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);

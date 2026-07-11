@@ -4,7 +4,6 @@
 public class Highscore.ControlsDialog : Adw.Dialog {
     private const int N_BUILTIN_GROUPS = 1;
 
-    public Platform platform { get; construct; }
     public PlatformController controller { get; construct; }
 
     public KeyboardBindings? keyboard_bindings { get; private set; }
@@ -24,8 +23,8 @@ public class Highscore.ControlsDialog : Adw.Dialog {
     private Settings settings;
     private string? error_message;
 
-    public ControlsDialog (Platform platform, PlatformController controller) {
-        Object (platform: platform, controller: controller);
+    public ControlsDialog (PlatformController controller) {
+        Object (controller: controller);
     }
 
     construct {

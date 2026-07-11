@@ -1138,21 +1138,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var base_platform = runner.platform.platform;
-        while (true) {
-            var p = base_platform.get_base_platform ();
-            if (p == base_platform)
-                break;
-
-            base_platform = p;
-        }
-
-        var platform = PlatformRegister.get_instance ().get_platform (base_platform);
-
-        var title = _("%s").printf (controller.name);
         var popup = new NotificationPopup (
-            controller.icon_name ?? platform.icon_name,
-            title,
+            controller.icon_name,
+            controller.name,
             _("Click to view controls")
         );
         popup.clicked.connect (() => {

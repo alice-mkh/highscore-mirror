@@ -21,7 +21,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             };
 
             foreach (var controller in controllers) {
-                var row = create_controller_row (platform, controller);
+                var row = create_controller_row (controller);
 
                 group.add (row);
             }
@@ -30,15 +30,13 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         }
     }
 
-    private Gtk.Widget create_controller_row (Platform platform, PlatformController controller) {
+    private Gtk.Widget create_controller_row (PlatformController controller) {
         var row = new Adw.ActionRow () {
             title = controller.name,
             activatable = true,
         };
 
-        var icon_name = controller.icon_name ?? platform.icon_name;
-
-        var icon = new Gtk.Image.from_icon_name (icon_name) {
+        var icon = new Gtk.Image.from_icon_name (controller.icon_name) {
             valign = CENTER
         };
         icon.add_css_class ("controller-icon");
@@ -49,7 +47,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         row.add_suffix (arrow);
 
         row.activated.connect (() => {
-            var dialog = new ControlsDialog (platform, controller);
+            var dialog = new ControlsDialog (controller);
 
             dialog.present (this);
         });
