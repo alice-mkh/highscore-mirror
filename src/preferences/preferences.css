@@ -81,7 +81,12 @@ row.control > icon-label {
 }
 
 preferencespage.controls > scrolledwindow > viewport > clamp > box {
-  margin-top: 0;
+  margin-top: 6px;
   margin-bottom: 12px;
-  border-spacing: 12px;
+  border-spacing: 18px;
+}
+
+preferencespage.controls box.single-line {
+  min-height: 0;
+  margin-bottom: 6px;
 }
