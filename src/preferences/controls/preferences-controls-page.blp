@@ -35,9 +35,9 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
           sidebar-position: end;
           enable-show-gesture: false;
           enable-hide-gesture: false;
-          sidebar-width-fraction: 0.35;
+          sidebar-width-fraction: 0.45;
           min-sidebar-width: 240;
-          max-sidebar-width: 280;
+          max-sidebar-width: 300;
 
           content: Adw.ToolbarView {
             [top]
@@ -109,9 +109,9 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
           sidebar-position: end;
           enable-show-gesture: false;
           enable-hide-gesture: false;
-          sidebar-width-fraction: 0.35;
+          sidebar-width-fraction: 0.45;
           min-sidebar-width: 240;
-          max-sidebar-width: 280;
+          max-sidebar-width: 300;
 
           content: Adw.ToolbarView {
             [top]
@@ -120,6 +120,7 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
                 valign: center;
                 hexpand: true;
                 maximum-size: 400;
+                margin-bottom: 6;
 
                 child: Adw.LayoutSlot {
                   id: "dropdown";
