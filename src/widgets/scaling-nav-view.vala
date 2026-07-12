@@ -243,24 +243,22 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         snapshot_child (subpage, snapshot);
         snapshot.restore ();
 
-        if (transition.value < 0.5) {
-            Gsk.RoundedRect thumbnail_clip = {};
-            thumbnail_clip.init_from_rect (thumbnail_bounds, THUMBNAIL_RADIUS);
-            snapshot.push_rounded_clip (thumbnail_clip);
-            snapshot.push_opacity (1.0 - 2.0 * transition.value);
+        Gsk.RoundedRect thumbnail_clip = {};
+        thumbnail_clip.init_from_rect (thumbnail_bounds, THUMBNAIL_RADIUS);
+        snapshot.push_rounded_clip (thumbnail_clip);
+        snapshot.push_opacity (1.0 - transition.value);
 
-            snapshot.save ();
-            snapshot.translate (thumbnail_bounds.origin);
-            snapshot.scale (
-                thumbnail_bounds.size.width / source.size.width,
-                thumbnail_bounds.size.height / source.size.height
-            );
-            thumbnail.snapshot (snapshot);
-            snapshot.restore ();
+        snapshot.save ();
+        snapshot.translate (thumbnail_bounds.origin);
+        snapshot.scale (
+            thumbnail_bounds.size.width / source.size.width,
+            thumbnail_bounds.size.height / source.size.height
+        );
+        thumbnail.snapshot (snapshot);
+        snapshot.restore ();
 
-            snapshot.pop ();
-            snapshot.pop ();
-        }
+        snapshot.pop ();
+        snapshot.pop ();
 
         snapshot.pop ();
     }
