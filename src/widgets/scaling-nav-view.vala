@@ -146,41 +146,6 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         }
     }
 
-    private bool should_round_corners () {
-        var root = get_root ();
-
-        if (root == null || !(root is Gtk.Window) || !root.get_realized ())
-            return false;
-
-        var surface = root.get_surface () as Gdk.Toplevel;
-        var state = surface.get_state ();
-
-        if (FULLSCREEN in state || MAXIMIZED    in state || TILED in state ||
-            TOP_TILED  in state || BOTTOM_TILED in state ||
-            LEFT_TILED in state || RIGHT_TILED  in state) {
-            return false;
-        }
-
-        if (!root.has_css_class ("csd") || root.has_css_class ("solid-csd"))
-            return false;
-
-        if (root is Adw.Window) {
-            var window = root as Adw.Window;
-
-            if (window.adaptive_preview)
-                return false;
-        }
-
-        if (root is Adw.ApplicationWindow) {
-            var window = root as Adw.ApplicationWindow;
-
-            if (window.adaptive_preview)
-                return false;
-        }
-
-        return true;
-    }
-
     protected override void snapshot (Gtk.Snapshot snapshot) {
         if (transition.state != PLAYING) {
             base.snapshot (snapshot);
@@ -263,7 +228,10 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         var subpage_bounds = inset_source.interpolate (target, transition.value);
         var thumbnail_bounds = source.interpolate (thumbnail_target, transition.value);
 
-        float window_radius = should_round_corners () ? WINDOW_RADIUS : 0.0f;
+        var root = get_root ();
+        bool is_round = root != null && WidgetUtils.is_window_round (root);
+
+        float window_radius = is_round ? WINDOW_RADIUS : 0.0f;
         float radius = (float) Adw.lerp (THUMBNAIL_RADIUS, window_radius, transition.value);
 
         var manager = Adw.StyleManager.get_default ();

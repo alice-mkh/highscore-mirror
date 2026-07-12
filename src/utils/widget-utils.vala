@@ -201,4 +201,37 @@ namespace Highscore.WidgetUtils {
         else
             sidebar.remove_css_class ("compact");
     }
+
+    public bool is_window_round (Gtk.Root root) {
+        if (!(root is Gtk.Window) || !root.get_realized ())
+            return false;
+
+        var surface = root.get_surface () as Gdk.Toplevel;
+        var state = surface.get_state ();
+
+        if (FULLSCREEN in state || MAXIMIZED    in state || TILED in state ||
+            TOP_TILED  in state || BOTTOM_TILED in state ||
+            LEFT_TILED in state || RIGHT_TILED  in state) {
+            return false;
+        }
+
+        if (!root.has_css_class ("csd") || root.has_css_class ("solid-csd"))
+            return false;
+
+        if (root is Adw.Window) {
+            var window = root as Adw.Window;
+
+            if (window.adaptive_preview)
+                return false;
+        }
+
+        if (root is Adw.ApplicationWindow) {
+            var window = root as Adw.ApplicationWindow;
+
+            if (window.adaptive_preview)
+                return false;
+        }
+
+        return true;
+    }
 }
