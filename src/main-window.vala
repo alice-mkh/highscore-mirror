@@ -81,6 +81,8 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
+        yield display_page.prepare_game ();
+
         nav_view.push (display_page);
 
         toast_overlay.dismiss_all ();

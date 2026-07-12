@@ -73,6 +73,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private Firmware[]? missing_firmware;
     private bool was_restarting;
 
+    private Hs.CoreDescriptor? startup_core;
+    private Platform? startup_platform;
+    private Snapshot? startup_snapshot;
+    private bool startup_load_state;
+
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
     }
@@ -500,7 +505,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             var self = widget as DisplayPage;
 
             self.set_page ("game");
-            self.start_game.begin ();
+            self.prepare_and_start.begin ();
         });
 
         install_action ("game.install-extension", "s", (widget, action_name, param) => {
@@ -618,14 +623,24 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         update_secondary_window ();
     }
 
-    public async void start_game () {
+    private async void prepare_and_start () {
+        yield prepare_game ();
+        yield start_game ();
+    }
+
+    private async void prepare_full_and_start (bool load_game) {
+        yield prepare_game_full (load_game);
+        yield start_game ();
+    }
+
+    public async void prepare_game () {
         var game_settings = new GameSettings (game);
         bool load_state = game_settings.load_state_on_startup;
 
-        yield start_game_full (load_state);
+        yield prepare_game_full (load_state);
     }
 
-    public async void start_game_full (bool load_state) {
+    public async void prepare_game_full (bool load_state) {
         try {
             Library.get_instance ().update_last_played (game);
         } catch (Error e) {
@@ -659,7 +674,21 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (load_state)
             view.show_snapshot (snapshot);
 
-        yield start_runner (core, platform, snapshot, load_state, true);
+        startup_core = core;
+        startup_platform = platform;
+        startup_snapshot = snapshot;
+        startup_load_state = load_state;
+    }
+
+    public async void start_game () {
+        yield start_runner (
+            startup_core, startup_platform, startup_snapshot, startup_load_state, true
+        );
+
+        startup_core = null;
+        startup_platform = null;
+        startup_snapshot = null;
+        startup_load_state = false;
 
         try {
             yield snapshot_manager.trim (BOOT_ONLY);
@@ -1239,9 +1268,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             set_page ("game");
 
             if (was_restarting)
-                start_game_full.begin (true);
+                prepare_full_and_start.begin (true);
             else
-                start_game.begin ();
+                prepare_and_start.begin ();
 
             was_restarting = false;
             missing_firmware = null;

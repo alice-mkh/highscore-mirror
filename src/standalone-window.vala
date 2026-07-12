@@ -111,6 +111,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
             loading_revealer.reveal_child = false;
         });
 
+        yield display_page.prepare_game ();
         display_page.start_game.begin ();
 
         loading_stack.add_child (display_page);
