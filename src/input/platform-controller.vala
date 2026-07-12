@@ -163,6 +163,17 @@ public class Highscore.PlatformController : Object {
         config.load_all ();
     }
 
+    public static uint hash (PlatformController controller) {
+        return str_hash (controller.id);
+    }
+
+    public static bool equal (PlatformController a, PlatformController b) {
+        if (a == b)
+            return true;
+
+        return str_equal (a.id, b.id);
+    }
+
     public static int compare (PlatformController a, PlatformController b) {
         return a.name.collate (b.name);
     }

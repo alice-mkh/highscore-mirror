@@ -29,7 +29,13 @@ public class Highscore.ControllerSelector : Adw.Bin {
     [GtkChild]
     private unowned Gtk.DropDown dropdown;
 
+    private HashTable<PlatformController, Gtk.Widget> checkmarks;
+
     construct {
+        checkmarks = new HashTable<PlatformController, Gtk.Widget> (
+            PlatformController.hash, PlatformController.equal
+        );
+
         dropdown.model = create_model ();
     }
 
@@ -59,6 +65,14 @@ public class Highscore.ControllerSelector : Adw.Bin {
 
     [GtkCallback]
     private void notify_selected_cb () {
+        var selected = dropdown.selected_item as PlatformController;
+
+        foreach (var controller in checkmarks.get_keys ()) {
+            var checkmark = checkmarks[controller];
+
+            checkmark.opacity = (selected.id == controller.id) ? 1 : 0;
+        }
+
         notify_property ("controller");
     }
 
@@ -67,5 +81,69 @@ public class Highscore.ControllerSelector : Adw.Bin {
         var register = PlatformRegister.get_instance ();
 
         return register.get_platform (platform).name;
+    }
+
+    [GtkCallback]
+    private void setup_item_cb (Object object) {
+        var item = object as Gtk.ListItem;
+        var box = new Gtk.Box (HORIZONTAL, 6);
+
+        var icon = new Gtk.Image ();
+        icon.add_css_class ("controller-icon");
+        box.append (icon);
+
+        var label = new Gtk.Label (null) {
+            xalign = 0,
+            ellipsize = END,
+        };
+        box.append (label);
+
+        var checkmark = new Gtk.Image.from_icon_name ("object-select-symbolic") {
+            accessible_role = PRESENTATION,
+        };
+        box.append (checkmark);
+
+        item.set_data<Gtk.Image> ("icon", icon);
+        item.set_data<Gtk.Label> ("label", label);
+        item.set_data<Gtk.Image> ("checkmark", checkmark);
+
+        item.child = box;
+    }
+
+    [GtkCallback]
+    private void bind_item_cb (Object object) {
+        var item = object as Gtk.ListItem;
+        var controller = item.item as PlatformController;
+
+        var icon = item.get_data<Gtk.Image> ("icon");
+        var label = item.get_data<Gtk.Label> ("label");
+        var checkmark = item.get_data<Gtk.Image> ("checkmark");
+
+        icon.icon_name = controller.icon_name;
+        label.label = controller.name;
+
+        var popup = item.child.get_ancestor (typeof (Gtk.Popover));
+
+        if (popup != null && popup.is_ancestor (dropdown)) {
+            var selected = dropdown.selected_item as PlatformController;
+
+            checkmark.visible = true;
+            checkmark.opacity = (selected.id == controller.id) ? 1 : 0;
+
+            checkmarks[controller] = checkmark;
+        } else {
+            checkmark.visible = false;
+        }
+    }
+
+    [GtkCallback]
+    private void unbind_item_cb (Object object) {
+        var item = object as Gtk.ListItem;
+        var controller = item.item as PlatformController;
+
+        var popup = item.child.get_ancestor (typeof (Gtk.Popover));
+
+        if (popup != null && popup.is_ancestor (dropdown))
+            checkmarks.remove (controller);
     }
 }

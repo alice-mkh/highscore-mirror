@@ -1,5 +1,6 @@
 using Gtk 4.0;
 using Adw 1;
+using Lfb 0.0;
 
 template $HighscoreControllerSelector: Adw.Bin {
   child: DropDown dropdown {
@@ -12,26 +13,10 @@ template $HighscoreControllerSelector: Adw.Bin {
       "controllers",
     ]
 
-    factory: BuilderListItemFactory {
-      template ListItem {
-        child: Box {
-          orientation: horizontal;
-          spacing: 6;
-          Image {
-            icon-name: bind template.item as <$HighscorePlatformController>.icon_name;
-
-            styles [
-              "controller-icon",
-            ]
-          }
-
-          Label {
-            label: bind template.item as <$HighscorePlatformController>.name;
-            xalign: 0;
-            ellipsize: end;
-          }
-        };
-      }
+    factory: SignalListItemFactory {
+      setup => $setup_item_cb();
+      bind => $bind_item_cb();
+      unbind => $unbind_item_cb();
     };
 
     header-factory: BuilderListItemFactory {
