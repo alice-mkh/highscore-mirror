@@ -1704,19 +1704,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Graphene.Rect? get_display_bounds () {
-        int scale = (int) Math.ceil (get_native ().get_surface ().scale);
-        int widget_width = get_width () * scale;
-        int widget_height = get_height () * scale;
+        int widget_width = get_width ();
+        int widget_height = get_height ();
 
         var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
             overscan, next_texture.width, next_texture.height
         );
 
-        float top = top_inset * scale;
-        float bottom = bottom_inset * scale;
-        float left = left_inset * scale;
-        float right = right_inset * scale;
+        float top = top_inset;
+        float bottom = bottom_inset;
+        float left = left_inset;
+        float right = right_inset;
 
         var layout_result = ScreenLayout.interpolate (
             prev_screen_layout,
@@ -1785,6 +1784,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var snapshot = new Gtk.Snapshot ();
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
+
+        bounds.origin.x *= scale;
+        bounds.origin.y *= scale;
+        bounds.size.width *= scale;
+        bounds.size.height *= scale;
 
         bounds = bounds.round_extents ();
         snapshot.push_clip (bounds);
