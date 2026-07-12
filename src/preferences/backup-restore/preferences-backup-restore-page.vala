@@ -97,6 +97,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
             WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Backup failed: %s"), e.message
             ));
+            critical ("Backup failed: %s", e.message);
         }
     }
 
@@ -233,6 +234,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
             WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Restore failed: %s"), e.message
             ));
+            critical ("Restore failed: %s", e.message);
         } finally {
             if (progress_dialog != null)
                 progress_dialog.finish ();
@@ -321,6 +323,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
             WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Backup failed: %s"), e.message
             ));
+            critical ("Backup failed: %s", e.message);
         }
     }
 
@@ -384,6 +387,7 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
             WidgetUtils.show_toast (this, new Adw.Toast.format (
                 _("Restore failed: %s"), e.message
             ));
+            critical ("Restore failed: %s", e.message);
         }
     }
 }
