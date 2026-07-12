@@ -158,27 +158,17 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         if (subpage == null)
             return;
 
-        Graphene.Rect source = {};
-        assert (thumbnail.compute_bounds (this, out source));
-
         if (WidgetUtils.get_reduce_motion (this) || thumbnail == null) {
-            Gsk.RoundedRect thumbnail_clip = {};
-            thumbnail_clip.init_from_rect (source, THUMBNAIL_RADIUS);
-            snapshot.push_rounded_clip (thumbnail_clip);
-
-            snapshot.save ();
-            snapshot.translate (source.origin);
-            thumbnail.snapshot (snapshot);
-            snapshot.restore ();
-
-            snapshot.pop ();
-
             snapshot.push_opacity (transition.value);
             snapshot_child (subpage, snapshot);
             snapshot.pop ();
 
             return;
         }
+
+        Graphene.Rect source = {};
+        if (!thumbnail.compute_bounds (this, out source))
+            return;
 
         var insets = get_subpage_insets ();
 
