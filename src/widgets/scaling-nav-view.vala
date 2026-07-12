@@ -179,16 +179,16 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         if (subpage == null)
             return;
 
-        Graphene.Rect source_bounds = {};
-        assert (thumbnail.compute_bounds (this, out source_bounds));
+        Graphene.Rect source = {};
+        assert (thumbnail.compute_bounds (this, out source));
 
         if (WidgetUtils.get_reduce_motion (this) || thumbnail == null) {
             Gsk.RoundedRect thumbnail_clip = {};
-            thumbnail_clip.init_from_rect (source_bounds, THUMBNAIL_RADIUS);
+            thumbnail_clip.init_from_rect (source, THUMBNAIL_RADIUS);
             snapshot.push_rounded_clip (thumbnail_clip);
 
             snapshot.save ();
-            snapshot.translate (source_bounds.origin);
+            snapshot.translate (source.origin);
             thumbnail.snapshot (snapshot);
             snapshot.restore ();
 
@@ -201,54 +201,53 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             return;
         }
 
-        float w = get_width ();
-        float h = get_height ();
-
         var insets = get_subpage_insets ();
 
-        Graphene.Rect target_bounds = {{ 0, 0 }, { w, h }};
-
-        Graphene.Rect game_target_bounds = {
+        Graphene.Rect target = {{ 0, 0 }, { get_width (), get_height () }};
+        Graphene.Rect inset_target = {
             { insets.left, insets.top },
-            { w - insets.left - insets.right, h - insets.top - insets.bottom }
+            {
+                get_width () - insets.left - insets.right,
+                get_height () - insets.top - insets.bottom
+            }
         };
 
-        Graphene.Rect game_source_bounds = {
-            source_bounds.origin, game_target_bounds.size
+        Graphene.Rect inset_source = {
+            source.origin, inset_target.size
         };
 
-        float game_scale = source_bounds.size.height / game_source_bounds.size.height;
+        float game_scale = source.size.height / inset_source.size.height;
 
-        game_source_bounds.size.width *= game_scale;
-        game_source_bounds.size.height *= game_scale;
-        game_source_bounds.origin.x -= (game_source_bounds.size.width - source_bounds.size.width) / 2.0f;
-        game_source_bounds.origin.y -= (game_source_bounds.size.height - source_bounds.size.height) / 2.0f;
+        inset_source.size.width *= game_scale;
+        inset_source.size.height *= game_scale;
+        inset_source.origin.x -= (inset_source.size.width - source.size.width) / 2.0f;
+        inset_source.origin.y -= (inset_source.size.height - source.size.height) / 2.0f;
 
-        game_source_bounds.origin.x -= insets.left * game_scale;
-        game_source_bounds.origin.y -= insets.top * game_scale;
+        inset_source.origin.x -= insets.left * game_scale;
+        inset_source.origin.y -= insets.top * game_scale;
 
-        game_source_bounds.size.width += (insets.left + insets.right) * game_scale;
-        game_source_bounds.size.height += (insets.top + insets.bottom) * game_scale;
+        inset_source.size.width += (insets.left + insets.right) * game_scale;
+        inset_source.size.height += (insets.top + insets.bottom) * game_scale;
 
-        Graphene.Rect thumbnail_target_bounds = {};
+        Graphene.Rect thumbnail_target = {};
 
-        if (game_target_bounds.size.width > game_target_bounds.size.height) {
-            thumbnail_target_bounds.origin.x = game_target_bounds.origin.x +
-                (game_target_bounds.size.width - game_target_bounds.size.height) / 2.0f;
-            thumbnail_target_bounds.origin.y = game_target_bounds.origin.y;
-            thumbnail_target_bounds.size.width = game_target_bounds.size.height;
-            thumbnail_target_bounds.size.height = game_target_bounds.size.height;
+        if (inset_target.size.width > inset_target.size.height) {
+            thumbnail_target.origin.x = inset_target.origin.x +
+                (inset_target.size.width - inset_target.size.height) / 2.0f;
+            thumbnail_target.origin.y = inset_target.origin.y;
+            thumbnail_target.size.width = inset_target.size.height;
+            thumbnail_target.size.height = inset_target.size.height;
         } else {
-            thumbnail_target_bounds.origin.x = game_target_bounds.origin.x;
-            thumbnail_target_bounds.origin.y = game_target_bounds.origin.y +
-                (game_target_bounds.size.height - game_target_bounds.size.width) / 2.0f;
-            thumbnail_target_bounds.size.width = game_target_bounds.size.width;
-            thumbnail_target_bounds.size.height = game_target_bounds.size.width;
+            thumbnail_target.origin.x = inset_target.origin.x;
+            thumbnail_target.origin.y = inset_target.origin.y +
+                (inset_target.size.height - inset_target.size.width) / 2.0f;
+            thumbnail_target.size.width = inset_target.size.width;
+            thumbnail_target.size.height = inset_target.size.width;
         }
 
-        var clip_rect = source_bounds.interpolate (target_bounds, transition.value);
-        var game_rect = game_source_bounds.interpolate (target_bounds, transition.value);
-        var thumbnail_rect = source_bounds.interpolate (thumbnail_target_bounds, transition.value);
+        var clip_bounds = source.interpolate (target, transition.value);
+        var subpage_bounds = inset_source.interpolate (target, transition.value);
+        var thumbnail_bounds = source.interpolate (thumbnail_target, transition.value);
 
         float window_radius = should_round_corners () ? WINDOW_RADIUS : 0.0f;
         float radius = (float) Adw.lerp (THUMBNAIL_RADIUS, window_radius, transition.value);
@@ -256,24 +255,24 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         var manager = Adw.StyleManager.get_default ();
         float dim_opacity = manager.dark ? 0.25f : 0.07f;
         Gdk.RGBA rgba = { 0, 0, 0, (float) (dim_opacity * transition.value) };
-        snapshot.append_color (rgba, target_bounds);
+        snapshot.append_color (rgba, target);
 
         Gsk.RoundedRect clip = {};
-        clip.init_from_rect (clip_rect, radius);
+        clip.init_from_rect (clip_bounds, radius);
         snapshot.push_rounded_clip (clip);
 
-        snapshot.append_color ({ 0, 0, 0, 1 }, clip_rect);
+        snapshot.append_color ({ 0, 0, 0, 1 }, clip_bounds);
 
         if (transition.value < 0.5) {
             Gsk.RoundedRect thumbnail_clip = {};
-            thumbnail_clip.init_from_rect (thumbnail_rect, THUMBNAIL_RADIUS);
+            thumbnail_clip.init_from_rect (thumbnail_bounds, THUMBNAIL_RADIUS);
             snapshot.push_rounded_clip (thumbnail_clip);
 
             snapshot.save ();
-            snapshot.translate (thumbnail_rect.origin);
+            snapshot.translate (thumbnail_bounds.origin);
             snapshot.scale (
-                thumbnail_rect.size.width / source_bounds.size.width,
-                thumbnail_rect.size.height / source_bounds.size.height
+                thumbnail_bounds.size.width / source.size.width,
+                thumbnail_bounds.size.height / source.size.height
             );
             thumbnail.snapshot (snapshot);
             snapshot.restore ();
@@ -282,12 +281,12 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         }
 
         float scale = float.max (
-            game_rect.size.width / target_bounds.size.width,
-            game_rect.size.height / target_bounds.size.height
+            subpage_bounds.size.width / target.size.width,
+            subpage_bounds.size.height / target.size.height
         );
 
         snapshot.push_opacity ((transition.value * 2.0).clamp (0.0, 1.0));
-        snapshot.translate (game_rect.origin);
+        snapshot.translate (subpage_bounds.origin);
         snapshot.scale (scale, scale);
         snapshot_child (subpage, snapshot);
         snapshot.pop ();
