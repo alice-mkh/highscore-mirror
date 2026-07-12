@@ -108,10 +108,10 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     public override async void before_load () throws Error {
         var proxy = runner.get_platform_proxy (NINTENDO_64) as Proxy;
 
-        if (Vulkan.get_lle_available ())
-            yield proxy.set_emulation_mode (emulation_mode);
-        else
-            yield proxy.set_emulation_mode (HLE);
+        if (!Vulkan.get_lle_available ())
+            emulation_mode = HLE;
+
+        yield proxy.set_emulation_mode (emulation_mode);
     }
 
     public override async void after_load () throws Error {
