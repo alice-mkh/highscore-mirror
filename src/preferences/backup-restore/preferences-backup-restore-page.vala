@@ -351,13 +351,16 @@ public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
             yield extractor.extract ();
 
             var enumerator = yield restore_dir.enumerate_children_async (
-                FileAttribute.STANDARD_NAME, 0
+                FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE, 0
             );
 
             FileInfo file_info;
             while ((file_info = enumerator.next_file ()) != null) {
                 if (cancellable.is_cancelled ())
                     break;
+
+                if (file_info.get_file_type () == DIRECTORY)
+                    continue;
 
                 var child = restore_dir.get_child (file_info.get_name ());
 
