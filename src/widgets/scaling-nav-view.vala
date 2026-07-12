@@ -180,9 +180,9 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         float game_scale;
 
         if (inset_source.size.width > inset_source.size.height)
-            game_scale = source.size.height / inset_source.size.height;
-        else
             game_scale = source.size.width / inset_source.size.width;
+        else
+            game_scale = source.size.height / inset_source.size.height;
 
         inset_source.size.width *= game_scale;
         inset_source.size.height *= game_scale;
