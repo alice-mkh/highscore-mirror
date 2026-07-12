@@ -164,6 +164,20 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         if (!root.has_css_class ("csd") || root.has_css_class ("solid-csd"))
             return false;
 
+        if (root is Adw.Window) {
+            var window = root as Adw.Window;
+
+            if (window.adaptive_preview)
+                return false;
+        }
+
+        if (root is Adw.ApplicationWindow) {
+            var window = root as Adw.ApplicationWindow;
+
+            if (window.adaptive_preview)
+                return false;
+        }
+
         return true;
     }
 
