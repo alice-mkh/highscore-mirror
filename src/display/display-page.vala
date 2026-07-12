@@ -1277,7 +1277,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         });
     }
 
-    public Gtk.Border get_display_insets () {
-        return view.get_insets ();
+    public Graphene.Rect? get_display_bounds () {
+        return view.get_display_bounds ();
     }
 }

@@ -1703,17 +1703,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return snapshot.free_to_node ();
     }
 
-    private Gsk.RenderNode? take_filtered_screenshot () {
-        if (current_frame == null)
-            return null;
-
+    public Graphene.Rect? get_display_bounds () {
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
         var overscan = get_effective_overscan ();
         var normalized_overscan = NormalizedOverscan (
-            overscan, current_frame.texture.width, current_frame.texture.height
+            overscan, next_texture.width, next_texture.height
         );
 
         float top = top_inset * scale;
@@ -1740,8 +1737,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         );
 
         Graphene.Rect? bounds = null;
-
-        var snapshot = new Gtk.Snapshot ();
 
         for (int i = 0; i < screens.length; i++) {
             var result = layout_result[i];
@@ -1776,6 +1771,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         if (bounds == null)
             return null;
+
+        return bounds;
+    }
+
+    private Gsk.RenderNode? take_filtered_screenshot () {
+        if (current_frame == null)
+            return null;
+
+        var bounds = get_display_bounds ();
+        if (bounds == null)
+            return null;
+
+        var snapshot = new Gtk.Snapshot ();
+        int scale = (int) Math.ceil (get_native ().get_surface ().scale);
 
         bounds = bounds.round_extents ();
         snapshot.push_clip (bounds);

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ScalingNavView : Gtk.Widget {
-    public signal Gtk.Border get_subpage_insets ();
+    public signal Graphene.Rect? get_subpage_bounds ();
 
     private const float THUMBNAIL_RADIUS = 12;
     private const float WINDOW_RADIUS = 15;
@@ -170,48 +170,45 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         if (!thumbnail.compute_bounds (this, out source))
             return;
 
-        var insets = get_subpage_insets ();
+        var display_bounds = get_subpage_bounds ();
+        if (display_bounds == null)
+            return;
 
         Graphene.Rect target = {{ 0, 0 }, { get_width (), get_height () }};
-        Graphene.Rect inset_target = {
-            { insets.left, insets.top },
-            {
-                get_width () - insets.left - insets.right,
-                get_height () - insets.top - insets.bottom
-            }
-        };
+        Graphene.Rect inset_source = { source.origin, display_bounds.size };
 
-        Graphene.Rect inset_source = {
-            source.origin, inset_target.size
-        };
+        float game_scale;
 
-        float game_scale = source.size.height / inset_source.size.height;
+        if (inset_source.size.width > inset_source.size.height)
+            game_scale = source.size.height / inset_source.size.height;
+        else
+            game_scale = source.size.width / inset_source.size.width;
 
         inset_source.size.width *= game_scale;
         inset_source.size.height *= game_scale;
         inset_source.origin.x -= (inset_source.size.width - source.size.width) / 2.0f;
         inset_source.origin.y -= (inset_source.size.height - source.size.height) / 2.0f;
 
-        inset_source.origin.x -= insets.left * game_scale;
-        inset_source.origin.y -= insets.top * game_scale;
+        inset_source.origin.x -= display_bounds.origin.x * game_scale;
+        inset_source.origin.y -= display_bounds.origin.y * game_scale;
 
-        inset_source.size.width += (insets.left + insets.right) * game_scale;
-        inset_source.size.height += (insets.top + insets.bottom) * game_scale;
+        inset_source.size.width += (target.size.width - display_bounds.size.width) * game_scale;
+        inset_source.size.height += (target.size.height - display_bounds.size.height) * game_scale;
 
         Graphene.Rect thumbnail_target = {};
 
-        if (inset_target.size.width > inset_target.size.height) {
-            thumbnail_target.origin.x = inset_target.origin.x +
-                (inset_target.size.width - inset_target.size.height) / 2.0f;
-            thumbnail_target.origin.y = inset_target.origin.y;
-            thumbnail_target.size.width = inset_target.size.height;
-            thumbnail_target.size.height = inset_target.size.height;
+        if (target.size.width > target.size.height) {
+            thumbnail_target.origin.x = display_bounds.origin.x +
+                (display_bounds.size.width - display_bounds.size.height) / 2.0f;
+            thumbnail_target.origin.y = display_bounds.origin.y;
+            thumbnail_target.size.width = display_bounds.size.height;
+            thumbnail_target.size.height = display_bounds.size.height;
         } else {
-            thumbnail_target.origin.x = inset_target.origin.x;
-            thumbnail_target.origin.y = inset_target.origin.y +
-                (inset_target.size.height - inset_target.size.width) / 2.0f;
-            thumbnail_target.size.width = inset_target.size.width;
-            thumbnail_target.size.height = inset_target.size.width;
+            thumbnail_target.origin.x = display_bounds.origin.x;
+            thumbnail_target.origin.y = display_bounds.origin.y +
+                (display_bounds.size.height - display_bounds.size.width) / 2.0f;
+            thumbnail_target.size.width = display_bounds.size.width;
+            thumbnail_target.size.height = display_bounds.size.width;
         }
 
         var clip_bounds = source.interpolate (target, transition.value);

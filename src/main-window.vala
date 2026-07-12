@@ -98,11 +98,11 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     [GtkCallback]
-    private Gtk.Border nav_view_get_subpage_insets_cb () {
+    private Graphene.Rect? nav_view_get_subpage_bounds_cb () {
         if (display_page == null)
-            return { 0, 0, 0, 0 };
+            return null;
 
-        return display_page.get_display_insets ();
+        return display_page.get_display_bounds ();
     }
 
     public void show_games () {

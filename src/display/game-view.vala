@@ -647,12 +647,7 @@ public class Highscore.GameView : Adw.Bin {
         return base.grab_focus ();
     }
 
-    public Gtk.Border get_insets () {
-        return {
-            (int16) display.left_inset,
-            (int16) display.right_inset,
-            (int16) display.top_inset,
-            (int16) display.bottom_inset,
-        };
+    public Graphene.Rect? get_display_bounds () {
+        return display.get_display_bounds ();
     }
 }
