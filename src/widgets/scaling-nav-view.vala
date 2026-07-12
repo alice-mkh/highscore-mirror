@@ -232,32 +232,32 @@ public class Highscore.ScalingNavView : Gtk.Widget {
 
         snapshot.append_color ({ 0, 0, 0, 1 }, clip_bounds);
 
-        if (transition.value < 0.5) {
-            Gsk.RoundedRect thumbnail_clip = {};
-            thumbnail_clip.init_from_rect (thumbnail_bounds, THUMBNAIL_RADIUS);
-            snapshot.push_rounded_clip (thumbnail_clip);
-
-            snapshot.save ();
-            snapshot.translate (thumbnail_bounds.origin);
-            snapshot.scale (
-                thumbnail_bounds.size.width / source.size.width,
-                thumbnail_bounds.size.height / source.size.height
-            );
-            thumbnail.snapshot (snapshot);
-            snapshot.restore ();
-
-            snapshot.pop ();
-        }
-
         float scale = float.max (
             subpage_bounds.size.width / target.size.width,
             subpage_bounds.size.height / target.size.height
         );
 
-        snapshot.push_opacity ((transition.value * 2.0).clamp (0.0, 1.0));
+        snapshot.save ();
         snapshot.translate (subpage_bounds.origin);
         snapshot.scale (scale, scale);
         snapshot_child (subpage, snapshot);
+        snapshot.restore ();
+
+        Gsk.RoundedRect thumbnail_clip = {};
+        thumbnail_clip.init_from_rect (thumbnail_bounds, THUMBNAIL_RADIUS);
+        snapshot.push_rounded_clip (thumbnail_clip);
+        snapshot.push_opacity (1.0 - transition.value);
+
+        snapshot.save ();
+        snapshot.translate (thumbnail_bounds.origin);
+        snapshot.scale (
+            thumbnail_bounds.size.width / source.size.width,
+            thumbnail_bounds.size.height / source.size.height
+        );
+        thumbnail.snapshot (snapshot);
+        snapshot.restore ();
+
+        snapshot.pop ();
         snapshot.pop ();
 
         snapshot.pop ();
