@@ -11,8 +11,6 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     public string status_message { get; set; }
 
     [GtkChild]
-    private unowned Gtk.DropDown controllers_dropdown;
-    [GtkChild]
     private unowned Adw.PreferencesPage contents;
     [GtkChild]
     private unowned ControlsDiagram diagram;
@@ -41,42 +39,11 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             var viewport = child as Gtk.Viewport;
             viewport.vscroll_policy = NATURAL;
         }
-
-        controllers_dropdown.model = create_controller_model ();
-    }
-
-    private ListModel create_controller_model () {
-        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
-
-        var models = new ListStore (typeof (ListModel));
-
-        foreach (var platform in platforms) {
-            var controller_set = platform.create_controller_set (null);
-
-            if (controller_set.platform != platform.platform)
-                continue;
-
-            var controllers = controller_set.get_controllers ();
-
-            var controllers_model = new ListStore (typeof (PlatformController));
-
-            foreach (var controller in controllers)
-                controllers_model.append (controller);
-
-            models.append (controllers_model);
-        }
-
-        return new Gtk.FlattenListModel (models);
-    }
-
-    [GtkCallback]
-    private string get_platform_name (Hs.Platform platform) {
-        var register = PlatformRegister.get_instance ();
-
-        return register.get_platform (platform).name;
     }
 
     static construct {
+        typeof (ControllerSelector).ensure ();
+
         install_action ("controls.reset", null, widget => {
             var self = widget as PreferencesControlsPage;
 

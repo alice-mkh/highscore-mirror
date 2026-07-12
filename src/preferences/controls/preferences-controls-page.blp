@@ -2,7 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePreferencesControlsPage: Adw.NavigationPage {
-  controller: bind controllers_dropdown.selected-item;
+  controller: bind controller_selector.controller bidirectional;
   title: _("Controls");
 
   child: Adw.BreakpointBin {
@@ -268,52 +268,7 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
       }
 
       [dropdown]
-      DropDown controllers_dropdown {
-        expression: expr item as <$HighscorePlatformController>.name;
-        enable-search: true;
-        search-match-mode: substring;
-
-        styles [
-          "controllers",
-        ]
-
-        factory: BuilderListItemFactory {
-          template ListItem {
-            child: Box {
-              orientation: horizontal;
-              spacing: 6;
-
-              Image {
-                icon-name: bind template.item as <$HighscorePlatformController>.icon_name;
-
-                styles [
-                  "controller-icon",
-                ]
-              }
-
-              Label {
-                label: bind template.item as <$HighscorePlatformController>.name;
-                xalign: 0;
-                ellipsize: end;
-              }
-            };
-          }
-        };
-
-        header-factory: BuilderListItemFactory {
-          template ListHeader {
-            child: Label {
-              label: bind $get_platform_name(template.item as <$HighscorePlatformController>.platform);
-              xalign: 0;
-              ellipsize: end;
-
-              styles [
-                "heading",
-              ]
-            };
-          }
-        };
-      }
+      $HighscoreControllerSelector controller_selector {}
 
       [reset]
       Button {
