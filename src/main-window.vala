@@ -97,6 +97,14 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         toast_overlay.dismiss_all ();
     }
 
+    [GtkCallback]
+    private Gtk.Border nav_view_get_subpage_insets_cb () {
+        if (display_page == null)
+            return { 0, 0, 0, 0 };
+
+        return display_page.get_display_insets ();
+    }
+
     public void show_games () {
         library_page.show_games ();
     }

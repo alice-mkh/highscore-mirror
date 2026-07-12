@@ -6,6 +6,8 @@ template $HighscoreMainWindow: Adw.ApplicationWindow {
 
   content: Adw.ToastOverlay toast_overlay {
     child: $HighscoreScalingNavView nav_view {
+      get-subpage-insets => $nav_view_get_subpage_insets_cb();
+
       main: $HighscoreLibraryPage library_page {
         tag: "library";
         game-activated => $game_activated_cb();

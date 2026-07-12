@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ScalingNavView : Gtk.Widget {
+    public signal Gtk.Border get_subpage_insets ();
+
     private const float THUMBNAIL_RADIUS = 12;
     private const float WINDOW_RADIUS = 15;
     private const uint TRANSITION_DURATION = 400;
@@ -202,23 +204,50 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         float w = get_width ();
         float h = get_height ();
 
+        var insets = get_subpage_insets ();
+
         Graphene.Rect target_bounds = {{ 0, 0 }, { w, h }};
+
+        Graphene.Rect game_target_bounds = {
+            { insets.left, insets.top },
+            { w - insets.left - insets.right, h - insets.top - insets.bottom }
+        };
+
+        Graphene.Rect game_source_bounds = {
+            source_bounds.origin, game_target_bounds.size
+        };
+
+        float game_scale = source_bounds.size.height / game_source_bounds.size.height;
+
+        game_source_bounds.size.width *= game_scale;
+        game_source_bounds.size.height *= game_scale;
+        game_source_bounds.origin.x -= (game_source_bounds.size.width - source_bounds.size.width) / 2.0f;
+        game_source_bounds.origin.y -= (game_source_bounds.size.height - source_bounds.size.height) / 2.0f;
+
+        game_source_bounds.origin.x -= insets.left * game_scale;
+        game_source_bounds.origin.y -= insets.top * game_scale;
+
+        game_source_bounds.size.width += (insets.left + insets.right) * game_scale;
+        game_source_bounds.size.height += (insets.top + insets.bottom) * game_scale;
 
         Graphene.Rect thumbnail_target_bounds = {};
 
-        if (w > h) {
-            thumbnail_target_bounds.origin.x = (w - h) / 2.0f;
-            thumbnail_target_bounds.origin.y = 0;
-            thumbnail_target_bounds.size.width = h;
-            thumbnail_target_bounds.size.height = h;
+        if (game_target_bounds.size.width > game_target_bounds.size.height) {
+            thumbnail_target_bounds.origin.x = game_target_bounds.origin.x +
+                (game_target_bounds.size.width - game_target_bounds.size.height) / 2.0f;
+            thumbnail_target_bounds.origin.y = game_target_bounds.origin.y;
+            thumbnail_target_bounds.size.width = game_target_bounds.size.height;
+            thumbnail_target_bounds.size.height = game_target_bounds.size.height;
         } else {
-            thumbnail_target_bounds.origin.x = 0;
-            thumbnail_target_bounds.origin.y = (h - w) / 2.0f;
-            thumbnail_target_bounds.size.width = w;
-            thumbnail_target_bounds.size.height = w;
+            thumbnail_target_bounds.origin.x = game_target_bounds.origin.x;
+            thumbnail_target_bounds.origin.y = game_target_bounds.origin.y +
+                (game_target_bounds.size.height - game_target_bounds.size.width) / 2.0f;
+            thumbnail_target_bounds.size.width = game_target_bounds.size.width;
+            thumbnail_target_bounds.size.height = game_target_bounds.size.width;
         }
 
-        var game_rect = source_bounds.interpolate (target_bounds, transition.value);
+        var clip_rect = source_bounds.interpolate (target_bounds, transition.value);
+        var game_rect = game_source_bounds.interpolate (target_bounds, transition.value);
         var thumbnail_rect = source_bounds.interpolate (thumbnail_target_bounds, transition.value);
 
         float window_radius = should_round_corners () ? WINDOW_RADIUS : 0.0f;
@@ -230,10 +259,10 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         snapshot.append_color (rgba, target_bounds);
 
         Gsk.RoundedRect clip = {};
-        clip.init_from_rect (game_rect, radius);
+        clip.init_from_rect (clip_rect, radius);
         snapshot.push_rounded_clip (clip);
 
-        snapshot.append_color ({ 0, 0, 0, 1 }, game_rect);
+        snapshot.append_color ({ 0, 0, 0, 1 }, clip_rect);
 
         if (transition.value < 0.5) {
             Gsk.RoundedRect thumbnail_clip = {};
@@ -252,18 +281,14 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             snapshot.pop ();
         }
 
-        float game_scale = float.max (
+        float scale = float.max (
             game_rect.size.width / target_bounds.size.width,
             game_rect.size.height / target_bounds.size.height
         );
 
         snapshot.push_opacity ((transition.value * 2.0).clamp (0.0, 1.0));
         snapshot.translate (game_rect.origin);
-        snapshot.translate ({
-            (game_rect.size.width - target_bounds.size.width * game_scale) / 2.0f,
-            (game_rect.size.height - target_bounds.size.height * game_scale) / 2.0f
-        });
-        snapshot.scale (game_scale, game_scale);
+        snapshot.scale (scale, scale);
         snapshot_child (subpage, snapshot);
         snapshot.pop ();
 

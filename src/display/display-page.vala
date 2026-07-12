@@ -1276,4 +1276,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             missing_firmware = null;
         });
     }
+
+    public Gtk.Border get_display_insets () {
+        return view.get_insets ();
+    }
 }
