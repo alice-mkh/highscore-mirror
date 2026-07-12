@@ -4,6 +4,8 @@
 public class Highscore.LibraryGridItem : Adw.Bin {
     [GtkChild]
     private unowned Gtk.PopoverMenu menu;
+    [GtkChild]
+    private unowned GameCover cover;
 
     public Game game { get; set; }
     public uint position { get; set; }
@@ -85,7 +87,7 @@ public class Highscore.LibraryGridItem : Adw.Bin {
     [GtkCallback]
     private void click_released_cb (Gtk.GestureClick gesture, int n_press, double x, double y) {
         var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-        library_page.activate_game (game);
+        library_page.activate_game (game, cover);
     }
 
     [GtkCallback]
@@ -104,5 +106,9 @@ public class Highscore.LibraryGridItem : Adw.Bin {
         action_set_enabled ("game.move-to-trash", window == null);
         action_set_enabled ("game.star", !game.starred);
         action_set_enabled ("game.unstar", game.starred);
+    }
+
+    public Gtk.Widget get_cover () {
+        return cover;
     }
 }

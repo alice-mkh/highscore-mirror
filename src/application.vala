@@ -398,7 +398,7 @@ public class Highscore.Application : Adw.Application {
             if (search_terms != null)
                 main_window.run_search (search_terms);
 
-            yield main_window.run_game (game);
+            yield main_window.run_game (game, null);
             main_window.present ();
 
             return;

@@ -98,7 +98,7 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
 
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-page.ui")]
 public class Highscore.LibraryPage : Adw.NavigationPage {
-    public signal void game_activated (Game game);
+    public signal void game_activated (Game game, Gtk.Widget? thumbnail);
 
     [GtkChild]
     private unowned Gtk.Stack loading_stack;
@@ -461,7 +461,21 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         var game = model.get_item (position) as Game;
 
-        activate_game (game);
+        var list_item = grid_view.get_focus_child ();
+        if (list_item == null)
+            list_item = grid_view.get_first_child ();
+
+        if (list_item == null) {
+            activate_game (game, null);
+            return;
+        }
+
+        var child = list_item.get_first_child ();
+        assert (child != null);
+
+        var item = child as LibraryGridItem;
+
+        activate_game (game, item.get_cover ());
     }
 
     private async void open_library_folder () {
@@ -1015,9 +1029,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         }
     }
 
-    public void activate_game (Game game) {
+    public void activate_game (Game game, Gtk.Widget? thumbnail) {
         last_game = game;
 
-        game_activated (game);
+        game_activated (game, thumbnail);
     }
 }

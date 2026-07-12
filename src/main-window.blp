@@ -5,11 +5,11 @@ template $HighscoreMainWindow: Adw.ApplicationWindow {
   title: _("Highscore");
 
   content: Adw.ToastOverlay toast_overlay {
-    child: Adw.NavigationView nav_view {
-      $HighscoreLibraryPage library_page {
+    child: $HighscoreScalingNavView nav_view {
+      main: $HighscoreLibraryPage library_page {
         tag: "library";
         game-activated => $game_activated_cb();
-      }
+      };
     };
   };
 }

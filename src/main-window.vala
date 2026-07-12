@@ -5,7 +5,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]
-    private unowned Adw.NavigationView nav_view;
+    private unowned ScalingNavView nav_view;
     [GtkChild]
     private unowned LibraryPage library_page;
 
@@ -40,6 +40,8 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     static construct {
+        typeof (ScalingNavView).ensure ();
+
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
     }
 
@@ -56,7 +58,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     [GtkCallback]
-    private async void game_activated_cb (Game game) {
+    private async void game_activated_cb (Game game, Gtk.Widget? thumbnail) {
         var app = application as Application;
         if (app.try_focus_existing_window (game))
             return;
@@ -76,18 +78,23 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page.hidden.connect (() => {
             display_page = null;
+            nav_view.subpage = null;
+            nav_view.thumbnail = null;
             title = _("Highscore");
         });
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
+        nav_view.subpage = display_page;
+        nav_view.thumbnail = thumbnail;
+
         yield display_page.prepare_game ();
 
-        nav_view.push (display_page);
-
-        toast_overlay.dismiss_all ();
+        nav_view.show_subpage = true;
 
         yield display_page.start_game ();
+
+        toast_overlay.dismiss_all ();
     }
 
     public void show_games () {
@@ -98,7 +105,7 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         library_page.run_search (terms);
     }
 
-    public async void run_game (Game game) {
-        library_page.activate_game (game);
+    public async void run_game (Game game, Gtk.Widget? thumbnail) {
+        library_page.activate_game (game, thumbnail);
     }
 }
