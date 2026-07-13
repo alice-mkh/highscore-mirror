@@ -196,7 +196,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             }
 
             snapshot.pop ();
-            snapshot.push_opacity (transition.value);
+            snapshot.push_opacity (transition.value.clamp (0, 1));
             snapshot_child (subpage, snapshot);
             snapshot.pop ();
 
@@ -252,11 +252,13 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         bool is_round = root != null && WidgetUtils.is_window_round (root);
 
         float window_radius = is_round ? WINDOW_RADIUS : 0.0f;
-        float radius = (float) Adw.lerp (THUMBNAIL_RADIUS, window_radius, transition.value);
+        float radius = (float) Adw.lerp (
+            THUMBNAIL_RADIUS, window_radius, transition.value.clamp (0, 1)
+        );
 
         var manager = Adw.StyleManager.get_default ();
         float dim_opacity = manager.dark ? 0.25f : 0.07f;
-        Gdk.RGBA rgba = { 0, 0, 0, (float) (dim_opacity * transition.value) };
+        Gdk.RGBA rgba = { 0, 0, 0, (float) (dim_opacity * transition.value.clamp (0, 1)) };
         snapshot.append_color (rgba, target);
 
         if (transition.value > 0) {
