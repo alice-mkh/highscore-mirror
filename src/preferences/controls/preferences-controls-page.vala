@@ -92,7 +92,6 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
                 title = section.title ?? "",
             };
 
-            int index = (int) groups.size ();
             contents.add (group);
 
             groups[section.id] = group;
