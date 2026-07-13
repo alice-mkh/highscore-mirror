@@ -42,5 +42,9 @@
     <key name="standalone-window-fullscreen" type="b">
       <default>false</default>
     </key>
+
+    <key name="last-preferences-page" type="s">
+      <default>''</default>
+    </key>
   </schema>
 </schemalist>

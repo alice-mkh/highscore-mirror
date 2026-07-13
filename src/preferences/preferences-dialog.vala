@@ -11,6 +11,8 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
     public bool content_is_wide { get; private set; }
 
+    public string last_preferences_page { get; set; }
+
     private bool _compact_sidebar;
     public bool compact_sidebar {
         get { return _compact_sidebar; }
@@ -24,12 +26,32 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         }
     }
 
+    private Settings settings;
+
     construct {
-        var item = sidebar.get_item (0) as PreferencesSidebarItem;
+        settings = new Settings ("app.drey.Highscore.state");
 
-        nav_view.push (item.create_page ());
+        settings.bind ("last-preferences-page", this, "last-preferences-page", DEFAULT);
 
-        content_is_wide = item.wide;
+        var initial_item = sidebar.get_item (0) as PreferencesSidebarItem;
+
+        if (settings.get_user_value ("last-preferences-page") != null) {
+            uint n = sidebar.get_items ().get_n_items ();
+
+            for (uint i = 0; i < n; i++) {
+                var item = sidebar.get_item (i) as PreferencesSidebarItem;
+
+                if (item.id == last_preferences_page) {
+                    initial_item = item;
+                    break;
+                }
+            }
+        }
+
+        sidebar.selected = initial_item.get_index ();
+        nav_view.push (initial_item.create_page ());
+
+        content_is_wide = initial_item.wide;
     }
 
     static construct {
@@ -75,6 +97,8 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         nav_view.replace ({ item.create_page () });
 
         content_is_wide = item.wide;
+
+        last_preferences_page = item.id;
     }
 
     [GtkCallback]
