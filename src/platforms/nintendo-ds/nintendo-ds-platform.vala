@@ -6,7 +6,7 @@ public class Highscore.NintendoDs.Platform : Highscore.Platform {
         id = "nintendo-ds";
         name = _("Nintendo DS");
         icon_name = "platform-nintendo-ds-symbolic";
-        mime_types = { "application/x-nintendo-ds-rom" };
+        mime_types = { "application/vnd.nintendo.nitro.rom", "application/x-nintendo-ds-rom" };
         extensions = { "nds" };
         filter_categories = HANDHELD;
         filter_platform = VideoFilterPlatform.NINTENDO_DS;

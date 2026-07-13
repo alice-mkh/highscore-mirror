@@ -1,4 +1,5 @@
 mime_types = [
+  'application/vnd.nintendo.nitro.rom',
   'application/vnd.nintendo.snes.rom',
   'application/x-atari-2600-rom',
   'application/x-atari-7800-rom',
