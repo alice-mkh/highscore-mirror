@@ -17,10 +17,7 @@
 }
 
 /* Workaround for glitchy window corners in GTK */
-.display-window {
-  background: #222226;
-}
-
+.display-window,
 .display-loading {
   background: black;
   color: white;
