@@ -46,5 +46,8 @@
     <key name="last-preferences-page" type="s">
       <default>''</default>
     </key>
+    <key name="last-controller" type="s">
+      <default>''</default>
+    </key>
   </schema>
 </schemalist>

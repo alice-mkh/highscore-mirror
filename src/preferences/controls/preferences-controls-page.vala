@@ -11,6 +11,8 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     public string status_message { get; set; }
 
     [GtkChild]
+    private unowned ControllerSelector controller_selector;
+    [GtkChild]
     private unowned Adw.PreferencesPage contents;
     [GtkChild]
     private unowned ControlsDiagram diagram;
@@ -21,10 +23,18 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     private BindingRow? current_row;
     private Settings settings;
+    private Settings state_settings;
     private string? error_message;
 
     construct {
         settings = new Settings ("app.drey.Highscore");
+        state_settings = new Settings ("app.drey.Highscore.state");
+
+        if (state_settings.get_user_value ("last-controller") != null) {
+            var last_controller = state_settings.get_string ("last-controller");
+
+            controller_selector.try_select_controller (last_controller);
+        }
 
         groups = new HashTable<string, Adw.PreferencesGroup> (str_hash, str_equal);
         rows = {};
@@ -64,10 +74,14 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             return;
         }
 
+        diagram.controller = controller;
+
         config = new ControlsConfig (controller.id, controller.game);
 
         setup_device ();
         populate ();
+
+        state_settings.set_string ("last-controller", controller.id);
     }
 
     private void setup_device () {

@@ -146,4 +146,17 @@ public class Highscore.ControllerSelector : Adw.Bin {
         if (popup != null && popup.is_ancestor (dropdown))
             checkmarks.remove (controller);
     }
+
+    public void try_select_controller (string id) {
+        uint n = dropdown.model.get_n_items ();
+
+        for (int i = 0; i < n; i++) {
+            var controller = dropdown.model.get_item (i) as PlatformController;
+
+            if (controller.id == id) {
+                dropdown.selected = i;
+                break;
+            }
+        }
+    }
 }
