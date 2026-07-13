@@ -184,11 +184,10 @@ namespace Highscore.WidgetUtils {
             }
         }
 
-        var items = sidebar.get_items ();
-        uint n = items.get_n_items ();
+        uint n = sidebar.items.get_n_items ();
 
         for (uint i = 0; i < n; i++) {
-            var item = items.get_item (i) as Adw.SidebarItem;
+            var item = sidebar.get_item (i);
 
             if (compact)
                 item.tooltip = Markup.escape_text (item.title);

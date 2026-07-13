@@ -36,7 +36,7 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
         var initial_item = sidebar.get_item (0) as PreferencesSidebarItem;
 
         if (settings.get_user_value ("last-preferences-page") != null) {
-            uint n = sidebar.get_items ().get_n_items ();
+            uint n = sidebar.items.get_n_items ();
 
             for (uint i = 0; i < n; i++) {
                 var item = sidebar.get_item (i) as PreferencesSidebarItem;
@@ -66,10 +66,10 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
     }
 
     public void show_page (string name) {
-        var items = sidebar.items;
+        uint n = sidebar.items.get_n_items ();
 
-        for (uint i = 0; i < items.get_n_items (); i++) {
-            var item = items.get_item (i) as PreferencesSidebarItem;
+        for (uint i = 0; i < n; i++) {
+            var item = sidebar.get_item (i) as PreferencesSidebarItem;
 
             if (item.id == name) {
                 sidebar.selected = item.get_index ();
