@@ -5,6 +5,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
 
     private const float THUMBNAIL_RADIUS = 12;
     private const float WINDOW_RADIUS = 15;
+    private const double SPRING_DAMPING = 0.8;
+    private const double SPRING_STIFFNESS = 300;
 
     private Adw.NavigationPage? _main;
     public Adw.NavigationPage? main {
@@ -91,7 +93,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         action_set_enabled ("navigation.pop", show_subpage);
 
         transition = new Adw.SpringAnimation (
-            this, 0, 1, new Adw.SpringParams (1, 1, 400),
+            this, 0, 1, new Adw.SpringParams (1, 1, SPRING_STIFFNESS),
             new Adw.CallbackAnimationTarget (transition_cb)
         );
 
@@ -123,7 +125,9 @@ public class Highscore.ScalingNavView : Gtk.Widget {
     private void update_reduced_motion_cb () {
         bool reduce = WidgetUtils.get_reduce_motion (this);
 
-        transition.spring_params = new Adw.SpringParams (reduce ? 1 : 0.8, 1, 400);
+        transition.spring_params = new Adw.SpringParams (
+            reduce ? 1 : SPRING_DAMPING, 1, SPRING_STIFFNESS
+        );
     }
 
     protected override void dispose () {
