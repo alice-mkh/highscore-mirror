@@ -278,6 +278,19 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
           [top]
           Adw.HeaderBar {
             show-title: false;
+            show-back-button: false;
+
+            [start]
+            Button back_button_error {
+              visible: bind back_button_error.sensitive;
+              icon-name: "go-previous-symbolic";
+              tooltip-text: _("Library");
+              action-name: "game.back";
+
+              accessibility {
+                label: _("Back");
+              }
+            }
 
             [end]
             MenuButton {
