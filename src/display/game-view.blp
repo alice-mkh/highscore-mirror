@@ -34,8 +34,8 @@ template $HighscoreGameView: Adw.Bin {
         name: "placeholder";
 
         child: $HighscorePlaceholderPage placeholder {
-          margin-top: bind template.top-inset;
-          margin-bottom: bind template.bottom-inset;
+          top-inset: bind template.top-inset;
+          bottom-inset: bind template.bottom-inset;
         };
       }
     };

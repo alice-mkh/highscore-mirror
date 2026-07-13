@@ -20,6 +20,8 @@ template $HighscorePlaceholderPage: Adw.Bin {
 
     child: Box {
       orientation: vertical;
+      margin-top: bind template.top-inset;
+      margin-bottom: bind template.bottom-inset;
 
       Adw.StatusPage page {
         vexpand: true;
