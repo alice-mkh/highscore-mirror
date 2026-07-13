@@ -2,7 +2,7 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/preferences-controls-page.ui")]
 public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
-    private const int N_BUILTIN_GROUPS = 1;
+    private const int N_BUILTIN_GROUPS = 0;
 
     public PlatformController controller { get; set; }
 
@@ -53,7 +53,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     private void update_controller () {
         Adw.PreferencesGroup? group;
-        while ((group = contents.get_group (0)) != null)
+        while ((group = contents.get_group (N_BUILTIN_GROUPS)) != null)
             contents.remove (group);
 
         groups.remove_all ();
@@ -93,7 +93,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             };
 
             int index = (int) groups.size ();
-            contents.insert (group, N_BUILTIN_GROUPS + index);
+            contents.add (group);
 
             groups[section.id] = group;
 
