@@ -16,8 +16,14 @@ template $HighscoreLibraryGridItem: Adw.Bin {
       orientation: vertical;
       spacing: 6;
 
-      $HighscoreGameCover cover {
-        game: bind template.game;
+      Adw.Bin {
+        styles [
+          "cover-container",
+        ]
+
+        child: $HighscoreGameCover cover {
+          game: bind template.game;
+        };
       }
 
       Inscription {

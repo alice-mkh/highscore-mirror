@@ -48,15 +48,8 @@ game-cover.drop starred-indicator > image {
 }
 
 game-cover {
-  min-width: 160px;
   border-radius: 12px;
-
-  transition-property: outline, outline-width, outline-offset, outline-color;
-  transition-duration: 100ms;
-  transition-timing-function: ease-out;
-
-  outline: 0 solid transparent;
-  outline-offset: 2px;
+  min-width: 160px;
 
   /* Disable the ugly default dropshadow */
   box-shadow: none;
@@ -108,22 +101,33 @@ game-cover .drop image {
   min-width: 128px;
 }
 
-.library .library-grid child:selected game-cover {
+.cover-container {
+  border-radius: 12px;
+
+  transition-property: outline, outline-width, outline-offset, outline-color;
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+
+  outline: 0 solid transparent;
+  outline-offset: 2px;
+}
+
+.library .library-grid child:selected .cover-container {
   outline: 5px solid var(--border-color);
 }
 
-.library .library-grid:focus-within child:selected game-cover {
+.library .library-grid:focus-within child:selected .cover-container {
   outline: 5px solid color-mix(in srgb, var(--accent-color) 50%, transparent);
 }
 
 @media (prefers-contrast: more) {
-  .library .library-grid:focus-within child:selected game-cover,
-  .library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
+  .library .library-grid:focus-within child:selected .cover-container,
+  .library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected .cover-container {
     outline: 5px solid var(--accent-color);
   }
 }
 
-.library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected game-cover {
+.library.gamepad-available:not(.focusing-sidebar) .library-grid child:selected .cover-container {
   outline: 5px solid color-mix(in srgb, var(--accent-color) 80%, transparent);
 }
 

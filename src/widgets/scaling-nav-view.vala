@@ -5,7 +5,6 @@ public class Highscore.ScalingNavView : Gtk.Widget {
 
     private const float THUMBNAIL_RADIUS = 12;
     private const float WINDOW_RADIUS = 15;
-    private const uint TRANSITION_DURATION = 400;
 
     private Adw.NavigationPage? _main;
     public Adw.NavigationPage? main {
@@ -76,6 +75,9 @@ public class Highscore.ScalingNavView : Gtk.Widget {
                     subpage.hiding ();
             }
 
+            if (thumbnail != null)
+                thumbnail.opacity = 0;
+
             transition.pause ();
             transition.value_from = transition.value;
             transition.value_to = show_subpage ? 1 : 0;
@@ -83,19 +85,23 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         }
     }
 
-    private Adw.TimedAnimation transition;
+    private Adw.SpringAnimation transition;
 
     construct {
         action_set_enabled ("navigation.pop", show_subpage);
 
-        transition = new Adw.TimedAnimation (
-            this, 0, 1, TRANSITION_DURATION,
+        transition = new Adw.SpringAnimation (
+            this, 0, 1, new Adw.SpringParams (1, 1, 400),
             new Adw.CallbackAnimationTarget (transition_cb)
-        ) {
-            easing = EASE,
-        };
+        );
 
         transition.done.connect (transition_done_cb);
+
+        var settings = get_settings ();
+
+        settings.notify["gtk-interface-reduced-motion"].connect (update_reduced_motion_cb);
+
+        update_reduced_motion_cb ();
     }
 
     static construct {
@@ -106,6 +112,18 @@ public class Highscore.ScalingNavView : Gtk.Widget {
 
             self.show_subpage = false;
         });
+    }
+
+    ~ScalingNavView () {
+        var settings = get_settings ();
+
+        settings.notify["gtk-interface-reduced-motion"].disconnect (update_reduced_motion_cb);
+    }
+
+    private void update_reduced_motion_cb () {
+        bool reduce = WidgetUtils.get_reduce_motion (this);
+
+        transition.spring_params = new Adw.SpringParams (reduce ? 1 : 0.8, 1, 400);
     }
 
     protected override void dispose () {
@@ -127,6 +145,9 @@ public class Highscore.ScalingNavView : Gtk.Widget {
     }
 
     private void transition_done_cb () {
+        if (thumbnail != null)
+            thumbnail.opacity = 1;
+
         if (show_subpage) {
             if (main != null) {
                 main.set_child_visible (false);
@@ -158,17 +179,29 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         if (subpage == null)
             return;
 
+        Graphene.Rect source = {};
+        if (thumbnail != null && !thumbnail.compute_bounds (this, out source))
+            return;
+
         if (WidgetUtils.get_reduce_motion (this) || thumbnail == null) {
+            if (thumbnail != null) {
+                Gsk.RoundedRect thumbnail_clip = {};
+                thumbnail_clip.init_from_rect (source, THUMBNAIL_RADIUS);
+                snapshot.push_rounded_clip (thumbnail_clip);
+
+                snapshot.save ();
+                snapshot.translate (source.origin);
+                thumbnail.snapshot (snapshot);
+                snapshot.restore ();
+            }
+
+            snapshot.pop ();
             snapshot.push_opacity (transition.value);
             snapshot_child (subpage, snapshot);
             snapshot.pop ();
 
             return;
         }
-
-        Graphene.Rect source = {};
-        if (!thumbnail.compute_bounds (this, out source))
-            return;
 
         var display_bounds = get_subpage_bounds ();
         if (display_bounds == null)
@@ -226,11 +259,13 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         Gdk.RGBA rgba = { 0, 0, 0, (float) (dim_opacity * transition.value) };
         snapshot.append_color (rgba, target);
 
-        Gsk.RoundedRect clip = {};
-        clip.init_from_rect (clip_bounds, radius);
-        snapshot.push_rounded_clip (clip);
+        if (transition.value > 0) {
+            Gsk.RoundedRect clip = {};
+            clip.init_from_rect (clip_bounds, radius);
+            snapshot.push_rounded_clip (clip);
 
-        snapshot.append_color ({ 0, 0, 0, 1 }, clip_bounds);
+            snapshot.append_color ({ 0, 0, 0, 1 }, clip_bounds);
+        }
 
         if (transition.value < 0.5) {
             Gsk.RoundedRect thumbnail_clip = {};
@@ -260,6 +295,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         snapshot_child (subpage, snapshot);
         snapshot.pop ();
 
-        snapshot.pop ();
+        if (transition.value > 0)
+            snapshot.pop ();
     }
 }
