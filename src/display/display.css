@@ -29,10 +29,9 @@
   --accent-fg-color: black;
 }
 
-@media not (prefers-color-scheme: dark) {
-  .display-window adaptive-preview {
-    background: #fafafb;
-  }
+.display-window adaptive-preview {
+  background: var(--window-bg-color);
+  color: var(--window-fg-color);
 }
 
 fullscreen-view {
