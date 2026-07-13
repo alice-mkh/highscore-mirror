@@ -163,14 +163,15 @@ public class Highscore.FastBlurBin : Adw.Bin {
         int w = get_width ();
         int h = get_height ();
         float scale = (float) get_native ().get_surface ().scale;
+        float downscale = Math.roundf (DOWNSCALE * scale / 2.0f) * 2.0f;
 
         Graphene.Rect cached_bounds = {{ 0, 0 }, { w * scale, h * scale }};
         Graphene.Rect bounds = {{ 0, 0 }, { w, h }};
         Graphene.Rect scaled_bounds = {
             { 0, 0 },
             {
-                Math.floorf (bounds.size.width / DOWNSCALE * scale),
-                Math.floorf (bounds.size.height / DOWNSCALE * scale)
+                Math.floorf (bounds.size.width / downscale * scale),
+                Math.floorf (bounds.size.height / downscale * scale)
             }
         };
 
@@ -186,8 +187,8 @@ public class Highscore.FastBlurBin : Adw.Bin {
             var renderer = get_native ().get_renderer ();
 
             var snapshot2 = new Gtk.Snapshot ();
-            // Downscale the image first, we'll blur that so we get better performance
-            snapshot2.scale (1.0f / DOWNSCALE, 1.0f / DOWNSCALE);
+            // downscale the image first, we'll blur that so we get better performance
+            snapshot2.scale (1.0f / downscale, 1.0f / downscale);
             base.snapshot (snapshot2);
             var node = snapshot2.free_to_node ();
 
