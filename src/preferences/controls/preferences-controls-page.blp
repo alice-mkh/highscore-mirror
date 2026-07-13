@@ -128,7 +128,6 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
                 valign: center;
                 hexpand: true;
                 maximum-size: 400;
-                margin-bottom: 6;
 
                 child: Adw.LayoutSlot {
                   id: "dropdown";
@@ -144,6 +143,9 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
               orientation: vertical;
               margin-start: 24;
               margin-end: 24;
+              margin-top: 6;
+              margin-bottom: 6;
+              spacing: 6;
 
               Adw.Clamp {
                 maximum-size: 432;
@@ -155,8 +157,6 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
               }
 
               Adw.LayoutSlot {
-                margin-top: 6;
-                margin-bottom: 6;
                 id: "status";
               }
             };
