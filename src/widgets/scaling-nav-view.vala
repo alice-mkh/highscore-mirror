@@ -261,7 +261,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         );
 
         var manager = Adw.StyleManager.get_default ();
-        float dim_opacity = manager.dark ? 0.25f : 0.07f;
+        float dim_opacity = manager.dark ? 0.5f : 0.14f;
         Gdk.RGBA rgba = { 0, 0, 0, (float) (dim_opacity * transition.value.clamp (0, 1)) };
         snapshot.append_color (rgba, target);
 
