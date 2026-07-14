@@ -9,7 +9,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     [GtkChild]
     private unowned Gtk.Overlay main_overlay;
     [GtkChild]
-    private unowned ErrorPage error_page;
+    private unowned Adw.ToolbarView error_view;
     [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
@@ -180,7 +180,11 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
     private void game_stopped (string? error) {
         if (error != null) {
-            error_page.show_error (_("Game Crashed"), error);
+            error_view.content = new ErrorPage () {
+                title = _("Game Crashed"),
+                description = error,
+            };
+
             stack.visible_child_name = "error";
 
             fullscreened = false;

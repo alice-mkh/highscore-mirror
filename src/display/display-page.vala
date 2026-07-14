@@ -25,7 +25,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     [GtkChild]
     private unowned Adw.Bin platform_area;
     [GtkChild]
-    private unowned ErrorPage error_page;
+    private unowned Adw.ToolbarView error_view;
     [GtkChild]
     private unowned Gtk.MenuButton primary_menu_button;
     [GtkChild]
@@ -593,19 +593,21 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             missing_firmware = firmware;
 
-            error_page.show_error (
-                _("Missing Firmware"),
-                description,
-                "preferences-firmware-symbolic",
-                _("Install _Firmware"),
-                "game.install-firmware"
-            );
+            error_view.content = new ErrorPage () {
+                icon_name = "preferences-firmware-symbolic",
+                title = _("Missing Firmware"),
+                description = description,
+                has_button = true,
+                button_label = _("Install _Firmware"),
+                button_action = "game.install-firmware",
+            };
         } else {
             DBusError.strip_remote_error (e);
-            error_page.show_error (
-                _("Unable to run the game"),
-                _("Failed to start the game: %s").printf (e.message)
-            );
+
+            error_view.content = new ErrorPage () {
+                title = _("Unable to run the game"),
+                description = _("Failed to start the game: %s").printf (e.message),
+            };
 
             was_restarting = false;
         }
@@ -701,7 +703,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             yield runner.stop ();
         } catch (Error e) {
-            error_page.show_error (_("Unable to stop core"), e.message);
+            error_view.content = new ErrorPage () {
+                title = _("Unable to stop core"),
+                description = e.message,
+            };
             set_page ("error");
             return;
         }
@@ -731,25 +736,27 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 );
 
                 if (suggested_core != null && suggested_core.extension != null) {
-                    error_page.show_error (
-                        _("Missing Core"),
-                        _("Install %s extension to run the game").printf (suggested_core.name),
-                        "application-x-addon-symbolic",
-                        _("Install _Extension"),
-                        "game.install-extension",
-                        suggested_core.extension
-                    );
+                    error_view.content = new ErrorPage () {
+                        icon_name = "application-x-addon-symbolic",
+                        title = _("Missing Core"),
+                        description = _("Install %s extension to run the game").printf (suggested_core.name),
+                        has_button = true,
+                        button_label = _("Install _Extension"),
+                        button_action = "game.install-extension",
+                        button_action_target = suggested_core.extension,
+                    };
 
                     set_page ("error");
                     return;
                 }
             }
 
-            error_page.show_error (
-                _("Missing Core"),
-                _("No %s core found").printf (platform.name),
-                "application-x-addon-symbolic"
-            );
+            error_view.content = new ErrorPage () {
+                icon_name = "application-x-addon-symbolic",
+                title = _("Missing Core"),
+                description = _("No %s core found").printf (platform.name),
+            };
+
             set_page ("error");
             return;
         }
@@ -768,7 +775,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             if (error == null)
                 return;
 
-            error_page.show_error (_("Game Crashed"), error);
+            error_view.content = new ErrorPage () {
+                title = _("Game Crashed"),
+                description = error,
+            };
+
             set_page ("error");
         });
 
@@ -885,14 +896,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             );
         }
 
-        error_page.show_error (
-            _("Game Powered Off"),
-            _("Press Restart to continue"),
-            "system-shutdown-symbolic",
-            _("Restart"),
-            "game.start-after-poweroff",
-            null
-        );
+        error_view.content = new ErrorPage () {
+            icon_name = "system-shutdown-symbolic",
+            title = _("Game Powered Off"),
+            description = _("Press Restart to continue"),
+            has_button = true,
+            button_label = _("Restart"),
+            button_action = "game.start-after-poweroff",
+        };
+
         set_page ("error");
 
         if (secondary_window != null) {

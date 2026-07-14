@@ -58,7 +58,7 @@ template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
       StackPage {
         name: "error";
 
-        child: Adw.ToolbarView {
+        child: Adw.ToolbarView error_view {
           styles [
             "display",
             "background",
@@ -75,8 +75,6 @@ template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
               menu-model: primary_menu;
             }
           }
-
-          content: $HighscoreErrorPage error_page {};
         };
       }
     };

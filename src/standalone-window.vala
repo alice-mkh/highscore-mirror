@@ -13,7 +13,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Gtk.Revealer loading_revealer;
     [GtkChild]
-    private unowned ErrorPage error_page;
+    private unowned Adw.ToolbarView error_view;
 
     private DisplayPage? display_page;
 
@@ -64,6 +64,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
 
+        typeof (DropOverlay).ensure ();
         typeof (FadeInSpinner).ensure ();
     }
 
@@ -72,17 +73,13 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     public void show_error_with_button (string message, string? button_label) {
-        if (button_label != null) {
-            error_page.show_error (
-                _("Unable to run the game"),
-                message,
-                "dialog-error-symbolic",
-                button_label,
-                "window.error-clicked"
-            );
-        } else {
-            error_page.show_error (_("Unable to run the game"), message);
-        }
+        error_view.content = new ErrorPage () {
+            title = _("Unable to run the game"),
+            description = message,
+            has_button = button_label != null,
+            button_label = button_label,
+            button_action = "window.error-clicked",
+        };
 
         stack.visible_child_name = "error";
         fullscreened = false;

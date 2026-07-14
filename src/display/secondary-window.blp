@@ -120,7 +120,7 @@ template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
     StackPage {
       name: "error";
 
-      child: Adw.ToolbarView {
+      child: Adw.ToolbarView error_view {
         styles [
           "background",
         ]
@@ -129,8 +129,6 @@ template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
         Adw.HeaderBar {
           show-title: false;
         }
-
-        content: $HighscoreErrorPage error_page {};
       };
     }
   };

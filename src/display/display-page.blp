@@ -270,7 +270,7 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
       StackPage {
         name: "error";
 
-        child: Adw.ToolbarView {
+        child: Adw.ToolbarView error_view {
           styles [
             "background",
           ]
@@ -299,8 +299,6 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
               menu-model: primary_menu;
             }
           }
-
-          content: $HighscoreErrorPage error_page {};
         };
       }
     };
