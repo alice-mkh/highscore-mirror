@@ -37,5 +37,18 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
     ) requires (runner != null || snapshot != null) {
         return new ScreenSet (mode, game, runner, snapshot);
     }
+
+    public override string? get_effective_controller (Game game) {
+        var settings = new GameSettings (game).get_platform (WONDERSWAN);
+
+        if (settings.get_user_value ("rotated") == null) {
+            var metadata = game.metadata as Metadata;
+            settings.set_boolean ("rotated", metadata.vertical);
+        }
+
+        bool rotated = settings.get_boolean ("rotated");
+
+        return rotated ? "wonderswan-portrait" : "wonderswan-landscape";
+    }
 #endif
 }
