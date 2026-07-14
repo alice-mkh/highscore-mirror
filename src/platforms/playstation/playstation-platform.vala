@@ -40,6 +40,59 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }
+
+    public override PlatformController[] get_available_controllers (Game game) {
+        var metadata = game.metadata as Metadata;
+        var controller_flags = Overrides.get_controllers (metadata.disc_id);
+        bool is_digital = DIGITAL in controller_flags;
+        bool is_analog = ANALOG in controller_flags;
+        bool is_dualshock = DUALSHOCK in controller_flags;
+
+        var controller_set = create_controller_set (game);
+        PlatformController[] ret = {};
+
+        if (is_digital && (is_dualshock || is_analog)) {
+            ret += controller_set.get_controller ("playstation");
+            ret += controller_set.get_controller ("playstation-dualshock");
+        } else if (is_digital) {
+            ret += controller_set.get_controller ("playstation");
+        } else {
+            ret += controller_set.get_controller ("playstation-dualshock");
+        }
+
+        return ret;
+    }
+
+    public override string? get_effective_controller (Game game) {
+        var metadata = game.metadata as Metadata;
+        var controller_flags = Overrides.get_controllers (metadata.disc_id);
+        bool is_digital = DIGITAL in controller_flags;
+        bool is_analog = ANALOG in controller_flags;
+        bool is_dualshock = DUALSHOCK in controller_flags;
+
+        if (is_digital && (is_dualshock || is_analog)) {
+            var settings = new GameSettings (game).get_platform (PLAYSTATION);
+
+            var analog_mode = (AnalogMode) settings.get_enum ("analog-mode");
+
+            switch (analog_mode) {
+                case DIGITAL:
+                    return "playstation";
+                case ANALOG:
+                    return "playstation-dualshock";
+                case AUTO:
+                    var manager = InputDeviceManager.get_instance ();
+                    if (manager.get_prefers_analog_sticks (0))
+                        return "playstation-dualshock";
+                    else
+                        return "playstation";
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        return null;
+    }
 #endif
 
 #if RUNNER
