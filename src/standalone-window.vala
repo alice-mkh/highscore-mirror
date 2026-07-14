@@ -2,8 +2,6 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/standalone-window.ui")]
 public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
-    public signal void error_clicked ();
-
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]
@@ -56,31 +54,13 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
             self.add_to_library.begin ();
         });
 
-        install_action ("window.error-clicked", null, widget => {
-            var self = widget as StandaloneWindow;
-
-            self.error_clicked ();
-        });
-
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
 
-        typeof (DropOverlay).ensure ();
         typeof (FadeInSpinner).ensure ();
     }
 
-    public void show_error (string message) {
-        show_error_with_button (message, null);
-    }
-
-    public void show_error_with_button (string message, string? button_label) {
-        error_view.content = new ErrorPage () {
-            title = _("Unable to run the game"),
-            description = message,
-            has_button = button_label != null,
-            button_label = button_label,
-            button_action = "window.error-clicked",
-        };
-
+    public void show_error (ErrorPage page) {
+        error_view.content = page;
         stack.visible_child_name = "error";
         fullscreened = false;
     }

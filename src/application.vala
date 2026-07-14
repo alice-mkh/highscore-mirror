@@ -186,7 +186,10 @@ public class Highscore.Application : Adw.Application {
             yield run_files (files);
         } catch (Error e) {
             var window = new StandaloneWindow (this);
-            window.show_error (_("Failed to open file: %s").printf (e.message));
+            window.show_error (new ErrorPage () {
+                title = _("Failed to open game"),
+                description = e.message,
+            });
             window.present ();
         }
     }
@@ -278,7 +281,10 @@ public class Highscore.Application : Adw.Application {
 
             loader.add_files (new_files);
         } catch (Error e) {
-            window.show_error (_("Failed to open file: %s").printf (e.message));
+            window.show_error (new ErrorPage () {
+                title = _("Failed to open game"),
+                description = e.message,
+            });
         }
     }
 
@@ -295,12 +301,6 @@ public class Highscore.Application : Adw.Application {
 
         var loader = new GameLoader ();
         loader.add_files (files);
-
-        window.error_clicked.connect (() => {
-            run_files_error_clicked.begin (loader, window, () => {
-                run_files.callback ();
-            });
-        });
 
         do {
             window.reset ();
@@ -322,10 +322,21 @@ public class Highscore.Application : Adw.Application {
                 try {
                     throw error;
                 } catch (GameLoaderError.MISSING_MEDIA e) {
-                    window.show_error_with_button (
-                        e.message,
-                        _("_Add Files")
-                    );
+                    var page = new ErrorPage () {
+                        icon_name = "media-optical-symbolic",
+                        title = _("Missing Media"),
+                        description = e.message,
+                        has_button = true,
+                        button_label = _("Add Files"),
+                    };
+
+                    page.button_clicked.connect (() => {
+                        run_files_error_clicked.begin (loader, window, () => {
+                            run_files.callback ();
+                        });
+                    });
+
+                    window.show_error (page);
 
                     ulong close_request_cb_id = window.close_request.connect (() => {
                         window = null;
@@ -342,7 +353,10 @@ public class Highscore.Application : Adw.Application {
                         window.disconnect (close_request_cb_id);
                     }
                 } catch (Error e) {
-                    window.show_error (e.message);
+                    window.show_error (new ErrorPage () {
+                        title = _("Unable to run the game"),
+                        description = e.message,
+                    });
 
                     release ();
                     return;
