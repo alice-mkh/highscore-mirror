@@ -37,6 +37,14 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }
+
+    public override PlatformController[] get_available_controllers (Game game) {
+        var metadata = game.metadata as Metadata;
+        var id = metadata.supports_6_button_pad () ? "mega-drive-6button" : "mega-drive";
+        var controller_set = create_controller_set (game);
+
+        return { controller_set.get_controller (id) };
+    }
 #endif
 
 #if RUNNER
