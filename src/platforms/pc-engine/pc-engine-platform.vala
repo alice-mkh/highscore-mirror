@@ -48,6 +48,15 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }
+
+    public override string? get_effective_controller (Game game) {
+        var settings = new GameSettings (game).get_platform (PC_ENGINE);
+
+        if (settings.get_boolean ("six-button-controller"))
+            return "pc-engine-6button";
+
+        return "pc-engine";
+    }
 #endif
 
 #if RUNNER
