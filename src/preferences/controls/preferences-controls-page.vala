@@ -4,6 +4,8 @@
 public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     private const int N_BUILTIN_GROUPS = 0;
 
+    public Game? game { get; construct; }
+
     public PlatformController controller { get; set; }
 
     public KeyboardBindings? keyboard_bindings { get; private set; }
@@ -26,14 +28,21 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     private Settings state_settings;
     private string? error_message;
 
+    public PreferencesControlsPage (Game? game) {
+        Object (game: game);
+    }
+
     construct {
         settings = new Settings ("app.drey.Highscore");
-        state_settings = new Settings ("app.drey.Highscore.state");
 
-        if (state_settings.get_user_value ("last-controller") != null) {
-            var last_controller = state_settings.get_string ("last-controller");
+        if (game == null) {
+            state_settings = new Settings ("app.drey.Highscore.state");
 
-            controller_selector.try_select_controller (last_controller);
+            if (state_settings.get_user_value ("last-controller") != null) {
+                var last_controller = state_settings.get_string ("last-controller");
+
+                controller_selector.try_select_controller (last_controller);
+            }
         }
 
         groups = new HashTable<string, Adw.PreferencesGroup> (str_hash, str_equal);
@@ -76,12 +85,13 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         diagram.controller = controller;
 
-        config = new ControlsConfig (controller.id, controller.game);
+        config = new ControlsConfig (controller.id, game);
 
         setup_device ();
         populate ();
 
-        state_settings.set_string ("last-controller", controller.id);
+        if (game == null)
+            state_settings.set_string ("last-controller", controller.id);
     }
 
     private void setup_device () {

@@ -2,6 +2,16 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/controller-selector.ui")]
 public class Highscore.ControllerSelector : Adw.Bin {
+    public Game? game { get; set; }
+    public bool has_multiple {
+        get {
+            if (dropdown.model == null)
+                return false;
+
+            return dropdown.model.get_n_items () > 1;
+        }
+    }
+
     public PlatformController controller {
         get {
             return dropdown.selected_item as PlatformController;
@@ -37,17 +47,36 @@ public class Highscore.ControllerSelector : Adw.Bin {
         );
 
         dropdown.model = create_model ();
+
+        notify["game"].connect (() => {
+            dropdown.model = create_model ();
+            dropdown.enable_search = game == null;
+
+            notify_property ("controller");
+            notify_property ("has-multiple");
+        });
     }
 
     private ListModel create_model () {
-        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
+        var platforms = new List<Platform> ();
+
+        if (game != null) {
+            var platform = game.platform;
+
+            platforms.append (platform);
+
+            foreach (var adapter in platform.get_adapter_platforms ())
+                platforms.append (adapter);
+        } else {
+            platforms = PlatformRegister.get_instance ().get_all_platforms ();
+        }
 
         var models = new ListStore (typeof (ListModel));
 
         foreach (var platform in platforms) {
-            var controller_set = platform.create_controller_set (null);
+            var controller_set = platform.create_controller_set (game);
 
-            if (controller_set.platform != platform.platform)
+            if (game == null && controller_set.platform != platform.platform)
                 continue;
 
             var controllers = controller_set.get_controllers ();
@@ -81,6 +110,11 @@ public class Highscore.ControllerSelector : Adw.Bin {
         var register = PlatformRegister.get_instance ();
 
         return register.get_platform (platform).name;
+    }
+
+    [GtkCallback]
+    private bool get_headers_visible (Game? game) {
+        return game == null;
     }
 
     [GtkCallback]

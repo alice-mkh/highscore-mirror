@@ -49,7 +49,11 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
 
           content: Adw.ToolbarView {
             [top]
-            Adw.HeaderBar {}
+            Adw.HeaderBar {
+              title-widget: Adw.LayoutSlot {
+                id: "title";
+              };
+            }
 
             content: CenterBox {
               orientation: vertical;
@@ -187,6 +191,10 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
         content: Adw.ToolbarView {
           [top]
           Adw.HeaderBar {
+            title-widget: Adw.LayoutSlot {
+              id: "title";
+            };
+
             [end]
             Adw.LayoutSlot {
               id: "reset";
@@ -241,6 +249,10 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
         content: Adw.ToolbarView {
           [top]
           Adw.HeaderBar {
+            title-widget: Adw.LayoutSlot {
+              id: "title";
+            };
+
             [end]
             Adw.LayoutSlot {
               id: "reset";
@@ -267,8 +279,17 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
         };
       }
 
+      [title]
+      Adw.WindowTitle {
+        title: bind template.title;
+        subtitle: bind template.game as <$HighscoreGame>.title;
+      }
+
       [dropdown]
-      $HighscoreControllerSelector controller_selector {}
+      $HighscoreControllerSelector controller_selector {
+        game: bind template.game;
+        visible: bind controller_selector.has-multiple;
+      }
 
       [reset]
       Button {

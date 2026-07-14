@@ -1,6 +1,5 @@
 using Gtk 4.0;
 using Adw 1;
-using Lfb 0.0;
 
 template $HighscoreControllerSelector: Adw.Bin {
   child: DropDown dropdown {
@@ -22,6 +21,7 @@ template $HighscoreControllerSelector: Adw.Bin {
     header-factory: BuilderListItemFactory {
       template ListHeader {
         child: Label {
+          visible: bind $get_headers_visible(template.item as <$HighscorePlatformController>.game);
           label: bind $get_platform_name(template.item as <$HighscorePlatformController>.platform);
           xalign: 0;
           ellipsize: end;

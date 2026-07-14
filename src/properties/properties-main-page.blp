@@ -141,7 +141,8 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
             Adw.ActionRow {
               title: _("_Controls");
               use-underline: true;
-              sensitive: false;
+              activatable: true;
+              action-name: "properties.controls";
 
               Image {
                 icon-name: "go-next-symbolic";

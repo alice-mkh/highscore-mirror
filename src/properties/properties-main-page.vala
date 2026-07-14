@@ -51,6 +51,13 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
             );
         });
 
+        install_action ("properties.controls", null, widget => {
+            var self = widget as PropertiesMainPage;
+            var dialog = new PropertiesControlsDialog (self.game);
+
+            dialog.present (self);
+        });
+
         install_action ("game.edit-title", null, widget => {
             var self = widget as PropertiesMainPage;
             self.edit_title.begin ();
