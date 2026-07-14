@@ -11,6 +11,7 @@ public class Highscore.DropOverlay : Gtk.Widget {
         set { overlay.child = value; }
     }
 
+    public bool enabled { get; set; default = true; }
     public string title { get; set; default = ""; }
     public string icon_name { get; set; default = ""; }
 
@@ -46,6 +47,13 @@ public class Highscore.DropOverlay : Gtk.Widget {
         });
 
         add_controller (target);
+
+        notify["enabled"].connect (() => {
+            if (enabled)
+                target.propagation_phase = BUBBLE;
+            else
+                target.propagation_phase = NONE;
+        });
     }
 
     static construct {
