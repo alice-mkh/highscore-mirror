@@ -44,6 +44,10 @@ private class Highscore.GameLoader : Object {
         return added;
     }
 
+    public Platform? get_platform () {
+        return platform;
+    }
+
     public async Game try_load () throws Error requires (files.length > 0) {
         Mutex mutex = {};
 

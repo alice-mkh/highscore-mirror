@@ -194,23 +194,15 @@ public class Highscore.Application : Adw.Application {
         }
     }
 
-    private async File[] open_files () throws Error {
+    private async File[] open_files (Platform? platform = null) throws Error {
         var dialog = new Gtk.FileDialog ();
         ListModel? files_model = null;
 
         var register = PlatformRegister.get_instance ();
 
         var filters = new ListStore (typeof (Gtk.FileFilter));
-        var all_filter = new Gtk.FileFilter ();
-        all_filter.name = _("All Games");
 
-        foreach (var mime_type in register.list_mime_types ())
-            all_filter.add_mime_type (mime_type);
-
-        filters.append (all_filter);
-
-        var platforms = register.get_all_platforms ();
-        foreach (var platform in platforms) {
+        if (platform != null) {
             var filter = new Gtk.FileFilter () {
                 name = platform.name,
             };
@@ -219,6 +211,26 @@ public class Highscore.Application : Adw.Application {
                 filter.add_mime_type (mime_type);
 
             filters.append (filter);
+        } else {
+            var all_filter = new Gtk.FileFilter ();
+            all_filter.name = _("All Games");
+
+            foreach (var mime_type in register.list_mime_types ())
+                all_filter.add_mime_type (mime_type);
+
+            filters.append (all_filter);
+
+            var platforms = register.get_all_platforms ();
+            foreach (var p in platforms) {
+                var filter = new Gtk.FileFilter () {
+                    name = p.name,
+                };
+
+                foreach (var mime_type in p.mime_types)
+                    filter.add_mime_type (mime_type);
+
+                filters.append (filter);
+            }
         }
 
         dialog.filters = filters;
@@ -277,7 +289,7 @@ public class Highscore.Application : Adw.Application {
 
     private async void run_files_error_clicked (GameLoader loader, StandaloneWindow window) {
         try {
-            var new_files = yield open_files ();
+            var new_files = yield open_files (loader.get_platform ());
 
             loader.add_files (new_files);
         } catch (Error e) {
