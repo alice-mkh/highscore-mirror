@@ -99,6 +99,50 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }
+
+    public override PlatformController[] get_available_controllers (Game game) {
+        var metadata = game.metadata as Metadata;
+        var models = metadata.get_supported_models ();
+        PlatformController[] ret = {};
+
+        if (Hs.GameBoyModel.GAME_BOY in models ||
+            Hs.GameBoyModel.GAME_BOY_POCKET in models ||
+            Hs.GameBoyModel.GAME_BOY_COLOR in models ||
+            Hs.GameBoyModel.GAME_BOY_ADVANCE in models) {
+            var controller_set = create_controller_set (game);
+
+            ret += controller_set.get_controller ("game-boy");
+        }
+
+        if (Hs.GameBoyModel.SUPER_GAME_BOY in models ||
+            Hs.GameBoyModel.SUPER_GAME_BOY_2 in models) {
+            var register = PlatformRegister.get_instance ();
+            var sgb_platform = register.get_platform (SUPER_GAME_BOY);
+            var controller_set = sgb_platform.create_controller_set (game);
+
+            ret += controller_set.get_controller ("super-nes");
+        }
+
+        return ret;
+    }
+
+    public override string? get_effective_controller (Game game) {
+        var settings = new GameSettings (game).get_platform (GAME_BOY);
+
+        if (settings.get_user_value ("model") == null) {
+            var metadata = game.metadata as Metadata;
+            var model = metadata.get_default_model ();
+            settings.set_string ("model", Model.to_string (model));
+        }
+
+        var model = (Hs.GameBoyModel) settings.get_enum ("model");
+        if (model == Hs.GameBoyModel.SUPER_GAME_BOY ||
+            model == Hs.GameBoyModel.SUPER_GAME_BOY_2) {
+            return "super-nes";
+        }
+
+        return "game-boy";
+    }
 #endif
 
 #if RUNNER
