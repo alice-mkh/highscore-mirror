@@ -45,6 +45,30 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }
+
+    public override PlatformController[] get_available_controllers (Game game) {
+        var metadata = game.metadata as Metadata;
+        var accessory = metadata.get_accessory ();
+        string id;
+
+        switch (accessory) {
+            case NONE:
+                id = "master-system";
+                break;
+            case LIGHT_PHASER:
+                id = "master-system-light-phaser";
+                break;
+            case PADDLE:
+                id = "master-system-paddle";
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        var controller_set = create_controller_set (game);
+
+        return { controller_set.get_controller (id) };
+    }
 #endif
 
 #if RUNNER
