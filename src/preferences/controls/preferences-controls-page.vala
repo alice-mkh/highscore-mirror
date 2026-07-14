@@ -38,6 +38,9 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         if (game != null) {
             var controller_type = get_controller_from_runner ();
 
+            if (controller_type == null)
+                controller_type = game.platform.get_effective_controller (game);
+
             if (controller_type != null)
                 controller_selector.try_select_controller (controller_type);
         } else {

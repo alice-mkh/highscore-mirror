@@ -107,6 +107,26 @@ public abstract class Highscore.Platform : Object {
         return color_correction_preferences;
     }
 
+    public virtual PlatformController[] get_available_controllers (Game game) {
+        PlatformController[] ret = {};
+
+        var controller_set = create_controller_set (game);
+        foreach (var controller in controller_set.get_controllers ())
+            ret += controller;
+
+        foreach (var adapter in adapter_platforms) {
+            controller_set = adapter.create_controller_set (game);
+            foreach (var controller in controller_set.get_controllers ())
+                ret += controller;
+        }
+
+        return ret;
+    }
+
+    public virtual string? get_effective_controller (Game game) {
+        return null;
+    }
+
     public List<ColorCorrectionPreference> get_all_color_correction_preferences () {
         var result = new List<ColorCorrectionPreference> ();
 

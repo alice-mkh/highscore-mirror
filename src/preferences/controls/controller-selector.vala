@@ -58,19 +58,17 @@ public class Highscore.ControllerSelector : Adw.Bin {
     }
 
     private ListModel create_model () {
-        var platforms = new List<Platform> ();
-
         if (game != null) {
-            var platform = game.platform;
+            var controllers = game.platform.get_available_controllers (game);
+            var model = new ListStore (typeof (PlatformController));
 
-            platforms.append (platform);
+            foreach (var controller in controllers)
+                model.append (controller);
 
-            foreach (var adapter in platform.get_adapter_platforms ())
-                platforms.append (adapter);
-        } else {
-            platforms = PlatformRegister.get_instance ().get_all_platforms ();
+            return model;
         }
 
+        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
         var models = new ListStore (typeof (ListModel));
 
         foreach (var platform in platforms) {
