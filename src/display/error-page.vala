@@ -1,7 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ErrorPage : Adw.Bin {
-    private Adw.StatusPage status_page;
+    public signal void button_clicked ();
+    public signal bool drop (Gdk.FileList list);
 
     public string title { get; set; }
     public string icon_name { get; set; default = "dialog-error-symbolic"; }
@@ -12,8 +13,12 @@ public class Highscore.ErrorPage : Adw.Bin {
     public string? button_action { get; set; }
     public Variant? button_action_target { get; set; }
 
+    public bool drop_enabled { get; set; }
+    public string drop_title { get; set; default = ""; }
+    public string drop_icon_name { get; set; default = ""; }
+
     construct {
-        status_page = new Adw.StatusPage ();
+        var status_page = new Adw.StatusPage ();
 
         bind_property ("title", status_page, "title", SYNC_CREATE);
         bind_property ("icon-name", status_page, "icon-name", SYNC_CREATE);
@@ -26,6 +31,7 @@ public class Highscore.ErrorPage : Adw.Bin {
         };
         button.add_css_class ("pill");
         button.add_css_class ("suggested-action");
+        button.clicked.connect (() => button_clicked ());
 
         bind_property ("has-button", button, "visible", SYNC_CREATE);
         bind_property ("button-label", button, "label", SYNC_CREATE);
@@ -34,6 +40,16 @@ public class Highscore.ErrorPage : Adw.Bin {
 
         status_page.child = button;
 
-        child = status_page;
+        var overlay = new DropOverlay () {
+            child = status_page,
+        };
+
+        overlay.drop.connect (list => drop (list));
+
+        bind_property ("drop-enabled", overlay, "enabled", SYNC_CREATE);
+        bind_property ("drop-title", overlay, "title", SYNC_CREATE);
+        bind_property ("drop-icon-name", overlay, "icon-name", SYNC_CREATE);
+
+        child = overlay;
     }
 }

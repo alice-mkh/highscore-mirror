@@ -328,12 +328,27 @@ public class Highscore.Application : Adw.Application {
                         description = e.message,
                         has_button = true,
                         button_label = _("Add Files"),
+                        drop_enabled = true,
+                        drop_title = _("Drop Media to Open"),
+                        drop_icon_name = "document-open-symbolic",
                     };
 
                     page.button_clicked.connect (() => {
                         run_files_error_clicked.begin (loader, window, () => {
                             run_files.callback ();
                         });
+                    });
+
+                    page.drop.connect (list => {
+                        File[] new_files = {};
+
+                        foreach (var file in list.get_files ())
+                            new_files += file;
+
+                        bool ret = loader.add_files (new_files);
+                        run_files.callback ();
+
+                        return ret;
                     });
 
                     window.show_error (page);

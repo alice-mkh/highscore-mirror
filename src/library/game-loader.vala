@@ -21,7 +21,9 @@ private class Highscore.GameLoader : Object {
         existing_media = new HashTable<string, Media> (str_hash, str_equal);
     }
 
-    public void add_files (File[] new_files) {
+    public bool add_files (File[] new_files) {
+        bool added = false;
+
         foreach (var f in new_files) {
             try {
                 f = FileUtils.try_get_host_file (f);
@@ -36,7 +38,10 @@ private class Highscore.GameLoader : Object {
 
             files += f;
             uris.add (uri);
+            added = true;
         }
+
+        return added;
     }
 
     public async Game try_load () throws Error requires (files.length > 0) {
