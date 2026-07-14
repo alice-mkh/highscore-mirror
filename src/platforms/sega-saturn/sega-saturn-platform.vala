@@ -40,6 +40,47 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
     public override async Object? create_proxy (DBusConnection connection, string path) throws Error {
         return yield connection.get_proxy<Proxy> (null, path);
     }
+
+    public override PlatformController[] get_available_controllers (Game game) {
+        var metadata = game.metadata as Metadata;
+
+        var controller_set = create_controller_set (game);
+        PlatformController[] ret = {};
+
+        ret += controller_set.get_controller ("sega-saturn");
+
+        if (metadata.supports_3d_control_pad ())
+            ret += controller_set.get_controller ("sega-saturn-3d-pad");
+
+        return ret;
+    }
+
+    public override string? get_effective_controller (Game game) {
+        var metadata = game.metadata as Metadata;
+
+        if (metadata.supports_3d_control_pad ()) {
+            var settings = new GameSettings (game).get_platform (SEGA_SATURN);
+
+            var analog_mode = (AnalogMode) settings.get_enum ("analog-mode");
+
+            switch (analog_mode) {
+                case DIGITAL:
+                    return "sega-saturn";
+                case ANALOG:
+                    return "sega-saturn-3d-pad";
+                case AUTO:
+                    var manager = InputDeviceManager.get_instance ();
+                    if (manager.get_prefers_analog_sticks (0))
+                        return "sega-saturn-3d-pad";
+                    else
+                        return "sega-saturn";
+                default:
+                    assert_not_reached ();
+            }
+        }
+
+        return null;
+    }
 #endif
 
 #if RUNNER
