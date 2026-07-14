@@ -35,7 +35,12 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     construct {
         settings = new Settings ("app.drey.Highscore");
 
-        if (game == null) {
+        if (game != null) {
+            var controller_type = get_controller_from_runner ();
+
+            if (controller_type != null)
+                controller_selector.try_select_controller (controller_type);
+        } else {
             state_settings = new Settings ("app.drey.Highscore.state");
 
             if (state_settings.get_user_value ("last-controller") != null) {
@@ -68,6 +73,24 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
             self.reset_bindings ();
         });
+    }
+
+    private string? get_controller_from_runner () {
+        var app = GLib.Application.get_default () as Application;
+        var window = app.get_window_for_game (game);
+        if (window == null)
+            return null;
+
+        var runner = window.runner;
+        uint n = runner.get_n_players ();
+
+        for (uint i = 0; i < n; i++) {
+            var controller_type = runner.get_controller_type (i);
+            if (controller_type != null)
+                return controller_type;
+        }
+
+        return null;
     }
 
     private void update_controller () {
