@@ -799,10 +799,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         this.runner = runner;
         view.runner = runner;
 
-        if (first_time) {
+        if (first_time)
             view.clear_snapshot (false);
-            view.grab_focus ();
-        }
 
         runner.screen_set.secondary_layout_changed.connect (() => {
             update_secondary_window ();
@@ -879,6 +877,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         update_autosave ();
         update_actions ();
+
+        view.grab_focus ();
     }
 
     private async void power_off () {
