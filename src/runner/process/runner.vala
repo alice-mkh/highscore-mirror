@@ -34,6 +34,8 @@ public class Highscore.Runner : Object {
 
     private List<void*> scheduled_adjusts;
 
+    private double last_volume;
+
     public Runner (
         Hs.Core core,
         SharedVideoBuffer video_buffer,
@@ -133,9 +135,14 @@ public class Highscore.Runner : Object {
         core.run_frame ();
 
         if (renderer != null && renderer.end_frame ()) {
+
             video_buffer.lock ();
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
-            video_buffer.set_volume (player.get_volume ());
+
+            var volume = player.get_volume ();
+            video_buffer.set_volume (last_volume - volume);
+            last_volume = volume;
+
             video_buffer.unlock ();
 
             redraw ();
