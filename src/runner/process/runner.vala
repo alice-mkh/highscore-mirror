@@ -140,7 +140,9 @@ public class Highscore.Runner : Object {
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
 
             var volume = player.get_volume ();
-            video_buffer.set_volume (last_volume - volume);
+            video_buffer.set_volume (
+                ((last_volume - volume) * 10.0).clamp (-1.0, 1.0)
+            );
             last_volume = volume;
 
             video_buffer.unlock ();
