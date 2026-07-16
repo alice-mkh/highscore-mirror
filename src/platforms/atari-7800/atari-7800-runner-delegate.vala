@@ -38,13 +38,25 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
 
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (ATARI_7800) as Proxy;
-        Hs.Atari7800Controller controllers[2];
+        var metadata = runner.game.metadata as Metadata;
+        var controllers = metadata.get_controllers ();
 
         for (int i = 0; i < 2; i++) {
-            controllers[i] = yield proxy.get_controller (i);
+            yield proxy.set_controller (i, controllers[i]);
 
-            if (controllers[i] == LIGHTGUN)
-                runner.set_controller_type (i, "atari-7800-lightgun");
+            switch (controllers[i]) {
+                case NONE:
+                    runner.set_controller_type (i, null);
+                    break;
+                case JOYSTICK:
+                    runner.set_controller_type (i, "atari-7800");
+                    break;
+                case LIGHTGUN:
+                    runner.set_controller_type (i, "atari-7800-lightgun");
+                    break;
+                default:
+                    assert_not_reached ();
+            }
         }
 
         n_players = (controllers[1] == NONE) ? 1 : 2;

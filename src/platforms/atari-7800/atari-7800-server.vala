@@ -7,9 +7,9 @@ public class Highscore.Atari7800.Server : PlatformServer {
         Object (runner: runner);
     }
 
-    public async Hs.Atari7800Controller get_controller (uint player) throws Error {
+    public async void set_controller (uint port, Hs.Atari7800Controller controller) throws Error {
         var atari_core = core as Hs.Atari7800Core;
-        return atari_core.get_controller (player);
+        atari_core.set_controller (port, controller);
     }
 
     public async Hs.Atari7800Difficulty get_default_difficulty (uint player) throws Error {
@@ -31,7 +31,7 @@ public class Highscore.Atari7800.Server : PlatformServer {
 }
 #else
 public interface Highscore.Atari7800.Proxy : Object {
-    public abstract async Hs.Atari7800Controller get_controller (uint player) throws Error;
+    public abstract async void set_controller (uint port, Hs.Atari7800Controller controller) throws Error;
     public abstract async Hs.Atari7800Difficulty get_default_difficulty (uint player) throws Error;
     public abstract async void press_pause () throws Error;
     public abstract async void press_select () throws Error;
