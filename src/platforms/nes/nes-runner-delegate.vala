@@ -20,8 +20,6 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     public override async void after_load () throws Error {
         var proxy = runner.get_platform_proxy (NES) as Proxy;
 
-        n_players = yield proxy.get_players ();
-
         var metadata = runner.game.metadata as Metadata;
         var system = metadata.system;
 
@@ -36,21 +34,29 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
 
         switch (metadata.accessory) {
             case ZAPPER:
+                yield proxy.set_accessory (Hs.NesAccessory.ZAPPER);
                 runner.set_controller_type (0, "nes-zapper");
                 break;
             case ARKANOID:
+                yield proxy.set_accessory (Hs.NesAccessory.ARKANOID);
                 runner.set_controller_type (0, "nes-paddle");
                 break;
             case FOUR_PLAYERS:
+                yield proxy.set_accessory (Hs.NesAccessory.FOUR_PLAYER);
                 break;
             default:
+                yield proxy.set_accessory (Hs.NesAccessory.NONE);
                 break;
         }
 
         bool has_mic = (system == FAMICOM);
 
-        for (int i = 0; i < Hs.NES_MAX_PLAYERS; i++)
-            runner.set_control_enabled (i, "toggle-mic", has_mic && i == 1);
+        for (int i = 0; i < Hs.NES_MAX_PLAYERS; i++) {
+            if (runner.get_controller_type (i) == "nes")
+                runner.set_control_enabled (i, "toggle-mic", has_mic && i == 1);
+        }
+
+        n_players = yield proxy.get_players ();
     }
 
     public override async void after_reset (bool hard) throws Error {

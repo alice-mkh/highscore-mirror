@@ -11,9 +11,16 @@ public class Highscore.Nes.Server : PlatformServer {
         var nes_core = core as Hs.NesCore;
         return nes_core.get_players ();
     }
+
+    public async void set_accessory (Hs.NesAccessory accessory) throws Error {
+        var nes_core = core as Hs.NesCore;
+        nes_core.set_accessory (accessory);
+    }
 }
 #else
 public interface Highscore.Nes.Proxy : Object {
     public abstract async uint get_players () throws Error;
+
+    public abstract async void set_accessory (Hs.NesAccessory accessory) throws Error;
 }
 #endif
