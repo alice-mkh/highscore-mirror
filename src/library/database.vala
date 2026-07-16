@@ -367,9 +367,9 @@ private class Highscore.Database : Object {
         if (metadata != null) {
             int required_version = metadata.get_version ();
 
-            if (version < required_version) {
+            if (version != required_version) {
                 throw new DatabaseError.INVALID_GAME (
-                    "Outdated metadata version %d, should be %d",
+                    "Wrong metadata version %d, should be %d",
                     version, required_version
                 );
             }
