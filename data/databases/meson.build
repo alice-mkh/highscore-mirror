@@ -1,4 +1,5 @@
 highscore_databases = [
+  'atari-7800-controllers',
   'atari-lynx-rotation',
   'game-boy-gba-games',
   'master-system-accessories',
