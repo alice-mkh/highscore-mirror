@@ -154,7 +154,7 @@ Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
-Fragment=../shared/blank-overscan/blank-overscan.fs
+Fragment=blank-overscan.fs
 
 [Pass 10]
 Vertex=crt-cyclon/crt-cyclon.vs
