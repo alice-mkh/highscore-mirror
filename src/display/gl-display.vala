@@ -1704,6 +1704,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Graphene.Rect? get_display_bounds () {
+        if (next_texture == null)
+            return null;
+
         int widget_width = get_width ();
         int widget_height = get_height ();
 
