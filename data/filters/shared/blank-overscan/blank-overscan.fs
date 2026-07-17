@@ -16,10 +16,8 @@ vec4 hs_main() {
       uv.y = clamp(line, 0.0, u_sourceSize.y);
     }
 
-    if (uv.x < overscan.x || uv.x > (u_sourceSize.x - overscan.z) ||
-        uv.y < overscan.y || uv.y > (u_sourceSize.y - overscan.w)) {
+    if (uv.y < overscan.y || uv.y > (u_sourceSize.y - overscan.w))
       return vec4(0.0);
-    }
   }
 
   return texture(u_source, v_texCoord);
