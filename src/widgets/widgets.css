@@ -14,6 +14,11 @@ drop-overlay {
   box-shadow: none;
 }
 
+
+.dim-background {
+  background: rgb(0 0 0 / var(--dim-opacity));
+}
+
 drop-overlay .overlay-status {
   color: var(--accent-color);
   background-color: color-mix(in srgb, var(--accent-bg-color) 8%, transparent);

@@ -93,13 +93,10 @@ template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
             notify::child-revealed => $spinner_revealed_cb();
 
             child: Adw.Bin {
-              styles [
-                "loading",
-              ]
-
               child: $HighscoreFadeInSpinner {
                 margin-top: bind template.top-inset;
                 margin-bottom: bind template.bottom-inset;
+                dim-background: true;
               };
             };
           }

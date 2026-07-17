@@ -7,6 +7,8 @@ public class Highscore.FadeInSpinner : Adw.Bin {
     private Gtk.Revealer revealer;
     private Adw.Animation timeout_animation;
 
+    public bool dim_background { get; set; }
+
     construct {
         can_target = false;
 
@@ -26,6 +28,13 @@ public class Highscore.FadeInSpinner : Adw.Bin {
         timeout_animation.follow_enable_animations_setting = false;
         timeout_animation.done.connect (() => {
             revealer.reveal_child = true;
+        });
+
+        notify["dim-background"].connect (() => {
+            if (dim_background)
+                spinner.add_css_class ("dim-background");
+            else
+                spinner.remove_css_class ("dim-background");
         });
     }
 

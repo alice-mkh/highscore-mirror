@@ -97,10 +97,6 @@ window.fullscreen .top-bar {
   }
 }
 
-.loading {
-  background: rgb(0 0 0 / 50%);
-}
-
 rumble-indicator {
   margin: 32px;
   -gtk-icon-size: 32px;

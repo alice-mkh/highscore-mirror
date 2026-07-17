@@ -222,14 +222,11 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
                 notify::child-revealed => $spinner_revealed_cb();
 
                 child: Adw.Bin {
-                  styles [
-                    "loading",
-                  ]
-
                   child: $HighscoreFadeInSpinner {
                     visible: bind template.standalone inverted;
                     margin-top: bind template.top-inset;
                     margin-bottom: bind template.bottom-inset;
+                    dim-background: true;
                   };
                 };
               }

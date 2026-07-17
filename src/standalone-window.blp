@@ -50,7 +50,9 @@ template $HighscoreStandaloneWindow: Adw.ApplicationWindow {
             margin-top: bind loading_fullscreen_view.top-bar-height;
             notify::child-revealed => $spinner_revealed_cb();
 
-            child: $HighscoreFadeInSpinner {};
+            child: $HighscoreFadeInSpinner {
+              dim-background: true;
+            };
           }
         };
       }
