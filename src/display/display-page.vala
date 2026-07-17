@@ -78,6 +78,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private Snapshot? startup_snapshot;
     private bool startup_load_state;
 
+    private bool is_fully_shown;
+
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
     }
@@ -196,6 +198,22 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         );
     }
 
+    public override void shown () {
+        is_fully_shown = true;
+
+        if (!loading) {
+            show_controller_notification ();
+            update_active ();
+            view.grab_focus ();
+        }
+
+        try {
+            Library.get_instance ().update_last_played (game);
+        } catch (Error e) {
+            critical ("Failed to update last played: %s", e.message);
+        }
+    }
+
     public override void hiding () {
         var window = get_root () as Gtk.Window;
 
@@ -203,6 +221,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         fullscreen_binding = null;
 
         window.unfullscreen ();
+
+        is_fully_shown = false;
     }
 
     private void update_actions () {
@@ -643,12 +663,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     public async void prepare_game_full (bool load_state) {
-        try {
-            Library.get_instance ().update_last_played (game);
-        } catch (Error e) {
-            critical ("Failed to update last played: %s", e.message);
-        }
-
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game);
             snapshot_manager.notify["quick-load-snapshot"].connect (update_actions);
@@ -821,8 +835,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
         }
 
-        show_controller_notification ();
-
         runner.controller_type_changed.connect (() => {
             if (show_controller_notification_id > 0)
                 Source.remove (show_controller_notification_id);
@@ -856,7 +868,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
 
         try {
-            if (settings.get_boolean ("pause-when-inactive") && !get_is_active ())
+            if (!is_fully_shown || (settings.get_boolean ("pause-when-inactive") && !get_is_active ()))
                 yield runner.pause ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -872,6 +884,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         update_paused ();
 
         loading = false;
+
+        show_controller_notification ();
 
         inhibit (LOGOUT);
 
@@ -925,6 +939,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private bool get_is_active () {
         assert (get_root () is Adw.ApplicationWindow);
+
+        if (!is_fully_shown)
+            return false;
 
         if (snapshots_open || menu_revealer.reveal_child)
             return false;
@@ -1157,6 +1174,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void show_controller_notification () {
+        if (!is_fully_shown)
+            return;
+
         var manager = InputDeviceManager.get_instance ();
 
         if (manager.touch_enabled) {
