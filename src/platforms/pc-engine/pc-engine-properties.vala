@@ -27,8 +27,8 @@ public class Highscore.PcEngine.Properties : PlatformProperties {
         if (can_toggle_sgx)
             settings.bind ("use-sgx", this, "use-sgx", DEFAULT);
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
-        group.title = register.get_platform (PC_ENGINE).name;
+        group.title = registry.get_platform (PC_ENGINE).name;
     }
 }

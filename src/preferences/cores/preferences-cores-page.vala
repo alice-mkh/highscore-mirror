@@ -10,8 +10,8 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
     private unowned Adw.PreferencesGroup installed_group;
 
     construct {
-        var register = CoreRegister.get_instance ();
-        var cores = register.get_cores ();
+        var registry = CoreRegistry.get_instance ();
+        var cores = registry.get_cores ();
 
         foreach (var core in cores) {
             var row = new Adw.ActionRow () {
@@ -36,7 +36,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
         create_preferred ();
 
         if (FlatpakUtils.is_flatpak ()) {
-            var suggested = register.get_suggested_cores ();
+            var suggested = registry.get_suggested_cores ();
             foreach (var suggestion in suggested) {
                 var row = new Adw.ActionRow () {
                     title = suggestion.name,
@@ -60,14 +60,14 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
     }
 
     private void create_preferred () {
-        var core_register = CoreRegister.get_instance ();
-        var platform_register = PlatformRegister.get_instance ();
-        var platforms = platform_register.get_all_platforms (
+        var core_registry = CoreRegistry.get_instance ();
+        var platform_registry = PlatformRegistry.get_instance ();
+        var platforms = platform_registry.get_all_platforms (
             INCLUDE_ADAPTERS
         );
 
         foreach (var platform in platforms) {
-            var cores = core_register.find_cores_for_platform (platform);
+            var cores = core_registry.find_cores_for_platform (platform);
             if (cores.length == 1)
                 continue;
 
@@ -103,7 +103,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
                     list_store.append (core);
 
                 var placeholder_model = new PlaceholderModel (list_store);
-                var preferred = core_register.get_preferred_core (platform);
+                var preferred = core_registry.get_preferred_core (platform);
 
                 row.expression = new Gtk.CClosureExpression (
                     typeof (string), null, {}, (Callback) get_core_name, null, null
@@ -119,10 +119,10 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
                     var item = row.selected_item as PlaceholderModel.Item;
 
                     if (item.object == null) {
-                        core_register.set_preferred_core (platform, null);
+                        core_registry.set_preferred_core (platform, null);
                     } else {
                         var core = item.object as Hs.CoreDescriptor;
-                        core_register.set_preferred_core (platform, core);
+                        core_registry.set_preferred_core (platform, core);
                     }
                 });
             }

@@ -183,8 +183,8 @@ namespace Highscore.DebugInfo {
     private void append_available_cores (StringBuilder builder) {
         builder.append ("Available cores:\n");
 
-        var register = CoreRegister.get_instance ();
-        var cores = register.get_cores ();
+        var registry = CoreRegistry.get_instance ();
+        var cores = registry.get_cores ();
         foreach (var core in cores) {
             builder.append (@"- $(core.id) $(core.version)");
 
@@ -200,13 +200,13 @@ namespace Highscore.DebugInfo {
     private void append_used_cores (StringBuilder builder) {
         builder.append ("Used cores:\n");
 
-        var register = CoreRegister.get_instance ();
-        var platforms = PlatformRegister.get_instance ().get_all_platforms (
+        var registry = CoreRegistry.get_instance ();
+        var platforms = PlatformRegistry.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS | SORT_BY_ID
         );
 
         foreach (var platform in platforms) {
-            var used_core = register.get_core_for_platform (platform);
+            var used_core = registry.get_core_for_platform (platform);
 
             string name;
 
@@ -224,7 +224,7 @@ namespace Highscore.DebugInfo {
     private void append_firmware (StringBuilder builder) {
         builder.append ("Firmware:\n");
 
-        var platforms = PlatformRegister.get_instance ().get_all_platforms (
+        var platforms = PlatformRegistry.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS | SORT_BY_ID
         );
 
@@ -324,17 +324,17 @@ namespace Highscore.DebugInfo {
     }
 
     private void append_filters (StringBuilder builder) {
-        var register = VideoFilterRegister.get_instance ();
+        var registry = VideoFilterRegistry.get_instance ();
 
         builder.append ("Filters:\n");
 
-        foreach (var filter in register.get_internal_filters ()) {
+        foreach (var filter in registry.get_internal_filters ()) {
             var name = filter.name;
 
             builder.append (@"- $name\n");
         }
 
-        foreach (var filter in register.get_user_filters ()) {
+        foreach (var filter in registry.get_user_filters ()) {
             var name = filter.name;
 
             builder.append (@"- $name\n");

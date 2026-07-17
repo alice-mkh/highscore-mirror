@@ -86,12 +86,12 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
     }
 
     private void create_platforms () {
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
         var platforms = new List<Platform> ();
 
         foreach (var platform in core.get_platforms ())
-            platforms.prepend (register.get_platform (platform));
+            platforms.prepend (registry.get_platform (platform));
 
         platforms.sort (Platform.compare_name);
 

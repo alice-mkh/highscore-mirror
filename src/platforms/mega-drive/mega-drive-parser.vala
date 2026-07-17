@@ -114,7 +114,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
 
         var checksum = fingerprint.replace ("mega-drive-", "");
 
-        var mcd_platform = PlatformRegister.get_instance ().get_platform (MEGA_CD);
+        var mcd_platform = PlatformRegistry.get_instance ().get_platform (MEGA_CD);
         var list = FirmwareManager.get_instance ().list_firmware_for_platform (mcd_platform);
 
         // Mega-CD firmware ROMs are valid MD ROMs, but we should skip them

@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.OverlayRegister : Object {
-    private static OverlayRegister instance;
+public class Highscore.OverlayRegistry : Object {
+    private static OverlayRegistry instance;
 
     private HashTable<string, OverlayDescription> overlays;
 
-    private OverlayRegister () {
+    private OverlayRegistry () {
         overlays = new HashTable<string, OverlayDescription> (str_hash, str_equal);
 
         try {
@@ -75,9 +75,9 @@ public class Highscore.OverlayRegister : Object {
         }
     }
 
-    public static OverlayRegister get_instance () {
+    public static OverlayRegistry get_instance () {
         if (instance == null)
-            instance = new OverlayRegister ();
+            instance = new OverlayRegistry ();
 
         return instance;
     }

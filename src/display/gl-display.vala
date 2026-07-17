@@ -318,9 +318,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private VideoFilter create_filter (string name) {
-        var register = VideoFilterRegister.get_instance ();
+        var registry = VideoFilterRegistry.get_instance ();
 
-        var desc = register.get_filter (name);
+        var desc = registry.get_filter (name);
         if (desc == null) {
             warning ("No such filter: %s, using nearest instead", name);
 

@@ -1,9 +1,9 @@
 highscore_sources = [
   'application.vala',
-  'core-register.vala',
+  'core-registry.vala',
   'main-window.vala',
   'platform.vala',
-  'platform-register.vala',
+  'platform-registry.vala',
   'runner-window.vala',
   'standalone-window.vala',
 ]
@@ -16,12 +16,12 @@ highscore_blueprints = [
 
 runner_sources = [
   'platform.vala',
-  'platform-register.vala',
+  'platform-registry.vala',
 ]
 
 search_provider_sources = [
   'platform.vala',
-  'platform-register.vala',
+  'platform-registry.vala',
   'search-provider.vala',
 ]
 

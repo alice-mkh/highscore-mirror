@@ -322,7 +322,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
 
         var platform = game.get_effective_platform ();
-        var core = CoreRegister.get_instance ().get_core_for_platform (platform);
+        var core = CoreRegistry.get_instance ().get_core_for_platform (platform);
 
         was_restarting = true;
 
@@ -384,7 +384,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             secondary_window.show_snapshot (snapshot);
 
         try {
-            var snapshot_core = CoreRegister.get_instance ().get_core (snapshot.core_name);
+            var snapshot_core = CoreRegistry.get_instance ().get_core (snapshot.core_name);
             var snapshot_platform = snapshot.platform;
 
             assert (snapshot_core != null);
@@ -663,14 +663,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             platform = snapshot.platform;
 
             if (load_state)
-                core = CoreRegister.get_instance ().get_core (snapshot.core_name);
+                core = CoreRegistry.get_instance ().get_core (snapshot.core_name);
         } else {
             load_state = false;
         }
 
         if (core == null) {
             platform = game.get_effective_platform ();
-            core = CoreRegister.get_instance ().get_core_for_platform (platform);
+            core = CoreRegistry.get_instance ().get_core_for_platform (platform);
         }
 
         if (load_state)
@@ -731,7 +731,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     ) {
         if (core == null) {
             if (FlatpakUtils.is_flatpak ()) {
-                var suggested_core = CoreRegister.get_instance ().get_suggested_core (
+                var suggested_core = CoreRegistry.get_instance ().get_suggested_core (
                     platform
                 );
 

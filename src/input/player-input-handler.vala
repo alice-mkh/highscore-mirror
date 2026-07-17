@@ -523,7 +523,7 @@ public class Highscore.PlayerInputHandler {
         if (!enable_touch)
             return;
 
-        var overlay = OverlayRegister.get_instance ().get_overlay (touch_overlay_name);
+        var overlay = OverlayRegistry.get_instance ().get_overlay (touch_overlay_name);
         if (overlay == null)
             return;
 

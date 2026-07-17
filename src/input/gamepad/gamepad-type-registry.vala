@@ -1,14 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadTypeRegister : Object {
-    private static GamepadTypeRegister? instance;
+public class Highscore.GamepadTypeRegistry : Object {
+    private static GamepadTypeRegistry? instance;
 
     private GamepadType unknown;
 
     private HashTable<string, GamepadType> id_to_type;
     private ListModel categories;
 
-    private GamepadTypeRegister () {}
+    private GamepadTypeRegistry () {}
 
     private ListModel to_model (GamepadType[] types) {
         var model = new ListStore (typeof (GamepadType));
@@ -54,9 +54,9 @@ public class Highscore.GamepadTypeRegister : Object {
         categories = model;
     }
 
-    public static GamepadTypeRegister get_instance () {
+    public static GamepadTypeRegistry get_instance () {
         if (instance == null)
-            instance = new GamepadTypeRegister ();
+            instance = new GamepadTypeRegistry ();
 
         return instance;
     }

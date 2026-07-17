@@ -32,10 +32,10 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         settings.bind ("model", this, "model", DEFAULT);
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
         var manager = FirmwareManager.get_instance ();
 
-        var sgb_platform = register.get_platform (SUPER_GAME_BOY);
+        var sgb_platform = registry.get_platform (SUPER_GAME_BOY);
 
         firmware_list = manager.list_firmware_for_platform (sgb_platform);
         firmware_list.changed.connect (update_error);
@@ -47,7 +47,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
             update_error ();
         });
 
-        group.title = register.get_platform (GAME_BOY).name;
+        group.title = registry.get_platform (GAME_BOY).name;
     }
 
     ~Properties () {

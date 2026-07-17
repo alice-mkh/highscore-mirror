@@ -31,9 +31,9 @@ public class Highscore.SegaSaturn.Properties : PlatformProperties {
             update ();
         }
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
-        controller_group.title = register.get_platform (SEGA_SATURN).name;
+        controller_group.title = registry.get_platform (SEGA_SATURN).name;
     }
 
     private void update () {

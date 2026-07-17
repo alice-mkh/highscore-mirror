@@ -220,10 +220,10 @@ public class Highscore.GameSettings : Object {
 
         var color_correction_prefs = game.platform.get_all_color_correction_preferences ();
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
         foreach (var pref in color_correction_prefs) {
-            var platform = register.get_platform (pref.platform);
+            var platform = registry.get_platform (pref.platform);
 
             if (!(pref.platform in platform_settings)) {
                 platform_settings[pref.platform] = platform.get_settings ();
@@ -238,7 +238,7 @@ public class Highscore.GameSettings : Object {
         if (platform == null)
             return key;
 
-        var platform_id = PlatformRegister.get_instance ().get_platform (platform).id;
+        var platform_id = PlatformRegistry.get_instance ().get_platform (platform).id;
         return @"$platform_id:$key";
     }
 
@@ -325,7 +325,7 @@ public class Highscore.GameSettings : Object {
     }
 
     public Settings? get_platform (Hs.Platform platform) {
-        var id = PlatformRegister.get_instance ().get_platform (platform).id;
+        var id = PlatformRegistry.get_instance ().get_platform (platform).id;
         var schema = @"app.drey.Highscore.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);

@@ -700,7 +700,7 @@ private class Highscore.Database : Object {
         bool starred,
         int64 played_time
     ) throws DatabaseError {
-        var platform = PlatformRegister.get_instance ().get_platform_by_id (platform_id);
+        var platform = PlatformRegistry.get_instance ().get_platform_by_id (platform_id);
         if (platform == null)
             throw new DatabaseError.INVALID_GAME ("Unknown platform: %s", platform_id);
 

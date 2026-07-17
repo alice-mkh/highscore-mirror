@@ -34,9 +34,9 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
             update ();
         }
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
-        controller_group.title = register.get_platform (PLAYSTATION).name;
+        controller_group.title = registry.get_platform (PLAYSTATION).name;
     }
 
     private void update () {

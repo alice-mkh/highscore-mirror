@@ -434,7 +434,7 @@ First, it needs to be added to libhighscore.
 - Update `hs-input-state.h` - definition and docs
 - Update `doc/core-descriptors.md` to list the new platform
 
-Then, list the new platform in `src/platforms/platform-register.vala`. Create a
+Then, list the new platform in `src/platforms/platform-registry.vala`. Create a
 matching directory in `src/platforms`, add overrides for your platform there.
 
 The possible overrides:
@@ -476,7 +476,7 @@ Cores can additionally provide a header bar widget and an overlay menu add-in,
 it's currently set up from `RunnerDelegate`.
 
 Update `src/meson.build` for any newly created files, and register the overrides
-in `src/platforms/platform-register.vala`.
+in `src/platforms/platform-registry.vala`.
 
 List it in `help/C/duck/platforms.duck` as well.
 

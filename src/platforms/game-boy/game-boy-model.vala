@@ -75,13 +75,13 @@ namespace Highscore.GameBoy.Model {
         switch (model) {
             case GAME_BOY:
             case GAME_BOY_POCKET:
-                return PlatformRegister.get_instance ().get_platform (GAME_BOY);
+                return PlatformRegistry.get_instance ().get_platform (GAME_BOY);
             case GAME_BOY_COLOR:
             case GAME_BOY_ADVANCE:
-                return PlatformRegister.get_instance ().get_platform (GAME_BOY_COLOR);
+                return PlatformRegistry.get_instance ().get_platform (GAME_BOY_COLOR);
             case SUPER_GAME_BOY:
             case SUPER_GAME_BOY_2:
-                return PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
+                return PlatformRegistry.get_instance ().get_platform (SUPER_GAME_BOY);
             default:
                 assert_not_reached ();
         }
@@ -93,14 +93,14 @@ namespace Highscore.GameBoy.Model {
         switch (model) {
             case GAME_BOY:
             case GAME_BOY_POCKET:
-                return PlatformRegister.get_instance ().get_platform (GAME_BOY);
+                return PlatformRegistry.get_instance ().get_platform (GAME_BOY);
             case GAME_BOY_COLOR:
-                return PlatformRegister.get_instance ().get_platform (GAME_BOY_COLOR);
+                return PlatformRegistry.get_instance ().get_platform (GAME_BOY_COLOR);
             case GAME_BOY_ADVANCE:
-                return PlatformRegister.get_instance ().get_platform (GAME_BOY_ADVANCE);
+                return PlatformRegistry.get_instance ().get_platform (GAME_BOY_ADVANCE);
             case SUPER_GAME_BOY:
             case SUPER_GAME_BOY_2:
-                return PlatformRegister.get_instance ().get_platform (SUPER_GAME_BOY);
+                return PlatformRegistry.get_instance ().get_platform (SUPER_GAME_BOY);
             default:
                 assert_not_reached ();
         }

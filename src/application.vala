@@ -198,7 +198,7 @@ public class Highscore.Application : Adw.Application {
         var dialog = new Gtk.FileDialog ();
         ListModel? files_model = null;
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
         var filters = new ListStore (typeof (Gtk.FileFilter));
 
@@ -215,12 +215,12 @@ public class Highscore.Application : Adw.Application {
             var all_filter = new Gtk.FileFilter ();
             all_filter.name = _("All Games");
 
-            foreach (var mime_type in register.list_mime_types ())
+            foreach (var mime_type in registry.list_mime_types ())
                 all_filter.add_mime_type (mime_type);
 
             filters.append (all_filter);
 
-            var platforms = register.get_all_platforms ();
+            var platforms = registry.get_all_platforms ();
             foreach (var p in platforms) {
                 var filter = new Gtk.FileFilter () {
                     name = p.name,
@@ -466,7 +466,7 @@ public class Highscore.Application : Adw.Application {
 
         about.add_link (_("_Chat"), "https://matrix.to/#/#highscore:gnome.org");
 
-        var filters = VideoFilterRegister.get_instance ().get_unique_internal_filters ();
+        var filters = VideoFilterRegistry.get_instance ().get_unique_internal_filters ();
 
         foreach (var filter in filters) {
             var title = _("%s Shader").printf (filter.internal_name ?? filter.display_name);

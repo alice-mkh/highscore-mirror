@@ -442,8 +442,8 @@ public class Highscore.GameView : Adw.Bin {
             return;
         }
 
-        var register = OverlayRegister.get_instance ();
-        var desc = register.get_overlay (overlay_name);
+        var registry = OverlayRegistry.get_instance ();
+        var desc = registry.get_overlay (overlay_name);
 
         if (desc == null)
             return;

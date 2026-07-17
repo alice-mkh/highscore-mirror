@@ -248,7 +248,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         else
             row.selected = 1 + (int) value;
 
-        var platform_id = PlatformRegister.get_instance ().get_platform (platform).id;
+        var platform_id = PlatformRegistry.get_instance ().get_platform (platform).id;
         var prefixed_key = @"$platform_id:$key";
 
         game_settings.changed[prefixed_key].connect (() => {

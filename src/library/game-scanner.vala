@@ -42,7 +42,7 @@ public class Highscore.GameScanner : Object {
         found_files = new List<File> ();
         media_set_parsers = new HashTable<string, GameParser> (str_hash, str_equal);
 
-        mime_types = PlatformRegister.get_instance ().list_mime_types ();
+        mime_types = PlatformRegistry.get_instance ().list_mime_types ();
 
         if (cancellable != null && cancellable.is_cancelled ())
             return;
@@ -154,8 +154,8 @@ public class Highscore.GameScanner : Object {
 
         n_scanned++;
 
-        var register = PlatformRegister.get_instance ();
-        var platforms = register.list_platforms_for_mime_type (mime_type);
+        var registry = PlatformRegistry.get_instance ();
+        var platforms = registry.list_platforms_for_mime_type (mime_type);
         Game? game = null;
 
         foreach (var platform in platforms) {

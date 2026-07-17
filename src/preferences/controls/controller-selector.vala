@@ -68,7 +68,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
             return model;
         }
 
-        var platforms = PlatformRegister.get_instance ().get_all_platforms ();
+        var platforms = PlatformRegistry.get_instance ().get_all_platforms ();
         var models = new ListStore (typeof (ListModel));
 
         foreach (var platform in platforms) {
@@ -105,9 +105,9 @@ public class Highscore.ControllerSelector : Adw.Bin {
 
     [GtkCallback]
     private string get_platform_name (Hs.Platform platform) {
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
-        return register.get_platform (platform).name;
+        return registry.get_platform (platform).name;
     }
 
     [GtkCallback]

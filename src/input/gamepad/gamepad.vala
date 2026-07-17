@@ -247,13 +247,13 @@ public class Highscore.Gamepad : Object {
         settings.bind_with_mapping (
             "type", this, "gamepad-type", DEFAULT,
             (value, variant, user_data) => {
-                var register = GamepadTypeRegister.get_instance ();
+                var registry = GamepadTypeRegistry.get_instance ();
                 var str = variant.get_string ();
-                var t = register.from_id (str);
+                var t = registry.from_id (str);
 
                 if (t == null) {
                     critical ("Unknown gamepad type: %s", str);
-                    var default = register.get_default ();
+                    var default = registry.get_default ();
                     value.set_object (default);
                 } else {
                     value.set_object (t);
@@ -401,16 +401,16 @@ public class Highscore.Gamepad : Object {
 
         default_name = device.get_name ().strip ();
 
-        var register = GamepadTypeRegister.get_instance ();
+        var registry = GamepadTypeRegistry.get_instance ();
         var device_type = device.get_device_type ();
 
-        default_type = register.get_for_device_type (device_type);
+        default_type = registry.get_for_device_type (device_type);
 
         if (default_type == null)
-            default_type = register.detect (default_name);
+            default_type = registry.detect (default_name);
 
         if (default_type == null)
-            default_type = register.get_default ();
+            default_type = registry.get_default ();
 
         if (settings.get_user_value ("name") == null)
             settings.set_string ("name", default_name);

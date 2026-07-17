@@ -19,7 +19,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
         update_layout ();
 
-        var platform = PlatformRegister.get_instance ().get_platform (VIRTUAL_BOY);
+        var platform = PlatformRegistry.get_instance ().get_platform (VIRTUAL_BOY);
         settings = platform.get_settings ();
 
         StereoMode.bind_settings (

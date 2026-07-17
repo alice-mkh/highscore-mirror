@@ -144,8 +144,8 @@ public class Highscore.RunnerProcess : Object {
     }
 
     private async Object? create_platform_proxy (Hs.Platform platform) throws Error {
-        var register = PlatformRegister.get_instance ();
-        var p = register.get_platform (platform);
+        var registry = PlatformRegistry.get_instance ();
+        var p = registry.get_platform (platform);
         var name = platform.get_name ();
 
         return yield p.create_proxy (

@@ -7,7 +7,7 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
 
     construct {
         var manager = FirmwareManager.get_instance ();
-        var platforms = PlatformRegister.get_instance ().get_all_platforms (
+        var platforms = PlatformRegistry.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
         );
 

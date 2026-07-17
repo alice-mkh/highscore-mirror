@@ -1,10 +1,10 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.VideoFilterRegister : Object {
-    private static VideoFilterRegister instance;
+public class Highscore.VideoFilterRegistry : Object {
+    private static VideoFilterRegistry instance;
     private HashTable<string, VideoFilterDescription> filters;
 
-    private VideoFilterRegister () {
+    private VideoFilterRegistry () {
         filters = new HashTable<string, VideoFilterDescription> (str_hash, str_equal);
 
         try {
@@ -75,9 +75,9 @@ public class Highscore.VideoFilterRegister : Object {
         }
     }
 
-    public static VideoFilterRegister get_instance () {
+    public static VideoFilterRegistry get_instance () {
         if (instance == null)
-            instance = new VideoFilterRegister ();
+            instance = new VideoFilterRegistry ();
 
         return instance;
     }

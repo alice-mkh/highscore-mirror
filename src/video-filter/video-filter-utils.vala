@@ -25,7 +25,7 @@ namespace Highscore.VideoFilterUtils {
         if (effective == null)
             return false;
 
-        var desc = VideoFilterRegister.get_instance ().get_filter (effective);
+        var desc = VideoFilterRegistry.get_instance ().get_filter (effective);
         if (desc == null)
             return false;
 

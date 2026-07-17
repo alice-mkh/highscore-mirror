@@ -83,8 +83,8 @@ public class Highscore.RunnerServer : Object {
     }
 
     private uint register_platform_server (Hs.Platform platform, DBusConnection connection) throws Error {
-        var register = PlatformRegister.get_instance ();
-        var p = register.get_platform (platform);
+        var registry = PlatformRegistry.get_instance ();
+        var p = registry.get_platform (platform);
         var name = platform.get_name ();
 
         return p.register_server (

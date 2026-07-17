@@ -116,8 +116,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 
         if (Hs.GameBoyModel.SUPER_GAME_BOY in models ||
             Hs.GameBoyModel.SUPER_GAME_BOY_2 in models) {
-            var register = PlatformRegister.get_instance ();
-            var sgb_platform = register.get_platform (SUPER_GAME_BOY);
+            var registry = PlatformRegistry.get_instance ();
+            var sgb_platform = registry.get_platform (SUPER_GAME_BOY);
             var controller_set = sgb_platform.create_controller_set (game);
 
             ret += controller_set.get_controller ("super-nes");

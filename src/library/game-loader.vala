@@ -96,7 +96,7 @@ private class Highscore.GameLoader : Object {
                     platforms = new List<Platform> ();
                     platforms.prepend (platform);
                 } else {
-                    platforms = PlatformRegister.get_instance ().list_platforms_for_mime_type (mime_type);
+                    platforms = PlatformRegistry.get_instance ().list_platforms_for_mime_type (mime_type);
                 }
 
                 foreach (var p in platforms) {

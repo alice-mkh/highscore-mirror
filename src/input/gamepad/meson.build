@@ -17,7 +17,7 @@ highscore_sources += files([
   'gamepad-mapping-utils.vala',
   'gamepad-preferences-view.vala',
   'gamepad-type-page.vala',
-  'gamepad-type-register.vala',
+  'gamepad-type-registry.vala',
 ])
 
 highscore_blueprints += files([

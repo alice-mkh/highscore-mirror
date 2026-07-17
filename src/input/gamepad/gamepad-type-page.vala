@@ -73,8 +73,8 @@ public class Highscore.GamepadTypePage : Adw.NavigationPage {
     }
 
     construct {
-        var register = GamepadTypeRegister.get_instance ();
-        var types = register.list_types ();
+        var registry = GamepadTypeRegistry.get_instance ();
+        var types = registry.list_types ();
 
         var expr1 = new Gtk.PropertyExpression (typeof (GamepadType), null, "name");
         filter1 = new Gtk.StringFilter (expr1);

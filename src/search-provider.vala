@@ -72,14 +72,14 @@ public class Highscore.SearchProvider : Gtk.Application {
         string[] results = {};
         game_data = new HashTable<string, GameData?> (str_hash, str_equal);
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
         while (statement.step () == Sqlite.ROW) {
             var uid = statement.column_text (0);
             var platform_id = statement.column_text (1);
             var title = statement.column_text (2);
 
-            var platform = register.get_platform_by_id (platform_id);
+            var platform = registry.get_platform_by_id (platform_id);
 
             game_data[uid] = { platform.name, title };
 

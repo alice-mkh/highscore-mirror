@@ -33,7 +33,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     }
 
     construct {
-        var register = VideoFilterRegister.get_instance ();
+        var registry = VideoFilterRegistry.get_instance ();
 
         data = new ListStore (typeof (Item));
 
@@ -53,7 +53,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         n_builtin_filters = data.get_n_items ();
 
         if (INTERNAL_FILTERS in Debug.get_flags ()) {
-            var internal_filters = register.get_internal_filters ();
+            var internal_filters = registry.get_internal_filters ();
             foreach (var filter in internal_filters) {
                 if ((category & filter.categories) > 0) {
                     data.append (new Item (
@@ -71,7 +71,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
         }
 
         if (!(NO_USER_FILTERS in Debug.get_flags ())) {
-            var user_filters = register.get_user_filters ();
+            var user_filters = registry.get_user_filters ();
             foreach (var filter in user_filters) {
                 if ((category & filter.categories) > 0) {
                     data.append (new Item (

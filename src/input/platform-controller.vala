@@ -24,8 +24,8 @@ public class Highscore.PlatformController : Object {
         if (icon_name != null) {
             real_icon_name = icon_name;
         } else {
-            var register = PlatformRegister.get_instance ();
-            real_icon_name = register.get_platform (platform).icon_name;
+            var registry = PlatformRegistry.get_instance ();
+            real_icon_name = registry.get_platform (platform).icon_name;
         }
 
         Object (platform: platform, game: game, id: id, name: name, icon_name: real_icon_name);

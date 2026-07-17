@@ -18,8 +18,8 @@ public class Highscore.MasterSystem.Properties : PlatformProperties {
 
         settings.bind ("fm-audio", this, "fm-audio", DEFAULT);
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
-        group.title = register.get_platform (MASTER_SYSTEM).name;
+        group.title = registry.get_platform (MASTER_SYSTEM).name;
     }
 }

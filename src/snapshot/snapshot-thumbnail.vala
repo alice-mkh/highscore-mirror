@@ -334,7 +334,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
 
                 string filter_str = get_effective_filter (filter_platform) ?? "nearest";
-                var filter = VideoFilterRegister.get_instance ().get_filter (filter_str);
+                var filter = VideoFilterRegistry.get_instance ().get_filter (filter_str);
 
                 bool filter_color_correction = filter == null || filter.color_correction;
 

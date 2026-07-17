@@ -58,11 +58,11 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
 
         platform_settings = {};
 
-        var register = PlatformRegister.get_instance ();
-        var color_correction_prefs = register.list_color_correction_preferences ();
+        var registry = PlatformRegistry.get_instance ();
+        var color_correction_prefs = registry.list_color_correction_preferences ();
 
         foreach (var pref in color_correction_prefs) {
-            var platform = register.get_platform (pref.platform);
+            var platform = registry.get_platform (pref.platform);
             var settings = platform.get_settings ();
 
             platform_settings += settings;

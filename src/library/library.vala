@@ -147,7 +147,7 @@ public class Highscore.Library : Object {
         GameParser? first_parser = null;
         Media[] media = {};
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
         foreach (var m in game.get_media ()) {
             var info = m.file.query_info (
@@ -158,7 +158,7 @@ public class Highscore.Library : Object {
             var content_type = info.get_content_type ();
             var mime_type = ContentType.get_mime_type (content_type);
 
-            var platforms = register.list_platforms_for_mime_type (mime_type);
+            var platforms = registry.list_platforms_for_mime_type (mime_type);
             bool parsed = false;
 
             foreach (var platform in platforms) {

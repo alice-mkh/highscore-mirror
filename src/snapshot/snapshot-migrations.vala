@@ -63,17 +63,17 @@ namespace Highscore.SnapshotMigrations {
             }
         }
 
-        var register = PlatformRegister.get_instance ();
+        var registry = PlatformRegistry.get_instance ();
 
         foreach (var game in games) {
             Platform old_platform;
 
             if (game.platform.platform == GAME_BOY_COLOR)
-                old_platform = register.get_platform (GAME_BOY);
+                old_platform = registry.get_platform (GAME_BOY);
             else if (game.platform.platform == NEO_GEO_POCKET_COLOR)
-                old_platform = register.get_platform (NEO_GEO_POCKET);
+                old_platform = registry.get_platform (NEO_GEO_POCKET);
             else if (game.platform.platform == WONDERSWAN_COLOR)
-                old_platform = register.get_platform (WONDERSWAN);
+                old_platform = registry.get_platform (WONDERSWAN);
             else
                 assert_not_reached ();
 
@@ -120,15 +120,15 @@ namespace Highscore.SnapshotMigrations {
                         switch (model) {
                             case GAME_BOY:
                             case GAME_BOY_POCKET:
-                                effective_platform = register.get_platform (GAME_BOY);
+                                effective_platform = registry.get_platform (GAME_BOY);
                                 break;
                             case GAME_BOY_COLOR:
                             case GAME_BOY_ADVANCE:
-                                effective_platform = register.get_platform (GAME_BOY_COLOR);
+                                effective_platform = registry.get_platform (GAME_BOY_COLOR);
                                 break;
                             case SUPER_GAME_BOY:
                             case SUPER_GAME_BOY_2:
-                                effective_platform = register.get_platform (SUPER_GAME_BOY);
+                                effective_platform = registry.get_platform (SUPER_GAME_BOY);
                                 break;
                             default:
                                 assert_not_reached ();
@@ -153,7 +153,7 @@ namespace Highscore.SnapshotMigrations {
         var library_games = Library.get_instance ().model;
         Game[] games = {};
 
-        var old_platform = PlatformRegister.get_instance ().get_platform (MEGA_CD);
+        var old_platform = PlatformRegistry.get_instance ().get_platform (MEGA_CD);
 
         uint n = library_games.get_n_items ();
         for (uint i = 0; i < n; i++) {

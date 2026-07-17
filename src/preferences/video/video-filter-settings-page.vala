@@ -33,7 +33,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
         var effective = VideoFilterUtils.get_effective_filter (UNKNOWN, id);
         assert (effective != null);
 
-        description = VideoFilterRegister.get_instance ().get_filter (effective);
+        description = VideoFilterRegistry.get_instance ().get_filter (effective);
 
         if (game != null)
             settings = new GameSettings (game).get_filter_settings (id);

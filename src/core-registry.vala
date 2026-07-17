@@ -1,17 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.CoreRegister : Object {
+public class Highscore.CoreRegistry : Object {
     public struct SuggestedCore {
         string name;
         string id;
         string extension;
     }
 
-    private static CoreRegister instance;
+    private static CoreRegistry instance;
     private HashTable<string, Hs.CoreDescriptor> cores;
     private HashTable<Hs.Platform, SuggestedCore?> suggested_cores;
 
-    private CoreRegister () {
+    private CoreRegistry () {
         cores = new HashTable<string, Hs.CoreDescriptor> (str_hash, str_equal);
         suggested_cores = new HashTable<Hs.Platform, SuggestedCore?> (direct_hash, direct_equal);
 
@@ -64,9 +64,9 @@ public class Highscore.CoreRegister : Object {
         }
     }
 
-    public static CoreRegister get_instance () {
+    public static CoreRegistry get_instance () {
         if (instance == null)
-            instance = new CoreRegister ();
+            instance = new CoreRegistry ();
 
         return instance;
     }

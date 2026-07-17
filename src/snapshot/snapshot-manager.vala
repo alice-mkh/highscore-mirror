@@ -101,8 +101,8 @@ public class Highscore.SnapshotManager : Object {
                 FileAttribute.STANDARD_NAME, NONE
             );
 
-            var register = CoreRegister.get_instance ();
-            var cores = register.find_cores_for_platform_or_adapters (
+            var registry = CoreRegistry.get_instance ();
+            var cores = registry.find_cores_for_platform_or_adapters (
                 game.platform
             );
 

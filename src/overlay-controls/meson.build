@@ -6,7 +6,7 @@ highscore_sources += files([
   'overlay-dpad.vala',
   'overlay-layout-view.vala',
   'overlay-plane.vala',
-  'overlay-register.vala',
+  'overlay-registry.vala',
   'overlay-stick.vala',
   'overlay-view.vala',
 ])

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.PlatformRegister : Object {
+private class Highscore.PlatformRegistry : Object {
     [Flags]
     public enum ListPlatformsFlags {
         DEFAULT = 0,
@@ -8,11 +8,11 @@ private class Highscore.PlatformRegister : Object {
         SORT_BY_ID,
     }
 
-    private static PlatformRegister instance;
+    private static PlatformRegistry instance;
     private HashTable<Hs.Platform, Platform> platforms;
     private HashTable<string, Platform> platforms_by_id;
 
-    private PlatformRegister () {
+    private PlatformRegistry () {
     }
 
     construct {
@@ -22,9 +22,9 @@ private class Highscore.PlatformRegister : Object {
         init_platforms ();
     }
 
-    public static PlatformRegister get_instance () {
+    public static PlatformRegistry get_instance () {
         if (instance == null)
-            instance = new PlatformRegister ();
+            instance = new PlatformRegistry ();
 
         return instance;
     }

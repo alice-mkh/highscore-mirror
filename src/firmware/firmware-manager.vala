@@ -12,7 +12,7 @@ public class Highscore.FirmwareManager : Object {
         platform_to_list = new HashTable<Hs.Platform, FirmwareList?> (direct_hash, direct_equal);
         all_firmware = {};
 
-        var platforms = PlatformRegister.get_instance ().get_all_platforms (
+        var platforms = PlatformRegistry.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS | SORT_BY_ID
         );
 

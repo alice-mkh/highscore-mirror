@@ -223,9 +223,9 @@ public class Highscore.Snapshot : Object {
 
         if (keyfile.has_key ("Metadata", "Platform")) {
             var platform_str = keyfile.get_string ("Metadata", "Platform");
-            var register = PlatformRegister.get_instance ();
+            var registry = PlatformRegistry.get_instance ();
 
-            platform = register.get_platform_by_id (platform_str) ?? manager.game.platform;
+            platform = registry.get_platform_by_id (platform_str) ?? manager.game.platform;
         } else if (reason.needs_state ()) {
             platform = guess_platform () ?? manager.game.platform;
         } else {
@@ -522,7 +522,7 @@ public class Highscore.Snapshot : Object {
         if (core_name == null)
             return null;
 
-        var core = CoreRegister.get_instance ().get_core (core_name);
+        var core = CoreRegistry.get_instance ().get_core (core_name);
         if (core == null)
             return null;
 
