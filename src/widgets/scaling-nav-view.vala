@@ -207,11 +207,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             return;
         }
 
-        var display_bounds = get_subpage_bounds ();
-        if (display_bounds == null)
-            return;
-
         Graphene.Rect target = {{ 0, 0 }, { get_width (), get_height () }};
+        var display_bounds = get_subpage_bounds () ?? target;
         Graphene.Rect inset_source = { source.origin, display_bounds.size };
 
         float game_scale;
