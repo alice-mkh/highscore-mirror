@@ -142,7 +142,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
     private string make_subtitle () {
         string view_name = runner.secondary_view_name;
-        bool paused = runner.paused;
+        bool paused = runner.paused && !page.loading && page.fully_shown;
 
         if (paused && !snapshots_open && !menu_revealer.reveal_child) {
             if (view_name != null && view_name != "")

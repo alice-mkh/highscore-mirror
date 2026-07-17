@@ -45,7 +45,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     public bool compact { get; set; }
     public bool snapshots_open { get; set; }
 
-    public bool loading { get; set; }
+    public bool loading { get; private set; }
+    public bool fully_shown { get; private set; }
 
     public int top_inset { get; set; }
     public int bottom_inset { get; set; }
@@ -77,8 +78,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private Platform? startup_platform;
     private Snapshot? startup_snapshot;
     private bool startup_load_state;
-
-    private bool is_fully_shown;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -199,7 +198,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     public override void shown () {
-        is_fully_shown = true;
+        fully_shown = true;
 
         if (!loading) {
             show_controller_notification ();
@@ -222,7 +221,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         window.unfullscreen ();
 
-        is_fully_shown = false;
+        fully_shown = false;
     }
 
     private void update_actions () {
@@ -868,7 +867,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
 
         try {
-            if (!is_fully_shown || (settings.get_boolean ("pause-when-inactive") && !get_is_active ()))
+            if (!fully_shown || (settings.get_boolean ("pause-when-inactive") && !get_is_active ()))
                 yield runner.pause ();
         } catch (Error e) {
             DBusError.strip_remote_error (e);
@@ -940,7 +939,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private bool get_is_active () {
         assert (get_root () is Adw.ApplicationWindow);
 
-        if (!is_fully_shown)
+        if (!fully_shown)
             return false;
 
         if (snapshots_open || menu_revealer.reveal_child)
@@ -962,20 +961,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         return is_active && !has_dialog;
     }
 
-    private string make_subtitle () {
-        string view_name = runner?.view_name;
-        bool paused = runner == null || runner.paused;
-
-        if (paused && !snapshots_open && !menu_revealer.reveal_child) {
-            if (view_name != null && view_name != "")
-                return _("%s – Paused").printf (view_name);
-
-            return _("Paused");
-        }
-
-        return view_name ?? "";
-    }
-
     private void update_paused () {
         if (runner == null || runner.paused)
             uninhibit (IDLE | SUSPEND);
@@ -987,7 +972,23 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void update_subtitle () {
-        subtitle = make_subtitle ();
+        if (runner == null)
+            return;
+
+        string view_name = runner.view_name;
+        bool paused = runner.paused && !loading && fully_shown;
+
+        if (paused && !snapshots_open && !menu_revealer.reveal_child) {
+            if (view_name != null && view_name != "") {
+                subtitle = _("%s – Paused").printf (view_name);
+                return;
+            }
+
+            subtitle = _("Paused");
+            return;
+        }
+
+        subtitle = view_name ?? "";
     }
 
     private void update_title () {
@@ -1174,7 +1175,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void show_controller_notification () {
-        if (!is_fully_shown)
+        if (!fully_shown)
             return;
 
         var manager = InputDeviceManager.get_instance ();
