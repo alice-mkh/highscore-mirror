@@ -5,8 +5,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
 
     private const float THUMBNAIL_RADIUS = 12;
     private const float WINDOW_RADIUS = 15;
-    private const double SPRING_DAMPING = 0.8;
-    private const double SPRING_STIFFNESS = 300;
+    private const double SPRING_DAMPING = 0.75;
+    private const double SPRING_STIFFNESS = 350;
 
     private Adw.NavigationPage? _main;
     public Adw.NavigationPage? main {
@@ -96,6 +96,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             this, 0, 1, new Adw.SpringParams (1, 1, SPRING_STIFFNESS),
             new Adw.CallbackAnimationTarget (transition_cb)
         );
+
+        transition.epsilon = 0.0025;
 
         transition.done.connect (transition_done_cb);
 
