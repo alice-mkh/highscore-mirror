@@ -34,6 +34,8 @@ uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
 // Geometry
 uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
 
+uniform float Convergence;
+
 uniform bool BlendFields;
 uniform float BlendStrength;
 
@@ -135,11 +137,22 @@ vec4 getField(vec2 uv, float multiplier, float offset) {
 
   pos.y = mix(pos.y, y, scanlineOpacity);
 
-  vec3 res = texture(u_source,pos).rgb;
-
   // Vignette
   float x = uv.x-0.5;
   x = x*x;
+
+  vec3 res;
+
+  if (abs(Convergence) > 0.01) {
+    vec2 dx = vec2(u_sourceSize.z * (1.0 + x * 4.0) * Convergence, 0.0);
+    res = vec3(
+      texture(u_source, pos - dx).r,
+      texture(u_source, pos).g,
+      texture(u_source, pos + dx).b
+    );
+  } else {
+    res = texture(u_source, pos).rgb;
+  }
 
   // Assume all phosphors have the same relative brightness
   float l = dot(vec3(1.0 / 3.0), res);

@@ -24,6 +24,7 @@ Uniform Warp=vec2(0.0, 0.02)
 Uniform TVAspectRatio=1.333333333
 Uniform BlendFields=true
 Uniform BlendStrength=0.75
+Uniform Convergence=0.0
 
 [Setting SignalType]
 Name=Signal Type
