@@ -3,14 +3,6 @@
 public class Highscore.LibraryModel : Object, ListModel {
     private ListStore? games;
 
-    public bool empty { get; private set; default = true; }
-
-    public LibraryModel () {
-        items_changed.connect ((pos, removed, added) => {
-            empty = get_n_items () == 0;
-        });
-    }
-
     public Type get_item_type () {
         return typeof (Game);
     }
