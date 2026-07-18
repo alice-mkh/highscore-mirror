@@ -79,6 +79,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private Snapshot? startup_snapshot;
     private bool startup_load_state;
 
+    private MobileScreenDetector? detector;
+
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
     }
@@ -195,6 +197,19 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             "fullscreen", window,
             "fullscreened", SYNC_CREATE | BIDIRECTIONAL
         );
+
+        detector = new MobileScreenDetector (window);
+        detector.notify["state"].connect (() => {
+            if (detector.state == PORTRAIT)
+                fullscreen = false;
+            else if (detector.state == LANDSCAPE)
+                fullscreen = true;
+        });
+
+        if (detector.state == PORTRAIT)
+            fullscreen = false;
+        else if (detector.state == LANDSCAPE)
+            fullscreen = true;
     }
 
     public override void shown () {
@@ -222,6 +237,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         window.unfullscreen ();
 
         fully_shown = false;
+
+        detector = null;
     }
 
     private void update_actions () {

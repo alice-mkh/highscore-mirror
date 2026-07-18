@@ -34,15 +34,16 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     private Binding top_inset_binding;
 
     private Settings settings;
+    private MobileScreenDetector mobile_detector;
 
     public SecondaryWindow (DisplayPage page) {
         Object (page: page);
     }
 
     construct {
-        var detector = TouchDetector.get_instance ();
-        if (detector != null)
-            detector.register (this);
+        var touch_detector = TouchDetector.get_instance ();
+        if (touch_detector != null)
+            touch_detector.register (this);
 
         var group = new Gtk.WindowGroup ();
         group.add_window (this);
@@ -126,6 +127,14 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         update_fullscreen ();
 
         menu_proxy.menu = page.get_overlay_menu ();
+
+        mobile_detector = new MobileScreenDetector (this);
+        mobile_detector.notify["state"].connect (() => {
+            if (mobile_detector.state == PORTRAIT)
+                fullscreened = false;
+            else if (mobile_detector.state == LANDSCAPE)
+                fullscreened = true;
+        });
     }
 
     static construct {
