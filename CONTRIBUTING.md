@@ -5,13 +5,19 @@ and run it with the ▶️ button.
 
 # Running Highscore using Foundry
 
+Install the Flatpak dependencies:
+
+```
+flatpak install org.gnome.Platform//50 org.gnome.Sdk//50 org.freedesktop.Sdk.Extension.vala//25.08
+```
+
 Clone the project:
 
 ```
 git clone https://gitlab.gnome.org/World/highscore.git
 ```
 
-Build and run it:
+Build and run the app:
 
 ```
 foundry run
