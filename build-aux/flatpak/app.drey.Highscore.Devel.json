@@ -15,7 +15,7 @@
         "--socket=wayland",
         "--socket=pulseaudio",
         "--device=all",
-        "--filesystem=home:rw",
+        "--filesystem=host:rw",
         "--filesystem=xdg-pictures/Highscore:create",
         "--talk-name=org.sigxcpu.Feedback"
     ],
