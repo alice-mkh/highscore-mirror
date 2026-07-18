@@ -408,10 +408,10 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     private void recreate_touch_overlay () {
-        string? overlay_name = null;
-
-        if (screen_set == null)
+        if (secondary || screen_set == null)
             return;
+
+        string? overlay_name = null;
 
         if (previewed_snapshot != null) {
             overlay_name = get_snapshot_overlay_name (previewed_snapshot);
