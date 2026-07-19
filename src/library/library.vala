@@ -20,7 +20,7 @@ public class Highscore.Library : Object {
 
     private Database database;
 
-    private ListStore games;
+    private LibraryModel games;
     private HashTable<string, Game> games_table;
 
     public enum DeferredAction {
@@ -40,8 +40,6 @@ public class Highscore.Library : Object {
         get { return deferred_games.length; }
     }
 
-    public LibraryModel model { get; private set; }
-
     public static Library get_instance () {
         if (instance == null)
             instance = new Library ();
@@ -59,9 +57,13 @@ public class Highscore.Library : Object {
             error ("Failed to create the database: %s", e.message);
         }
 
-        model = new LibraryModel ();
+        games = new LibraryModel ();
 
         deferred_games = {};
+    }
+
+    public ListModel get_games () {
+        return games;
     }
 
     public async void load_games () {
@@ -138,8 +140,7 @@ public class Highscore.Library : Object {
 
         yield;
 
-        model.set_games (games);
-        this.games = games;
+        this.games.set_games (games);
         this.games_table = games_table;
     }
 
@@ -336,8 +337,7 @@ public class Highscore.Library : Object {
 
         callback (n_games, (double) n_scanned / (double) n_files);
 
-        model.set_games (new_games);
-        games = new_games;
+        games.set_games (new_games);
         games_table = new_games_table;
     }
 
@@ -611,12 +611,10 @@ public class Highscore.Library : Object {
 
         database.add_game (imported_game);
 
-        uint pos = games.insert_sorted (
+        games.insert_sorted (
             imported_game, (CompareDataFunc<Object>) Game.compare_id
         );
         games_table[imported_game.uid] = imported_game;
-
-        model.items_changed (pos, 0, 1);
 
         recent_added ();
     }
@@ -847,8 +845,6 @@ public class Highscore.Library : Object {
             foreach (var file in files)
                 yield file.trash_async ();
         }
-
-        model.items_changed (position, 1, 0);
     }
 
     public async void delete_game (Game game) throws Error {
@@ -863,8 +859,6 @@ public class Highscore.Library : Object {
         var files = game.get_all_files ();
         foreach (var file in files)
             yield file.delete_async ();
-
-        model.items_changed (position, 1, 0);
     }
 }
 

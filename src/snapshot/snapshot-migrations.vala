@@ -49,7 +49,7 @@ namespace Highscore.SnapshotMigrations {
     }
 
     private async void migrate_color_snapshots (File save_dir) throws Error {
-        var library_games = Library.get_instance ().model;
+        var library_games = Library.get_instance ().get_games ();
         Game[] games = {};
 
         uint n = library_games.get_n_items ();
@@ -150,7 +150,7 @@ namespace Highscore.SnapshotMigrations {
     }
 
     private async void migrate_mega_cd_32x_snapshots (File save_dir) throws Error {
-        var library_games = Library.get_instance ().model;
+        var library_games = Library.get_instance ().get_games ();
         Game[] games = {};
 
         var old_platform = PlatformRegistry.get_instance ().get_platform (MEGA_CD);

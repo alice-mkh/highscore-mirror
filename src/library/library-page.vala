@@ -154,7 +154,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
     public bool show_empty_platforms { get; set; }
 
-    private LibraryModel model;
+    private ListModel model;
 
     private ulong model_items_changed_id;
     private ulong model_notify_empty_id;
@@ -570,7 +570,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         if (grid_view.model != null)
             return;
 
-        model = Library.get_instance ().model;
+        model = Library.get_instance ().get_games ();
         var sort_model = new Gtk.SortListModel (model, game_sorter);
         var multi_filter = new Gtk.EveryFilter ();
         multi_filter.append (view_filter);

@@ -1,27 +1,25 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.LibraryModel : Object, ListModel {
-    private ListStore? games;
+    private ListStore games;
+
+    construct {
+        games = new ListStore (typeof (Game));
+    }
 
     public Type get_item_type () {
         return typeof (Game);
     }
 
     public uint get_n_items () {
-        if (games == null)
-            return 0;
-
         return games.get_n_items ();
     }
 
     public Object? get_item (uint index) {
-        if (games == null)
-            return null;
-
         return games.get_item (index);
     }
 
-    public void set_games (ListStore? games) {
+    public void set_games (ListStore games) {
         uint old_items = get_n_items ();
         uint new_items = games.get_n_items ();
 
@@ -32,5 +30,17 @@ public class Highscore.LibraryModel : Object, ListModel {
 
     public bool find (Game game, out uint position) {
         return games.find (game, out position);
+    }
+
+    public bool find_with_equal_func (Object? item, EqualFunc<Object> equal_func, out uint position) {
+        return games.find_with_equal_func (item, equal_func, out position);
+    }
+
+    public void remove (uint position) {
+        games.remove (position);
+    }
+
+    public uint insert_sorted (Object item, CompareDataFunc<Object> compare_func) {
+        return games.insert_sorted (item, compare_func);
     }
 }
