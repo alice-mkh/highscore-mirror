@@ -37,6 +37,10 @@ public class Highscore.Firmware : Object {
 
     public signal void changed ();
 
+    private int current_version;
+    private string? md5;
+    private string? sha512;
+
     public Firmware (
         uint id,
         string nick,
@@ -45,8 +49,16 @@ public class Highscore.Firmware : Object {
         FirmwareFlags flags = NONE
     ) {
         Object (id: id, nick: nick, name: name, filename: filename, flags: flags);
+    }
 
+    construct {
         versions = {};
+        current_version = -1;
+
+        changed.connect (() => {
+            md5 = sha512 = null;
+            current_version = -1;
+        });
     }
 
     public File get_file () {
@@ -57,65 +69,69 @@ public class Highscore.Firmware : Object {
         return bios_dir.get_child (filename);
     }
 
-    public string? get_current_md5 () {
+    private void ensure_checksums () {
+        if (md5 != null && sha512 != null)
+            return;
+
         var file = get_file ();
-
-        if (!file.query_exists ())
-            return null;
-
         Bytes bytes;
-        try {
-            bytes = file.load_bytes (null, null);
-        } catch (Error e) {
-            critical ("Failed to get md5: %s", e.message);
-            return null;
+
+        if (!file.query_exists ()) {
+            md5 = sha512 = null;
+            return;
         }
 
-        return Checksum.compute_for_bytes (MD5, bytes);
-    }
-
-    public string? get_current_sha512 () {
-        var file = get_file ();
-
-        if (!file.query_exists ())
-            return null;
-
-        Bytes bytes;
-        try {
-            bytes = file.load_bytes (null, null);
-        } catch (Error e) {
-            critical ("Failed to get sha512: %s", e.message);
-            return null;
-        }
-
-        return Checksum.compute_for_bytes (SHA512, bytes);
-    }
-
-    public string? get_version () {
-        var file = get_file ();
-
-        if (!file.query_exists ())
-            return null;
-
-        Bytes bytes;
         try {
             bytes = file.load_bytes (null, null);
         } catch (Error e) {
             critical ("Failed to get version: %s", e.message);
-            return null;
+            md5 = sha512 = null;
+            return;
         }
 
-        var md5 = Checksum.compute_for_bytes (MD5, bytes);
-        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
+        md5 = Checksum.compute_for_bytes (MD5, bytes);
+        sha512 = Checksum.compute_for_bytes (SHA512, bytes);
+    }
+
+    private void ensure_version () {
+        ensure_checksums ();
+
+        if (md5 == null || sha512 == null) {
+            current_version = -1;
+            return;
+        }
 
         for (int i = 0; i < versions.length; i++) {
             var version = versions[i];
 
-            if (md5 == version.md5 && sha512 == version.sha512)
-                return version.id;
+            if (md5 == version.md5 && sha512 == version.sha512) {
+                current_version = i;
+                return;
+            }
         }
 
-        return null;
+        current_version = -1;
+    }
+
+    public string? get_current_md5 () {
+        ensure_checksums ();
+
+        return md5;
+    }
+
+    public string? get_current_sha512 () {
+        ensure_checksums ();
+
+        return sha512;
+    }
+
+    public string? get_version () {
+        ensure_version ();
+
+        if (current_version < 0)
+            return null;
+
+        return versions[current_version].id;
     }
 
     public void add_version (string id, string md5, string sha512) {
@@ -129,58 +145,38 @@ public class Highscore.Firmware : Object {
     }
 
     public void check () throws Error {
-        var file = get_file ();
+        ensure_version ();
 
-        if (!file.query_exists ())
+        if (md5 == null || sha512 == null)
             throw new FirmwareError.MISSING ("Firmware is missing");
 
-        var bytes = file.load_bytes (null, null);
-        var md5 = Checksum.compute_for_bytes (MD5, bytes);
-        var sha512 = Checksum.compute_for_bytes (SHA512, bytes);
-
-        foreach (var version in versions) {
-            try {
-                version.check (md5, sha512);
-                return;
-            } catch (FirmwareError e) {
-                continue;
-            }
-        }
-
-        throw new FirmwareError.WRONG_SHA512 ("Wrong checksum");
+        if (current_version < 0)
+            throw new FirmwareError.WRONG_SHA512 ("Wrong checksum");
     }
 
     public string get_md5sum () throws Error {
-        var file = get_file ();
+        ensure_version ();
 
-        if (!file.query_exists ())
+        if (current_version < 0)
             throw new FirmwareError.MISSING ("Firmware is missing");
 
-        var bytes = file.load_bytes (null, null);
-        return Checksum.compute_for_bytes (MD5, bytes);
+        return md5;
     }
 
     public string get_sha512sum () throws Error {
-        var file = get_file ();
+        ensure_version ();
 
-        if (!file.query_exists ())
+        if (current_version < 0)
             throw new FirmwareError.MISSING ("Firmware is missing");
 
-        var bytes = file.load_bytes (null, null);
-        return Checksum.compute_for_bytes (SHA512, bytes);
+        return sha512;
     }
 
     public bool matches (string? md5, string? sha512) {
+        ensure_checksums ();
+
         assert (md5 != null || sha512 != null);
 
-        foreach (var version in versions) {
-            bool md5_matches = md5 == null || version.md5 == md5;
-            bool sha512_matches = sha512 == null || version.sha512 == sha512;
-
-            if (md5_matches && sha512_matches)
-                return true;
-        }
-
-        return false;
+        return md5 == this.md5 && sha512 == this.sha512;
     }
 }
