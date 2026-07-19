@@ -374,4 +374,3 @@ public class Highscore.SnapshotManager : Object {
         return _("New Snapshot %s").printf (next_number.to_string ());
     }
 }
-
