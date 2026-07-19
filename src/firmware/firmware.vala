@@ -113,13 +113,13 @@ public class Highscore.Firmware : Object {
         current_version = -1;
     }
 
-    public string? get_current_md5 () {
+    public string? get_md5 () {
         ensure_checksums ();
 
         return md5;
     }
 
-    public string? get_current_sha512 () {
+    public string? get_sha512 () {
         ensure_checksums ();
 
         return sha512;
@@ -152,24 +152,6 @@ public class Highscore.Firmware : Object {
 
         if (current_version < 0)
             throw new FirmwareError.WRONG_SHA512 ("Wrong checksum");
-    }
-
-    public string get_md5sum () throws Error {
-        ensure_version ();
-
-        if (current_version < 0)
-            throw new FirmwareError.MISSING ("Firmware is missing");
-
-        return md5;
-    }
-
-    public string get_sha512sum () throws Error {
-        ensure_version ();
-
-        if (current_version < 0)
-            throw new FirmwareError.MISSING ("Firmware is missing");
-
-        return sha512;
     }
 
     public bool matches (string? md5, string? sha512) {

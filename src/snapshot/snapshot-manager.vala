@@ -66,7 +66,7 @@ public class Highscore.SnapshotManager : Object {
             return;
 
         foreach (var k in keys) {
-            var snapshot_firmware_checksums = snapshot.firmware[k];
+            var checksums = snapshot.firmware[k];
             Firmware? matching_firmware = null;
 
             foreach (var f in firmware) {
@@ -79,15 +79,14 @@ public class Highscore.SnapshotManager : Object {
             if (matching_firmware == null)
                 continue;
 
-            try {
-                if (matching_firmware.get_md5sum () != snapshot_firmware_checksums.md5 ||
-                    matching_firmware.get_sha512sum () != snapshot_firmware_checksums.sha512) {
-                    snapshot.set_incompatible (DIFFERENT_FIRMWARE);
-                    return;
-                }
-            } catch (Error e) {
+            var version = matching_firmware.get_version ();
+            var md5 = matching_firmware.get_md5 ();
+            var sha512 = matching_firmware.get_sha512 ();
+
+            if (version == null)
                 snapshot.set_incompatible (MISSING_FIRMWARE);
-            }
+            else if (md5 != checksums.md5 || sha512 != checksums.sha512)
+                snapshot.set_incompatible (DIFFERENT_FIRMWARE);
         }
     }
 
