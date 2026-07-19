@@ -21,7 +21,7 @@ public class Highscore.MobileScreenDetector : Object {
 
     construct {
         window.show.connect (() => {
-            var surface = window.get_native ().get_surface ();
+            var surface = window.get_surface ();
 
             check_monitor_changed ();
 
@@ -30,7 +30,7 @@ public class Highscore.MobileScreenDetector : Object {
         });
 
         window.hide.connect (() => {
-            var surface = window.get_native ().get_surface ();
+            var surface = window.get_surface ();
 
             surface.enter_monitor.disconnect (check_monitor_changed);
             surface.leave_monitor.disconnect (check_monitor_changed);
