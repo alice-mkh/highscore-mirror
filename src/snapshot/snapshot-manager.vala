@@ -17,6 +17,8 @@ public class Highscore.SnapshotManager : Object {
 
     private ListStore snapshots;
 
+    public bool scanned { get; private set; }
+
     private static Regex new_snapshot_regex = null;
 
     public SnapshotManager (Game game, bool readonly = false) {
@@ -90,66 +92,115 @@ public class Highscore.SnapshotManager : Object {
     }
 
     public async void scan () {
+        if (scanned)
+            return;
+
         var save_dir = get_save_dir ();
         if (!save_dir.query_exists ())
             return;
 
-        snapshots.remove_all ();
+        scanned = true;
 
-        try {
-            var enumerator = yield save_dir.enumerate_children_async (
-                FileAttribute.STANDARD_NAME, NONE
-            );
+        Snapshot[] scanned_snapshots = {};
 
-            var registry = CoreRegistry.get_instance ();
-            var cores = registry.find_cores_for_platform_or_adapters (
-                game.platform
-            );
+        new Thread<void> ("snapshots-scan-thread", () => {
+            try {
+                var enumerator = save_dir.enumerate_children (
+                    FileAttribute.STANDARD_NAME, NONE
+                );
 
-            var manager = FirmwareManager.get_instance ();
-            var firmware = manager.list_firmware_for_platform_and_adapters (
-                game.platform
-            );
+                var registry = CoreRegistry.get_instance ();
+                var cores = registry.find_cores_for_platform_or_adapters (
+                    game.platform
+                );
 
-            for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
-                var name = info.get_name ();
-                var child = save_dir.get_child (name);
-                var snapshot = new Snapshot (this, child);
+                var manager = FirmwareManager.get_instance ();
+                var firmware = manager.list_firmware_for_platform_and_adapters (
+                    game.platform
+                );
 
-                if (snapshot.is_empty ())
-                    continue;
+                for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+                    var name = info.get_name ();
+                    var child = save_dir.get_child (name);
+                    var snapshot = new Snapshot (this, child);
 
-                try {
-                    snapshot.load_metadata ();
-                } catch (Error e) {
-                    warning ("Invalid snapshot: %s", e.message);
-                    continue;
+                    if (snapshot.is_empty ())
+                        continue;
+
+                    try {
+                        snapshot.load_metadata ();
+                    } catch (Error e) {
+                        warning ("Invalid snapshot: %s", e.message);
+                        continue;
+                    }
+
+                    if (!snapshot.is_valid ())
+                        continue;
+
+                    check_compatible (snapshot, cores, firmware);
+                    scanned_snapshots += snapshot;
                 }
 
-                if (!snapshot.is_valid ())
-                    continue;
-
-                check_compatible (snapshot, cores, firmware);
-                snapshots.append (snapshot);
+                qsort_with_data<Snapshot> (scanned_snapshots, sizeof (Snapshot), (a, b) => {
+                    return Snapshot.compare (a, b);
+                });
+            } catch (Error e) {
+                critical ("Failed to enumerate snapshots: %s", e.message);
             }
 
-            snapshots.sort ((CompareDataFunc<Object>) Snapshot.compare);
-        } catch (Error e) {
-            critical ("Failed to enumerate snapshots: %s", e.message);
-        }
+            scan.callback ();
+        });
+
+        yield;
+
+        snapshots.splice (0, 0, scanned_snapshots);
     }
 
-    public Snapshot? get_latest (bool include_incompatible) {
-        uint n = snapshots.get_n_items ();
+    public async Snapshot? get_latest () {
+        if (scanned) {
+            if (snapshots.get_n_items () > 0)
+                return snapshots.get_item (0) as Snapshot;
 
-        for (uint i = 0; i < n; i++) {
-            var snapshot = snapshots.get_item (i) as Snapshot;
+            return null;
+        } else {
+            var save_dir = get_save_dir ();
+            if (!save_dir.query_exists ())
+                return null;
 
-            if (snapshot.is_compatible () || include_incompatible)
+            var latest = save_dir.get_child ("latest");
+            if (!latest.query_exists ()) {
+                yield scan ();
+                return yield get_latest ();
+            }
+
+            try {
+                var snapshot = new Snapshot (this, latest);
+
+                snapshot.load_metadata ();
+
+                if (!snapshot.is_valid ()) {
+                    yield scan ();
+                    return yield get_latest ();
+                }
+
+                var registry = CoreRegistry.get_instance ();
+                var cores = registry.find_cores_for_platform_or_adapters (
+                    game.platform
+                );
+
+                var manager = FirmwareManager.get_instance ();
+                var firmware = manager.list_firmware_for_platform_and_adapters (
+                    game.platform
+                );
+
+                check_compatible (snapshot, cores, firmware);
+
                 return snapshot;
+            } catch (Error e) {
+                yield scan ();
+                return yield get_latest ();
+            }
         }
-
-        return null;
     }
 
     public ListStore get_snapshots () {
@@ -193,11 +244,19 @@ public class Highscore.SnapshotManager : Object {
         if (reason == MANUAL || reason == QUICK_SAVE || reason == RESTART)
             quick_load_snapshot = snapshot;
 
+        var latest_dir = get_save_dir ().get_child ("latest");
+        if (latest_dir.query_exists ())
+            latest_dir.@delete (null);
+
+        yield latest_dir.make_symbolic_link_async (
+            snapshot.dir.get_basename (), 0, null
+        );
+
         return snapshot;
     }
 
     public async void trim (TrimMode mode) throws Error {
-        if (readonly)
+        if (readonly || !scanned)
             return;
 
         uint n = snapshots.get_n_items ();
@@ -315,3 +374,4 @@ public class Highscore.SnapshotManager : Object {
         return _("New Snapshot %s").printf (next_number.to_string ());
     }
 }
+

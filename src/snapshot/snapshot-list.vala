@@ -12,7 +12,7 @@ public class Highscore.SnapshotList : Adw.Bin {
     public bool compact { get; set; }
 
     [GtkChild]
-    private unowned Gtk.Stack empty_stack;
+    private unowned Adw.ViewStack empty_stack;
     [GtkChild]
     private unowned Gtk.SingleSelection selection;
 
@@ -23,11 +23,21 @@ public class Highscore.SnapshotList : Adw.Bin {
     }
 
     construct {
-        selection.model = new PlaceholderModel (manager.get_snapshots ());
-
         action_set_enabled ("snapshot.load", false);
 
         items_changed_cb ();
+
+        if (manager.scanned)
+            selection.model = new PlaceholderModel (manager.get_snapshots ());
+    }
+
+    public async void load_snapshots () {
+        if (manager.scanned)
+            return;
+
+        yield manager.scan ();
+
+        selection.model = new PlaceholderModel (manager.get_snapshots ());
     }
 
     public void deinit () {
@@ -49,6 +59,7 @@ public class Highscore.SnapshotList : Adw.Bin {
             self.save.begin ();
         });
 
+        typeof (FadeInSpinner).ensure ();
         typeof (SnapshotPlaceholderRow).ensure ();
         typeof (SnapshotRow).ensure ();
     }

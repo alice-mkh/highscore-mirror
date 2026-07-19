@@ -305,6 +305,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     public async void quick_save () {
         try {
+            if (!snapshot_manager.scanned)
+                yield snapshot_manager.scan ();
             yield snapshot_manager.save_snapshot (runner, this, QUICK_SAVE);
             yield snapshot_manager.trim (QUICK_SAVE);
             reset_autosave ();
@@ -326,6 +328,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         try {
             stop_autosave ();
             yield runner.pause ();
+            if (!snapshot_manager.scanned)
+                yield snapshot_manager.scan ();
             var snapshot = yield snapshot_manager.save_snapshot (
                 runner, this, CLOSE
             );
@@ -348,6 +352,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void save_and_restart () {
         try {
             stop_autosave ();
+            if (!snapshot_manager.scanned)
+                yield snapshot_manager.scan ();
             yield snapshot_manager.save_snapshot (
                 runner, this, RESTART
             );
@@ -380,6 +386,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private async void auto_save () {
         try {
+            if (!snapshot_manager.scanned)
+                yield snapshot_manager.scan ();
             yield snapshot_manager.save_snapshot (runner, this, AUTOSAVE);
             yield snapshot_manager.trim (AUTOSAVES);
         } catch (Error e) {
@@ -682,11 +690,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game);
             snapshot_manager.notify["quick-load-snapshot"].connect (update_actions);
-            yield snapshot_manager.scan ();
         }
 
         Hs.CoreDescriptor? core = null;
-        var snapshot = snapshot_manager.get_latest (true);
+        var snapshot = yield snapshot_manager.get_latest ();
         Platform platform = game.platform;
 
         if (snapshot != null && snapshot.has_state () && snapshot.is_compatible ()) {
@@ -747,7 +754,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (initial_snapshot == null)
             view.clear ();
 
-        var snapshot = initial_snapshot ?? snapshot_manager.get_latest (true);
+        var snapshot = initial_snapshot ?? yield snapshot_manager.get_latest ();
 
         yield start_runner (core, platform, snapshot, initial_snapshot != null, false);
     }
@@ -1100,6 +1107,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         snapshots_bin.child = snapshot_list;
         snapshots_open = true;
+
+        snapshot_list.load_snapshots.begin ();
 
         snapshot_list.grab_focus ();
     }

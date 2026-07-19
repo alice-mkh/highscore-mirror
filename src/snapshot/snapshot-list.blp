@@ -21,8 +21,17 @@ template $HighscoreSnapshotList: Adw.Bin {
       };
     }
 
-    content: Stack empty_stack {
-      StackPage {
+    content: Adw.ViewStack empty_stack {
+      visible-child: spinner;
+      enable-transitions: true;
+
+      Adw.ViewStackPage {
+        name: "loading";
+
+        child: $HighscoreFadeInSpinner spinner {};
+      }
+
+      Adw.ViewStackPage {
         name: "empty";
 
         child: Adw.StatusPage {
@@ -45,7 +54,7 @@ template $HighscoreSnapshotList: Adw.Bin {
         };
       }
 
-      StackPage {
+      Adw.ViewStackPage {
         name: "snapshots";
 
         child: Adw.ToolbarView {
