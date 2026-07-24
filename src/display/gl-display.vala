@@ -443,7 +443,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int length = 0;
 
         if (video_filter != null)
-            length = video_filter.history_frames;
+            length = video_filter.history_frames + video_filter.blending_frames;
 
         set_history_length (length);
     }
@@ -656,7 +656,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             critical (gl_error.message);
 
         uint frames_elapsed;
-        int frame_number = current_frame.frame_number;
+        int frame_number = 0;
+
+        if (current_frame != null)
+            frame_number = current_frame.frame_number;
 
         if (frame_number < 0 || last_frame_number < 0)
             frames_elapsed = 0;
@@ -1137,7 +1140,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             filter_platform, current_frame.region, current_frame.volume
         );
 
-        for (int i = 0; i < video_filter.history_frames; i++) {
+        for (int i = 0; i < video_filter.history_frames + video_filter.blending_frames; i++) {
             var frame = frame_history[i];
             if (frame == null)
                 break;

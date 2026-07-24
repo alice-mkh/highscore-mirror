@@ -1,4 +1,5 @@
 uniform int u_deinterlacingMode;
+uniform bool u_blendFrames;
 
 #define WEAVE 0
 #define BOB 1
@@ -62,6 +63,14 @@ vec4 hs_main() {
 
     if (u_deinterlacingMode == EVEN_ONLY)
       return getField(FIELD_EVEN, 0.0);
+  }
+
+  if (u_blendFrames) {
+    return mixLinear(
+      texture(u_source, v_texCoord),
+      texture(u_history1, v_texCoord),
+      0.5
+    );
   }
 
   return texture(u_source, v_texCoord);
