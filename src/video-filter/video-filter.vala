@@ -73,14 +73,24 @@ public class Highscore.VideoFilter : Object {
         get { return description.grayscale; }
     }
 
-    private class ScreenData {
-        public GLFramebuffer framebuffer;
-        public GLFramebuffer[] history;
+    private class FrameData {
+        public FrameScreenData[] screens;
+        public Hs.InterlacingMode interlacing_mode;
+        public Hs.Border overscan;
+        public Colorburst colorburst;
+        public VideoFilterPlatform platform;
+        public Hs.Region region;
+        public double volume;
+    }
 
+    private class FrameScreenData {
+        public GLFramebuffer framebuffer;
+        public float aspect_ratio;
+    }
+
+    private class ScreenData {
         public int viewport_width;
         public int viewport_height;
-
-        public float aspect_ratio;
         public float angle;
     }
 
@@ -111,20 +121,15 @@ public class Highscore.VideoFilter : Object {
     }
 
     private HashTable<string, VideoFilterUniform>? setting_values;
+    private FrameData[] frames;
     private ScreenData[] screens;
     private PassData[] passes;
     private TextureData[] textures;
     private int n_screens;
     private float scale;
 
-    private Hs.InterlacingMode interlacing_mode;
     private DeinterlacingMode deinterlacing_mode;
-    private Hs.Border overscan;
     private bool crop_overscan;
-    private Colorburst colorburst;
-    private VideoFilterPlatform platform;
-    private Hs.Region region;
-    private double volume;
 
     private bool realized;
 
@@ -133,6 +138,16 @@ public class Highscore.VideoFilter : Object {
     }
 
     construct {
+        frames = {};
+
+        for (int i = 0; i < history_frames + 1; i++) {
+            var data = new FrameData ();
+
+            data.screens = {};
+
+            frames += data;
+        }
+
         passes = {};
 
         foreach (var desc in description.get_passes ()) {
@@ -327,6 +342,9 @@ public class Highscore.VideoFilter : Object {
             for (int i = screens.length; i < n_screens; i++) {
                 screens += new ScreenData ();
 
+                foreach (var frame in frames)
+                    frame.screens += new FrameScreenData ();
+
                 foreach (var pass in passes) {
                     var data = new PassScreenData ();
 
@@ -338,6 +356,9 @@ public class Highscore.VideoFilter : Object {
             }
         } else if (n_screens < screens.length) {
             screens = screens[:n_screens];
+
+                foreach (var frame in frames)
+                    frame.screens = frame.screens[:n_screens];
 
             foreach (var pass in passes)
                 pass.screens = pass.screens[:n_screens];
@@ -361,7 +382,8 @@ public class Highscore.VideoFilter : Object {
     ) requires (realized) {
         set_n_screens (screen_sizes.length);
 
-        interlacing_mode = interlacing;
+        frames[0].interlacing_mode = interlacing;
+
         deinterlacing_mode = deinterlacing;
 
         for (int i = 0; i < screens.length; i++) {
@@ -370,9 +392,9 @@ public class Highscore.VideoFilter : Object {
 
             screens[i].viewport_width = screen_sizes[i].viewport_width;
             screens[i].viewport_height = screen_sizes[i].viewport_height;
-
-            screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
             screens[i].angle = (float) (screen_sizes[i].angle * Math.PI / 180.0);
+
+            frames[0].screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
 
             this.scale = scale;
 
@@ -412,7 +434,7 @@ public class Highscore.VideoFilter : Object {
                         height = desc.height;
                         break;
                     case DEINTERLACING:
-                        if (interlacing_mode != NONE)
+                        if (interlacing != NONE)
                             height *= deinterlacing_mode.get_height ();
                         break;
                 }
@@ -517,6 +539,8 @@ public class Highscore.VideoFilter : Object {
 
     public void start_render (int pass, int screen) requires (realized) {
         var screen_data = screens[screen];
+        var frame_data = frames[0];
+        var frame_screen_data = frame_data.screens[screen];
         var desc = description.get_passes ()[pass];
         var pass_data = passes[pass];
         var pass_screen_data = pass_data.screens[screen];
@@ -530,7 +554,7 @@ public class Highscore.VideoFilter : Object {
             // treat output of the implicit pass as the original value
             orig = passes[0].screens[screen].framebuffer;
         } else {
-            orig = screen_data.framebuffer;
+            orig = frame_screen_data.framebuffer;
         }
 
         bind_fb_texture (shader, next_texture, "u_original", orig);
@@ -577,18 +601,21 @@ public class Highscore.VideoFilter : Object {
                 }
             }
         } else {
-            bind_fb_texture (shader, next_texture, "u_source", screen_data.framebuffer);
+            bind_fb_texture (shader, next_texture, "u_source", frame_screen_data.framebuffer);
+        }
+
+        int max_frame = 0;
+        for (int j = 0; j < history_frames + 1; j++) {
+            if (frames[j].screens[screen].framebuffer == null)
+                break;
+
+            max_frame = j;
         }
 
         for (int j = 0; j < history_frames; j++) {
-            GLFramebuffer fb;
-
-            if (screen_data.history.length == 0)
-                fb = screen_data.framebuffer;
-            else if (j >= screen_data.history.length)
-                fb = screen_data.history[screen_data.history.length - 1];
-            else
-                fb = screen_data.history[j];
+            // frames[0] is the current frame, so we start from 1
+            int index = int.min (j + 1, max_frame);
+            var fb = frames[index].screens[screen].framebuffer;
 
             bind_fb_texture (shader, ++next_texture, @"u_history$(j + 1)", fb);
         }
@@ -636,10 +663,10 @@ public class Highscore.VideoFilter : Object {
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 
-        shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
+        shader.set_uniform_float ("u_aspectRatio", frame_screen_data.aspect_ratio);
         shader.set_uniform_float ("u_rotationAngle", screen_data.angle);
 
-        switch (interlacing_mode) {
+        switch (frame_data.interlacing_mode) {
             case NONE:
                 shader.set_uniform_bool ("u_interlaced", false);
                 shader.set_uniform_int ("u_dominantField", 0);
@@ -658,24 +685,24 @@ public class Highscore.VideoFilter : Object {
 
         Graphene.Vec4 overscan_vec = {};
         overscan_vec.init (
-            overscan.left, overscan.top,
-            overscan.right, overscan.bottom
+            frame_data.overscan.left, frame_data.overscan.top,
+            frame_data.overscan.right, frame_data.overscan.bottom
         );
         shader.set_uniform_vec4 ("u_overscan", overscan_vec);
         shader.set_uniform_bool ("u_cropOverscan", crop_overscan);
 
         Graphene.Vec3 colorburst_vec = {};
         colorburst_vec.init (
-            (float) colorburst.cycle_length,
-            (float) colorburst.line_offset,
-            (float) colorburst.frame_offset
+            (float) frame_data.colorburst.cycle_length,
+            (float) frame_data.colorburst.line_offset,
+            (float) frame_data.colorburst.frame_offset
         );
         shader.set_uniform_vec3 ("u_colorburst", colorburst_vec);
 
-        shader.set_uniform_int ("u_platform", platform);
-        shader.set_uniform_int ("u_region", region);
+        shader.set_uniform_int ("u_platform", frame_data.platform);
+        shader.set_uniform_int ("u_region", frame_data.region);
 
-        shader.set_uniform_float ("u_volume", (float) volume);
+        shader.set_uniform_float ("u_volume", (float) frame_data.volume);
 
         var uniforms = description.get_uniforms ();
         if (uniforms != null) {
@@ -707,10 +734,10 @@ public class Highscore.VideoFilter : Object {
     public void end_render (int pass, int screen) requires (realized) {
         var pass_data = passes[pass];
         var pass_screen_data = pass_data.screens[screen];
-        var screen_data = screens[screen];
+        var frame_screen_data = frames[0].screens[screen];
 
         int next_texture = 0;
-        unbind_fb_texture (next_texture, screen_data.framebuffer);
+        unbind_fb_texture (next_texture, frame_screen_data.framebuffer);
 
         if (pass > 0) {
             var prev_pass_data = passes[pass - 1];
@@ -744,15 +771,18 @@ public class Highscore.VideoFilter : Object {
             }
         }
 
-        for (int j = 0; j < history_frames; j++) {
-            GLFramebuffer fb;
+        int max_frame = 0;
+        for (int j = 0; j < history_frames + 1; j++) {
+            if (frames[j].screens[screen].framebuffer == null)
+                break;
 
-            if (screen_data.history.length == 0)
-                fb = screen_data.framebuffer;
-            else if (j >= screen_data.history.length)
-                fb = screen_data.history[screen_data.history.length - 1];
-            else
-                fb = screen_data.history[j];
+            max_frame = j;
+        }
+
+        for (int j = 0; j < history_frames; j++) {
+            // frames[0] is the current frame, so we start from 1
+            int index = int.min (j + 1, max_frame);
+            var fb = frames[index].screens[screen].framebuffer;
 
             unbind_fb_texture (++next_texture, fb);
         }
@@ -787,24 +817,37 @@ public class Highscore.VideoFilter : Object {
         GLFramebuffer framebuffer,
         GLFramebuffer[] history
     ) requires (realized) {
-        screens[screen].framebuffer = framebuffer;
-        screens[screen].history = history;
+        frames[0].screens[screen].framebuffer = framebuffer;
+
+        for (int i = 0; i < history.length; i++) {
+            assert (i + 1 < frames.length);
+
+            frames[i + 1].screens[screen].framebuffer = history[i];
+        }
     }
 
-    public void set_metadata (
+    public void set_metadata (bool crop_overscan) {
+        this.crop_overscan = crop_overscan;
+    }
+
+    public void set_frame_data (
+        int frame,
+        GLFramebuffer[] framebuffers,
         Hs.Border overscan,
-        bool crop_overscan,
         Colorburst colorburst,
         VideoFilterPlatform platform,
         Hs.Region region,
         double volume
     ) {
-        this.overscan = overscan;
-        this.crop_overscan = crop_overscan;
-        this.colorburst = colorburst;
-        this.platform = platform;
-        this.region = region;
-        this.volume = volume;
+        var data = frames[frame];
+        for (int i = 0; i < framebuffers.length; i++)
+            data.screens[i].framebuffer = framebuffers[i];
+
+        data.overscan = overscan;
+        data.colorburst = colorburst;
+        data.platform = platform;
+        data.region = region;
+        data.volume = volume;
     }
 
     public GLFramebuffer get_output (int screen) {

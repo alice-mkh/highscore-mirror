@@ -1029,12 +1029,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             sizes, current_frame.interlacing_mode, deinterlacing, (float) scale
         );
 
-        video_filter.set_metadata (
-            current_frame.overscan, crop_overscan,
-            current_frame.colorburst, filter_platform,
-            current_frame.region, current_frame.volume
-        );
-
         int[] indices = new int[screens.length];
         for (int i = 0; i < screens.length; i++)
             indices[i] = i;
@@ -1133,22 +1127,34 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int[] indices,
         Gsk.Transform?[] transforms
     ) {
-        for (int i = 0; i < screens.length; i++) {
-            if (transforms[i] == null)
-                continue;
+        video_filter.set_metadata (crop_overscan);
 
-            var fb = current_frame.framebuffers[indices[i]];
+        GLFramebuffer[] buffers = {};
 
-            GLFramebuffer[] history = {};
+        for (int j = 0; j < screens.length; j++)
+            buffers += current_frame.framebuffers[indices[j]];
 
-            for (int j = 0; j < video_filter.history_frames; j++) {
-                if (frame_history[j] == null)
-                    break;
+        video_filter.set_frame_data (
+            0, buffers,
+            current_frame.overscan, current_frame.colorburst,
+            filter_platform, current_frame.region, current_frame.volume
+        );
 
-                history += frame_history[j].framebuffers[indices[i]];
-            }
+        for (int i = 0; i < video_filter.history_frames; i++) {
+            var frame = frame_history[i];
+            if (frame == null)
+                break;
 
-            video_filter.set_screen_framebuffers (indices[i], fb, history);
+            buffers = {};
+
+            for (int j = 0; j < screens.length; j++)
+                buffers += frame.framebuffers[indices[j]];
+
+            video_filter.set_frame_data (
+                1 + i, buffers,
+                frame.overscan, frame.colorburst,
+                filter_platform, frame.region, frame.volume
+            );
         }
 
         for (int pass = 0; pass < video_filter.n_passes; pass++) {
