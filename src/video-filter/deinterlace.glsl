@@ -69,7 +69,7 @@ vec4 hs_main() {
     return mixLinear(
       texture(u_source, v_texCoord),
       texture(u_history1, v_texCoord),
-      0.5
+      0.5 //v_texCoord.x > 0.5 ? 1.0 : 0.0
     );
   }
 

@@ -158,7 +158,8 @@ public class Highscore.VideoFilter : Object {
     construct {
         frames = {};
 
-        for (int i = 0; i < history_frames + blending_frames + 1; i++) {
+        // +1 for current frame and 1 for feedback
+        for (int i = 0; i < 1 + get_history_length (); i++) {
             var data = new FrameData ();
 
             data.screens = {};
@@ -178,7 +179,7 @@ public class Highscore.VideoFilter : Object {
                 data.fragment = ResourceUtils.load_to_string (
                     "/app/drey/Highscore/video-filter/deinterlace.glsl"
                 );
-                data.history_frames = blending_frames;
+                data.history_frames = 1 + blending_frames;
                 before_deinterlacing = false;
             } else {
                 if (desc.vertex != null) {
@@ -382,8 +383,15 @@ public class Highscore.VideoFilter : Object {
                     data.framebuffer = new GLFramebuffer ();
                     data.history = {};
 
-                    for (int j = 0; j < pass.history_frames; j++)
-                        data.history += new GLFramebuffer ();
+                    data.framebuffer.set_data<bool> ("invalidated", true);
+
+                    for (int j = 0; j < pass.history_frames; j++) {
+                        var fb = new GLFramebuffer ();
+
+                        fb.set_data<bool> ("invalidated", true);
+
+                        data.history += fb;
+                    }
 
                     pass.screens += data;
                 }
@@ -414,8 +422,6 @@ public class Highscore.VideoFilter : Object {
         float scale
     ) requires (realized) {
         set_n_screens (screen_sizes.length);
-
-        frames[0].interlacing_mode = interlacing;
 
         for (int i = 0; i < screens.length; i++) {
             float width = screen_sizes[i].width;
@@ -503,6 +509,8 @@ public class Highscore.VideoFilter : Object {
                     );
                     screen.framebuffer.unbind ();
 
+                    screen.framebuffer.set_data<bool> ("invalidated", true);
+
                     for (int k = 0; k < screen.history.length; k++) {
                         screen.history[k].bind ();
                         screen.history[k].create_texture (
@@ -514,6 +522,8 @@ public class Highscore.VideoFilter : Object {
                         glClear (GL_COLOR_BUFFER_BIT);
 
                         screen.history[k].unbind ();
+
+                        screen.history[k].set_data<bool> ("invalidated", true);
                     }
                 }
             }
@@ -579,6 +589,18 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var shader = pass_data.shader;
 
+        // frame 0 is the current frame and the last frame is for feedback only
+        // so 1 + history_frames - 1 in practice
+        assert (frame <= pass_data.history_frames);
+
+        for (int i = frame; i >= 0; i--) {
+            if (frames[i].screens[screen].framebuffer != null) {
+                frame_data = frames[i];
+                frame_screen_data = frame_data.screens[screen];
+                break;
+            }
+        }
+
         int next_texture = 0;
         GLFramebuffer orig;
 
@@ -611,7 +633,7 @@ public class Highscore.VideoFilter : Object {
             if (prev_pass_desc.name != null) {
                 bind_fb_texture (
                     shader, next_texture, @"u_passOutput$(prev_pass_desc.name)",
-                    prev_pass_screen_data.framebuffer
+                    framebuffer
                 );
             }
 
@@ -646,7 +668,7 @@ public class Highscore.VideoFilter : Object {
                 }
             }
         } else {
-            bind_fb_texture (shader, next_texture, "u_source", frame_screen_data.framebuffer);
+            bind_fb_texture (shader, next_texture, "u_source", orig);
         }
 
         if (desc.deinterlacing && pass > 0) {
@@ -688,7 +710,10 @@ public class Highscore.VideoFilter : Object {
             );
         }
 
-        pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
+        if (frame > 0)
+            pass_screen_data.history[frame - 1].bind (GL_DRAW_FRAMEBUFFER);
+        else
+            pass_screen_data.framebuffer.bind (GL_DRAW_FRAMEBUFFER);
 
         glViewport (0, 0, pass_screen_data.output_width, pass_screen_data.output_height);
 
@@ -795,8 +820,28 @@ public class Highscore.VideoFilter : Object {
         var frame_screen_data = frames[frame].screens[screen];
         var desc = description.get_passes ()[pass];
 
+        for (int i = frame; i >= 0; i--) {
+            if (frames[i].screens[screen].framebuffer != null) {
+                frame_screen_data = frames[i].screens[screen];
+                break;
+            }
+        }
+
         int next_texture = 0;
-        unbind_fb_texture (next_texture, frame_screen_data.framebuffer);
+        GLFramebuffer orig;
+
+        if (description.get_passes ()[0].deinterlacing && pass > 0) {
+            // Special case for when deinterlacing is done as the first pass:
+            // treat output of the implicit pass as the original value
+            if (frame == 0)
+                orig = passes[0].screens[screen].framebuffer;
+            else
+                orig = passes[0].screens[screen].history[frame - 1];
+        } else {
+            orig = frame_screen_data.framebuffer;
+        }
+
+        unbind_fb_texture (next_texture, orig);
 
         if (pass > 0) {
             var prev_pass_data = passes[pass - 1];
@@ -869,7 +914,47 @@ public class Highscore.VideoFilter : Object {
 
         GLUtils.set_active_texture (0);
 
-        pass_screen_data.framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+        GLFramebuffer fb;
+
+        if (frame > 0)
+            fb = pass_screen_data.history[frame - 1];
+        else
+            fb = pass_screen_data.framebuffer;
+
+        fb.unbind (GL_DRAW_FRAMEBUFFER);
+
+        fb.set_data<bool> ("invalidated", false);
+    }
+
+    public void start_frame (uint frames_elapsed) requires (realized) {
+        for (int i = 0; i < passes.length; i++) {
+            var data = passes[i];
+
+            if (data.history_frames == 0) {
+                for (int j = 0; j < data.screens.length; j++)
+                    data.screens[j].framebuffer.set_data<bool> ("invalidated", true);
+
+                continue;
+            }
+
+            // Cycle framebuffers in history
+            for (int f = 0; f < frames_elapsed; f++) {
+                for (int j = 0; j < data.screens.length; j++) {
+                    var screen = data.screens[j];
+
+                    var tmp = screen.history[screen.history.length - 1];
+
+                    for (int k = screen.history.length - 1; k > 0; k--)
+                        screen.history[k] = screen.history[k - 1];
+
+                    screen.history[0] = screen.framebuffer;
+
+                    screen.framebuffer = tmp;
+
+                    screen.framebuffer.set_data<bool> ("invalidated", true);
+                }
+            }
+        }
     }
 
     public void end_frame (uint frames_elapsed) requires (realized) {
@@ -878,23 +963,6 @@ public class Highscore.VideoFilter : Object {
             var data = passes[i];
 
             data.phase = (data.phase + (int) frames_elapsed) % desc.modulo;
-
-            if (data.history_frames == 0)
-                continue;
-
-            for (int j = 0; j < data.screens.length; j++) {
-                var screen = data.screens[j];
-
-                // Cycle framebuffers in history
-                var tmp = screen.history[screen.history.length - 1];
-
-                for (int k = screen.history.length - 1; k > 0; k--)
-                    screen.history[k] = screen.history[k - 1];
-
-                screen.history[0] = screen.framebuffer;
-
-                screen.framebuffer = tmp;
-            }
         }
     }
 
@@ -919,6 +987,7 @@ public class Highscore.VideoFilter : Object {
     public void set_frame_data (
         int frame,
         GLFramebuffer[] framebuffers,
+        Hs.InterlacingMode interlacing_mode,
         Hs.Border overscan,
         Colorburst colorburst,
         VideoFilterPlatform platform,
@@ -926,14 +995,39 @@ public class Highscore.VideoFilter : Object {
         double volume
     ) {
         var data = frames[frame];
-        for (int i = 0; i < framebuffers.length; i++)
+        for (int i = 0; i < data.screens.length; i++)
             data.screens[i].framebuffer = framebuffers[i];
 
+        data.interlacing_mode = interlacing_mode;
         data.overscan = overscan;
         data.colorburst = colorburst;
         data.platform = platform;
         data.region = region;
         data.volume = volume;
+    }
+
+    public void clear_frame_data (int frame) {
+        var data = frames[frame];
+
+        for (int i = 0; i < data.screens.length; i++)
+            data.screens[i].framebuffer = null;
+    }
+
+    public int get_pass_history_length (int pass) {
+        return passes[pass].history_frames;
+    }
+
+    public bool get_frame_invalidated (int frame, int pass, int screen) {
+        var pass_data = passes[pass];
+        var pass_screen_data = pass_data.screens[screen];
+        GLFramebuffer fb;
+
+        if (frame > 0)
+            fb = pass_screen_data.history[frame - 1];
+        else
+            fb = pass_screen_data.framebuffer;
+
+        return fb.get_data<bool> ("invalidated");
     }
 
     public GLFramebuffer get_output (int screen) {
@@ -953,6 +1047,11 @@ public class Highscore.VideoFilter : Object {
             return null;
 
         return setting_values[name];
+    }
+
+    public int get_history_length () {
+        // 1 for feedback
+        return history_frames + blending_frames + 1;
     }
 
     public void apply_settings (Variant values) {
@@ -995,6 +1094,8 @@ public class Highscore.VideoFilter : Object {
 
             set_setting (uniform);
         }
+
+        invalidate_all ();
     }
 
     public void set_setting (VideoFilterUniform uniform) {
@@ -1014,6 +1115,8 @@ public class Highscore.VideoFilter : Object {
         }
 
         setting_values[name] = uniform;
+
+        invalidate_all ();
     }
 
     public void reset_setting (string name) {
@@ -1025,6 +1128,8 @@ public class Highscore.VideoFilter : Object {
 
         if (setting_values.size () == 0)
             setting_values = null;
+
+        invalidate_all ();
     }
 
     public void reset_settings () {
@@ -1033,5 +1138,18 @@ public class Highscore.VideoFilter : Object {
 
         setting_values.remove_all ();
         setting_values = null;
+
+        invalidate_all ();
+    }
+
+    private void invalidate_all () {
+        foreach (var pass in passes) {
+            foreach (var screen in pass.screens) {
+                screen.framebuffer.set_data<bool> ("invalidated", true);
+
+                foreach (var fb in screen.history)
+                    fb.set_data<bool> ("invalidated", true);
+            }
+        }
     }
 }

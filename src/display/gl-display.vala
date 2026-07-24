@@ -443,7 +443,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int length = 0;
 
         if (video_filter != null)
-            length = video_filter.history_frames + video_filter.blending_frames;
+            length = video_filter.get_history_length ();
 
         set_history_length (length);
     }
@@ -699,6 +699,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
         glClear (GL_COLOR_BUFFER_BIT);
+
+        video_filter.start_frame (frames_elapsed);
 
         draw_frame ();
 
@@ -1135,15 +1137,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             buffers += current_frame.framebuffers[indices[j]];
 
         video_filter.set_frame_data (
-            0, buffers,
-            current_frame.overscan, current_frame.colorburst,
-            filter_platform, current_frame.region, current_frame.volume
+            0, buffers, current_frame.interlacing_mode, current_frame.overscan,
+            current_frame.colorburst, filter_platform, current_frame.region,
+            current_frame.volume
         );
 
-        for (int i = 0; i < video_filter.history_frames + video_filter.blending_frames; i++) {
+        for (int i = 0; i < video_filter.get_history_length (); i++) {
             var frame = frame_history[i];
-            if (frame == null)
-                break;
+
+            if (frame == null) {
+                video_filter.clear_frame_data (1 + i);
+                continue;
+            }
 
             buffers = {};
 
@@ -1151,22 +1156,28 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 buffers += frame.framebuffers[indices[j]];
 
             video_filter.set_frame_data (
-                1 + i, buffers,
-                frame.overscan, frame.colorburst,
-                filter_platform, frame.region, frame.volume
+                1 + i, buffers, frame.interlacing_mode, frame.overscan,
+                frame.colorburst, filter_platform, frame.region, frame.volume
             );
         }
 
         for (int pass = 0; pass < video_filter.n_passes; pass++) {
             video_filter.bind (pass);
 
+            var frames = video_filter.get_pass_history_length (pass);
+
             for (int i = 0; i < screens.length; i++) {
                 if (transforms[i] == null)
                     continue;
 
-                video_filter.start_render (0, pass, indices[i]);
-                element_buffer.draw ();
-                video_filter.end_render (0, pass, indices[i]);
+                for (int frame = frames - 1; frame >= 0; frame--) {
+                    if (!video_filter.get_frame_invalidated (frame, pass, indices[i]))
+                        continue;
+
+                    video_filter.start_render (frame, pass, indices[i]);
+                    element_buffer.draw ();
+                    video_filter.end_render (frame, pass, indices[i]);
+                }
             }
 
             video_filter.unbind (pass);
