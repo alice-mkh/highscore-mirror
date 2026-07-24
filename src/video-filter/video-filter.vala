@@ -537,9 +537,9 @@ public class Highscore.VideoFilter : Object {
         texture.unbind ();
     }
 
-    public void start_render (int pass, int screen) requires (realized) {
+    public void start_render (int frame, int pass, int screen) requires (realized) {
         var screen_data = screens[screen];
-        var frame_data = frames[0];
+        var frame_data = frames[frame];
         var frame_screen_data = frame_data.screens[screen];
         var desc = description.get_passes ()[pass];
         var pass_data = passes[pass];
@@ -606,15 +606,15 @@ public class Highscore.VideoFilter : Object {
 
         int max_frame = 0;
         for (int j = 0; j < history_frames + 1; j++) {
-            if (frames[j].screens[screen].framebuffer == null)
+            if (frames[frame + j].screens[screen].framebuffer == null)
                 break;
 
-            max_frame = j;
+            max_frame = frame + j;
         }
 
         for (int j = 0; j < history_frames; j++) {
-            // frames[0] is the current frame, so we start from 1
-            int index = int.min (j + 1, max_frame);
+            // frames[frame] is the current frame, so we start from 1
+            int index = int.min (frame + j + 1, max_frame);
             var fb = frames[index].screens[screen].framebuffer;
 
             bind_fb_texture (shader, ++next_texture, @"u_history$(j + 1)", fb);
@@ -728,13 +728,13 @@ public class Highscore.VideoFilter : Object {
         }
 
         if (desc.deinterlacing)
-            shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing_mode);
+            shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
     }
 
-    public void end_render (int pass, int screen) requires (realized) {
+    public void end_render (int frame, int pass, int screen) requires (realized) {
         var pass_data = passes[pass];
         var pass_screen_data = pass_data.screens[screen];
-        var frame_screen_data = frames[0].screens[screen];
+        var frame_screen_data = frames[frame].screens[screen];
 
         int next_texture = 0;
         unbind_fb_texture (next_texture, frame_screen_data.framebuffer);
@@ -773,15 +773,15 @@ public class Highscore.VideoFilter : Object {
 
         int max_frame = 0;
         for (int j = 0; j < history_frames + 1; j++) {
-            if (frames[j].screens[screen].framebuffer == null)
+            if (frames[frame + j].screens[screen].framebuffer == null)
                 break;
 
-            max_frame = j;
+            max_frame = frame + j;
         }
 
         for (int j = 0; j < history_frames; j++) {
-            // frames[0] is the current frame, so we start from 1
-            int index = int.min (j + 1, max_frame);
+            // frames[frame] is the current frame, so we start from 1
+            int index = int.min (frame + j + 1, max_frame);
             var fb = frames[index].screens[screen].framebuffer;
 
             unbind_fb_texture (++next_texture, fb);

@@ -1166,9 +1166,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 if (transforms[i] == null)
                     continue;
 
-                video_filter.start_render (pass, indices[i]);
+                video_filter.start_render (0, pass, indices[i]);
                 element_buffer.draw ();
-                video_filter.end_render (pass, indices[i]);
+                video_filter.end_render (0, pass, indices[i]);
             }
 
             video_filter.unbind (pass);
