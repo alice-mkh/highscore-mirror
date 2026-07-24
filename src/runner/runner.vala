@@ -67,7 +67,7 @@ public class Highscore.Runner : Object {
 
     private uint redraw_idle_id;
 
-    private uint frame_number;
+    private int frame_number;
 
     private bool pausing;
     private bool resuming;
@@ -276,7 +276,7 @@ public class Highscore.Runner : Object {
 
         video_buffer.lock ();
 
-        uint new_frame_number = video_buffer.get_frame_number ();
+        int new_frame_number = video_buffer.get_frame_number ();
         if (new_frame_number == frame_number) {
             video_buffer.unlock ();
             return;
@@ -716,7 +716,7 @@ public class Highscore.Runner : Object {
         return input_handler.get_max_players ();
     }
 
-    public uint get_frame_number () {
+    public int get_frame_number () {
         return frame_number;
     }
 

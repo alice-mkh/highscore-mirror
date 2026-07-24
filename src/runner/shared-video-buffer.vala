@@ -11,7 +11,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         PosixExt.Semaphore semaphore;
         size_t size;
 
-        uint frame_number;
+        int frame_number;
 
         Hs.PixelFormat format;
         Hs.Rectangle area;
@@ -125,7 +125,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.flipped;
     }
 
-    public uint get_frame_number () {
+    public int get_frame_number () {
         return metadata.frame_number;
     }
 

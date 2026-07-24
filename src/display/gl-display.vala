@@ -110,7 +110,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         public GLFramebuffer[] framebuffers;
         public bool invalidated;
 
-        public uint frame_number;
+        public int frame_number;
         public Hs.Region region;
         public double aspect_ratio;
         public bool flipped;
@@ -216,7 +216,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private GLTexture? dmabuf_texture;
 
-    private uint last_frame_number;
+    private int last_frame_number;
 
     public GLDisplay (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
@@ -663,9 +663,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             critical (gl_error.message);
 
         uint frames_elapsed;
-        uint frame_number = current_frame.frame_number;
+        int frame_number = current_frame.frame_number;
 
-        if (frame_number >= last_frame_number)
+        if (frame_number < 0 || last_frame_number < 0)
+            frames_elapsed = 0;
+        else if (frame_number >= last_frame_number)
             frames_elapsed = frame_number - last_frame_number;
         else
             frames_elapsed = SharedVideoBuffer.MAX_FRAME_NUMBER - last_frame_number + frame_number;
@@ -715,7 +717,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private void process_frame (
         Gdk.Texture? texture,
-        uint frame_number,
+        int frame_number,
         Hs.Region region,
         double aspect_ratio,
         bool flipped,
@@ -1379,7 +1381,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             process_frame (
                 snapshot.get_screenshot (),
-                0,
+                -1,
                 snapshot.region,
                 snapshot.aspect_ratio,
                 snapshot.flipped,
