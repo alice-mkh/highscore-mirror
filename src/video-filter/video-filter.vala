@@ -66,7 +66,12 @@ public class Highscore.VideoFilter : Object {
     }
 
     public int blending_frames {
-        get { return interframe_blending ? 1 : 0; }
+        get {
+            if (description.deinterlace_frames > 0)
+                return description.deinterlace_frames;
+
+            return interframe_blending ? 1 : 0;
+        }
     }
 
     public int history_frames {
@@ -174,13 +179,14 @@ public class Highscore.VideoFilter : Object {
         foreach (var desc in description.get_passes ()) {
             var data = new PassData ();
 
-            if (desc.deinterlacing) {
+            if (desc.deinterlacing)
+                before_deinterlacing = false;
+
+            if (desc.deinterlacing && description.deinterlace_frames == 0) {
                 data.vertex = DEFAULT_VERTEX_SHADER;
                 data.fragment = ResourceUtils.load_to_string (
                     "/app/drey/Highscore/video-filter/deinterlace.glsl"
                 );
-
-                before_deinterlacing = false;
             } else {
                 if (desc.vertex != null) {
                     try {
@@ -290,10 +296,7 @@ public class Highscore.VideoFilter : Object {
                 }
             }
 
-            bool is_deinterlacing = description.get_passes ()[i].deinterlacing;
-            int n_history_frames = is_deinterlacing ? MAX_BLENDING_FRAMES : history_frames;
-
-            for (int j = 0; j < n_history_frames; j++) {
+            for (int j = 0; j < history_frames; j++) {
                 builder.append_printf ("uniform sampler2D u_history%d;\n", j + 1);
                 builder.append_printf ("uniform vec4 u_history%dSize;\n", j + 1);
                 builder.append ("\n");
@@ -303,6 +306,20 @@ public class Highscore.VideoFilter : Object {
                 builder.append_printf ("uniform sampler2D u_texture%s;\n", desc.name);
                 builder.append_printf ("uniform vec4 u_texture%sSize;\n", desc.name);
                 builder.append ("\n");
+            }
+
+            var pass_desc = description.get_passes ()[i];
+            if (pass_desc.deinterlacing) {
+                builder.append ("#define u_source0 u_source\n");
+                builder.append ("#define u_source0Size u_sourceSize\n");
+
+                for (int j = 0; j < int.max (blending_frames, MAX_BLENDING_FRAMES); j++) {
+                    builder.append_printf ("uniform sampler2D u_source%d;\n", j + 1);
+                    builder.append_printf ("uniform vec4 u_source%dSize;\n", j + 1);
+                    builder.append ("\n");
+                }
+
+                builder.append ("uniform bool u_blendFrames;\n");
             }
 
             builder.append ("#ifdef VERTEX");
@@ -570,7 +587,9 @@ public class Highscore.VideoFilter : Object {
         int next_texture = 0;
         GLFramebuffer orig;
 
-        if (description.get_passes ()[0].deinterlacing && pass > 0) {
+        if (description.get_passes ()[0].deinterlacing &&
+            description.deinterlace_frames == 0 &&
+            pass > 0) {
             // Special case for when deinterlacing is done as the first pass:
             // treat output of the implicit pass as the original value
             if (frame == 0)
@@ -624,31 +643,22 @@ public class Highscore.VideoFilter : Object {
             bind_fb_texture (shader, next_texture, "u_source", orig);
         }
 
-        if (desc.deinterlacing && pass > 0) {
-            for (int j = 0; j < blending_frames; j++) {
-                var fb = passes[pass - 1].screens[screen].history[frame + j];
-                bind_fb_texture (shader, ++next_texture, @"u_history$(j + 1)", fb);
-            }
-        } else {
-            int n_frames = desc.deinterlacing ? blending_frames : history_frames;
+        int max_frame = 0;
+        for (int j = 0; j < history_frames + 1; j++) {
+            if (frames[frame + j].screens[screen].framebuffer == null)
+                break;
 
-            int max_frame = 0;
-            for (int j = 0; j < n_frames + 1; j++) {
-                if (frames[frame + j].screens[screen].framebuffer == null)
-                    break;
+            max_frame = frame + j;
+        }
 
-                max_frame = frame + j;
-            }
+        for (int j = 0; j < history_frames; j++) {
+            // frames[frame] is the current frame, so we start from 1
+            int index = int.min (frame + j + 1, max_frame);
 
-            for (int j = 0; j < n_frames; j++) {
-                // frames[frame] is the current frame, so we start from 1
-                int index = int.min (frame + j + 1, max_frame);
-
-                bind_fb_texture (
-                    shader, ++next_texture, @"u_history$(j + 1)",
-                    frames[index].screens[screen].framebuffer
-                );
-            }
+            bind_fb_texture (
+                shader, ++next_texture, @"u_history$(j + 1)",
+                frames[index].screens[screen].framebuffer
+            );
         }
 
         for (int i = 0; i < textures.length; i++) {
@@ -762,7 +772,21 @@ public class Highscore.VideoFilter : Object {
         }
 
         if (desc.deinterlacing) {
-            shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
+            for (int j = 0; j < blending_frames; j++) {
+                GLFramebuffer fb;
+
+                if (pass > 0)
+                    fb = passes[pass - 1].screens[screen].history[frame + j];
+                else
+                    fb = frames[frame + j].screens[screen].framebuffer;
+
+                bind_fb_texture (shader, ++next_texture, @"u_source$(j + 1)", fb);
+            }
+
+            // No need to expose this to custom deinterlacers
+            if (description.deinterlace_frames == 0)
+                shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
+
             shader.set_uniform_bool ("u_blendFrames", interframe_blending);
         }
 

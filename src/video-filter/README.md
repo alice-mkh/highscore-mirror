@@ -64,6 +64,15 @@ Sources=https://example.org;
 # unchanged from the input.
 # DeinterlaceAfter=example
 
+# If present, the default deinterlacing is disabled and instead it will be done
+# by the specified pass. The pass will have a few extra uniforms defined for it,
+# see the uniforms section.
+# DeinterlacePass=example
+
+# Specifies the number of frames the pass specified in DeinterlacePass will
+# receive. Can only be specified together with DeinterlacePass.
+# DeinterlaceFrames=1
+
 # Whether to apply color correction to the output for handheld LCD games. If set
 # to false, the color correction preference will be inactive for this filter,
 # and the filter is expected to apply it itself.
@@ -363,6 +372,22 @@ uniform int u_region;
 
 // Current audio volume. Can be used to create audio visualization
 uniform float u_volume;
+```
+
+# Deinterlace pass uniforms
+
+If `DeinterlacePass` is specified, the following uniforms are available as well:
+
+```
+// Previous pass history across frames. u_source1 corresponds to the previous
+// frame, u_source2 to the one before that and so on. The number of available
+// frames is determined by the DeinterlaceFrames value in the metadata.
+// In addition, u_source0 is available as an equivalent of u_source.
+uniform sampler2D u_sourceN;
+uniform vec4 u_sourceNSize;
+
+// Whether the Blend Frames option is on
+uniform bool u_blendFrames;
 ```
 
 # Vertex shader

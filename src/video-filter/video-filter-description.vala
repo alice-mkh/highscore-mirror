@@ -52,7 +52,7 @@ public class Highscore.VideoFilterDescription : Object {
     public string[]? sources { get; private set; }
     public int history_frames { get; private set; }
     public VideoFilterOverscanMode overscan_mode { get; private set; }
-    public bool deinterlace { get; private set; }
+    public int deinterlace_frames { get; private set; }
     public bool color_correction { get; private set; }
     public bool grayscale { get; private set; }
 
@@ -216,11 +216,6 @@ public class Highscore.VideoFilterDescription : Object {
                 overscan_mode = DEFAULT_OVERSCAN;
             }
 
-            if (keyfile.has_key ("Metadata", "Deinterlace"))
-                deinterlace = keyfile.get_boolean ("Metadata", "Deinterlace");
-            else
-                deinterlace = true;
-
             string? deinterlace_after = null;
 
             if (keyfile.has_key ("Metadata", "DeinterlaceAfter")) {
@@ -231,6 +226,18 @@ public class Highscore.VideoFilterDescription : Object {
             } else {
                 deinterlace_after = null;
             }
+
+            string? deinterlace_pass = null;
+
+            if (keyfile.has_key ("Metadata", "DeinterlacePass"))
+                deinterlace_pass = keyfile.get_string ("Metadata", "DeinterlacePass");
+            else
+                deinterlace_pass = null;
+
+            if (keyfile.has_key ("Metadata", "DeinterlaceFrames"))
+                deinterlace_frames = keyfile.get_integer ("Metadata", "DeinterlaceFrames");
+            else
+                deinterlace_frames = 1;
 
             if (keyfile.has_key ("Metadata", "ColorCorrection"))
                 color_correction = keyfile.get_boolean ("Metadata", "ColorCorrection");
@@ -247,8 +254,18 @@ public class Highscore.VideoFilterDescription : Object {
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);
 
-            if (deinterlace && deinterlace_after == null)
+            if (deinterlace_pass == null && deinterlace_after == null)
                 insert_deinterlacing_pass ();
+
+            if (deinterlace_pass != null) {
+                if (deinterlace_frames < 1) {
+                    throw new VideoFilterError.INVALID_DEINTERLACING (
+                        "DeinterlaceFrames must be 1 or more"
+                    );
+                }
+            } else {
+                deinterlace_frames = 0;
+            }
 
             for (int i = 0; i < n_passes; i++) {
                 var pass = try_parse_pass (keyfile, i);
@@ -285,11 +302,14 @@ public class Highscore.VideoFilterDescription : Object {
                     }
 
                     pass_names.add (pass.name);
+
+                    if (deinterlace_pass == pass.name)
+                        pass.deinterlacing = true;
                 }
 
                 passes += pass;
 
-                if (deinterlace && deinterlace_after != null && pass.name == deinterlace_after)
+                if (deinterlace_after != null && pass.name == deinterlace_after)
                     insert_deinterlacing_pass ();
             }
 
@@ -329,10 +349,24 @@ public class Highscore.VideoFilterDescription : Object {
                 }
             }
 
-            if (!deinterlace && deinterlace_after != null) {
+            if (deinterlace_after != null && deinterlace_pass != null) {
                 throw new VideoFilterError.INVALID_DEINTERLACING (
-                    "DeinterlaceAfter is specified while Deinterlace is false"
+                    "Both DeinterlaceAfter and DeinterlacePass are specified"
                 );
+            }
+
+            if (deinterlace_pass == null && deinterlace_frames != 0) {
+                throw new VideoFilterError.INVALID_DEINTERLACING (
+                    "DeinterlaceFrames is specified while DeinterlacePass isn't"
+                );
+            }
+
+            if (deinterlace_pass != null) {
+                if (!(deinterlace_pass in pass_names)) {
+                    throw new VideoFilterError.INVALID_DEINTERLACING (
+                        "DeinterlacePass pass doesn't exist: %s", deinterlace_pass
+                    );
+                }
             }
 
             if (deinterlace_after != null) {

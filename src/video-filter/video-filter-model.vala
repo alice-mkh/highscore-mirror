@@ -59,7 +59,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
                     data.append (new Item (
                         filter.name,
                         filter.display_name,
-                        filter.deinterlace,
+                        filter.deinterlace_frames > 0,
                         filter.color_correction
                     ));
 
@@ -77,7 +77,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
                     data.append (new Item (
                         filter.name,
                         filter.display_name,
-                        filter.deinterlace,
+                        filter.deinterlace_frames > 0,
                         filter.color_correction
                     ));
                 }

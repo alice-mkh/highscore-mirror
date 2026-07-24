@@ -1,5 +1,4 @@
 uniform int u_deinterlacingMode;
-uniform bool u_blendFrames;
 
 #define WEAVE 0
 #define BOB 1
@@ -67,8 +66,8 @@ vec4 hs_main() {
 
   if (u_blendFrames) {
     return mixLinear(
-      texture(u_source, v_texCoord),
-      texture(u_history1, v_texCoord),
+      texture(u_source0, v_texCoord),
+      texture(u_source1, v_texCoord),
       0.5 //v_texCoord.x > 0.5 ? 1.0 : 0.0
     );
   }
