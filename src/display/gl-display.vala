@@ -32,13 +32,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 runner.loading_snapshot.connect (show_snapshot);
 
                 redraw_id = runner.redraw.connect (() => {
-                    if (runner.paused)
-                        return;
-
-                    if (will_clear_snapshot) {
+                    if (will_clear_snapshot)
                         set_screen_set (runner.screen_set);
-                        clear_history ();
-                    }
 
                     process_frame (
                         runner.texture,
@@ -61,9 +56,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
 
                 if (runner.texture != null || runner.dmabuf != null) {
-                    if (runner.paused)
-                        return;
-
                     process_frame (
                         runner.texture,
                         runner.get_frame_number (),
@@ -217,6 +209,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLTexture? dmabuf_texture;
 
     private int last_frame_number;
+    private Snapshot? queued_snapshot;
 
     public GLDisplay (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
@@ -618,6 +611,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         invalidate_all_frames ();
 
         get_native ().get_surface ().notify["scale"].connect (invalidate_and_queue_render);
+
+        if (queued_snapshot != null) {
+            show_snapshot (queued_snapshot);
+            queued_snapshot = null;
+        }
     }
 
     public override void unrealize () {
@@ -735,6 +733,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         Colorburst colorburst,
         double volume
     ) {
+        if (!get_realized ())
+            return;
+
+        make_current ();
+
         next_texture = texture;
 
         if (texture != null) {
@@ -778,11 +781,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             current_frame.invalidated = true;
         } else if (dmabuf_texture != null) {
-            if (!get_realized ())
-                return;
-
-            make_current ();
-
             FrameData last_frame = null;
 
             if (enable_frame_history && frame_history.length > 0) {
@@ -1400,17 +1398,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             clear_history ();
 
-            process_frame (
-                snapshot.get_screenshot (),
-                -1,
-                snapshot.region,
-                snapshot.aspect_ratio,
-                snapshot.flipped,
-                snapshot.interlacing,
-                snapshot.overscan,
-                snapshot.colorburst,
-                0
-            );
+            if (get_realized ()) {
+                process_frame (
+                    snapshot.get_screenshot (),
+                    -1,
+                    snapshot.region,
+                    snapshot.aspect_ratio,
+                    snapshot.flipped,
+                    snapshot.interlacing,
+                    snapshot.overscan,
+                    snapshot.colorburst,
+                    0
+                );
+            } else {
+                queued_snapshot = snapshot;
+            }
 
             invalidate_and_queue_render ();
         } catch (Error e) {
@@ -1427,17 +1429,21 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (now) {
             enable_frame_history = true;
 
-            process_frame (
-                runner.texture,
-                runner.get_frame_number (),
-                runner.region,
-                runner.get_aspect_ratio (),
-                runner.flipped,
-                runner.interlacing_mode,
-                runner.overscan,
-                runner.colorburst,
-                runner.volume
-            );
+            if (get_realized ()) {
+                process_frame (
+                    runner.texture,
+                    runner.get_frame_number (),
+                    runner.region,
+                    runner.get_aspect_ratio (),
+                    runner.flipped,
+                    runner.interlacing_mode,
+                    runner.overscan,
+                    runner.colorburst,
+                    runner.volume
+                );
+            } else {
+                queued_snapshot = null;
+            }
 
             set_screen_set (runner.screen_set);
 
