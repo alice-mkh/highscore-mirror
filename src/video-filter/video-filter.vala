@@ -158,7 +158,6 @@ public class Highscore.VideoFilter : Object {
     construct {
         frames = {};
 
-        // +1 for current frame and 1 for feedback
         for (int i = 0; i < 1 + get_history_length (); i++) {
             var data = new FrameData ();
 
@@ -179,7 +178,7 @@ public class Highscore.VideoFilter : Object {
                 data.fragment = ResourceUtils.load_to_string (
                     "/app/drey/Highscore/video-filter/deinterlace.glsl"
                 );
-                data.history_frames = 1 + blending_frames;
+
                 before_deinterlacing = false;
             } else {
                 if (desc.vertex != null) {
@@ -215,14 +214,9 @@ public class Highscore.VideoFilter : Object {
                 } else {
                     data.fragment = DEFAULT_FRAGMENT_SHADER;
                 }
-
-                // We need 1 extra frame for feedback
-                if (before_deinterlacing)
-                    data.history_frames = blending_frames + 1;
-                else
-                    data.history_frames = 1;
             }
 
+            data.history_frames = before_deinterlacing ? blending_frames : 0;
             data.is_final = false;
 
             passes += data;
@@ -290,20 +284,6 @@ public class Highscore.VideoFilter : Object {
                     );
                     builder.append_printf (
                         "uniform vec4 u_passOutput%sSize;\n", pass_desc.name
-                    );
-                    builder.append ("\n");
-                }
-            }
-
-            for (int j = 0; j < passes.length; j++) {
-                var pass_desc = description.get_passes ()[j];
-
-                if (pass_desc.name != null) {
-                    builder.append_printf (
-                        "uniform sampler2D u_passFeedback%s;\n", pass_desc.name
-                    );
-                    builder.append_printf (
-                        "uniform vec4 u_passFeedback%sSize;\n", pass_desc.name
                     );
                     builder.append ("\n");
                 }
@@ -589,8 +569,6 @@ public class Highscore.VideoFilter : Object {
         var pass_screen_data = pass_data.screens[screen];
         var shader = pass_data.shader;
 
-        // frame 0 is the current frame and the last frame is for feedback only
-        // so 1 + history_frames - 1 in practice
         assert (frame <= pass_data.history_frames);
 
         for (int i = frame; i >= 0; i--) {
@@ -651,19 +629,6 @@ public class Highscore.VideoFilter : Object {
                     bind_fb_texture (
                         shader, ++next_texture, @"u_passOutput$(nth_pass_desc.name)",
                         framebuffer
-                    );
-                }
-            }
-
-            for (int i = 0; i < passes.length; i++) {
-                var nth_pass_data = passes[i];
-                var nth_pass_desc = description.get_passes ()[i];
-                var nth_pass_screen_data = nth_pass_data.screens[screen];
-
-                if (nth_pass_desc.name != null) {
-                    bind_fb_texture (
-                        shader, ++next_texture, @"u_passFeedback$(nth_pass_desc.name)",
-                        nth_pass_screen_data.history[frame]
                     );
                 }
             }
@@ -869,18 +834,6 @@ public class Highscore.VideoFilter : Object {
                     unbind_fb_texture (++next_texture, framebuffer);
                 }
             }
-
-            for (int i = 0; i < passes.length; i++) {
-                var nth_pass_data = passes[i];
-                var nth_pass_desc = description.get_passes ()[i];
-                var nth_pass_screen_data = nth_pass_data.screens[screen];
-
-                if (nth_pass_desc.name != null) {
-                    unbind_fb_texture (
-                        ++next_texture, nth_pass_screen_data.history[frame]
-                    );
-                }
-            }
         }
 
         if (desc.deinterlacing && pass > 0) {
@@ -1050,8 +1003,7 @@ public class Highscore.VideoFilter : Object {
     }
 
     public int get_history_length () {
-        // 1 for feedback
-        return history_frames + blending_frames + 1;
+        return history_frames + blending_frames;
     }
 
     public void apply_settings (Variant values) {

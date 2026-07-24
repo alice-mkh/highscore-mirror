@@ -1170,7 +1170,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 if (transforms[i] == null)
                     continue;
 
-                for (int frame = frames - 1; frame >= 0; frame--) {
+                for (int frame = frames; frame >= 0; frame--) {
                     if (!video_filter.get_frame_invalidated (frame, pass, indices[i]))
                         continue;
 
