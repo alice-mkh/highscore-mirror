@@ -269,7 +269,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             framebuffer.create_texture (
                 current_frame.width, current_frame.height, LINEAR, LINEAR, BORDER, RGBA8
             );
-            framebuffer.unbind ();
+            GLFramebuffer.unbind ();
 
             attach_buffers ();
         }
@@ -280,7 +280,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         if (frame_changed || context_recreated) {
             texture.bind ();
             texture.upload (current_frame);
-            texture.unbind ();
+            GLTexture.unbind ();
         }
 
         var overscan = get_effective_overscan ();
@@ -375,9 +375,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 element_buffer.draw ();
             }
 
-            texture.unbind ();
-            platform_shader.unbind ();
-            framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+            GLTexture.unbind ();
+            GLShader.unbind ();
+            GLFramebuffer.unbind (GL_DRAW_FRAMEBUFFER);
 
             attach_buffers ();
         }
@@ -452,8 +452,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             element_buffer.draw ();
         }
 
-        framebuffer.unbind_texture ();
-        shader.unbind ();
+        GLTexture.unbind ();
+        GLShader.unbind ();
 
         frame_changed = false;
         screen_layout_changed = false;

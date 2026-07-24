@@ -123,7 +123,7 @@ public class Highscore.GLShader : Object {
         glUseProgram (program);
     }
 
-    public void unbind () {
+    public static void unbind () {
         glUseProgram (0);
     }
 

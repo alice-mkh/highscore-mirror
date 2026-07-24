@@ -281,6 +281,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void update_dmabuf () {
+        if (!get_realized ())
+            return;
+
+        make_current ();
+
         if (runner != null) {
             if (runner.dmabuf != null)
                 dmabuf_texture = new GLTexture.from_dmabuf (runner.dmabuf);
@@ -488,8 +493,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             frame.framebuffers[i].create_texture (
                 w, h, filter_mode, filter_mode, wrap_mode, RGBA8
             );
-            frame.framebuffers[i].unbind ();
         }
+
+        GLFramebuffer.unbind ();
 
         frame.invalidated = true;
     }
@@ -514,7 +520,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 RGBA8, GL_RGBA
             );
             next_history_frame.texture.set_params (NEAREST, NEAREST, EDGE);
-            next_history_frame.texture.unbind ();
+            GLTexture.unbind ();
         }
 
         if (history_framebuffer == null)
@@ -538,7 +544,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         history_framebuffer.bind ();
         history_framebuffer.attach_texture (next_history_frame.texture);
-        history_framebuffer.unbind ();
+        GLFramebuffer.unbind ();
 
         current_frame.texture.bind ();
         GLUtils.set_active_texture (0);
@@ -554,12 +560,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         element_buffer.draw ();
 
-        history_framebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+        GLFramebuffer.unbind (GL_DRAW_FRAMEBUFFER);
         history_framebuffer.release_texture ();
 
-        current_frame.texture.unbind ();
-
-        blit_shader.unbind ();
+        GLTexture.unbind ();
+        GLShader.unbind ();
 
         attach_buffers ();
 
@@ -609,6 +614,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         context_recreated = true;
 
+        update_dmabuf ();
         invalidate_all_frames ();
 
         get_native ().get_surface ().notify["scale"].connect (invalidate_and_queue_render);
@@ -729,8 +735,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         Colorburst colorburst,
         double volume
     ) {
-        make_current ();
-
         next_texture = texture;
 
         if (texture != null) {
@@ -761,7 +765,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             current_frame.texture.bind ();
             current_frame.texture.upload (texture);
-            current_frame.texture.unbind ();
+            GLTexture.unbind ();
 
             current_frame.frame_number = frame_number;
             current_frame.region = region;
@@ -774,6 +778,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             current_frame.invalidated = true;
         } else if (dmabuf_texture != null) {
+            if (!get_realized ())
+                return;
+
+            make_current ();
+
             FrameData last_frame = null;
 
             if (enable_frame_history && frame_history.length > 0) {
@@ -926,11 +935,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             element_buffer.draw ();
 
-            frame.framebuffers[i].unbind (GL_DRAW_FRAMEBUFFER);
-            frame.texture.unbind ();
+            GLFramebuffer.unbind (GL_DRAW_FRAMEBUFFER);
+            GLTexture.unbind ();
         }
 
-        prepare_shader.unbind ();
+        GLShader.unbind ();
 
         frame.invalidated = false;
     }
@@ -1256,10 +1265,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             element_buffer.draw ();
 
-            fb.unbind_texture ();
+            GLTexture.unbind ();
         }
 
-        finalize_shader.unbind ();
+        GLShader.unbind ();
     }
 
     private void transform_coords_do (

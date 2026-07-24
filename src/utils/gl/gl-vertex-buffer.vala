@@ -17,7 +17,7 @@ public class Highscore.GLVertexBuffer {
         glBindBuffer (GL_ARRAY_BUFFER, vbo);
     }
 
-    public void unbind () {
+    public static void unbind () {
         glBindBuffer (GL_ARRAY_BUFFER, 0);
     }
 

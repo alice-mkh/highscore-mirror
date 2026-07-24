@@ -9,8 +9,6 @@ public class Highscore.GLFramebuffer : Object {
     private GLuint fbo;
     private GLTexture? texture;
 
-    private bool texture_bound;
-
     public GLFramebuffer () {
         glGenFramebuffers (1, (GLuint[]) &fbo);
     }
@@ -25,21 +23,12 @@ public class Highscore.GLFramebuffer : Object {
         glBindFramebuffer (dest, fbo);
     }
 
-    public void unbind (GLenum dest = GL_FRAMEBUFFER) {
+    public static void unbind (GLenum dest = GL_FRAMEBUFFER) {
         glBindFramebuffer (dest, 0);
-
-        if (texture_bound)
-            unbind_texture ();
     }
 
     public void bind_texture () {
         texture.bind ();
-        texture_bound = true;
-    }
-
-    public void unbind_texture () {
-        texture.unbind ();
-        texture_bound = false;
     }
 
     public uint get_texture_id () {
@@ -62,7 +51,7 @@ public class Highscore.GLFramebuffer : Object {
 
         attach_texture (texture);
 
-        texture.unbind ();
+        GLTexture.unbind ();
     }
 
     public void attach_texture (GLTexture texture) {
@@ -74,7 +63,7 @@ public class Highscore.GLFramebuffer : Object {
             GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
             texture.get_id (), 0
         );
-        texture.unbind ();
+        GLTexture.unbind ();
 
         this.texture = texture;
     }
@@ -88,7 +77,7 @@ public class Highscore.GLFramebuffer : Object {
             GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
             0, 0
         );
-        texture.unbind ();
+        GLTexture.unbind ();
 
         texture = null;
     }

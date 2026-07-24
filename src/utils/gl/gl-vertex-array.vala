@@ -17,7 +17,7 @@ public class Highscore.GLVertexArray : Object {
         glBindVertexArray (vao);
     }
 
-    public void unbind () {
+    public static void unbind () {
         glBindVertexArray (0);
     }
 }

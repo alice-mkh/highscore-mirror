@@ -142,6 +142,7 @@ public class Highscore.VideoFilter : Object {
     private bool crop_overscan;
 
     private bool realized;
+    private int bound_textures;
 
     public VideoFilter (
         VideoFilterDescription description,
@@ -263,7 +264,7 @@ public class Highscore.VideoFilter : Object {
             data.texture.set_params (
                 desc.filter_mode, desc.filter_mode, desc.wrap_mode
             );
-            data.texture.unbind ();
+            GLTexture.unbind ();
         }
 
         for (int i = 0; i < passes.length; i++) {
@@ -487,7 +488,6 @@ public class Highscore.VideoFilter : Object {
                         screen.output_width, screen.output_height,
                         filter_mode, filter_mode, wrap_mode, desc.format
                     );
-                    screen.framebuffer.unbind ();
 
                     screen.framebuffer.set_data<bool> ("invalidated", true);
 
@@ -501,10 +501,10 @@ public class Highscore.VideoFilter : Object {
                         glClearColor (0.0f, 0.0f, 0.0f, 1.0f);
                         glClear (GL_COLOR_BUFFER_BIT);
 
-                        screen.history[k].unbind ();
-
                         screen.history[k].set_data<bool> ("invalidated", true);
                     }
+
+                    GLFramebuffer.unbind ();
                 }
             }
         }
@@ -519,9 +519,7 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void unbind (int pass) requires (realized) {
-        var data = passes[pass];
-
-        data.shader.unbind ();
+        GLShader.unbind ();
     }
 
     private inline void bind_fb_texture (GLShader shader, int tex, string name, GLFramebuffer framebuffer) {
@@ -537,11 +535,6 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec4 (@"$(name)Size", size);
     }
 
-    private inline void unbind_fb_texture (int tex, GLFramebuffer framebuffer) {
-        GLUtils.set_active_texture (tex);
-        framebuffer.unbind_texture ();
-    }
-
     private inline void bind_texture (GLShader shader, int tex, string name, GLTexture texture) {
         GLUtils.set_active_texture (tex);
         texture.bind ();
@@ -553,11 +546,6 @@ public class Highscore.VideoFilter : Object {
         Graphene.Vec4 size = {};
         size.init (width, height, 1.0f / width, 1.0f / height);
         shader.set_uniform_vec4 (@"$(name)Size", size);
-    }
-
-    private inline void unbind_texture (int tex, GLTexture texture) {
-        GLUtils.set_active_texture (tex);
-        texture.unbind ();
     }
 
     public void start_render (int frame, int pass, int screen) requires (realized) {
@@ -777,95 +765,23 @@ public class Highscore.VideoFilter : Object {
             shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
             shader.set_uniform_bool ("u_blendFrames", interframe_blending);
         }
+
+        bound_textures = next_texture + 1;
     }
 
     public void end_render (int frame, int pass, int screen) requires (realized) {
         var pass_data = passes[pass];
         var pass_screen_data = pass_data.screens[screen];
-        var frame_screen_data = frames[frame].screens[screen];
-        var desc = description.get_passes ()[pass];
 
-        for (int i = frame; i >= 0; i--) {
-            if (frames[i].screens[screen].framebuffer != null) {
-                frame_screen_data = frames[i].screens[screen];
-                break;
-            }
+        for (int i = 0; i < bound_textures; i++) {
+            GLUtils.set_active_texture (i);
+            GLTexture.unbind ();
         }
 
-        int next_texture = 0;
-        GLFramebuffer orig;
-
-        if (description.get_passes ()[0].deinterlacing && pass > 0) {
-            // Special case for when deinterlacing is done as the first pass:
-            // treat output of the implicit pass as the original value
-            if (frame == 0)
-                orig = passes[0].screens[screen].framebuffer;
-            else
-                orig = passes[0].screens[screen].history[frame - 1];
-        } else {
-            orig = frame_screen_data.framebuffer;
-        }
-
-        unbind_fb_texture (next_texture, orig);
-
-        if (pass > 0) {
-            var prev_pass_data = passes[pass - 1];
-            var prev_pass_screen_data = prev_pass_data.screens[screen];
-            GLFramebuffer framebuffer;
-
-            if (frame > 0)
-                framebuffer = prev_pass_screen_data.history[frame - 1];
-            else
-                framebuffer = prev_pass_screen_data.framebuffer;
-
-            unbind_fb_texture (++next_texture, framebuffer);
-
-            for (int i = 0; i < pass - 1; i++) {
-                var nth_pass_data = passes[i];
-                var nth_pass_desc = description.get_passes ()[i];
-                var nth_pass_screen_data = nth_pass_data.screens[screen];
-
-                if (nth_pass_desc.name != null) {
-                    if (frame > 0)
-                        framebuffer = nth_pass_screen_data.history[frame - 1];
-                    else
-                        framebuffer = nth_pass_screen_data.framebuffer;
-
-                    unbind_fb_texture (++next_texture, framebuffer);
-                }
-            }
-        }
-
-        if (desc.deinterlacing && pass > 0) {
-            for (int j = 0; j < blending_frames; j++) {
-                var fb = passes[pass - 1].screens[screen].history[frame + j];
-                unbind_fb_texture (++next_texture, fb);
-            }
-        } else {
-            int n_frames = desc.deinterlacing ? blending_frames : history_frames;
-
-            int max_frame = 0;
-            for (int j = 0; j < n_frames + 1; j++) {
-                if (frames[frame + j].screens[screen].framebuffer == null)
-                    break;
-
-                max_frame = frame + j;
-            }
-
-            for (int j = 0; j < n_frames; j++) {
-                // frames[frame] is the current frame, so we start from 1
-                int index = int.min (frame + j + 1, max_frame);
-
-                unbind_fb_texture (
-                    ++next_texture, frames[index].screens[screen].framebuffer
-                );
-            }
-        }
-
-        foreach (var data in textures)
-            unbind_texture (++next_texture, data.texture);
+        bound_textures = 0;
 
         GLUtils.set_active_texture (0);
+        GLFramebuffer.unbind (GL_DRAW_FRAMEBUFFER);
 
         GLFramebuffer fb;
 
@@ -874,9 +790,9 @@ public class Highscore.VideoFilter : Object {
         else
             fb = pass_screen_data.framebuffer;
 
-        fb.unbind (GL_DRAW_FRAMEBUFFER);
-
         fb.set_data<bool> ("invalidated", false);
+
+        bound_textures = 0;
     }
 
     public void start_frame (uint frames_elapsed) requires (realized) {

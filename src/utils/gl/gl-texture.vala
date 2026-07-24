@@ -31,7 +31,7 @@ public class Highscore.GLTexture : Object {
         glBindTexture (GL_TEXTURE_2D, tex);
     }
 
-    public void unbind () {
+    public static void unbind () {
         glBindTexture (GL_TEXTURE_2D, 0);
     }
 

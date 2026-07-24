@@ -19,7 +19,7 @@ public class Highscore.GLElementBuffer {
         glBindBuffer (GL_ELEMENT_ARRAY_BUFFER, ebo);
     }
 
-    public void unbind () {
+    public static void unbind () {
         glBindBuffer (GL_ELEMENT_ARRAY_BUFFER, 0);
     }
 
