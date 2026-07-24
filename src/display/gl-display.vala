@@ -792,18 +792,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 }
 
                 current_frame.texture = dmabuf_texture;
-
-                current_frame.frame_number = frame_number;
-                current_frame.region = region;
-                current_frame.aspect_ratio = aspect_ratio;
-                current_frame.flipped = flipped;
-                current_frame.interlacing_mode = interlacing_mode;
-                current_frame.overscan = overscan;
-                current_frame.colorburst = colorburst;
-                current_frame.volume = volume;
-
-                current_frame.invalidated = true;
             }
+
+            current_frame.frame_number = frame_number;
+            current_frame.region = region;
+            current_frame.aspect_ratio = aspect_ratio;
+            current_frame.flipped = flipped;
+            current_frame.interlacing_mode = interlacing_mode;
+            current_frame.overscan = overscan;
+            current_frame.colorburst = colorburst;
+            current_frame.volume = volume;
+
+            current_frame.invalidated = true;
 
             if (enable_frame_history && frame_history.length > 0) {
                 if (last_frame != null &&
