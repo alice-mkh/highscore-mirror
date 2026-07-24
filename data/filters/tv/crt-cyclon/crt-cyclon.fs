@@ -115,7 +115,7 @@ vec2 warp(vec2 pos) {
   return pos;
 }
 
-vec4 getField(vec2 uv, float multiplier, float offset) {
+vec4 getField(sampler2D tex, vec4 size, vec2 uv, float multiplier, float offset) {
   vec2 pos = warp(uv);
   float bounds = 1.0;
 
@@ -144,14 +144,14 @@ vec4 getField(vec2 uv, float multiplier, float offset) {
   vec3 res;
 
   if (abs(Convergence) > 0.01) {
-    vec2 dx = vec2(u_sourceSize.z * (1.0 + x * 4.0) * Convergence, 0.0);
+    vec2 dx = vec2(size.z * (1.0 + x * 4.0) * Convergence, 0.0);
     res = vec3(
-      texture(u_source, pos - dx).r,
-      texture(u_source, pos).g,
-      texture(u_source, pos + dx).b
+      texture(tex, pos - dx).r,
+      texture(tex, pos).g,
+      texture(tex, pos + dx).b
     );
   } else {
-    res = texture(u_source, pos).rgb;
+    res = texture(tex, pos).rgb;
   }
 
   // Assume all phosphors have the same relative brightness
@@ -186,8 +186,8 @@ vec4 hs_main() {
   if (u_interlaced) {
     if (BlendFields) {
       vec2 dy = vec2(0.0, u_originalSize.w);
-      vec4 odd  = getField(v_texCoord - dy * 1.5, 0.5, 0.0);
-      vec4 even = getField(v_texCoord - dy * 0.5, 0.5, 0.5);
+      vec4 odd  = getField(u_source, u_sourceSize, v_texCoord - dy * 1.5, 0.5, 0.0);
+      vec4 even = getField(u_source, u_sourceSize, v_texCoord - dy * 0.5, 0.5, 0.5);
       vec4 mixed;
 
       if (u_dominantField == FIELD_ODD)
@@ -202,15 +202,22 @@ vec4 hs_main() {
       vec4 field;
 
       if (u_dominantField == FIELD_ODD)
-        field = getField(v_texCoord - dy * 1.5, 0.5, 0.0);
+        field = getField(u_source, u_sourceSize, v_texCoord - dy * 1.5, 0.5, 0.0);
       else
-        field = getField(v_texCoord - dy * 0.5, 0.5, 0.5);
+        field = getField(u_source, u_sourceSize, v_texCoord - dy * 0.5, 0.5, 0.5);
 
       res = field.rgb;
       l = field.w;
     }
+  } else if (u_blendFrames) {
+    vec4 frame1 = getField(u_source0, u_source0Size, v_texCoord, 1.0, 0.0);
+    vec4 frame2 = getField(u_source1, u_source1Size, v_texCoord, 1.0, 0.0);
+    vec4 mixed = mix(frame1, frame2, 0.5);
+
+    res = mixed.rgb;
+    l = mixed.w;
   } else {
-    vec4 field = getField(v_texCoord, 1.0, 0.0);
+    vec4 field = getField(u_source, u_sourceSize, v_texCoord, 1.0, 0.0);
 
     res = field.rgb;
     l = field.w;

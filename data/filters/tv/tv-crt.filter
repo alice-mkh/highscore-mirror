@@ -8,7 +8,8 @@ LicensePath=tv.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=keep
 Grayscale=false
-Deinterlace=false
+DeinterlacePass=CRT
+DeinterlaceFrames=1
 Passes=10
 
 # NTSC uniforms
@@ -157,5 +158,6 @@ Format=rgba16f
 Fragment=blank-overscan.fs
 
 [Pass 10]
+Name=CRT
 Vertex=crt-cyclon/crt-cyclon.vs
 Fragment=crt-cyclon/crt-cyclon.fs
