@@ -1146,7 +1146,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         GLFramebuffer[] buffers = {};
 
         for (int j = 0; j < screens.length; j++)
-            buffers += current_frame.framebuffers[indices[j]];
+            buffers += current_frame.framebuffers[j];
 
         video_filter.set_frame_data (
             0, buffers, current_frame.interlacing_mode, current_frame.overscan,
@@ -1165,7 +1165,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             buffers = {};
 
             for (int j = 0; j < screens.length; j++)
-                buffers += frame.framebuffers[indices[j]];
+                buffers += frame.framebuffers[j];
 
             video_filter.set_frame_data (
                 1 + i, buffers, frame.interlacing_mode, frame.overscan,
