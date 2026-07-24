@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-07-14 21:20+0000\n"
-"PO-Revision-Date: 2026-07-14 23:40+0200\n"
+"POT-Creation-Date: 2026-07-19 18:07+0000\n"
+"PO-Revision-Date: 2026-07-24 23:22+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -43,18 +43,22 @@ msgstr "Igrajte retro igre"
 msgid "game;videogame;video game;player;retro;"
 msgstr "game;igra;videoigra;igralec;zabava;igralnik;igranje;retro;"
 
+#: data/app.drey.Highscore.metainfo.xml.in.in:8
+msgid "Alice Mikhaylenko, et al."
+msgstr "Alice Mikhaylenko et al."
+
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "Brez opisa"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
-#: src/display/display-page.blp:287 src/library/library-page.blp:5
+#: src/display/display-page.blp:284 src/library/library-page.blp:5
 #: src/preferences/general/preferences-general-page.blp:16
 msgid "Library"
 msgstr "Knjižnica"
 
 #: src/display/display-page.blp:92 src/display/display-page.blp:156
-#: src/display/display-page.blp:291
+#: src/display/display-page.blp:288
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
 #: src/library/library-page.vala:802 src/library/library-page.vala:805
@@ -75,158 +79,158 @@ msgstr "Obnovi"
 msgid "Fullscreen"
 msgstr "Celozaslonski način"
 
-#: src/display/display-page.blp:311 src/display/display-page.blp:358
+#: src/display/display-page.blp:308 src/display/display-page.blp:355
 msgid "_Restart"
 msgstr "_Ponovno zaženi"
 
-#: src/display/display-page.blp:317 src/display/display-page.blp:364
+#: src/display/display-page.blp:314 src/display/display-page.blp:361
 msgid "_Snapshots"
 msgstr "_Posnetki stanja"
 
-#: src/display/display-page.blp:325 src/display/display-page.blp:372
+#: src/display/display-page.blp:322 src/display/display-page.blp:369
 #: src/display/overlay-menu/overlay-menu.blp:82
 msgid "Show Con_trols"
 msgstr "Pokaži kon_trolnike"
 
-#: src/display/display-page.blp:333 src/display/display-page.blp:380
+#: src/display/display-page.blp:330 src/display/display-page.blp:377
 msgid "_Screenshot"
 msgstr "_Posnetek zaslona"
 
-#: src/display/display-page.blp:341 src/display/display-page.blp:388
+#: src/display/display-page.blp:338 src/display/display-page.blp:385
 #: src/library/library-grid-item.blp:79
 msgid "_Properties"
 msgstr "_Lastnosti"
 
-#: src/display/display-page.blp:349 src/display/display-page.blp:403
+#: src/display/display-page.blp:346 src/display/display-page.blp:400
 #: src/library/library-page.blp:297 src/properties/properties-main-page.blp:154
-#: src/standalone-window.blp:94
+#: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/display/display-page.blp:396 src/library/library-page.blp:283
+#: src/display/display-page.blp:393 src/library/library-page.blp:283
 msgid "_Open Game…"
 msgstr "_Odpri igro …"
 
-#: src/display/display-page.blp:408 src/library/library-page.blp:302
-#: src/standalone-window.blp:99
+#: src/display/display-page.blp:405 src/library/library-page.blp:302
+#: src/standalone-window.blp:101
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/display/display-page.blp:413 src/library/library-page.blp:307
-#: src/standalone-window.blp:104
+#: src/display/display-page.blp:410 src/library/library-page.blp:307
+#: src/standalone-window.blp:106
 msgid "_Help"
 msgstr "Po_moč"
 
-#: src/display/display-page.blp:418 src/library/library-page.blp:312
-#: src/standalone-window.blp:109
+#: src/display/display-page.blp:415 src/library/library-page.blp:312
+#: src/standalone-window.blp:111
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:354
+#: src/display/display-page.vala:398
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Igre ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:371
+#: src/display/display-page.vala:415
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:531
+#: src/display/display-page.vala:575
 #: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Zagon naslova URL je spodletel: %s"
 
-#: src/display/display-page.vala:581
+#: src/display/display-page.vala:625
 msgid "Install firmware to run the game"
 msgstr "Namestite vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:583
+#: src/display/display-page.vala:627
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Namestite %s za zagon igre"
 
-#: src/display/display-page.vala:591
+#: src/display/display-page.vala:635
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Namestite naslednjo vdelano programsko opremo za zagon igre: %s"
 
-#: src/display/display-page.vala:598
+#: src/display/display-page.vala:642
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:601
+#: src/display/display-page.vala:645
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:608 src/application.vala:384
+#: src/display/display-page.vala:652 src/application.vala:384
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:609
+#: src/display/display-page.vala:653
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:707
+#: src/display/display-page.vala:744
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:741 src/display/display-page.vala:756
+#: src/display/display-page.vala:778 src/display/display-page.vala:793
 msgid "Missing Core"
 msgstr "Manjkajoče jedro"
 
-#: src/display/display-page.vala:742
+#: src/display/display-page.vala:779
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Namestite razširitev %s za zagon igre"
 
-#: src/display/display-page.vala:744
+#: src/display/display-page.vala:781
 msgid "Install _Extension"
 msgstr "Namesti _razširitev"
 
-#: src/display/display-page.vala:757
+#: src/display/display-page.vala:794
 #, c-format
 msgid "No %s core found"
 msgstr "Jedra %s ni možno najti"
 
-#: src/display/display-page.vala:779 src/display/secondary-window.vala:184
+#: src/display/display-page.vala:816 src/display/secondary-window.vala:193
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:846
+#: src/display/display-page.vala:881
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka stanja ni uspelo: %s"
 
-#: src/display/display-page.vala:895
+#: src/display/display-page.vala:932
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
-#: src/display/display-page.vala:901
+#: src/display/display-page.vala:938
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
-#: src/display/display-page.vala:902
+#: src/display/display-page.vala:939
 msgid "Press Restart to continue"
 msgstr "Pritisnite Ponovno zaženi za nadaljevanje"
 
-#: src/display/display-page.vala:904
+#: src/display/display-page.vala:941
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/display/display-page.vala:954 src/display/secondary-window.vala:149
+#: src/display/display-page.vala:1007 src/display/secondary-window.vala:158
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:956 src/display/secondary-window.vala:151
+#: src/display/display-page.vala:1011 src/display/secondary-window.vala:160
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:980 src/display/secondary-window.vala:163
+#: src/display/display-page.vala:1022 src/display/secondary-window.vala:172
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -234,33 +238,33 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1015
+#: src/display/display-page.vala:1057
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1185
+#: src/display/display-page.vala:1232
 msgid "Click to view controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1211
+#: src/display/display-page.vala:1258
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1243
+#: src/display/display-page.vala:1290
 msgid "Saving Screenshot"
 msgstr "Shranjevanje posnetka zaslona"
 
-#: src/display/display-page.vala:1257
+#: src/display/display-page.vala:1304
 msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1258
+#: src/display/display-page.vala:1305
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1261
+#: src/display/display-page.vala:1308
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -833,12 +837,12 @@ msgstr "Manjkajo naslednji mediji: %s"
 msgid "Unsupported format"
 msgstr "Nepodprta oblika zapisa"
 
-#: src/library/library.vala:803
+#: src/library/library.vala:801
 #, c-format
 msgid "Failed to move '%s' to trash: %s"
 msgstr "»%s« ni bilo mogoče premakniti v koš: %s"
 
-#: src/library/library.vala:818
+#: src/library/library.vala:816
 #, c-format
 msgid "Failed to unstar '%s': %s"
 msgstr "Igri »%s« ni bilo mogoče odvzeti zvezdico: %s"
@@ -2696,28 +2700,28 @@ msgstr "Uporabi privzeto"
 msgid "Close"
 msgstr "Zapri"
 
-#: src/snapshot/snapshot-list.blp:30
+#: src/snapshot/snapshot-list.blp:39
 msgid "No Snapshots"
 msgstr "Brez posnetkov stanja"
 
-#: src/snapshot/snapshot-list.blp:31
+#: src/snapshot/snapshot-list.blp:40
 msgid "Save a snapshot to start"
 msgstr "Shrani posnetek stanja za začetek"
 
-#: src/snapshot/snapshot-list.blp:35
+#: src/snapshot/snapshot-list.blp:44
 msgid "_New Snapshot"
 msgstr "_Nov posnetek stanja"
 
-#: src/snapshot/snapshot-list.blp:106
+#: src/snapshot/snapshot-list.blp:115
 msgid "_Load"
 msgstr "_Naloži"
 
-#: src/snapshot/snapshot-manager.vala:265 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:323 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: src/snapshot/snapshot-manager.vala:283
-#: src/snapshot/snapshot-manager.vala:315
+#: src/snapshot/snapshot-manager.vala:341
+#: src/snapshot/snapshot-manager.vala:373
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
@@ -3261,7 +3265,7 @@ msgctxt "shortcut window"
 msgid "Quit App"
 msgstr "Zapusti program"
 
-#: src/standalone-window.blp:87
+#: src/standalone-window.blp:89
 msgid "_Open Game"
 msgstr "_Odpri igro"
 
