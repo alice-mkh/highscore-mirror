@@ -40,6 +40,8 @@ public class Highscore.VideoFilter : Object {
     """;
 
     public VideoFilterDescription description { get; construct; }
+    public DeinterlacingMode deinterlacing { get; construct; }
+    public bool interframe_blending { get; construct; }
 
     public string name {
         get { return description.name; }
@@ -128,13 +130,20 @@ public class Highscore.VideoFilter : Object {
     private int n_screens;
     private float scale;
 
-    private DeinterlacingMode deinterlacing_mode;
     private bool crop_overscan;
 
     private bool realized;
 
-    public VideoFilter (VideoFilterDescription description) {
-        Object (description: description);
+    public VideoFilter (
+        VideoFilterDescription description,
+        DeinterlacingMode deinterlacing,
+        bool interframe_blending
+    ) {
+        Object (
+            description: description,
+            deinterlacing: deinterlacing,
+            interframe_blending: interframe_blending
+        );
     }
 
     construct {
@@ -377,14 +386,11 @@ public class Highscore.VideoFilter : Object {
     public void resize (
         ScreenSize[] screen_sizes,
         Hs.InterlacingMode interlacing,
-        DeinterlacingMode deinterlacing,
         float scale
     ) requires (realized) {
         set_n_screens (screen_sizes.length);
 
         frames[0].interlacing_mode = interlacing;
-
-        deinterlacing_mode = deinterlacing;
 
         for (int i = 0; i < screens.length; i++) {
             float width = screen_sizes[i].width;
@@ -435,7 +441,7 @@ public class Highscore.VideoFilter : Object {
                         break;
                     case DEINTERLACING:
                         if (interlacing != NONE)
-                            height *= deinterlacing_mode.get_height ();
+                            height *= deinterlacing.get_height ();
                         break;
                 }
 
