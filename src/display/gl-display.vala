@@ -468,6 +468,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         next_history_frame = null;
 
+        if (video_filter != null)
+            video_filter.invalidate_all ();
+
         update_history ();
     }
 
@@ -1399,6 +1402,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 snapshot.colorburst,
                 0
             );
+
+            invalidate_and_queue_render ();
         } catch (Error e) {
             critical ("Failed to show snapshot: %s", e.message);
         }

@@ -1094,7 +1094,7 @@ public class Highscore.VideoFilter : Object {
         invalidate_all ();
     }
 
-    private void invalidate_all () {
+    public void invalidate_all () {
         foreach (var pass in passes) {
             foreach (var screen in pass.screens) {
                 screen.framebuffer.set_data<bool> ("invalidated", true);
