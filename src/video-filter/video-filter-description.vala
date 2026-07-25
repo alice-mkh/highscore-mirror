@@ -52,6 +52,7 @@ public class Highscore.VideoFilterDescription : Object {
     public string[]? sources { get; private set; }
     public int history_frames { get; private set; }
     public VideoFilterOverscanMode overscan_mode { get; private set; }
+    public bool custom_deinterlacing { get; private set; }
     public int deinterlace_frames { get; private set; }
     public bool color_correction { get; private set; }
     public bool grayscale { get; private set; }
@@ -312,6 +313,8 @@ public class Highscore.VideoFilterDescription : Object {
                 if (deinterlace_after != null && pass.name == deinterlace_after)
                     insert_deinterlacing_pass ();
             }
+
+            custom_deinterlacing = (deinterlace_pass != null);
 
             var groups = keyfile.get_groups ();
             var texture_names = new GenericSet<string> (str_hash, str_equal);
