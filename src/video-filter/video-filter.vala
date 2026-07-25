@@ -67,10 +67,13 @@ public class Highscore.VideoFilter : Object {
 
     public int blending_frames {
         get {
-            if (description.deinterlace_frames > 0)
-                return description.deinterlace_frames;
+            int frames = description.deinterlace_frames;
 
-            return interframe_blending ? 1 : 0;
+            int blend_frames = interframe_blending ? 1 : 0;
+            if (history_frames + blend_frames > frames)
+                frames = history_frames + blend_frames;
+
+            return frames;
         }
     }
 
@@ -175,6 +178,7 @@ public class Highscore.VideoFilter : Object {
         passes = {};
 
         bool before_deinterlacing = true;
+        int pass = 0;
 
         foreach (var desc in description.get_passes ()) {
             var data = new PassData ();
@@ -223,11 +227,13 @@ public class Highscore.VideoFilter : Object {
                 }
             }
 
-            data.history_frames = before_deinterlacing ? blending_frames : 0;
+            data.history_frames = (before_deinterlacing || pass == 0) ? blending_frames : 0;
             data.is_final = false;
 
             passes += data;
             data.screens = {};
+
+            pass++;
         }
 
         textures = {};
@@ -643,22 +649,39 @@ public class Highscore.VideoFilter : Object {
             bind_fb_texture (shader, next_texture, "u_source", orig);
         }
 
-        int max_frame = 0;
-        for (int j = 0; j < history_frames + 1; j++) {
-            if (frames[frame + j].screens[screen].framebuffer == null)
-                break;
+        if (description.get_passes ()[0].deinterlacing &&
+            description.deinterlace_frames == 0 &&
+            pass > 0) {
+            // Special case for when deinterlacing is done as the first pass:
+            // treat output of the implicit pass as the original value
+            for (int j = 0; j < history_frames; j++) {
+                int index = int.min (frame + j, passes[0].history_frames - 1);
+                bind_fb_texture (
+                    shader, ++next_texture, @"u_history$(j + 1)",
+                    passes[0].screens[screen].history[index]
+                );
+            }
+        } else {
+            int max_frame = 0;
+            for (int j = 0; j < history_frames + 1; j++) {
+                if (frame + j >= frames.length)
+                    break;
 
-            max_frame = frame + j;
-        }
+                if (frames[frame + j].screens[screen].framebuffer == null)
+                    break;
 
-        for (int j = 0; j < history_frames; j++) {
-            // frames[frame] is the current frame, so we start from 1
-            int index = int.min (frame + j + 1, max_frame);
+                max_frame = frame + j;
+            }
 
-            bind_fb_texture (
-                shader, ++next_texture, @"u_history$(j + 1)",
-                frames[index].screens[screen].framebuffer
-            );
+            for (int j = 0; j < history_frames; j++) {
+                // frames[frame] is the current frame, so we start from 1
+                int index = int.min (frame + j + 1, max_frame);
+
+                bind_fb_texture (
+                    shader, ++next_texture, @"u_history$(j + 1)",
+                    frames[index].screens[screen].framebuffer
+                );
+            }
         }
 
         for (int i = 0; i < textures.length; i++) {
@@ -775,10 +798,25 @@ public class Highscore.VideoFilter : Object {
             for (int j = 0; j < blending_frames; j++) {
                 GLFramebuffer fb;
 
-                if (pass > 0)
-                    fb = passes[pass - 1].screens[screen].history[frame + j];
-                else
-                    fb = frames[frame + j].screens[screen].framebuffer;
+                if (pass > 0) {
+                    int index = int.min (frame + j, passes[pass - 1].history_frames - 1);
+                    fb = passes[pass - 1].screens[screen].history[index];
+                } else {
+                    int max_frame = 0;
+                    for (int k = 0; k < history_frames + 1; k++) {
+                        if (frame + k >= frames.length)
+                            break;
+
+                        if (frames[frame + k].screens[screen].framebuffer == null)
+                            break;
+
+                        max_frame = frame + k;
+                    }
+
+                    int index = int.min (frame + j + 1, max_frame);
+
+                    fb = frames[index].screens[screen].framebuffer;
+                }
 
                 bind_fb_texture (shader, ++next_texture, @"u_source$(j + 1)", fb);
             }
@@ -943,7 +981,7 @@ public class Highscore.VideoFilter : Object {
     }
 
     public int get_history_length () {
-        return history_frames + blending_frames;
+        return blending_frames;
     }
 
     public void apply_settings (Variant values) {
