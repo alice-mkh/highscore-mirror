@@ -806,21 +806,33 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void start_frame (uint frames_elapsed) requires (realized) {
+        if (frames_elapsed == 0)
+            return;
+
         for (int i = 0; i < passes.length; i++) {
             var data = passes[i];
 
-            if (data.history_frames == 0) {
-                for (int j = 0; j < data.screens.length; j++)
-                    data.screens[j].framebuffer.set_data<bool> ("invalidated", true);
+            for (int j = 0; j < data.screens.length; j++) {
+                var screen = data.screens[j];
 
-                continue;
-            }
+                // No history, just invalidate the screen
+                if (data.history_frames == 0) {
+                    screen.framebuffer.set_data<bool> ("invalidated", true);
+                    continue;
+                }
 
-            // Cycle framebuffers in history
-            for (int f = 0; f < frames_elapsed; f++) {
-                for (int j = 0; j < data.screens.length; j++) {
-                    var screen = data.screens[j];
+                // Too many frames elapsed, just invalidate them all
+                if (frames_elapsed > screen.history.length) {
+                    screen.framebuffer.set_data<bool> ("invalidated", true);
 
+                    foreach (var fb in screen.history)
+                        fb.set_data<bool> ("invalidated", true);
+
+                    continue;
+                }
+
+                // Cycle framebuffers
+                for (int f = 0; f < frames_elapsed; f++) {
                     var tmp = screen.history[screen.history.length - 1];
 
                     for (int k = screen.history.length - 1; k > 0; k--)
@@ -837,6 +849,9 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void end_frame (uint frames_elapsed) requires (realized) {
+        if (frames_elapsed == 0)
+            return;
+
         for (int i = 0; i < passes.length; i++) {
             var desc = description.get_passes ()[i];
             var data = passes[i];
