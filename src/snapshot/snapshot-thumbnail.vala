@@ -330,7 +330,6 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                     "u_grayscale", colorburst.is_grayscale ()
                 );
             } else /* HANDHELD */ {
-                platform_shader.set_uniform_bool ("u_interlaced", false);
                 platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
 
                 string filter_str = get_effective_filter (filter_platform) ?? "nearest";
