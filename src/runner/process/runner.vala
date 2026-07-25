@@ -35,6 +35,7 @@ public class Highscore.Runner : Object {
     private List<void*> scheduled_adjusts;
 
     private double last_volume;
+    private int last_frame;
 
     public Runner (
         Hs.Core core,
@@ -134,8 +135,14 @@ public class Highscore.Runner : Object {
         core.poll_input (state);
         core.run_frame ();
 
-        if (renderer != null && renderer.end_frame ()) {
+        int frame_number = last_frame + 1;
 
+        if (frame_number == SharedVideoBuffer.MAX_FRAME_NUMBER)
+            frame_number = 0;
+
+        last_frame = frame_number;
+
+        if (renderer != null && renderer.end_frame (frame_number)) {
             video_buffer.lock ();
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
 

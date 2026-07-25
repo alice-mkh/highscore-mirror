@@ -71,7 +71,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     public void start_frame () {
     }
 
-    public bool end_frame () {
+    public bool end_frame (int frame_number) {
         buffer.lock ();
 
         if (!invalidated) {
@@ -81,6 +81,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
         invalidated = false;
         buffer.set_frame_data (
+            frame_number,
             format, area, row_stride, false,
             interlacing_mode, overscan, colorburst
         );

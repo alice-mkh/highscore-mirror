@@ -160,6 +160,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
 
 #if RUNNER
     public void set_frame_data (
+        int frame_number,
         Hs.PixelFormat format,
         Hs.Rectangle area,
         uint row_stride,
@@ -168,11 +169,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Hs.Border overscan,
         Colorburst colorburst
     ) {
-        metadata.frame_number++;
-
-        if (metadata.frame_number == MAX_FRAME_NUMBER)
-            metadata.frame_number = 0;
-
+        metadata.frame_number = frame_number;
         metadata.format = format;
         metadata.area = area;
         metadata.row_stride = row_stride;

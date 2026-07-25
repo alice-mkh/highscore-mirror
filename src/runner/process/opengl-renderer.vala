@@ -238,7 +238,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     public void start_frame () {
     }
 
-    public bool end_frame () {
+    public bool end_frame (int frame_number) {
         if (width == 0 || height == 0)
             return false;
 
@@ -246,6 +246,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         buffer.lock ();
         buffer.set_frame_data (
+            frame_number,
             R8G8B8X8, area, width * 4, FLIPPED in flags,
             interlacing_mode, overscan, colorburst
         );
