@@ -601,7 +601,7 @@ public class Highscore.VideoFilter : Object {
         if (frame == 0)
             return pass_screen_data.framebuffer;
 
-        frame = int.min(frame, pass_screen_data.history.length);
+        frame = int.min (frame, pass_screen_data.history.length);
 
         return pass_screen_data.history[frame - 1];
     }
