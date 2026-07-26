@@ -25,6 +25,7 @@ public class Highscore.Frame : Object {
         Object (
             texture: texture,
             frame_number: frame_number,
+            region: region,
             aspect_ratio: aspect_ratio,
             flipped: flipped,
             interlacing: interlacing,
