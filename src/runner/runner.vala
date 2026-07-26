@@ -32,7 +32,7 @@ public class Highscore.Runner : Object {
     public bool loading { get; private set; }
     public ScreenSet screen_set { get; private set; }
 
-    private Frame frame;
+    private Frame[] frames;
 
     private RunnerProcess process;
     private RunnerProxy proxy;
@@ -185,9 +185,16 @@ public class Highscore.Runner : Object {
 
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
 
+        video_buffers = {};
+        redraw_idle_ids = {};
+        frames = {};
+
         int n = yield proxy.get_n_video_buffers ();
-        for (int i = 0; i < n; i++)
+        for (int i = 0; i < n; i++) {
             video_buffers += new SharedVideoBuffer (yield proxy.get_video_buffer (i));
+            redraw_idle_ids += 0;
+            frames += null;
+        }
 
         proxy.render_mode_changed.connect (is_dmabuf => {
             change_render_mode.begin (is_dmabuf);
@@ -240,8 +247,6 @@ public class Highscore.Runner : Object {
         });
 
         for (int i = 0; i < video_buffers.length; i++) {
-            redraw_idle_ids += 0;
-
             video_buffers[i].lock ();
             bool empty = video_buffers[i].is_empty ();
             video_buffers[i].unlock ();
@@ -272,6 +277,13 @@ public class Highscore.Runner : Object {
         changing_render_mode = false;
     }
 
+    private void push_frame (Frame new_frame) {
+        for (int i = frames.length - 1; i > 0; i--)
+            frames[i] = frames[i - 1];
+
+        frames[0] = new_frame;
+    }
+
     private void handle_redraw (int which) {
         redraw_idle_ids[which] = 0;
 
@@ -299,10 +311,10 @@ public class Highscore.Runner : Object {
         if (dmabuf != null) {
             video_buffer.unlock ();
 
-            frame = new Frame (
+            push_frame (new Frame (
                 null, new_frame_number, region, aspect_ratio, flipped,
                 interlacing, overscan, colorburst, volume
-            );
+            ));
 
             redraw ();
 
@@ -345,10 +357,10 @@ public class Highscore.Runner : Object {
             row_stride
         );
 
-        frame = new Frame (
+        push_frame (new Frame (
             texture, new_frame_number, region, aspect_ratio, flipped,
             interlacing, overscan, colorburst, volume
-        );
+        ));
 
         redraw ();
     }
@@ -570,7 +582,8 @@ public class Highscore.Runner : Object {
             yield delegate.save_state (platform_metadata);
 
         var firmware = yield get_used_firmware ();
-        var frame = this.frame;
+
+        var frame = get_latest_frame ();
 
         snapshot.save_metadata (
             new DateTime.now (),
@@ -724,8 +737,18 @@ public class Highscore.Runner : Object {
         return input_handler.get_max_players ();
     }
 
-    public Frame? get_frame () {
-        return frame;
+    public Frame?[] get_frames () {
+        if (frames == null)
+            return {};
+
+        return frames;
+    }
+
+    public Frame? get_latest_frame () {
+        if (frames == null || frames.length < 1)
+            return null;
+
+        return frames[0];
     }
 
     public void placeholder_activated () {

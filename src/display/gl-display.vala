@@ -35,7 +35,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     if (will_clear_snapshot)
                         set_screen_set (runner.screen_set);
 
-                    process_frame (runner.get_frame ());
+                    var frames = runner.get_frames ();
+
+                    for (int i = frames.length - 1; i >= 0; i--) {
+                        var frame = frames[i];
+
+                        if (frame == null)
+                            continue;
+
+                        if (current_frame != null && frame.frame_number == current_frame.frame.frame_number)
+                            continue;
+
+                        process_frame (frame);
+                    }
 
                     if (will_clear_snapshot) {
                         enable_frame_history = true;
@@ -45,9 +57,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     invalidate_and_queue_render ();
                 });
 
-                var frame = runner.get_frame ();
-                if (frame != null)
+                var frames = runner.get_frames ();
+
+                for (int i = frames.length - 1; i >= 0; i--) {
+                    var frame = frames[i];
+
+                    if (frame == null)
+                        continue;
+
+                    if (current_frame != null && frame.frame_number == current_frame.frame.frame_number)
+                        continue;
+
                     process_frame (frame);
+                }
 
                 set_screen_set (runner.screen_set);
 
@@ -1347,7 +1369,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             enable_frame_history = true;
 
             if (get_realized ())
-                process_frame (runner.get_frame ());
+                process_frame (runner.get_latest_frame ());
             else
                 queued_snapshot = null;
 
@@ -1454,9 +1476,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     public Gdk.Texture? get_raw_texture () {
         if (runner != null) {
-            var frame = runner.get_frame ();
-            if (frame != null && frame.texture != null)
-                return frame.texture;
+            var frames = runner.get_frames ();
+            if (frames.length > 0) {
+                var frame = frames[0];
+                if (frame != null && frame.texture != null)
+                    return frame.texture;
+            }
         }
 
         if (dmabuf_texture != null) {
