@@ -202,7 +202,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["tv-sharpness"].connect (update_tv_filter);
         notify["tv-tint"].connect (update_tv_filter);
         notify["tv-noise"].connect (update_tv_filter);
-        notify["crop-overscan"].connect (invalidate_and_queue_render);
+        notify["crop-overscan"].connect (() => {
+            if (video_filter != null)
+                video_filter.invalidate_all ();
+
+            invalidate_and_queue_render ();
+        });
         notify["top-inset"].connect (invalidate_and_queue_render);
         notify["bottom-inset"].connect (invalidate_and_queue_render);
         notify["left-inset"].connect (invalidate_and_queue_render);
