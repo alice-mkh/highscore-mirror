@@ -115,16 +115,8 @@ vec2 warp(vec2 pos) {
   return pos;
 }
 
-vec4 getField(sampler2D tex, vec4 size, vec2 uv, float multiplier, float offset) {
+vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
   vec2 pos = warp(uv);
-  float bounds = 1.0;
-
-  if (multiplier < 1.0) {
-    float scanline = u_originalSize.w * multiplier;
-    bounds = max(0.0, min(1.0, min(pos.y, 1.0 - pos.y) / scanline + 0.5));
-
-    pos.y = max(0.0, min(pos.y * multiplier + offset, 1.0));
-  }
 
   vec2 bpos = pos;
   vec2 ps = u_originalSize.zw;
@@ -160,9 +152,6 @@ vec4 getField(sampler2D tex, vec4 size, vec2 uv, float multiplier, float offset)
   // Color Spaces
   res *= res;
 
-  if (multiplier < 1.0)
-    res = mix(vec3(0.0), res, vec3(bounds));
-
   float s = fract(bpos.y*u_originalSize.y-0.5);
 
   vec3 orig = res;
@@ -185,39 +174,42 @@ vec4 hs_main() {
   float l;
   if (u_interlaced) {
     if (BlendFields) {
-      vec2 dy = vec2(0.0, u_originalSize.w);
-      vec4 odd  = getField(u_source, u_sourceSize, v_texCoord - dy * 1.5, 0.5, 0.0);
-      vec4 even = getField(u_source, u_sourceSize, v_texCoord - dy * 0.5, 0.5, 0.5);
-      vec4 mixed;
+      vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
+      vec4 first, second;
 
-      if (u_dominantField == FIELD_ODD)
-        mixed = mix(odd, even, BlendStrength * 0.5);
-      else
-        mixed = mix(even, odd, BlendStrength * 0.5);
+      if (u_dominantField == FIELD_ODD) {
+        first  = getField(u_source0, u_source0Size, v_texCoord + dy);
+        second = getField(u_source1, u_source1Size, v_texCoord - dy);
+      } else {
+        first  = getField(u_source0, u_source0Size, v_texCoord - dy);
+        second = getField(u_source1, u_source1Size, v_texCoord + dy);
+      }
+
+      vec4 mixed = mix(first, second, BlendStrength * 0.5);
 
       res = mixed.rgb;
       l = mixed.w;
     } else {
-      vec2 dy = vec2(0.0, u_originalSize.w);
+      vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
       vec4 field;
 
       if (u_dominantField == FIELD_ODD)
-        field = getField(u_source, u_sourceSize, v_texCoord - dy * 1.5, 0.5, 0.0);
+        field = getField(u_source0, u_source0Size, v_texCoord + dy);
       else
-        field = getField(u_source, u_sourceSize, v_texCoord - dy * 0.5, 0.5, 0.5);
+        field = getField(u_source0, u_source0Size, v_texCoord - dy);
 
       res = field.rgb;
       l = field.w;
     }
   } else if (u_blendFrames) {
-    vec4 frame1 = getField(u_source0, u_source0Size, v_texCoord, 1.0, 0.0);
-    vec4 frame2 = getField(u_source1, u_source1Size, v_texCoord, 1.0, 0.0);
+    vec4 frame1 = getField(u_source0, u_source0Size, v_texCoord);
+    vec4 frame2 = getField(u_source1, u_source1Size, v_texCoord);
     vec4 mixed = mix(frame1, frame2, 0.5);
 
     res = mixed.rgb;
     l = mixed.w;
   } else {
-    vec4 field = getField(u_source, u_sourceSize, v_texCoord, 1.0, 0.0);
+    vec4 field = getField(u_source, u_sourceSize, v_texCoord);
 
     res = field.rgb;
     l = field.w;
