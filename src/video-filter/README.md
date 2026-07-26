@@ -332,15 +332,6 @@ uniform vec4 u_overscan;
 // Whether the "Crop Overscan" preference is on
 uniform bool u_cropOverscan;
 
-// Whether the output is interlaced
-uniform bool u_interlaced;
-
-// Dominant field for interlaced output. 0 means odd field, 1 - even field
-// Will be set to FIELD_ODD for progressive output
-#define FIELD_ODD 0
-#define FIELD_EVEN 1
-uniform int u_dominantField;
-
 // Colorburst for the current frame, as a vector with the following values:
 // x: how many pixels fit into a single chroma cycle (cycle length)
 // y: how much the colorburst phase shifts between each line (line offset)
@@ -385,6 +376,15 @@ If `DeinterlacePass` is specified, the following uniforms are available as well:
 // In addition, u_source0 is available as an equivalent of u_source.
 uniform sampler2D u_sourceN;
 uniform vec4 u_sourceNSize;
+
+// Whether the output is interlaced
+uniform bool u_interlaced;
+
+// Dominant field for interlaced output. 0 means odd field, 1 - even field
+// Will be set to FIELD_ODD for progressive output
+#define FIELD_ODD 0
+#define FIELD_EVEN 1
+uniform int u_dominantField;
 
 // Whether the Blend Frames option is on
 uniform bool u_blendFrames;
