@@ -410,7 +410,7 @@ public class Highscore.VideoFilterDescription : Object {
         data.height = 1;
         data.min_height = -1;
         data.max_height = -1;
-        data.filter_mode = DEFAULT_FILTER;
+        data.filter_mode = NEAREST;
         data.wrap_mode = DEFAULT_WRAP;
         data.format = DEFAULT_FORMAT;
         data.modulo = DEFAULT_MODULO;

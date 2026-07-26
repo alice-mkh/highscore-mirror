@@ -843,8 +843,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 "u_overscanMode", (int) video_filter.overscan_mode
             );
 
-            prepare_shader.set_uniform_bool ("u_interlaced", frame.frame.interlacing != NONE);
-
             prepare_shader.set_uniform_bool ("u_correctColors", false);
 
             prepare_shader.set_uniform_bool (
@@ -852,7 +850,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 video_filter.grayscale && frame.frame.colorburst.is_grayscale ()
             );
         } else /* HANDHELD */ {
-            prepare_shader.set_uniform_bool ("u_interlaced", false);
             prepare_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
             prepare_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);
 

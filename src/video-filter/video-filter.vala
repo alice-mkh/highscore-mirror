@@ -69,7 +69,7 @@ public class Highscore.VideoFilter : Object {
         get {
             int frames = description.deinterlace_frames;
 
-            int blend_frames = interframe_blending ? 1 : 0;
+            int blend_frames = 1;
             if (history_frames + blend_frames > frames)
                 frames = history_frames + blend_frames;
 
