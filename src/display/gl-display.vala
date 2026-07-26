@@ -35,19 +35,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     if (will_clear_snapshot)
                         set_screen_set (runner.screen_set);
 
-                    var frames = runner.get_frames ();
-
-                    for (int i = frames.length - 1; i >= 0; i--) {
-                        var frame = frames[i];
-
-                        if (frame == null)
-                            continue;
-
-                        if (current_frame != null && frame.frame_number == current_frame.frame.frame_number)
-                            continue;
-
-                        process_frame (frame);
-                    }
+                    process_frames ();
 
                     if (will_clear_snapshot) {
                         enable_frame_history = true;
@@ -57,19 +45,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     invalidate_and_queue_render ();
                 });
 
-                var frames = runner.get_frames ();
-
-                for (int i = frames.length - 1; i >= 0; i--) {
-                    var frame = frames[i];
-
-                    if (frame == null)
-                        continue;
-
-                    if (current_frame != null && frame.frame_number == current_frame.frame.frame_number)
-                        continue;
-
-                    process_frame (frame);
-                }
+                process_frames ();
 
                 set_screen_set (runner.screen_set);
 
@@ -102,6 +78,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         public GLTexture texture;
         public GLFramebuffer[] framebuffers;
         public bool invalidated;
+        public bool is_snapshot;
 
         public FrameData (GLTexture texture, int n) {
             this.texture = texture;
@@ -708,7 +685,36 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return Gdk.EVENT_STOP;
     }
 
-    private void process_frame (Frame frame) {
+    private void process_frames () {
+        if (runner == null)
+            return;
+
+        var frames = runner.get_frames ();
+
+        for (int i = frames.length - 1; i >= 0; i--) {
+            var frame = frames[i];
+
+            if (frame == null)
+                continue;
+
+            if (current_frame != null && !current_frame.is_snapshot) {
+                int old_number = current_frame.frame.frame_number;
+                int new_number = frame.frame_number;
+                int delta = new_number - old_number;
+                int threshold = (int) SharedVideoBuffer.MAX_FRAME_NUMBER / 2;
+
+                if (delta > threshold)
+                    continue;
+
+                if (delta <= 0 && delta > -threshold)
+                    continue;
+            }
+
+            process_frame (frame, false);
+        }
+    }
+
+    private void process_frame (Frame frame, bool is_snapshot) {
         if (!get_realized ())
             return;
 
@@ -745,6 +751,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             GLTexture.unbind ();
 
             current_frame.frame = frame;
+            current_frame.is_snapshot = is_snapshot;
             current_frame.invalidated = true;
         } else if (dmabuf_texture != null) {
             FrameData last_frame = null;
@@ -771,6 +778,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             }
 
             current_frame.frame = frame;
+            current_frame.is_snapshot = is_snapshot;
             current_frame.invalidated = true;
 
             if (enable_frame_history && frame_history.length > 0) {
@@ -1354,7 +1362,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             clear_history ();
 
             if (get_realized ())
-                process_frame (snapshot.create_frame ());
+                process_frame (snapshot.create_frame (), true);
             else
                 queued_snapshot = snapshot;
 
@@ -1374,7 +1382,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             enable_frame_history = true;
 
             if (get_realized ())
-                process_frame (runner.get_latest_frame ());
+                process_frames ();
             else
                 queued_snapshot = null;
 
