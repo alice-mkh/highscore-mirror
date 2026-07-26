@@ -16,6 +16,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Hs.PixelFormat format;
         Hs.Rectangle area;
         uint row_stride;
+        int offset;
 
         Hs.Region region;
         double aspect_ratio;
@@ -118,6 +119,10 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.row_stride;
     }
 
+    public int get_offset () {
+        return metadata.offset;
+    }
+
     public Hs.Region get_region () {
         return metadata.region;
     }
@@ -169,6 +174,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Hs.PixelFormat format,
         Hs.Rectangle area,
         uint row_stride,
+        int offset,
         bool flipped,
         Hs.InterlacingMode interlacing_mode,
         Hs.Border overscan,
@@ -178,6 +184,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         metadata.format = format;
         metadata.area = area;
         metadata.row_stride = row_stride;
+        metadata.offset = offset;
         metadata.flipped = flipped;
         metadata.interlacing_mode = interlacing_mode;
         metadata.overscan = overscan;

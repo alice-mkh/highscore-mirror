@@ -261,7 +261,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         buffer.lock ();
         buffer.set_frame_data (
             frame_number,
-            R8G8B8X8, area, width * 4, FLIPPED in flags,
+            R8G8B8X8, area, width * 4, 0, FLIPPED in flags,
             interlacing_mode, overscan, colorburst
         );
 

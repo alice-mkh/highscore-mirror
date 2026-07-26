@@ -322,12 +322,13 @@ public class Highscore.Runner : Object {
         }
 
         var area = video_buffer.get_area ();
-        var row_stride = video_buffer.get_row_stride ();
+        uint row_stride = video_buffer.get_row_stride ();
+        int local_offset = video_buffer.get_offset ();
         var format = video_buffer.get_pixel_format ();
         var pixels = video_buffer.get_pixels ();
 
         int pixel_size = format.get_pixel_size ();
-        size_t offset = area.y * row_stride + area.x * pixel_size;
+        size_t offset = area.y * row_stride + area.x * pixel_size + local_offset;
         size_t size = row_stride * area.height;
 
         var bytes = create_bytes (pixels + offset, size);
