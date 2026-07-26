@@ -35,16 +35,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     if (will_clear_snapshot)
                         set_screen_set (runner.screen_set);
 
+                    var frame = runner.get_frame ();
+
                     process_frame (
-                        runner.texture,
-                        runner.get_frame_number (),
+                        frame.texture,
+                        frame.frame_number,
                         runner.region,
-                        runner.get_aspect_ratio (),
-                        runner.flipped,
-                        runner.interlacing_mode,
-                        runner.overscan,
-                        runner.colorburst,
-                        runner.volume
+                        frame.aspect_ratio,
+                        frame.flipped,
+                        frame.interlacing,
+                        frame.overscan,
+                        frame.colorburst,
+                        frame.volume
                     );
 
                     if (will_clear_snapshot) {
@@ -55,17 +57,19 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     invalidate_and_queue_render ();
                 });
 
-                if (runner.texture != null || runner.dmabuf != null) {
+                var frame = runner.get_frame ();
+
+                if (frame != null) {
                     process_frame (
-                        runner.texture,
-                        runner.get_frame_number (),
+                        frame.texture,
+                        frame.frame_number,
                         runner.region,
-                        runner.get_aspect_ratio (),
-                        runner.flipped,
-                        runner.interlacing_mode,
-                        runner.overscan,
-                        runner.colorburst,
-                        runner.volume
+                        frame.aspect_ratio,
+                        frame.flipped,
+                        frame.interlacing,
+                        frame.overscan,
+                        frame.colorburst,
+                        frame.volume
                     );
                 }
 
@@ -1430,16 +1434,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             enable_frame_history = true;
 
             if (get_realized ()) {
+                var frame = runner.get_frame ();
+
                 process_frame (
-                    runner.texture,
-                    runner.get_frame_number (),
+                    frame.texture,
+                    frame.frame_number,
                     runner.region,
-                    runner.get_aspect_ratio (),
-                    runner.flipped,
-                    runner.interlacing_mode,
-                    runner.overscan,
-                    runner.colorburst,
-                    runner.volume
+                    frame.aspect_ratio,
+                    frame.flipped,
+                    frame.interlacing,
+                    frame.overscan,
+                    frame.colorburst,
+                    frame.volume
                 );
             } else {
                 queued_snapshot = null;
@@ -1548,8 +1554,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Gdk.Texture? get_raw_texture () {
-        if (runner != null && runner.texture != null)
-            return runner.texture;
+        if (runner != null) {
+            var frame = runner.get_frame ();
+            if (frame != null && frame.texture != null)
+                return frame.texture;
+        }
 
         if (dmabuf_texture != null) {
             var builder = new Gdk.GLTextureBuilder ();

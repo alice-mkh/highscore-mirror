@@ -32,13 +32,20 @@ public class Highscore.Runner : Object {
     public bool loading { get; private set; }
     public ScreenSet screen_set { get; private set; }
 
+    public class Frame {
+        public Gdk.Texture? texture;
+        public int frame_number;
+        public double aspect_ratio;
+        public bool flipped;
+        public Hs.InterlacingMode interlacing;
+        public Hs.Border overscan;
+        public Colorburst colorburst;
+        public double volume;
+    }
+
     public Hs.Region region { get; private set; }
-    public bool flipped { get; private set; }
-    public Hs.InterlacingMode interlacing_mode { get; private set; }
-    public Hs.Border overscan { get; private set; }
-    public Colorburst colorburst { get; private set; }
-    public Gdk.Texture? texture { get; private set; }
-    public double volume { get; private set; }
+
+    private Frame frame;
 
     private RunnerProcess process;
     private RunnerProxy proxy;
@@ -55,7 +62,6 @@ public class Highscore.Runner : Object {
 
     private SharedVideoBuffer[] video_buffers;
     public Dmabuf? dmabuf { get; private set; }
-    private double aspect_ratio;
 
     private bool changing_render_mode;
 
@@ -295,18 +301,21 @@ public class Highscore.Runner : Object {
             return;
         }
 
-        frame_number = new_frame_number;
-        aspect_ratio = video_buffer.get_aspect_ratio ();
-        flipped = video_buffer.get_flipped ();
-        interlacing_mode = video_buffer.get_interlacing_mode ();
-        overscan = video_buffer.get_overscan ();
-        colorburst = video_buffer.get_colorburst ();
-        volume = video_buffer.get_volume ();
+        var frame = new Frame ();
+
+        frame.frame_number = new_frame_number;
+        frame.aspect_ratio = video_buffer.get_aspect_ratio ();
+        frame.flipped = video_buffer.get_flipped ();
+        frame.interlacing = video_buffer.get_interlacing_mode ();
+        frame.overscan = video_buffer.get_overscan ();
+        frame.colorburst = video_buffer.get_colorburst ();
+        frame.volume = video_buffer.get_volume ();
 
         if (dmabuf != null) {
             video_buffer.unlock ();
 
-            texture = null;
+            frame.texture = null;
+            this.frame = frame;
             redraw ();
 
             return;
@@ -340,13 +349,15 @@ public class Highscore.Runner : Object {
                 assert_not_reached ();
         }
 
-        texture = new Gdk.MemoryTexture (
+        frame.texture = new Gdk.MemoryTexture (
             (int) area.width,
             (int) area.height,
             gdk_format,
             bytes,
             row_stride
         );
+
+        this.frame = frame;
 
         redraw ();
     }
@@ -572,6 +583,7 @@ public class Highscore.Runner : Object {
             yield delegate.save_state (platform_metadata);
 
         var firmware = yield get_used_firmware ();
+        var frame = this.frame;
 
         snapshot.save_metadata (
             new DateTime.now (),
@@ -581,11 +593,11 @@ public class Highscore.Runner : Object {
             reason,
             region,
             controllers,
-            flipped,
-            get_aspect_ratio (),
-            interlacing_mode,
-            overscan,
-            colorburst,
+            frame.flipped,
+            frame.aspect_ratio,
+            frame.interlacing,
+            frame.overscan,
+            frame.colorburst,
             firmware,
             platform_metadata
         );
@@ -607,10 +619,6 @@ public class Highscore.Runner : Object {
         }
 
         return ret;
-    }
-
-    public double get_aspect_ratio () {
-        return aspect_ratio;
     }
 
     public string? get_controller_type (uint player) {
@@ -729,8 +737,8 @@ public class Highscore.Runner : Object {
         return input_handler.get_max_players ();
     }
 
-    public int get_frame_number () {
-        return frame_number;
+    public Frame? get_frame () {
+        return frame;
     }
 
     public void placeholder_activated () {
