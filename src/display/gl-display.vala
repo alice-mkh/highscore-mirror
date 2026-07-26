@@ -424,6 +424,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (video_filter != null)
             length = video_filter.get_history_length ();
 
+        // These frames we get for free, so keep them around
+        // TODO: Have double buffering for dmabuf as well
+        if (runner != null && runner.dmabuf == null)
+            length = int.max (length, runner.get_frames ().length);
+
         set_history_length (length);
     }
 
