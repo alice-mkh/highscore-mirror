@@ -58,8 +58,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
     }
 
-    private Gdk.Texture? next_texture;
-
     private ScreenSet screen_set;
     private Screen[]? screens;
     private VideoFilterPlatform filter_platform;
@@ -688,8 +686,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
 
         make_current ();
-
-        next_texture = frame.texture;
 
         if (frame.texture != null) {
             if (enable_frame_history && frame_history.length > 0) {
@@ -1364,7 +1360,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public void clear () {
-        next_texture = null;
         current_frame = null;
         set_screen_set (null);
 
@@ -1475,7 +1470,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return builder.build (null, null);
         }
 
-        return next_texture;
+        if (current_frame != null && current_frame.frame.texture != null)
+            return current_frame.frame.texture;
+
+        return null;
     }
 
     private Gsk.RenderNode? take_unscaled_screenshot () {
