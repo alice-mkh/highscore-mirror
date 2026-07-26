@@ -17,7 +17,7 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
 
     public Hs.SoftwareContext create_software_context (uint width, uint height, Hs.PixelFormat format) {
         var renderer = new SoftwareRenderer (
-            runner.video_buffer, width, height, format
+            runner.get_video_buffers (), width, height, format
         );
 
         runner.set_renderer (renderer);
@@ -33,7 +33,7 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
         Hs.GLFlags flags
     ) {
         var renderer = new OpenGLRenderer (
-            runner.video_buffer, api, major_version, minor_version, flags
+            runner.get_video_buffers (), api, major_version, minor_version, flags
         );
 
         renderer.set_dmabuf.connect (dmabuf => {

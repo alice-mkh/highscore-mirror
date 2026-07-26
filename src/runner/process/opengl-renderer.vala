@@ -5,7 +5,7 @@ using GL;
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     public signal void set_dmabuf (Dmabuf? dmabuf);
 
-    private SharedVideoBuffer buffer;
+    private SharedVideoBuffer[] buffers;
     private Dmabuf? dmabuf;
 
     private Hs.GLAPI api;
@@ -26,15 +26,16 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private Colorburst colorburst;
 
     private bool invalidated;
+    private int current_buffer;
 
     public OpenGLRenderer (
-        SharedVideoBuffer buffer,
+        SharedVideoBuffer[] buffers,
         Hs.GLAPI api,
         int major_version,
         int minor_version,
         Hs.GLFlags flags
     ) {
-        this.buffer = buffer;
+        this.buffers = buffers;
         this.api = api;
         this.major_version = major_version;
         this.minor_version = minor_version;
@@ -150,14 +151,17 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             GL_STENCIL_BUFFER_BIT
         );
 
-        buffer.lock ();
+        foreach (var buffer in buffers) {
+            buffer.lock ();
 
-        if (dmabuf != null)
-            buffer.resize (0);
-        else
-            buffer.resize (height * width * 4);
+            if (dmabuf != null)
+                buffer.resize (0);
+            else
+                buffer.resize (height * width * 4);
 
-        buffer.unlock ();
+            buffer.unlock ();
+        }
+
         set_dmabuf (dmabuf);
     }
 
@@ -193,6 +197,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     public void swap_buffers () {
         glFlush ();
 
+        var buffer = buffers[current_buffer];
+
         buffer.lock ();
 
         if (dmabuf != null) {
@@ -212,18 +218,24 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void set_interlacing (Hs.InterlacingMode mode) {
+        var buffer = buffers[current_buffer];
+
         buffer.lock ();
         interlacing_mode = mode;
         buffer.unlock ();
     }
 
     public void set_overscan (Hs.Border overscan) {
+        var buffer = buffers[current_buffer];
+
         buffer.lock ();
         this.overscan = overscan;
         buffer.unlock ();
     }
 
     public void set_colorburst (float cycle_length, float line_offset, float frame_offset) {
+        var buffer = buffers[current_buffer];
+
         buffer.lock ();
         colorburst = {
             cycle_length,
@@ -235,13 +247,15 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     // Frontend functions
 
-    public void start_frame () {
+    public void start_frame (int which) {
+        current_buffer = which;
     }
 
     public bool end_frame (int frame_number) {
         if (width == 0 || height == 0)
             return false;
 
+        var buffer = buffers[current_buffer];
         Hs.Rectangle area = { 0, 0, width, height };
 
         buffer.lock ();

@@ -53,7 +53,7 @@ public class Highscore.Runner : Object {
     public string? touch_overlay_name { get; private set; }
     public int touch_player { get; private set; }
 
-    private SharedVideoBuffer video_buffer;
+    private SharedVideoBuffer[] video_buffers;
     public Dmabuf? dmabuf { get; private set; }
     private double aspect_ratio;
 
@@ -65,7 +65,7 @@ public class Highscore.Runner : Object {
     private Screen[] screens;
     private CursorType[] screen_cursors;
 
-    private uint redraw_idle_id;
+    private uint[] redraw_idle_ids;
 
     private int frame_number;
 
@@ -159,8 +159,10 @@ public class Highscore.Runner : Object {
     }
 
     ~Runner () {
-        if (redraw_idle_id > 0)
-            Source.remove (redraw_idle_id);
+        foreach (uint id in redraw_idle_ids) {
+            if (id > 0)
+                Source.remove (id);
+        }
     }
 
     public Object? get_platform_proxy (Hs.Platform platform) {
@@ -189,7 +191,10 @@ public class Highscore.Runner : Object {
         proxy = process.proxy;
 
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
-        video_buffer = new SharedVideoBuffer (yield proxy.get_video_buffer ());
+
+        int n = yield proxy.get_n_video_buffers ();
+        for (int i = 0; i < n; i++)
+            video_buffers += new SharedVideoBuffer (yield proxy.get_video_buffer (i));
 
         proxy.render_mode_changed.connect (is_dmabuf => {
             change_render_mode.begin (is_dmabuf);
@@ -197,12 +202,12 @@ public class Highscore.Runner : Object {
 
         running = true;
 
-        proxy.redraw.connect (() => {
-            if (redraw_idle_id > 0 || changing_render_mode)
+        proxy.redraw.connect (which => {
+            if (redraw_idle_ids[which] > 0 || changing_render_mode)
                 return;
 
-            redraw_idle_id = Idle.add (() => {
-                handle_redraw ();
+            redraw_idle_ids[which] = Idle.add (() => {
+                handle_redraw (which);
                 return Source.REMOVE;
             });
         });
@@ -241,12 +246,18 @@ public class Highscore.Runner : Object {
             proxy.set_current_media.begin (current_media);
         });
 
-        video_buffer.lock ();
-        bool empty = video_buffer.is_empty ();
-        video_buffer.unlock ();
+        for (int i = 0; i < video_buffers.length; i++) {
+            redraw_idle_ids += 0;
 
-        if (!empty)
-            handle_redraw ();
+            video_buffers[i].lock ();
+            bool empty = video_buffers[i].is_empty ();
+            video_buffers[i].unlock ();
+
+            if (!empty) {
+                handle_redraw (i);
+                break;
+            }
+        }
     }
 
     private async void change_render_mode (bool is_dmabuf) {
@@ -268,11 +279,13 @@ public class Highscore.Runner : Object {
         changing_render_mode = false;
     }
 
-    private void handle_redraw () {
-        redraw_idle_id = 0;
+    private void handle_redraw (int which) {
+        redraw_idle_ids[which] = 0;
 
         if (loading_state || changing_render_mode)
             return;
+
+        var video_buffer = video_buffers[which];
 
         video_buffer.lock ();
 

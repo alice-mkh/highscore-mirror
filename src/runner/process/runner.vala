@@ -3,16 +3,17 @@
 public class Highscore.Runner : Object {
     public delegate void AdjustInputStateFunc (Hs.InputState* state);
 
-    public signal void redraw ();
+    public signal void redraw (int which);
     public signal void set_dmabuf (Dmabuf? dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void underrun ();
     public signal void power_off ();
 
     public Hs.Core core { get; construct; }
-    public SharedVideoBuffer video_buffer { get; construct; }
     public SharedInputBuffer input_buffer { get; construct; }
     public string game_title { get; construct; }
+
+    private SharedVideoBuffer[] video_buffers;
 
     public bool running { get; private set; }
     public uint current_media { get; set; }
@@ -36,19 +37,21 @@ public class Highscore.Runner : Object {
 
     private double last_volume;
     private int last_frame;
+    private int current_buffer;
 
     public Runner (
         Hs.Core core,
-        SharedVideoBuffer video_buffer,
+        SharedVideoBuffer[] video_buffers,
         SharedInputBuffer input_buffer,
         string game_title
     ) {
         Object (
             core: core,
-            video_buffer: video_buffer,
             input_buffer: input_buffer,
             game_title: game_title
         );
+
+        this.video_buffers = video_buffers;
     }
 
     construct {
@@ -130,7 +133,7 @@ public class Highscore.Runner : Object {
         scheduled_adjusts = new List<void*> ();
 
         if (renderer != null)
-            renderer.start_frame ();
+            renderer.start_frame (current_buffer);
 
         core.poll_input (state);
         core.run_frame ();
@@ -141,6 +144,8 @@ public class Highscore.Runner : Object {
             frame_number = 0;
 
         last_frame = frame_number;
+
+        var video_buffer = video_buffers[current_buffer];
 
         if (renderer != null && renderer.end_frame (frame_number)) {
             video_buffer.lock ();
@@ -154,8 +159,10 @@ public class Highscore.Runner : Object {
 
             video_buffer.unlock ();
 
-            redraw ();
+            redraw (current_buffer);
         }
+
+        current_buffer = (current_buffer + 1) % video_buffers.length;
 
         frame_source.set_frame_rate (core.get_frame_rate ());
 
@@ -248,5 +255,9 @@ public class Highscore.Runner : Object {
 
     public uint get_media_length () {
         return core.get_media_length ();
+    }
+
+    public SharedVideoBuffer[] get_video_buffers () {
+        return video_buffers;
     }
 }

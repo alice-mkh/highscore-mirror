@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
-    private SharedVideoBuffer buffer;
+    private SharedVideoBuffer[] buffers;
     private uint width;
     private uint height;
     private Hs.PixelFormat format;
@@ -14,9 +14,10 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     private Colorburst colorburst;
 
     private bool invalidated;
+    private int current_buffer;
 
-    public SoftwareRenderer (SharedVideoBuffer buffer, uint width, uint height, Hs.PixelFormat format) {
-        this.buffer = buffer;
+    public SoftwareRenderer (SharedVideoBuffer[] buffers, uint width, uint height, Hs.PixelFormat format) {
+        this.buffers = buffers;
         this.width = width;
         this.height = height;
         this.format = format;
@@ -27,9 +28,11 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         interlacing_mode = NONE;
         overscan.init (0, 0);
 
-        buffer.lock ();
-        buffer.resize (height * width * format.get_pixel_size ());
-        buffer.unlock ();
+        foreach (var buffer in buffers) {
+            buffer.lock ();
+            buffer.resize (height * width * format.get_pixel_size ());
+            buffer.unlock ();
+        }
     }
 
     public void set_area (Hs.Rectangle area) {
@@ -57,21 +60,26 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     }
 
     public void* acquire_framebuffer () {
+        var buffer = buffers[current_buffer];
+
         buffer.lock ();
         return buffer.get_pixels ();
     }
 
     public void release_framebuffer () {
         invalidated = true;
-        buffer.unlock ();
+        buffers[current_buffer].unlock ();
     }
 
     // Frontend functions
 
-    public void start_frame () {
+    public void start_frame (int which) {
+        current_buffer = which;
     }
 
     public bool end_frame (int frame_number) {
+        var buffer = buffers[current_buffer];
+
         buffer.lock ();
 
         if (!invalidated) {

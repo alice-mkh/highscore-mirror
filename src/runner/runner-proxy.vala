@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 public interface Highscore.RunnerProxy : Object {
-    public signal void redraw ();
+    public signal void redraw (int which);
     public signal void render_mode_changed (bool dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void current_media_changed (uint media);
@@ -35,6 +35,8 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async bool get_firmware_used (uint id) throws Error;
 
     public abstract async UnixInputStream get_input_buffer () throws Error;
-    public abstract async UnixInputStream get_video_buffer () throws Error;
+
+    public abstract async int get_n_video_buffers () throws Error;
+    public abstract async UnixInputStream get_video_buffer (int i) throws Error;
     public abstract async UnixInputStream get_dmabuf (out Variant metadata) throws Error;
 }

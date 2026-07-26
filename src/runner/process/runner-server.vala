@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 public class Highscore.RunnerServer : Object {
-    public signal void redraw ();
+    public signal void redraw (int which);
     public signal void render_mode_changed (bool dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void current_media_changed (uint media);
@@ -10,7 +10,7 @@ public class Highscore.RunnerServer : Object {
     public signal void power_off ();
 
     private Runner runner;
-    private SharedVideoBuffer video_buffer;
+    private SharedVideoBuffer[] video_buffers;
     private SharedInputBuffer input_buffer;
     private Dmabuf? dmabuf;
 
@@ -28,12 +28,15 @@ public class Highscore.RunnerServer : Object {
             error ("Failed to load core: %s", e.message);
         }
 
-        video_buffer = new SharedVideoBuffer ();
+        video_buffers = {};
+        video_buffers += new SharedVideoBuffer ();
+        video_buffers += new SharedVideoBuffer ();
+
         input_buffer = new SharedInputBuffer (platform);
 
-        runner = new Runner (core, video_buffer, input_buffer, game_title);
+        runner = new Runner (core, video_buffers, input_buffer, game_title);
 
-        runner.redraw.connect (() => redraw ());
+        runner.redraw.connect (which => redraw (which));
 
         runner.set_dmabuf.connect (dmabuf => {
             this.dmabuf = dmabuf;
@@ -104,8 +107,12 @@ public class Highscore.RunnerServer : Object {
         return FdUtils.wrap (input_buffer);
     }
 
-    public async UnixInputStream get_video_buffer () throws Error {
-        return FdUtils.wrap (video_buffer);
+    public async int get_n_video_buffers () throws Error {
+        return video_buffers.length;
+    }
+
+    public async UnixInputStream get_video_buffer (int i) throws Error {
+        return FdUtils.wrap (video_buffers[i]);
     }
 
     public async UnixInputStream get_dmabuf (out Variant metadata) throws Error {
