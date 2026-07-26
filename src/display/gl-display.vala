@@ -78,18 +78,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLShader prepare_shader;
 
     private class FrameData {
+        public Frame frame;
         public GLTexture texture;
         public GLFramebuffer[] framebuffers;
         public bool invalidated;
-
-        public int frame_number;
-        public Hs.Region region;
-        public double aspect_ratio;
-        public bool flipped;
-        public Hs.InterlacingMode interlacing_mode;
-        public Hs.Border overscan;
-        public Colorburst colorburst;
-        public double volume;
 
         public FrameData (GLTexture texture, int n) {
             this.texture = texture;
@@ -97,17 +89,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             invalidated = true;
 
             set_n_screens (n);
-        }
-
-        public void copy_metadata (FrameData from) {
-            frame_number = from.frame_number;
-            region = from.region;
-            aspect_ratio = from.aspect_ratio;
-            flipped = from.flipped;
-            interlacing_mode = from.interlacing_mode;
-            overscan = from.overscan;
-            colorburst = from.colorburst;
-            volume = from.volume;
         }
 
         public bool size_equal (FrameData other_frame) {
@@ -541,7 +522,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         attach_buffers ();
 
-        next_history_frame.copy_metadata (current_frame);
+        next_history_frame.frame = current_frame.frame;
 
         next_history_frame.invalidated = true;
     }
@@ -646,7 +627,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int frame_number = 0;
 
         if (current_frame != null)
-            frame_number = current_frame.frame_number;
+            frame_number = current_frame.frame.frame_number;
 
         if (frame_number < 0 || last_frame_number < 0)
             frames_elapsed = 0;
@@ -740,15 +721,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             current_frame.texture.upload (frame.texture);
             GLTexture.unbind ();
 
-            current_frame.frame_number = frame.frame_number;
-            current_frame.region = frame.region;
-            current_frame.aspect_ratio = frame.aspect_ratio;
-            current_frame.flipped = frame.flipped;
-            current_frame.interlacing_mode = frame.interlacing;
-            current_frame.overscan = frame.overscan;
-            current_frame.colorburst = frame.colorburst;
-            current_frame.volume = frame.volume;
-
+            current_frame.frame = frame;
             current_frame.invalidated = true;
         } else if (dmabuf_texture != null) {
             FrameData last_frame = null;
@@ -774,15 +747,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 current_frame.texture = dmabuf_texture;
             }
 
-            current_frame.frame_number = frame.frame_number;
-            current_frame.region = frame.region;
-            current_frame.aspect_ratio = frame.aspect_ratio;
-            current_frame.flipped = frame.flipped;
-            current_frame.interlacing_mode = frame.interlacing;
-            current_frame.overscan = frame.overscan;
-            current_frame.colorburst = frame.colorburst;
-            current_frame.volume = frame.volume;
-
+            current_frame.frame = frame;
             current_frame.invalidated = true;
 
             if (enable_frame_history && frame_history.length > 0) {
@@ -805,7 +770,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private inline Hs.Border get_effective_overscan (FrameData frame) {
         if (crop_overscan)
-            return frame.overscan;
+            return frame.frame.overscan;
 
         return { 0, 0, 0, 0 };
     }
@@ -827,7 +792,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         mvp.scale (2, 2, 1);
         mvp.translate ({ -1, -1, 0 });
 
-        prepare_shader.set_uniform_bool ("u_flipped", frame.flipped);
+        prepare_shader.set_uniform_bool ("u_flipped", frame.frame.flipped);
         prepare_shader.set_uniform_matrix ("u_mvp", mvp);
 
         prepare_shader.set_uniform_bool (
@@ -847,13 +812,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 "u_overscanMode", (int) video_filter.overscan_mode
             );
 
-            prepare_shader.set_uniform_bool ("u_interlaced", frame.interlacing_mode != NONE);
+            prepare_shader.set_uniform_bool ("u_interlaced", frame.frame.interlacing != NONE);
 
             prepare_shader.set_uniform_bool ("u_correctColors", false);
 
             prepare_shader.set_uniform_bool (
                 "u_grayscale",
-                video_filter.grayscale && frame.colorburst.is_grayscale ()
+                video_filter.grayscale && frame.frame.colorburst.is_grayscale ()
             );
         } else /* HANDHELD */ {
             prepare_shader.set_uniform_bool ("u_interlaced", false);
@@ -953,7 +918,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 left_inset * scale,
                 right_inset * scale,
             },
-            (float) current_frame.aspect_ratio,
+            (float) current_frame.frame.aspect_ratio,
             normalized_overscan,
             screens,
             out opacities
@@ -999,7 +964,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     h - effective_overscan.top - effective_overscan.bottom
                 )),
                 (float) screens[i].get_effective_aspect_ratio (
-                    (float) current_frame.aspect_ratio,
+                    (float) current_frame.frame.aspect_ratio,
                     NormalizedOverscan.empty ()
                 ),
                 result.angle
@@ -1008,7 +973,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         video_filter.resize (
-            sizes, current_frame.interlacing_mode, (float) scale
+            sizes, current_frame.frame.interlacing, (float) scale
         );
 
         int[] indices = new int[screens.length];
@@ -1117,9 +1082,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             buffers += current_frame.framebuffers[j];
 
         video_filter.set_frame_data (
-            0, buffers, current_frame.interlacing_mode, current_frame.overscan,
-            current_frame.colorburst, filter_platform, current_frame.region,
-            current_frame.volume
+            0, buffers, current_frame.frame.interlacing, current_frame.frame.overscan,
+            current_frame.frame.colorburst, filter_platform, current_frame.frame.region,
+            current_frame.frame.volume
         );
 
         for (int i = 0; i < video_filter.get_history_length (); i++) {
@@ -1136,8 +1101,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 buffers += frame.framebuffers[j];
 
             video_filter.set_frame_data (
-                1 + i, buffers, frame.interlacing_mode, frame.overscan,
-                frame.colorburst, filter_platform, frame.region, frame.volume
+                1 + i, buffers, frame.frame.interlacing, frame.frame.overscan,
+                frame.frame.colorburst, filter_platform, frame.frame.region,
+                frame.frame.volume
             );
         }
 
@@ -1280,7 +1246,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 left,
                 right,
             },
-            (float) current_frame.aspect_ratio,
+            (float) current_frame.frame.aspect_ratio,
             normalized_overscan,
             screens,
             null
@@ -1320,7 +1286,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 VideoFilterUtils.warp_pointer_crt (
                     last_width * screens[i].area.size.width,
                     last_height * screens[i].area.size.height,
-                    (float) current_frame.aspect_ratio,
+                    (float) current_frame.frame.aspect_ratio,
                     overscan,
                     point.x, point.y,
                     out warped_x, out warped_y
@@ -1640,7 +1606,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 left,
                 right,
             },
-            (float) current_frame.aspect_ratio,
+            (float) current_frame.frame.aspect_ratio,
             normalized_overscan,
             screens,
             null
