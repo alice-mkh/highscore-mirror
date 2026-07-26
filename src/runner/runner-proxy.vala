@@ -25,8 +25,6 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async void set_state_colorburst (Colorburst colorburst) throws Error;
     public abstract async void reset_state_colorburst () throws Error;
 
-    public abstract async Hs.Region get_region () throws Error;
-
     public abstract async uint get_media_length () throws Error;
     public abstract async uint get_current_media () throws Error;
     public abstract async void set_current_media (uint media) throws Error;

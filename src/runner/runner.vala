@@ -35,6 +35,7 @@ public class Highscore.Runner : Object {
     public class Frame {
         public Gdk.Texture? texture;
         public int frame_number;
+        public Hs.Region region;
         public double aspect_ratio;
         public bool flipped;
         public Hs.InterlacingMode interlacing;
@@ -42,8 +43,6 @@ public class Highscore.Runner : Object {
         public Colorburst colorburst;
         public double volume;
     }
-
-    public Hs.Region region { get; private set; }
 
     private Frame frame;
 
@@ -304,6 +303,7 @@ public class Highscore.Runner : Object {
         var frame = new Frame ();
 
         frame.frame_number = new_frame_number;
+        frame.region = video_buffer.get_region ();
         frame.aspect_ratio = video_buffer.get_aspect_ratio ();
         frame.flipped = video_buffer.get_flipped ();
         frame.interlacing = video_buffer.get_interlacing_mode ();
@@ -395,8 +395,6 @@ public class Highscore.Runner : Object {
 
         yield proxy.load_rom (rom_paths, save_location.get_path ());
 
-        region = yield proxy.get_region ();
-
         input_handler.freeze_controller_notify ();
 
         for (uint i = 0; i < get_max_players (); i++)
@@ -443,7 +441,6 @@ public class Highscore.Runner : Object {
         yield delegate.before_reset (hard);
 
         yield proxy.reset (hard);
-        region = yield proxy.get_region ();
 
         yield delegate.after_reset (hard);
     }
@@ -533,7 +530,6 @@ public class Highscore.Runner : Object {
             yield proxy.set_state_colorburst (snapshot.colorburst);
             yield proxy.load_state (savestate_path);
             yield proxy.reset_state_colorburst ();
-            region = yield proxy.get_region ();
 
             yield delegate.after_load_state (snapshot.platform_metadata);
         } finally {
@@ -591,7 +587,7 @@ public class Highscore.Runner : Object {
             core,
             name,
             reason,
-            region,
+            frame.region,
             controllers,
             frame.flipped,
             frame.aspect_ratio,

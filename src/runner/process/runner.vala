@@ -149,6 +149,7 @@ public class Highscore.Runner : Object {
 
         if (renderer != null && renderer.end_frame (frame_number)) {
             video_buffer.lock ();
+            video_buffer.set_region (core.get_region ());
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
 
             var volume = player.get_volume ();
@@ -223,10 +224,6 @@ public class Highscore.Runner : Object {
 
     public async void load_state (string path) throws Error {
         yield core.load_state (path, null);
-    }
-
-    public Hs.Region get_region () {
-        return core.get_region ();
     }
 
     public Renderer get_renderer () {

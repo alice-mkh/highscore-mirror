@@ -40,7 +40,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     process_frame (
                         frame.texture,
                         frame.frame_number,
-                        runner.region,
+                        frame.region,
                         frame.aspect_ratio,
                         frame.flipped,
                         frame.interlacing,
@@ -63,7 +63,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     process_frame (
                         frame.texture,
                         frame.frame_number,
-                        runner.region,
+                        frame.region,
                         frame.aspect_ratio,
                         frame.flipped,
                         frame.interlacing,
@@ -1439,7 +1439,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 process_frame (
                     frame.texture,
                     frame.frame_number,
-                    runner.region,
+                    frame.region,
                     frame.aspect_ratio,
                     frame.flipped,
                     frame.interlacing,
