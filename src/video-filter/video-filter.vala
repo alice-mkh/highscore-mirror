@@ -227,7 +227,7 @@ public class Highscore.VideoFilter : Object {
                 }
             }
 
-            data.history_frames = (before_deinterlacing || pass == 0) ? blending_frames : 0;
+            data.history_frames = (before_deinterlacing || (pass == 0 && history_frames > 0)) ? blending_frames : 0;
             data.is_final = false;
 
             passes += data;
@@ -284,19 +284,23 @@ public class Highscore.VideoFilter : Object {
 
             var builder = new StringBuilder ();
 
+            var pass_desc = description.get_passes ()[i];
+            if (pass_desc.deinterlacing)
+                builder.append ("#define DEINTERLACING\n\n");
+
             builder.append (shared);
 
             builder.append ("\n\n");
 
             for (int j = 0; j < i; j++) {
-                var pass_desc = description.get_passes ()[j];
+                var nth_pass_desc = description.get_passes ()[j];
 
-                if (pass_desc.name != null) {
+                if (nth_pass_desc.name != null) {
                     builder.append_printf (
-                        "uniform sampler2D u_passOutput%s;\n", pass_desc.name
+                        "uniform sampler2D u_passOutput%s;\n", nth_pass_desc.name
                     );
                     builder.append_printf (
-                        "uniform vec4 u_passOutput%sSize;\n", pass_desc.name
+                        "uniform vec4 u_passOutput%sSize;\n", nth_pass_desc.name
                     );
                     builder.append ("\n");
                 }
@@ -314,18 +318,12 @@ public class Highscore.VideoFilter : Object {
                 builder.append ("\n");
             }
 
-            var pass_desc = description.get_passes ()[i];
             if (pass_desc.deinterlacing) {
-                builder.append ("#define u_source0 u_source\n");
-                builder.append ("#define u_source0Size u_sourceSize\n");
-
                 for (int j = 0; j < int.max (blending_frames, MAX_BLENDING_FRAMES); j++) {
                     builder.append_printf ("uniform sampler2D u_source%d;\n", j + 1);
                     builder.append_printf ("uniform vec4 u_source%dSize;\n", j + 1);
                     builder.append ("\n");
                 }
-
-                builder.append ("uniform bool u_blendFrames;\n");
             }
 
             builder.append ("#ifdef VERTEX");
@@ -712,23 +710,6 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_float ("u_aspectRatio", frame_screen_data.aspect_ratio);
         shader.set_uniform_float ("u_rotationAngle", screen_data.angle);
 
-        switch (frame_data.interlacing_mode) {
-            case NONE:
-                shader.set_uniform_bool ("u_interlaced", false);
-                shader.set_uniform_int ("u_dominantField", 0);
-                break;
-            case ODD_FIELD:
-                shader.set_uniform_bool ("u_interlaced", true);
-                shader.set_uniform_int ("u_dominantField", 0);
-                break;
-            case EVEN_FIELD:
-                shader.set_uniform_bool ("u_interlaced", true);
-                shader.set_uniform_int ("u_dominantField", 1);
-                break;
-            default:
-                assert_not_reached ();
-        }
-
         Graphene.Vec4 overscan_vec = {};
         overscan_vec.init (
             frame_data.overscan.left, frame_data.overscan.top,
@@ -783,6 +764,23 @@ public class Highscore.VideoFilter : Object {
             // No need to expose this to custom deinterlacers
             if (description.deinterlace_frames == 0)
                 shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
+
+            switch (frame_data.interlacing_mode) {
+                case NONE:
+                    shader.set_uniform_bool ("u_interlaced", false);
+                    shader.set_uniform_int ("u_dominantField", 0);
+                    break;
+                case ODD_FIELD:
+                    shader.set_uniform_bool ("u_interlaced", true);
+                    shader.set_uniform_int ("u_dominantField", 0);
+                    break;
+                case EVEN_FIELD:
+                    shader.set_uniform_bool ("u_interlaced", true);
+                    shader.set_uniform_int ("u_dominantField", 1);
+                    break;
+                default:
+                    assert_not_reached ();
+            }
 
             shader.set_uniform_bool ("u_blendFrames", interframe_blending);
         }

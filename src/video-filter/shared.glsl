@@ -31,17 +31,26 @@ uniform int u_platform;
 uniform int u_region;
 uniform vec4 u_overscan;
 uniform bool u_cropOverscan;
-uniform bool u_interlaced;
-uniform int u_dominantField;
 uniform vec3 u_colorburst;
 uniform float u_volume;
+
+#ifdef DEINTERLACING
+
+uniform bool u_interlaced;
+uniform int u_dominantField;
+uniform bool u_blendFrames;
+
+#define u_source0 u_source
+#define u_source0Size u_sourceSize
+
+#define FIELD_ODD 0
+#define FIELD_EVEN 1
+
+#endif
 
 #define REGION_UNKNOWN 0
 #define REGION_NTSC 1
 #define REGION_PAL 2
-
-#define FIELD_ODD 0
-#define FIELD_EVEN 1
 
 #define PLATFORM_ATARI_2600 0
 #define PLATFORM_ATARI_7800 1
