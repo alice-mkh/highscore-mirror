@@ -881,23 +881,20 @@ public class Highscore.VideoFilter : Object {
     public void set_frame_data (
         int frame,
         GLFramebuffer[] framebuffers,
-        Hs.InterlacingMode interlacing_mode,
-        Hs.Border overscan,
-        Colorburst colorburst,
         VideoFilterPlatform platform,
-        Hs.Region region,
-        double volume
+        Frame metadata
     ) {
         var data = frames[frame];
         for (int i = 0; i < data.screens.length; i++)
             data.screens[i].framebuffer = framebuffers[i];
 
-        data.interlacing_mode = interlacing_mode;
-        data.overscan = overscan;
-        data.colorburst = colorburst;
         data.platform = platform;
-        data.region = region;
-        data.volume = volume;
+
+        data.interlacing_mode = metadata.interlacing;
+        data.overscan = metadata.overscan;
+        data.colorburst = metadata.colorburst;
+        data.region = metadata.region;
+        data.volume = metadata.volume;
     }
 
     public void clear_frame_data (int frame) {
