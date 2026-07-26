@@ -35,19 +35,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     if (will_clear_snapshot)
                         set_screen_set (runner.screen_set);
 
-                    var frame = runner.get_frame ();
-
-                    process_frame (
-                        frame.texture,
-                        frame.frame_number,
-                        frame.region,
-                        frame.aspect_ratio,
-                        frame.flipped,
-                        frame.interlacing,
-                        frame.overscan,
-                        frame.colorburst,
-                        frame.volume
-                    );
+                    process_frame (runner.get_frame ());
 
                     if (will_clear_snapshot) {
                         enable_frame_history = true;
@@ -58,20 +46,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
 
                 var frame = runner.get_frame ();
-
-                if (frame != null) {
-                    process_frame (
-                        frame.texture,
-                        frame.frame_number,
-                        frame.region,
-                        frame.aspect_ratio,
-                        frame.flipped,
-                        frame.interlacing,
-                        frame.overscan,
-                        frame.colorburst,
-                        frame.volume
-                    );
-                }
+                if (frame != null)
+                    process_frame (frame);
 
                 set_screen_set (runner.screen_set);
 
@@ -726,25 +702,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return Gdk.EVENT_STOP;
     }
 
-    private void process_frame (
-        Gdk.Texture? texture,
-        int frame_number,
-        Hs.Region region,
-        double aspect_ratio,
-        bool flipped,
-        Hs.InterlacingMode interlacing_mode,
-        Hs.Border overscan,
-        Colorburst colorburst,
-        double volume
-    ) {
+    private void process_frame (Frame frame) {
         if (!get_realized ())
             return;
 
         make_current ();
 
-        next_texture = texture;
+        next_texture = frame.texture;
 
-        if (texture != null) {
+        if (frame.texture != null) {
             if (enable_frame_history && frame_history.length > 0) {
                 var last_frame = frame_history[frame_history.length - 1];
 
@@ -771,17 +737,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 current_frame.texture = new GLTexture ();
 
             current_frame.texture.bind ();
-            current_frame.texture.upload (texture);
+            current_frame.texture.upload (frame.texture);
             GLTexture.unbind ();
 
-            current_frame.frame_number = frame_number;
-            current_frame.region = region;
-            current_frame.aspect_ratio = aspect_ratio;
-            current_frame.flipped = flipped;
-            current_frame.interlacing_mode = interlacing_mode;
-            current_frame.overscan = overscan;
-            current_frame.colorburst = colorburst;
-            current_frame.volume = volume;
+            current_frame.frame_number = frame.frame_number;
+            current_frame.region = frame.region;
+            current_frame.aspect_ratio = frame.aspect_ratio;
+            current_frame.flipped = frame.flipped;
+            current_frame.interlacing_mode = frame.interlacing;
+            current_frame.overscan = frame.overscan;
+            current_frame.colorburst = frame.colorburst;
+            current_frame.volume = frame.volume;
 
             current_frame.invalidated = true;
         } else if (dmabuf_texture != null) {
@@ -808,14 +774,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 current_frame.texture = dmabuf_texture;
             }
 
-            current_frame.frame_number = frame_number;
-            current_frame.region = region;
-            current_frame.aspect_ratio = aspect_ratio;
-            current_frame.flipped = flipped;
-            current_frame.interlacing_mode = interlacing_mode;
-            current_frame.overscan = overscan;
-            current_frame.colorburst = colorburst;
-            current_frame.volume = volume;
+            current_frame.frame_number = frame.frame_number;
+            current_frame.region = frame.region;
+            current_frame.aspect_ratio = frame.aspect_ratio;
+            current_frame.flipped = frame.flipped;
+            current_frame.interlacing_mode = frame.interlacing;
+            current_frame.overscan = frame.overscan;
+            current_frame.colorburst = frame.colorburst;
+            current_frame.volume = frame.volume;
 
             current_frame.invalidated = true;
 
@@ -1402,23 +1368,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             clear_history ();
 
-            if (get_realized ()) {
-                var frame = snapshot.create_frame ();
-
-                process_frame (
-                    frame.texture,
-                    frame.frame_number,
-                    frame.region,
-                    frame.aspect_ratio,
-                    frame.flipped,
-                    frame.interlacing,
-                    frame.overscan,
-                    frame.colorburst,
-                    frame.volume
-                );
-            } else {
+            if (get_realized ())
+                process_frame (snapshot.create_frame ());
+            else
                 queued_snapshot = snapshot;
-            }
 
             invalidate_and_queue_render ();
         } catch (Error e) {
@@ -1435,23 +1388,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (now) {
             enable_frame_history = true;
 
-            if (get_realized ()) {
-                var frame = runner.get_frame ();
-
-                process_frame (
-                    frame.texture,
-                    frame.frame_number,
-                    frame.region,
-                    frame.aspect_ratio,
-                    frame.flipped,
-                    frame.interlacing,
-                    frame.overscan,
-                    frame.colorburst,
-                    frame.volume
-                );
-            } else {
+            if (get_realized ())
+                process_frame (runner.get_frame ());
+            else
                 queued_snapshot = null;
-            }
 
             set_screen_set (runner.screen_set);
 
