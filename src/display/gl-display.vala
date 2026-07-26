@@ -1403,16 +1403,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             clear_history ();
 
             if (get_realized ()) {
+                var frame = snapshot.create_frame ();
+
                 process_frame (
-                    snapshot.get_screenshot (),
-                    -1,
-                    snapshot.region,
-                    snapshot.aspect_ratio,
-                    snapshot.flipped,
-                    snapshot.interlacing,
-                    snapshot.overscan,
-                    snapshot.colorburst,
-                    0
+                    frame.texture,
+                    frame.frame_number,
+                    frame.region,
+                    frame.aspect_ratio,
+                    frame.flipped,
+                    frame.interlacing,
+                    frame.overscan,
+                    frame.colorburst,
+                    frame.volume
                 );
             } else {
                 queued_snapshot = snapshot;

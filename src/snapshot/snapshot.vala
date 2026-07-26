@@ -559,6 +559,20 @@ public class Highscore.Snapshot : Object {
         return controllers[player].disabled_controls;
     }
 
+    public Frame create_frame () throws Error {
+        return new Frame (
+            get_screenshot (),
+            -1, // frame number
+            region,
+            aspect_ratio,
+            flipped,
+            interlacing,
+            overscan,
+            colorburst,
+            0 // volume
+        );
+    }
+
     public async void delete_files () throws Error {
         yield FileUtils.delete_recursively (dir);
 
