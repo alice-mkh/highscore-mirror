@@ -159,6 +159,10 @@ namespace Highscore.WidgetUtils {
 
         var list = sidebar.get_first_child ().get_first_child ().get_first_child ();
 
+        // Accommodate prefix box in libadwaita 1.10.x
+        if (list is Gtk.Box)
+            list = list.get_first_child ().get_next_sibling ();
+
         if (!(list is Gtk.ListBox))
             return;
 
