@@ -732,15 +732,15 @@ public class Highscore.VideoFilter : Object {
         switch (frame_data.interlacing_mode) {
             case NONE:
                 shader.set_uniform_bool ("u_interlaced", false);
-                shader.set_uniform_int ("u_dominantField", 0);
+                shader.set_uniform_int ("u_field", 0);
                 break;
             case ODD_FIELD:
                 shader.set_uniform_bool ("u_interlaced", true);
-                shader.set_uniform_int ("u_dominantField", 0);
+                shader.set_uniform_int ("u_field", 0);
                 break;
             case EVEN_FIELD:
                 shader.set_uniform_bool ("u_interlaced", true);
-                shader.set_uniform_int ("u_dominantField", 1);
+                shader.set_uniform_int ("u_field", 1);
                 break;
             default:
                 assert_not_reached ();

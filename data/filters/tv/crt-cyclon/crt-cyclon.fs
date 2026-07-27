@@ -177,7 +177,7 @@ vec4 hs_main() {
       vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
       vec4 first, second;
 
-      if (u_dominantField == FIELD_ODD) {
+      if (u_field == FIELD_ODD) {
         first  = getField(u_source0, u_source0Size, v_texCoord + dy);
         second = getField(u_source1, u_source1Size, v_texCoord - dy);
       } else {
@@ -193,7 +193,7 @@ vec4 hs_main() {
       vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
       vec4 field;
 
-      if (u_dominantField == FIELD_ODD)
+      if (u_field == FIELD_ODD)
         field = getField(u_source0, u_source0Size, v_texCoord + dy);
       else
         field = getField(u_source0, u_source0Size, v_texCoord - dy);

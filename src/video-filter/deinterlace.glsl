@@ -13,7 +13,7 @@ vec4 getField(int which, float scanlineOffset) {
 
   uv += vec2(0.0, scanlineOffset * u_outputSize.w);
 
-  if (which == u_dominantField)
+  if (which == u_field)
     return texture(u_source0, uv);
   else
     return texture(u_source1, uv);
@@ -44,10 +44,10 @@ vec4 hs_main() {
     if (u_deinterlacingMode == LINEAR) {
       float line = floor(v_texCoord.y * u_outputSize.y) + 0.1;
 
-      if (int(mod(line, 2.0)) == u_dominantField)
+      if (int(mod(line, 2.0)) == u_field)
         return texture(u_source0, v_texCoord);
       else
-        return mixLinear(getField(u_dominantField, 1.0), getField(u_dominantField, -1.0), 0.5);
+        return mixLinear(getField(u_field, 1.0), getField(u_field, -1.0), 0.5);
     }
 
     if (u_deinterlacingMode == MEAN) {

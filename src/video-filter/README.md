@@ -384,7 +384,7 @@ uniform bool u_interlaced;
 // Will be set to FIELD_ODD for progressive output
 #define FIELD_ODD 0
 #define FIELD_EVEN 1
-uniform int u_dominantField;
+uniform int u_field;
 
 // Whether the Blend Frames option is on
 uniform bool u_blendFrames;

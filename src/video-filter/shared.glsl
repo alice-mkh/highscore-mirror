@@ -35,7 +35,7 @@ uniform vec3 u_colorburst;
 uniform float u_volume;
 
 uniform bool u_interlaced;
-uniform int u_dominantField;
+uniform int u_field;
 
 #ifdef DEINTERLACING
 
