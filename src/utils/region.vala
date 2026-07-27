@@ -78,27 +78,8 @@ namespace Highscore.RegionUtils {
         var settings = new Settings ("app.drey.Highscore");
         var region_str = settings.get_string ("region");
 
-        if (region_str == "auto") {
-            /* Translators: this string determines which region will the Auto
-               setting use. Regions determine platform names, for example,
-               whether it's Mega Drive or Sega Genesis.
-               The available regions are: "region:asia", "region:north-america",
-               "region:europe", "region:france", "region:brazil". Any other
-               values are unsupported. If none of the regions fit, open an
-               issue. */
-            var auto_region_str = _("region:north-america");
-
-            if (auto_region_str.has_prefix ("region:")) {
-                var region = Region.from_string (auto_region_str.offset (7));
-
-                if (region != null)
-                    return region;
-            }
-
-            warning ("Whoever translated \"region:north-america\" did so wrongly.");
-
-            return null;
-        }
+        if (region_str == "auto")
+            return get_auto ();
 
         var region = Region.from_string (region_str);
 
@@ -106,6 +87,28 @@ namespace Highscore.RegionUtils {
             warning ("Unknown region: %s", region_str);
 
         return region;
+    }
+
+    public Region get_auto () {
+        /* Translators: this string determines which region will the Auto
+           setting use. Regions determine platform names, for example,
+           whether it's Mega Drive or Sega Genesis.
+           The available regions are: "region:asia", "region:north-america",
+           "region:europe", "region:france", "region:brazil". Any other
+           values are unsupported. If none of the regions fit, open an
+           issue. */
+        var auto_region_str = _("region:north-america");
+
+        if (auto_region_str.has_prefix ("region:")) {
+            var region = Region.from_string (auto_region_str.offset (7));
+
+            if (region != null)
+                return region;
+        }
+
+        warning ("Whoever translated \"region:north-america\" did so wrongly.");
+
+        return NORTH_AMERICA;
     }
 
     public Region get_current () {
