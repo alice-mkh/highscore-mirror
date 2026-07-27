@@ -353,12 +353,15 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void unrealize () {
-        for (int i = 0; i < passes.length; i++) {
-            var data = passes[i];
+        screens = {};
 
-            data.shader = null;
-            data.screens = {};
+        foreach (var pass in passes) {
+            pass.shader = null;
+            pass.screens = {};
         }
+
+        foreach (var frame in frames)
+            frame.screens = {};
 
         screens = {};
         n_screens = 0;
@@ -401,8 +404,8 @@ public class Highscore.VideoFilter : Object {
         } else if (n_screens < screens.length) {
             screens = screens[:n_screens];
 
-                foreach (var frame in frames)
-                    frame.screens = frame.screens[:n_screens];
+            foreach (var frame in frames)
+                frame.screens = frame.screens[:n_screens];
 
             foreach (var pass in passes)
                 pass.screens = pass.screens[:n_screens];
@@ -858,20 +861,6 @@ public class Highscore.VideoFilter : Object {
         }
     }
 
-    public void set_screen_framebuffers (
-        int screen,
-        GLFramebuffer framebuffer,
-        GLFramebuffer[] history
-    ) requires (realized) {
-        frames[0].screens[screen].framebuffer = framebuffer;
-
-        for (int i = 0; i < history.length; i++) {
-            assert (i + 1 < frames.length);
-
-            frames[i + 1].screens[screen].framebuffer = history[i];
-        }
-    }
-
     public void set_metadata (bool crop_overscan) {
         this.crop_overscan = crop_overscan;
     }
@@ -881,7 +870,7 @@ public class Highscore.VideoFilter : Object {
         GLFramebuffer[] framebuffers,
         VideoFilterPlatform platform,
         Frame metadata
-    ) {
+    ) requires (realized) {
         var data = frames[frame];
         for (int i = 0; i < data.screens.length; i++)
             data.screens[i].framebuffer = framebuffers[i];
