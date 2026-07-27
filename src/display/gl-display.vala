@@ -40,6 +40,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     if (will_clear_snapshot) {
                         enable_frame_history = true;
                         will_clear_snapshot = false;
+                        snapshot_frame = null;
                     }
 
                     invalidate_and_queue_render ();
@@ -72,6 +73,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLVertexBuffer vertex_buffer;
     private GLElementBuffer element_buffer;
     private GLShader prepare_shader;
+
+    private Frame? snapshot_frame;
 
     private class FrameData {
         public Frame frame;
@@ -167,7 +170,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private GLTexture? dmabuf_texture;
 
     private int last_frame_number;
-    private Snapshot? queued_snapshot;
 
     public GLDisplay (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
@@ -579,11 +581,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         invalidate_all_frames ();
 
         get_native ().get_surface ().notify["scale"].connect (invalidate_and_queue_render);
-
-        if (queued_snapshot != null) {
-            show_snapshot (queued_snapshot);
-            queued_snapshot = null;
-        }
     }
 
     public override void unrealize () {
@@ -630,6 +627,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (gl_error != null)
             critical (gl_error.message);
 
+        if (context_recreated) {
+            if (snapshot_frame != null)
+                process_frame (snapshot_frame, true);
+            else
+                process_frames ();
+        }
+
         uint frames_elapsed;
         int frame_number = 0;
 
@@ -675,8 +679,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
         glClear (GL_COLOR_BUFFER_BIT);
 
-        video_filter.start_frame (frames_elapsed);
+        if (current_frame == null)
+            return Gdk.EVENT_STOP;
 
+        video_filter.start_frame (frames_elapsed);
         draw_frame ();
 
         glFlush ();
@@ -925,9 +931,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 frame.set_n_screens (screens.length);
             }
         }
-
-        if (current_frame == null)
-            return;
 
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
         int widget_width = get_width () * scale;
@@ -1363,10 +1366,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             clear_history ();
 
+            snapshot_frame = snapshot.create_frame ();
+
             if (get_realized ())
-                process_frame (snapshot.create_frame (), true);
-            else
-                queued_snapshot = snapshot;
+                process_frame (snapshot_frame, true);
 
             invalidate_and_queue_render ();
         } catch (Error e) {
@@ -1383,10 +1386,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (now) {
             enable_frame_history = true;
 
+            snapshot_frame = null;
+
             if (get_realized ())
                 process_frames ();
-            else
-                queued_snapshot = null;
 
             set_screen_set (runner.screen_set);
 
