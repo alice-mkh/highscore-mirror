@@ -92,7 +92,7 @@ public class Highscore.VideoFilter : Object {
     }
 
     private class FrameData {
-        public FrameScreenData[] screens;
+        public GLFramebuffer?[] screens;
         public Hs.InterlacingMode interlacing_mode;
         public Hs.Border overscan;
         public Colorburst colorburst;
@@ -101,15 +101,11 @@ public class Highscore.VideoFilter : Object {
         public double volume;
     }
 
-    private class FrameScreenData {
-        public GLFramebuffer framebuffer;
-        public float aspect_ratio;
-    }
-
     private class ScreenData {
         public int viewport_width;
         public int viewport_height;
         public float angle;
+        public float aspect_ratio;
     }
 
     private class PassScreenData {
@@ -380,7 +376,7 @@ public class Highscore.VideoFilter : Object {
                 screens += new ScreenData ();
 
                 foreach (var frame in frames)
-                    frame.screens += new FrameScreenData ();
+                    frame.screens += null;
 
                 foreach (var pass in passes) {
                     var data = new PassScreenData ();
@@ -435,8 +431,7 @@ public class Highscore.VideoFilter : Object {
             screens[i].viewport_width = screen_sizes[i].viewport_width;
             screens[i].viewport_height = screen_sizes[i].viewport_height;
             screens[i].angle = (float) (screen_sizes[i].angle * Math.PI / 180.0);
-
-            frames[0].screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
+            screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
 
             this.scale = scale;
 
@@ -576,7 +571,7 @@ public class Highscore.VideoFilter : Object {
         frame = int.min (frame, frames.length - 1);
 
         for (int i = frame; i >= 0; i--) {
-            if (frames[i].screens[screen].framebuffer != null) {
+            if (frames[i].screens[screen] != null) {
                 frame = i;
                 break;
             }
@@ -585,16 +580,9 @@ public class Highscore.VideoFilter : Object {
         return frames[frame];
     }
 
-    private GLFramebuffer get_original (int frame, int screen) {
-        var frame_data = get_frame (frame, screen);
-        var frame_screen_data = frame_data.screens[screen];
-
-        return frame_screen_data.framebuffer;
-    }
-
     private GLFramebuffer get_pass_output (int pass, int frame, int screen) requires (pass >= -1) {
         if (pass < 0)
-            return get_original (frame, screen);
+            return get_frame (frame, screen).screens[screen];
 
         var pass_data = passes[pass];
         var pass_screen_data = pass_data.screens[screen];
@@ -617,7 +605,6 @@ public class Highscore.VideoFilter : Object {
         assert (frame <= pass_data.history_frames);
 
         var frame_data = get_frame (frame, screen);
-        var frame_screen_data = frame_data.screens[screen];
 
         int next_texture = 0;
         int original_pass = -1;
@@ -710,7 +697,7 @@ public class Highscore.VideoFilter : Object {
 
         shader.set_uniform_int ("u_phase", pass_data.phase);
 
-        shader.set_uniform_float ("u_aspectRatio", frame_screen_data.aspect_ratio);
+        shader.set_uniform_float ("u_aspectRatio", screen_data.aspect_ratio);
         shader.set_uniform_float ("u_rotationAngle", screen_data.angle);
 
         Graphene.Vec4 overscan_vec = {};
@@ -872,9 +859,8 @@ public class Highscore.VideoFilter : Object {
         Frame metadata
     ) requires (realized) {
         var data = frames[frame];
-        for (int i = 0; i < data.screens.length; i++)
-            data.screens[i].framebuffer = framebuffers[i];
 
+        data.screens = framebuffers;
         data.platform = platform;
 
         data.interlacing_mode = metadata.interlacing;
@@ -888,7 +874,7 @@ public class Highscore.VideoFilter : Object {
         var data = frames[frame];
 
         for (int i = 0; i < data.screens.length; i++)
-            data.screens[i].framebuffer = null;
+            data.screens[i] = null;
     }
 
     public int get_pass_history_length (int pass) {
