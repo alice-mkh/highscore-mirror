@@ -34,19 +34,20 @@ uniform bool u_cropOverscan;
 uniform vec3 u_colorburst;
 uniform float u_volume;
 
-#ifdef DEINTERLACING
-
 uniform bool u_interlaced;
 uniform int u_dominantField;
+
+#ifdef DEINTERLACING
+
 uniform bool u_blendFrames;
 
 #define u_source0 u_source
 #define u_source0Size u_sourceSize
 
+#endif
+
 #define FIELD_ODD 0
 #define FIELD_EVEN 1
-
-#endif
 
 #define REGION_UNKNOWN 0
 #define REGION_NTSC 1

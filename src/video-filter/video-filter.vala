@@ -729,6 +729,23 @@ public class Highscore.VideoFilter : Object {
         );
         shader.set_uniform_vec3 ("u_colorburst", colorburst_vec);
 
+        switch (frame_data.interlacing_mode) {
+            case NONE:
+                shader.set_uniform_bool ("u_interlaced", false);
+                shader.set_uniform_int ("u_dominantField", 0);
+                break;
+            case ODD_FIELD:
+                shader.set_uniform_bool ("u_interlaced", true);
+                shader.set_uniform_int ("u_dominantField", 0);
+                break;
+            case EVEN_FIELD:
+                shader.set_uniform_bool ("u_interlaced", true);
+                shader.set_uniform_int ("u_dominantField", 1);
+                break;
+            default:
+                assert_not_reached ();
+        }
+
         shader.set_uniform_int ("u_platform", frame_data.platform);
         shader.set_uniform_int ("u_region", frame_data.region);
 
@@ -767,23 +784,6 @@ public class Highscore.VideoFilter : Object {
             // No need to expose this to custom deinterlacers
             if (description.deinterlace_frames == 0)
                 shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
-
-            switch (frame_data.interlacing_mode) {
-                case NONE:
-                    shader.set_uniform_bool ("u_interlaced", false);
-                    shader.set_uniform_int ("u_dominantField", 0);
-                    break;
-                case ODD_FIELD:
-                    shader.set_uniform_bool ("u_interlaced", true);
-                    shader.set_uniform_int ("u_dominantField", 0);
-                    break;
-                case EVEN_FIELD:
-                    shader.set_uniform_bool ("u_interlaced", true);
-                    shader.set_uniform_int ("u_dominantField", 1);
-                    break;
-                default:
-                    assert_not_reached ();
-            }
 
             shader.set_uniform_bool ("u_blendFrames", interframe_blending);
         }
