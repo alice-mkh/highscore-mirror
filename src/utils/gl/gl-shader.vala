@@ -116,6 +116,9 @@ public class Highscore.GLShader : Object {
         glDetachShader (program, vertex);
         glDetachShader (program, fragment);
 
+        glDeleteShader (vertex);
+        glDeleteShader (fragment);
+
         return program;
     }
 
