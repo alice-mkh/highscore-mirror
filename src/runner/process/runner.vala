@@ -91,7 +91,9 @@ public class Highscore.Runner : Object {
         sample_rate = (uint32) core.get_sample_rate ();
         player.setup (channels, sample_rate);
 
-        frame_source = new FrameSource (core.get_frame_rate ());
+        frame_source = new FrameSource (
+            core.has_internal_frame_clock (), core.get_frame_rate ()
+        );
         frame_source.set_callback (run_frame);
         main_loop = frame_source.attach ();
 
@@ -197,7 +199,9 @@ public class Highscore.Runner : Object {
         if (!running || main_loop > 0)
             return;
 
-        frame_source = new FrameSource (core.get_frame_rate ());
+        frame_source = new FrameSource (
+            core.has_internal_frame_clock (), core.get_frame_rate ()
+        );
         frame_source.set_callback (run_frame);
         main_loop = frame_source.attach ();
 

@@ -2,11 +2,14 @@
 
 [Compact (opaque = true)]
 public class Highscore.FrameSource : Source {
+    private bool skip_frame_clock;
     private double delay;
     private int64 next_time;
     private double rounding_error;
 
-    public FrameSource (double frame_rate) {
+    public FrameSource (bool skip_frame_clock, double frame_rate) {
+        this.skip_frame_clock = skip_frame_clock;
+
         set_frame_rate (frame_rate);
 
         set_priority (Priority.DEFAULT_IDLE);
@@ -19,6 +22,11 @@ public class Highscore.FrameSource : Source {
     }
 
     protected override bool prepare (out int timeout) {
+        if (skip_frame_clock) {
+            timeout = 0;
+            return true;
+        }
+
         int64 delay = next_time - get_monotonic_time ();
 
         timeout = int.max (0, (int) Math.floor (delay / 1000.0 - 1));
@@ -27,12 +35,15 @@ public class Highscore.FrameSource : Source {
     }
 
     protected override bool dispatch (SourceFunc? callback) {
-        int64 time = get_time ();
+        int64 time = skip_frame_clock ? 0 : get_time ();
 
         if (callback == null)
             return Source.REMOVE;
 
         bool ret = callback ();
+
+        if (skip_frame_clock)
+            return ret;
 
         double delay = Math.round (this.delay);
 
