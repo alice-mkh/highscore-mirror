@@ -195,6 +195,9 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void swap_buffers () {
+        if (current_buffer < 0)
+            return;
+
         glFlush ();
 
         var buffer = buffers[current_buffer];
@@ -259,14 +262,20 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         Hs.Rectangle area = { 0, 0, width, height };
 
         buffer.lock ();
-        buffer.set_frame_data (
-            frame_number,
-            R8G8B8X8, area, width * 4, 0, FLIPPED in flags,
-            interlacing_mode, overscan, colorburst
-        );
-
         bool ret = invalidated;
+
+        if (invalidated) {
+            buffer.set_frame_data (
+                frame_number,
+                R8G8B8X8, area, width * 4, 0, FLIPPED in flags,
+                interlacing_mode, overscan, colorburst
+            );
+        }
+
         invalidated = false;
+
+        current_buffer = -1;
+
         buffer.unlock ();
 
         return ret;
