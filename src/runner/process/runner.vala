@@ -125,12 +125,14 @@ public class Highscore.Runner : Object {
 
         var state = input_buffer.copy_input_state ();
 
-        foreach (var data in scheduled_adjusts) {
-            var func = (AdjustInputStateFunc) data;
-            func (&state);
-        }
+        if (scheduled_adjusts.length () > 0) {
+            foreach (var data in scheduled_adjusts) {
+                var func = (AdjustInputStateFunc) data;
+                func (&state);
+            }
 
-        scheduled_adjusts = new List<void*> ();
+            scheduled_adjusts = new List<void*> ();
+        }
 
         if (renderer != null)
             renderer.start_frame (current_buffer);
