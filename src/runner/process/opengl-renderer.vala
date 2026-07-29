@@ -162,6 +162,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             buffer.unlock ();
         }
 
+        glBindFramebuffer (GL_FRAMEBUFFER, 0);
+
         set_dmabuf (dmabuf);
     }
 
@@ -209,10 +211,15 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         } else {
             // Slow path, read pixels into the same framebuffer as for
             // software rendering
-            glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
+            GLuint prev_fbo = 0;
+            glGetIntegerv (GL_READ_FRAMEBUFFER_BINDING, (GLint[]) &prev_fbo);
+
+            glBindFramebuffer (GL_READ_FRAMEBUFFER, framebuffer);
 
             var fb = buffer.get_pixels ();
             glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) fb);
+
+            glBindFramebuffer (GL_READ_FRAMEBUFFER, prev_fbo);
         }
 
         invalidated = true;
