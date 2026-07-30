@@ -304,18 +304,20 @@ public class Highscore.Snapshot : Object {
         var overscan_group = "Overscan";
         var colorburst_group = "Colorburst";
 
-        Hs.Region region = UNKNOWN;
+        string? region_str = null;
+        Hs.Region region;
 
-        if (keyfile.has_key ("Metadata", "Region"))
-            var region_str = keyfile.get_string ("Metadata", "Region");
+        if (keyfile.has_key (group, "Region"))
+            region_str = keyfile.get_string (group, "Region");
+        else if (keyfile.has_key ("Metadata", "Region"))
+            region_str = keyfile.get_string ("Metadata", "Region");
 
-            if (region_str == "NTSC")
-                region = NTSC;
-            else if (region_str == "PAL")
-                region = PAL;
-            else
-                region = UNKNOWN;
-        }
+        if (region_str == "NTSC")
+            region = NTSC;
+        else if (region_str == "PAL")
+            region = PAL;
+        else
+            region = UNKNOWN;
 
         bool flipped = keyfile.get_boolean (group, "Flipped");
         double aspect_ratio = keyfile.get_double (group, "Aspect Ratio");
@@ -473,10 +475,10 @@ public class Highscore.Snapshot : Object {
 
         switch (frame.region) {
             case NTSC:
-                keyfile.set_string ("Metadata", "Region", "NTSC");
+                keyfile.set_string (group, "Region", "NTSC");
                 break;
             case PAL:
-                keyfile.set_string ("Metadata", "Region", "PAL");
+                keyfile.set_string (group, "Region", "PAL");
                 break;
             default:
                 break;
