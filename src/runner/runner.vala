@@ -594,22 +594,15 @@ public class Highscore.Runner : Object {
 
         var firmware = yield get_used_firmware ();
 
-        var frame = get_latest_frame ();
-
         snapshot.save_metadata (
             new DateTime.now (),
             platform,
             core,
             name,
             reason,
-            frame.region,
             controllers,
-            frame.flipped,
-            frame.aspect_ratio,
-            frame.interlacing,
-            frame.overscan,
-            frame.colorburst,
             firmware,
+            get_latest_frame (),
             platform_metadata
         );
 

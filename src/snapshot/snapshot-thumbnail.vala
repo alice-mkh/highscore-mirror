@@ -36,7 +36,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 screens = screen_set.get_screens ();
 
                 try {
-                    frame = snapshot.create_frame ();
+                    frame = snapshot.get_frame ();
                     frame_changed = true;
                 } catch (Error e) {
                     critical ("Failed to show snapshot: %s", e.message);

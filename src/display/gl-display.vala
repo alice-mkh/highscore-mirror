@@ -1416,7 +1416,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             clear_history ();
 
-            snapshot_frame = snapshot.create_frame ();
+            snapshot_frame = snapshot.get_frame ();
 
             if (get_realized ())
                 process_frame (snapshot_frame, true);

@@ -33,12 +33,7 @@ public class Highscore.Snapshot : Object {
     public SaveReason reason { get; private set; }
     public IncompatibleFlags incompatible_flags { get; private set; }
 
-    private Hs.Region region;
-    private bool flipped;
-    private double aspect_ratio;
-    private Hs.InterlacingMode interlacing;
-    private Hs.Border overscan;
-    private Colorburst? colorburst;
+    private Frame? frame;
 
     public HashTable<string, FirmwareChecksums?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
@@ -253,19 +248,6 @@ public class Highscore.Snapshot : Object {
             else
                 state_version = 0;
 
-            if (keyfile.has_key ("Metadata", "Region")) {
-                var region_str = keyfile.get_string ("Metadata", "Region");
-
-                if (region_str == "NTSC")
-                    region = NTSC;
-                else if (region_str == "PAL")
-                    region = PAL;
-                else
-                    region = UNKNOWN;
-            } else {
-                region = UNKNOWN;
-            }
-
             if (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls")) {
                 ControllerData[] controllers = {};
 
@@ -292,68 +274,6 @@ public class Highscore.Snapshot : Object {
                 controllers = {};
             }
 
-            flipped = keyfile.get_boolean ("Screenshot", "Flipped");
-            aspect_ratio = keyfile.get_double ("Screenshot", "Aspect Ratio");
-
-            if (keyfile.has_key ("Screenshot", "Interlacing")) {
-                int field = keyfile.get_integer ("Screenshot", "Interlacing");
-
-                if (field == 0)
-                    interlacing = ODD_FIELD;
-                else if (field == 1)
-                    interlacing = EVEN_FIELD;
-                else
-                    interlacing = NONE;
-            } else {
-                interlacing = NONE;
-            }
-
-            if (keyfile.has_group ("Colorburst")) {
-                Colorburst colorburst = {};
-
-                colorburst.cycle_length = keyfile.get_double ("Colorburst", "Cycle Length");
-                colorburst.line_offset  = keyfile.get_double ("Colorburst", "Line Offset");
-                colorburst.frame_offset = keyfile.get_double ("Colorburst", "Frame Offset");
-
-                this.colorburst = colorburst;
-            } else {
-                if (!get_screenshot_file ().query_exists ()) {
-                    colorburst = { 0, 0, 0 };
-                } else {
-                    var screen_set = platform.create_screen_set (
-                        DISPLAY, manager.game, null, this
-                    );
-
-                    int phase;
-
-                    if (keyfile.has_key ("Screenshot", "Colorburst Phase"))
-                        phase = keyfile.get_integer ("Screenshot", "Colorburst Phase");
-                    else
-                        phase = 0;
-
-                    int width = get_screenshot ().width;
-
-                    colorburst = Colorburst.get_fallback (
-                        screen_set, region, phase, width
-                    );
-                }
-            }
-
-            Hs.Border overscan = {};
-
-            if (keyfile.has_group ("Overscan")) {
-                int top    = keyfile.get_integer ("Overscan", "Top");
-                int bottom = keyfile.get_integer ("Overscan", "Bottom");
-                int left   = keyfile.get_integer ("Overscan", "Left");
-                int right  = keyfile.get_integer ("Overscan", "Right");
-
-                overscan.init_full (top, bottom, left, right);
-            } else {
-                overscan.init (0, 0);
-            }
-
-            this.overscan = overscan;
-
             if (keyfile.has_group ("Firmware")) {
                 foreach (var k in keyfile.get_keys ("Firmware")) {
                     var sums = keyfile.get_string_list ("Firmware", k);
@@ -364,6 +284,9 @@ public class Highscore.Snapshot : Object {
                 }
             }
 
+            if (keyfile.has_group ("Screenshot"))
+                frame = load_frame (keyfile);
+
             if (platform_metadata != null)
                 platform_metadata.load (keyfile);
         } else {
@@ -371,14 +294,91 @@ public class Highscore.Snapshot : Object {
             core_version = "";
             core_commit = null;
             state_version = -1;
-            region = UNKNOWN;
             controllers = {};
-            flipped = false;
-            aspect_ratio = 0.0;
-            colorburst = { 1, 0, 0 };
-            interlacing = NONE;
+            frame = null;
+        }
+    }
+
+    private Frame load_frame (KeyFile keyfile) throws Error {
+        var group = "Screenshot";
+        var overscan_group = "Overscan";
+        var colorburst_group = "Colorburst";
+
+        Hs.Region region = UNKNOWN;
+
+        if (keyfile.has_key ("Metadata", "Region"))
+            var region_str = keyfile.get_string ("Metadata", "Region");
+
+            if (region_str == "NTSC")
+                region = NTSC;
+            else if (region_str == "PAL")
+                region = PAL;
+            else
+                region = UNKNOWN;
+        }
+
+        bool flipped = keyfile.get_boolean (group, "Flipped");
+        double aspect_ratio = keyfile.get_double (group, "Aspect Ratio");
+
+        Hs.InterlacingMode interlacing = NONE;
+
+        if (keyfile.has_key (group, "Interlacing")) {
+            int field = keyfile.get_integer (group, "Interlacing");
+
+            if (field == 0)
+                interlacing = ODD_FIELD;
+            else if (field == 1)
+                interlacing = EVEN_FIELD;
+            else
+                interlacing = NONE;
+        }
+
+        Colorburst colorburst = {};
+
+        if (keyfile.has_group (colorburst_group)) {
+            colorburst.cycle_length = keyfile.get_double (colorburst_group, "Cycle Length");
+            colorburst.line_offset  = keyfile.get_double (colorburst_group, "Line Offset");
+            colorburst.frame_offset = keyfile.get_double (colorburst_group, "Frame Offset");
+        } else {
+            if (!get_screenshot_file ().query_exists ()) {
+                colorburst = { 0, 0, 0 };
+            } else {
+                var screen_set = platform.create_screen_set (
+                    DISPLAY, manager.game, null, this
+                );
+
+                int phase;
+
+                if (keyfile.has_key (group, "Colorburst Phase"))
+                    phase = keyfile.get_integer (group, "Colorburst Phase");
+                else
+                    phase = 0;
+
+                int width = get_screenshot ().width;
+
+                colorburst = Colorburst.get_fallback (
+                    screen_set, region, phase, width
+                );
+            }
+        }
+
+        Hs.Border overscan = {};
+
+        if (keyfile.has_group (overscan_group)) {
+            int top    = keyfile.get_integer (overscan_group, "Top");
+            int bottom = keyfile.get_integer (overscan_group, "Bottom");
+            int left   = keyfile.get_integer (overscan_group, "Left");
+            int right  = keyfile.get_integer (overscan_group, "Right");
+
+            overscan.init_full (top, bottom, left, right);
+        } else {
             overscan.init (0, 0);
         }
+
+        return new Frame (
+            null, -1, -1, region, aspect_ratio, flipped,
+            interlacing, overscan, colorburst, -1
+        );
     }
 
     public void save_metadata (
@@ -387,14 +387,9 @@ public class Highscore.Snapshot : Object {
         Hs.CoreDescriptor core,
         string? name,
         SaveReason reason,
-        Hs.Region region,
         ControllerData[] controllers,
-        bool flipped,
-        double aspect_ratio,
-        Hs.InterlacingMode interlacing,
-        Hs.Border overscan,
-        Colorburst colorburst,
         Firmware[] firmware,
+        Frame? frame,
         SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
         block_metadata_writes = true;
@@ -407,13 +402,8 @@ public class Highscore.Snapshot : Object {
         this.state_version = (int) core.state_version;
         this.name = name;
         this.reason = reason;
-        this.region = region;
         this.controllers = controllers;
-        this.flipped = flipped;
-        this.aspect_ratio = aspect_ratio;
-        this.interlacing = interlacing;
-        this.overscan = overscan;
-        this.colorburst = colorburst;
+        this.frame = frame;
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware)
@@ -450,17 +440,6 @@ public class Highscore.Snapshot : Object {
                 keyfile.set_string_list ("Firmware", k, checksums_str);
             }
 
-            switch (region) {
-                case NTSC:
-                    keyfile.set_string ("Metadata", "Region", "NTSC");
-                    break;
-                case PAL:
-                    keyfile.set_string ("Metadata", "Region", "PAL");
-                    break;
-                default:
-                    break;
-            }
-
             for (int i = 0; i < controllers.length; i++) {
                 if (controllers[i].type != null)
                     keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
@@ -472,31 +451,8 @@ public class Highscore.Snapshot : Object {
                 }
             }
 
-            keyfile.set_boolean ("Screenshot", "Flipped", flipped);
-            keyfile.set_double ("Screenshot", "Aspect Ratio", aspect_ratio);
-
-            keyfile.set_double ("Colorburst", "Cycle Length", colorburst.cycle_length);
-            keyfile.set_double ("Colorburst", "Line Offset",  colorburst.line_offset);
-            keyfile.set_double ("Colorburst", "Frame Offset", colorburst.frame_offset);
-
-            switch (interlacing) {
-                case ODD_FIELD:
-                    keyfile.set_integer ("Screenshot", "Interlacing", 0);
-                    break;
-                case EVEN_FIELD:
-                    keyfile.set_integer ("Screenshot", "Interlacing", 1);
-                    break;
-                case NONE:
-                    keyfile.set_integer ("Screenshot", "Interlacing", -1);
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            keyfile.set_integer ("Overscan", "Top",    overscan.top);
-            keyfile.set_integer ("Overscan", "Bottom", overscan.bottom);
-            keyfile.set_integer ("Overscan", "Left",   overscan.left);
-            keyfile.set_integer ("Overscan", "Right",  overscan.right);
+            if (frame != null)
+                write_frame (keyfile, frame);
 
             if (platform_metadata != null)
                 platform_metadata.save (keyfile);
@@ -508,6 +464,49 @@ public class Highscore.Snapshot : Object {
             metadata_file.@delete ();
 
         keyfile.save_to_file (metadata_file.get_path ());
+    }
+
+    private void write_frame (KeyFile keyfile, Frame frame) throws Error {
+        var group = "Screenshot";
+        var overscan_group = "Overscan";
+        var colorburst_group = "Colorburst";
+
+        switch (frame.region) {
+            case NTSC:
+                keyfile.set_string ("Metadata", "Region", "NTSC");
+                break;
+            case PAL:
+                keyfile.set_string ("Metadata", "Region", "PAL");
+                break;
+            default:
+                break;
+        }
+
+        keyfile.set_boolean (group, "Flipped", frame.flipped);
+        keyfile.set_double (group, "Aspect Ratio", frame.aspect_ratio);
+
+        switch (frame.interlacing) {
+            case ODD_FIELD:
+                keyfile.set_integer (group, "Interlacing", 0);
+                break;
+            case EVEN_FIELD:
+                keyfile.set_integer (group, "Interlacing", 1);
+                break;
+            case NONE:
+                keyfile.set_integer (group, "Interlacing", -1);
+                break;
+            default:
+                assert_not_reached ();
+        }
+
+        keyfile.set_double (colorburst_group, "Cycle Length", frame.colorburst.cycle_length);
+        keyfile.set_double (colorburst_group, "Line Offset",  frame.colorburst.line_offset);
+        keyfile.set_double (colorburst_group, "Frame Offset", frame.colorburst.frame_offset);
+
+        keyfile.set_integer (overscan_group, "Top",    frame.overscan.top);
+        keyfile.set_integer (overscan_group, "Bottom", frame.overscan.bottom);
+        keyfile.set_integer (overscan_group, "Left",   frame.overscan.left);
+        keyfile.set_integer (overscan_group, "Right",  frame.overscan.right);
     }
 
     public void set_incompatible (IncompatibleFlags flags) {
@@ -559,23 +558,30 @@ public class Highscore.Snapshot : Object {
         return controllers[player].disabled_controls;
     }
 
-    public Frame create_frame () throws Error {
-        return new Frame (
-            get_screenshot (),
-            -1, // dmabuf
-            -1, // frame number
-            region,
-            aspect_ratio,
-            flipped,
-            interlacing,
-            overscan,
-            colorburst,
-            0 // volume
-        );
+    public Frame? get_frame () throws Error {
+        if (frame == null)
+            return null;
+
+        if (frame.texture == null) {
+            frame = new Frame (
+                get_screenshot (),
+                frame.dmabuf,
+                frame.frame_number,
+                frame.region,
+                frame.aspect_ratio,
+                frame.flipped,
+                frame.interlacing,
+                frame.overscan,
+                frame.colorburst,
+                frame.volume
+            );
+        }
+
+        return frame;
     }
 
     public Colorburst? get_colorburst () {
-        return colorburst;
+        return frame?.colorburst;
     }
 
     public async void delete_files () throws Error {
