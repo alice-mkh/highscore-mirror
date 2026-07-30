@@ -196,7 +196,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["handheld-video-filter-name"].connect (update_filter_name);
         notify["deinterlacing"].connect (update_filter);
         notify["interframe-blending"].connect (update_filter);
-        notify["color-correction"].connect (invalidate_and_queue_render);
+        notify["color-correction"].connect (() => {
+            if (video_filter != null)
+                video_filter.invalidate_all ();
+
+            invalidate_all_frames ();
+            invalidate_and_queue_render ();
+        });
         notify["tv-signal"].connect (update_tv_filter);
         notify["tv-brightness"].connect (update_tv_filter);
         notify["tv-contrast"].connect (update_tv_filter);
@@ -208,6 +214,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (video_filter != null)
                 video_filter.invalidate_all ();
 
+            invalidate_all_frames ();
             invalidate_and_queue_render ();
         });
         notify["top-inset"].connect (invalidate_and_queue_render);
@@ -625,6 +632,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private void invalidate_all_frames () {
         if (current_frame != null)
             current_frame.invalidated = true;
+
+        foreach (var frame in next_history_frames) {
+            if (frame != null)
+                frame.invalidated = true;
+        }
 
         foreach (var frame in frame_history) {
             if (frame != null)
@@ -1080,7 +1092,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void render_first_pass (ScreenLayout.Result[] layout_result) {
-        if (current_frame != null)
+        if (current_frame != null && current_frame.invalidated)
             draw_first_pass (current_frame, screen_set, screens, layout_result);
 
         foreach (var frame in frame_history) {
