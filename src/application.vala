@@ -8,7 +8,8 @@ public class Highscore.Application : Adw.Application {
     public Application () {
         Object (
             application_id: Config.APPLICATION_ID,
-            flags: ApplicationFlags.HANDLES_OPEN | ApplicationFlags.HANDLES_COMMAND_LINE
+            flags: ApplicationFlags.HANDLES_OPEN | ApplicationFlags.HANDLES_COMMAND_LINE,
+            version: Config.VERSION
         );
     }
 
@@ -29,7 +30,6 @@ public class Highscore.Application : Adw.Application {
         OptionEntry[] options = {
             { "uid",            'u',  NONE, STRING,         null, N_("Launch the game with specified uid") },
             { "search",         's',  NONE, STRING,         null, N_("Show games with the given filter") },
-            { "version",        'v',  NONE, NONE,           null, N_("Show the current version of Highscore") },
             { OPTION_REMAINING, 0,    NONE, FILENAME_ARRAY, null, null, N_("[FILE…]") },
             { null }
         };
@@ -55,15 +55,6 @@ public class Highscore.Application : Adw.Application {
             style_manager.color_scheme = FORCE_DARK;
         else
             style_manager.color_scheme = DEFAULT;
-    }
-
-    protected override int handle_local_options (VariantDict options) {
-        if (options.contains ("version")) {
-            print ("%s\n", Config.VERSION);
-            return 0;
-        }
-
-        return -1;
     }
 
     public override int command_line (ApplicationCommandLine command_line) {
