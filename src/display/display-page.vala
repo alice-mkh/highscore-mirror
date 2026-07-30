@@ -1260,8 +1260,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
     }
 
-    public Gdk.Texture? get_raw_texture () {
-        return view.get_raw_texture ();
+    public Gdk.Texture? get_raw_texture (int which) {
+        return view.get_raw_texture (which);
     }
 
     public Gsk.RenderNode? take_screenshot (ScreenshotType type) {

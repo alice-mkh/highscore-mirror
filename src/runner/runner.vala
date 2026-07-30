@@ -573,7 +573,7 @@ public class Highscore.Runner : Object {
             yield proxy.save_state (savestate_path);
 
             // Screenshot
-            var screenshot = provider.get_raw_texture ();
+            var screenshot = provider.get_raw_texture (0);
             yield snapshot.save_screenshot (screenshot);
         }
 

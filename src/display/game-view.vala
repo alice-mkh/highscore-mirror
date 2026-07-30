@@ -628,8 +628,8 @@ public class Highscore.GameView : Adw.Bin {
         set_screen_set (null);
     }
 
-    public Gdk.Texture? get_raw_texture () {
-        return display.get_raw_texture ();
+    public Gdk.Texture? get_raw_texture (int which) {
+        return display.get_raw_texture (which);
     }
 
     public Gsk.RenderNode? take_screenshot (ScreenshotType type) {

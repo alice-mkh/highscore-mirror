@@ -1542,25 +1542,32 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return builder.build (null, null);
     }
 
-    public Gdk.Texture? get_raw_texture () {
+    public Gdk.Texture? get_raw_texture (int which) {
         if (runner != null) {
             var frames = runner.get_frames ();
-            if (frames.length > 0) {
-                var frame = frames[0];
+            if (frames.length > which) {
+                var frame = frames[which];
                 if (frame != null && frame.texture != null)
                     return frame.texture;
             }
         }
 
-        if (current_frame != null) {
-            if (current_frame.frame.texture != null)
-                return current_frame.frame.texture;
+        FrameData? data = null;
 
-            if (current_frame.frame.dmabuf >= 0) {
+        if (which == 0)
+            data = current_frame;
+        else if (which <= frame_history.length)
+            data = frame_history[which - 1];
+
+        if (data != null) {
+            if (data.frame.texture != null)
+                return data.frame.texture;
+
+            if (data.frame.dmabuf >= 0) {
                 if (dmabuf_textures == null)
                     return null;
 
-                var texture = dmabuf_textures[current_frame.frame.dmabuf];
+                var texture = dmabuf_textures[data.frame.dmabuf];
 
                 var builder = new Gdk.GLTextureBuilder ();
                 builder.context = context;
