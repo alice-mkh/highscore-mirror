@@ -32,13 +32,13 @@ public class Highscore.Snapshot : Object {
     public string? name { get; set; }
     public SaveReason reason { get; private set; }
     public IncompatibleFlags incompatible_flags { get; private set; }
-    public Hs.Region region { get; private set; }
 
-    public bool flipped { get; private set; }
-    public double aspect_ratio { get; private set; }
-    public Hs.InterlacingMode interlacing { get; private set; }
-    public Hs.Border overscan { get; private set; }
-    public Colorburst? colorburst { get; private set; }
+    private Hs.Region region;
+    private bool flipped;
+    private double aspect_ratio;
+    private Hs.InterlacingMode interlacing;
+    private Hs.Border overscan;
+    private Colorburst? colorburst;
 
     public HashTable<string, FirmwareChecksums?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
@@ -572,6 +572,10 @@ public class Highscore.Snapshot : Object {
             colorburst,
             0 // volume
         );
+    }
+
+    public Colorburst? get_colorburst () {
+        return colorburst;
     }
 
     public async void delete_files () throws Error {

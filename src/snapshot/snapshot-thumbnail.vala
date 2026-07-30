@@ -35,13 +35,8 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 screens = screen_set.get_screens ();
 
-                aspect_ratio = snapshot.aspect_ratio;
-                flipped = snapshot.flipped;
-                overscan = snapshot.overscan;
-                colorburst = snapshot.colorburst;
-
                 try {
-                    current_frame = snapshot.get_screenshot ();
+                    frame = snapshot.create_frame ();
                     frame_changed = true;
                 } catch (Error e) {
                     critical ("Failed to show snapshot: %s", e.message);
@@ -99,18 +94,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     private bool platform_filter_changed;
     private bool platform_filter_recreated;
 
-    private Gdk.Texture? current_frame;
+    private Frame? frame;
     private bool frame_changed;
 
     private ScreenSet screen_set;
     private Screen[]? screens;
     private ScreenLayout screen_layout;
     private bool screen_layout_changed;
-
-    private double aspect_ratio;
-    private bool flipped;
-    private Hs.Border overscan;
-    private Colorburst colorburst;
 
     private bool context_recreated;
 
@@ -234,7 +224,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     private Hs.Border get_effective_overscan () {
         if (crop_overscan)
-            return overscan;
+            return frame.overscan;
 
         return { 0, 0, 0, 0 };
     }
@@ -255,7 +245,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     }
 
     private void draw_frame () {
-        if (current_frame == null)
+        if (frame == null || frame.texture == null)
             return;
 
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
@@ -263,11 +253,11 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         int widget_height = get_height () * scale;
 
         if (context_recreated ||
-            current_frame.width != framebuffer.width ||
-            current_frame.height != framebuffer.height) {
+            frame.texture.width != framebuffer.width ||
+            frame.texture.height != framebuffer.height) {
             framebuffer.bind ();
             framebuffer.create_texture (
-                current_frame.width, current_frame.height, LINEAR, LINEAR, BORDER, RGBA8
+                frame.texture.width, frame.texture.height, LINEAR, LINEAR, BORDER, RGBA8
             );
             GLFramebuffer.unbind ();
 
@@ -279,7 +269,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         if (frame_changed || context_recreated) {
             texture.bind ();
-            texture.upload (current_frame);
+            texture.upload (frame.texture);
             GLTexture.unbind ();
         }
 
@@ -327,7 +317,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 platform_shader.set_uniform_bool ("u_correctColors", false);
 
                 platform_shader.set_uniform_bool (
-                    "u_grayscale", colorburst.is_grayscale ()
+                    "u_grayscale", frame.colorburst.is_grayscale ()
                 );
             } else /* HANDHELD */ {
                 platform_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());
@@ -366,7 +356,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
                 platform_shader.set_uniform_vec2 ("u_screenPosition", position.to_vec2 ());
                 platform_shader.set_uniform_vec2 ("u_screenSize", size);
-                platform_shader.set_uniform_bool ("u_flipped", flipped);
+                platform_shader.set_uniform_bool ("u_flipped", frame.flipped);
                 platform_shader.set_uniform_matrix ("u_mvp", mvp);
 
                 screen_set.setup_filter (platform_shader, screen.id);
@@ -384,12 +374,12 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         glViewport (0, 0, widget_width, widget_height);
 
         var normalized_overscan = NormalizedOverscan (
-            overscan, current_frame.width, current_frame.height
+            overscan, frame.texture.width, frame.texture.height
         );
 
         var layout_result = screen_layout.layout (
             { widget_width, widget_height, 0, 0, 0, 0, },
-            (float) aspect_ratio,
+            (float) frame.aspect_ratio,
             normalized_overscan,
             screens
         );
