@@ -148,7 +148,9 @@ public class Highscore.Snapshot : Object {
         return screenshot;
     }
 
-    public async void save_screenshot (Gdk.Texture texture) throws Error {
+    private async void save_screenshot (Frame frame) throws Error {
+        var texture = frame.texture;
+
         uint8[] data = new uint8[texture.width * texture.height * 4];
         texture.download (data, texture.width * 4);
         var bytes = new Bytes.take (data);
@@ -383,7 +385,7 @@ public class Highscore.Snapshot : Object {
         );
     }
 
-    public void save_metadata (
+    public async void save_metadata (
         DateTime creation_date,
         Platform platform,
         Hs.CoreDescriptor core,
@@ -414,6 +416,11 @@ public class Highscore.Snapshot : Object {
         block_metadata_writes = false;
 
         write_metadata ();
+
+        if (frame != null) {
+            assert (frame.texture != null);
+            yield save_screenshot (frame);
+        }
     }
 
     private void write_metadata () throws Error {

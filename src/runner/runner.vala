@@ -555,6 +555,33 @@ public class Highscore.Runner : Object {
         return true;
     }
 
+    private Frame? get_static_frame (ScreenshotProvider provider, int which) {
+        if (frames == null || which >= frames.length)
+            return null;
+
+        var source = frames[which];
+
+        if (source.texture != null)
+            return source;
+
+        var texture = provider.get_raw_texture (which);
+        if (texture == null)
+            return null;
+
+        return new Frame (
+            texture,
+            -1,
+            source.frame_number,
+            source.region,
+            source.aspect_ratio,
+            source.flipped,
+            source.interlacing,
+            source.overscan,
+            source.colorburst,
+            source.volume
+        );
+    }
+
     public async void save_into_snapshot (
         Snapshot snapshot,
         string? name,
@@ -566,15 +593,16 @@ public class Highscore.Runner : Object {
             yield proxy.sync_save ();
         yield snapshot.save_data (save_location);
 
+        Frame? frame = null;
+
         // Don't save state on power off, just the save data
         if (reason.needs_state ()) {
             // Savestate
             var savestate_path = snapshot.get_savestate_path ();
             yield proxy.save_state (savestate_path);
 
-            // Screenshot
-            var screenshot = provider.get_raw_texture (0);
-            yield snapshot.save_screenshot (screenshot);
+            // Frame
+            frame = get_static_frame (provider, 0);
         }
 
         // Metadata
@@ -594,7 +622,7 @@ public class Highscore.Runner : Object {
 
         var firmware = yield get_used_firmware ();
 
-        snapshot.save_metadata (
+        yield snapshot.save_metadata (
             new DateTime.now (),
             platform,
             core,
@@ -602,7 +630,7 @@ public class Highscore.Runner : Object {
             reason,
             controllers,
             firmware,
-            get_latest_frame (),
+            frame,
             platform_metadata
         );
 
@@ -746,13 +774,6 @@ public class Highscore.Runner : Object {
             return {};
 
         return frames;
-    }
-
-    public Frame? get_latest_frame () {
-        if (frames == null || frames.length < 1)
-            return null;
-
-        return frames[0];
     }
 
     public Dmabuf[]? get_dmabufs () {
