@@ -1027,8 +1027,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             recreate_frame_framebuffers (current_frame, screens);
 
-            foreach (var frame in next_history_frames)
-                recreate_frame_framebuffers (frame, screens);
+            foreach (var frame in next_history_frames) {
+                if (frame != null)
+                    recreate_frame_framebuffers (frame, screens);
+            }
 
             attach_buffers ();
         }
