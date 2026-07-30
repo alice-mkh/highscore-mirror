@@ -196,13 +196,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["handheld-video-filter-name"].connect (update_filter_name);
         notify["deinterlacing"].connect (update_filter);
         notify["interframe-blending"].connect (update_filter);
-        notify["color-correction"].connect (() => {
-            if (video_filter != null)
-                video_filter.invalidate_all ();
-
-            invalidate_all_frames ();
-            invalidate_and_queue_render ();
-        });
+        notify["color-correction"].connect (invalidate_prepare_filter);
+        notify["crop-overscan"].connect (invalidate_prepare_filter);
         notify["tv-signal"].connect (update_tv_filter);
         notify["tv-brightness"].connect (update_tv_filter);
         notify["tv-contrast"].connect (update_tv_filter);
@@ -210,13 +205,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["tv-sharpness"].connect (update_tv_filter);
         notify["tv-tint"].connect (update_tv_filter);
         notify["tv-noise"].connect (update_tv_filter);
-        notify["crop-overscan"].connect (() => {
-            if (video_filter != null)
-                video_filter.invalidate_all ();
-
-            invalidate_all_frames ();
-            invalidate_and_queue_render ();
-        });
         notify["top-inset"].connect (invalidate_and_queue_render);
         notify["bottom-inset"].connect (invalidate_and_queue_render);
         notify["left-inset"].connect (invalidate_and_queue_render);
@@ -457,6 +445,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             video_filter.invalidate_all ();
 
         update_history ();
+    }
+
+    private void invalidate_prepare_filter () {
+        if (video_filter != null)
+            video_filter.invalidate_all ();
+
+        invalidate_all_frames ();
+        invalidate_and_queue_render ();
     }
 
     private void recreate_frame_framebuffers (FrameData frame, Screen[] screens) {
