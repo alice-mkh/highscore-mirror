@@ -8,6 +8,7 @@ public class Highscore.Runner : Object {
 
     public signal void stopped (string? error);
     public signal void redraw ();
+    public signal void dmabuf_changed ();
     public signal void loading_snapshot (Snapshot snapshot);
     public signal void controller_type_changed (uint player);
     public signal void controls_enabled_changed (uint player);
@@ -48,7 +49,7 @@ public class Highscore.Runner : Object {
     public int touch_player { get; private set; }
 
     private SharedVideoBuffer[] video_buffers;
-    public Dmabuf? dmabuf { get; private set; }
+    private Dmabuf[]? dmabufs;
 
     private bool changing_render_mode;
 
@@ -261,20 +262,29 @@ public class Highscore.Runner : Object {
     private async void change_render_mode (bool is_dmabuf) {
         changing_render_mode = true;
 
-        try {
-            if (is_dmabuf) {
-                Variant metadata;
-                int fd = FdUtils.unwrap (yield proxy.get_dmabuf (out metadata));
+        if (!is_dmabuf) {
+            dmabufs = null;
+            changing_render_mode = false;
+            dmabuf_changed ();
+            return;
+        }
 
-                dmabuf = new Dmabuf (fd, metadata);
-            } else {
-                dmabuf = null;
+        dmabufs = {};
+
+        try {
+            for (int i = 0; i < video_buffers.length; i++) {
+                Variant metadata;
+                int fd = FdUtils.unwrap (yield proxy.get_dmabuf (i, out metadata));
+
+                dmabufs += new Dmabuf (fd, metadata);
             }
         } catch (Error e) {
             critical ("Failed to change video mode: %s", e.message); // TODO
         }
 
         changing_render_mode = false;
+
+        dmabuf_changed ();
     }
 
     private void push_frame (Frame new_frame) {
@@ -308,11 +318,11 @@ public class Highscore.Runner : Object {
         var colorburst = video_buffer.get_colorburst ();
         double volume = video_buffer.get_volume ();
 
-        if (dmabuf != null) {
+        if (dmabufs != null) {
             video_buffer.unlock ();
 
             push_frame (new Frame (
-                null, new_frame_number, region, aspect_ratio, flipped,
+                null, which, new_frame_number, region, aspect_ratio, flipped,
                 interlacing, overscan, colorburst, volume
             ));
 
@@ -359,7 +369,7 @@ public class Highscore.Runner : Object {
         );
 
         push_frame (new Frame (
-            texture, new_frame_number, region, aspect_ratio, flipped,
+            texture, -1, new_frame_number, region, aspect_ratio, flipped,
             interlacing, overscan, colorburst, volume
         ));
 
@@ -429,7 +439,7 @@ public class Highscore.Runner : Object {
         proxy = null;
         stopped (null);
 
-        dmabuf = null;
+        dmabufs = null;
 
         if (save_location != null) {
             yield FileUtils.delete_recursively (save_location.get_parent ());
@@ -750,6 +760,10 @@ public class Highscore.Runner : Object {
             return null;
 
         return frames[0];
+    }
+
+    public Dmabuf[]? get_dmabufs () {
+        return dmabufs;
     }
 
     public void placeholder_activated () {

@@ -4,7 +4,7 @@ public class Highscore.Runner : Object {
     public delegate void AdjustInputStateFunc (Hs.InputState* state);
 
     public signal void redraw (int which);
-    public signal void set_dmabuf (Dmabuf? dmabuf);
+    public signal void set_dmabuf (Dmabuf[]? dmabufs);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void underrun ();
     public signal void power_off ();
@@ -151,7 +151,9 @@ public class Highscore.Runner : Object {
 
         var video_buffer = video_buffers[current_buffer];
 
-        if (renderer != null && renderer.end_frame (frame_number)) {
+        int next_buffer = (current_buffer + 1) % video_buffers.length;
+
+        if (renderer != null && renderer.end_frame (frame_number, next_buffer)) {
             video_buffer.lock ();
             video_buffer.set_region (core.get_region ());
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
@@ -167,7 +169,7 @@ public class Highscore.Runner : Object {
             redraw (current_buffer);
         }
 
-        current_buffer = (current_buffer + 1) % video_buffers.length;
+        current_buffer = next_buffer;
 
         frame_source.set_frame_rate (core.get_frame_rate ());
 

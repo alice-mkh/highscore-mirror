@@ -2,6 +2,7 @@
 
 public class Highscore.Frame : Object {
     public Gdk.Texture? texture { get; construct; }
+    public int dmabuf { get; construct; }
     public int frame_number { get; construct; }
     public Hs.Region region { get; construct; }
     public double aspect_ratio { get; construct; }
@@ -13,6 +14,7 @@ public class Highscore.Frame : Object {
 
     public Frame (
         Gdk.Texture? texture,
+        int dmabuf,
         int frame_number,
         Hs.Region region,
         double aspect_ratio,
@@ -24,6 +26,7 @@ public class Highscore.Frame : Object {
     ) {
         Object (
             texture: texture,
+            dmabuf: dmabuf,
             frame_number: frame_number,
             region: region,
             aspect_ratio: aspect_ratio,

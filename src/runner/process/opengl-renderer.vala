@@ -3,10 +3,17 @@
 using GL;
 
 public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
-    public signal void set_dmabuf (Dmabuf? dmabuf);
+    public signal void set_dmabuf (Dmabuf[]? dmabufs);
 
-    private SharedVideoBuffer[] buffers;
-    private Dmabuf? dmabuf;
+    private class BufferData {
+        public SharedVideoBuffer buffer;
+        public Dmabuf? dmabuf;
+        public GLuint framebuffer;
+        public GLuint texture;
+        public GLuint renderbuffer;
+    }
+
+    private BufferData[] buffer_data;
 
     private Hs.GLAPI api;
     private int major_version;
@@ -14,9 +21,6 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     private Hs.GLFlags flags;
 
     private Gdk.GLContext context;
-    private GLuint framebuffer;
-    private GLuint texture;
-    private GLuint renderbuffer;
 
     private int width;
     private int height;
@@ -35,11 +39,20 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         int minor_version,
         Hs.GLFlags flags
     ) {
-        this.buffers = buffers;
         this.api = api;
         this.major_version = major_version;
         this.minor_version = minor_version;
         this.flags = flags;
+
+        buffer_data = {};
+
+        foreach (var buffer in buffers) {
+            var data = new BufferData ();
+
+            data.buffer = buffer;
+
+            buffer_data += data;
+        }
 
         interlacing_mode = NONE;
         overscan.init (0, 0);
@@ -72,7 +85,8 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             );
         }
 
-        glGenFramebuffers (1, (GLuint[]) &framebuffer);
+        foreach (var data in buffer_data)
+            glGenFramebuffers (1, (GLuint[]) &data.framebuffer);
 
         return true;
     }
@@ -84,103 +98,113 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         this.width = (int) width;
         this.height = (int) height;
 
-        glBindFramebuffer (GL_FRAMEBUFFER, framebuffer);
+        Dmabuf[] dmabufs = {};
 
-        if (texture > 0)
-            glDeleteTextures (1, (GLuint[]) &texture);
+        foreach (var data in buffer_data) {
+            glBindFramebuffer (GL_FRAMEBUFFER, data.framebuffer);
 
-        glGenTextures (1, (GLuint[]) &texture);
-        glBindTexture (GL_TEXTURE_2D, texture);
+            if (data.texture > 0)
+                glDeleteTextures (1, (GLuint[]) &data.texture);
 
-        glTexImage2D (
-            GL_TEXTURE_2D, 0, GL_RGBA8,
-            this.width, this.height,
-            0, GL_RGBA, GL_UNSIGNED_BYTE, null
-        );
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            if (data.renderbuffer > 0)
+                glDeleteRenderbuffers (1, (GLuint[]) &data.renderbuffer);
 
-        try {
-            dmabuf = new Dmabuf.export (texture);
-        } catch (Error e) {
-            debug (e.message);
-            dmabuf = null;
-        }
+            glGenTextures (1, (GLuint[]) &data.texture);
+            glBindTexture (GL_TEXTURE_2D, data.texture);
 
-        glFramebufferTexture2D (
-            GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
-            GL_TEXTURE_2D, texture, 0
-        );
+            glTexImage2D (
+                GL_TEXTURE_2D, 0, GL_RGBA8,
+                this.width, this.height,
+                0, GL_RGBA, GL_UNSIGNED_BYTE, null
+            );
+            glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glTexParameteri (GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-        if (DEPTH in flags) {
-            GLenum format, attachment;
-
-            if (STENCIL in flags) {
-                format = GL_DEPTH24_STENCIL8;
-                attachment = GL_DEPTH_STENCIL_ATTACHMENT;
-            } else {
-                format = GL_DEPTH_COMPONENT24;
-                attachment = GL_DEPTH_ATTACHMENT;
+            try {
+                data.dmabuf = new Dmabuf.export (data.texture);
+            } catch (Error e) {
+                debug (e.message);
+                data.dmabuf = null;
             }
 
-            glGenRenderbuffers (1, (GLuint[]) &renderbuffer);
-            glBindRenderbuffer (GL_RENDERBUFFER, renderbuffer);
-            glRenderbufferStorage (GL_RENDERBUFFER, format, this.width, this.height);
-            glBindRenderbuffer (GL_RENDERBUFFER, 0);
-
-            glFramebufferRenderbuffer (
-                GL_FRAMEBUFFER, attachment,
-                GL_RENDERBUFFER, renderbuffer
+            glFramebufferTexture2D (
+                GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+                GL_TEXTURE_2D, data.texture, 0
             );
-        } else {
-            renderbuffer = 0;
-        }
 
-        var status = glCheckFramebufferStatus (GL_FRAMEBUFFER);
-        if (status != GL_FRAMEBUFFER_COMPLETE)
-            critical ("Framebuffer not complete: %d", (int) status);
+            if (DEPTH in flags) {
+                GLenum format, attachment;
 
-        glBindTexture (GL_TEXTURE_2D, 0);
+                if (STENCIL in flags) {
+                    format = GL_DEPTH24_STENCIL8;
+                    attachment = GL_DEPTH_STENCIL_ATTACHMENT;
+                } else {
+                    format = GL_DEPTH_COMPONENT24;
+                    attachment = GL_DEPTH_ATTACHMENT;
+                }
 
-        glClearColor (0, 0, 0, 1);
-        glClear (
-            GL_COLOR_BUFFER_BIT |
-            GL_DEPTH_BUFFER_BIT |
-            GL_STENCIL_BUFFER_BIT
-        );
+                glGenRenderbuffers (1, (GLuint[]) &data.renderbuffer);
+                glBindRenderbuffer (GL_RENDERBUFFER, data.renderbuffer);
+                glRenderbufferStorage (GL_RENDERBUFFER, format, this.width, this.height);
+                glBindRenderbuffer (GL_RENDERBUFFER, 0);
 
-        foreach (var buffer in buffers) {
-            buffer.lock ();
+                glFramebufferRenderbuffer (
+                    GL_FRAMEBUFFER, attachment,
+                    GL_RENDERBUFFER, data.renderbuffer
+                );
+            } else {
+                data.renderbuffer = 0;
+            }
 
-            if (dmabuf != null)
-                buffer.resize (0);
+            var status = glCheckFramebufferStatus (GL_FRAMEBUFFER);
+            if (status != GL_FRAMEBUFFER_COMPLETE)
+                critical ("Framebuffer not complete: %d", (int) status);
+
+            glBindTexture (GL_TEXTURE_2D, 0);
+
+            glClearColor (0, 0, 0, 1);
+            glClear (
+                GL_COLOR_BUFFER_BIT |
+                GL_DEPTH_BUFFER_BIT |
+                GL_STENCIL_BUFFER_BIT
+            );
+
+            data.buffer.lock ();
+
+            if (data.dmabuf != null)
+                data.buffer.resize (0);
             else
-                buffer.resize (height * width * 4);
+                data.buffer.resize (height * width * 4);
 
-            buffer.unlock ();
+            data.buffer.unlock ();
+
+            if (data.dmabuf != null)
+                dmabufs += data.dmabuf;
         }
 
         glBindFramebuffer (GL_FRAMEBUFFER, 0);
 
-        set_dmabuf (dmabuf);
+        set_dmabuf (dmabufs.length > 0 ? dmabufs : null);
     }
 
     public void unrealize () {
-        if (texture > 0) {
-            glDeleteTextures (1, (GLuint[]) &texture);
-            texture = 0;
-        }
+        foreach (var data in buffer_data) {
+            if (data.texture > 0) {
+                glDeleteTextures (1, (GLuint[]) &data.texture);
+                data.texture = 0;
+            }
 
-        if (renderbuffer > 0) {
-            glDeleteRenderbuffers (1, (GLuint[]) &renderbuffer);
-            renderbuffer = 0;
-        }
+            if (data.renderbuffer > 0) {
+                glDeleteRenderbuffers (1, (GLuint[]) &data.renderbuffer);
+                data.renderbuffer = 0;
+            }
 
-        if (framebuffer > 0) {
-            glDeleteFramebuffers (1, (GLuint[]) &framebuffer);
-            framebuffer = 0;
+            if (data.framebuffer > 0) {
+                glDeleteFramebuffers (1, (GLuint[]) &data.framebuffer);
+                data.framebuffer = 0;
+            }
         }
 
         context = null;
@@ -189,7 +213,12 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public uint get_default_framebuffer () {
-        return framebuffer;
+        if (current_buffer < 0) {
+            warning ("Calling get_default_framebuffer() outside of a frame");
+            return buffer_data[0].framebuffer;
+        }
+
+        return buffer_data[current_buffer].framebuffer;
     }
 
     public void* get_proc_address (string name) {
@@ -202,11 +231,12 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         glFlush ();
 
-        var buffer = buffers[current_buffer];
+        var data = buffer_data[current_buffer];
+        var buffer = data.buffer;
 
         buffer.lock ();
 
-        if (dmabuf != null) {
+        if (data.dmabuf != null) {
             // UI process already got the data, nothing to do here
         } else {
             // Slow path, read pixels into the same framebuffer as for
@@ -214,7 +244,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             GLuint prev_fbo = 0;
             glGetIntegerv (GL_READ_FRAMEBUFFER_BINDING, (GLint[]) &prev_fbo);
 
-            glBindFramebuffer (GL_READ_FRAMEBUFFER, framebuffer);
+            glBindFramebuffer (GL_READ_FRAMEBUFFER, data.framebuffer);
 
             var fb = buffer.get_pixels ();
             glReadPixels (0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, (GL.GLvoid[]) fb);
@@ -228,7 +258,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void set_interlacing (Hs.InterlacingMode mode) {
-        var buffer = buffers[current_buffer];
+        var buffer = buffer_data[current_buffer].buffer;
 
         buffer.lock ();
         interlacing_mode = mode;
@@ -236,7 +266,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void set_overscan (Hs.Border overscan) {
-        var buffer = buffers[current_buffer];
+        var buffer = buffer_data[current_buffer].buffer;
 
         buffer.lock ();
         this.overscan = overscan;
@@ -244,7 +274,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void set_colorburst (float cycle_length, float line_offset, float frame_offset) {
-        var buffer = buffers[current_buffer];
+        var buffer = buffer_data[current_buffer].buffer;
 
         buffer.lock ();
         colorburst = {
@@ -258,14 +288,17 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     // Frontend functions
 
     public void start_frame (int which) {
+        if (width == 0 || height == 0 || context == null)
+            return;
+
         current_buffer = which;
     }
 
-    public bool end_frame (int frame_number) {
+    public bool end_frame (int frame_number, int next_buffer) {
         if (width == 0 || height == 0)
             return false;
 
-        var buffer = buffers[current_buffer];
+        var buffer = buffer_data[current_buffer].buffer;
         Hs.Rectangle area = { 0, 0, width, height };
 
         buffer.lock ();
@@ -280,10 +313,9 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         }
 
         invalidated = false;
-
-        current_buffer = -1;
-
         buffer.unlock ();
+
+        current_buffer = next_buffer;
 
         return ret;
     }

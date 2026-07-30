@@ -562,6 +562,7 @@ public class Highscore.Snapshot : Object {
     public Frame create_frame () throws Error {
         return new Frame (
             get_screenshot (),
+            -1, // dmabuf
             -1, // frame number
             region,
             aspect_ratio,

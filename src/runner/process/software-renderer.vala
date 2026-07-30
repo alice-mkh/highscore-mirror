@@ -82,7 +82,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         current_buffer = which;
     }
 
-    public bool end_frame (int frame_number) {
+    public bool end_frame (int frame_number, int next_buffer) {
         var buffer = buffers[current_buffer];
 
         buffer.lock ();
@@ -99,6 +99,9 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
             interlacing_mode, overscan, colorburst
         );
         buffer.unlock ();
+
+        current_buffer = next_buffer;
+
         return true;
     }
 

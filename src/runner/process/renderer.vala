@@ -2,7 +2,7 @@
 
 public interface Highscore.Renderer : Object {
     public abstract void start_frame (int which);
-    public abstract bool end_frame (int frame_number);
+    public abstract bool end_frame (int frame_number, int next_buffer);
 
     public abstract Colorburst get_colorburst ();
 }

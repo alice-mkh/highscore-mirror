@@ -12,7 +12,7 @@ public class Highscore.RunnerServer : Object {
     private Runner runner;
     private SharedVideoBuffer[] video_buffers;
     private SharedInputBuffer input_buffer;
-    private Dmabuf? dmabuf;
+    private Dmabuf[]? dmabufs;
 
     private CoreModule module;
 
@@ -38,9 +38,9 @@ public class Highscore.RunnerServer : Object {
 
         runner.redraw.connect (which => redraw (which));
 
-        runner.set_dmabuf.connect (dmabuf => {
-            this.dmabuf = dmabuf;
-            render_mode_changed (dmabuf != null);
+        runner.set_dmabuf.connect (dmabufs => {
+            this.dmabufs = dmabufs;
+            render_mode_changed (dmabufs != null);
         });
 
         runner.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {
@@ -115,10 +115,10 @@ public class Highscore.RunnerServer : Object {
         return FdUtils.wrap (video_buffers[i]);
     }
 
-    public async UnixInputStream get_dmabuf (out Variant metadata) throws Error {
-        metadata = dmabuf.serialize_metadata ();
+    public async UnixInputStream get_dmabuf (int i, out Variant metadata) throws Error {
+        metadata = dmabufs[i].serialize_metadata ();
 
-        return FdUtils.wrap (dmabuf);
+        return FdUtils.wrap (dmabufs[i]);
     }
 
     public async void stop () throws Error {
