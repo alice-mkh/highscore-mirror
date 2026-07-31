@@ -3,12 +3,17 @@
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-main-page.ui")]
 public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     [GtkChild]
-    private unowned Gtk.Box main_box;
+    private unowned Gtk.Revealer title_revealer;
     [GtkChild]
-    private unowned Gtk.Label platform_label;
+    private unowned Gtk.ScrolledWindow scrolled_window;
+    [GtkChild]
+    private unowned Gtk.CenterBox title_box;
+    [GtkChild]
+    private unowned Gtk.Box main_box;
 
     public Game game { get; construct; }
-    public bool interframe_blending { get; set; }
+
+    private uint scroll_idle_cb_id;
 
     public PropertiesMainPage (Game game) {
         Object (game: game);
@@ -23,13 +28,18 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
 
         game.cover_changed.connect (update_cover_cb);
 
-        platform_label.label = game.platform.name;
-
         game.update_played_time ();
+
+        scrolled_window.vadjustment.value_changed.connect (scroll_cb);
+
+        scroll_cb ();
     }
 
     ~PropertiesMainPage () {
         game.cover_changed.disconnect (update_cover_cb);
+
+        if (scroll_idle_cb_id > 0)
+            Source.remove (scroll_idle_cb_id);
     }
 
     [GtkCallback]
@@ -204,5 +214,28 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
             "game.remove-custom-cover",
             Library.get_instance ().has_cover_override (game)
         );
+    }
+
+    private void scroll_cb () {
+        if (scroll_idle_cb_id > 0)
+            return;
+
+        scroll_idle_cb_id = Idle.add_once (scroll_idle_cb);
+    }
+
+    private void scroll_idle_cb () {
+        scroll_idle_cb_id = 0;
+
+        Graphene.Rect bounds = {};
+        title_box.compute_bounds (scrolled_window, out bounds);
+
+        int single_line_height;
+
+        title_box.measure (VERTICAL, -1, null, out single_line_height, null, null);
+
+        float height = bounds.size.height + title_box.margin_top + title_box.margin_bottom;
+        float target = bounds.origin.y + height - single_line_height / 2.0f;
+
+        title_revealer.reveal_child = target < 0;
     }
 }

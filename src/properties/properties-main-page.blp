@@ -2,15 +2,22 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePropertiesMainPage: Adw.NavigationPage {
-  title: _("Properties");
+  title: bind template.game as <$HighscoreGame>.title;
 
   child: Adw.ToolbarView {
     [top]
     Adw.HeaderBar {
-      show-title: false;
+      title-widget: Revealer title_revealer {
+        transition-type: fade_slide_up;
+        valign: center;
+
+        child: Adw.WindowTitle {
+          title: bind template.game as <$HighscoreGame>.title;
+        };
+      };
     }
 
-    content: ScrolledWindow {
+    content: ScrolledWindow scrolled_window {
       hscrollbar-policy: never;
       propagate-natural-height: true;
 
@@ -81,7 +88,7 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               }
             }
 
-            CenterBox {
+            CenterBox title_box {
               halign: center;
               margin-top: 12;
               margin-bottom: 6;
@@ -110,11 +117,12 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               };
             }
 
-            Label platform_label {
+            Label {
               wrap: true;
               wrap-mode: word_char;
               justify: center;
               margin-bottom: 6;
+              label: bind template.game as <$HighscoreGame>.platform as <$HighscorePlatform>.name;
 
               styles [
                 "dimmed",
