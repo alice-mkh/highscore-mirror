@@ -8,6 +8,7 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     private unowned Adw.NavigationView nav_view;
 
     private Adw.SpringAnimation height_animation;
+    private int target_height;
 
     public PropertiesDialog (Game game) {
         Object (game: game);
@@ -21,6 +22,8 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
             new Adw.PropertyAnimationTarget (this, "content-height")
         );
 
+        height_animation.done.connect (transition_done_cb);
+
         nav_view.push (new PropertiesMainPage (game));
 
         nav_view.notify["visible-page"].connect (resize);
@@ -32,9 +35,18 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
             VERTICAL, nav_view.get_width (), null, out nat, null, null
         );
 
+        target_height = nat;
+
+        int max_height;
+        WidgetUtils.get_max_dialog_size (this, null, out max_height);
+
         height_animation.pause ();
-        height_animation.value_from = content_height;
-        height_animation.value_to = nat;
+        height_animation.value_from = int.min (content_height, max_height);
+        height_animation.value_to = int.min (target_height, max_height);
         height_animation.play ();
+    }
+
+    private void transition_done_cb () {
+        content_height = target_height;
     }
 }

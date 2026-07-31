@@ -237,4 +237,36 @@ namespace Highscore.WidgetUtils {
 
         return true;
     }
+
+    // Replicate AdwDialog sizing so we can calculate the maximum available size for animations
+    public void get_max_dialog_size (Adw.Dialog dialog, out int out_width, out int out_height) {
+        var bottom_sheet = dialog.child.get_ancestor (typeof (Adw.BottomSheet));
+        int width = dialog.get_width ();
+        int height = dialog.get_height ();
+
+        if (bottom_sheet != null && bottom_sheet.is_ancestor (dialog)) {
+            // See constants at the top of adw-bottom-sheet.c
+            double top_padding = Adw.lerp (
+                30, 120, double.max (0, height - 720) / (1440 - 720)
+            );
+
+            out_height = height - (int) top_padding;
+
+            if (width > 450) // Breakpoint in AdwDialog
+                out_width = width - 60; // 30px margins in CSS
+            else
+                out_width = width;
+        } else {
+            // See constants at the top of adw-floating-sheet.c
+            double horz_padding = Adw.lerp (
+                30, 120, double.max (0, width - 720) / (1440 - 720)
+            );
+            double vert_padding = Adw.lerp (
+                20, 120, double.max (0, height - 720) / (1440 - 720)
+            );
+
+            out_width = width - (int) horz_padding * 2;
+            out_height = height - (int) vert_padding * 2;
+        }
+    }
 }
