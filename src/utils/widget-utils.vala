@@ -240,6 +240,11 @@ namespace Highscore.WidgetUtils {
 
     // Replicate AdwDialog sizing so we can calculate the maximum available size for animations
     public void get_max_dialog_size (Adw.Dialog dialog, out int out_width, out int out_height) {
+        if (dialog.parent != null && dialog.parent is Gtk.Window) {
+            out_width = out_height = int.MAX;
+            return;
+        }
+
         var bottom_sheet = dialog.child.get_ancestor (typeof (Adw.BottomSheet));
         int width = dialog.get_width ();
         int height = dialog.get_height ();
