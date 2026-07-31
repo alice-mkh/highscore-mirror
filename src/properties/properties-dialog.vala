@@ -7,7 +7,9 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.NavigationView nav_view;
 
+    private Adw.SpringAnimation width_animation;
     private Adw.SpringAnimation height_animation;
+    private int target_width;
     private int target_height;
 
     public PropertiesDialog (Game game) {
@@ -15,38 +17,113 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     }
 
     construct {
+        // Same as what AdwNavigationView is using
+        var params = new Adw.SpringParams (1, 1, 1000);
+
+        width_animation = new Adw.SpringAnimation (
+            this, 0, 1, params,
+            new Adw.PropertyAnimationTarget (this, "content-width")
+        );
+
         height_animation = new Adw.SpringAnimation (
-            this, 0, 1,
-            // Same as what AdwNavigationView is using
-            new Adw.SpringParams (1, 1, 1000),
+            this, 0, 1, params,
             new Adw.PropertyAnimationTarget (this, "content-height")
         );
 
-        height_animation.done.connect (transition_done_cb);
+        width_animation.done.connect (width_transition_done_cb);
+        height_animation.done.connect (height_transition_done_cb);
 
         nav_view.push (new PropertiesMainPage (game));
 
-        nav_view.notify["visible-page"].connect (resize);
+        nav_view.pushed.connect (pushed_cb);
+        nav_view.popped.connect (popped_cb);
+    }
+
+    private void get_page_dimensions (Adw.NavigationPage page, out int width, out int height) {
+        if (page is PreferencesControlsPage) {
+            width = 900;
+            height = 700;
+            return;
+        }
+
+        width = 400;
+
+        page.measure (
+            VERTICAL, nav_view.get_width (), null, out height, null, null
+        );
+    }
+
+    private void setup_page_size (Adw.NavigationPage page) {
+        if (page.layout_manager is OverflowBinLayout) {
+            int width, height;
+            get_page_dimensions (page, out width, out height);
+
+            int max_width, max_height;
+            WidgetUtils.get_max_dialog_size (this, out max_width, out max_height);
+
+            var layout = page.layout_manager as OverflowBinLayout;
+
+            layout.target_width = int.min (width, max_width);
+            layout.target_height = int.min (height, max_height);
+
+            layout.xalign = WidgetUtils.get_reduce_motion (this) ? 0.5f : 0.0f;
+        }
+    }
+
+    private void popped_cb (Adw.NavigationPage page) {
+        setup_page_size (page);
+        resize ();
+    }
+
+    private void pushed_cb () {
+        setup_page_size (nav_view.visible_page);
+        resize ();
     }
 
     public void resize () {
-        int nat;
-        nav_view.visible_page.measure (
-            VERTICAL, nav_view.get_width (), null, out nat, null, null
-        );
+        var page = nav_view.visible_page;
 
-        target_height = nat;
+        get_page_dimensions (page, out target_width, out target_height);
 
-        int max_height;
-        WidgetUtils.get_max_dialog_size (this, null, out max_height);
+        int max_width, max_height;
+        WidgetUtils.get_max_dialog_size (this, out max_width, out max_height);
 
-        height_animation.pause ();
-        height_animation.value_from = int.min (content_height, max_height);
-        height_animation.value_to = int.min (target_height, max_height);
-        height_animation.play ();
+        if (target_width != content_width) {
+            width_animation.pause ();
+            width_animation.value_from = int.min (content_width, max_width);
+            width_animation.value_to = int.min (target_width, max_width);
+            width_animation.play ();
+        }
+
+        if (target_height != content_height) {
+            height_animation.pause ();
+            height_animation.value_from = int.min (content_height, max_height);
+            height_animation.value_to = int.min (target_height, max_height);
+            height_animation.play ();
+        }
     }
 
-    private void transition_done_cb () {
+    private void width_transition_done_cb () {
+        content_width = target_width;
+
+        var page = nav_view.visible_page;
+
+        if (page.layout_manager is OverflowBinLayout) {
+            var layout = page.layout_manager as OverflowBinLayout;
+
+            layout.target_width = -1;
+        }
+    }
+
+    private void height_transition_done_cb () {
         content_height = target_height;
+
+        var page = nav_view.visible_page;
+
+        if (page.layout_manager is OverflowBinLayout) {
+            var layout = page.layout_manager as OverflowBinLayout;
+
+            layout.target_height = -1;
+        }
     }
 }

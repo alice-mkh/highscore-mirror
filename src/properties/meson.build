@@ -1,6 +1,5 @@
 highscore_sources += files([
   'platform-properties.vala',
-  'properties-controls-dialog.vala',
   'properties-dialog.vala',
   'properties-main-page.vala',
   'properties-preferences-page.vala',

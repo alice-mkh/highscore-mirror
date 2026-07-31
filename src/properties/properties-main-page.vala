@@ -63,9 +63,14 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
 
         install_action ("properties.controls", null, widget => {
             var self = widget as PropertiesMainPage;
-            var dialog = new PropertiesControlsDialog (self.game);
+            var page = new PreferencesControlsPage (self.game);
 
-            dialog.present (self);
+            page.layout_manager = new OverflowBinLayout () {
+                xalign = 0.0f,
+                yalign = 0.0f,
+            };
+
+            WidgetUtils.push_page (self, page);
         });
 
         install_action ("game.edit-title", null, widget => {

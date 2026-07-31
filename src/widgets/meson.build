@@ -5,6 +5,7 @@ highscore_sources += files([
   'icon-label.vala',
   'mask-bin.vala',
   'media-switcher.vala',
+  'overflow-bin-layout.vala',
   'progress-dialog.vala',
   'reset-switch-row.vala',
   'scalable-image.vala',
