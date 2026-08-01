@@ -162,4 +162,5 @@ Fragment=crt-cyclon/crt-cyclon.fs
 
 [Pass 11]
 Name=Phosphor
+Vertex=crt-cyclon/phosphor.vs
 Fragment=crt-cyclon/phosphor.fs

@@ -27,56 +27,16 @@ any later version.
 
 uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
 
-// Mask
-uniform float MaskBrightnessDark;    // 0.3, goes from 0.0 to 1.0
-uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
-
 // Geometry
 uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
 
 uniform float Convergence;
 
 in vec2 letterboxingScale;
-in float maskOpacity;
 in float scanlineOpacity;
 in vec2 fieldOffset;
 
 #define pi 3.1415926535897932384626433
-
-// Copied from zfast_crt_geo
-// Copyright (C) 2023 Jose Linares (Dogway)
-// License: GPL-2.0-or-later
-// NTSC-J (D93) -> Rec709 D65 Joint Matrix (with D93 simulation)
-// This is compensated for a linearization hack (RGB*RGB and then sqrt())
-const mat3 P22D93 = mat3(
-   1.00000, 0.00000, -0.06173,
-   0.07111, 0.96887, -0.01136,
-   0.00000, 0.08197,  1.07280
-);
-
-vec3 Mask(vec2 pos, float CGWG) {
-  vec3 mask = vec3(CGWG);
-
-  if (u_scaleFactor > 1.5) {
-    float m = fract(pos.x*0.333333);
-
-    if (m<0.333333)
-      mask.r = 1.0;
-    else if (m<0.6666667)
-      mask.g = 1.0;
-    else
-      mask.b = 1.0;
-  } else {
-    float m = fract(pos.x*0.5);
-
-    if (m<0.5)
-      mask.rb = vec2(1.0);
-    else
-      mask.g = 1.0;
-  }
-
-  return mask;
-}
 
 float scanlineWeights(float distance, vec3 color, float x) {
   // "wid" controls the width of the scanline beam, for each RGB
@@ -92,15 +52,6 @@ float scanlineWeights(float distance, vec3 color, float x) {
   float wid = ScanlineWeight + 0.35 * dot(color, vec3(0.25-0.8*x));   //0.8 vignette strength
   float weights = distance / wid;
   return 0.4 * exp(-weights * weights ) / wid;
-}
-
-#define pwr vec3(1.0/((-1.0*ScanlineWeight+1.0)*(-0.8*CGWG+1.0))-1.2)
-// Returns gamma corrected output, compensated for scanline+mask embedded gamma
-vec3 inv_gamma(vec3 col, vec3 power) {
-  vec3 cir  = 1.0 - col;
-       cir  *= cir;
-       col  = mix(sqrt(col),sqrt(1.0-cir),power);
-  return col;
 }
 
 vec2 warp(vec2 pos) {
@@ -168,21 +119,5 @@ vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
 }
 
 vec4 hs_main() {
-  vec4 field = getField(u_source, u_sourceSize, v_texCoord + fieldOffset);
-  vec3 res = field.rgb;
-  float l = field.w;
-
-  vec3 orig = res;
-
-  // Masks
-  vec2 xy = v_texCoord*u_outputSize.xy;
-  float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
-  res *= Mask(xy, CGWG);
-
-  res = mix(orig * 2.0 / 3.0, res, maskOpacity);
-  res *= P22D93;
-  res = clamp(res, 0.0, 1.0);
-  res = inv_gamma(res,pwr);
-
-  return vec4(res,1.0);
+  return getField(u_source, u_sourceSize, v_texCoord + fieldOffset);
 }
