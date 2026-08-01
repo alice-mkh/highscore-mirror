@@ -38,10 +38,7 @@ void hs_main() {
 
   float lineHeight = u_outputSize.y * u_sourceSize.w;
 
-  if (u_interlaced)
-    lineHeight *= 2.0;
-
-  if (u_originalSize.y < 300.0 || u_interlaced)
+  if (u_originalSize.y < 300.0)
     scanlineOpacity = clamp(REVERSE_LERP(lineHeight, LINE_MIN_HEIGHT, LINE_MAX_HEIGHT), 0.0, 1.0);
   else
     scanlineOpacity = 0.0;
