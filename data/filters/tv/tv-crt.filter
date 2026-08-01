@@ -156,10 +156,10 @@ Format=rgba16f
 Fragment=blank-overscan.fs
 
 [Pass 10]
-Vertex=crt-cyclon/field.vs
-Fragment=crt-cyclon/field.fs
+Vertex=crt/field.vs
+Fragment=crt/field.fs
 
 [Pass 11]
 Name=Phosphor
-Vertex=crt-cyclon/finalize.vs
-Fragment=crt-cyclon/finalize.fs
+Vertex=crt/finalize.vs
+Fragment=crt/finalize.fs

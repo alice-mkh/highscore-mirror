@@ -1,4 +1,16 @@
 /*
+Based on DariusG's crt-Cyclon
+See https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang
+
+Heavily modified to:
+- Split into 2 passes
+- Support interlacing
+- Have more consistent warping across different aspect ratios
+- Scale with sizing
+- Added the color matrix from zfast_crt_geo
+
+---
+
 DariusG presents
 
 'crt-Cyclon'
