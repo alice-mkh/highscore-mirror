@@ -3,6 +3,7 @@ uniform float TVAspectRatio;
 out vec2 letterboxingScale;
 out float maskOpacity;
 out float scanlineOpacity;
+out vec2 fieldOffset;
 
 #define MASK_OPACITY_MIN_HEIGHT 800.0
 #define MASK_OPACITY_MAX_HEIGHT 1050.0
@@ -44,4 +45,13 @@ void hs_main() {
     scanlineOpacity = clamp(REVERSE_LERP(lineHeight, LINE_MIN_HEIGHT, LINE_MAX_HEIGHT), 0.0, 1.0);
   else
     scanlineOpacity = 0.0;
+
+  if (u_interlaced) {
+    if (u_field == FIELD_ODD)
+      fieldOffset = vec2(0.0, u_originalSize.w) * 0.25;
+    else
+      fieldOffset = -vec2(0.0, u_originalSize.w) * 0.25;
+  } else {
+    fieldOffset = vec2(0.0);
+  }
 }

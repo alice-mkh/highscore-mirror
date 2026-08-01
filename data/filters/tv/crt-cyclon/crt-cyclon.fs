@@ -39,6 +39,7 @@ uniform float Convergence;
 in vec2 letterboxingScale;
 in float maskOpacity;
 in float scanlineOpacity;
+in vec2 fieldOffset;
 
 #define pi 3.1415926535897932384626433
 
@@ -167,23 +168,9 @@ vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
 }
 
 vec4 hs_main() {
-  vec4 field;
-  vec3 res;
-  float l;
-
-  if (u_interlaced) {
-    vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
-
-    if (u_field == FIELD_ODD)
-      field = getField(u_source, u_sourceSize, v_texCoord + dy);
-    else
-      field = getField(u_source, u_sourceSize, v_texCoord - dy);
-  } else {
-    field = getField(u_source, u_sourceSize, v_texCoord);
-  }
-
-  res = field.rgb;
-  l = field.w;
+  vec4 field = getField(u_source, u_sourceSize, v_texCoord + fieldOffset);
+  vec3 res = field.rgb;
+  float l = field.w;
 
   vec3 orig = res;
 
