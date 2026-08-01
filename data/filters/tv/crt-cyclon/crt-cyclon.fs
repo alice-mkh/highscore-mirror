@@ -64,8 +64,8 @@ vec2 warp(vec2 pos) {
   return pos;
 }
 
-vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
-  vec2 pos = warp(uv);
+vec4 hs_main() {
+  vec2 pos = warp(v_texCoord + fieldOffset);
 
   vec2 bpos = pos;
   vec2 ps = u_originalSize.zw;
@@ -79,20 +79,20 @@ vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
   pos.y = mix(pos.y, y, scanlineOpacity);
 
   // Vignette
-  float x = uv.x-0.5;
+  float x = v_texCoord.x-0.5;
   x = x*x;
 
   vec3 res;
 
   if (abs(Convergence) > 0.01) {
-    vec2 dx = vec2(size.z * (1.0 + x * 4.0) * Convergence, 0.0);
+    vec2 dx = vec2(u_sourceSize.z * (1.0 + x * 4.0) * Convergence, 0.0);
     res = vec3(
-      texture(tex, pos - dx).r,
-      texture(tex, pos).g,
-      texture(tex, pos + dx).b
+      texture(u_source, pos - dx).r,
+      texture(u_source, pos).g,
+      texture(u_source, pos + dx).b
     );
   } else {
-    res = texture(tex, pos).rgb;
+    res = texture(u_source, pos).rgb;
   }
 
   // Assume all phosphors have the same relative brightness
@@ -116,8 +116,4 @@ vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
   res = mix(orig, res, scanlineOpacity);
 
   return vec4(res, l);
-}
-
-vec4 hs_main() {
-  return getField(u_source, u_sourceSize, v_texCoord + fieldOffset);
 }
