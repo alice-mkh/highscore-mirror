@@ -128,18 +128,34 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
           content: Adw.ToolbarView {
             [top]
             Adw.HeaderBar {
-              title-widget: Adw.Clamp {
-                valign: center;
-                hexpand: true;
-                maximum-size: 400;
+              title-widget: Stack {
+                visible-child-name: bind $get_title_stack_child(controller_selector.has-multiple);
 
-                child: Adw.LayoutSlot {
-                  id: "dropdown";
+                StackPage {
+                  name: "dropdown";
 
-                  styles [
-                    "compact",
-                  ]
-                };
+                  child: Adw.Clamp {
+                    valign: center;
+                    hexpand: true;
+                    maximum-size: 400;
+
+                    child: Adw.LayoutSlot {
+                      id: "dropdown";
+
+                      styles [
+                        "compact",
+                      ]
+                    };
+                  };
+                }
+
+                StackPage {
+                  name: "title";
+
+                  child: Adw.LayoutSlot {
+                    id: "title";
+                  };
+                }
               };
             }
 

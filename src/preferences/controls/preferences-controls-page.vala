@@ -357,4 +357,9 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         status_message = "";
     }
+
+    [GtkCallback]
+    private string get_title_stack_child (bool has_multiple_controllers) {
+        return has_multiple_controllers ? "dropdown" : "title";
+    }
 }
