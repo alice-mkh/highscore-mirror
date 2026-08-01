@@ -8,9 +8,9 @@ LicensePath=tv.license
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/advanced/ntsc;https://slack.net/~ant/libs/ntsc.html;
 Overscan=keep
 Grayscale=false
-DeinterlacePass=CRT
+DeinterlacePass=Phosphor
 DeinterlaceFrames=1
-Passes=10
+Passes=11
 
 # NTSC uniforms
 Uniform Padding=1.0
@@ -23,7 +23,6 @@ Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.7
 Uniform Warp=vec2(0.0, 0.02)
 Uniform TVAspectRatio=1.333333333
-Uniform BlendFields=true
 Uniform BlendStrength=0.75
 Uniform Convergence=0.0
 
@@ -158,6 +157,9 @@ Format=rgba16f
 Fragment=blank-overscan.fs
 
 [Pass 10]
-Name=CRT
 Vertex=crt-cyclon/crt-cyclon.vs
 Fragment=crt-cyclon/crt-cyclon.fs
+
+[Pass 11]
+Name=Phosphor
+Fragment=crt-cyclon/phosphor.fs

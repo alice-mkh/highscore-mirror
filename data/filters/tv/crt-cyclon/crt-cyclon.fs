@@ -36,9 +36,6 @@ uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
 
 uniform float Convergence;
 
-uniform bool BlendFields;
-uniform float BlendStrength;
-
 in vec2 letterboxingScale;
 in float maskOpacity;
 in float scanlineOpacity;
@@ -170,50 +167,23 @@ vec4 getField(sampler2D tex, vec4 size, vec2 uv) {
 }
 
 vec4 hs_main() {
+  vec4 field;
   vec3 res;
   float l;
+
   if (u_interlaced) {
-    if (BlendFields) {
-      vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
-      vec4 first, second;
+    vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
 
-      if (u_field == FIELD_ODD) {
-        first  = getField(u_source0, u_source0Size, v_texCoord + dy);
-        second = getField(u_source1, u_source1Size, v_texCoord - dy);
-      } else {
-        first  = getField(u_source0, u_source0Size, v_texCoord - dy);
-        second = getField(u_source1, u_source1Size, v_texCoord + dy);
-      }
-
-      vec4 mixed = mix(first, second, BlendStrength * 0.5);
-
-      res = mixed.rgb;
-      l = mixed.w;
-    } else {
-      vec2 dy = vec2(0.0, u_originalSize.w) * 0.25;
-      vec4 field;
-
-      if (u_field == FIELD_ODD)
-        field = getField(u_source0, u_source0Size, v_texCoord + dy);
-      else
-        field = getField(u_source0, u_source0Size, v_texCoord - dy);
-
-      res = field.rgb;
-      l = field.w;
-    }
-  } else if (u_blendFrames) {
-    vec4 frame1 = getField(u_source0, u_source0Size, v_texCoord);
-    vec4 frame2 = getField(u_source1, u_source1Size, v_texCoord);
-    vec4 mixed = mix(frame1, frame2, 0.5);
-
-    res = mixed.rgb;
-    l = mixed.w;
+    if (u_field == FIELD_ODD)
+      field = getField(u_source, u_sourceSize, v_texCoord + dy);
+    else
+      field = getField(u_source, u_sourceSize, v_texCoord - dy);
   } else {
-    vec4 field = getField(u_source, u_sourceSize, v_texCoord);
-
-    res = field.rgb;
-    l = field.w;
+    field = getField(u_source, u_sourceSize, v_texCoord);
   }
+
+  res = field.rgb;
+  l = field.w;
 
   vec3 orig = res;
 
