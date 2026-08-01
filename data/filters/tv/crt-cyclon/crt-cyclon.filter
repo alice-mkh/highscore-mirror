@@ -7,7 +7,7 @@ Authors=DariusG;
 License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang;
 Overscan=blank
-DeinterlacePass=Phosphor
+DeinterlacePass=Finalize
 DeinterlaceFrames=1
 Passes=2
 
@@ -20,10 +20,10 @@ Uniform BlendStrength=0.75
 Uniform Convergence=0.0
 
 [Pass 1]
-Vertex=crt-cyclon.vs
-Fragment=crt-cyclon.fs
+Vertex=field.vs
+Fragment=field.fs
 
 [Pass 2]
-Name=Phosphor
-Vertex=phosphor.vs
-Fragment=phosphor.fs
+Name=Finalize
+Vertex=finalize.vs
+Fragment=finalize.fs

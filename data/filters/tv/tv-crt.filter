@@ -142,7 +142,6 @@ Vertex=ntsc/decode-luma.vs
 Fragment=ntsc/decode-luma.fs
 
 [Pass 8]
-Name=Finalize
 Width=100%
 Height=100%
 Format=rgba16f
@@ -157,10 +156,10 @@ Format=rgba16f
 Fragment=blank-overscan.fs
 
 [Pass 10]
-Vertex=crt-cyclon/crt-cyclon.vs
-Fragment=crt-cyclon/crt-cyclon.fs
+Vertex=crt-cyclon/field.vs
+Fragment=crt-cyclon/field.fs
 
 [Pass 11]
 Name=Phosphor
-Vertex=crt-cyclon/phosphor.vs
-Fragment=crt-cyclon/phosphor.fs
+Vertex=crt-cyclon/finalize.vs
+Fragment=crt-cyclon/finalize.fs

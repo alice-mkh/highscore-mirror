@@ -1,5 +1,4 @@
 /*
-
 DariusG presents
 
 'crt-Cyclon'
@@ -22,8 +21,6 @@ Software Foundation; either version 2 of the License, or (at your option)
 any later version.
 
 */
-
-/* Modified to trim down features and support highscore features like overscan crop */
 
 uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
 
