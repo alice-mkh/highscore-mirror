@@ -474,7 +474,7 @@ public class Highscore.Application : Adw.Application {
 
                 if (copyright != null)
                     copyright_str = string.joinv ("\n", copyright);
-                else if (authors != null)
+                else if (authors != null && license_text == null)
                     copyright_str = _("By %s").printf (string.joinv (", ", authors));
 
                 about.add_legal_section (title, copyright_str, license, license_text);
