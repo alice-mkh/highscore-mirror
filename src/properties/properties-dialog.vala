@@ -4,7 +4,7 @@
 public class Highscore.PropertiesDialog : Adw.Dialog {
     // Same as what AdwNavigationView is using
     private const double DEFAULT_STIFFNESS = 1000;
-    private const double LOOSE_STIFFNESS = 350;
+    private const double LOOSE_STIFFNESS = 400;
 
     public Game game { get; construct; }
 
