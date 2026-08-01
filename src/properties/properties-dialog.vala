@@ -2,6 +2,10 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-dialog.ui")]
 public class Highscore.PropertiesDialog : Adw.Dialog {
+    // Same as what AdwNavigationView is using
+    private const double DEFAULT_STIFFNESS = 1000;
+    private const double LOOSE_STIFFNESS = 350;
+
     public Game game { get; construct; }
 
     [GtkChild]
@@ -17,8 +21,7 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     }
 
     construct {
-        // Same as what AdwNavigationView is using
-        var params = new Adw.SpringParams (1, 1, 1000);
+        var params = new Adw.SpringParams (1, 1, DEFAULT_STIFFNESS);
 
         width_animation = new Adw.SpringAnimation (
             this, 0, 1, params,
@@ -29,6 +32,9 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
             this, 0, 1, params,
             new Adw.PropertyAnimationTarget (this, "content-height")
         );
+
+        width_animation.epsilon /= 10;
+        height_animation.epsilon /= 10;
 
         width_animation.done.connect (width_transition_done_cb);
         height_animation.done.connect (height_transition_done_cb);
@@ -89,6 +95,10 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         WidgetUtils.get_max_dialog_size (this, out max_width, out max_height);
 
         if (target_width != content_width) {
+            width_animation.spring_params = new Adw.SpringParams (
+                1, 1, target_width > 400 ? LOOSE_STIFFNESS : DEFAULT_STIFFNESS
+            );
+
             width_animation.pause ();
             width_animation.value_from = int.min (content_width, max_width);
             width_animation.value_to = int.min (target_width, max_width);
