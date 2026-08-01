@@ -1545,41 +1545,45 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Gdk.Texture? get_raw_texture (int which) {
-        if (runner != null) {
-            var frames = runner.get_frames ();
-            if (frames.length > which) {
-                var frame = frames[which];
-                if (frame != null && frame.texture != null)
-                    return frame.texture;
-            }
-        }
+        if (runner == null)
+            return null;
 
-        FrameData? data = null;
+        var frames = runner.get_frames ();
+        if (frames.length <= which)
+            return null;
 
-        if (which == 0)
-            data = current_frame;
-        else if (which <= frame_history.length)
-            data = frame_history[which - 1];
+        var frame = frames[which];
+        if (frame == null)
+            return null;
 
-        if (data != null) {
-            if (data.frame.texture != null)
-                return data.frame.texture;
+        if (frame.texture != null)
+            return frame.texture;
 
-            if (data.frame.dmabuf >= 0) {
-                if (dmabuf_textures == null)
-                    return null;
+        if (frame.dmabuf >= 0) {
+            if (dmabuf_textures == null)
+                return null;
 
-                var texture = dmabuf_textures[data.frame.dmabuf];
+            var texture = dmabuf_textures[frame.dmabuf];
 
-                var builder = new Gdk.GLTextureBuilder ();
-                builder.context = context;
-                builder.format = R8G8B8;
-                builder.width = texture.width;
-                builder.height = texture.height;
-                builder.id = texture.get_id ();
+            var builder = new Gdk.GLTextureBuilder ();
+            builder.context = context;
+            builder.format = R8G8B8;
+            builder.width = texture.width;
+            builder.height = texture.height;
+            builder.id = texture.get_id ();
 
-                return builder.build (null, null);
-            }
+            // We could return this already, but let's make it static
+            var gdk_texture = builder.build (null, null);
+
+            uint8[] pixels = new uint8[texture.width * texture.height * 4];
+            gdk_texture.download (pixels, texture.width * 4);
+            var bytes = new Bytes.take (pixels);
+
+            return new Gdk.MemoryTexture (
+                texture.width, texture.height,
+                B8G8R8A8_PREMULTIPLIED,
+                bytes, texture.width * 4
+            );
         }
 
         return null;

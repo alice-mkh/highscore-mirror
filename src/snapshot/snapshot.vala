@@ -168,16 +168,7 @@ public class Highscore.Snapshot : Object {
             encoded_bytes, null, false, REPLACE_DESTINATION, null, null
         );
 
-        if (texture is Gdk.MemoryTexture) {
-            screenshot = texture;
-        } else {
-            // Recreate the texture in case it's dmabuf-backed
-            screenshot = new Gdk.MemoryTexture (
-                texture.width, texture.height,
-                B8G8R8A8_PREMULTIPLIED,
-                bytes, texture.width * 4
-            );
-        }
+        screenshot = texture;
     }
 
     public void load_metadata () throws Error {
@@ -415,12 +406,12 @@ public class Highscore.Snapshot : Object {
 
         block_metadata_writes = false;
 
-        write_metadata ();
-
         if (frame != null) {
             assert (frame.texture != null);
             yield save_screenshot (frame);
         }
+
+        write_metadata ();
     }
 
     private void write_metadata () throws Error {
@@ -571,20 +562,8 @@ public class Highscore.Snapshot : Object {
         if (frame == null)
             return null;
 
-        if (frame.texture == null) {
-            frame = new Frame (
-                get_screenshot (),
-                frame.dmabuf,
-                frame.frame_number,
-                frame.region,
-                frame.aspect_ratio,
-                frame.flipped,
-                frame.interlacing,
-                frame.overscan,
-                frame.colorburst,
-                frame.volume
-            );
-        }
+        if (frame.texture == null)
+            frame = frame.replace_texture (get_screenshot ());
 
         return frame;
     }

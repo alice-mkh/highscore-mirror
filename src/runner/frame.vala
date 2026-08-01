@@ -37,4 +37,19 @@ public class Highscore.Frame : Object {
             volume: volume
         );
     }
+
+    public Frame replace_texture (Gdk.Texture texture) {
+        return new Frame (
+            texture,
+            -1,
+            this.frame_number,
+            this.region,
+            this.aspect_ratio,
+            this.flipped,
+            this.interlacing,
+            this.overscan,
+            this.colorburst,
+            this.volume
+        );
+    }
 }

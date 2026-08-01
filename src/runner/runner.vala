@@ -560,7 +560,6 @@ public class Highscore.Runner : Object {
             return null;
 
         var source = frames[which];
-
         if (source.texture != null)
             return source;
 
@@ -568,18 +567,7 @@ public class Highscore.Runner : Object {
         if (texture == null)
             return null;
 
-        return new Frame (
-            texture,
-            -1,
-            source.frame_number,
-            source.region,
-            source.aspect_ratio,
-            source.flipped,
-            source.interlacing,
-            source.overscan,
-            source.colorburst,
-            source.volume
-        );
+        return source.replace_texture (texture);
     }
 
     public async void save_into_snapshot (
