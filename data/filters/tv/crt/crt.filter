@@ -20,6 +20,7 @@ Uniform BlendStrength=0.75
 Uniform Convergence=0.0
 
 [Pass 1]
+Format=rgba16f
 Vertex=field.vs
 Fragment=field.fs
 

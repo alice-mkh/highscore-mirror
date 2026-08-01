@@ -156,6 +156,7 @@ Format=rgba16f
 Fragment=crt/blank-overscan.fs
 
 [Pass 10]
+Format=rgba16f
 Vertex=crt/field.vs
 Fragment=crt/field.fs
 
