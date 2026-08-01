@@ -315,6 +315,11 @@ public class Highscore.VideoFilter : Object {
             }
 
             if (pass_desc.deinterlacing) {
+                if (description.deinterlace_frames == 0) {
+                    builder.append_printf ("#define DEINTERLACING_MODE %d\n", (int) deinterlacing);
+                    builder.append ("\n");
+                }
+
                 for (int j = 0; j < int.max (blending_frames, MAX_BLENDING_FRAMES); j++) {
                     builder.append_printf ("uniform sampler2D u_source%d;\n", j + 1);
                     builder.append_printf ("uniform vec4 u_source%dSize;\n", j + 1);
@@ -767,10 +772,6 @@ public class Highscore.VideoFilter : Object {
 
                 bind_fb_texture (shader, ++next_texture, @"u_source$(j + 1)", fb);
             }
-
-            // No need to expose this to custom deinterlacers
-            if (description.deinterlace_frames == 0)
-                shader.set_uniform_int ("u_deinterlacingMode", (int) deinterlacing);
 
             shader.set_uniform_bool ("u_blendFrames", interframe_blending);
         }
