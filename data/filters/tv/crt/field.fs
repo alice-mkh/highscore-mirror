@@ -45,8 +45,6 @@ in vec2 letterboxingScale;
 in float scanlineOpacity;
 in vec2 fieldOffset;
 
-#define pi 3.1415926535897932384626433
-
 float scanlineWeights(float distance, vec3 color, float x) {
   // "wid" controls the width of the scanline beam, for each RGB
   // channel The "weights" lines basically specify the formula
