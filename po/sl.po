@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-07-19 18:07+0000\n"
-"PO-Revision-Date: 2026-07-24 23:22+0200\n"
+"POT-Creation-Date: 2026-08-02 09:38+0000\n"
+"PO-Revision-Date: 2026-08-02 16:54+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -102,7 +102,7 @@ msgid "_Properties"
 msgstr "_Lastnosti"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:154
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:164
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Možnosti"
@@ -164,7 +164,7 @@ msgstr "Manjka vdelana programska oprema"
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:652 src/application.vala:384
+#: src/display/display-page.vala:652 src/application.vala:375
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
@@ -872,7 +872,7 @@ msgid "Scanning…"
 msgstr "Preiskovanje …"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:83
+#: src/properties/properties-main-page.vala:98
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -904,7 +904,7 @@ msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
 #: src/library/library-page.vala:25 src/library/library-page.vala:634
-#: src/application.vala:216
+#: src/application.vala:207
 msgid "All Games"
 msgstr "Vse igre"
 
@@ -2300,13 +2300,13 @@ msgstr "_Dodaj krmilnik"
 msgid "Controls"
 msgstr "Kontrolniki"
 
-#: src/preferences/controls/preferences-controls-page.blp:296
+#: src/preferences/controls/preferences-controls-page.blp:312
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
 msgid "Reset to Defaults"
 msgstr "Ponastavi na privzeto"
 
-#: src/preferences/controls/preferences-controls-page.blp:301
+#: src/preferences/controls/preferences-controls-page.blp:317
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
@@ -2594,6 +2594,18 @@ msgstr "Obarvanost"
 msgid "Only applies to NTSC games"
 msgstr "Velja samo za igre NTSC"
 
+#: src/preferences/video/tv-settings-page.blp:137
+msgid "CRT"
+msgstr "Televizor (CRT)"
+
+#: src/preferences/video/tv-settings-page.blp:140
+msgid "Blend Fields"
+msgstr "Zlivaj sličice"
+
+#: src/preferences/video/tv-settings-page.blp:141
+msgid "Only applies to interlaced video"
+msgstr "Velja samo za prepleteni video"
+
 #: src/preferences/video/video-filter-settings-page.blp:5
 msgid "Filter Settings"
 msgstr "Nastavitve filtra"
@@ -2608,67 +2620,67 @@ msgstr "Nastavitve %s"
 msgid "Properties"
 msgstr "Lastnosti"
 
-#: src/properties/properties-main-page.blp:49
+#: src/properties/properties-main-page.blp:58
 msgid "Remove Custom Cover"
 msgstr "Odstrani naslovnico po meri"
 
-#: src/properties/properties-main-page.blp:70
+#: src/properties/properties-main-page.blp:79
 msgid "Set Custom Cover…"
 msgstr "Nastavi naslovnico po meri ..."
 
-#: src/properties/properties-main-page.blp:102
+#: src/properties/properties-main-page.blp:111
 msgid "Edit Title…"
 msgstr "Uredi naslov …"
 
-#: src/properties/properties-main-page.blp:129
+#: src/properties/properties-main-page.blp:139
 msgid "_Time Played"
 msgstr "_Čas igranja"
 
-#: src/properties/properties-main-page.blp:142
+#: src/properties/properties-main-page.blp:152
 msgid "_Controls"
 msgstr "_Kontrolniki"
 
-#: src/properties/properties-main-page.vala:79
+#: src/properties/properties-main-page.vala:94
 msgid "Edit Title"
 msgstr "Uredi naslov"
 
-#: src/properties/properties-main-page.vala:80
+#: src/properties/properties-main-page.vala:95
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties/properties-main-page.vala:84 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:99 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "_Preimenuj"
 
-#: src/properties/properties-main-page.vala:94
+#: src/properties/properties-main-page.vala:109
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "Vnesi ime"
 
-#: src/properties/properties-main-page.vala:100
+#: src/properties/properties-main-page.vala:115
 msgid "Reset title"
 msgstr "Ponastavi naslov"
 
-#: src/properties/properties-main-page.vala:139
+#: src/properties/properties-main-page.vala:154
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Igre ni bilo mogoče preimenovati: %s"
 
-#: src/properties/properties-main-page.vala:150
+#: src/properties/properties-main-page.vala:165
 msgid "Select Cover"
 msgstr "Izberite naslovnico"
 
-#: src/properties/properties-main-page.vala:155
+#: src/properties/properties-main-page.vala:170
 msgid "Image Files"
 msgstr "Slikovne datoteke"
 
-#: src/properties/properties-main-page.vala:182
+#: src/properties/properties-main-page.vala:197
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Naslovnice ni bilo mogoče določiti: %s"
 
-#: src/properties/properties-main-page.vala:195
+#: src/properties/properties-main-page.vala:210
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
@@ -2958,7 +2970,7 @@ msgstr "Brazilija"
 #. "region:europe", "region:france", "region:brazil". Any other
 #. values are unsupported. If none of the regions fit, open an
 #. issue.
-#: src/utils/region.vala:89
+#: src/utils/region.vala:100
 msgid "region:north-america"
 msgstr "region:europe"
 
@@ -3157,71 +3169,67 @@ msgstr "X"
 msgid "%.01lf%% complete"
 msgstr "%.01lf %% dokončano"
 
-#: src/application.vala:30
+#: src/application.vala:31
 msgid "Launch the game with specified uid"
 msgstr "Zaženite igro z določenim uid"
 
-#: src/application.vala:31
+#: src/application.vala:32
 msgid "Show games with the given filter"
 msgstr "Pokaži igre z danim filtrom"
-
-#: src/application.vala:32
-msgid "Show the current version of Highscore"
-msgstr "Pokaži trenutno različico programa Highscore"
 
 #: src/application.vala:33
 msgid "[FILE…]"
 msgstr "[DATOTEKA ...]"
 
-#: src/application.vala:190 src/application.vala:297
+#: src/application.vala:181 src/application.vala:288
 msgid "Failed to open game"
 msgstr "Igre ni bilo možno odpreti"
 
-#: src/application.vala:238
+#: src/application.vala:229
 msgid "Open Game"
 msgstr "Odpri igro"
 
-#: src/application.vala:339
+#: src/application.vala:330
 msgid "Missing Media"
 msgstr "Manjkajoče medijske datoteke"
 
-#: src/application.vala:342
+#: src/application.vala:333
 msgid "Add Files"
 msgstr "Dodaj datoteke"
 
-#: src/application.vala:344
+#: src/application.vala:335
 msgid "Drop Media to Open"
 msgstr "Povlecite medijsko datoteko za odpiranje"
 
-#: src/application.vala:454
+#: src/application.vala:445
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Alice Mikhaylenko https://nyaa.place/"
 
-#: src/application.vala:455
+#: src/application.vala:446
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:462
+#: src/application.vala:453
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src@gnome.org>\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/application.vala:467
+#: src/application.vala:458
 msgid "_Chat"
 msgstr "_Klepetaj"
 
-#: src/application.vala:472
+#: src/application.vala:463
 #, c-format
 msgid "%s Shader"
 msgstr "Senčilnik %s"
 
-#: src/application.vala:487
+#: src/application.vala:478
 #, c-format
 msgid "By %s"
 msgstr "Avtor/ica %s"
 
-#: src/application.vala:493
+#: src/application.vala:484
 msgid "LCD Color Correction Shaders"
 msgstr "Senčilniki za popravo barv LCD"
 
