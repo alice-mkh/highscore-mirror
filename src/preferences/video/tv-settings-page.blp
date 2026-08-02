@@ -130,6 +130,26 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           };
         }
       }
+
+      Adw.PreferencesGroup {
+        visible: bind template.is-crt;
+        sensitive: bind template.use-defaults inverted;
+        title: _("CRT");
+
+        $HighscoreSliderRow {
+          title: _("Blend Fields");
+          subtitle: _("Only applies to interlaced video");
+          show-mark: true;
+          mark: 0.5;
+
+          adjustment: Adjustment {
+            lower: 0;
+            upper: 1;
+            step-increment: 0.1;
+            value: bind template.crt-blending bidirectional;
+          };
+        }
+      }
     };
   };
 }

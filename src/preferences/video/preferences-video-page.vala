@@ -128,10 +128,13 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
     private void show_settings_page (VideoFilterModel.Item item) {
         Adw.NavigationPage page;
 
-        if (VideoFilterUtils.is_tv_filter (item.id))
-            page = new TVSettingsPage (settings, false);
-        else
+        if (VideoFilterUtils.is_tv_filter (item.id)) {
+            var is_crt = VideoFilterUtils.is_crt_filter (item.id);
+
+            page = new TVSettingsPage (settings, is_crt, false);
+        } else {
             page = new VideoFilterSettingsPage (item.id, null);
+        }
 
         WidgetUtils.push_page (this, page);
     }

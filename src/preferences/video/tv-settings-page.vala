@@ -3,6 +3,7 @@
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/video/tv-settings-page.ui")]
 public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public Settings settings { get; construct; }
+    public bool is_crt { get; construct; }
     public bool show_use_default { get; construct; }
 
     public TVSignal signal_type { get; set; }
@@ -12,24 +13,26 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double saturation { get; set; }
     public double tint { get; set; }
     public double noise { get; set; }
+    public double crt_blending { get; set; }
 
     public bool is_rf { get; private set; }
     public bool is_rgb { get; private set; }
     public bool use_defaults { get; set; }
 
-    public TVSettingsPage (Settings settings, bool show_use_default) {
-        Object (settings: settings, show_use_default: show_use_default);
+    public TVSettingsPage (Settings settings, bool is_crt, bool show_use_default) {
+        Object (settings: settings, is_crt: is_crt, show_use_default: show_use_default);
     }
 
     construct {
         TVSignal.bind_settings (settings, "tv-signal", this, "signal-type", DEFAULT);
 
-        settings.bind ("tv-brightness", this, "brightness", DEFAULT);
-        settings.bind ("tv-contrast",   this, "contrast",   DEFAULT);
-        settings.bind ("tv-sharpness",  this, "sharpness",  DEFAULT);
-        settings.bind ("tv-saturation", this, "saturation", DEFAULT);
-        settings.bind ("tv-tint",       this, "tint",       DEFAULT);
-        settings.bind ("tv-noise",      this, "noise",      DEFAULT);
+        settings.bind ("tv-brightness", this, "brightness",   DEFAULT);
+        settings.bind ("tv-contrast",   this, "contrast",     DEFAULT);
+        settings.bind ("tv-sharpness",  this, "sharpness",    DEFAULT);
+        settings.bind ("tv-saturation", this, "saturation",   DEFAULT);
+        settings.bind ("tv-tint",       this, "tint",         DEFAULT);
+        settings.bind ("tv-noise",      this, "noise",        DEFAULT);
+        settings.bind ("crt-blending",  this, "crt-blending", DEFAULT);
 
         if (show_use_default)
             settings.bind ("tv-defaults", this, "use-defaults", DEFAULT);
@@ -41,6 +44,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
         notify["saturation"].connect (update);
         notify["tint"].connect (update);
         notify["noise"].connect (update);
+        notify["crt-blending"].connect (update);
 
         update ();
     }
@@ -56,6 +60,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             self.settings.reset ("tv-saturation");
             self.settings.reset ("tv-tint");
             self.settings.reset ("tv-noise");
+            self.settings.reset ("crt-blending");
         });
     }
 
@@ -71,7 +76,8 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.get_user_value ("tv-sharpness") != null ||
             settings.get_user_value ("tv-saturation") != null ||
             settings.get_user_value ("tv-tint") != null ||
-            settings.get_user_value ("tv-noise") != null
+            settings.get_user_value ("tv-noise") != null ||
+            settings.get_user_value ("crt-blending") != null
         );
 
         var dialog = get_ancestor (typeof (PropertiesDialog));

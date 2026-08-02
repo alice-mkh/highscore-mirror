@@ -39,7 +39,7 @@ uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
 uniform float MaskBrightnessDark;    // 0.3, goes from 0.0 to 1.0
 uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
 
-uniform float BlendStrength;
+uniform float Blending;
 
 in float maskOpacity;
 
@@ -92,7 +92,7 @@ vec4 hs_main() {
 
   if (u_interlaced || u_blendFrames) {
     vec4 previous = texture(u_source1, v_texCoord);
-    float strength = u_blendFrames ? 1.0 : BlendStrength;
+    float strength = u_blendFrames ? 1.0 : Blending;
 
     image = mix(image, previous, strength * 0.5);
   }

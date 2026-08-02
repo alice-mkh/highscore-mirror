@@ -16,8 +16,24 @@ Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.7
 Uniform Warp=vec2(0.0, 0.02)
 Uniform TVAspectRatio=1.333333333
-Uniform BlendStrength=0.75
-Uniform Convergence=0.0
+
+[Setting Blending]
+Name=Field Blending
+Description=Interlaced video only
+StartsSection=true
+Type=float
+Default=0.5
+Minimum=0.0
+Maximum=1.0
+Step=0.1
+
+[Setting Convergence]
+Name=Convergence
+Type=float
+Default=0.0
+Minimum=-1.0
+Maximum=1.0
+Step=0.1
 
 [Pass 1]
 Format=rgba16f

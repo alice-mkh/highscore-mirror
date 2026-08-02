@@ -42,13 +42,15 @@ namespace Highscore.VideoFilterUtils {
     }
 
     public Variant create_tv_settings (
+        bool is_crt,
         TVSignal signal_type,
         double brightness,
         double contrast,
         double saturation,
         double sharpness,
         double tint,
-        double noise
+        double noise,
+        double blending
     ) {
         var builder = new VariantBuilder (new VariantType ("a{sv}"));
 
@@ -59,6 +61,7 @@ namespace Highscore.VideoFilterUtils {
         builder.add ("{sv}", "Sharpness",  new Variant.double (sharpness));
         builder.add ("{sv}", "Tint",       new Variant.double (tint));
         builder.add ("{sv}", "Noise",      new Variant.double (noise));
+        builder.add ("{sv}", "Blending",   new Variant.double (blending));
 
         return builder.end ();
     }

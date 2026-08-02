@@ -90,6 +90,9 @@
     <key name="tv-noise" type="d">
       <default>1.0</default>
     </key>
+    <key name="crt-blending" type="d">
+      <default>0.5</default>
+    </key>
 
     <!-- Input -->
     <key name="touch-controls" type="b">

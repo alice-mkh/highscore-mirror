@@ -283,10 +283,13 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         var settings = game_settings.get_game_settings ();
         Adw.NavigationPage page;
 
-        if (VideoFilterUtils.is_tv_filter (item.id))
-            page = new TVSettingsPage (settings, true);
-        else
+        if (VideoFilterUtils.is_tv_filter (item.id)) {
+            var is_crt = VideoFilterUtils.is_crt_filter (item.id);
+
+            page = new TVSettingsPage (settings, is_crt, true);
+        } else {
             page = new VideoFilterSettingsPage (item.id, game);
+        }
 
         WidgetUtils.push_page (this, page);
     }

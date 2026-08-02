@@ -23,7 +23,6 @@ Uniform MaskBrightnessDark=0.3
 Uniform MaskBrightnessBright=0.7
 Uniform Warp=vec2(0.0, 0.02)
 Uniform TVAspectRatio=1.333333333
-Uniform BlendStrength=0.75
 Uniform Convergence=0.0
 
 [Setting SignalType]
@@ -82,6 +81,17 @@ Type=float
 Default=1.0
 Minimum=0.0
 Maximum=2.0
+Step=0.1
+
+[Setting Blending]
+Name=Field Blending
+Description=Interlaced video only
+StartsSection=true
+SectionTitle=CRT
+Type=float
+Default=0.5
+Minimum=0.0
+Maximum=1.0
 Step=0.1
 
 [Texture PCELut]

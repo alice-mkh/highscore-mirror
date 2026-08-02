@@ -120,6 +120,10 @@ public class Highscore.GameSettings : Object {
         get { return get_tv_double ("tv-noise"); }
     }
 
+    public double crt_blending {
+        get { return get_tv_double ("crt-blending"); }
+    }
+
     public GameSettings (Game game) {
         Object (game: game);
     }
@@ -178,6 +182,7 @@ public class Highscore.GameSettings : Object {
         register_double_setting ("tv-saturation");
         register_double_setting ("tv-tint");
         register_double_setting ("tv-noise");
+        register_double_setting ("crt-blending");
 
         setup_tv ();
 
@@ -269,6 +274,7 @@ public class Highscore.GameSettings : Object {
         update_setting ("tv-saturation");
         update_setting ("tv-tint");
         update_setting ("tv-noise");
+        update_setting ("crt-blending");
     }
 
     private void update_setting (string key) {
