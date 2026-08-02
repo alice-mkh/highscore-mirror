@@ -23,7 +23,7 @@ float blackman(int i) {
 
 // Sinc with rolloff (dsf)
 float luma_tap(int i, float resolution, float sharpness) {
-  float rolloff = 1.0 + (sharpness - 1.0) * 0.032;
+  float rolloff = 1.0 + (sharpness - 1.0) * 0.048;
   float maxh = float(KERNEL_SIZE * 2);
   float pow_a_n = pow(rolloff, maxh);
   /* quadratic mapping to reduce negative (blurring) range */
@@ -54,8 +54,10 @@ void hs_main() {
   float res = SignalType <= SIGNAL_COMPOSITE ? 0.15 : 0.7;
   float sum = 0.0;
 
+  float sharpness = Sharpness;
+
   for (int i = 0; i <= KERNEL_SIZE; i++) {
-    lumaFilter[i] = luma_tap(i, res, Sharpness);
+    lumaFilter[i] = luma_tap(i, res, sharpness);
     sum += lumaFilter[i];
   }
 
