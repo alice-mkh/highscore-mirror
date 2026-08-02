@@ -93,66 +93,31 @@ public class Highscore.GameSettings : Object {
     }
 
     public TVSignal tv_signal {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return (TVSignal) game_settings.get_enum ("tv-signal");
-
-            return (TVSignal) settings.get_enum ("tv-signal");
-        }
+        get { return (TVSignal) get_tv_enum ("tv-signal"); }
     }
 
     public double tv_brightness {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return game_settings.get_double ("tv-brightness");
-
-            return settings.get_double ("tv-brightness");
-        }
+        get { return get_tv_double ("tv-brightness"); }
     }
 
     public double tv_contrast {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return game_settings.get_double ("tv-contrast");
-
-            return settings.get_double ("tv-contrast");
-        }
+        get { return get_tv_double ("tv-contrast"); }
     }
 
     public double tv_sharpness {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return game_settings.get_double ("tv-sharpness");
-
-            return settings.get_double ("tv-sharpness");
-        }
+        get { return get_tv_double ("tv-sharpness"); }
     }
 
     public double tv_saturation {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return game_settings.get_double ("tv-saturation");
-
-            return settings.get_double ("tv-saturation");
-        }
+        get { return get_tv_double ("tv-saturation"); }
     }
 
     public double tv_tint {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return game_settings.get_double ("tv-tint");
-
-            return settings.get_double ("tv-tint");
-        }
+        get { return get_tv_double ("tv-tint"); }
     }
 
     public double tv_noise {
-        get {
-            if (local_console_video_filter != "" && !tv_defaults)
-                return game_settings.get_double ("tv-noise");
-
-            return settings.get_double ("tv-noise");
-        }
+        get { return get_tv_double ("tv-noise"); }
     }
 
     public GameSettings (Game game) {
@@ -420,6 +385,20 @@ public class Highscore.GameSettings : Object {
 
     public bool get_modified (string key, Hs.Platform? platform = null) {
         return get_game_settings_for_key (key, platform).get_user_value (key) != null;
+    }
+
+    private int get_tv_enum (string key) {
+        if (local_console_video_filter != "" && !tv_defaults)
+            return game_settings.get_enum (key);
+
+        return settings.get_enum (key);
+    }
+
+    private double get_tv_double (string key) {
+        if (local_console_video_filter != "" && !tv_defaults)
+            return game_settings.get_double (key);
+
+        return settings.get_double (key);
     }
 
     public void reset (string key, Hs.Platform? platform = null) {
