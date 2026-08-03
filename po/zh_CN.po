@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-07-24 21:34+0000\n"
-"PO-Revision-Date: 2026-07-25 08:10+0800\n"
+"POT-Creation-Date: 2026-08-02 09:38+0000\n"
+"PO-Revision-Date: 2026-08-03 10:42+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -101,7 +101,7 @@ msgid "_Properties"
 msgstr "属性(_P)"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:154
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:164
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "首选项(_P)"
@@ -163,7 +163,7 @@ msgstr "缺少固件"
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:652 src/application.vala:384
+#: src/display/display-page.vala:652 src/application.vala:375
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
@@ -871,7 +871,7 @@ msgid "Scanning…"
 msgstr "正在扫描…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:83
+#: src/properties/properties-main-page.vala:98
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -903,7 +903,7 @@ msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
 #: src/library/library-page.vala:25 src/library/library-page.vala:634
-#: src/application.vala:216
+#: src/application.vala:207
 msgid "All Games"
 msgstr "所有游戏"
 
@@ -2279,13 +2279,13 @@ msgstr "添加控制(_A)"
 msgid "Controls"
 msgstr "控制"
 
-#: src/preferences/controls/preferences-controls-page.blp:296
+#: src/preferences/controls/preferences-controls-page.blp:312
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
 msgid "Reset to Defaults"
 msgstr "重置为默认值"
 
-#: src/preferences/controls/preferences-controls-page.blp:301
+#: src/preferences/controls/preferences-controls-page.blp:317
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
@@ -2571,6 +2571,18 @@ msgstr "色调"
 msgid "Only applies to NTSC games"
 msgstr "仅应用于 NTSC 游戏"
 
+#: src/preferences/video/tv-settings-page.blp:137
+msgid "CRT"
+msgstr "CRT"
+
+#: src/preferences/video/tv-settings-page.blp:140
+msgid "Blend Fields"
+msgstr "混合域"
+
+#: src/preferences/video/tv-settings-page.blp:141
+msgid "Only applies to interlaced video"
+msgstr "仅应用于隔行扫描视频"
+
 #: src/preferences/video/video-filter-settings-page.blp:5
 msgid "Filter Settings"
 msgstr "滤镜设置"
@@ -2585,67 +2597,67 @@ msgstr "%s 设置"
 msgid "Properties"
 msgstr "属性"
 
-#: src/properties/properties-main-page.blp:49
+#: src/properties/properties-main-page.blp:58
 msgid "Remove Custom Cover"
 msgstr "移除自定义封面"
 
-#: src/properties/properties-main-page.blp:70
+#: src/properties/properties-main-page.blp:79
 msgid "Set Custom Cover…"
 msgstr "设置自定义封面…"
 
-#: src/properties/properties-main-page.blp:102
+#: src/properties/properties-main-page.blp:111
 msgid "Edit Title…"
 msgstr "编辑标题…"
 
-#: src/properties/properties-main-page.blp:129
+#: src/properties/properties-main-page.blp:139
 msgid "_Time Played"
 msgstr "游玩时间(_T)"
 
-#: src/properties/properties-main-page.blp:142
+#: src/properties/properties-main-page.blp:152
 msgid "_Controls"
 msgstr "控制(_C)"
 
-#: src/properties/properties-main-page.vala:79
+#: src/properties/properties-main-page.vala:94
 msgid "Edit Title"
 msgstr "编辑标题"
 
-#: src/properties/properties-main-page.vala:80
+#: src/properties/properties-main-page.vala:95
 msgid "Enter a new title for this game"
 msgstr "为该游戏输入新标题"
 
-#: src/properties/properties-main-page.vala:84 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:99 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "重命名(_R)"
 
-#: src/properties/properties-main-page.vala:94
+#: src/properties/properties-main-page.vala:109
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "输入名称"
 
-#: src/properties/properties-main-page.vala:100
+#: src/properties/properties-main-page.vala:115
 msgid "Reset title"
 msgstr "重置标题"
 
-#: src/properties/properties-main-page.vala:139
+#: src/properties/properties-main-page.vala:154
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "重命名游戏失败：%s"
 
-#: src/properties/properties-main-page.vala:150
+#: src/properties/properties-main-page.vala:165
 msgid "Select Cover"
 msgstr "选择封面"
 
-#: src/properties/properties-main-page.vala:155
+#: src/properties/properties-main-page.vala:170
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/properties/properties-main-page.vala:182
+#: src/properties/properties-main-page.vala:197
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "设置自定义封面失败：%s"
 
-#: src/properties/properties-main-page.vala:195
+#: src/properties/properties-main-page.vala:210
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "移除自定义封面失败：%s"
@@ -2930,7 +2942,7 @@ msgstr "巴西"
 #. "region:europe", "region:france", "region:brazil". Any other
 #. values are unsupported. If none of the regions fit, open an
 #. issue.
-#: src/utils/region.vala:89
+#: src/utils/region.vala:100
 msgid "region:north-america"
 msgstr "region:asia"
 
@@ -3120,51 +3132,47 @@ msgstr "X"
 msgid "%.01lf%% complete"
 msgstr "完成 %.01lf%%"
 
-#: src/application.vala:30
+#: src/application.vala:31
 msgid "Launch the game with specified uid"
 msgstr "使用指定 uid 启动游戏"
 
-#: src/application.vala:31
+#: src/application.vala:32
 msgid "Show games with the given filter"
 msgstr "显示具有指定筛选条件的游戏"
-
-#: src/application.vala:32
-msgid "Show the current version of Highscore"
-msgstr "显示高分榜的当前版本"
 
 #: src/application.vala:33
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: src/application.vala:190 src/application.vala:297
+#: src/application.vala:181 src/application.vala:288
 msgid "Failed to open game"
 msgstr "打开游戏失败"
 
-#: src/application.vala:238
+#: src/application.vala:229
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:339
+#: src/application.vala:330
 msgid "Missing Media"
 msgstr "缺失媒体"
 
-#: src/application.vala:342
+#: src/application.vala:333
 msgid "Add Files"
 msgstr "添加文件"
 
-#: src/application.vala:344
+#: src/application.vala:335
 msgid "Drop Media to Open"
 msgstr "拖放媒体以打开"
 
-#: src/application.vala:454
+#: src/application.vala:445
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Alice Mikhaylenko https://nyaa.place/"
 
-#: src/application.vala:455
+#: src/application.vala:446
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:462
+#: src/application.vala:453
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -3172,21 +3180,21 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2026."
 
-#: src/application.vala:467
+#: src/application.vala:458
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:472
+#: src/application.vala:463
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:487
+#: src/application.vala:478
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
-#: src/application.vala:493
+#: src/application.vala:484
 msgid "LCD Color Correction Shaders"
 msgstr "LCD 色彩校正着色器"
 
@@ -3242,6 +3250,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:136
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Show the current version of Highscore"
+#~ msgstr "显示高分榜的当前版本"
 
 #, c-format
 #~ msgid "%s"
@@ -3307,9 +3318,6 @@ msgstr "游戏已添加"
 
 #~ msgid "LT"
 #~ msgstr "LT"
-
-#~ msgid "RT"
-#~ msgstr "RT"
 
 #~ msgid "L2"
 #~ msgstr "L2"
