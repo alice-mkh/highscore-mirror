@@ -310,6 +310,8 @@ public class Highscore.Runner : Object {
             return;
         }
 
+        frame_number = new_frame_number;
+
         var region = video_buffer.get_region ();
         double aspect_ratio = video_buffer.get_aspect_ratio ();
         bool flipped = video_buffer.get_flipped ();
