@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-07-19 18:07+0000\n"
-"PO-Revision-Date: 2026-07-24 20:22+0300\n"
+"POT-Creation-Date: 2026-08-02 09:38+0000\n"
+"PO-Revision-Date: 2026-08-03 09:54+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -43,7 +43,6 @@ msgstr ""
 "game;player;retro;гра;відеогра;відео;гравець;програвач;ретро;застарілі;"
 
 #: data/app.drey.Highscore.metainfo.xml.in.in:8
-#| msgid "Alice Mikhaylenko https://nyaa.place/"
 msgid "Alice Mikhaylenko, et al."
 msgstr "Еліс Михайленко та інші"
 
@@ -102,7 +101,7 @@ msgid "_Properties"
 msgstr "В_ластивості"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:154
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:164
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Налаштування"
@@ -164,7 +163,7 @@ msgstr "Немає мікропрограми"
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:652 src/application.vala:384
+#: src/display/display-page.vala:652 src/application.vala:375
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
@@ -872,7 +871,7 @@ msgid "Scanning…"
 msgstr "Сканування…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:83
+#: src/properties/properties-main-page.vala:98
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -904,7 +903,7 @@ msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
 #: src/library/library-page.vala:25 src/library/library-page.vala:634
-#: src/application.vala:216
+#: src/application.vala:207
 msgid "All Games"
 msgstr "Усі ігри"
 
@@ -2305,13 +2304,13 @@ msgstr "_Додати керування"
 msgid "Controls"
 msgstr "Керування"
 
-#: src/preferences/controls/preferences-controls-page.blp:296
+#: src/preferences/controls/preferences-controls-page.blp:312
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
 msgid "Reset to Defaults"
 msgstr "Повернути типові значення"
 
-#: src/preferences/controls/preferences-controls-page.blp:301
+#: src/preferences/controls/preferences-controls-page.blp:317
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
@@ -2597,6 +2596,21 @@ msgstr "Зміна відтінку"
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
+#: src/preferences/video/tv-settings-page.blp:137
+#| msgid "RT"
+msgid "CRT"
+msgstr "ЕПТ"
+
+#: src/preferences/video/tv-settings-page.blp:140
+#| msgid "_Blend Frames"
+msgid "Blend Fields"
+msgstr "Змішати поля"
+
+#: src/preferences/video/tv-settings-page.blp:141
+#| msgid "Only applies to NTSC games"
+msgid "Only applies to interlaced video"
+msgstr "Стосується лише черезрядкового відео"
+
 #: src/preferences/video/video-filter-settings-page.blp:5
 msgid "Filter Settings"
 msgstr "Параметри фільтрування"
@@ -2611,67 +2625,67 @@ msgstr "Параметри %s"
 msgid "Properties"
 msgstr "Властивості"
 
-#: src/properties/properties-main-page.blp:49
+#: src/properties/properties-main-page.blp:58
 msgid "Remove Custom Cover"
 msgstr "Вилучити нетипову обкладинку"
 
-#: src/properties/properties-main-page.blp:70
+#: src/properties/properties-main-page.blp:79
 msgid "Set Custom Cover…"
 msgstr "Встановити власну обкладинку…"
 
-#: src/properties/properties-main-page.blp:102
+#: src/properties/properties-main-page.blp:111
 msgid "Edit Title…"
 msgstr "Змінити заголовок…"
 
-#: src/properties/properties-main-page.blp:129
+#: src/properties/properties-main-page.blp:139
 msgid "_Time Played"
 msgstr "_Час у грі"
 
-#: src/properties/properties-main-page.blp:142
+#: src/properties/properties-main-page.blp:152
 msgid "_Controls"
 msgstr "_Керування"
 
-#: src/properties/properties-main-page.vala:79
+#: src/properties/properties-main-page.vala:94
 msgid "Edit Title"
 msgstr "Змінити заголовок"
 
-#: src/properties/properties-main-page.vala:80
+#: src/properties/properties-main-page.vala:95
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties/properties-main-page.vala:84 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:99 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "Перей_менувати"
 
-#: src/properties/properties-main-page.vala:94
+#: src/properties/properties-main-page.vala:109
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "Введіть назву"
 
-#: src/properties/properties-main-page.vala:100
+#: src/properties/properties-main-page.vala:115
 msgid "Reset title"
 msgstr "Скинути заголовок"
 
-#: src/properties/properties-main-page.vala:139
+#: src/properties/properties-main-page.vala:154
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
 
-#: src/properties/properties-main-page.vala:150
+#: src/properties/properties-main-page.vala:165
 msgid "Select Cover"
 msgstr "Виберіть обкладинку"
 
-#: src/properties/properties-main-page.vala:155
+#: src/properties/properties-main-page.vala:170
 msgid "Image Files"
 msgstr "Файли зображень"
 
-#: src/properties/properties-main-page.vala:182
+#: src/properties/properties-main-page.vala:197
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Не вдалося встановити нетипову обкладинку: %s"
 
-#: src/properties/properties-main-page.vala:195
+#: src/properties/properties-main-page.vala:210
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
@@ -2960,7 +2974,7 @@ msgstr "Бразилія"
 #. "region:europe", "region:france", "region:brazil". Any other
 #. values are unsupported. If none of the regions fit, open an
 #. issue.
-#: src/utils/region.vala:89
+#: src/utils/region.vala:100
 msgid "region:north-america"
 msgstr "region:europe"
 
@@ -3159,69 +3173,65 @@ msgstr "X"
 msgid "%.01lf%% complete"
 msgstr "Виконано на %.01lf%%"
 
-#: src/application.vala:30
+#: src/application.vala:31
 msgid "Launch the game with specified uid"
 msgstr "Запустити гру з вказаним UID"
 
-#: src/application.vala:31
+#: src/application.vala:32
 msgid "Show games with the given filter"
 msgstr "Показати ігри за вказаним фільтром"
-
-#: src/application.vala:32
-msgid "Show the current version of Highscore"
-msgstr "Показати поточну версію «Highscore»"
 
 #: src/application.vala:33
 msgid "[FILE…]"
 msgstr "[ФАЙЛ…]"
 
-#: src/application.vala:190 src/application.vala:297
+#: src/application.vala:181 src/application.vala:288
 msgid "Failed to open game"
 msgstr "Не вдалося відкрити гру"
 
-#: src/application.vala:238
+#: src/application.vala:229
 msgid "Open Game"
 msgstr "Відкрити гру"
 
-#: src/application.vala:339
+#: src/application.vala:330
 msgid "Missing Media"
 msgstr "Немає мультимедіа"
 
-#: src/application.vala:342
+#: src/application.vala:333
 msgid "Add Files"
 msgstr "Додати файли"
 
-#: src/application.vala:344
+#: src/application.vala:335
 msgid "Drop Media to Open"
 msgstr "Скиньте мультимедіа для відкриття"
 
-#: src/application.vala:454
+#: src/application.vala:445
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Еліс Михайленко https://nyaa.place/"
 
-#: src/application.vala:455
+#: src/application.vala:446
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:462
+#: src/application.vala:453
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
-#: src/application.vala:467
+#: src/application.vala:458
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:472
+#: src/application.vala:463
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:487
+#: src/application.vala:478
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
-#: src/application.vala:493
+#: src/application.vala:484
 msgid "LCD Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів рідкокристалічного дисплея"
 
@@ -3277,6 +3287,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:136
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Show the current version of Highscore"
+#~ msgstr "Показати поточну версію «Highscore»"
 
 #, c-format
 #~ msgid "%s"
@@ -3342,9 +3355,6 @@ msgstr "Додано гру"
 
 #~ msgid "LT"
 #~ msgstr "LT"
-
-#~ msgid "RT"
-#~ msgstr "РЧ"
 
 #~ msgid "L2"
 #~ msgstr "L2"
