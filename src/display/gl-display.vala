@@ -63,9 +63,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private bool screens_changed;
 
-    private int last_width;
-    private int last_height;
-
     private bool context_recreated;
     private bool will_clear_snapshot;
 
@@ -460,32 +457,40 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         invalidate_and_queue_render ();
     }
 
-    private void recreate_frame_framebuffers (FrameData frame, Screen[] screens) {
+    private void maybe_recreate_frame_framebuffers (FrameData frame, Screen[] screens) {
         var filter_mode = video_filter.filter_mode;
         var wrap_mode = video_filter.wrap_mode;
+        bool recreated = false;
 
         for (int i = 0; i < screens.length; i++) {
             var screen = screens[i];
 
-            int w = (int) Math.ceil (last_width * screen.area.size.width);
-            int h = (int) Math.ceil (last_height * screen.area.size.height);
+            int w = (int) Math.ceil (frame.texture.width * screen.area.size.width);
+            int h = (int) Math.ceil (frame.texture.height * screen.area.size.height);
+
+            if (w == frame.framebuffers[i].width &&
+                h == frame.framebuffers[i].height) {
+                continue;
+            }
 
             frame.framebuffers[i].bind ();
             frame.framebuffers[i].create_texture (
                 w, h, filter_mode, filter_mode, wrap_mode, RGBA8
             );
+
+            recreated = true;
         }
 
         GLFramebuffer.unbind ();
 
-        frame.invalidated = true;
+        frame.invalidated |= recreated;
     }
 
     private FrameData create_frame (GLTexture texture) {
         var frame = new FrameData (texture, screens.length);
 
         if (video_filter != null) {
-            recreate_frame_framebuffers (frame, screens);
+            maybe_recreate_frame_framebuffers (frame, screens);
             attach_buffers ();
         }
 
@@ -763,7 +768,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 if (last_frame != null &&
                     current_frame != null &&
                     !last_frame.size_equal (current_frame)) {
-                    recreate_frame_framebuffers (last_frame, screens);
+                    maybe_recreate_frame_framebuffers (last_frame, screens);
                     last_frame.invalidated = true;
                     attach_buffers ();
                 }
@@ -847,7 +852,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 if (last_texture_frame != null &&
                     next_history_frames[frame.dmabuf] != null &&
                     !last_texture_frame.size_equal (next_history_frames[frame.dmabuf])) {
-                    recreate_frame_framebuffers (last_texture_frame, screens);
+                    maybe_recreate_frame_framebuffers (last_texture_frame, screens);
                     attach_buffers ();
                     last_texture_frame.invalidated = true;
                 }
@@ -1022,23 +1027,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             prepare_filter_recreated = false;
         }
 
-        if (current_frame.texture.width != last_width ||
-            current_frame.texture.height != last_height ||
-            screens_changed ||
-            filter_changed ||
-            context_recreated) {
-            last_width = current_frame.texture.width;
-            last_height = current_frame.texture.height;
+        maybe_recreate_frame_framebuffers (current_frame, screens);
 
-            recreate_frame_framebuffers (current_frame, screens);
+        int dmabuf = current_frame.frame.dmabuf;
+        if (dmabuf >= 0 && next_history_frames[dmabuf] != null)
+            maybe_recreate_frame_framebuffers (next_history_frames[dmabuf], screens);
 
-            foreach (var frame in next_history_frames) {
-                if (frame != null)
-                    recreate_frame_framebuffers (frame, screens);
-            }
-
-            attach_buffers ();
-        }
+        attach_buffers ();
 
         VideoFilter.ScreenSize[] sizes = {};
 
@@ -1373,8 +1368,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 float warped_x, warped_y;
 
                 VideoFilterUtils.warp_pointer_crt (
-                    last_width * screens[i].area.size.width,
-                    last_height * screens[i].area.size.height,
+                    current_frame.texture.width * screens[i].area.size.width,
+                    current_frame.texture.height * screens[i].area.size.height,
                     (float) current_frame.frame.aspect_ratio,
                     overscan,
                     point.x, point.y,
@@ -1640,7 +1635,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         make_current ();
 
         var frame_data = new FrameData (current_frame.texture, screens.length);
-        recreate_frame_framebuffers (frame_data, screens);
+        maybe_recreate_frame_framebuffers (frame_data, screens);
 
         draw_first_pass (frame_data, screenshot_screen_set, screens, layout_result);
 
