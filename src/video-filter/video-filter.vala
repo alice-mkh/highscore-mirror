@@ -623,7 +623,9 @@ public class Highscore.VideoFilter : Object {
         }
 
         var orig = get_pass_output (original_pass, frame, screen);
-        bind_fb_texture (shader, next_texture, "u_original", orig);
+
+        if (orig != null)
+            bind_fb_texture (shader, next_texture, "u_original", orig);
 
         if (pass > 0) {
             var prev_pass_desc = description.get_passes ()[pass - 1];
@@ -648,8 +650,8 @@ public class Highscore.VideoFilter : Object {
                     );
                 }
             }
-        } else {
-            bind_fb_texture (shader, next_texture, "u_source", orig);
+        } else if (orig != null) {
+           bind_fb_texture (shader, next_texture, "u_source", orig);
         }
 
         for (int j = 0; j < history_frames; j++) {
