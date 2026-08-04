@@ -152,8 +152,10 @@ public class Highscore.CoreRegistry : Object {
 
         var preferred_core = settings.get_string ("preferred-core");
 
-        if (preferred_core in cores)
+        if (preferred_core in cores &&
+            platform.platform in cores[preferred_core].get_platforms ()) {
             return cores[preferred_core];
+        }
 
         return null;
     }
