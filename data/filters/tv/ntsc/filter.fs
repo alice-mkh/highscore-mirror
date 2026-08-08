@@ -11,7 +11,7 @@ vec4 hs_main() {
 
     // Re-modulate chroma and subtract it from luma to cancel out crosstalk
     // See https://forums.nesdev.org/viewtopic.php?p=79812#p79812
-    vec2 chroma = yiq.yz * colorburst;
+    vec2 chroma = yiq.yz * colorburst * 0.5;
     yiq.x -= chroma.x + chroma.y;
   }
 

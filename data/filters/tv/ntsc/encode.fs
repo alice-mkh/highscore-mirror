@@ -4,7 +4,6 @@
 // Heavily modified to improve accuracy and add PAL support
 
 #include "defs.inc"
-#include "noise.inc"
 
 in vec2 originalTexCoord;
 
@@ -79,9 +78,6 @@ vec4 hs_main() {
 
   if (SignalType <= SIGNAL_COMPOSITE) {
     float signal = dot(yuv, vec3(1.0, colorburst));
-
-    if (SignalType == SIGNAL_RF)
-      signal += getRFNoise(v_texCoord);
 
     return vec4(signal, 0.0, 0.0, 0.0);
   }

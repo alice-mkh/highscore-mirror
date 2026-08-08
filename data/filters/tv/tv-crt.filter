@@ -10,7 +10,7 @@ Overscan=keep
 Grayscale=false
 DeinterlacePass=Phosphor
 DeinterlaceFrames=1
-Passes=11
+Passes=12
 
 # NTSC uniforms
 Uniform Padding=1.0
@@ -119,7 +119,6 @@ Fragment=ntsc/colorburst.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Modulo=100
 Vertex=ntsc/colorburst-encode.vs
 Fragment=ntsc/encode.fs
 
@@ -127,9 +126,17 @@ Fragment=ntsc/encode.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Fragment=ntsc/separate.fs
+Modulo=100
+Vertex=ntsc/bandwidth.vs
+Fragment=ntsc/bandwidth.fs
 
 [Pass 5]
+Width=100%
+Height=100%
+Format=rgba16f
+Fragment=ntsc/separate.fs
+
+[Pass 6]
 Width=100%
 Height=100%
 Filter=nearest
@@ -137,40 +144,40 @@ Format=rgba16f
 Vertex=ntsc/decode-chroma.vs
 Fragment=ntsc/decode-chroma.fs
 
-[Pass 6]
+[Pass 7]
 Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=ntsc/filter.fs
 
-[Pass 7]
+[Pass 8]
 Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/decode-luma.vs
 Fragment=ntsc/decode-luma.fs
 
-[Pass 8]
+[Pass 9]
 Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
 
-[Pass 9]
+[Pass 10]
 Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=crt/blank-overscan.fs
 
-[Pass 10]
+[Pass 11]
 Format=rgba16f
 Vertex=crt/field.vs
 Fragment=crt/field.fs
 
-[Pass 11]
+[Pass 12]
 Name=Phosphor
 Vertex=crt/finalize.vs
 Fragment=crt/finalize.fs

@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/guest/
 Overscan=keep
 Grayscale=false
 DeinterlaceAfter=Finalize
-Passes=9
+Passes=10
 
 Uniform Padding=1.0
 Uniform ClampLimit=1.0
@@ -97,7 +97,6 @@ Fragment=ntsc/colorburst.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Modulo=100
 Vertex=ntsc/colorburst-encode.vs
 Fragment=ntsc/encode.fs
 
@@ -105,9 +104,18 @@ Fragment=ntsc/encode.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Fragment=ntsc/separate.fs
+Modulo=100
+Vertex=ntsc/bandwidth.vs
+Fragment=ntsc/bandwidth.fs
 
 [Pass 5]
+Width=100%
+Height=100%
+Format=rgba16f
+Filter=linear
+Fragment=ntsc/separate.fs
+
+[Pass 6]
 Width=100%
 Height=100%
 Filter=nearest
@@ -115,27 +123,27 @@ Format=rgba16f
 Vertex=ntsc/decode-chroma.vs
 Fragment=ntsc/decode-chroma.fs
 
-[Pass 6]
+[Pass 7]
 Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
 Fragment=ntsc/filter.fs
 
-[Pass 7]
+[Pass 8]
 Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/decode-luma.vs
 Fragment=ntsc/decode-luma.fs
 
-[Pass 8]
+[Pass 9]
 Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
 
-[Pass 9]
+[Pass 10]
 Filter=nearest
 Wrap=edge
 Fragment=../aann/aann.fs

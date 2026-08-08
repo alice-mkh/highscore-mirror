@@ -14,10 +14,10 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_SVIDEO) {
     vec2 signal = texture(u_source, v_texCoord).xy;
 
-    return vec4(signal.x, signal.y * colorburst * 2.0, 0.0);
+    return vec4(signal.x, signal.y * colorburst * 4.0, 0.0);
   }
 
   float signal = texture(u_source, v_texCoord).x;
 
-  return vec4(signal, signal * colorburst * 2.0, 0.0);
+  return vec4(signal, signal * colorburst * 4.0, 0.0);
 }
