@@ -6,6 +6,7 @@ vec4 hs_main() {
 
   vec3 yiq = texture(u_source, v_texCoord).xyz;
 
+#if YC_SEPARATION == YC_SUBTRACT
   if (SignalType <= SIGNAL_COMPOSITE) {
     vec2 colorburst = texture(u_passOutputColorburst, v_texCoord).zw;
 
@@ -14,6 +15,7 @@ vec4 hs_main() {
     vec2 chroma = yiq.yz * colorburst * 0.5;
     yiq.x -= chroma.x + chroma.y;
   }
+#endif
 
   if (u_region == REGION_PAL) {
     // Delay-line technique - remove Hanover bars by averaging chroma from
