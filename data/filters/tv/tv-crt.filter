@@ -141,8 +141,8 @@ Width=100%
 Height=100%
 Filter=nearest
 Format=rgba16f
-Vertex=ntsc/decode-chroma.vs
-Fragment=ntsc/decode-chroma.fs
+Vertex=ntsc/chroma-lowpass.vs
+Fragment=ntsc/chroma-lowpass.fs
 
 [Pass 7]
 Width=100%
@@ -155,8 +155,8 @@ Fragment=ntsc/filter.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=ntsc/decode-luma.vs
-Fragment=ntsc/decode-luma.fs
+Vertex=ntsc/sharpen.vs
+Fragment=ntsc/sharpen.fs
 
 [Pass 9]
 Width=100%
