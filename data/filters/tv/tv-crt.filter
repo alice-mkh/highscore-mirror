@@ -134,6 +134,7 @@ Fragment=ntsc/bandwidth.fs
 Width=100%
 Height=100%
 Format=rgba16f
+Vertex=ntsc/separate.vs
 Fragment=ntsc/separate.fs
 
 [Pass 6]

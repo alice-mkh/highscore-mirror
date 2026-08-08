@@ -48,10 +48,15 @@ void hs_main() {
   float sum = 0.0;
   float res;
 
-  if (SignalType >= SIGNAL_SVIDEO)
+  if (SignalType >= SIGNAL_SVIDEO) {
     res = 0.7;
-  else
-    res = 0.15;
+  } else {
+#if YC_SEPARATION == YC_SUBTRACT
+    res = 0.3;
+#else
+    res = 0.7;
+#endif
+  }
 
   for (int i = 0; i <= TAPS; i++) {
     filter[i] = sharpen(TAPS - i, res, Sharpness);
