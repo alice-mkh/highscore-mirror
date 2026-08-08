@@ -46,20 +46,27 @@ float sharpen(int i, float resolution, float sharpness) {
 
 void hs_main() {
   float sum = 0.0;
-  float res;
+  float res, sharpnessMultiplier;
 
   if (SignalType >= SIGNAL_SVIDEO) {
     res = 0.7;
   } else {
-#if YC_SEPARATION == YC_SUBTRACT
-    res = 0.3;
-#else
+#if YC_SEPARATION == YC_COMB
     res = 0.7;
+#else
+    res = 0.15;
 #endif
   }
 
+  sharpnessMultiplier = 1.0;
+
+#if YC_SEPARATION == YC_NOTCH
+  if (SignalType <= SIGNAL_COMPOSITE)
+    sharpnessMultiplier = 1.5;
+#endif
+
   for (int i = 0; i <= TAPS; i++) {
-    filter[i] = sharpen(TAPS - i, res, Sharpness);
+    filter[i] = sharpen(TAPS - i, res, Sharpness * sharpnessMultiplier);
     sum += filter[i];
   }
 
