@@ -1,37 +1,35 @@
-const mat3 yiq_mat = mat3(
-  0.2989,  0.5870,  0.1140,
-  0.5959, -0.2744, -0.3216,
-  0.2115, -0.5229,  0.3114
+// https://en.wikipedia.org/wiki/YIQ#FCC_NTSC_Standard_(SMPTE_C)
+
+mat3 rgb_to_yiq = mat3(
+  0.3,    0.59,    0.11,
+  0.599, -0.2773, -0.3217,
+  0.213, -0.5251,  0.3121
 );
 
-const mat3 yiq2rgb_mat = mat3(
-  1.0, 0.956, 0.6210,
-  1.0, -0.2720, -0.6474,
-  1.0, -1.1060, 1.7046
+mat3 yiq_to_rgb = mat3(
+  1.0,  0.9469,  0.6236,
+  1.0, -0.2748, -0.6357,
+  1.0, -1.1,     1.7
 );
 
-vec3 rotate_hue(vec3 yuv, float angle) {
-  mat3 rotate_mat = mat3(
-    1.0,  0.0,        0.0,
-    0.0, -sin(angle), cos(angle),
-    0.0,  cos(angle), sin(angle)
-  );
+// https://en.wikipedia.org/wiki/Y%E2%80%B2UV#SDTV_with_BT.470
 
-  return yuv * rotate_mat;
-}
+mat3 rgb_to_yuv = mat3(
+  0.299,    0.587,    0.114,
+ -0.14713, -0.28886,  0.436,
+  0.615,   -0.51499, -0.10001
+);
+
+mat3 yuv_to_rgb = mat3(
+  1.0,  0.0,      1.13983,
+  1.0, -0.39465, -0.58060,
+  1.0,  2.03211,  0.0
+);
 
 vec3 rgb2yuv(vec3 rgb) {
-  vec3 yuv = rgb * yiq_mat;
-
-  if (u_region == REGION_PAL)
-    yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
-
-  return yuv;
+  return rgb * (u_region == REGION_PAL ? rgb_to_yuv : rgb_to_yiq);
 }
 
 vec3 yuv2rgb(vec3 yuv) {
-  if (u_region == REGION_PAL)
-    yuv = rotate_hue(yuv, 33.0 * PI / 180.0);
-
-  return yuv * yiq2rgb_mat;
+  return yuv * (u_region == REGION_PAL ? yuv_to_rgb : yiq_to_rgb);
 }

@@ -1,8 +1,3 @@
-// NTSC-Adaptive
-// based on Themaister's NTSC shader
-
-// Heavily modified to improve accuracy and add PAL support
-
 #include "defs.inc"
 
 in vec2 originalTexCoord;

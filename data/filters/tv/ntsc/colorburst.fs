@@ -1,8 +1,3 @@
-// NTSC-Adaptive
-// based on Themaister's NTSC shader
-
-// Heavily modified to improve accuracy and add PAL support
-
 #include "defs.inc"
 #include "noise.inc"
 
@@ -10,9 +5,9 @@ uniform float Tint;
 
 in vec2 originalTexCoord;
 
-float getColorburstPhase(vec2 uv) {
-  vec2 pix_no = uv * u_originalSize.xy;
-  float line = pix_no.y;
+float getColorburstPhase() {
+  vec2 pos = v_texCoord * u_originalSize.xy;
+  float line = pos.y;
 
   // Prevent rounding errors
   line *= 1.0001;
@@ -23,12 +18,11 @@ float getColorburstPhase(vec2 uv) {
   float lineOffset = u_colorburst.y;
   float frameOffset = u_colorburst.z;
 
-  return (pix_no.x / cycleLength + lineOffset * line + frameOffset) * 2.0 * PI;
+  return (pos.x / cycleLength + lineOffset * line + frameOffset) * 2.0 * PI;
 }
 
-float getVPhase(vec2 uv) {
-  float y = uv.y * u_originalSize.y;
-  float line = y;
+float getVPhase() {
+  float line = v_texCoord.y * u_originalSize.y;
 
   line = floor(line + 0.25);
 
@@ -47,7 +41,7 @@ vec4 hs_main() {
     return vec4(0.0);
 
   float phase, phaseDec;
-  phase = phaseDec = getColorburstPhase(v_texCoord);
+  phase = phaseDec = getColorburstPhase();
 
   vec3 yuv = texture(u_source, v_texCoord).xyz;
   phase += getDifferentialPhaseDistortion(yuv.x);
@@ -57,7 +51,7 @@ vec4 hs_main() {
 
   float vPhase;
   if (u_region == REGION_PAL)
-    vPhase = PI * getVPhase(v_texCoord);
+    vPhase = PI * getVPhase();
   else
     vPhase = 0.0;
 
