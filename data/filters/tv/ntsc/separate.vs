@@ -34,10 +34,18 @@ float sinc(float x) {
 }
 
 float lowpassLuma(int i, float cutoff) {
+#if YC_SEPARATION != YC_NOTCH
+  return (i == 0) ? 1.0 : 0.0;
+#endif
+
   return sinc(2.0 * PI * cutoff * float(i)) * hamming(i + TAPS);
 }
 
 float lowpassChroma(int i, float cutoff) {
+#if YC_SEPARATION == YC_COMB
+  return (i == 0) ? 1.0 : 0.0;
+#endif
+
   return sinc(2.0 * PI * cutoff * float(i)) * blackman(i + TAPS);
 }
 
