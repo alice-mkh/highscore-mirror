@@ -4,17 +4,18 @@
 
 out float filter[TAPS + 1];
 
-float hamming(int n) {
-  float x = 2.0 * PI * float(n) / float(TAPS * 2);
+// Based on Blargg's NTSC filter, licensed as LGPL-2.1-or-later
+float gaussian(int i) {
+  float x = float(i);
 
-  return 0.54 - 0.46 * cos(x);
+  return exp(-0.03125 * x * x);
 }
 
 void hs_main() {
   float sum = 0.0;
 
   for (int i = 0; i <= TAPS; i++) {
-    filter[i] = hamming(TAPS - i);
+    filter[i] = gaussian(i);
     sum += filter[i];
   }
 
