@@ -492,14 +492,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private FrameData create_frame (GLTexture texture) {
-        var frame = new FrameData (texture, screens.length);
-
-        if (video_filter != null) {
-            maybe_recreate_frame_framebuffers (frame, screens);
-            attach_buffers ();
-        }
-
-        return frame;
+        return new FrameData (texture, screens.length);
     }
 
     private void copy_frame (FrameData src, ref FrameData? dest) {
@@ -773,7 +766,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 if (last_frame != null &&
                     current_frame != null &&
                     !last_frame.size_equal (current_frame)) {
-                    maybe_recreate_frame_framebuffers (last_frame, screens);
                     last_frame.invalidated = true;
                     attach_buffers ();
                 }
