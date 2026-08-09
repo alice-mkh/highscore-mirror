@@ -328,6 +328,11 @@ public class Highscore.Snapshot : Object {
                 interlacing = NONE;
         }
 
+        double volume = 0.0;
+
+        if (keyfile.has_key (group, "Volume"))
+            volume = keyfile.get_double (group, "Volume");
+
         Colorburst colorburst = {};
 
         if (keyfile.has_group (colorburst_group)) {
@@ -372,7 +377,7 @@ public class Highscore.Snapshot : Object {
 
         return new Frame (
             null, -1, -1, region, aspect_ratio, flipped,
-            interlacing, overscan, colorburst, -1
+            interlacing, overscan, colorburst, volume
         );
     }
 
@@ -498,6 +503,8 @@ public class Highscore.Snapshot : Object {
             default:
                 assert_not_reached ();
         }
+
+        keyfile.set_double (group, "Volume", frame.volume);
 
         keyfile.set_double (colorburst_group, "Cycle Length", frame.colorburst.cycle_length);
         keyfile.set_double (colorburst_group, "Line Offset",  frame.colorburst.line_offset);
