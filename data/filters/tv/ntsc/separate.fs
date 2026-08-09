@@ -25,11 +25,7 @@ vec4 separateNotch(vec2 colorburst) {
 
   yc /= sum;
 
-#if YC_SEPARATION == YC_SUBTRACT
-  return vec4(signal.x, -yc.y * colorburst * 1.25, 0.0);
-#else
   return vec4(yc.x, -yc.y * colorburst * 1.25, 0.0);
-#endif
 }
 
 #if YC_SEPARATION == YC_COMB
