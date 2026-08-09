@@ -1,14 +1,5 @@
-float getNominalWidth() {
-  float width = u_originalSize.x - u_overscan.x - u_overscan.z;
-
-  if (u_platform == PLATFORM_NINTENDO_64 && width < 480.0)
-    return width * 0.5;
-
-  return width;
-}
-
 float getScale() {
-  float width = getNominalWidth();
+  float width = u_originalSize.x - u_overscan.x - u_overscan.z;
 
   if (width < 200.0)
     return 4.0;
