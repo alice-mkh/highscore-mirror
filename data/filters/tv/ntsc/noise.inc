@@ -6,13 +6,10 @@ float rand(vec2 uv) {
 }
 
 float getRFNoise(vec2 uv) {
-  float noiseLevel = mix(0.0, 0.08, Noise * Noise * 0.5);
+  float noiseLevel = mix(0.0, 0.03, Noise * Noise);
 
-  float waves = sin((uv.x + float(u_phase) * 0.17) * 250.0 * PI + uv.y * 50.0) * 0.5;
+  float waves = sin((uv.x + float(u_phase) * 0.4) * 201.0 * PI + uv.y * 50.0);
   float noise = rand(uv + vec2(0.0, 1.0 + float(u_phase) * 0.1));
 
-  if (abs(u_volume) > 0.0)
-    uv.x *= (0.004 + abs(u_volume) * 0.001);
-
-  return noiseLevel * mix(waves, noise, 0.3 + 0.5 * abs(u_volume));
+  return noiseLevel * mix(waves, noise, clamp(1.5 * abs(u_volume), 0.0, 1.0));
 }
