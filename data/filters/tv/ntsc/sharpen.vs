@@ -53,7 +53,7 @@ void hs_main() {
 #if YC_SEPARATION == YC_COMB
     res = 0.7;
 #else
-    res = (u_region == REGION_PAL ? 0.5 : 0.45);
+    res = (u_region == REGION_PAL ? 0.25 : 0.2);
 #endif
   } else {
 #if YC_SEPARATION == YC_COMB
