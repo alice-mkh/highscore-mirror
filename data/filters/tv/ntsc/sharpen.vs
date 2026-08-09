@@ -16,7 +16,7 @@ float blackman(int n) {
 // Sinc with rolloff (dsf)
 // Based on Blargg's NTSC filter, licensed as LGPL-2.1-or-later
 float sharpen(int i, float resolution, float sharpness) {
-  float rolloff = 1.0 + (sharpness - 1.0) * 0.048;
+  float rolloff = 1.0 + (sharpness - 1.0) * 0.032;
   float maxh = float(TAPS * 2);
   float pow_a_n = pow(rolloff, maxh);
   /* quadratic mapping to reduce negative (blurring) range */
@@ -49,11 +49,17 @@ void hs_main() {
 
   if (SignalType >= SIGNAL_SVIDEO) {
     res = 0.7;
+  } else if (SignalType == SIGNAL_COMPOSITE) {
+#if YC_SEPARATION == YC_COMB
+    res = 0.7;
+#else
+    res = (u_region == REGION_PAL ? 0.5 : 0.45);
+#endif
   } else {
 #if YC_SEPARATION == YC_COMB
     res = 0.7;
 #else
-    res = 0.15;
+    res = (u_region == REGION_PAL ? 0.2 : 0.15);
 #endif
   }
 

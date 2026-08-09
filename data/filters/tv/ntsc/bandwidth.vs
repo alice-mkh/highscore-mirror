@@ -21,8 +21,10 @@ void hs_main() {
     bandwidth = vec2(8.0);
   else if (SignalType == SIGNAL_SVIDEO)
     bandwidth = vec2(8.0, chroma_bandwidth);
+  else if (SignalType == SIGNAL_COMPOSITE)
+    bandwidth = vec2(8.0, -1.0);
   else
-    bandwidth = vec2(chroma_bandwidth);
+    bandwidth = vec2(chroma_bandwidth, -1.0);
 
   tapDistance = u_sourceSize.z * getScale() * u_colorburst.x * chroma_freq / bandwidth * 1.25 / float(TAPS * 2);
 

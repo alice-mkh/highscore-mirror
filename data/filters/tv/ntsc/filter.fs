@@ -10,10 +10,17 @@ vec4 hs_main() {
   if (SignalType <= SIGNAL_COMPOSITE) {
     vec2 colorburst = texture(u_passOutputColorburst, v_texCoord).zw;
 
+    float multiplier;
+
+    if (SignalType == SIGNAL_RF)
+      multiplier = (u_region == REGION_PAL) ? 0.9 : 1.0;
+    else
+      multiplier = (u_region == REGION_PAL) ? 1.4 : 1.45;
+
     // Re-modulate chroma and subtract it from luma to cancel out crosstalk
     // See https://forums.nesdev.org/viewtopic.php?p=79812#p79812
-    vec2 chroma = yiq.yz * colorburst * 0.5;
-    yiq.x -= chroma.x + chroma.y;
+    vec2 chroma = yiq.yz * colorburst * multiplier;
+    yiq.x -= (chroma.x + chroma.y) / 2.0;
   }
 #endif
 
