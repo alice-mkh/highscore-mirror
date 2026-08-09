@@ -1034,6 +1034,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         maybe_recreate_frame_framebuffers (current_frame, screens);
 
+        foreach (var frame in frame_history) {
+            if (frame != null && frame.invalidated)
+                maybe_recreate_frame_framebuffers (frame, screens);
+        }
+
         int dmabuf = current_frame.frame.dmabuf;
         if (dmabuf >= 0 && next_history_frames[dmabuf] != null)
             maybe_recreate_frame_framebuffers (next_history_frames[dmabuf], screens);

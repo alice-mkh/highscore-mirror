@@ -624,8 +624,7 @@ public class Highscore.VideoFilter : Object {
 
         var orig = get_pass_output (original_pass, frame, screen);
 
-        if (orig != null)
-            bind_fb_texture (shader, next_texture, "u_original", orig);
+        bind_fb_texture (shader, next_texture, "u_original", orig);
 
         if (pass > 0) {
             var prev_pass_desc = description.get_passes ()[pass - 1];
@@ -650,7 +649,7 @@ public class Highscore.VideoFilter : Object {
                     );
                 }
             }
-        } else if (orig != null) {
+        } else {
            bind_fb_texture (shader, next_texture, "u_source", orig);
         }
 
