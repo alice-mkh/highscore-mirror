@@ -20,7 +20,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     }
 
     construct {
-        settings = new GameSettings (game).get_platform (GAME_BOY);
+        settings = game.get_settings ().get_platform (GAME_BOY);
 
         if (settings.get_user_value ("model") == null) {
             var metadata = game.metadata as Metadata;

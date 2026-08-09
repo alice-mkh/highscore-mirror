@@ -59,7 +59,7 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         var metadata = game.metadata as Metadata;
 
         if (metadata.supports_3d_control_pad ()) {
-            var settings = new GameSettings (game).get_platform (SEGA_SATURN);
+            var settings = game.get_settings ().get_platform (SEGA_SATURN);
 
             var analog_mode = (AnalogMode) settings.get_enum ("analog-mode");
 

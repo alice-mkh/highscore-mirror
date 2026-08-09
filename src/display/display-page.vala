@@ -680,8 +680,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     public async void prepare_game () {
-        var game_settings = new GameSettings (game);
-        bool load_state = game_settings.load_state_on_startup;
+        bool load_state = game.get_settings ().load_state_on_startup;
 
         yield prepare_game_full (load_state);
     }

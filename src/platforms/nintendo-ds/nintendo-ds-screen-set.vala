@@ -122,7 +122,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         update_layout (false);
         update_placeholder ();
 
-        game_settings = new GameSettings (game);
+        game_settings = game.get_settings ();
         settings = game_settings.get_platform (NINTENDO_DS);
 
         LayoutMode.bind_settings (
@@ -134,23 +134,32 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);
         settings.bind ("flipped",            this, "flipped",            GET);
 
-        game_settings.changed["nintendo-ds:color-correction-mode"].connect (() => {
-            color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
-                "color-correction-mode", NINTENDO_DS
-            );
-            filter_changed ();
-            filter_platform_changed ();
-        });
-
-        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
-            "color-correction-mode", NINTENDO_DS
+        game_settings.changed["nintendo-ds:color-correction-mode"].connect (
+            notify_color_correction_mode_cb
         );
+
+        notify_color_correction_mode_cb ();
 
         placeholder_icon_name = "nintendo-ds-closed-symbolic";
         placeholder_title = _("Lid Closed");
         placeholder_description = _("Open the lid to resume the game");
         placeholder_button_label = _("Open Lid");
     }
+
+    ~ScreenSet () {
+        game_settings.changed["nintendo-ds:color-correction-mode"].disconnect (
+            notify_color_correction_mode_cb
+        );
+    }
+
+    private void notify_color_correction_mode_cb () {
+        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
+            "color-correction-mode", NINTENDO_DS
+        );
+        filter_changed ();
+        filter_platform_changed ();
+    }
+
 
     private void update_layout (bool animate) {
         var metadata = game.metadata as Metadata;

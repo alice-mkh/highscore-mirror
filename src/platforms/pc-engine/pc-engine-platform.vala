@@ -50,7 +50,7 @@ public class Highscore.PcEngine.Platform : Highscore.Platform {
     }
 
     public override string? get_effective_controller (Game game) {
-        var settings = new GameSettings (game).get_platform (PC_ENGINE);
+        var settings = game.get_settings ().get_platform (PC_ENGINE);
 
         if (settings.get_boolean ("six-button-controller"))
             return "pc-engine-6button";

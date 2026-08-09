@@ -18,7 +18,7 @@ public class Highscore.SegaSaturn.Properties : PlatformProperties {
     }
 
     construct {
-        settings = new GameSettings (game).get_platform (SEGA_SATURN);
+        settings = game.get_settings ().get_platform (SEGA_SATURN);
 
         var metadata = game.metadata as Metadata;
         bool supports_3d_pad = metadata.supports_3d_control_pad ();

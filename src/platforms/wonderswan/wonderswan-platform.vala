@@ -39,7 +39,7 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
     }
 
     public override string? get_effective_controller (Game game) {
-        var settings = new GameSettings (game).get_platform (WONDERSWAN);
+        var settings = game.get_settings ().get_platform (WONDERSWAN);
 
         if (settings.get_user_value ("rotated") == null) {
             var metadata = game.metadata as Metadata;

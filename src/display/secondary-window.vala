@@ -85,8 +85,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view.clear_snapshot (false);
 
         if (page.loading) {
-            var game_settings = new GameSettings (page.game);
-            bool load_state = game_settings.load_state_on_startup;
+            bool load_state = page.game.get_settings ().load_state_on_startup;
             var snapshot = runner.initial_snapshot;
 
             loading = true;

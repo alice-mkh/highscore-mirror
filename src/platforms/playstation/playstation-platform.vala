@@ -71,7 +71,7 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         bool is_dualshock = DUALSHOCK in controller_flags;
 
         if (is_digital && (is_dualshock || is_analog)) {
-            var settings = new GameSettings (game).get_platform (PLAYSTATION);
+            var settings = game.get_settings ().get_platform (PLAYSTATION);
 
             var analog_mode = (AnalogMode) settings.get_enum ("analog-mode");
 

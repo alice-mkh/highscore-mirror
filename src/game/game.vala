@@ -23,6 +23,8 @@ public class Highscore.Game : Object {
     private DateTime? started_playing_at;
     private string? search_key;
 
+    private GameSettings? settings;
+
     public Game (
         Media[] media,
         Platform platform,
@@ -148,6 +150,13 @@ public class Highscore.Game : Object {
     private void ensure_search_key () {
         if (search_key == null)
             search_key = TitleUtils.make_search_key (title);
+    }
+
+    public GameSettings get_settings () {
+        if (settings == null)
+            settings = new GameSettings (this);
+
+        return settings;
     }
 
     public static uint hash (Game key) {

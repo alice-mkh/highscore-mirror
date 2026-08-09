@@ -10,7 +10,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     construct {
-        settings = new GameSettings (runner.game).get_platform (GAME_BOY);
+        settings = runner.game.get_settings ().get_platform (GAME_BOY);
 
         if (settings.get_user_value ("model") == null) {
             var metadata = runner.game.metadata as Metadata;

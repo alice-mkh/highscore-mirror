@@ -58,7 +58,7 @@ namespace Highscore.GameBoy.Model {
     }
 
     private Hs.GameBoyModel get_for_game (Game game) {
-        var settings = new GameSettings (game).get_platform (GAME_BOY);
+        var settings = game.get_settings ().get_platform (GAME_BOY);
 
         if (settings.get_user_value ("model") != null) {
             var model_str = settings.get_string ("model");

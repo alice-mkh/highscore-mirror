@@ -15,7 +15,7 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
 
         manager.device_changed.connect (device_changed_cb);
 
-        settings = new GameSettings (runner.game).get_platform (SEGA_SATURN);
+        settings = runner.game.get_settings ().get_platform (SEGA_SATURN);
 
         notify["analog-mode"].connect (() => {
             update_controllers.begin ();

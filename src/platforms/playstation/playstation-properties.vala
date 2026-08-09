@@ -18,7 +18,7 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
     }
 
     construct {
-        settings = new GameSettings (game).get_platform (PLAYSTATION);
+        settings = game.get_settings ().get_platform (PLAYSTATION);
 
         var metadata = game.metadata as Metadata;
         var controller_flags = Overrides.get_controllers (metadata.disc_id);

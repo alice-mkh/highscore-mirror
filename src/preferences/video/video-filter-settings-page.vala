@@ -36,7 +36,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
         description = VideoFilterRegistry.get_instance ().get_filter (effective);
 
         if (game != null)
-            settings = new GameSettings (game).get_filter_settings (id);
+            settings = game.get_settings ().get_filter_settings (id);
         else
             settings = description.create_gsettings ();
 

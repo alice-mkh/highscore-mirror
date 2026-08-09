@@ -174,7 +174,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     construct {
-        settings = new GameSettings (game);
+        settings = game.get_settings ();
 
         settings.bind_property ("console-video-filter", this, "console-video-filter-name", SYNC_CREATE);
         settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
@@ -231,6 +231,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             filter_settings_changed_cb_id =
                 settings.filter_changed[effective].connect (filter_settings_changed_cb);
         }
+    }
+
+    ~GLDisplay () {
+        if (filter_settings_changed_cb_id > 0)
+            settings.disconnect (filter_settings_changed_cb_id);
     }
 
     private void update_dmabuf () {

@@ -127,7 +127,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     }
 
     public override string? get_effective_controller (Game game) {
-        var settings = new GameSettings (game).get_platform (GAME_BOY);
+        var settings = game.get_settings ().get_platform (GAME_BOY);
 
         if (settings.get_user_value ("model") == null) {
             var metadata = game.metadata as Metadata;

@@ -47,7 +47,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                     queue_render ();
                 });
 
-                settings = new GameSettings (snapshot.manager.game);
+                settings = snapshot.manager.game.get_settings ();
                 settings.bind_property ("console-video-filter", this, "console-video-filter", SYNC_CREATE);
                 settings.bind_property ("handheld-video-filter", this, "handheld-video-filter", SYNC_CREATE);
                 settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);

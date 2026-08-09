@@ -15,7 +15,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     construct {
-        settings = new GameSettings (runner.game).get_platform (PLAYSTATION);
+        settings = runner.game.get_settings ().get_platform (PLAYSTATION);
 
         var manager = InputDeviceManager.get_instance ();
 

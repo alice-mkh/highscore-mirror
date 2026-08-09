@@ -14,7 +14,7 @@ public class Highscore.MasterSystem.Properties : PlatformProperties {
     }
 
     construct {
-        settings = new GameSettings (game).get_platform (MASTER_SYSTEM);
+        settings = game.get_settings ().get_platform (MASTER_SYSTEM);
 
         settings.bind ("fm-audio", this, "fm-audio", DEFAULT);
 
