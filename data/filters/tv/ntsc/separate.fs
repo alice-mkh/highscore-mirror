@@ -62,7 +62,7 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_SVIDEO) {
     vec2 signal = texture(u_source, v_texCoord).xy;
 
-    return vec4(signal.x, signal.y * colorburst * 4.0, 0.0);
+    return vec4(signal.x, signal.y * colorburst * 3.0, 0.0);
   }
 
 #if YC_SEPARATION == YC_COMB

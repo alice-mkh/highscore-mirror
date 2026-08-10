@@ -20,7 +20,7 @@ void hs_main() {
   if (SignalType == SIGNAL_RGB)
     bandwidth = vec2(8.0);
   else if (SignalType == SIGNAL_SVIDEO)
-    bandwidth = vec2(8.0, chroma_bandwidth);
+    bandwidth = vec2(8.0, 5.0);
   else if (SignalType == SIGNAL_COMPOSITE)
     bandwidth = vec2(8.0, -1.0);
   else
