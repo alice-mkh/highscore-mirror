@@ -5,11 +5,13 @@
 
 out vec2 filters[TAPS + 1];
 
-#define CUTOFF_NTSC 0.64
-#define CUTOFF_PAL 0.72
+#define NTSC_LOWER 0.64
+#define NTSC_UPPER 1.65
+#define NTSC_UPPER_RF 1.0
 
-#define LIMIT_COMPOSITE 1.35
-#define LIMIT_RF 1.0
+#define PAL_LOWER 0.8
+#define PAL_UPPER 1.35
+#define PAL_UPPER_RF 0.9
 
 // Reference for the lowpass and bandpass filters
 // https://www.analog.com/media/en/technical-documentation/dsp-book/dsp_book_Ch16.pdf
@@ -60,8 +62,16 @@ void hs_main() {
   if (SignalType > SIGNAL_SVIDEO)
     return;
 
-  float lowerBase = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
-  float upperBase = (SignalType == SIGNAL_RF) ? LIMIT_RF : LIMIT_COMPOSITE;
+  float lowerBase, upperBase;
+
+  if (u_region == REGION_PAL) {
+    lowerBase = PAL_LOWER;
+    upperBase = (SignalType == SIGNAL_RF) ? PAL_UPPER_RF : PAL_UPPER;
+  } else {
+    lowerBase = NTSC_LOWER;
+    upperBase = (SignalType == SIGNAL_RF) ? NTSC_UPPER_RF : NTSC_UPPER;
+  }
+
   float lower = lowerBase / u_colorburst.x / getScale();
   float upper = upperBase / u_colorburst.x / getScale();
 

@@ -14,7 +14,7 @@ float blackman(int n) {
 
 void hs_main() {
   float chroma_freq = (u_region == REGION_PAL) ? 4.43361875 : 3.5795454545;
-  float chroma_bandwidth = (u_region == REGION_PAL) ? 5.0 : 4.2;
+  float chroma_bandwidth = (u_region == REGION_PAL) ? (5.0 / 0.9) : (4.2 / 1.25);
   vec2 bandwidth;
 
   if (SignalType == SIGNAL_RGB)
@@ -26,7 +26,7 @@ void hs_main() {
   else
     bandwidth = vec2(chroma_bandwidth, -1.0);
 
-  tapDistance = u_sourceSize.z * getScale() * u_colorburst.x * chroma_freq / bandwidth * 1.25 / float(TAPS * 2);
+  tapDistance = u_sourceSize.z * getScale() * u_colorburst.x * chroma_freq / bandwidth / float(TAPS * 2);
 
   float sum = 0.0;
 
