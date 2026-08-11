@@ -8,11 +8,10 @@ int main (string[] args) {
     Intl.textdomain (Config.GETTEXT_PACKAGE);
 
     Gtk.init ();
+    Gst.init (ref args);
 
     Environment.set_prgname ("highscore-runner");
     Environment.set_application_name (_("Highscore"));
-    Environment.set_variable ("PULSE_PROP_media.role", "game", true);
-    Environment.set_variable ("PULSE_PROP_application.icon_name", Config.APPLICATION_ID, true);
 
     ProcessUtils.set_parent_death_signal (Posix.Signal.TERM);
 

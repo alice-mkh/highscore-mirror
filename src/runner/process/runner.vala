@@ -29,9 +29,7 @@ public class Highscore.Runner : Object {
 
     private Renderer? renderer;
 
-    private PaPlayer player;
-    private uint32 sample_rate;
-    private uint8 channels;
+    private AudioPlayer player;
 
     private FrontendImpl frontend;
 
@@ -68,7 +66,7 @@ public class Highscore.Runner : Object {
         frontend = new FrontendImpl (this);
         core.frontend = frontend;
 
-        player = new PaPlayer (game_title);
+        player = new AudioPlayer (game_title);
 
         scheduled_adjusts = new List<void*> ();
 
@@ -90,14 +88,14 @@ public class Highscore.Runner : Object {
 
         core.start ();
 
-        player.start ();
+        double frame_rate = core.get_frame_rate ();
+        int channels = core.get_channels ();
+        int sample_rate = (int) core.get_sample_rate ();
 
-        channels = (uint8) core.get_channels ();
-        sample_rate = (uint32) core.get_sample_rate ();
-        player.setup (channels, sample_rate);
+        player.setup (channels, sample_rate, frame_rate);
 
         frame_source = new FrameSource (
-            core.has_internal_frame_clock (), core.get_frame_rate ()
+            core.has_internal_frame_clock (), frame_rate
         );
         frame_source.set_callback (run_frame);
         main_loop = frame_source.attach ();
@@ -179,16 +177,11 @@ public class Highscore.Runner : Object {
         current_buffer = next_buffer;
 
         double frame_rate = core.get_frame_rate ();
+        int channels = core.get_channels ();
+        int sample_rate = (int) core.get_sample_rate ();
+
         frame_source.set_frame_rate (frame_rate);
-
-        uint8 channels = (uint8) core.get_channels ();
-        uint32 sample_rate = (uint32) core.get_sample_rate ();
-
-        if (channels != this.channels || sample_rate != this.sample_rate) {
-            this.channels = channels;
-            this.sample_rate = sample_rate;
-            player.setup (channels, sample_rate);
-        }
+        player.setup (channels, sample_rate, frame_rate);
 
         update_frame_time_history (frame_time);
         double average_frame_time = get_frame_time_average ();

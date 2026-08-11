@@ -1,0 +1,180 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+public class Highscore.AudioPlayer : Object {
+    private const int MAX_FRAMES_DELAY = 2;
+
+    public string game_title { get; construct; }
+
+    private Gst.Pipeline pipeline;
+    private Gst.App.Src src;
+    private Gst.Element tag_inject;
+
+    private int channels;
+    private int sample_rate;
+    private int samples_per_frame;
+
+    private bool paused;
+    private double volume;
+
+    public AudioPlayer (string game_title) {
+        Object (game_title: game_title);
+    }
+
+    construct {
+        pipeline = new Gst.Pipeline (null);
+        pipeline.get_bus ().add_watch (Priority.LOW, bus_watch_cb);
+
+        src = Gst.ElementFactory.make ("appsrc") as Gst.App.Src;
+        src.format = TIME;
+        src.stream_type = STREAM;
+        src.leaky_type = DOWNSTREAM;
+        src.block = false;
+        src.emit_signals = false;
+        src.handle_segment_change = false;
+
+        tag_inject = Gst.ElementFactory.make ("taginject");
+
+        var sink = Gst.ElementFactory.make ("pulsesink");
+
+        if (sink != null) {
+            var app_name = Environment.get_application_name ();
+
+            var props = new Gst.Structure ("props",
+                "media.name",            typeof (string), game_title,
+                "media.title",           typeof (string), game_title,
+                "media.role",            typeof (string), "game",
+                "application.name",      typeof (string), app_name,
+                "application.version",   typeof (string), Config.VERSION,
+                "application.id",        typeof (string), Config.APPLICATION_ID,
+                "application.icon_name", typeof (string), Config.APPLICATION_ID,
+                null
+            );
+
+            sink.set ("client-name", app_name, "stream-properties", props, null);
+        } else {
+            warning ("pulsesink not available, falling back to autoaudiosink");
+            sink = Gst.ElementFactory.make ("autoaudiosink");
+        }
+
+        pipeline.add_many (src, tag_inject, sink);
+
+        if (!src.link_many (tag_inject, sink))
+            error ("Failed to link elements");
+    }
+
+    private bool bus_watch_cb (Gst.Bus bus, Gst.Message message) {
+        Error err;
+        string debug;
+
+        switch (message.type) {
+            case ERROR:
+                message.parse_error (out err, out debug);
+
+                critical (
+                    "Error from %s: %s (%s)",
+                    message.src.name, err.message, debug
+                );
+                break;
+            case WARNING:
+                message.parse_warning (out err, out debug);
+
+                warning (
+                    "Warning from %s: %s (%s)",
+                    message.src.name, err.message, debug
+                );
+                break;
+            default:
+                break;
+        }
+
+        return Source.CONTINUE;
+    }
+
+    public void setup (int channels, int sample_rate, double frame_rate) {
+        int samples_per_frame = (int) Math.round (sample_rate / frame_rate);
+
+        if (channels == this.channels &&
+            sample_rate == this.sample_rate &&
+            samples_per_frame == this.samples_per_frame) {
+            return;
+        }
+
+        this.channels = channels;
+        this.sample_rate = sample_rate;
+        this.samples_per_frame = samples_per_frame;
+
+        var info = new Gst.Audio.Info ();
+
+        Gst.Audio.ChannelPosition[] positions = {};
+
+        switch (channels) {
+            case 1:
+                positions += Gst.Audio.ChannelPosition.MONO;
+                break;
+            case 2:
+                positions += Gst.Audio.ChannelPosition.FRONT_LEFT;
+                positions += Gst.Audio.ChannelPosition.FRONT_RIGHT;
+                break;
+            default:
+                error ("Only up to 2 channels are supported");
+        }
+
+        info.set_format (S16, sample_rate, channels, positions);
+
+        src.caps = info.to_caps ();
+
+        src.max_bytes = (int) Math.ceil (
+            sizeof (int16) * channels * samples_per_frame * MAX_FRAMES_DELAY
+        );
+
+        var tags = "%s=\"%s\"".printf (Gst.Tags.TITLE, game_title.escape ());
+        tag_inject.set ("tags", tags, null);
+
+        if (paused)
+            pipeline.set_state (PAUSED);
+        else
+            pipeline.set_state (PLAYING);
+    }
+
+    public void pause () {
+        if (sample_rate > 0)
+            pipeline.set_state (PAUSED);
+
+        paused = true;
+    }
+
+    public void resume () {
+        paused = false;
+
+        if (sample_rate > 0)
+            pipeline.set_state (PLAYING);
+    }
+
+    public void stop () {
+        src.end_of_stream ();
+        pipeline.set_state (NULL);
+    }
+
+    public double get_volume () {
+        return volume;
+    }
+
+    public void add_samples (int16[] samples) {
+        if (paused) {
+            volume = 0;
+            return;
+        }
+
+        var buffer = new Gst.Buffer.wrapped ((uint8 []) samples);
+        src.push_buffer (buffer);
+
+        double sum = 0;
+
+        int n_samples = int.min (100 * channels, samples.length);
+
+        for (int i = 0; i < n_samples; i++)
+            sum += ((double) samples[samples.length - i - 1] / (double) int16.MAX);
+
+        volume = ((double) sum / (double) n_samples).abs ();
+    }
+}

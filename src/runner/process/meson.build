@@ -1,10 +1,10 @@
 runner_sources += files([
+  'audio-player.vala',
   'core-module.vala',
   'frame-source.vala',
   'frontend-impl.vala',
   'main.vala',
   'opengl-renderer.vala',
-  'pa-player.vala',
   'platform-server.vala',
   'process-utils.c',
   'process-utils.vala',
