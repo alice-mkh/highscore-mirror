@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
+    public const int MAX_SLOWDOWN_REPORTS = 5;
+
     private Settings settings;
     private Settings game_settings;
     private uint n_players;
@@ -40,6 +42,8 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     public Hs.Nintendo64EmulationMode emulation_mode { get; set; }
     public bool performance_prompt_shown { get; set; }
 
+    private int n_slowdown_reports;
+
     public RunnerDelegate (Runner runner) {
         Object (runner: runner);
     }
@@ -75,6 +79,8 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
                 "performance-prompt-shown", this, "performance-prompt-shown", DEFAULT
             );
         }
+
+        runner.notify["performance"].connect (notify_performance_cb);
     }
 
     ~RunnerDelegate () {
@@ -137,33 +143,46 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         }
     }
 
-    public override async void underrun () {
+    private void notify_performance_cb () {
         if (performance_toast != null || performance_prompt_shown || emulation_mode == HLE)
             return;
 
-        performance_toast = new Adw.Toast (
-            _("The game is slowing down, consider switching to performance mode")
-        ) {
-            button_label = _("Preferences"),
-            timeout = 0,
-        };
+        var info = runner.performance;
 
-        performance_toast.button_clicked.connect (() => {
-            var app = GLib.Application.get_default () as Application;
-            var window = app.active_window;
+        double percentage = info.fps / info.target_fps;
 
-            var dialog = new PreferencesDialog ();
-            dialog.show_page ("performance");
-            dialog.present (window);
-        });
+        if (percentage < 0.95)
+            n_slowdown_reports++;
+        else
+            n_slowdown_reports = int.max (n_slowdown_reports - 1, 0);
 
-        performance_toast.dismissed.connect (() => {
-            performance_toast = null;
-        });
+        print ("OH %d %lf\n", n_slowdown_reports, percentage);
 
-        runner.show_toast (performance_toast);
+        if (n_slowdown_reports > MAX_SLOWDOWN_REPORTS) {
+            performance_toast = new Adw.Toast (
+                _("The game is slowing down, consider switching to performance mode")
+            ) {
+                button_label = _("Preferences"),
+                timeout = 0,
+            };
 
-        performance_prompt_shown = true;
+            performance_toast.button_clicked.connect (() => {
+                var app = GLib.Application.get_default () as Application;
+                var window = app.active_window;
+
+                var dialog = new PreferencesDialog ();
+                dialog.show_page ("performance");
+                dialog.present (window);
+            });
+
+            performance_toast.dismissed.connect (() => {
+                performance_toast = null;
+            });
+
+            runner.show_toast (performance_toast);
+
+            performance_prompt_shown = true;
+        }
     }
 
     public override uint get_n_players () {
