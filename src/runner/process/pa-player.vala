@@ -1,17 +1,10 @@
 public class Highscore.PaPlayer : Object {
     private const int MAX_QUEUE_LENGTH = 10;
 
-    private const int UNDERRUN_DETECTION_DELAY = 10;
-    private const int UNDERRUN_DETECTION_RATE = 100;
-    private const double UNDERRUN_THRESHOLD = 0.95;
-
-    public signal void underrun ();
-
     private string game_title;
 
     private PulseAudio.Simple simple;
     private Mutex player_mutex;
-    private Mutex underrun_mutex;
 
     private uint8 channels;
     private uint32 sample_rate;
@@ -19,7 +12,6 @@ public class Highscore.PaPlayer : Object {
     private uint n_batches;
     private uint n_samples;
     private int64 start_time;
-    private bool underrun_waiting;
 
     private bool paused;
 
@@ -183,12 +175,6 @@ public class Highscore.PaPlayer : Object {
 
     public void pause () {
         paused = true;
-
-        underrun_mutex.lock ();
-        n_batches = 0;
-        n_samples = 0;
-        underrun_waiting = true;
-        underrun_mutex.unlock ();
     }
 
     public void resume () {

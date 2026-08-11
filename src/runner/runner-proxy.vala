@@ -6,7 +6,6 @@ public interface Highscore.RunnerProxy : Object {
     public signal void render_mode_changed (bool dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void current_media_changed (uint media);
-    public signal void underrun ();
     public signal void power_off ();
     public signal void performance_report (double fps, double target_fps);
 

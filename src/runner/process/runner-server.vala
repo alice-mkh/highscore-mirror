@@ -6,7 +6,6 @@ public class Highscore.RunnerServer : Object {
     public signal void render_mode_changed (bool dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void current_media_changed (uint media);
-    public signal void underrun ();
     public signal void power_off ();
     public signal void performance_report (double fps, double target_fps);
     [DBus (visible = false)]
@@ -48,10 +47,6 @@ public class Highscore.RunnerServer : Object {
 
         runner.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {
             rumble (player, strong_magnitude, weak_magnitude, milliseconds);
-        });
-
-        runner.underrun.connect (() => {
-            underrun ();
         });
 
         runner.power_off.connect (() => {

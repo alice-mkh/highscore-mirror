@@ -8,7 +8,6 @@ public class Highscore.Runner : Object {
     public signal void redraw (int which);
     public signal void set_dmabuf (Dmabuf[]? dmabufs);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
-    public signal void underrun ();
     public signal void power_off ();
     public signal void performance_report (double fps, double target_fps);
 
@@ -70,9 +69,6 @@ public class Highscore.Runner : Object {
         core.frontend = frontend;
 
         player = new PaPlayer (game_title);
-        player.underrun.connect (() => {
-            underrun ();
-        });
 
         scheduled_adjusts = new List<void*> ();
 
