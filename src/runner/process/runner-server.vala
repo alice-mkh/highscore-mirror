@@ -8,6 +8,8 @@ public class Highscore.RunnerServer : Object {
     public signal void current_media_changed (uint media);
     public signal void underrun ();
     public signal void power_off ();
+    [DBus (visible = false)]
+    public signal void stopped ();
 
     private Runner runner;
     private SharedVideoBuffer[] video_buffers;
@@ -123,6 +125,10 @@ public class Highscore.RunnerServer : Object {
 
     public async void stop () throws Error {
         runner.stop ();
+
+        Idle.add_once (() => {
+            stopped ();
+        });
     }
 
     public async void reset (bool hard) throws Error {

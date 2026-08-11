@@ -46,6 +46,8 @@ int main (string[] args) {
 
         var server = new RunnerServer (args[1], args[2], args[3]);
 
+        server.stopped.connect (loop.quit);
+
         connection.register_object ("/app/drey/Highscore/Runner", server);
 
         server.register_platform (connection);

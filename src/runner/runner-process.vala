@@ -168,7 +168,7 @@ public class Highscore.RunnerProcess : Object {
         if (connection != null)
             yield connection.close ();
 
-        process.force_exit ();
+        process.wait ();
         process = null;
 
         cancellable = null;
