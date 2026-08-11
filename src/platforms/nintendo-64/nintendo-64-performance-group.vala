@@ -22,8 +22,14 @@ public class Highscore.Nintendo64.PerformanceGroup : PlatformPerformanceGroup {
             settings, "emulation-mode", this, "emulation-mode", DEFAULT
         );
 
-        if (!Vulkan.get_lle_available ()) {
+        var lle_support = Vulkan.get_lle_support ();
+        bool first_time = settings.get_user_value ("emulation-mode") == null;
+
+        if (lle_support == NOT_SUPPORTED || (lle_support == SUPPORTED && first_time))
             emulation_mode = HLE;
+
+
+        if (lle_support == NOT_SUPPORTED) {
             emulation_mode_row.sensitive = false;
             emulation_mode_label.label = _("Accurate mode is unavailable on this device");
         }

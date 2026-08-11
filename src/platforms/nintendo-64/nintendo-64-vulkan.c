@@ -90,8 +90,14 @@ find_physical_device (VkInstance instance)
   return ret;
 }
 
-gboolean
-highscore_nintendo_64_vulkan_check_lle_available (void)
+typedef enum {
+  HIGHSCORE_NINTENDO_64_VULKAN_LLE_RECOMMENDED,
+  HIGHSCORE_NINTENDO_64_VULKAN_LLE_SUPPORTED,
+  HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED,
+} HighscoreNintendo64VulkanLLESupport;
+
+HighscoreNintendo64VulkanLLESupport
+highscore_nintendo_64_vulkan_check_lle_support (void)
 {
   VkInstance instance = VK_NULL_HANDLE;
   VkApplicationInfo app_info = {};
@@ -127,14 +133,14 @@ highscore_nintendo_64_vulkan_check_lle_available (void)
   res = vkCreateInstance (&create_info, NULL, &instance);
   if (res != VK_SUCCESS) {
     g_debug ("Failed to create instance: %d", res);
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED;
   }
 
   physical_device = find_physical_device (instance);
 
   if (physical_device == VK_NULL_HANDLE) {
     g_debug ("Failed to find a suitable physical device");
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED;
   }
 
   features.pNext = &vk11_features;
@@ -146,12 +152,12 @@ highscore_nintendo_64_vulkan_check_lle_available (void)
 
   if (!vk11_features.storageBuffer16BitAccess) {
     g_debug ("Device doesn't support storageBuffer16BitAccess");
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED;
   }
 
   if (!vk12_features.storageBuffer8BitAccess) {
     g_debug ("Device doesn't support storageBuffer8BitAccess");
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED;
   }
 
   res = vkEnumerateDeviceExtensionProperties (physical_device,
@@ -160,7 +166,7 @@ highscore_nintendo_64_vulkan_check_lle_available (void)
                                               NULL);
   if (res != VK_SUCCESS) {
     g_debug ("Failed to count device extension properties: %d", res);
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED;
   }
 
   extension_properties = g_new0 (VkExtensionProperties, n_extension_properties);
@@ -171,7 +177,7 @@ highscore_nintendo_64_vulkan_check_lle_available (void)
                                               extension_properties);
   if (res != VK_SUCCESS) {
     g_debug ("Failed to enumerate device extension properties: %d", res);
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_NOT_SUPPORTED;
   }
 
   g_debug ("Found %u device extension properties", n_extension_properties);
@@ -187,10 +193,10 @@ highscore_nintendo_64_vulkan_check_lle_available (void)
 
   if (!supports_external_memory_host) {
     g_debug ("Device doesn't support VK_EXT_external_memory_host");
-    return FALSE;
+    return HIGHSCORE_NINTENDO_64_VULKAN_LLE_SUPPORTED;
   }
 
   g_debug ("Vulkan check successful!");
 
-  return TRUE;
+  return HIGHSCORE_NINTENDO_64_VULKAN_LLE_RECOMMENDED;
 }

@@ -1,15 +1,21 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Nintendo64.Vulkan {
-    private bool? lle_available = null;
+    public enum LLESupport {
+        RECOMMENDED,
+        SUPPORTED,
+        NOT_SUPPORTED,
+    }
 
-    [CCode (cname = "highscore_nintendo_64_vulkan_check_lle_available")]
-    private extern bool check_lle_available ();
+    private LLESupport? lle_support = null;
 
-    public bool get_lle_available () {
-        if (lle_available == null)
-            lle_available = check_lle_available ();
+    [CCode (cname = "highscore_nintendo_64_vulkan_check_lle_support")]
+    private extern LLESupport check_lle_support ();
 
-        return lle_available;
+    public LLESupport get_lle_support () {
+        if (lle_support == null)
+            lle_support = check_lle_support ();
+
+        return lle_support;
     }
 }
