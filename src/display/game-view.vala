@@ -36,6 +36,9 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["touch-player"].disconnect (recreate_touch_overlay);
                 runner.notify["loading"].disconnect (recreate_touch_overlay);
                 runner.controls_enabled_changed.disconnect (controls_enabled_changed_cb);
+
+                if (PERFORMANCE in Debug.get_flags ())
+                    runner.notify["performance"].disconnect (performance_info_cb);
             }
 
             _runner = value;
@@ -62,6 +65,9 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["loading"].connect (recreate_touch_overlay);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
 
+                if (PERFORMANCE in Debug.get_flags ())
+                    runner.notify["performance"].connect (performance_info_cb);
+
                 redraw_id = runner.redraw.connect (() => {
                     if (will_clear_snapshot) {
                         set_screen_set (runner.screen_set);
@@ -70,6 +76,7 @@ public class Highscore.GameView : Adw.Bin {
                 });
 
                 set_screen_set (runner.screen_set);
+                performance_info_cb ();
             }
 
             display.runner = runner;
@@ -86,6 +93,8 @@ public class Highscore.GameView : Adw.Bin {
     private unowned Gtk.GraphicsOffload offload;
     [GtkChild]
     private unowned PlaceholderPage placeholder;
+    [GtkChild]
+    private unowned Gtk.Label fps_label;
 
     private GLDisplay display;
     private OverlayView? touch_overlay;
@@ -649,5 +658,17 @@ public class Highscore.GameView : Adw.Bin {
 
     public Graphene.Rect? get_display_bounds () {
         return display.get_display_bounds ();
+    }
+
+    private void performance_info_cb () {
+        if (runner == null || runner.performance == null) {
+            fps_label.visible = false;
+            return;
+        }
+
+        var info = runner.performance;
+
+        fps_label.visible = true;
+        fps_label.label = "%02.02f / %02.02f".printf (info.fps, info.target_fps);
     }
 }
