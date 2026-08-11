@@ -10,7 +10,7 @@ namespace Highscore.Debug {
         INTERNAL_FILTERS,
         NO_USER_FILTERS,
         PARSERS,
-        PERFORMANCE,
+        SHOW_FPS,
         PERFORMANCE_PROMPTS,
         NO_CORES;
 
@@ -30,8 +30,8 @@ namespace Highscore.Debug {
                     return "no-user-filters";
                 case PARSERS:
                     return "parsers";
-                case PERFORMANCE:
-                    return "performance";
+                case SHOW_FPS:
+                    return "show-fps";
                 case PERFORMANCE_PROMPTS:
                     return "performance-prompts";
                 case NO_CORES:
@@ -57,8 +57,8 @@ namespace Highscore.Debug {
                     return "Hide user video filters in preferences";
                 case PARSERS:
                     return "Print information about game parsing";
-                case PERFORMANCE:
-                    return "Print information about game performance";
+                case SHOW_FPS:
+                    return "Show a frame rate meter when running a game";
                 case PERFORMANCE_PROMPTS:
                     return "Always show prompts for performance preferences";
                 case NO_CORES:
@@ -83,8 +83,8 @@ namespace Highscore.Debug {
                 return NO_USER_FILTERS;
             if (name == "parsers")
                 return PARSERS;
-            if (name == "performance")
-                return PERFORMANCE;
+            if (name == "show-fps")
+                return SHOW_FPS;
             if (name == "performance-prompts")
                 return PERFORMANCE_PROMPTS;
             if (name == "no-cores")
@@ -96,7 +96,7 @@ namespace Highscore.Debug {
         public static Flags[] all () {
             return {
                 BACKTRACE, VALGRIND, WELCOME, NO_DMABUF, INTERNAL_FILTERS,
-                NO_USER_FILTERS, PARSERS, PERFORMANCE, PERFORMANCE_PROMPTS,
+                NO_USER_FILTERS, PARSERS, SHOW_FPS, PERFORMANCE_PROMPTS,
                 NO_CORES,
             };
         }

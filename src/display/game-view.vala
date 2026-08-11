@@ -37,8 +37,8 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["loading"].disconnect (recreate_touch_overlay);
                 runner.controls_enabled_changed.disconnect (controls_enabled_changed_cb);
 
-                if (PERFORMANCE in Debug.get_flags ())
-                    runner.notify["performance"].disconnect (performance_info_cb);
+                if (SHOW_FPS in Debug.get_flags ())
+                    runner.notify["performance"].disconnect (fps_cb);
             }
 
             _runner = value;
@@ -65,8 +65,8 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["loading"].connect (recreate_touch_overlay);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
 
-                if (PERFORMANCE in Debug.get_flags ())
-                    runner.notify["performance"].connect (performance_info_cb);
+                if (SHOW_FPS in Debug.get_flags ())
+                    runner.notify["performance"].connect (fps_cb);
 
                 redraw_id = runner.redraw.connect (() => {
                     if (will_clear_snapshot) {
@@ -76,7 +76,7 @@ public class Highscore.GameView : Adw.Bin {
                 });
 
                 set_screen_set (runner.screen_set);
-                performance_info_cb ();
+                fps_cb ();
             }
 
             display.runner = runner;
@@ -660,7 +660,7 @@ public class Highscore.GameView : Adw.Bin {
         return display.get_display_bounds ();
     }
 
-    private void performance_info_cb () {
+    private void fps_cb () {
         if (runner == null || runner.performance == null) {
             fps_label.visible = false;
             return;
