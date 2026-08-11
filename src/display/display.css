@@ -133,3 +133,9 @@ notification-popup .icon {
   border-radius: 99px;
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
+
+label.fps {
+  background: rgb(0 0 0 / var(--dim-opacity));
+  color: white;
+  padding: 3px 9px;
+}
