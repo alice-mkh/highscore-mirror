@@ -153,6 +153,7 @@ public class Highscore.AudioPlayer : Object {
     public void stop () {
         src.end_of_stream ();
         pipeline.set_state (NULL);
+        pipeline.get_bus ().remove_watch ();
     }
 
     public double get_volume () {

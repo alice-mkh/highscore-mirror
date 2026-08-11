@@ -66,10 +66,7 @@ public class Highscore.Runner : Object {
         frontend = new FrontendImpl (this);
         core.frontend = frontend;
 
-        player = new AudioPlayer (game_title);
-
         scheduled_adjusts = new List<void*> ();
-
         frame_time_deltas = new int64[FRAME_TIME_LENGTH];
     }
 
@@ -92,6 +89,7 @@ public class Highscore.Runner : Object {
         int channels = core.get_channels ();
         int sample_rate = (int) core.get_sample_rate ();
 
+        player = new AudioPlayer (game_title);
         player.setup (channels, sample_rate, frame_rate);
 
         frame_source = new FrameSource (
@@ -116,6 +114,7 @@ public class Highscore.Runner : Object {
         }
 
         player.stop ();
+        player = null;
 
         running = false;
     }
