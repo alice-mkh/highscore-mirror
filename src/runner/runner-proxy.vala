@@ -8,6 +8,7 @@ public interface Highscore.RunnerProxy : Object {
     public signal void current_media_changed (uint media);
     public signal void underrun ();
     public signal void power_off ();
+    public signal void performance_report (double fps, double target_fps);
 
     public abstract async void load_rom (string[] rom_paths, string save_path) throws Error;
     public abstract async void start () throws Error;

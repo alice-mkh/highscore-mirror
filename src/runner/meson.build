@@ -1,5 +1,6 @@
 highscore_sources += files([
   'frame.vala',
+  'performance-info.vala',
   'runner.vala',
   'runner-delegate.vala',
   'runner-error.vala',

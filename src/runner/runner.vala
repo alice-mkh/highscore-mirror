@@ -33,6 +33,8 @@ public class Highscore.Runner : Object {
     public bool loading { get; private set; }
     public ScreenSet screen_set { get; private set; }
 
+    public PerformanceInfo? performance { get; private set; }
+
     private Frame[] frames;
 
     private RunnerProcess process;
@@ -231,6 +233,10 @@ public class Highscore.Runner : Object {
 
         proxy.power_off.connect (() => {
             power_off ();
+        });
+
+        proxy.performance_report.connect ((actual_fps, target_fps) => {
+            performance = new PerformanceInfo (actual_fps, target_fps);
         });
 
         last_current_media = current_media = yield proxy.get_current_media ();

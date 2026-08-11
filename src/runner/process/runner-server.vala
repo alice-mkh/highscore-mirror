@@ -8,6 +8,7 @@ public class Highscore.RunnerServer : Object {
     public signal void current_media_changed (uint media);
     public signal void underrun ();
     public signal void power_off ();
+    public signal void performance_report (double fps, double target_fps);
     [DBus (visible = false)]
     public signal void stopped ();
 
@@ -55,6 +56,10 @@ public class Highscore.RunnerServer : Object {
 
         runner.power_off.connect (() => {
             power_off ();
+        });
+
+        runner.performance_report.connect ((actual_fps, target_fps) => {
+            performance_report (actual_fps, target_fps);
         });
 
         runner.notify["current-media"].connect (() => {

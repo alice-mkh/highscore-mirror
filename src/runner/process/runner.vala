@@ -1,6 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.Runner : Object {
+    private int FRAME_TIME_LENGTH = 60;
+
     public delegate void AdjustInputStateFunc (Hs.InputState* state);
 
     public signal void redraw (int which);
@@ -8,6 +10,7 @@ public class Highscore.Runner : Object {
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);
     public signal void underrun ();
     public signal void power_off ();
+    public signal void performance_report (double fps, double target_fps);
 
     public Hs.Core core { get; construct; }
     public SharedInputBuffer input_buffer { get; construct; }
@@ -39,6 +42,10 @@ public class Highscore.Runner : Object {
     private int last_frame;
     private int current_buffer;
 
+    private int64 last_frame_time;
+    private int64[] frame_time_deltas;
+    private int frame_time_index;
+
     public Runner (
         Hs.Core core,
         SharedVideoBuffer[] video_buffers,
@@ -68,6 +75,8 @@ public class Highscore.Runner : Object {
         });
 
         scheduled_adjusts = new List<void*> ();
+
+        frame_time_deltas = new int64[FRAME_TIME_LENGTH];
     }
 
     ~Runner () {
@@ -125,6 +134,8 @@ public class Highscore.Runner : Object {
         if (main_loop == 0)
             return false;
 
+        int64 frame_time = get_monotonic_time ();
+
         var state = input_buffer.copy_input_state ();
 
         if (scheduled_adjusts.length () > 0) {
@@ -171,7 +182,8 @@ public class Highscore.Runner : Object {
 
         current_buffer = next_buffer;
 
-        frame_source.set_frame_rate (core.get_frame_rate ());
+        double frame_rate = core.get_frame_rate ();
+        frame_source.set_frame_rate (frame_rate);
 
         uint8 channels = (uint8) core.get_channels ();
         uint32 sample_rate = (uint32) core.get_sample_rate ();
@@ -182,7 +194,49 @@ public class Highscore.Runner : Object {
             player.setup (channels, sample_rate);
         }
 
+        update_frame_time_history (frame_time);
+        double average_frame_time = get_frame_time_average ();
+
+        if (frame_time_index == 1) {
+            double actual_fps = 1000000.0 / average_frame_time;
+
+            performance_report (actual_fps, frame_rate);
+        }
+
         return true;
+    }
+
+    private void update_frame_time_history (int64 frame_time) {
+        int64 delta;
+
+        if (last_frame_time > 0)
+            delta = frame_time - last_frame_time;
+        else
+            delta = (int) Math.round (1000000.0 / core.get_frame_rate ());
+
+        frame_time_deltas[frame_time_index] = delta;
+        frame_time_index = (frame_time_index + 1) % FRAME_TIME_LENGTH;
+        last_frame_time = frame_time;
+    }
+
+    private void clear_frame_time_history () {
+        for (int i = 0; i < FRAME_TIME_LENGTH; i++)
+            frame_time_deltas[i] = 0;
+    }
+
+    private double get_frame_time_average () {
+        double sum = 0;
+        int n_frames = 0;
+
+        for (int i = 0; i < FRAME_TIME_LENGTH; i++) {
+            if (frame_time_deltas[i] == 0)
+                continue;
+
+            sum += frame_time_deltas[i];
+            n_frames++;
+        }
+
+        return sum / (double) n_frames;
     }
 
     public void pause () {
@@ -195,6 +249,8 @@ public class Highscore.Runner : Object {
 
         core.pause ();
         player.pause ();
+
+        clear_frame_time_history ();
     }
 
     public void resume () {
