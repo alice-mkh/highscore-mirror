@@ -32,7 +32,12 @@ drop-overlay .overlay-status label {
 }
 
 row.slider {
-  padding: 12px 2px;
+  padding: 10px 2px;
+}
+
+row.slider.has-title {
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 row.slider .title-box {
@@ -47,4 +52,19 @@ row.slider .subtitle {
 
 row.slider scale {
   margin: 0 1px;
+}
+
+row.slider .slider-box > :first-child:not(scale):dir(ltr),
+row.slider .slider-box:last-child > :last-child:not(scale):dir(rtl) {
+  margin-left: 6px;
+}
+
+row.slider .slider-box:last-child > :last-child:not(scale):dir(ltr),
+row.slider .slider-box > :first-child:not(scale):dir(rtl) {
+  margin-right: 6px;
+}
+
+image.button {
+  min-width: 34px;
+  min-height: 34px;
 }

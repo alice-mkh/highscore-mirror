@@ -9,6 +9,7 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
 
   styles [
     "slider",
+    "has-title",
   ]
 
   child: Box {
@@ -16,9 +17,9 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
     vexpand: false;
 
     Box {
+      visible: bind template.show-title;
       orientation: vertical;
       valign: center;
-      vexpand: true;
 
       styles [
         "title-box",
@@ -26,6 +27,7 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
 
       Label title {
         label: bind template.title;
+        visible: bind $string_is_not_empty(template.title);
         ellipsize: none;
         lines: 0;
         mnemonic-widget: template;
@@ -43,7 +45,7 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
 
       Label subtitle {
         label: bind template.subtitle;
-        visible: bind $string_is_not_empty(template.subtitle) as <bool>;
+        visible: bind $string_is_not_empty(template.subtitle);
         ellipsize: none;
         lines: 0;
         wrap: true;
@@ -57,10 +59,44 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
       }
     }
 
-    Scale scale {
-      orientation: horizontal;
-      adjustment: bind template.adjustment;
-      digits: bind template.digits;
+    Box {
+      spacing: 6;
+
+      Box scale_box {
+        styles [
+          "slider-box",
+        ]
+
+        Scale scale {
+          orientation: horizontal;
+          hexpand: true;
+          adjustment: bind template.adjustment;
+          digits: bind template.digits;
+        }
+      }
+
+      Box reset_box {
+        spacing: 6;
+        visible: bind template.show-reset;
+        margin-end: 6;
+
+        Separator {
+          margin-top: 6;
+          margin-bottom: 6;
+        }
+
+        Button {
+          icon-name: "edit-undo-symbolic";
+          tooltip-text: _("Reset");
+          valign: center;
+          sensitive: bind template.modified;
+          clicked => reset_cb();
+
+          styles [
+            "flat",
+          ]
+        }
+      }
     }
   };
 }
