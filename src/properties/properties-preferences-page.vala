@@ -151,6 +151,11 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
         all_settings += data;
 
+        row.reset.connect (() => {
+            game_settings.reset (key, platform);
+            row.modified = false;
+        });
+
         row.notify["modified"].connect (update_modified);
     }
 
@@ -192,12 +197,6 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
             game_settings.set_boolean (mute_key, row.mute);
         });
-
-        row.reset.connect (() => {
-            game_settings.reset (volume_key);
-            game_settings.reset (mute_key);
-            row.modified = false;
-        });
     }
 
     private void bind_boolean_setting (ResetSwitchRow row, string key) {
@@ -218,11 +217,6 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
                 return;
 
             game_settings.set_boolean (key, row.active);
-        });
-
-        row.reset.connect (() => {
-            game_settings.reset (key);
-            row.modified = false;
         });
     }
 
@@ -246,11 +240,6 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             var item = row.selected_item as Adw.EnumListItem;
 
             game_settings.set_enum (key, item.value);
-        });
-
-        row.reset.connect (() => {
-            game_settings.reset (key);
-            row.modified = false;
         });
     }
 
@@ -286,12 +275,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         });
 
         row.reset.connect (() => {
-            game_settings.reset (key);
-
             var item2 = row.selected_item as VideoFilterModel.Item;
             settings_button.visible = VideoFilterUtils.get_filter_has_settings (item2.id);
-
-            row.modified = false;
         });
     }
 
@@ -318,11 +303,6 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             var item = row.selected_item as Adw.EnumListItem;
 
             game_settings.set_enum (key, item.value, platform);
-        });
-
-        row.reset.connect (() => {
-            game_settings.reset (key, platform);
-            row.modified = false;
         });
     }
 
