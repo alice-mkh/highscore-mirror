@@ -21,6 +21,7 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow {
         var separator = new Gtk.Separator (VERTICAL) {
             valign = CENTER,
             height_request = 24,
+            margin_start = 6,
         };
 
         add_suffix (separator);
