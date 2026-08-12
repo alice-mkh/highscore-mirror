@@ -14,7 +14,6 @@ public class Highscore.ResetComboRow : Adw.ComboRow, Gtk.Buildable {
         separator = new Gtk.Separator (VERTICAL) {
             valign = CENTER,
             height_request = 24,
-            margin_start = 6,
         };
 
         add_suffix (separator);

@@ -11,7 +11,6 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow {
 
         var the_switch = new Gtk.Switch () {
             valign = CENTER,
-            margin_end = 6,
         };
 
         bind_property ("active", the_switch, "active", SYNC_CREATE | BIDIRECTIONAL);

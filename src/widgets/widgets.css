@@ -55,12 +55,12 @@ row.slider scale {
 }
 
 row.slider .slider-box > :first-child:not(scale):dir(ltr),
-row.slider .slider-box:last-child > :last-child:not(scale):dir(rtl) {
+row.combo.reset listview + box + separator:dir(ltr) {
   margin-left: 6px;
 }
 
 row.slider .slider-box:last-child > :last-child:not(scale):dir(ltr),
-row.slider .slider-box > :first-child:not(scale):dir(rtl) {
+row.combo.reset listview + box + separator:dir(rtl) {
   margin-right: 6px;
 }
 
