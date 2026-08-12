@@ -86,11 +86,9 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
               }
             }
 
-            Adw.ComboRow deinterlacing_row {
+            $HighscoreResetComboRow deinterlacing_row {
               title: _("Deinterlacing");
-              expression: expr $get_deinterlacing_mode_name(
-                item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>
-                ) as <string>;
+              expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
               sensitive: bind $get_filter_item(
                 console_video_filter_row
                   .selected-item as <$HighscorePlaceholderModelItem>
@@ -98,10 +96,8 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
                 ) as <$HighscoreVideoFilterModelItem>
                 .supports-deinterlacing;
 
-              model: $HighscorePlaceholderModel deinterlacing_model {
-                model: Adw.EnumListModel {
-                  enum-type: typeof<$HighscoreDeinterlacingMode>;
-                };
+              model: Adw.EnumListModel {
+                enum-type: typeof<$HighscoreDeinterlacingMode>;
               };
 
               header-factory: BuilderListItemFactory {

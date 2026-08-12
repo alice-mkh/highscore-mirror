@@ -21,7 +21,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Button handheld_video_filter_settings;
     [GtkChild]
-    private unowned Adw.ComboRow deinterlacing_row;
+    private unowned ResetComboRow deinterlacing_row;
     [GtkChild]
     private unowned ResetSwitchRow crop_overscan_row;
     [GtkChild]
@@ -176,12 +176,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     [GtkCallback]
-    private string get_deinterlacing_mode_name (Adw.EnumListItem? item) {
-        if (item == null)
-            return _("Use Default");
-
-        var mode = (DeinterlacingMode) item.value;
-
+    private string get_deinterlacing_mode_name (DeinterlacingMode mode) {
         return mode.get_display_name ();
     }
 
@@ -252,22 +247,14 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         });
     }
 
-    private void bind_enum_setting (Adw.ComboRow row, string key) {
-        int? value = game_settings.get_enum_local (key);
-        if (value == null)
-            row.selected = 0;
-        else
-            row.selected = 1 + (int) value;
+    private void bind_enum_setting (ResetComboRow row, string key) {
+        row.selected = game_settings.get_enum (key);
+        row.modified = game_settings.get_modified (key);
 
         game_settings.changed[key].connect (() => {
             block_changes = true;
-
-            int? v = game_settings.get_enum_local (key);
-            if (v == null)
-                row.selected = 0;
-            else
-                row.selected = 1 + (int) v;
-
+            row.selected = game_settings.get_enum (key);
+            row.modified = game_settings.get_modified (key);
             block_changes = false;
         });
 
@@ -275,15 +262,14 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             if (block_changes)
                 return;
 
-            var item = row.selected_item as PlaceholderModel.Item;
+            var item = row.selected_item as Adw.EnumListItem;
 
-            if (item.is_placeholder) {
-                game_settings.reset (key);
-            } else {
-                var enum_item = item.object as Adw.EnumListItem;
+            game_settings.set_enum (key, item.value);
+        });
 
-                game_settings.set_enum (key, enum_item.value);
-            }
+        row.reset.connect (() => {
+            game_settings.reset (key);
+            row.modified = false;
         });
     }
 
