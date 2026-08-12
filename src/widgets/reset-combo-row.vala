@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ResetComboRow : Adw.ComboRow, Gtk.Buildable {
-    public signal void reset ();
-
+public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
     public bool modified { get; set; }
 
     private Gtk.Widget separator;

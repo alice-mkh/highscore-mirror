@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ResetSwitchRow : Adw.ActionRow {
-    public signal void reset ();
-
+public class Highscore.ResetSwitchRow : Adw.ActionRow, ResetRow {
     public bool active { get; set; }
     public bool modified { get; set; }
 
