@@ -13,7 +13,7 @@ public class Highscore.AudioPlayer : Object {
     private int samples_per_frame;
 
     private bool paused;
-    private double volume;
+    private double level;
 
     public AudioPlayer (string game_title) {
         Object (game_title: game_title);
@@ -163,13 +163,13 @@ public class Highscore.AudioPlayer : Object {
         pipeline.get_bus ().remove_watch ();
     }
 
-    public double get_volume () {
-        return volume;
+    public double get_level () {
+        return level;
     }
 
     public void add_samples (int16[] samples) {
         if (paused) {
-            volume = 0;
+            level = 0;
             return;
         }
 
@@ -183,6 +183,6 @@ public class Highscore.AudioPlayer : Object {
         for (int i = 0; i < n_samples; i++)
             sum += ((double) samples[samples.length - i - 1] / (double) int16.MAX);
 
-        volume = ((double) sum / (double) n_samples).abs ();
+        level = ((double) sum / (double) n_samples).abs ();
     }
 }
