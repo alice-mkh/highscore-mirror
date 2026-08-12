@@ -4,6 +4,7 @@ using Adw 1;
 template $HighscorePreferencesControlsPage: Adw.NavigationPage {
   controller: bind controller_selector.controller bidirectional;
   title: _("Controls");
+  tag: "controls";
 
   child: Adw.BreakpointBin {
     width-request: 360;

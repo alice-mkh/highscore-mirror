@@ -3,6 +3,7 @@ using Adw 1;
 
 template $HighscorePropertiesMainPage: Adw.NavigationPage {
   title: _("Properties");
+  tag: "main";
 
   child: Adw.ToolbarView {
     [top]
@@ -152,7 +153,8 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               title: _("_Controls");
               use-underline: true;
               activatable: true;
-              action-name: "properties.controls";
+              action-name: "navigation.push";
+              action-target: "'controls'";
 
               Image {
                 icon-name: "go-next-symbolic";
@@ -164,7 +166,8 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               title: _("_Preferences");
               use-underline: true;
               activatable: true;
-              action-name: "properties.preferences";
+              action-name: "navigation.push";
+              action-target: "'preferences'";
 
               Image {
                 icon-name: "go-next-symbolic";

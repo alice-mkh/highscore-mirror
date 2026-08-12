@@ -53,26 +53,6 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     }
 
     static construct {
-        install_action ("properties.preferences", null, widget => {
-            var self = widget as PropertiesMainPage;
-
-            WidgetUtils.push_page (
-                self, new PropertiesPreferencesPage (self.game)
-            );
-        });
-
-        install_action ("properties.controls", null, widget => {
-            var self = widget as PropertiesMainPage;
-            var page = new PreferencesControlsPage (self.game);
-
-            page.layout_manager = new OverflowBinLayout () {
-                xalign = 0.0f,
-                yalign = 0.0f,
-            };
-
-            WidgetUtils.push_page (self, page);
-        });
-
         install_action ("game.edit-title", null, widget => {
             var self = widget as PropertiesMainPage;
             self.edit_title.begin ();
