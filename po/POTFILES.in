@@ -152,6 +152,7 @@ src/preferences/firmware/preferences-firmware-page.blp
 src/preferences/firmware/preferences-firmware-page.vala
 src/preferences/general/preferences-general-page.blp
 src/preferences/general/preferences-general-page.vala
+src/preferences/general/volume-row.blp
 src/preferences/input/gamepad-row.vala
 src/preferences/input/input-device-row.vala
 src/preferences/input/preferences-input-page.blp

@@ -24,6 +24,9 @@ public class Highscore.Runner : Object {
 
     public Colorburst? state_colorburst { get; set; }
 
+    public double volume { get; set; }
+    public bool mute { get; set; }
+
     private FrameSource? frame_source;
     private uint main_loop;
 
@@ -90,6 +93,9 @@ public class Highscore.Runner : Object {
         int sample_rate = (int) core.get_sample_rate ();
 
         player = new AudioPlayer (game_title);
+        bind_property ("volume", player, "volume", SYNC_CREATE);
+        bind_property ("mute",   player, "mute",   SYNC_CREATE);
+
         player.setup (channels, sample_rate, frame_rate);
 
         frame_source = new FrameSource (
@@ -308,5 +314,10 @@ public class Highscore.Runner : Object {
 
     public SharedVideoBuffer[] get_video_buffers () {
         return video_buffers;
+    }
+
+    public void set_settings (double volume, bool mute) {
+        this.volume = volume;
+        this.mute = mute;
     }
 }

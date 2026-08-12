@@ -5,6 +5,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Label description;
     [GtkChild]
+    private unowned VolumeRow volume_row;
+    [GtkChild]
     private unowned ResetSwitchRow load_state_on_startup_row;
     [GtkChild]
     private unowned Adw.PreferencesGroup console_video_group;
@@ -51,6 +53,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
         game_settings = new GameSettings (game);
 
+        bind_volume (volume_row, "audio-volume", "audio-mute");
         bind_boolean_setting (load_state_on_startup_row, "load-state-on-startup");
         bind_boolean_setting (crop_overscan_row, "crop-overscan");
         bind_boolean_setting (color_correction_row, "color-correction");
@@ -180,6 +183,49 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         var mode = (DeinterlacingMode) item.value;
 
         return mode.get_display_name ();
+    }
+
+    private void bind_volume (VolumeRow row, string volume_key, string mute_key) {
+        row.volume = game_settings.get_double (volume_key);
+        row.mute = game_settings.get_boolean (mute_key);
+        row.modified = game_settings.get_modified (volume_key) ||
+                       game_settings.get_modified (mute_key);
+
+        game_settings.changed[volume_key].connect (() => {
+            block_changes = true;
+            row.volume = game_settings.get_double (volume_key);
+            row.modified = game_settings.get_modified (volume_key) ||
+                           game_settings.get_modified (mute_key);
+            block_changes = false;
+        });
+
+        game_settings.changed[mute_key].connect (() => {
+            block_changes = true;
+            row.mute = game_settings.get_boolean (mute_key);
+            row.modified = game_settings.get_modified (volume_key) ||
+                           game_settings.get_modified (mute_key);
+            block_changes = false;
+        });
+
+        row.notify["volume"].connect (() => {
+            if (block_changes)
+                return;
+
+            game_settings.set_double (volume_key, row.volume);
+        });
+
+        row.notify["mute"].connect (() => {
+            if (block_changes)
+                return;
+
+            game_settings.set_boolean (mute_key, row.mute);
+        });
+
+        row.reset.connect (() => {
+            game_settings.reset (volume_key);
+            game_settings.reset (mute_key);
+            row.modified = false;
+        });
     }
 
     private void bind_boolean_setting (ResetSwitchRow row, string key) {

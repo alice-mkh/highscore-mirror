@@ -186,4 +186,8 @@ public class Highscore.RunnerServer : Object {
     public async bool get_firmware_used (uint id) throws Error {
         return runner.get_firmware_used (id);
     }
+
+    public async void set_settings (double volume, bool mute) throws Error {
+        runner.set_settings (volume, mute);
+    }
 }

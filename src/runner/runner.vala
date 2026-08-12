@@ -50,6 +50,9 @@ public class Highscore.Runner : Object {
     public string? touch_overlay_name { get; private set; }
     public int touch_player { get; private set; }
 
+    public double audio_volume { get; set; }
+    public bool audio_mute { get; set; }
+
     private SharedVideoBuffer[] video_buffers;
     private Dmabuf[]? dmabufs;
 
@@ -71,6 +74,8 @@ public class Highscore.Runner : Object {
     private bool wants_to_pause;
     private bool wants_to_resume;
 
+    private GameSettings settings;
+
     public Runner (
         Hs.CoreDescriptor core,
         Platform platform,
@@ -85,6 +90,14 @@ public class Highscore.Runner : Object {
             initial_snapshot: initial_snapshot,
             load_on_startup: will_show_snapshot
         );
+
+        settings = game.get_settings ();
+
+        settings.bind_property ("audio-volume", this, "audio-volume", SYNC_CREATE);
+        settings.bind_property ("audio-mute", this, "audio-mute", SYNC_CREATE);
+
+        notify["audio-volume"].connect (settings_changed_cb);
+        notify["audio-mute"].connect (settings_changed_cb);
 
         process = new RunnerProcess (
             game.title, core.file.peek_path (), platform.platform
@@ -154,6 +167,14 @@ public class Highscore.Runner : Object {
         }
     }
 
+    private void settings_changed_cb () {
+        update_settings.begin ();
+    }
+
+    private async void update_settings () throws Error {
+        yield proxy.set_settings (audio_volume, audio_mute);
+    }
+
     ~Runner () {
         foreach (uint id in redraw_idle_ids) {
             if (id > 0)
@@ -185,6 +206,8 @@ public class Highscore.Runner : Object {
         yield process.start ();
 
         proxy = process.proxy;
+
+        yield update_settings ();
 
         input_buffer = new SharedInputBuffer (yield proxy.get_input_buffer ());
 

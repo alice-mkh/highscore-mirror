@@ -30,6 +30,14 @@ public class Highscore.GameSettings : Object {
 
     private HashTable<string, SettingData?> settings_data;
 
+    public double audio_volume {
+        get { return get_double ("audio-volume"); }
+    }
+
+    public bool audio_mute {
+        get { return get_boolean ("audio-mute"); }
+    }
+
     public bool load_state_on_startup {
         get { return get_boolean ("load-state-on-startup"); }
     }
@@ -158,6 +166,9 @@ public class Highscore.GameSettings : Object {
         );
 
         settings_data = new HashTable<string, SettingData?> (str_hash, str_equal);
+
+        register_double_setting ("audio-volume");
+        register_boolean_setting ("audio-mute");
 
         register_boolean_setting ("load-state-on-startup");
 

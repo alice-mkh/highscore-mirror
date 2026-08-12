@@ -256,6 +256,7 @@
     <file preprocess="xml-stripblanks">preferences/firmware/preferences-firmware-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/general/preferences-general-page.ui</file>
+    <file preprocess="xml-stripblanks">preferences/general/volume-row.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/input/preferences-gamepad-page.ui</file>
     <file preprocess="xml-stripblanks">preferences/input/preferences-input-page.ui</file>

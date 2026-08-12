@@ -21,6 +21,16 @@
     <key name="load-state-on-startup" type="b">
       <default>true</default>
     </key>
+
+    <!-- Audio -->
+    <key name="audio-volume" type="d">
+      <default>1.0</default>
+    </key>
+    <key name="audio-mute" type="b">
+      <default>false</default>
+    </key>
+
+    <!-- Video -->
     <key name="console-video-filter" type="s">
       <default>''</default>
     </key>

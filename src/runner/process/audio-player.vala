@@ -4,6 +4,8 @@ public class Highscore.AudioPlayer : Object {
     private const int MAX_FRAMES_DELAY = 2;
 
     public string game_title { get; construct; }
+    public double volume { get; set; }
+    public bool mute { get; set; }
 
     private Gst.Pipeline pipeline;
     private Gst.App.Src src;
@@ -52,6 +54,12 @@ public class Highscore.AudioPlayer : Object {
         src.block = false;
         src.emit_signals = false;
         src.handle_segment_change = false;
+
+        var volume = pipeline.get_by_interface (typeof (Gst.Audio.StreamVolume));
+        if (volume != null) {
+            bind_property ("volume", volume, "volume", SYNC_CREATE);
+            bind_property ("mute", volume, "mute", SYNC_CREATE);
+        }
 
         var sink = pipeline.get_by_name ("pulse");
         if (sink != null) {

@@ -40,7 +40,9 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
           }
 
           Adw.PreferencesGroup {
-            title: _("Game");
+            $HighscoreVolumeRow volume_row {
+              show-reset: true;
+            }
 
             $HighscoreResetSwitchRow load_state_on_startup_row {
               title: _("Load State on Startup");

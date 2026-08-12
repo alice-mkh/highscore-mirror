@@ -9,6 +9,9 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
     public bool show_empty_platforms { get; set; }
     public bool always_dark { get; set; }
 
+    public double audio_volume { get; set; }
+    public bool audio_mute { get; set; }
+
     public bool pause_when_inactive { get; set; }
     public bool load_state_on_startup { get; set; }
     public bool autosave { get; set; }
@@ -25,6 +28,9 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
         settings.bind ("library-dir", this, "library-dir", DEFAULT);
         settings.bind ("show-empty-platforms", this, "show-empty-platforms", DEFAULT);
         settings.bind ("always-dark", this, "always-dark", DEFAULT);
+
+        settings.bind ("audio-volume", this, "audio-volume", DEFAULT);
+        settings.bind ("audio-mute", this, "audio-mute", DEFAULT);
 
         settings.bind ("pause-when-inactive", this, "pause-when-inactive", DEFAULT);
         settings.bind ("load-state-on-startup", this, "load-state-on-startup", DEFAULT);
@@ -43,6 +49,8 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
 
             self.select_library_folder.begin ();
         });
+
+        typeof (VolumeRow).ensure ();
     }
 
     private async void select_library_folder () {

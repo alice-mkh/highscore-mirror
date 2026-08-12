@@ -1,0 +1,38 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreVolumeRow: $HighscoreSliderRow {
+  title: _("Volume");
+  show-title: false;
+  notify::volume => $volume_changed_cb();
+  notify::mute => $volume_changed_cb();
+
+  adjustment: Adjustment {
+    lower: 0;
+    upper: 1;
+    step-increment: 0.05;
+    page-increment: 0.1;
+
+    value-changed => $value_changed_cb();
+  };
+
+  slider-prefix: Button {
+    icon-name: bind $get_mute_icon(template.mute);
+    tooltip-text: _("Toggle Mute");
+    clicked => $toggle_mute_cb();
+
+    styles [
+      "flat",
+      "circular",
+    ]
+  };
+
+  slider-suffix: Image {
+    icon-name: "audio-volume-high-symbolic";
+    accessible-role: presentation;
+
+    styles [
+      "button",
+    ]
+  };
+}

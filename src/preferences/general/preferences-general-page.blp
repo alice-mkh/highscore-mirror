@@ -46,6 +46,11 @@ template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
       Adw.PreferencesGroup {
         title: _("Game");
 
+        $HighscoreVolumeRow {
+          volume: bind template.audio-volume bidirectional;
+          mute: bind template.audio-mute bidirectional;
+        }
+
         Adw.SwitchRow {
           title: _("Pause When Inactive");
           active: bind template.pause-when-inactive bidirectional;
