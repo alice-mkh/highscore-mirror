@@ -374,24 +374,13 @@ public class Highscore.GameSettings : Object {
         get_game_settings_for_key (key, platform).set_double (key, value);
     }
 
-    public int? get_enum_local (string key, Hs.Platform? platform = null) {
-        return_val_if_fail (get_setting_type (key, platform) == ENUM, null);
-
-        if (get_modified (key, platform))
-            return get_game_settings_for_key (key, platform).get_enum (key);
-
-        return null;
-    }
-
     public int get_enum (string key, Hs.Platform? platform = null) {
         return_val_if_fail (get_setting_type (key, platform) == ENUM, 0);
 
-        var local = get_enum_local (key, platform);
+        if (get_modified (key, platform))
+            return get_game_settings_for_key (key, platform).get_double (key);
 
-        if (local == null)
-            return get_settings (key, platform).get_enum (key);
-        else
-            return local;
+        return get_settings (key, platform).get_enum (key);
     }
 
     public void set_enum (string key, int value, Hs.Platform? platform = null) {
