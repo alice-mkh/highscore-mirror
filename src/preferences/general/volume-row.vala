@@ -18,7 +18,7 @@ public class Highscore.VolumeRow : SliderRow {
             return;
 
         block_value_changed++;
-        adjustment.value = mute ? 0 : volume;
+        adjustment.value = mute ? 0 : Math.pow (volume, 1.0 / 3.0);
         block_value_changed--;
     }
 
@@ -32,7 +32,8 @@ public class Highscore.VolumeRow : SliderRow {
         if (mute)
             mute = false;
 
-        volume = adjustment.value;
+        double val = adjustment.value;
+        volume = val * val * val;
 
         block_volume_changed--;
     }
