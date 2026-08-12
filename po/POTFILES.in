@@ -193,6 +193,7 @@ src/widgets/icon-label.vala
 src/widgets/progress-dialog.blp
 src/widgets/progress-dialog.vala
 src/widgets/reset-switch-row.vala
+src/widgets/slider-row.blp
 src/application.vala
 src/main-window.blp
 src/main-window.vala
