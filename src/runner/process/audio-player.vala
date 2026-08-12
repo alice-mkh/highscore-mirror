@@ -7,7 +7,6 @@ public class Highscore.AudioPlayer : Object {
 
     private Gst.Pipeline pipeline;
     private Gst.App.Src src;
-    private Gst.Element tag_inject;
 
     private int channels;
     private int sample_rate;
@@ -21,10 +20,32 @@ public class Highscore.AudioPlayer : Object {
     }
 
     construct {
-        pipeline = new Gst.Pipeline (null);
+        try {
+            var pipeline_str = """
+                appsrc name="src" ! taginject tags="%s=%s" ! pulsesink name="pulse"
+            """.printf (Gst.Tags.TITLE, game_title.escape ());
+
+            pipeline = Gst.parse_launch (pipeline_str) as Gst.Pipeline;
+        } catch (Error e) {
+            warning (
+                "Failed to create pipeline: %s, falling back to autoaudiosink",
+                e.message
+            );
+
+            try {
+                var pipeline_str = """
+                    appsrc name="src" ! taginject tags="%s=%s" ! autoaudiosink
+                """.printf (Gst.Tags.TITLE, game_title.escape ());
+
+                pipeline = Gst.parse_launch (pipeline_str) as Gst.Pipeline;
+            } catch (Error e) {
+                error ("Failed to create pipeline: %s", e.message);
+            }
+        }
+
         pipeline.get_bus ().add_watch (Priority.LOW, bus_watch_cb);
 
-        src = Gst.ElementFactory.make ("appsrc") as Gst.App.Src;
+        src = pipeline.get_by_name ("src") as Gst.App.Src;
         src.format = TIME;
         src.stream_type = STREAM;
         src.leaky_type = DOWNSTREAM;
@@ -32,10 +53,7 @@ public class Highscore.AudioPlayer : Object {
         src.emit_signals = false;
         src.handle_segment_change = false;
 
-        tag_inject = Gst.ElementFactory.make ("taginject");
-
-        var sink = Gst.ElementFactory.make ("pulsesink");
-
+        var sink = pipeline.get_by_name ("pulse");
         if (sink != null) {
             var app_name = Environment.get_application_name ();
 
@@ -51,15 +69,7 @@ public class Highscore.AudioPlayer : Object {
             );
 
             sink.set ("client-name", app_name, "stream-properties", props, null);
-        } else {
-            warning ("pulsesink not available, falling back to autoaudiosink");
-            sink = Gst.ElementFactory.make ("autoaudiosink");
         }
-
-        pipeline.add_many (src, tag_inject, sink);
-
-        if (!src.link_many (tag_inject, sink))
-            error ("Failed to link elements");
     }
 
     private bool bus_watch_cb (Gst.Bus bus, Gst.Message message) {
@@ -126,9 +136,6 @@ public class Highscore.AudioPlayer : Object {
         src.max_bytes = (int) Math.ceil (
             sizeof (int16) * channels * samples_per_frame * MAX_FRAMES_DELAY
         );
-
-        var tags = "%s=\"%s\"".printf (Gst.Tags.TITLE, game_title.escape ());
-        tag_inject.set ("tags", tags, null);
 
         if (paused)
             pipeline.set_state (PAUSED);
