@@ -32,6 +32,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     private unowned ResetSwitchRow interframe_blending_row;
 
     public Game game { get; construct; }
+    public bool modified { get; private set; }
 
     private GameSettings game_settings;
     private bool block_changes;
@@ -345,6 +346,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             }
         }
 
+        this.modified = modified;
         action_set_enabled ("preferences.reset", modified);
     }
 

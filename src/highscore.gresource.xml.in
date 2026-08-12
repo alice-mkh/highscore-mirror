@@ -20,6 +20,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/snapshot-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/touchscreen-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/wonderswan-portrait-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/panel-modified-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/pointer-input-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-backup-restore-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-controls-symbolic.svg</file>

@@ -39,14 +39,20 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         width_animation.done.connect (width_transition_done_cb);
         height_animation.done.connect (height_transition_done_cb);
 
-        nav_view.add (new PropertiesMainPage (game));
-        nav_view.add (new PropertiesPreferencesPage (game));
-        nav_view.add (new PreferencesControlsPage (game) {
-            layout_manager = new OverflowBinLayout () {
-                xalign = 0.0f,
-                yalign = 0.0f,
-            }
-        });
+        var main = new PropertiesMainPage (game);
+        var prefs = new PropertiesPreferencesPage (game);
+        var controls = new PreferencesControlsPage (game);
+
+        prefs.bind_property ("modified", main, "preferences-modified", SYNC_CREATE);
+
+        controls.layout_manager = new OverflowBinLayout () {
+            xalign = 0.0f,
+            yalign = 0.0f,
+        };
+
+        nav_view.add (main);
+        nav_view.add (prefs);
+        nav_view.add (controls);
 
         nav_view.pushed.connect (pushed_cb);
         nav_view.popped.connect (popped_cb);

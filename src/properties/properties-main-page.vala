@@ -12,6 +12,8 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     private unowned Gtk.Box main_box;
 
     public Game game { get; construct; }
+    public bool controls_modified { get; set; }
+    public bool preferences_modified { get; set; }
 
     private uint scroll_idle_cb_id;
 

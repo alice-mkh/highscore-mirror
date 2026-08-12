@@ -157,6 +157,15 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               action-target: "'controls'";
 
               Image {
+                visible: bind template.controls_modified;
+                icon-name: "panel-modified-symbolic";
+
+                accessibility {
+                  label: _("Modified");
+                }
+              }
+
+              Image {
                 icon-name: "go-next-symbolic";
                 accessible-role: presentation;
               }
@@ -168,6 +177,15 @@ template $HighscorePropertiesMainPage: Adw.NavigationPage {
               activatable: true;
               action-name: "navigation.push";
               action-target: "'preferences'";
+
+              Image {
+                visible: bind template.preferences_modified;
+                icon-name: "panel-modified-symbolic";
+
+                accessibility {
+                  label: _("Modified");
+                }
+              }
 
               Image {
                 icon-name: "go-next-symbolic";
