@@ -44,6 +44,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         ResetRow row;
         string key;
         Hs.Platform? platform;
+        ulong changed_id;
     }
 
     public PropertiesPreferencesPage (Game game) {
@@ -56,7 +57,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
         description.label = _("Override preferences for %s").printf (game.title);
 
-        game_settings = new GameSettings (game);
+        game_settings = game.get_settings ();
 
         bind_volume (volume_row, "audio-volume", "audio-mute");
         bind_boolean_setting (load_state_on_startup_row, "load-state-on-startup");
@@ -126,6 +127,14 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         });
     }
 
+    ~PropertiesPreferencesPage () {
+        game_settings.notify["handheld-video-filter"].disconnect (update_color_correction);
+        game_settings.notify["color-correction"].disconnect (update_color_correction);
+
+        foreach (var setting in all_settings)
+            game_settings.disconnect (setting.changed_id);
+    }
+
     private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
         return pref.get_value_name (item.value);
     }
@@ -147,8 +156,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         return mode.get_display_name ();
     }
 
-    private inline void add_setting (ResetRow row, string key, Hs.Platform? platform = null) {
-        SettingData data = { row, key, platform };
+    private inline void add_setting (ResetRow row, string key, Hs.Platform? platform, ulong handler) {
+        SettingData data = { row, key, platform, handler };
 
         all_settings += data;
 
@@ -161,15 +170,12 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_volume (VolumeRow row, string volume_key, string mute_key) {
-        add_setting (row, volume_key);
-        add_setting (row, mute_key);
-
         row.volume = game_settings.get_double (volume_key);
         row.mute = game_settings.get_boolean (mute_key);
         row.modified = game_settings.get_modified (volume_key) ||
                        game_settings.get_modified (mute_key);
 
-        game_settings.changed[volume_key].connect (() => {
+        ulong volume_changed_id = game_settings.changed[volume_key].connect (() => {
             block_changes = true;
             row.volume = game_settings.get_double (volume_key);
             row.modified = game_settings.get_modified (volume_key) ||
@@ -177,13 +183,16 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             block_changes = false;
         });
 
-        game_settings.changed[mute_key].connect (() => {
+        ulong mute_changed_id = game_settings.changed[mute_key].connect (() => {
             block_changes = true;
             row.mute = game_settings.get_boolean (mute_key);
             row.modified = game_settings.get_modified (volume_key) ||
                            game_settings.get_modified (mute_key);
             block_changes = false;
         });
+
+        add_setting (row, volume_key, null, volume_changed_id);
+        add_setting (row, mute_key, null, mute_changed_id);
 
         row.notify["volume"].connect (() => {
             if (block_changes)
@@ -201,17 +210,17 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_boolean_setting (ResetSwitchRow row, string key) {
-        add_setting (row, key);
-
         row.active = game_settings.get_boolean (key);
         row.modified = game_settings.get_modified (key);
 
-        game_settings.changed[key].connect (() => {
+        ulong changed_id = game_settings.changed[key].connect (() => {
             block_changes = true;
             row.active = game_settings.get_boolean (key);
             row.modified = game_settings.get_modified (key);
             block_changes = false;
         });
+
+        add_setting (row, key, null, changed_id);
 
         row.notify["active"].connect (() => {
             if (block_changes)
@@ -222,17 +231,17 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_enum_setting (ResetComboRow row, string key) {
-        add_setting (row, key);
-
         row.selected = game_settings.get_enum (key);
         row.modified = game_settings.get_modified (key);
 
-        game_settings.changed[key].connect (() => {
+        ulong changed_id = game_settings.changed[key].connect (() => {
             block_changes = true;
             row.selected = game_settings.get_enum (key);
             row.modified = game_settings.get_modified (key);
             block_changes = false;
         });
+
+        add_setting (row, key, null, changed_id);
 
         row.notify["selected"].connect (() => {
             if (block_changes)
@@ -245,8 +254,6 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_filter_setting (ResetComboRow row, Gtk.Button settings_button, string key) {
-        add_setting (row, key);
-
         var model = row.model as VideoFilterModel;
 
         row.selected = model.find_by_id (game_settings.get_string (key));
@@ -255,7 +262,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         var item = row.selected_item as VideoFilterModel.Item;
         settings_button.visible = VideoFilterUtils.get_filter_has_settings (item.id);
 
-        game_settings.changed[key].connect (() => {
+        ulong changed_id = game_settings.changed[key].connect (() => {
             block_changes = true;
 
             row.selected = model.find_by_id (game_settings.get_string (key));
@@ -266,6 +273,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
             block_changes = false;
         });
+
+        add_setting (row, key, null, changed_id);
 
         row.notify["selected"].connect (() => {
             if (block_changes)
@@ -282,20 +291,20 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_platform_enum_setting (ResetComboRow row, Hs.Platform platform, string key) {
-        add_setting (row, key, platform);
-
         row.selected = game_settings.get_enum (key, platform);
         row.modified = game_settings.get_modified (key, platform);
 
         var platform_id = PlatformRegistry.get_instance ().get_platform (platform).id;
         var prefixed_key = @"$platform_id:$key";
 
-        game_settings.changed[prefixed_key].connect (() => {
+        ulong changed_id = game_settings.changed[prefixed_key].connect (() => {
             block_changes = true;
             row.selected = game_settings.get_enum (key, platform);
             row.modified = game_settings.get_modified (key, platform);
             block_changes = false;
         });
+
+        add_setting (row, key, platform, changed_id);
 
         row.notify["selected"].connect (() => {
             if (block_changes)
