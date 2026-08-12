@@ -2,14 +2,6 @@ using Gtk 4.0;
 using Adw 1;
 
 template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
-  console-video-filter: bind $get_filter_item(
-    console_video_filter_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$HighscoreVideoFilterModelItem>
-    ) as <$HighscoreVideoFilterModelItem>
-    .id;
-  handheld-video-filter: bind $get_filter_item(
-    handheld_video_filter_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$HighscoreVideoFilterModelItem>
-    ) as <$HighscoreVideoFilterModelItem>
-    .id;
   title: _("Preferences");
 
   child: Adw.ToolbarView {
@@ -52,18 +44,13 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
           Adw.PreferencesGroup console_video_group {
             title: _("Console Video");
 
-            Adw.ComboRow console_video_filter_row {
+            $HighscoreResetComboRow console_video_filter_row {
               title: _("Filter");
               use-underline: true;
-              expression: expr $get_filter_item(
-                item as <$HighscorePlaceholderModelItem>.object as <$HighscoreVideoFilterModelItem>
-                ) as <$HighscoreVideoFilterModelItem>
-                .name;
+              expression: expr item as <$HighscoreVideoFilterModelItem>.name;
 
-              model: $HighscorePlaceholderModel console_video_filter_model {
-                model: $HighscoreVideoFilterModel {
-                  category: console;
-                };
+              model: $HighscoreVideoFilterModel {
+                category: console;
               };
 
               header-factory: BuilderListItemFactory {
@@ -89,12 +76,7 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
             $HighscoreResetComboRow deinterlacing_row {
               title: _("Deinterlacing");
               expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
-              sensitive: bind $get_filter_item(
-                console_video_filter_row
-                  .selected-item as <$HighscorePlaceholderModelItem>
-                  .object as <$HighscoreVideoFilterModelItem>
-                ) as <$HighscoreVideoFilterModelItem>
-                .supports-deinterlacing;
+              sensitive: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-deinterlacing;
 
               model: Adw.EnumListModel {
                 enum-type: typeof<$HighscoreDeinterlacingMode>;
@@ -117,18 +99,13 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
           Adw.PreferencesGroup handheld_video_group {
             title: _("Handheld Video");
 
-            Adw.ComboRow handheld_video_filter_row {
+            $HighscoreResetComboRow handheld_video_filter_row {
               title: _("Filter");
               use-underline: true;
-              expression: expr $get_filter_item(
-                item as <$HighscorePlaceholderModelItem>.object as <$HighscoreVideoFilterModelItem>
-                ) as <$HighscoreVideoFilterModelItem>
-                .name;
+              expression: expr item as <$HighscoreVideoFilterModelItem>.name;
 
-              model: $HighscorePlaceholderModel handheld_video_filter_model {
-                model: $HighscoreVideoFilterModel {
-                  category: handheld;
-                };
+              model: $HighscoreVideoFilterModel {
+                category: handheld;
               };
 
               header-factory: BuilderListItemFactory {
@@ -153,12 +130,7 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
 
             $HighscoreResetSwitchRow color_correction_row {
               title: _("Color Correction");
-              sensitive: bind $get_filter_item(
-                handheld_video_filter_row
-                  .selected-item as <$HighscorePlaceholderModelItem>
-                  .object as <$HighscoreVideoFilterModelItem>
-                ) as <$HighscoreVideoFilterModelItem>
-                .supports-color-correction;
+              sensitive: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-color-correction;
             }
           }
 

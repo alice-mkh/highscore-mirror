@@ -13,11 +13,11 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup handheld_video_group;
     [GtkChild]
-    private unowned Adw.ComboRow console_video_filter_row;
+    private unowned ResetComboRow console_video_filter_row;
     [GtkChild]
     private unowned Gtk.Button console_video_filter_settings;
     [GtkChild]
-    private unowned Adw.ComboRow handheld_video_filter_row;
+    private unowned ResetComboRow handheld_video_filter_row;
     [GtkChild]
     private unowned Gtk.Button handheld_video_filter_settings;
     [GtkChild]
@@ -30,14 +30,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     private unowned Adw.PreferencesGroup color_correction_group;
     [GtkChild]
     private unowned ResetSwitchRow interframe_blending_row;
-    [GtkChild]
-    private unowned PlaceholderModel console_video_filter_model;
-    [GtkChild]
-    private unowned PlaceholderModel handheld_video_filter_model;
 
     public Game game { get; construct; }
-    public string console_video_filter { get; set; }
-    public string handheld_video_filter { get; set; }
 
     private GameSettings game_settings;
     private bool block_changes;
@@ -55,25 +49,18 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
         bind_volume (volume_row, "audio-volume", "audio-mute");
         bind_boolean_setting (load_state_on_startup_row, "load-state-on-startup");
+
+        bind_filter_setting (console_video_filter_row, console_video_filter_settings, "console-video-filter");
+        bind_enum_setting (deinterlacing_row, "deinterlacing");
         bind_boolean_setting (crop_overscan_row, "crop-overscan");
+
+        bind_filter_setting (handheld_video_filter_row, handheld_video_filter_settings, "handheld-video-filter");
         bind_boolean_setting (color_correction_row, "color-correction");
+
         bind_boolean_setting (interframe_blending_row, "interframe-blending");
 
-        bind_enum_setting (deinterlacing_row, "deinterlacing");
-
-        game_settings.bind_property (
-            "local-console-video-filter", this,
-            "console-video-filter", SYNC_CREATE | BIDIRECTIONAL
-        );
-        notify["console-video-filter"].connect (update);
-
-        game_settings.bind_property (
-            "local-handheld-video-filter", this,
-            "handheld-video-filter", SYNC_CREATE | BIDIRECTIONAL
-        );
-        notify["handheld-video-filter"].connect (update);
-
-        game_settings.notify["color-correction"].connect (update);
+        game_settings.notify["handheld-video-filter"].connect (update_color_correction);
+        game_settings.notify["color-correction"].connect (update_color_correction);
 
         var categories = game.get_filter_categories ();
 
@@ -119,54 +106,23 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             }
         }
 
-        update ();
+        update_color_correction ();
     }
 
     private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
         return pref.get_value_name (item.value);
     }
 
-    private void update () {
-        console_video_filter_row.selected = console_video_filter_model.find_item (
-            console_video_filter, filter_find_func
-        );
-
-        handheld_video_filter_row.selected = handheld_video_filter_model.find_item (
-            handheld_video_filter, filter_find_func
-        );
-
-        console_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (console_video_filter);
-        handheld_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (handheld_video_filter);
-
+    private void update_color_correction () {
         if (color_correction_rows != null) {
             bool supports_color_correction = false;
 
-            var item = handheld_video_filter_row.selected_item as PlaceholderModel.Item;
-            if (!item.is_placeholder) {
-                var filter_item = item.object as VideoFilterModel.Item;
-                supports_color_correction = filter_item.supports_color_correction;
-            }
+            var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
+            supports_color_correction = item.supports_color_correction;
 
             foreach (var row in color_correction_rows)
                 row.sensitive = game_settings.color_correction || !supports_color_correction;
         }
-    }
-
-    private static bool filter_find_func (string id, Object? object) {
-        if (object == null)
-            return id == "";
-
-        var item = object as VideoFilterModel.Item;
-
-        return item.id == id;
-    }
-
-    [GtkCallback]
-    private VideoFilterModel.Item get_filter_item (VideoFilterModel.Item? item) {
-        if (item != null)
-            return item;
-
-        return new VideoFilterModel.Item ("", _("Use Default"));
     }
 
     [GtkCallback]
@@ -267,6 +223,45 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         });
     }
 
+    private void bind_filter_setting (ResetComboRow row, Gtk.Button settings_button, string key) {
+        var model = row.model as VideoFilterModel;
+
+        row.selected = model.find_by_id (game_settings.get_string (key));
+        row.modified = game_settings.get_modified (key);
+
+        var item = row.selected_item as VideoFilterModel.Item;
+        settings_button.visible = VideoFilterUtils.get_filter_has_settings (item.id);
+
+        game_settings.changed[key].connect (() => {
+            block_changes = true;
+
+            row.selected = model.find_by_id (game_settings.get_string (key));
+            row.modified = game_settings.get_modified (key);
+
+            var item2 = row.selected_item as VideoFilterModel.Item;
+            settings_button.visible = VideoFilterUtils.get_filter_has_settings (item2.id);
+
+            block_changes = false;
+        });
+
+        row.notify["selected"].connect (() => {
+            if (block_changes)
+                return;
+
+            var item2 = row.selected_item as VideoFilterModel.Item;
+            game_settings.set_string (key, item2.id);
+        });
+
+        row.reset.connect (() => {
+            game_settings.reset (key);
+
+            var item2 = row.selected_item as VideoFilterModel.Item;
+            settings_button.visible = VideoFilterUtils.get_filter_has_settings (item2.id);
+
+            row.modified = false;
+        });
+    }
+
     private void bind_platform_enum_setting (ResetComboRow row, Hs.Platform platform, string key) {
         row.selected = game_settings.get_enum (key, platform);
         row.modified = game_settings.get_modified (key, platform);
@@ -313,23 +308,15 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
 
     [GtkCallback]
     private void console_filter_settings_clicked_cb () {
-        var item = console_video_filter_row.selected_item as PlaceholderModel.Item;
-        if (item.is_placeholder)
-            return;
+        var item = console_video_filter_row.selected_item as VideoFilterModel.Item;
 
-        var filter_item = item.object as VideoFilterModel.Item;
-
-        show_settings_page (filter_item);
+        show_settings_page (item);
     }
 
     [GtkCallback]
     private void handheld_filter_settings_clicked_cb () {
-        var item = handheld_video_filter_row.selected_item as PlaceholderModel.Item;
-        if (item.is_placeholder)
-            return;
+        var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
 
-        var filter_item = item.object as VideoFilterModel.Item;
-
-        show_settings_page (filter_item);
+        show_settings_page (item);
     }
 }

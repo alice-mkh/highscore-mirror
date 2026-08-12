@@ -21,7 +21,8 @@ public class Highscore.GameSettings : Object {
     private enum SettingType {
         BOOLEAN,
         ENUM,
-        DOUBLE
+        DOUBLE,
+        STRING
     }
 
     private struct SettingData {
@@ -43,41 +44,11 @@ public class Highscore.GameSettings : Object {
     }
 
     public string console_video_filter {
-        owned get {
-            var local = local_console_video_filter;
-            if (local != "")
-                return local;
-
-            return settings.get_string ("console-video-filter");
-        }
-    }
-
-    public string local_console_video_filter {
-        owned get {
-            return game_settings.get_string ("console-video-filter");
-        }
-        set {
-            game_settings.set_string ("console-video-filter", value);
-        }
+        owned get { return get_string ("console-video-filter"); }
     }
 
     public string handheld_video_filter {
-        owned get {
-            var local = local_handheld_video_filter;
-            if (local != "")
-                return local;
-
-            return settings.get_string ("handheld-video-filter");
-        }
-    }
-
-    public string local_handheld_video_filter {
-        owned get {
-            return game_settings.get_string ("handheld-video-filter");
-        }
-        set {
-            game_settings.set_string ("handheld-video-filter", value);
-        }
+        owned get { return get_string ("handheld-video-filter"); }
     }
 
     public bool crop_overscan {
@@ -172,17 +143,11 @@ public class Highscore.GameSettings : Object {
 
         register_boolean_setting ("load-state-on-startup");
 
-        settings.changed["console-video-filter"].connect (update_console_video_filter);
-        game_settings.changed["console-video-filter"].connect (update_console_video_filter);
-        update_console_video_filter ();
-
+        register_string_setting ("console-video-filter");
         register_enum_setting ("deinterlacing");
         register_boolean_setting ("crop-overscan");
 
-        game_settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
-        settings.changed["handheld-video-filter"].connect (update_handheld_video_filter);
-        update_handheld_video_filter ();
-
+        register_string_setting ("handheld-video-filter");
         register_boolean_setting ("color-correction");
         register_boolean_setting ("interframe-blending");
 
@@ -196,8 +161,6 @@ public class Highscore.GameSettings : Object {
         register_double_setting ("crt-blending");
 
         setup_tv ();
-
-        notify["console-video-filter"].connect (update_tv);
 
         var color_correction_prefs = game.platform.get_all_color_correction_preferences ();
 
@@ -256,6 +219,17 @@ public class Highscore.GameSettings : Object {
         update_setting (key);
     }
 
+    private void register_string_setting (string key) {
+        assert (!(key in settings_data));
+
+        settings_data[key] = { STRING };
+
+        settings.changed[key].connect (update_setting);
+        game_settings.changed[key].connect (update_setting);
+
+        update_setting (key);
+    }
+
     private void register_platform_enum_setting (Hs.Platform platform, string key) {
         var prefixed_key = get_prefixed_key (key, platform);
         assert (!(prefixed_key in settings_data));
@@ -274,6 +248,7 @@ public class Highscore.GameSettings : Object {
 
     private void setup_tv () {
         game_settings.changed["tv-defaults"].connect (update_tv);
+
         update_tv ();
     }
 
@@ -311,14 +286,6 @@ public class Highscore.GameSettings : Object {
         var schema = @"app.drey.Highscore.game.platforms.$id";
 
         return new Settings.with_backend (schema, backend);
-    }
-
-    private void update_console_video_filter () {
-        notify_property ("console-video-filter");
-    }
-
-    private void update_handheld_video_filter () {
-        notify_property ("handheld-video-filter");
     }
 
     private inline Settings get_settings (string key, Hs.Platform? platform) {
@@ -378,7 +345,7 @@ public class Highscore.GameSettings : Object {
         return_val_if_fail (get_setting_type (key, platform) == ENUM, 0);
 
         if (get_modified (key, platform))
-            return get_game_settings_for_key (key, platform).get_double (key);
+            return get_game_settings_for_key (key, platform).get_enum (key);
 
         return get_settings (key, platform).get_enum (key);
     }
@@ -389,19 +356,34 @@ public class Highscore.GameSettings : Object {
         get_game_settings_for_key (key, platform).set_enum (key, value);
     }
 
+    public string get_string (string key, Hs.Platform? platform = null) {
+        return_val_if_fail (get_setting_type (key, platform) == STRING, false);
+
+        if (get_modified (key, platform))
+            return get_game_settings_for_key (key, platform).get_string (key);
+
+        return get_settings (key, platform).get_string (key);
+    }
+
+    public void set_string (string key, string value, Hs.Platform? platform = null) {
+        return_if_fail (get_setting_type (key, platform) == STRING);
+
+        get_game_settings_for_key (key, platform).set_string (key, value);
+    }
+
     public bool get_modified (string key, Hs.Platform? platform = null) {
         return get_game_settings_for_key (key, platform).get_user_value (key) != null;
     }
 
     private int get_tv_enum (string key) {
-        if (local_console_video_filter != "" && !tv_defaults)
+        if (!tv_defaults)
             return game_settings.get_enum (key);
 
         return settings.get_enum (key);
     }
 
     private double get_tv_double (string key) {
-        if (local_console_video_filter != "" && !tv_defaults)
+        if (!tv_defaults)
             return game_settings.get_double (key);
 
         return settings.get_double (key);
