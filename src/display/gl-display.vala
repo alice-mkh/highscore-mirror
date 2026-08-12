@@ -304,21 +304,22 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private inline void apply_filter_settings () {
-        var effective = get_effective_filter ();
-        if (effective == null)
+        if (video_filter == null)
             return;
+
+        var filter_name = video_filter.description.name;
 
         Variant values;
 
-        if (VideoFilterUtils.is_tv_filter (effective)) {
-            bool is_crt = VideoFilterUtils.is_crt_filter (effective);
+        if (VideoFilterUtils.is_tv_filter (filter_name)) {
+            bool is_crt = VideoFilterUtils.is_crt_filter (filter_name);
 
             values = VideoFilterUtils.create_tv_settings (
                 is_crt, tv_signal, tv_brightness, tv_contrast, tv_saturation,
                 tv_sharpness, tv_tint, tv_noise, crt_blending
             );
         } else {
-            values = settings.get_filter_settings_values (effective);
+            values = settings.get_filter_settings_values (filter_name);
         }
 
         video_filter.apply_settings (values);
