@@ -42,7 +42,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     private GameSettings game_settings;
     private bool block_changes;
 
-    private Adw.ComboRow[] color_correction_rows;
+    private ResetComboRow[] color_correction_rows;
 
     public PropertiesPreferencesPage (Game game) {
         Object (game: game);
@@ -92,12 +92,12 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             if (color_correction_rows == null)
                 color_correction_rows = {};
 
-            var row = new Adw.ComboRow () {
+            var row = new ResetComboRow () {
                 expression = new Gtk.CClosureExpression (
                     typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
                 ),
                 header_factory = WidgetUtils.create_separator_header_factory (),
-                model = new PlaceholderModel (new Adw.EnumListModel (pref.value_type)),
+                model = new Adw.EnumListModel (pref.value_type),
             };
 
             if (only_one_pref) {
@@ -122,14 +122,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         update ();
     }
 
-    private static string get_color_correction_name (PlaceholderModel.Item item, ColorCorrectionPreference pref) {
-        if (item.is_placeholder)
-            return _("Use Default");
-
-        var enum_item = item.object as Adw.EnumListItem;
-        int value = enum_item.value;
-
-        return pref.get_value_name (value);
+    private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
+        return pref.get_value_name (item.value);
     }
 
     private void update () {
@@ -273,25 +267,17 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         });
     }
 
-    private void bind_platform_enum_setting (Adw.ComboRow row, Hs.Platform platform, string key) {
-        int? value = game_settings.get_enum_local (key, platform);
-        if (value == null)
-            row.selected = 0;
-        else
-            row.selected = 1 + (int) value;
+    private void bind_platform_enum_setting (ResetComboRow row, Hs.Platform platform, string key) {
+        row.selected = game_settings.get_enum (key, platform);
+        row.modified = game_settings.get_modified (key, platform);
 
         var platform_id = PlatformRegistry.get_instance ().get_platform (platform).id;
         var prefixed_key = @"$platform_id:$key";
 
         game_settings.changed[prefixed_key].connect (() => {
             block_changes = true;
-
-            int? v = game_settings.get_enum_local (key, platform);
-            if (v == null)
-                row.selected = 0;
-            else
-                row.selected = 1 + (int) v;
-
+            row.selected = game_settings.get_enum (key, platform);
+            row.modified = game_settings.get_modified (key, platform);
             block_changes = false;
         });
 
@@ -299,15 +285,14 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             if (block_changes)
                 return;
 
-            var item = row.selected_item as PlaceholderModel.Item;
+            var item = row.selected_item as Adw.EnumListItem;
 
-            if (item.is_placeholder) {
-                game_settings.reset (key, platform);
-            } else {
-                var enum_item = item.object as Adw.EnumListItem;
+            game_settings.set_enum (key, item.value, platform);
+        });
 
-                game_settings.set_enum (key, enum_item.value, platform);
-            }
+        row.reset.connect (() => {
+            game_settings.reset (key, platform);
+            row.modified = false;
         });
     }
 
