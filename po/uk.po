@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-02 09:38+0000\n"
-"PO-Revision-Date: 2026-08-03 09:54+0300\n"
+"POT-Creation-Date: 2026-08-12 17:12+0000\n"
+"PO-Revision-Date: 2026-08-12 20:40+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12
-#: src/library/library-page.blp:114 src/runner/process/main.vala:13
+#: src/library/library-page.blp:114 src/runner/process/main.vala:14
 #: src/main-window.blp:5 src/main-window.vala:83 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Highscore"
@@ -172,64 +172,64 @@ msgstr "Не вдалося запустити гру"
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:744
+#: src/display/display-page.vala:743
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:778 src/display/display-page.vala:793
+#: src/display/display-page.vala:777 src/display/display-page.vala:792
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:779
+#: src/display/display-page.vala:778
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:781
+#: src/display/display-page.vala:780
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:794
+#: src/display/display-page.vala:793
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:816 src/display/secondary-window.vala:193
+#: src/display/display-page.vala:815 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:881
+#: src/display/display-page.vala:880
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:932
+#: src/display/display-page.vala:931
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:938
+#: src/display/display-page.vala:937
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:939
+#: src/display/display-page.vala:938
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:941
+#: src/display/display-page.vala:940
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:1007 src/display/secondary-window.vala:158
+#: src/display/display-page.vala:1006 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:1011 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:1010 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:1022 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:1021 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -237,33 +237,33 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1057
+#: src/display/display-page.vala:1056
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1232
+#: src/display/display-page.vala:1231
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1258
+#: src/display/display-page.vala:1257
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1290
+#: src/display/display-page.vala:1289
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1304
+#: src/display/display-page.vala:1303
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1305
+#: src/display/display-page.vala:1304
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1308
+#: src/display/display-page.vala:1307
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -777,7 +777,7 @@ msgid "None"
 msgstr "Немає"
 
 #: src/input/input-device-manager.vala:58
-#: src/preferences/general/preferences-general-page.vala:89
+#: src/preferences/general/preferences-general-page.vala:97
 #, c-format
 msgid "Auto (%s)"
 msgstr "Авто (%s)"
@@ -1196,7 +1196,8 @@ msgid "Pause"
 msgstr "Пауза"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
-#: src/widgets/reset-switch-row.vala:12
+#: src/widgets/reset-combo-row.vala:13 src/widgets/reset-switch-row.vala:21
+#: src/widgets/slider-row.blp:80
 msgid "Reset"
 msgstr "Скинути"
 
@@ -1313,7 +1314,7 @@ msgstr "Модель"
 #: src/platforms/master-system/master-system-properties.blp:13
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:14
-#: src/preferences/general/preferences-general-page.blp:71
+#: src/preferences/general/preferences-general-page.blp:76
 msgid "Requires restart"
 msgstr "Потребує перезапуску"
 
@@ -1621,7 +1622,7 @@ msgstr "Rumble Pak"
 msgid "Emulation Mode"
 msgstr "Режим емуляції"
 
-#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:28
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:34
 msgid "Accurate mode is unavailable on this device"
 msgstr "На цьому пристрої не можна скористатися точним режимом"
 
@@ -1633,14 +1634,14 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "Інструменти"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:145
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "Гра уповільнюється, варто перейти у режим швидкодії"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
-#: src/properties/properties-preferences-page.blp:13
+#: src/properties/properties-preferences-page.blp:5
 msgid "Preferences"
 msgstr "Налаштування"
 
@@ -1713,13 +1714,13 @@ msgstr "Змінити екран"
 msgid "Close Lid"
 msgstr "Закрити кришку"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:69
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "Нижній екран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:69
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "Верхній екран"
 
@@ -1727,15 +1728,15 @@ msgstr "Верхній екран"
 msgid "DS Lite"
 msgstr "DS Lite"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:150
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:144
 msgid "Lid Closed"
 msgstr "Кришку закрито"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:151
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:145
 msgid "Open the lid to resume the game"
 msgstr "Відкрийте кришку для продовження гри"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:152
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:146
 msgid "Open Lid"
 msgstr "Відкрийте кришку"
 
@@ -2307,6 +2308,7 @@ msgstr "Керування"
 #: src/preferences/controls/preferences-controls-page.blp:312
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
+#: src/properties/properties-preferences-page.blp:12
 msgid "Reset to Defaults"
 msgstr "Повернути типові значення"
 
@@ -2314,6 +2316,7 @@ msgstr "Повернути типові значення"
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
+#: src/properties/properties-preferences-page.blp:17
 msgid "_Reset"
 msgstr "С_кинути"
 
@@ -2425,44 +2428,52 @@ msgid "Always Use Dark Style"
 msgstr "Завжди використовувати темний стиль"
 
 #: src/preferences/general/preferences-general-page.blp:47
-#: src/properties/properties-preferences-page.blp:43
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/general/preferences-general-page.blp:50
+#: src/preferences/general/preferences-general-page.blp:55
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: src/preferences/general/preferences-general-page.blp:55
-#: src/properties/properties-preferences-page.blp:46
+#: src/preferences/general/preferences-general-page.blp:60
+#: src/properties/properties-preferences-page.blp:53
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: src/preferences/general/preferences-general-page.blp:60
+#: src/preferences/general/preferences-general-page.blp:65
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/general/preferences-general-page.blp:61
+#: src/preferences/general/preferences-general-page.blp:66
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
 
-#: src/preferences/general/preferences-general-page.blp:67
+#: src/preferences/general/preferences-general-page.blp:72
 msgid "Region"
 msgstr "Регіон"
 
-#: src/preferences/general/preferences-general-page.blp:70
+#: src/preferences/general/preferences-general-page.blp:75
 msgid "Branding"
 msgstr "Брендінґ"
 
-#: src/preferences/general/preferences-general-page.vala:50
+#: src/preferences/general/preferences-general-page.vala:58
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "Виберіть теку бібліотеки"
 
-#: src/preferences/general/preferences-general-page.vala:62
+#: src/preferences/general/preferences-general-page.vala:70
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
+
+#: src/preferences/general/volume-row.blp:5
+msgid "Volume"
+msgstr "Гучність"
+
+#: src/preferences/general/volume-row.blp:20
+#| msgid "Toggle Mic"
+msgid "Toggle Mute"
+msgstr "Увімкнути або вимкнути звук"
 
 #: src/preferences/input/gamepad-row.vala:34
 msgid "Connected"
@@ -2512,25 +2523,25 @@ msgstr "Консоль"
 
 #: src/preferences/video/preferences-video-page.blp:19
 #: src/preferences/video/preferences-video-page.blp:76
-#: src/properties/properties-preferences-page.blp:54
-#: src/properties/properties-preferences-page.blp:123
+#: src/properties/properties-preferences-page.blp:61
+#: src/properties/properties-preferences-page.blp:118
 msgid "Filter"
 msgstr "Фільтр"
 
 #: src/preferences/video/preferences-video-page.blp:37
 #: src/preferences/video/preferences-video-page.blp:94
-#: src/properties/properties-preferences-page.blp:78
-#: src/properties/properties-preferences-page.blp:147
+#: src/properties/properties-preferences-page.blp:80
+#: src/properties/properties-preferences-page.blp:137
 msgid "Settings"
 msgstr "Параметри"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:88
+#: src/properties/properties-preferences-page.blp:90
 msgid "Deinterlacing"
 msgstr "Усування черезрядковості"
 
 #: src/preferences/video/preferences-video-page.blp:67
-#: src/properties/properties-preferences-page.blp:115
+#: src/properties/properties-preferences-page.blp:110
 msgid "Crop Overscan"
 msgstr "Обрізати поля"
 
@@ -2539,23 +2550,23 @@ msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
 #: src/preferences/video/preferences-video-page.blp:104
-#: src/properties/properties-preferences-page.blp:157
-#: src/properties/properties-preferences-page.blp:169
+#: src/properties/properties-preferences-page.blp:147
+#: src/properties/properties-preferences-page.blp:156
 msgid "Color Correction"
 msgstr "Виправлення кольорів"
 
 #: src/preferences/video/preferences-video-page.blp:110
-#: src/properties/properties-preferences-page.blp:173
+#: src/properties/properties-preferences-page.blp:160
 msgid "Accessibility"
 msgstr "Доступність"
 
 #: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:176
+#: src/properties/properties-preferences-page.blp:163
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
 #: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:178
+#: src/properties/properties-preferences-page.blp:165
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
@@ -2597,17 +2608,14 @@ msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
 #: src/preferences/video/tv-settings-page.blp:137
-#| msgid "RT"
 msgid "CRT"
 msgstr "ЕПТ"
 
 #: src/preferences/video/tv-settings-page.blp:140
-#| msgid "_Blend Frames"
 msgid "Blend Fields"
 msgstr "Змішати поля"
 
 #: src/preferences/video/tv-settings-page.blp:141
-#| msgid "Only applies to NTSC games"
 msgid "Only applies to interlaced video"
 msgstr "Стосується лише черезрядкового відео"
 
@@ -2690,28 +2698,22 @@ msgstr "Не вдалося встановити нетипову обклади
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/properties/properties-preferences-page.blp:51
+#: src/properties/properties-preferences-page.blp:58
 msgid "Console Video"
 msgstr "Консольне відео"
 
-#: src/properties/properties-preferences-page.blp:120
+#: src/properties/properties-preferences-page.blp:115
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
 
-#: src/properties/properties-preferences-page.vala:50
+#: src/properties/properties-preferences-page.vala:56
 #, c-format
 msgid "Override preferences for %s"
 msgstr "Перевизначити налаштування для %s"
 
-#: src/properties/properties-preferences-page.vala:101
+#: src/properties/properties-preferences-page.vala:98
 msgid "Color Correction Mode"
 msgstr "Режим виправлення кольорів"
-
-#: src/properties/properties-preferences-page.vala:124
-#: src/properties/properties-preferences-page.vala:172
-#: src/properties/properties-preferences-page.vala:178
-msgid "Use Default"
-msgstr "Використати типові"
 
 #: src/snapshot/snapshot-list.blp:15
 msgid "Close"
@@ -3287,6 +3289,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:136
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Use Default"
+#~ msgstr "Використати типові"
 
 #~ msgid "Show the current version of Highscore"
 #~ msgstr "Показати поточну версію «Highscore»"
