@@ -37,12 +37,22 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     private bool block_changes;
 
     private ResetComboRow[] color_correction_rows;
+    private SettingData[] all_settings;
+
+    private struct SettingData {
+        ResetRow row;
+        string key;
+        Hs.Platform? platform;
+    }
 
     public PropertiesPreferencesPage (Game game) {
         Object (game: game);
     }
 
     construct {
+        color_correction_rows = {};
+        all_settings = {};
+
         description.label = _("Override preferences for %s").printf (game.title);
 
         game_settings = new GameSettings (game);
@@ -76,9 +86,6 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         bool only_one_pref = color_correction_prefs.length () == 1;
 
         foreach (var pref in color_correction_prefs) {
-            if (color_correction_rows == null)
-                color_correction_rows = {};
-
             var row = new ResetComboRow () {
                 expression = new Gtk.CClosureExpression (
                     typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
@@ -107,6 +114,15 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         }
 
         update_color_correction ();
+        update_modified ();
+    }
+
+    static construct {
+        install_action ("preferences.reset", null, widget => {
+            var self = widget as PropertiesPreferencesPage;
+
+            self.reset_all ();
+        });
     }
 
     private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
@@ -130,7 +146,18 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         return mode.get_display_name ();
     }
 
+    private inline void add_setting (ResetRow row, string key, Hs.Platform? platform = null) {
+        SettingData data = { row, key, platform };
+
+        all_settings += data;
+
+        row.notify["modified"].connect (update_modified);
+    }
+
     private void bind_volume (VolumeRow row, string volume_key, string mute_key) {
+        add_setting (row, volume_key);
+        add_setting (row, mute_key);
+
         row.volume = game_settings.get_double (volume_key);
         row.mute = game_settings.get_boolean (mute_key);
         row.modified = game_settings.get_modified (volume_key) ||
@@ -174,6 +201,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_boolean_setting (ResetSwitchRow row, string key) {
+        add_setting (row, key);
+
         row.active = game_settings.get_boolean (key);
         row.modified = game_settings.get_modified (key);
 
@@ -198,6 +227,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_enum_setting (ResetComboRow row, string key) {
+        add_setting (row, key);
+
         row.selected = game_settings.get_enum (key);
         row.modified = game_settings.get_modified (key);
 
@@ -224,6 +255,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_filter_setting (ResetComboRow row, Gtk.Button settings_button, string key) {
+        add_setting (row, key);
+
         var model = row.model as VideoFilterModel;
 
         row.selected = model.find_by_id (game_settings.get_string (key));
@@ -263,6 +296,8 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
     }
 
     private void bind_platform_enum_setting (ResetComboRow row, Hs.Platform platform, string key) {
+        add_setting (row, key, platform);
+
         row.selected = game_settings.get_enum (key, platform);
         row.modified = game_settings.get_modified (key, platform);
 
@@ -318,5 +353,25 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
         var item = handheld_video_filter_row.selected_item as VideoFilterModel.Item;
 
         show_settings_page (item);
+    }
+
+    private void update_modified () {
+        bool modified = false;
+
+        foreach (var setting in all_settings) {
+            if (setting.row.modified) {
+                modified = true;
+                break;
+            }
+        }
+
+        action_set_enabled ("preferences.reset", modified);
+    }
+
+    private void reset_all () {
+        foreach (var setting in all_settings) {
+            game_settings.reset (setting.key, setting.platform);
+            setting.row.modified = false;
+        }
     }
 }
