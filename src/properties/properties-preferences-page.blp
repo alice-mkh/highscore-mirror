@@ -76,7 +76,9 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
             $HighscoreResetComboRow deinterlacing_row {
               title: _("Deinterlacing");
               expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
-              sensitive: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-deinterlacing;
+              sensitive: bind console_video_filter_row
+                .selected-item as <$HighscoreVideoFilterModelItem>
+                .supports-deinterlacing;
 
               model: Adw.EnumListModel {
                 enum-type: typeof<$HighscoreDeinterlacingMode>;
@@ -130,7 +132,9 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
 
             $HighscoreResetSwitchRow color_correction_row {
               title: _("Color Correction");
-              sensitive: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.supports-color-correction;
+              sensitive: bind handheld_video_filter_row
+                .selected-item as <$HighscoreVideoFilterModelItem>
+                .supports-color-correction;
             }
           }
 
