@@ -7,7 +7,7 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow {
     public bool modified { get; set; }
 
     construct {
-        add_css_class ("reset-switch");
+        add_css_class ("reset");
 
         var the_switch = new Gtk.Switch () {
             valign = CENTER,

@@ -64,11 +64,13 @@ row.slider .slider-box > :first-child:not(scale):dir(rtl) {
   margin-right: 6px;
 }
 
-row.reset-switch .header:dir(ltr) {
+row.reset .header:dir(ltr),
+row.reset .dropdown-arrow:dir(ltr) {
   margin-right: 6px;
 }
 
-row.reset-switch .header:dir(rtl) {
+row.reset .header:dir(rtl),
+row.reset .dropdown-arrow:dir(rtl) {
   margin-left: 6px;
 }
 

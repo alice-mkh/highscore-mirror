@@ -7,6 +7,7 @@ highscore_sources += files([
   'media-switcher.vala',
   'overflow-bin-layout.vala',
   'progress-dialog.vala',
+  'reset-combo-row.vala',
   'reset-switch-row.vala',
   'scalable-image.vala',
   'scaling-nav-view.vala',
