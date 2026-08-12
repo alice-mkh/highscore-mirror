@@ -7,6 +7,24 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow {
     public bool modified { get; set; }
 
     construct {
+        add_css_class ("reset-switch");
+
+        var the_switch = new Gtk.Switch () {
+            valign = CENTER,
+            margin_end = 6,
+        };
+
+        bind_property ("active", the_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
+
+        add_suffix (the_switch);
+
+        var separator = new Gtk.Separator (VERTICAL) {
+            valign = CENTER,
+            height_request = 24,
+        };
+
+        add_suffix (separator);
+
         var reset_btn = new Gtk.Button () {
             icon_name = "edit-undo-symbolic",
             tooltip_text = _("Reset"),
@@ -16,17 +34,9 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow {
         reset_btn.clicked.connect (() => reset ());
 
         reset_btn.add_css_class ("flat");
-        bind_property ("modified", reset_btn, "visible", SYNC_CREATE);
+        bind_property ("modified", reset_btn, "sensitive", SYNC_CREATE);
 
         add_suffix (reset_btn);
-
-        var the_switch = new Gtk.Switch () {
-            valign = CENTER,
-        };
-
-        bind_property ("active", the_switch, "active", SYNC_CREATE | BIDIRECTIONAL);
-
-        add_suffix (the_switch);
 
         activatable_widget = the_switch;
     }

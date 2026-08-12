@@ -64,6 +64,14 @@ row.slider .slider-box > :first-child:not(scale):dir(rtl) {
   margin-right: 6px;
 }
 
+row.reset-switch .header:dir(ltr) {
+  margin-right: 6px;
+}
+
+row.reset-switch .header:dir(rtl) {
+  margin-left: 6px;
+}
+
 image.button {
   min-width: 34px;
   min-height: 34px;
