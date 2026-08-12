@@ -44,6 +44,7 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         var controls = new PreferencesControlsPage (game);
 
         prefs.bind_property ("modified", main, "preferences-modified", SYNC_CREATE);
+        controls.bind_property ("modified", main, "controls-modified", SYNC_CREATE);
 
         controls.layout_manager = new OverflowBinLayout () {
             xalign = 0.0f,

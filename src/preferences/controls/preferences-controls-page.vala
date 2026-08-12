@@ -12,6 +12,8 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     public string status_message { get; set; }
 
+    public bool modified { get; private set; }
+
     [GtkChild]
     private unowned ControllerSelector controller_selector;
     [GtkChild]
@@ -199,6 +201,8 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
             row.set_keyboard_bindings (keys);
         }
+
+        update_modified ();
     }
 
     private void notify_editing_cb (BindingRow row) {
@@ -274,6 +278,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         }
 
         update_status_message ();
+        update_modified ();
     }
 
     private void reset_bindings () {
@@ -289,6 +294,11 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         setup_device ();
         reload_controls ();
+    }
+
+    private void update_modified () {
+        modified = config != null && config.has_override ();
+        action_set_enabled ("controls.reset", modified);
     }
 
     [GtkCallback]

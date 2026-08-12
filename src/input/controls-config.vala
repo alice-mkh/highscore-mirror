@@ -417,6 +417,13 @@ public class Highscore.ControlsConfig : Object {
         GamepadBindings bindings;
     }
 
+    public bool has_override () {
+        if (game != null)
+            return get_user_file_for_game (game).query_exists ();
+
+        return get_user_file ().query_exists ();
+    }
+
     private File get_user_file () {
         return File.new_build_filename (
             Environment.get_user_data_dir (),
