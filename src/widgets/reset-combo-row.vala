@@ -3,18 +3,10 @@
 public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
     public bool modified { get; set; }
 
-    private Gtk.Widget separator;
     private Gtk.Button reset_btn;
 
     construct {
         add_css_class ("reset");
-
-        separator = new Gtk.Separator (VERTICAL) {
-            valign = CENTER,
-            height_request = 24,
-        };
-
-        add_suffix (separator);
 
         reset_btn = new Gtk.Button () {
             icon_name = "edit-undo-symbolic",
@@ -22,9 +14,10 @@ public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
             valign = CENTER,
         };
 
+        reset_btn.add_css_class ("flat");
+        reset_btn.add_css_class ("circular");
         reset_btn.clicked.connect (() => reset ());
 
-        reset_btn.add_css_class ("flat");
         bind_property ("modified", reset_btn, "sensitive", SYNC_CREATE);
 
         add_suffix (reset_btn);
@@ -35,11 +28,7 @@ public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
             var widget = child as Gtk.Widget;
 
             remove (reset_btn);
-            remove (separator);
-
             add_suffix (widget);
-
-            add_suffix (separator);
             add_suffix (reset_btn);
 
             return;

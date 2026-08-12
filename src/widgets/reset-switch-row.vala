@@ -15,23 +15,17 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow, ResetRow {
 
         add_suffix (the_switch);
 
-        var separator = new Gtk.Separator (VERTICAL) {
-            valign = CENTER,
-            height_request = 24,
-            margin_start = 6,
-        };
-
-        add_suffix (separator);
-
         var reset_btn = new Gtk.Button () {
+            margin_start = 6,
             icon_name = "edit-undo-symbolic",
             tooltip_text = _("Reset"),
             valign = CENTER,
         };
 
+        reset_btn.add_css_class ("flat");
+        reset_btn.add_css_class ("circular");
         reset_btn.clicked.connect (() => reset ());
 
-        reset_btn.add_css_class ("flat");
         bind_property ("modified", reset_btn, "sensitive", SYNC_CREATE);
 
         add_suffix (reset_btn);

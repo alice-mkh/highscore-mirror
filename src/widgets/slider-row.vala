@@ -60,7 +60,7 @@ public class Highscore.SliderRow : Adw.PreferencesRow, ResetRow {
                 remove_css_class ("has-title");
         });
         notify["show-reset"].connect (() => {
-            if (show_title)
+            if (show_reset)
                 add_css_class ("reset");
             else
                 remove_css_class ("reset");

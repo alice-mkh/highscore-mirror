@@ -75,27 +75,19 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
         }
       }
 
-      Box reset_box {
-        spacing: 6;
+      Button {
+        icon-name: "edit-undo-symbolic";
+        tooltip-text: _("Reset");
+        valign: center;
+        sensitive: bind template.modified;
         visible: bind template.show-reset;
         margin-end: 6;
+        clicked => $reset_cb();
 
-        Separator {
-          valign: center;
-          height-request: 24;
-        }
-
-        Button {
-          icon-name: "edit-undo-symbolic";
-          tooltip-text: _("Reset");
-          valign: center;
-          sensitive: bind template.modified;
-          clicked => reset_cb();
-
-          styles [
-            "flat",
-          ]
-        }
+        styles [
+          "flat",
+          "circular",
+        ]
       }
     }
   };
