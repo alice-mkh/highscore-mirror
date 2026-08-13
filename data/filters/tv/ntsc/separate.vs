@@ -6,11 +6,11 @@
 out vec2 filters[TAPS + 1];
 
 #define NTSC_LOWER 0.64
-#define NTSC_UPPER 1.65
+#define NTSC_UPPER 1.2
 #define NTSC_UPPER_RF 1.0
 
 #define PAL_LOWER 0.8
-#define PAL_UPPER 1.35
+#define PAL_UPPER 1.0
 #define PAL_UPPER_RF 0.9
 
 // Reference for the lowpass and bandpass filters

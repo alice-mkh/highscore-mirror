@@ -15,7 +15,7 @@ vec4 hs_main() {
     if (SignalType == SIGNAL_RF)
       multiplier = (u_region == REGION_PAL) ? 0.9 : 1.0;
     else
-      multiplier = (u_region == REGION_PAL) ? 1.15 : 1.6;
+      multiplier = (u_region == REGION_PAL) ? 1.1 : 1.65;
 
     // Re-modulate chroma and subtract it from luma to cancel out crosstalk
     // See https://forums.nesdev.org/viewtopic.php?p=79812#p79812

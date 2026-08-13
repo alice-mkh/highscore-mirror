@@ -25,7 +25,16 @@ vec4 separateNotch(vec2 colorburst) {
 
   yc /= sum;
 
-  return vec4(yc.x, -yc.y * colorburst * (SignalType == SIGNAL_RF ? 1.2 : 1.0), 0.0);
+  float multiplier;
+
+  if (SignalType == SIGNAL_RF)
+    multiplier = 1.2;
+  else if (u_region == REGION_PAL)
+    multiplier = 0.9;
+  else
+    multiplier = 0.7;
+
+  return vec4(yc.x, -yc.y * colorburst * multiplier, 0.0);
 }
 
 #if YC_SEPARATION == YC_COMB
@@ -62,7 +71,7 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_SVIDEO) {
     vec2 signal = texture(u_source, v_texCoord).xy;
 
-    return vec4(signal.x, signal.y * colorburst * 3.0, 0.0);
+    return vec4(signal.x, signal.y * colorburst * (u_region == REGION_PAL ? 4.5 : 3.0), 0.0);
   }
 
 #if YC_SEPARATION == YC_COMB

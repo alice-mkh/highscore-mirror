@@ -49,17 +49,11 @@ void hs_main() {
 
   if (SignalType >= SIGNAL_SVIDEO) {
     res = 0.7;
-  } else if (SignalType == SIGNAL_COMPOSITE) {
-#if YC_SEPARATION == YC_COMB
-    res = 0.7;
-#else
-    res = (u_region == REGION_PAL ? 0.25 : 0.2);
-#endif
   } else {
 #if YC_SEPARATION == YC_COMB
     res = 0.7;
 #else
-    res = (u_region == REGION_PAL ? 0.2 : 0.15);
+    res = (u_region == REGION_PAL ? 0.35 : 0.2);
 #endif
   }
 
