@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-12 13:35+0000\n"
-"PO-Revision-Date: 2026-08-12 15:40+0200\n"
+"POT-Creation-Date: 2026-08-12 23:30+0000\n"
+"PO-Revision-Date: 2026-08-13 18:47+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -102,7 +102,7 @@ msgid "_Properties"
 msgstr "_Lastnosti"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:164
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:175
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Možnosti"
@@ -872,7 +872,7 @@ msgid "Scanning…"
 msgstr "Preiskovanje …"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:98
+#: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -1192,7 +1192,8 @@ msgid "Pause"
 msgstr "Premor"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
-#: src/widgets/reset-switch-row.vala:12
+#: src/widgets/reset-combo-row.vala:13 src/widgets/reset-switch-row.vala:21
+#: src/widgets/slider-row.blp:80
 msgid "Reset"
 msgstr "Počisti"
 
@@ -1636,7 +1637,7 @@ msgstr "Igra se upočasnjuje, razmislite o prehodu na način hitrega delovanja"
 #: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
-#: src/properties/properties-preferences-page.blp:13
+#: src/properties/properties-preferences-page.blp:5
 msgid "Preferences"
 msgstr "Možnosti"
 
@@ -2300,20 +2301,22 @@ msgstr "_Dodaj krmilnik"
 msgid "Controls"
 msgstr "Kontrolniki"
 
-#: src/preferences/controls/preferences-controls-page.blp:312
+#: src/preferences/controls/preferences-controls-page.blp:313
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
+#: src/properties/properties-preferences-page.blp:13
 msgid "Reset to Defaults"
 msgstr "Ponastavi na privzeto"
 
-#: src/preferences/controls/preferences-controls-page.blp:317
+#: src/preferences/controls/preferences-controls-page.blp:318
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
+#: src/properties/properties-preferences-page.blp:18
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/preferences/controls/preferences-controls-page.vala:349
+#: src/preferences/controls/preferences-controls-page.vala:359
 msgid "Press a key or Escape to cancel"
 msgstr "Pritisnite ubežnico (Esc) za preklic"
 
@@ -2429,7 +2432,7 @@ msgid "Pause When Inactive"
 msgstr "Premor ob neaktivnosti"
 
 #: src/preferences/general/preferences-general-page.blp:60
-#: src/properties/properties-preferences-page.blp:48
+#: src/properties/properties-preferences-page.blp:54
 msgid "Load State on Startup"
 msgstr "Naloži stanje ob zagonu"
 
@@ -2463,7 +2466,7 @@ msgstr "Mapa knjižnice ni bila izbrana: %s"
 msgid "Volume"
 msgstr "Glasnost"
 
-#: src/preferences/general/volume-row.blp:21
+#: src/preferences/general/volume-row.blp:20
 msgid "Toggle Mute"
 msgstr "Preklopi slišnost"
 
@@ -2504,8 +2507,8 @@ msgstr "Te nastavitve spremenite le, če igre delujejo upočasnjeno"
 
 #: src/preferences/video/preferences-video-page.blp:8
 #: src/preferences/preferences-dialog.blp:46
-#: src/properties/properties-preferences-page.vala:81
-#: src/properties/properties-preferences-page.vala:84
+#: src/properties/properties-preferences-page.vala:80
+#: src/properties/properties-preferences-page.vala:83
 msgid "Video"
 msgstr "Video"
 
@@ -2515,25 +2518,25 @@ msgstr "Konzola"
 
 #: src/preferences/video/preferences-video-page.blp:19
 #: src/preferences/video/preferences-video-page.blp:76
-#: src/properties/properties-preferences-page.blp:56
-#: src/properties/properties-preferences-page.blp:125
+#: src/properties/properties-preferences-page.blp:62
+#: src/properties/properties-preferences-page.blp:119
 msgid "Filter"
 msgstr "Filtriraj"
 
 #: src/preferences/video/preferences-video-page.blp:37
 #: src/preferences/video/preferences-video-page.blp:94
-#: src/properties/properties-preferences-page.blp:80
-#: src/properties/properties-preferences-page.blp:149
+#: src/properties/properties-preferences-page.blp:81
+#: src/properties/properties-preferences-page.blp:138
 msgid "Settings"
 msgstr "Nastavitve"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:90
+#: src/properties/properties-preferences-page.blp:91
 msgid "Deinterlacing"
 msgstr "Razpletanje"
 
 #: src/preferences/video/preferences-video-page.blp:67
-#: src/properties/properties-preferences-page.blp:117
+#: src/properties/properties-preferences-page.blp:111
 msgid "Crop Overscan"
 msgstr "Obreži prekomerne vrstice"
 
@@ -2542,23 +2545,23 @@ msgid "Handheld"
 msgstr "Iz roke"
 
 #: src/preferences/video/preferences-video-page.blp:104
-#: src/properties/properties-preferences-page.blp:159
-#: src/properties/properties-preferences-page.blp:171
+#: src/properties/properties-preferences-page.blp:148
+#: src/properties/properties-preferences-page.blp:157
 msgid "Color Correction"
 msgstr "Popravek barv"
 
 #: src/preferences/video/preferences-video-page.blp:110
-#: src/properties/properties-preferences-page.blp:175
+#: src/properties/properties-preferences-page.blp:161
 msgid "Accessibility"
 msgstr "Dostopnost"
 
 #: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:178
+#: src/properties/properties-preferences-page.blp:164
 msgid "_Blend Frames"
 msgstr "_Zlivaj sličice"
 
 #: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:180
+#: src/properties/properties-preferences-page.blp:166
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 "Simuliraj prikazovanje zakasnitve gibanja slikovnih točk na zaslonu za "
@@ -2627,93 +2630,92 @@ msgstr "Nastavitve %s"
 msgid "Properties"
 msgstr "Lastnosti"
 
-#: src/properties/properties-main-page.blp:58
+#: src/properties/properties-main-page.blp:59
 msgid "Remove Custom Cover"
 msgstr "Odstrani naslovnico po meri"
 
-#: src/properties/properties-main-page.blp:79
+#: src/properties/properties-main-page.blp:80
 msgid "Set Custom Cover…"
 msgstr "Nastavi naslovnico po meri ..."
 
-#: src/properties/properties-main-page.blp:111
+#: src/properties/properties-main-page.blp:112
 msgid "Edit Title…"
 msgstr "Uredi naslov …"
 
-#: src/properties/properties-main-page.blp:139
+#: src/properties/properties-main-page.blp:140
 msgid "_Time Played"
 msgstr "_Čas igranja"
 
-#: src/properties/properties-main-page.blp:152
+#: src/properties/properties-main-page.blp:153
 msgid "_Controls"
 msgstr "_Kontrolniki"
 
-#: src/properties/properties-main-page.vala:94
+#: src/properties/properties-main-page.blp:164
+#: src/properties/properties-main-page.blp:186
+msgid "Modified"
+msgstr "Spremenjeno"
+
+#: src/properties/properties-main-page.vala:76
 msgid "Edit Title"
 msgstr "Uredi naslov"
 
-#: src/properties/properties-main-page.vala:95
+#: src/properties/properties-main-page.vala:77
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties/properties-main-page.vala:99 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "_Preimenuj"
 
-#: src/properties/properties-main-page.vala:109
+#: src/properties/properties-main-page.vala:91
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "Vnesi ime"
 
-#: src/properties/properties-main-page.vala:115
+#: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr "Ponastavi naslov"
 
-#: src/properties/properties-main-page.vala:154
+#: src/properties/properties-main-page.vala:136
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Igre ni bilo mogoče preimenovati: %s"
 
-#: src/properties/properties-main-page.vala:165
+#: src/properties/properties-main-page.vala:147
 msgid "Select Cover"
 msgstr "Izberite naslovnico"
 
-#: src/properties/properties-main-page.vala:170
+#: src/properties/properties-main-page.vala:152
 msgid "Image Files"
 msgstr "Slikovne datoteke"
 
-#: src/properties/properties-main-page.vala:197
+#: src/properties/properties-main-page.vala:179
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Naslovnice ni bilo mogoče določiti: %s"
 
-#: src/properties/properties-main-page.vala:210
+#: src/properties/properties-main-page.vala:192
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Naslovnice po meri ni bilo mogoče odstraniti: %s"
 
-#: src/properties/properties-preferences-page.blp:53
+#: src/properties/properties-preferences-page.blp:59
 msgid "Console Video"
 msgstr "Konzolni videoposnetek"
 
-#: src/properties/properties-preferences-page.blp:122
+#: src/properties/properties-preferences-page.blp:116
 msgid "Handheld Video"
 msgstr "Videoposnetek iz roke"
 
-#: src/properties/properties-preferences-page.vala:52
+#: src/properties/properties-preferences-page.vala:58
 #, c-format
 msgid "Override preferences for %s"
 msgstr "Preglasi nastavitve za %s"
 
-#: src/properties/properties-preferences-page.vala:104
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "Način korekcije barv"
-
-#: src/properties/properties-preferences-page.vala:127
-#: src/properties/properties-preferences-page.vala:175
-#: src/properties/properties-preferences-page.vala:181
-msgid "Use Default"
-msgstr "Uporabi privzeto"
 
 #: src/snapshot/snapshot-list.blp:15
 msgid "Close"
