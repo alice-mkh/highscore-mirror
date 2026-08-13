@@ -16,6 +16,37 @@
     <p>No description</p>
   </description>
 
+  <screenshots>
+    <!-- library -->
+    <screenshot type="default" environment="gnome">
+      <image>https://gitlab.gnome.org/World/highscore/raw/main/data/screenshots/library.png</image>
+      <caption>Game library</caption>
+    </screenshot>
+    <screenshot type="default" environment="gnome:dark">
+      <image>https://gitlab.gnome.org/World/highscore/raw/main/data/screenshots/library-dark.png</image>
+      <caption>Game library</caption>
+    </screenshot>
+    <!-- game -->
+    <screenshot type="default">
+      <image>https://gitlab.gnome.org/World/highscore/raw/main/data/screenshots/game.png</image>
+      <caption>Running a game</caption>
+    </screenshot>
+    <!-- overlay menu -->
+    <screenshot type="default">
+      <image>https://gitlab.gnome.org/World/highscore/raw/main/data/screenshots/overlay-menu.png</image>
+      <caption>Overlay menu</caption>
+    </screenshot>
+    <!-- preferences -->
+    <screenshot environment="gnome">
+      <image>https://gitlab.gnome.org/World/highscore/raw/main/data/screenshots/preferences.png</image>
+      <caption>Changing controls</caption>
+    </screenshot>
+    <screenshot environment="gnome:dark">
+      <image>https://gitlab.gnome.org/World/highscore/raw/main/data/screenshots/preferences-dark.png</image>
+      <caption>Changing controls</caption>
+    </screenshot>
+  </screenshots>
+
   <url type="homepage">https://gitlab.gnome.org/World/highscore</url>
   <url type="bugtracker">https://gitlab.gnome.org/World/highscore/-/issues</url>
   <url type="translate">https://l10n.gnome.org/module/highscore/</url>

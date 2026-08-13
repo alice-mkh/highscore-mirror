@@ -1,5 +1,7 @@
 # Highscore
 
+![Highscore game library](data/screenshots/library.png)
+
 Highscore is a retro game emulation frontend focused on ease of use. It's a
 successor to [GNOME Games](https://wiki.gnome.org/Apps(2f)Games.html).
 
