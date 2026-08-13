@@ -84,34 +84,25 @@ The following shaders have been adapted for use as video filters in Highscore:
 
 - Anti-Aliased: [AANN](https://github.com/hizzlekizzle/quark-shaders/tree/master/AANN.shader)
   by nyanpasu64 and wareya
-
 - Blurry: [Bicubic](https://github.com/libretro/glsl-shaders/blob/master/cubic/shaders/bicubic.glsl)
   by Team XBMC and Stefanos A.
-
 - Smooth: [xBRZ-freescale-multipass](https://github.com/libretro/slang-shaders/tree/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass)
   by Hyllian
-
 - TV: originally based on [Themaister's NTSC shader](https://github.com/libretro/slang-shaders/tree/master/ntsc/shaders/maister),
   completely rewritten over time
-
   - Luma and chroma filtering functions are adapted from [Blargg's NTSC filter](https://slack.net/~ant/libs/ntsc.html)
-
   - [Mega Drive/Genesis palette](https://github.com/ekeeke/Genesis-Plus-GX/issues/345#issuecomment-731610968)
     from BlastEm
-
   - [Sega Master System palette](https://docs.google.com/document/d/1MrPrSDpp6PmHPx45LzxTVJt2uCfl0MajA8GVtpWcois)
     by bfbiii
-
   - [PC Engine/TurboGrafx-16 palette](https://www.retrorgb.com/pc-engine-palette-improvements-the-amazing-people-behind-the-technology.html)
     (generated using [Kitrinx's tool](https://github.com/Kitrinx/TG16_Palette),
     [modified](https://github.com/highscore-emu/TG16_Palette) to output a 64×8 image)
-
 - CRT: [crt-Cyclon](https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon.slang)
   by DariusG (modified to trim unused features, add support for interlacing, cropping
   overscan and better scaling)
   - The color matrix was taken from [zfast_crt_geo](https://github.com/Dogway/emulation-random/blob/master/RetroArch/Shaders/crt/zfast_crt_geo.glsl)
     by SoltanGris42 and Dogway
-
 - Color LCD: [LCD Grid v2](https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang)
   by cgwg and hunterk (modified to optimize performance and support [vertical blurring for Game Gear](https://www.smspower.org/forums/18660-GameGearLCDBlurAndPossibleVariations))
 
@@ -119,10 +110,8 @@ The following shaders are used as part of other filters:
 
 - [Response time](https://github.com/libretro/slang-shaders/blob/master/motionblur/shaders/response-time.slang)
   by Harlequin (part of monochrome LCD and color LCD filters)
-
 - [Gaussian blur](https://github.com/libretro/slang-shaders/tree/master/blurs/shaders/gaussian_blur_filtering)
   by guest(r) (part of monochrome LCD filter)
-
 - [LCD color correction shaders](https://pokefan531.tumblr.com/post/766008194709454848/handheld-lcd-shader-projects)
   by Pokefan531
 
