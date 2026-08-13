@@ -49,6 +49,7 @@
 
   <url type="homepage">https://gitlab.gnome.org/World/highscore</url>
   <url type="bugtracker">https://gitlab.gnome.org/World/highscore/-/issues</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/World/highscore</url>
   <url type="translate">https://l10n.gnome.org/module/highscore/</url>
 
   <content_rating type="oars-1.1"/>
@@ -68,4 +69,9 @@
   <requires>
     <display_length compare="ge">360</display_length>
   </requires>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#f9f06b</color>
+    <color type="primary" scheme_preference="dark">#e5a50a</color>
+  </branding>
 </component>
