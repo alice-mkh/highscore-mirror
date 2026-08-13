@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-02 09:38+0000\n"
-"PO-Revision-Date: 2026-08-02 17:26+0200\n"
+"POT-Creation-Date: 2026-08-12 23:30+0000\n"
+"PO-Revision-Date: 2026-08-13 07:26+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12
-#: src/library/library-page.blp:114 src/runner/process/main.vala:13
+#: src/library/library-page.blp:114 src/runner/process/main.vala:14
 #: src/main-window.blp:5 src/main-window.vala:83 src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "უმაღლესი ქულა"
@@ -98,7 +98,7 @@ msgid "_Properties"
 msgstr "_თვისებები"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:164
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:175
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_მორგება"
@@ -169,64 +169,64 @@ msgstr ""
 msgid "Failed to start the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:744
+#: src/display/display-page.vala:743
 msgid "Unable to stop core"
 msgstr ""
 
-#: src/display/display-page.vala:778 src/display/display-page.vala:793
+#: src/display/display-page.vala:777 src/display/display-page.vala:792
 msgid "Missing Core"
 msgstr ""
 
-#: src/display/display-page.vala:779
+#: src/display/display-page.vala:778
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:781
+#: src/display/display-page.vala:780
 msgid "Install _Extension"
 msgstr ""
 
-#: src/display/display-page.vala:794
+#: src/display/display-page.vala:793
 #, c-format
 msgid "No %s core found"
 msgstr ""
 
-#: src/display/display-page.vala:816 src/display/secondary-window.vala:193
+#: src/display/display-page.vala:815 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "თამაში ავარიულად დასრულდა"
 
-#: src/display/display-page.vala:881
+#: src/display/display-page.vala:880
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:932
+#: src/display/display-page.vala:931
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "მონაცემების შენახვა და გაჩერება ჩავარდა: %s"
 
-#: src/display/display-page.vala:938
+#: src/display/display-page.vala:937
 msgid "Game Powered Off"
 msgstr ""
 
-#: src/display/display-page.vala:939
+#: src/display/display-page.vala:938
 msgid "Press Restart to continue"
 msgstr ""
 
-#: src/display/display-page.vala:941
+#: src/display/display-page.vala:940
 msgid "Restart"
 msgstr "გადატვირთვა"
 
-#: src/display/display-page.vala:1007 src/display/secondary-window.vala:158
+#: src/display/display-page.vala:1006 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – შეჩერებულია"
 
-#: src/display/display-page.vala:1011 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:1010 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "შეჩერება"
 
-#: src/display/display-page.vala:1022 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:1021 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -234,33 +234,33 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1057
+#: src/display/display-page.vala:1056
 #, c-format
 msgid "Playing %s"
 msgstr "%s-ის დაკვრა"
 
-#: src/display/display-page.vala:1232
+#: src/display/display-page.vala:1231
 msgid "Click to view controls"
 msgstr "დააწკაპუნეთ კონტროლის ელემენტების სანახავად"
 
-#: src/display/display-page.vala:1258
+#: src/display/display-page.vala:1257
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:1290
+#: src/display/display-page.vala:1289
 msgid "Saving Screenshot"
 msgstr "ეკრანის ანაბეჭდის შენახვა"
 
-#: src/display/display-page.vala:1304
+#: src/display/display-page.vala:1303
 msgid "Screenshot Saved"
 msgstr "ეკრანის ანაბეჭდი შენახულია"
 
-#: src/display/display-page.vala:1305
+#: src/display/display-page.vala:1304
 msgid "Click to open"
 msgstr "დააწკაპუნეთ გასახსნელად"
 
-#: src/display/display-page.vala:1308
+#: src/display/display-page.vala:1307
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr ""
@@ -682,7 +682,7 @@ msgstr "_მოხსნა"
 #: src/input/gamepad/gamepad-map-dpad-popover.vala:15
 #, c-format
 msgid "Move %s"
-msgstr ""
+msgstr "%s-ის გადატანა"
 
 #: src/input/gamepad/gamepad-map-stick-popover.vala:58
 msgid "Horizontal"
@@ -774,7 +774,7 @@ msgid "None"
 msgstr "არცერთი"
 
 #: src/input/input-device-manager.vala:58
-#: src/preferences/general/preferences-general-page.vala:89
+#: src/preferences/general/preferences-general-page.vala:97
 #, c-format
 msgid "Auto (%s)"
 msgstr "ავტო (%s)"
@@ -868,7 +868,7 @@ msgid "Scanning…"
 msgstr "სკანირება…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:98
+#: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -1178,7 +1178,8 @@ msgid "Pause"
 msgstr "შეჩერება"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
-#: src/widgets/reset-switch-row.vala:12
+#: src/widgets/reset-combo-row.vala:13 src/widgets/reset-switch-row.vala:21
+#: src/widgets/slider-row.blp:80
 msgid "Reset"
 msgstr "ჩამოყრა"
 
@@ -1295,7 +1296,7 @@ msgstr "მოდელი"
 #: src/platforms/master-system/master-system-properties.blp:13
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:14
-#: src/preferences/general/preferences-general-page.blp:71
+#: src/preferences/general/preferences-general-page.blp:76
 msgid "Requires restart"
 msgstr "საჭიროებს გადატვირთვას"
 
@@ -1603,7 +1604,7 @@ msgstr ""
 msgid "Emulation Mode"
 msgstr ""
 
-#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:28
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:34
 msgid "Accurate mode is unavailable on this device"
 msgstr ""
 
@@ -1615,14 +1616,14 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "აქსესუარები"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:145
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr ""
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
-#: src/properties/properties-preferences-page.blp:13
+#: src/properties/properties-preferences-page.blp:5
 msgid "Preferences"
 msgstr "მორგება"
 
@@ -1695,13 +1696,13 @@ msgstr "ეკრანის შეცვლა"
 msgid "Close Lid"
 msgstr "ლეპტოპის სახურავის დახურვა"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:69
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "ქვედა ეკრანი"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:69
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "ზედა ეკრანი"
 
@@ -1709,15 +1710,15 @@ msgstr "ზედა ეკრანი"
 msgid "DS Lite"
 msgstr "DS Lite"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:150
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:144
 msgid "Lid Closed"
 msgstr "ლეპტოპი დახურულია"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:151
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:145
 msgid "Open the lid to resume the game"
 msgstr ""
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:152
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:146
 msgid "Open Lid"
 msgstr ""
 
@@ -2280,20 +2281,22 @@ msgstr "მმართველის დ_ამატება"
 msgid "Controls"
 msgstr "მმართველები"
 
-#: src/preferences/controls/preferences-controls-page.blp:312
+#: src/preferences/controls/preferences-controls-page.blp:313
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
+#: src/properties/properties-preferences-page.blp:13
 msgid "Reset to Defaults"
 msgstr "ნაგულისხმევზე ჩამოყრა"
 
-#: src/preferences/controls/preferences-controls-page.blp:317
+#: src/preferences/controls/preferences-controls-page.blp:318
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
+#: src/properties/properties-preferences-page.blp:18
 msgid "_Reset"
 msgstr "ჩამოყ_რა"
 
-#: src/preferences/controls/preferences-controls-page.vala:349
+#: src/preferences/controls/preferences-controls-page.vala:359
 msgid "Press a key or Escape to cancel"
 msgstr ""
 
@@ -2401,44 +2404,51 @@ msgid "Always Use Dark Style"
 msgstr ""
 
 #: src/preferences/general/preferences-general-page.blp:47
-#: src/properties/properties-preferences-page.blp:43
 msgid "Game"
 msgstr "თამაში"
 
-#: src/preferences/general/preferences-general-page.blp:50
+#: src/preferences/general/preferences-general-page.blp:55
 msgid "Pause When Inactive"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:55
-#: src/properties/properties-preferences-page.blp:46
+#: src/preferences/general/preferences-general-page.blp:60
+#: src/properties/properties-preferences-page.blp:54
 msgid "Load State on Startup"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:60
+#: src/preferences/general/preferences-general-page.blp:65
 msgid "Automatic Saving"
 msgstr "ავტომატური შენახვა"
 
-#: src/preferences/general/preferences-general-page.blp:61
+#: src/preferences/general/preferences-general-page.blp:66
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:67
+#: src/preferences/general/preferences-general-page.blp:72
 msgid "Region"
 msgstr "რეგიონი"
 
-#: src/preferences/general/preferences-general-page.blp:70
+#: src/preferences/general/preferences-general-page.blp:75
 msgid "Branding"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.vala:50
+#: src/preferences/general/preferences-general-page.vala:58
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "აირჩიეთ ბიბლიოთეკის საქაღალდე"
 
-#: src/preferences/general/preferences-general-page.vala:62
+#: src/preferences/general/preferences-general-page.vala:70
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr ""
+
+#: src/preferences/general/volume-row.blp:5
+msgid "Volume"
+msgstr "ხმის სიმაღლე"
+
+#: src/preferences/general/volume-row.blp:20
+msgid "Toggle Mute"
+msgstr "დადუმების გადართვა"
 
 #: src/preferences/input/gamepad-row.vala:34
 msgid "Connected"
@@ -2477,8 +2487,8 @@ msgstr ""
 
 #: src/preferences/video/preferences-video-page.blp:8
 #: src/preferences/preferences-dialog.blp:46
-#: src/properties/properties-preferences-page.vala:78
-#: src/properties/properties-preferences-page.vala:81
+#: src/properties/properties-preferences-page.vala:80
+#: src/properties/properties-preferences-page.vala:83
 msgid "Video"
 msgstr "ვიდეო"
 
@@ -2488,25 +2498,25 @@ msgstr "კონსოლი"
 
 #: src/preferences/video/preferences-video-page.blp:19
 #: src/preferences/video/preferences-video-page.blp:76
-#: src/properties/properties-preferences-page.blp:54
-#: src/properties/properties-preferences-page.blp:123
+#: src/properties/properties-preferences-page.blp:62
+#: src/properties/properties-preferences-page.blp:119
 msgid "Filter"
 msgstr "ფილტრი"
 
 #: src/preferences/video/preferences-video-page.blp:37
 #: src/preferences/video/preferences-video-page.blp:94
-#: src/properties/properties-preferences-page.blp:78
-#: src/properties/properties-preferences-page.blp:147
+#: src/properties/properties-preferences-page.blp:81
+#: src/properties/properties-preferences-page.blp:138
 msgid "Settings"
 msgstr "მორგება"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:88
+#: src/properties/properties-preferences-page.blp:91
 msgid "Deinterlacing"
 msgstr "დეინტერლეისინგის"
 
 #: src/preferences/video/preferences-video-page.blp:67
-#: src/properties/properties-preferences-page.blp:115
+#: src/properties/properties-preferences-page.blp:111
 msgid "Crop Overscan"
 msgstr ""
 
@@ -2515,23 +2525,23 @@ msgid "Handheld"
 msgstr "ჯიბის"
 
 #: src/preferences/video/preferences-video-page.blp:104
+#: src/properties/properties-preferences-page.blp:148
 #: src/properties/properties-preferences-page.blp:157
-#: src/properties/properties-preferences-page.blp:169
 msgid "Color Correction"
 msgstr "ფერების კორექცია"
 
 #: src/preferences/video/preferences-video-page.blp:110
-#: src/properties/properties-preferences-page.blp:173
+#: src/properties/properties-preferences-page.blp:161
 msgid "Accessibility"
 msgstr "წვდომადობა"
 
 #: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:176
+#: src/properties/properties-preferences-page.blp:164
 msgid "_Blend Frames"
 msgstr ""
 
 #: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:178
+#: src/properties/properties-preferences-page.blp:166
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 
@@ -2573,7 +2583,6 @@ msgid "Only applies to NTSC games"
 msgstr ""
 
 #: src/preferences/video/tv-settings-page.blp:137
-#| msgid "RT"
 msgid "CRT"
 msgstr "CRT"
 
@@ -2599,93 +2608,92 @@ msgstr "%s-ის მორგება"
 msgid "Properties"
 msgstr "თვისებები"
 
-#: src/properties/properties-main-page.blp:58
+#: src/properties/properties-main-page.blp:59
 msgid "Remove Custom Cover"
 msgstr ""
 
-#: src/properties/properties-main-page.blp:79
+#: src/properties/properties-main-page.blp:80
 msgid "Set Custom Cover…"
 msgstr ""
 
-#: src/properties/properties-main-page.blp:111
+#: src/properties/properties-main-page.blp:112
 msgid "Edit Title…"
 msgstr "სათაურის ჩასწორება…"
 
-#: src/properties/properties-main-page.blp:139
+#: src/properties/properties-main-page.blp:140
 msgid "_Time Played"
 msgstr ""
 
-#: src/properties/properties-main-page.blp:152
+#: src/properties/properties-main-page.blp:153
 msgid "_Controls"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:94
+#: src/properties/properties-main-page.blp:164
+#: src/properties/properties-main-page.blp:186
+msgid "Modified"
+msgstr "შეიცვალა"
+
+#: src/properties/properties-main-page.vala:76
 msgid "Edit Title"
 msgstr "სათაურის ჩასწორება"
 
-#: src/properties/properties-main-page.vala:95
+#: src/properties/properties-main-page.vala:77
 msgid "Enter a new title for this game"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:99 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "_სახელის გადარქმევა"
 
-#: src/properties/properties-main-page.vala:109
+#: src/properties/properties-main-page.vala:91
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:115
+#: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:154
+#: src/properties/properties-main-page.vala:136
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:165
+#: src/properties/properties-main-page.vala:147
 msgid "Select Cover"
 msgstr "აირჩიეთ ყდის სურათი"
 
-#: src/properties/properties-main-page.vala:170
+#: src/properties/properties-main-page.vala:152
 msgid "Image Files"
 msgstr "ასლის ფაილები"
 
-#: src/properties/properties-main-page.vala:197
+#: src/properties/properties-main-page.vala:179
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:210
+#: src/properties/properties-main-page.vala:192
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr ""
 
-#: src/properties/properties-preferences-page.blp:51
+#: src/properties/properties-preferences-page.blp:59
 msgid "Console Video"
 msgstr ""
 
-#: src/properties/properties-preferences-page.blp:120
+#: src/properties/properties-preferences-page.blp:116
 msgid "Handheld Video"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:50
+#: src/properties/properties-preferences-page.vala:58
 #, c-format
 msgid "Override preferences for %s"
 msgstr ""
 
-#: src/properties/properties-preferences-page.vala:101
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr ""
-
-#: src/properties/properties-preferences-page.vala:124
-#: src/properties/properties-preferences-page.vala:172
-#: src/properties/properties-preferences-page.vala:178
-msgid "Use Default"
-msgstr "ნაგულისხმების გამოყენება"
 
 #: src/snapshot/snapshot-list.blp:15
 msgid "Close"
@@ -3251,6 +3259,9 @@ msgstr "თამაშის ჩამატება ჩავარდა: %s
 #: src/standalone-window.vala:136
 msgid "Game Added"
 msgstr "თამაში დაემატა"
+
+#~ msgid "Use Default"
+#~ msgstr "ნაგულისხმების გამოყენება"
 
 #, c-format
 #~ msgid "%s"
