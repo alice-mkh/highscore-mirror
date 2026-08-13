@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-12 23:30+0000\n"
-"PO-Revision-Date: 2026-08-13 18:47+0200\n"
+"POT-Creation-Date: 2026-08-13 22:30+0000\n"
+"PO-Revision-Date: 2026-08-14 00:37+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -50,6 +50,24 @@ msgstr "Alice Mikhaylenko et al."
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "Brez opisa"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:23
+#: data/app.drey.Highscore.metainfo.xml.in.in:27
+msgid "Game library"
+msgstr "Knjižnica iger"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:32
+msgid "Running a game"
+msgstr "Izvajanje igre"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:37
+msgid "Overlay menu"
+msgstr "Prekrivni meni"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:42
+#: data/app.drey.Highscore.metainfo.xml.in.in:46
+msgid "Changing controls"
+msgstr "Spreminjanje kontrolnikov"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
