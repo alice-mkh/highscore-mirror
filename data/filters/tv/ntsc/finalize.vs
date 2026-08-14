@@ -1,4 +1,4 @@
-uniform float Padding;
+#define PADDING 1.0
 
 #include "scale.inc"
 
@@ -7,7 +7,7 @@ void hs_main() {
   float width = floor(u_originalSize.x * scale + 0.5);
 
   width = min(width, u_passOutputColorburstSize.x);
-  width += Padding * 2.0;
+  width += PADDING * 2.0;
 
   float start = floor((u_passOutputColorburstSize.x - width) / 2.0);
 

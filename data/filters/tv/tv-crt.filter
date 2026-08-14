@@ -11,8 +11,6 @@ DeinterlacePass=Phosphor
 DeinterlaceFrames=1
 Passes=12
 
-# NTSC uniforms
-Uniform Padding=1.0
 # Allow it to go slightly out of range for CRT
 Uniform ClampLimit=1.25
 

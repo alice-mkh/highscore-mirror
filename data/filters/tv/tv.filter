@@ -10,7 +10,6 @@ Grayscale=false
 DeinterlaceAfter=Finalize
 Passes=10
 
-Uniform Padding=1.0
 Uniform ClampLimit=1.0
 
 [Setting SignalType]
