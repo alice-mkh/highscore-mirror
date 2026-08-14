@@ -1,9 +1,6 @@
+#include "defs.inc"
+
 out float maskOpacity;
-
-#define MASK_OPACITY_MIN_HEIGHT 800.0
-#define MASK_OPACITY_MAX_HEIGHT 1050.0
-
-#define REVERSE_LERP(x,a,b) (((x)-(a))/((b)-(a)))
 
 void hs_main() {
   float effectiveOverscanLines;

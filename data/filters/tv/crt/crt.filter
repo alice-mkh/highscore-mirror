@@ -11,12 +11,6 @@ DeinterlacePass=Finalize
 DeinterlaceFrames=1
 Passes=2
 
-Uniform ScanlineWeight=0.2
-Uniform MaskBrightnessDark=0.3
-Uniform MaskBrightnessBright=0.7
-Uniform Warp=vec2(0.0, 0.02)
-Uniform TVAspectRatio=1.333333333
-
 [Setting Blending]
 Name=Field Blending
 Description=Interlaced video only
@@ -24,14 +18,6 @@ StartsSection=true
 Type=float
 Default=0.5
 Minimum=0.0
-Maximum=1.0
-Step=0.1
-
-[Setting Convergence]
-Name=Convergence
-Type=float
-Default=0.0
-Minimum=-1.0
 Maximum=1.0
 Step=0.1
 

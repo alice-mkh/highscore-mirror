@@ -34,12 +34,7 @@ any later version.
 
 */
 
-uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
-
-// Geometry
-uniform vec2 Warp;                   // vec2(0.02, 0.01), goes from 0.0 to 0.25
-
-uniform float Convergence;
+#include "defs.inc"
 
 in vec2 letterboxingScale;
 in float scanlineOpacity;
@@ -56,7 +51,7 @@ float scanlineWeights(float distance, vec3 color, float x) {
   // independent of its width. That is, for a narrower beam
   // "weights" should have a higher peak at the center of the
   // scanline than for a wider beam.
-  float wid = ScanlineWeight + 0.35 * dot(color, vec3(0.25-0.8*x));   //0.8 vignette strength
+  float wid = SCANLINE_WEIGHT + 0.35 * dot(color, vec3(0.25-0.8*x));   //0.8 vignette strength
   float weights = distance / wid;
   return 0.4 * exp(-weights * weights ) / wid;
 }
@@ -64,7 +59,7 @@ float scanlineWeights(float distance, vec3 color, float x) {
 vec2 warp(vec2 pos) {
   pos = pos*2.0-1.0;
   pos *= letterboxingScale;
-  pos *= vec2(1.0+pos.y*pos.y*Warp.x, 1.0+pos.x*pos.x*Warp.y);
+  pos *= vec2(1.0+pos.y*pos.y*WARP.x, 1.0+pos.x*pos.x*WARP.y);
   pos /= letterboxingScale;
   pos = pos*0.5+0.5;
 
@@ -89,18 +84,7 @@ vec4 hs_main() {
   float x = v_texCoord.x-0.5;
   x = x*x;
 
-  vec3 res;
-
-  if (abs(Convergence) > 0.01) {
-    vec2 dx = vec2(u_sourceSize.z * (1.0 + x * 4.0) * Convergence, 0.0);
-    res = vec3(
-      texture(u_source, pos - dx).r,
-      texture(u_source, pos).g,
-      texture(u_source, pos + dx).b
-    );
-  } else {
-    res = texture(u_source, pos).rgb;
-  }
+  vec3 res = texture(u_source, pos).rgb;
 
   // Assume all phosphors have the same relative brightness
   float l = dot(vec3(1.0 / 3.0), res);

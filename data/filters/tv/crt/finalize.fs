@@ -34,10 +34,7 @@ any later version.
 
 */
 
-uniform float ScanlineWeight;       // 0.3, goes from 0.2 to 0.6
-
-uniform float MaskBrightnessDark;    // 0.3, goes from 0.0 to 1.0
-uniform float MaskBrightnessBright;  // 0.75, goes from 0.0 to 1.0
+#include "defs.inc"
 
 uniform float Blending;
 
@@ -78,7 +75,8 @@ vec3 Mask(vec2 pos, float CGWG) {
   return mask;
 }
 
-#define pwr vec3(1.0/((-1.0*ScanlineWeight+1.0)*(-0.8*CGWG+1.0))-1.2)
+#define pwr vec3(1.0/((-1.0*SCANLINE_WEIGHT+1.0)*(-0.8*CGWG+1.0))-1.2)
+
 // Returns gamma corrected output, compensated for scanline+mask embedded gamma
 vec3 inv_gamma(vec3 col, vec3 power) {
   vec3 cir  = 1.0 - col;
@@ -104,7 +102,7 @@ vec4 hs_main() {
 
   // Masks
   vec2 xy = v_texCoord*u_outputSize.xy;
-  float CGWG = mix(MaskBrightnessDark, MaskBrightnessBright, l);
+  float CGWG = mix(MASK_BRIGHTNESS_DARK, MASK_BRIGHTNESS_BRIGHT, l);
   res *= Mask(xy, CGWG);
 
   res = mix(orig * 2.0 / 3.0, res, maskOpacity);

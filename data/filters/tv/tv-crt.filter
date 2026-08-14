@@ -16,14 +16,6 @@ Uniform Padding=1.0
 # Allow it to go slightly out of range for CRT
 Uniform ClampLimit=1.25
 
-# CRT uniforms
-Uniform ScanlineWeight=0.2
-Uniform MaskBrightnessDark=0.3
-Uniform MaskBrightnessBright=0.7
-Uniform Warp=vec2(0.0, 0.02)
-Uniform TVAspectRatio=1.333333333
-Uniform Convergence=0.0
-
 [Setting SignalType]
 Name=Signal Type
 Type=enum
