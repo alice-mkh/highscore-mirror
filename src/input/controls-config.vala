@@ -90,7 +90,10 @@ public class Highscore.ControlsConfig : Object {
     }
 
     public void set_bindings_for_gamepad (Gamepad gamepad, GamepadBindings? bindings) {
-        gamepad_bindings[gamepad.guid] = bindings;
+        if (bindings == null)
+            gamepad_bindings.remove (gamepad.guid);
+        else
+            gamepad_bindings[gamepad.guid] = bindings;
     }
 
     public GamepadBindings? get_default_gamepad_bindings (GamepadLayout layout) {
