@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-12 17:12+0000\n"
-"PO-Revision-Date: 2026-08-12 20:40+0300\n"
+"POT-Creation-Date: 2026-08-13 22:54+0000\n"
+"PO-Revision-Date: 2026-08-14 19:18+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -49,6 +49,27 @@ msgstr "Еліс Михайленко та інші"
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "Немає опису"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:23
+#: data/app.drey.Highscore.metainfo.xml.in.in:27
+#| msgid "Game Gear"
+msgid "Game library"
+msgstr "Бібліотека ігор"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:32
+#| msgid "Run a game by uid"
+msgid "Running a game"
+msgstr "Граємося"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:37
+msgid "Overlay menu"
+msgstr "Меню-накладка"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:42
+#: data/app.drey.Highscore.metainfo.xml.in.in:46
+#| msgid "Controls"
+msgid "Changing controls"
+msgstr "Зміна керування"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
@@ -101,7 +122,7 @@ msgid "_Properties"
 msgstr "В_ластивості"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:164
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:175
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Налаштування"
@@ -871,7 +892,7 @@ msgid "Scanning…"
 msgstr "Сканування…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:98
+#: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
@@ -2305,22 +2326,22 @@ msgstr "_Додати керування"
 msgid "Controls"
 msgstr "Керування"
 
-#: src/preferences/controls/preferences-controls-page.blp:312
+#: src/preferences/controls/preferences-controls-page.blp:313
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
-#: src/properties/properties-preferences-page.blp:12
+#: src/properties/properties-preferences-page.blp:13
 msgid "Reset to Defaults"
 msgstr "Повернути типові значення"
 
-#: src/preferences/controls/preferences-controls-page.blp:317
+#: src/preferences/controls/preferences-controls-page.blp:318
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
-#: src/properties/properties-preferences-page.blp:17
+#: src/properties/properties-preferences-page.blp:18
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/preferences/controls/preferences-controls-page.vala:349
+#: src/preferences/controls/preferences-controls-page.vala:359
 msgid "Press a key or Escape to cancel"
 msgstr "Натисніть якусь клавішу або Escape, щоб скасувати"
 
@@ -2436,7 +2457,7 @@ msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
 #: src/preferences/general/preferences-general-page.blp:60
-#: src/properties/properties-preferences-page.blp:53
+#: src/properties/properties-preferences-page.blp:54
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
@@ -2471,7 +2492,6 @@ msgid "Volume"
 msgstr "Гучність"
 
 #: src/preferences/general/volume-row.blp:20
-#| msgid "Toggle Mic"
 msgid "Toggle Mute"
 msgstr "Увімкнути або вимкнути звук"
 
@@ -2512,8 +2532,8 @@ msgstr "Змінюйте ці налаштування, якщо ігри упо
 
 #: src/preferences/video/preferences-video-page.blp:8
 #: src/preferences/preferences-dialog.blp:46
-#: src/properties/properties-preferences-page.vala:78
-#: src/properties/properties-preferences-page.vala:81
+#: src/properties/properties-preferences-page.vala:80
+#: src/properties/properties-preferences-page.vala:83
 msgid "Video"
 msgstr "Відео"
 
@@ -2523,25 +2543,25 @@ msgstr "Консоль"
 
 #: src/preferences/video/preferences-video-page.blp:19
 #: src/preferences/video/preferences-video-page.blp:76
-#: src/properties/properties-preferences-page.blp:61
-#: src/properties/properties-preferences-page.blp:118
+#: src/properties/properties-preferences-page.blp:62
+#: src/properties/properties-preferences-page.blp:119
 msgid "Filter"
 msgstr "Фільтр"
 
 #: src/preferences/video/preferences-video-page.blp:37
 #: src/preferences/video/preferences-video-page.blp:94
-#: src/properties/properties-preferences-page.blp:80
-#: src/properties/properties-preferences-page.blp:137
+#: src/properties/properties-preferences-page.blp:81
+#: src/properties/properties-preferences-page.blp:138
 msgid "Settings"
 msgstr "Параметри"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:90
+#: src/properties/properties-preferences-page.blp:91
 msgid "Deinterlacing"
 msgstr "Усування черезрядковості"
 
 #: src/preferences/video/preferences-video-page.blp:67
-#: src/properties/properties-preferences-page.blp:110
+#: src/properties/properties-preferences-page.blp:111
 msgid "Crop Overscan"
 msgstr "Обрізати поля"
 
@@ -2550,23 +2570,23 @@ msgid "Handheld"
 msgstr "Кишеньковий пристрій"
 
 #: src/preferences/video/preferences-video-page.blp:104
-#: src/properties/properties-preferences-page.blp:147
-#: src/properties/properties-preferences-page.blp:156
+#: src/properties/properties-preferences-page.blp:148
+#: src/properties/properties-preferences-page.blp:157
 msgid "Color Correction"
 msgstr "Виправлення кольорів"
 
 #: src/preferences/video/preferences-video-page.blp:110
-#: src/properties/properties-preferences-page.blp:160
+#: src/properties/properties-preferences-page.blp:161
 msgid "Accessibility"
 msgstr "Доступність"
 
 #: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:163
+#: src/properties/properties-preferences-page.blp:164
 msgid "_Blend Frames"
 msgstr "З_мішати кадри"
 
 #: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:165
+#: src/properties/properties-preferences-page.blp:166
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Імітувати подвоєння зображення для зменшення блимання"
 
@@ -2633,85 +2653,90 @@ msgstr "Параметри %s"
 msgid "Properties"
 msgstr "Властивості"
 
-#: src/properties/properties-main-page.blp:58
+#: src/properties/properties-main-page.blp:59
 msgid "Remove Custom Cover"
 msgstr "Вилучити нетипову обкладинку"
 
-#: src/properties/properties-main-page.blp:79
+#: src/properties/properties-main-page.blp:80
 msgid "Set Custom Cover…"
 msgstr "Встановити власну обкладинку…"
 
-#: src/properties/properties-main-page.blp:111
+#: src/properties/properties-main-page.blp:112
 msgid "Edit Title…"
 msgstr "Змінити заголовок…"
 
-#: src/properties/properties-main-page.blp:139
+#: src/properties/properties-main-page.blp:140
 msgid "_Time Played"
 msgstr "_Час у грі"
 
-#: src/properties/properties-main-page.blp:152
+#: src/properties/properties-main-page.blp:153
 msgid "_Controls"
 msgstr "_Керування"
 
-#: src/properties/properties-main-page.vala:94
+#: src/properties/properties-main-page.blp:164
+#: src/properties/properties-main-page.blp:186
+msgid "Modified"
+msgstr "Змінено"
+
+#: src/properties/properties-main-page.vala:76
 msgid "Edit Title"
 msgstr "Змінити заголовок"
 
-#: src/properties/properties-main-page.vala:95
+#: src/properties/properties-main-page.vala:77
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties/properties-main-page.vala:99 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "Перей_менувати"
 
-#: src/properties/properties-main-page.vala:109
+#: src/properties/properties-main-page.vala:91
 #: src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "Введіть назву"
 
-#: src/properties/properties-main-page.vala:115
+#: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr "Скинути заголовок"
 
-#: src/properties/properties-main-page.vala:154
+#: src/properties/properties-main-page.vala:136
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Не вдалося перейменувати гру: %s"
 
-#: src/properties/properties-main-page.vala:165
+#: src/properties/properties-main-page.vala:147
 msgid "Select Cover"
 msgstr "Виберіть обкладинку"
 
-#: src/properties/properties-main-page.vala:170
+#: src/properties/properties-main-page.vala:152
 msgid "Image Files"
 msgstr "Файли зображень"
 
-#: src/properties/properties-main-page.vala:197
+#: src/properties/properties-main-page.vala:179
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Не вдалося встановити нетипову обкладинку: %s"
 
-#: src/properties/properties-main-page.vala:210
+#: src/properties/properties-main-page.vala:192
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Не вдалося вилучити нетипову обкладинку: %s"
 
-#: src/properties/properties-preferences-page.blp:58
+#: src/properties/properties-preferences-page.blp:59
 msgid "Console Video"
 msgstr "Консольне відео"
 
-#: src/properties/properties-preferences-page.blp:115
+#: src/properties/properties-preferences-page.blp:116
 msgid "Handheld Video"
 msgstr "Відео кишенькового пристрою"
 
-#: src/properties/properties-preferences-page.vala:56
+#: src/properties/properties-preferences-page.vala:58
 #, c-format
 msgid "Override preferences for %s"
 msgstr "Перевизначити налаштування для %s"
 
-#: src/properties/properties-preferences-page.vala:98
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "Режим виправлення кольорів"
 
@@ -4335,9 +4360,6 @@ msgstr "Додано гру"
 
 #~ msgid "Search term"
 #~ msgstr "Ключове слово"
-
-#~ msgid "Run a game by uid"
-#~ msgstr "Запустити гру за ідентифікатором"
 
 #~ msgid "Select game files"
 #~ msgstr "Виберіть файли гри"
