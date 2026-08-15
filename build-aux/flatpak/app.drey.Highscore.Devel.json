@@ -3,9 +3,6 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "50",
     "sdk" : "org.gnome.Sdk",
-    "sdk-extensions" : [
-        "org.freedesktop.Sdk.Extension.vala"
-    ],
     "command" : "highscore",
     "finish-args" : [
         "--share=network",
@@ -19,10 +16,6 @@
         "--filesystem=xdg-pictures/Highscore:create",
         "--talk-name=org.sigxcpu.Feedback"
     ],
-    "build-options" : {
-        "append-path" : "/usr/lib/sdk/vala/bin",
-        "prepend-ld-library-path" : "/usr/lib/sdk/vala/lib"
-    },
     "add-extensions" : {
         "app.drey.Highscore.Devel.Core" : {
             "directory" : "lib/highscore/cores/extensions",
