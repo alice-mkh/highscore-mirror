@@ -159,8 +159,6 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
         else
             n_slowdown_reports = int.max (n_slowdown_reports - 1, 0);
 
-        print ("OH %d %lf\n", n_slowdown_reports, percentage);
-
         if (n_slowdown_reports > MAX_SLOWDOWN_REPORTS) {
             performance_toast = new Adw.Toast (
                 _("The game is slowing down, consider switching to performance mode")
