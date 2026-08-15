@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-12 23:30+0000\n"
-"PO-Revision-Date: 2026-08-13 13:05+0800\n"
+"POT-Creation-Date: 2026-08-13 22:54+0000\n"
+"PO-Revision-Date: 2026-08-15 18:01+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -49,6 +49,24 @@ msgstr "Alice Mikhaylenko 等人"
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "没有描述"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:23
+#: data/app.drey.Highscore.metainfo.xml.in.in:27
+msgid "Game library"
+msgstr "游戏库"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:32
+msgid "Running a game"
+msgstr "运行游戏"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:37
+msgid "Overlay menu"
+msgstr "叠加菜单"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:42
+#: data/app.drey.Highscore.metainfo.xml.in.in:46
+msgid "Changing controls"
+msgstr "更改控制"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
@@ -4165,9 +4183,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Search term"
 #~ msgstr "搜索词"
-
-#~ msgid "Run a game by uid"
-#~ msgstr "按 uid 运行游戏"
 
 #~ msgid "Select game files"
 #~ msgstr "选择游戏文件"
