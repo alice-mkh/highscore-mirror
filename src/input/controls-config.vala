@@ -414,6 +414,7 @@ public class Highscore.ControlsConfig : Object {
     ) throws Error {
         foreach (var binding in bindings.list_bindings ()) {
             string control;
+            InputDirection? dir = null;
 
             switch (binding.type) {
                 case DPAD:
@@ -427,12 +428,16 @@ public class Highscore.ControlsConfig : Object {
                     break;
                 case STICK:
                     control = layout.get_stick_id (binding.stick);
+                    dir = binding.direction;
                     break;
                 default:
                     assert_not_reached ();
             }
 
-            keyfile.set_string (group, control, binding.control);
+            if (dir != null)
+                keyfile.set_string (group, @"$control:$dir", binding.control);
+            else
+                keyfile.set_string (group, control, binding.control);
         }
 
         string[] layer_ids = {};
