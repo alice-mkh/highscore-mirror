@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-12 23:30+0000\n"
-"PO-Revision-Date: 2026-08-13 07:26+0200\n"
+"POT-Creation-Date: 2026-08-16 10:26+0000\n"
+"PO-Revision-Date: 2026-08-16 14:34+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -46,6 +46,24 @@ msgstr ""
 #: data/app.drey.Highscore.metainfo.xml.in.in:16
 msgid "No description"
 msgstr "აღწერის გარეშე"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:23
+#: data/app.drey.Highscore.metainfo.xml.in.in:27
+msgid "Game library"
+msgstr "თამაშების ბიბლიოთეკა"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:32
+msgid "Running a game"
+msgstr ""
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:37
+msgid "Overlay menu"
+msgstr ""
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:42
+#: data/app.drey.Highscore.metainfo.xml.in.in:46
+msgid "Changing controls"
+msgstr "კონტროლის შეცვლა"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
@@ -306,7 +324,7 @@ msgid "Face Buttons"
 msgstr ""
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:222
+#: src/input/controls-config.vala:225
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "C ღილაკები"
@@ -370,11 +388,11 @@ msgstr "ეკრანის ანაბეჭდები"
 msgid "Not a firmware"
 msgstr "მიკროკოდი არაა"
 
-#: src/input/controls-config.vala:225
+#: src/input/controls-config.vala:228
 msgid "Control Pad and L"
 msgstr "Control Pad და ღილაკი L"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -387,7 +405,7 @@ msgstr "Control Pad და ღილაკი L"
 msgid "Right Stick"
 msgstr "მარჯვენა სტიკი"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:234
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -1616,11 +1634,11 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "აქსესუარები"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr ""
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -2296,7 +2314,7 @@ msgstr "ნაგულისხმევზე ჩამოყრა"
 msgid "_Reset"
 msgstr "ჩამოყ_რა"
 
-#: src/preferences/controls/preferences-controls-page.vala:359
+#: src/preferences/controls/preferences-controls-page.vala:365
 msgid "Press a key or Escape to cancel"
 msgstr ""
 
