@@ -42,6 +42,22 @@ public class Highscore.PlayerInputHandler {
 
             return string.joinv ("|", ids);
         }
+
+        public ControlHandler? get_for_direction (InputDirection? dir) {
+            if (dir == null)
+                return handler;
+
+            return direction_handlers[(InputDirection) dir];
+        }
+
+        public bool has_directions () {
+            for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
+                if (direction_handlers[i] != null)
+                    return true;
+            }
+
+            return false;
+        }
     }
 
     private class LayerData {
@@ -283,29 +299,25 @@ public class Highscore.PlayerInputHandler {
                 load_trigger_binding (controller, layer, binding.trigger, binding.control);
             } else if (binding.type == STICK) {
                 if (binding.stick in layer.stick_data) {
-                    var stick_id = binding.stick.get_id ();
-                    var control1 = layer.stick_data[binding.stick].to_string ();
-                    var control2 = binding.control;
-                    throw new BindingError.DUPLICATE_BINDING (
-                        "Stick '%s' cannot be bound to both '%s' and '%s'",
-                        stick_id, control1, control2
-                    );
+                    var data = layer.stick_data[binding.stick];
+                    var handler = data.get_for_direction (binding.direction);
+
+                    if (handler != null ||
+                        (binding.direction != null && data.handler != null) ||
+                        (binding.direction == null && data.has_directions ())) {
+                        var stick_id = binding.stick.get_id ();
+                        var control1 = data.to_string ();
+                        var control2 = binding.control;
+                        throw new BindingError.DUPLICATE_BINDING (
+                            "Stick '%s' cannot be bound to both '%s' and '%s'",
+                            stick_id, control1, control2
+                        );
+                    }
                 }
 
-                var parts = binding.control.split ("|");
-
-                if (parts.length != 1 && parts.length != InputDirection.N_DIRECTIONS) {
-                    var stick_id = binding.stick.get_id ();
-                    throw new BindingError.INVALID_BINDING (
-                        "Stick %s can only be bound to a single stick, single d-pad or %d buttons",
-                        stick_id, InputDirection.N_DIRECTIONS
-                    );
-                }
-
-                if (parts.length == 1)
-                    load_stick_to_single_control_binding (controller, layer, binding.stick, parts[0]);
-                else
-                    load_stick_to_buttons_binding (controller, layer, binding.stick, parts);
+                load_stick_binding (
+                    controller, layer, binding.stick, binding.direction, binding.control
+                );
             } else {
                 assert_not_reached ();
             }
@@ -425,10 +437,11 @@ public class Highscore.PlayerInputHandler {
         }
     }
 
-    private void load_stick_to_single_control_binding (
+    private void load_stick_binding (
         PlatformController controller,
         LayerData layer,
         Gamepad.Stick stick,
+        InputDirection? dir,
         string dest
     ) throws BindingError {
         var parts = dest.split (":", 2);
@@ -445,7 +458,7 @@ public class Highscore.PlayerInputHandler {
             );
         }
 
-        if (control.get_control_type () == BUTTON) {
+        if (control.get_control_type () == BUTTON && dir == null) {
             var stick_id = stick.get_id ();
             throw new BindingError.INVALID_BINDING (
                 "Stick %s cannot be bound to a single button", stick_id
@@ -453,7 +466,7 @@ public class Highscore.PlayerInputHandler {
         }
 
         var handler = ensure_handler (control);
-        if (!handler.add_stick (stick, null, qualifier)) {
+        if (!handler.add_stick (stick, dir, qualifier)) {
             if (qualifier == null) {
                 throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
@@ -466,60 +479,15 @@ public class Highscore.PlayerInputHandler {
             }
         }
 
-        StickData data = new StickData ();
-        data.handler = handler;
+        if (layer.stick_data[stick] == null)
+            layer.stick_data[stick] = new StickData ();
 
-        layer.stick_data[stick] = data;
-    }
+        var data = layer.stick_data[stick];
 
-    private void load_stick_to_buttons_binding (
-        PlatformController controller,
-        LayerData layer,
-        Gamepad.Stick stick,
-        string[] dest
-    ) throws BindingError {
-        assert (dest.length == InputDirection.N_DIRECTIONS);
-
-        StickData data = new StickData ();
-
-        for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
-            if (dest[i] == "") {
-                data.direction_handlers[i] = null;
-                continue;
-            }
-
-            var parts = dest[i].split (":", 2);
-
-            var control = controller.get_control (parts[0]);
-            var qualifier = parts.length > 1 ? parts[1] : null;
-
-            if (!get_control_enabled (control))
-                continue;
-
-            if (control == null) {
-                throw new BindingError.INVALID_CONTROL (
-                    "No such control: '%s'", parts[0]
-                );
-            }
-
-            var handler = ensure_handler (control);
-            if (!handler.add_stick (stick, i, qualifier)) {
-                if (qualifier == null) {
-                    throw new BindingError.INVALID_QUALIFIER (
-                        "'%s' needs a qualifier", handler.get_id ()
-                    );
-                } else {
-                    throw new BindingError.INVALID_QUALIFIER (
-                        "Qualifier '%s' is not valid for '%s'",
-                        qualifier, handler.get_id ()
-                    );
-                }
-            }
-
-            data.direction_handlers[i] = handler;
-        }
-
-        layer.stick_data[stick] = data;
+        if (dir != null)
+            data.direction_handlers[(InputDirection) dir] = handler;
+        else
+            data.handler = handler;
     }
 
     private void load_touch_controls (

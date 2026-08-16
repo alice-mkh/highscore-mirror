@@ -264,10 +264,31 @@ public class Highscore.ControlsConfig : Object {
                 continue;
             }
 
-            var stick = layout.parse_stick (key);
+            var parts = key.split (":", 2);
+
+            var stick = layout.parse_stick (parts[0]);
             if (stick != null) {
-                bindings.bind_stick (stick, control);
+                InputDirection? dir = null;
+
+                if (parts.length > 1) {
+                    dir = InputDirection.from_string (parts[1]);
+
+                    if (dir == null) {
+                        throw new BindingError.INVALID_CONTROL (
+                            "Invalid stick direction: %s", parts[1]
+                        );
+                    }
+                }
+
+                bindings.bind_stick (stick, dir, control);
+
                 continue;
+            }
+
+            if (parts.length > 1) {
+                throw new BindingError.INVALID_CONTROL (
+                    "Invalid control: %s", key
+                );
             }
 
             var button = layout.parse_button (key);

@@ -200,18 +200,7 @@ public class Highscore.GamepadBindings : Object {
 
         bindings += binding;
 
-        var parts = binding.control.split ("|");
-
-        if (parts.length == 4) {
-            for (int i = 0; i < 4; i++) {
-                var binding2 = Binding.for_stick (
-                    binding.stick, (InputDirection) i, parts[i]
-                );
-                add_reverse_binding (binding2);
-            }
-        } else {
-            add_reverse_binding (binding);
-        }
+        add_reverse_binding (binding);
     }
 
     public void bind_button (Gamepad.Button button, string control) {
@@ -226,29 +215,8 @@ public class Highscore.GamepadBindings : Object {
         add_binding (Binding.for_trigger (trigger, control));
     }
 
-    public void bind_stick (Gamepad.Stick stick, string control) {
-        add_binding (Binding.for_stick (stick, null, control));
-    }
-
-    public void bind_stick_for_direction (Gamepad.Stick stick, InputDirection dir, string control) {
+    public void bind_stick (Gamepad.Stick stick, InputDirection? dir, string control) {
         add_binding (Binding.for_stick (stick, dir, control));
-    }
-
-    public void bind_stick_to_buttons (
-        Gamepad.Stick stick,
-        string? up,
-        string? down,
-        string? left,
-        string? right
-    ) {
-        string dest = "%s|%s|%s|%s".printf (
-            up ?? "",
-            down ?? "",
-            left ?? "",
-            right ?? ""
-        );
-
-        bind_stick (stick, dest);
     }
 
     public void add_layer_for_button (Gamepad.Button button, string name, GamepadBindings bindings) {
