@@ -143,10 +143,30 @@ public class Highscore.GamepadBindings : Object {
         }
     }
 
-    public struct Layer {
+    public struct LayerBinding {
         BindingType type;
         Gamepad.Button? button;
         Gamepad.Trigger? trigger;
+
+        public static LayerBinding for_button (Gamepad.Button button) {
+            return {
+                type: BUTTON,
+                button: button,
+                trigger: null
+            };
+        }
+
+        public static LayerBinding for_trigger (Gamepad.Trigger trigger) {
+            return {
+                type: TRIGGER,
+                button: null,
+                trigger: trigger
+            };
+        }
+    }
+
+    public struct Layer {
+        LayerBinding? binding;
         string name;
         GamepadBindings bindings;
     }
@@ -233,9 +253,7 @@ public class Highscore.GamepadBindings : Object {
 
     public void add_layer_for_button (Gamepad.Button button, string name, GamepadBindings bindings) {
         Layer layer = {
-            type: BUTTON,
-            button: button,
-            trigger: null,
+            binding: LayerBinding.for_button (button),
             name: name,
             bindings: bindings
         };
@@ -245,9 +263,7 @@ public class Highscore.GamepadBindings : Object {
 
     public void add_layer_for_trigger (Gamepad.Trigger trigger, string name, GamepadBindings bindings) {
         Layer layer = {
-            type: TRIGGER,
-            button: null,
-            trigger: trigger,
+            binding: LayerBinding.for_trigger (trigger),
             name: name,
             bindings: bindings
         };
@@ -287,7 +303,10 @@ public class Highscore.GamepadBindings : Object {
 
     public GamepadBindings? get_layer_for_button (Gamepad.Button button) {
         foreach (var layer in layers) {
-            if (layer.type == BUTTON && layer.button == button)
+            if (layer.binding == null)
+                continue;
+
+            if (layer.binding.type == BUTTON && layer.binding.button == button)
                 return layer.bindings;
         }
 
@@ -296,7 +315,10 @@ public class Highscore.GamepadBindings : Object {
 
     public string? get_layer_name_for_button (Gamepad.Button button) {
         foreach (var layer in layers) {
-            if (layer.type == BUTTON && layer.button == button)
+            if (layer.binding == null)
+                continue;
+
+            if (layer.binding.type == BUTTON && layer.binding.button == button)
                 return layer.name;
         }
 
@@ -314,7 +336,10 @@ public class Highscore.GamepadBindings : Object {
 
     public GamepadBindings? get_layer_for_trigger (Gamepad.Trigger trigger) {
         foreach (var layer in layers) {
-            if (layer.type == TRIGGER && layer.trigger == trigger)
+            if (layer.binding == null)
+                continue;
+
+            if (layer.binding.type == TRIGGER && layer.binding.trigger == trigger)
                 return layer.bindings;
         }
 
@@ -323,7 +348,10 @@ public class Highscore.GamepadBindings : Object {
 
     public string? get_layer_name_for_trigger (Gamepad.Trigger trigger) {
         foreach (var layer in layers) {
-            if (layer.type == TRIGGER && layer.trigger == trigger)
+            if (layer.binding == null)
+                continue;
+
+            if (layer.binding.type == TRIGGER && layer.binding.trigger == trigger)
                 return layer.name;
         }
 

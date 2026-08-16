@@ -858,13 +858,18 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
 
         if (bindings != null) {
             foreach (var l in bindings.list_layers ()) {
-                var layer_data = new LayerData (l.bindings, l.button, l.trigger);
+                if (l.binding == null)
+                    continue;
 
-                if (l.button != null)
-                    layer_data.active |= gamepad.get_button_pressed (l.button);
+                var b = l.binding;
 
-                if (l.trigger != null) {
-                    double pressure = gamepad.get_trigger_pressure (l.trigger);
+                var layer_data = new LayerData (l.bindings, b.button, b.trigger);
+
+                if (b.button != null)
+                    layer_data.active |= gamepad.get_button_pressed (b.button);
+
+                if (b.trigger != null) {
+                    double pressure = gamepad.get_trigger_pressure (b.trigger);
                     layer_data.active |= pressure > PlayerInputHandler.TRIGGER_THRESHOLD;
                 }
 
@@ -878,13 +883,18 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
 
         if (global_bindings != null) {
             foreach (var l in global_bindings.list_layers ()) {
-                var layer_data = new LayerData (l.bindings, l.button, l.trigger);
+                if (l.binding == null)
+                    continue;
 
-                if (l.button != null)
-                    layer_data.active |= gamepad.get_button_pressed (l.button);
+                var b = l.binding;
 
-                if (l.trigger != null) {
-                    double pressure = gamepad.get_trigger_pressure (l.trigger);
+                var layer_data = new LayerData (l.bindings, b.button, b.trigger);
+
+                if (b.button != null)
+                    layer_data.active |= gamepad.get_button_pressed (b.button);
+
+                if (b.trigger != null) {
+                    double pressure = gamepad.get_trigger_pressure (b.trigger);
                     layer_data.active |= pressure > PlayerInputHandler.TRIGGER_THRESHOLD;
                 }
 

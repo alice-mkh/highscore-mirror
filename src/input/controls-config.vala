@@ -389,24 +389,27 @@ public class Highscore.ControlsConfig : Object {
         }
 
         foreach (var layer in bindings.list_layers ()) {
-            string control;
-
-            switch (layer.type) {
-                case BUTTON:
-                    control = layout.get_button_id (layer.button);
-                    break;
-                case TRIGGER:
-                    control = layout.get_trigger_id (layer.trigger);
-                    break;
-                case STICK:
-                default:
-                    assert_not_reached ();
-            }
-
             var layer_id = @"layer-$next_layer_id";
             next_layer_id++;
 
-            keyfile.set_string (group, control, @"layer($layer_id)");
+            if (layer.binding != null) {
+                var binding = layer.binding;
+                string control;
+
+                switch (binding.type) {
+                    case BUTTON:
+                        control = layout.get_button_id (binding.button);
+                        break;
+                    case TRIGGER:
+                        control = layout.get_trigger_id (binding.trigger);
+                        break;
+                    case STICK:
+                    default:
+                        assert_not_reached ();
+                }
+
+                keyfile.set_string (group, control, @"layer($layer_id)");
+            }
 
             var layer_group = @"Layer $layer_id";
 

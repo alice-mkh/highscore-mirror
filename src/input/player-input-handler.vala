@@ -318,7 +318,14 @@ public class Highscore.PlayerInputHandler {
                 );
             }
 
-            var layer_data = new LayerData (layers.length, l.button, l.trigger);
+            if (l.binding == null)
+                continue;
+
+            var binding = l.binding;
+
+            var layer_data = new LayerData (
+                layers.length, binding.button, binding.trigger
+            );
             load_gamepad_bindings (controller, l.bindings, layer_data);
             layers += layer_data;
         }
