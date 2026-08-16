@@ -19,6 +19,7 @@ space=z
 Return=start
 
 [Gamepad]
+Layers=n64-c-buttons;
 dpad=dpad
 left-stick=stick
 south=a

@@ -271,6 +271,16 @@ public class Highscore.GamepadBindings : Object {
         layers += layer;
     }
 
+    public void add_unbound_layer (string name, GamepadBindings bindings) {
+        Layer layer = {
+            binding: null,
+            name: name,
+            bindings: bindings
+        };
+
+        layers += layer;
+    }
+
     public void clear_layers () {
         layers = {};
     }

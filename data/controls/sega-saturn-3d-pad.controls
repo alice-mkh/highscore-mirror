@@ -46,6 +46,7 @@ z-right=r
 start=start
 
 [Gamepad sega]
+Layers=saturn-dpad;
 dpad=stick
 left-stick=stick
 a=a

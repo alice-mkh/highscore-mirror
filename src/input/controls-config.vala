@@ -243,9 +243,18 @@ public class Highscore.ControlsConfig : Object {
         bool is_layer
     ) throws Error {
         var bindings = new GamepadBindings ();
+        var layer_ids = new GenericSet<string> (str_hash, str_equal);
+
+        if (!is_layer && keyfile.has_key (group, "Layers")) {
+            foreach (var id in keyfile.get_string_list (group, "Layers"))
+                layer_ids.add (id);
+        }
 
         foreach (var key in keyfile.get_keys (group)) {
             var control = keyfile.get_string (group, key);
+
+            if (!is_layer && key == "Layers")
+                continue;
 
             if (is_layer && key == "Name")
                 continue;
@@ -279,15 +288,14 @@ public class Highscore.ControlsConfig : Object {
                 else
                     layer_name = get_builtin_layer_name (layer_id);
 
-                if (button != null) {
+                if (button != null)
                     bindings.add_layer_for_button (button, layer_name, layer);
-                } else if (trigger != null) {
+                else if (trigger != null)
                     bindings.add_layer_for_trigger (trigger, layer_name, layer);
-                } else {
-                    throw new BindingError.INVALID_CONTROL (
-                        "Invalid control: %s", key
-                    );
-                }
+                else
+                    bindings.add_unbound_layer (layer_name, layer);
+
+                layer_ids.remove (layer_id);
 
                 continue;
             }
@@ -305,6 +313,24 @@ public class Highscore.ControlsConfig : Object {
             throw new BindingError.INVALID_CONTROL (
                 "Invalid control: %s", key
             );
+        }
+
+        // Load layers without any control bound to them too
+        foreach (var layer_id in layer_ids.get_values ()) {
+            var layer_group = @"Layer $layer_id";
+
+            var layer = parse_gamepad (
+                keyfile, layer_group, layout, true
+            );
+
+            string? layer_name = null;
+
+            if (keyfile.has_key (layer_group, "Name"))
+                layer_name = keyfile.get_string (layer_group, "Name");
+            else
+                layer_name = get_builtin_layer_name (layer_id);
+
+            bindings.add_unbound_layer (layer_name, layer);
         }
 
         return bindings;
@@ -388,6 +414,8 @@ public class Highscore.ControlsConfig : Object {
             keyfile.set_string (group, control, binding.control);
         }
 
+        string[] layer_ids = {};
+
         foreach (var layer in bindings.list_layers ()) {
             var layer_id = @"layer-$next_layer_id";
             next_layer_id++;
@@ -415,7 +443,12 @@ public class Highscore.ControlsConfig : Object {
 
             keyfile.set_string (layer_group, "Name", layer.name);
             write_gamepad (keyfile, layer_group, layout, layer.bindings);
+
+            layer_ids += layer_id;
         }
+
+        if (layer_ids.length > 0)
+            keyfile.set_string_list (group, "Layers", layer_ids);
     }
 
     public struct Layer {
