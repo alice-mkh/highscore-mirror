@@ -190,6 +190,8 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         row.key_added.connect (key_added_cb);
         row.keys_replaced.connect (keys_replaced_cb);
+
+        row.cleared.connect (cleared_cb);
     }
 
     private void reload_controls () {
@@ -352,6 +354,10 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
                 next_row.activate ();
             }
         }
+    }
+
+    private void cleared_cb (BindingRow row) {
+        save_bindings (row);
     }
 
     private void update_status_message () {

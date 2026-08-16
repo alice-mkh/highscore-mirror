@@ -9,6 +9,8 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
     public signal void key_added (Keyboard.Key key);
     public signal void keys_replaced ();
 
+    public signal void cleared ();
+
     public signal void activated ();
 
     public Control control { get; construct; }
@@ -82,6 +84,7 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
 
     public void clear () {
         keys = {};
+        cleared ();
 
         update_ui ();
     }
