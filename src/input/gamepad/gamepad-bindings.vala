@@ -255,6 +255,10 @@ public class Highscore.GamepadBindings : Object {
         layers += layer;
     }
 
+    public void clear_layers () {
+        layers = {};
+    }
+
     public Binding[] list_bindings () {
         return bindings;
     }
