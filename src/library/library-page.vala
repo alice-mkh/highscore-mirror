@@ -86,7 +86,7 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
     private void update_firmware_icon () {
         try {
             foreach (var list in firmware_lists)
-                list.check (false);
+                list.check (true);
             firmware_button.visible = false;
             firmware_button.tooltip_text = null;
         } catch (Error e) {

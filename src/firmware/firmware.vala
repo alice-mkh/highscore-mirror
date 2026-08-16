@@ -24,7 +24,7 @@ public class Highscore.Firmware : Object {
     [Flags]
     public enum FirmwareFlags {
         NONE = 0,
-        OPTIONAL,
+        UNIMPORTANT,
     }
 
     public uint id { get; construct; }

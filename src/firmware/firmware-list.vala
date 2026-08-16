@@ -29,9 +29,9 @@ public abstract class Highscore.FirmwareList : Object {
         firmware.changed.connect (() => changed (firmware));
     }
 
-    public void check (bool include_optional) throws Error {
+    public void check (bool skip_unimportant) throws Error {
         foreach (var f in firmware) {
-            if (OPTIONAL in f.flags && !include_optional)
+            if (UNIMPORTANT in f.flags && skip_unimportant)
                 continue;
 
             f.check ();
