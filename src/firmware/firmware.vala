@@ -140,10 +140,6 @@ public class Highscore.Firmware : Object {
         versions += version;
     }
 
-    public bool has_multiple_versions () {
-        return versions.length > 1;
-    }
-
     public void check () throws Error {
         ensure_current_version ();
 
