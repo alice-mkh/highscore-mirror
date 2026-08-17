@@ -12,7 +12,7 @@ public abstract class Highscore.Platform : Object {
     public VideoFilterCategory filter_categories { get; protected set; default = 0; }
     public VideoFilterPlatform filter_platform { get; protected set; default = UNKNOWN; }
 
-    public Platform guest { get; private set; }
+    public bool is_adapter { get; private set; }
 
 #if APP
     private ColorCorrectionPreference[] color_correction_preferences;
@@ -154,7 +154,7 @@ public abstract class Highscore.Platform : Object {
     public void add_adapter_platform (Platform platform) {
         adapter_platforms += platform;
 
-        platform.guest = this;
+        platform.is_adapter = true;
     }
 
     public Platform[] get_adapter_platforms () {

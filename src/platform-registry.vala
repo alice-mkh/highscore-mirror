@@ -43,7 +43,7 @@ private class Highscore.PlatformRegistry : Object {
 
         var result = new List<Platform> ();
         foreach (var platform in values) {
-            if (!(INCLUDE_ADAPTERS in flags) && platform.guest != null)
+            if (!(INCLUDE_ADAPTERS in flags) && platform.is_adapter)
                 continue;
 
             result.prepend (platform);
@@ -74,7 +74,7 @@ private class Highscore.PlatformRegistry : Object {
         var result = new List<Platform> ();
 
         foreach (var platform in values) {
-            if (platform.guest != null)
+            if (platform.is_adapter)
                 continue;
 
             if (mime in platform.mime_types)
