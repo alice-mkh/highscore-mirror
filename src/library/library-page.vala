@@ -84,9 +84,32 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
     }
 
     private void update_firmware_icon () {
+        if (platform == null)
+            return;
+
+        var core_registry = CoreRegistry.get_instance ();
+        var platform_registry = PlatformRegistry.get_instance ();
+
         try {
-            foreach (var list in firmware_lists)
-                list.check (true);
+            foreach (var list in firmware_lists) {
+                // Skip adapters
+                var platform_obj = platform_registry.get_platform (list.platform);
+                if (platform_obj.is_adapter)
+                    continue;
+
+                var core = core_registry.get_core_for_platform (platform);
+
+                foreach (var f in list.list_firmware ()) {
+                    if (UNIMPORTANT in f.flags)
+                        continue;
+
+                    if (core.get_firmware_requirement (list.platform, f.id) != REQUIRED)
+                        continue;
+
+                    f.check ();
+                }
+            }
+
             firmware_button.visible = false;
             firmware_button.tooltip_text = null;
         } catch (Error e) {

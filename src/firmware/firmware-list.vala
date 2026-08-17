@@ -29,15 +29,6 @@ public abstract class Highscore.FirmwareList : Object {
         firmware.changed.connect (() => changed (firmware));
     }
 
-    public void check (bool skip_unimportant) throws Error {
-        foreach (var f in firmware) {
-            if (UNIMPORTANT in f.flags && skip_unimportant)
-                continue;
-
-            f.check ();
-        }
-    }
-
     public bool matches (string? md5, string? sha512) {
         assert (md5 != null || sha512 != null);
 
