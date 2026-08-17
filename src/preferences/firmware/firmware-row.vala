@@ -20,25 +20,13 @@ private class Highscore.FirmwareRow : Adw.ActionRow {
         };
         add_suffix (status);
 
-        bool unused = true;
+        var requirement = firmware.get_requirement (platform);
 
-        var cores = CoreRegistry.get_instance ().get_cores ();
-        foreach (var core in cores) {
-            var requirement = core.get_firmware_requirement (platform, firmware.id);
-
-            if (requirement != UNUSED)
-                unused = false;
-
-            if (requirement == REQUIRED) {
-                required = true;
-                break;
-            }
-        }
-
+        required = (requirement == REQUIRED);
         if (required)
             subtitle = _("Required");
 
-        if (unused)
+        if (requirement == UNUSED)
             sensitive = false;
 
         update_status ();

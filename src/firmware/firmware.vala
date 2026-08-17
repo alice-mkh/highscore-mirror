@@ -164,4 +164,24 @@ public class Highscore.Firmware : Object {
 
         return false;
     }
+
+    public Hs.FirmwareRequirement get_requirement (Hs.Platform platform) {
+        bool is_used = false;
+
+        var cores = CoreRegistry.get_instance ().get_cores ();
+        foreach (var core in cores) {
+            var requirement = core.get_firmware_requirement (platform, id);
+
+            if (requirement == REQUIRED)
+                return REQUIRED;
+
+            if (requirement != UNUSED)
+                is_used = true;
+        }
+
+        if (is_used)
+            return OPTIONAL;
+
+        return UNUSED;
+    }
 }
