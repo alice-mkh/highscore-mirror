@@ -137,8 +137,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private ulong redraw_id;
     private ulong screen_layout_id;
-    private ulong screen_filter_changed_id;
-    private ulong screen_platform_changed_id;
 
     private GameSettings settings;
 
@@ -1467,11 +1465,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             screen_set.disconnect (screen_layout_id);
             screen_layout_id = 0;
 
-            screen_set.disconnect (screen_filter_changed_id);
-            screen_filter_changed_id = 0;
-
-            screen_set.disconnect (screen_platform_changed_id);
-            screen_platform_changed_id = 0;
+            screen_set.filter_changed.disconnect (invalidate_prepare_filter);
+            screen_set.filter_platform_changed.disconnect (update_filter_platform);
         }
 
         screen_set = new_screen_set;
@@ -1494,12 +1489,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 });
             }
 
-            screen_filter_changed_id = screen_set.filter_changed.connect (() => {
-                invalidate_all_frames ();
-                invalidate_and_queue_render ();
-            });
-
-            screen_platform_changed_id = screen_set.filter_platform_changed.connect (update_filter_platform);
+            screen_set.filter_changed.connect (invalidate_prepare_filter);
+            screen_set.filter_platform_changed.connect (update_filter_platform);
         } else {
             screens = {};
             set_screen_layout (new SingleLayout (0), false);
