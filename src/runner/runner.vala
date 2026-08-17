@@ -587,6 +587,17 @@ public class Highscore.Runner : Object {
             yield proxy.reset_state_colorburst ();
 
             yield delegate.after_load_state (snapshot.platform_metadata);
+
+            used_firmware = {};
+
+            var manager = FirmwareManager.get_instance ();
+            var list = manager.list_firmware_for_platform (platform);
+            if (list != null) {
+                foreach (var f in list.list_firmware ()) {
+                    UsedFirmware data = { f, snapshot.firmware[f.nick] };
+                    used_firmware += data;
+                }
+            }
         } finally {
             loading_state = false;
         }

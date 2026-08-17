@@ -368,7 +368,16 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         was_restarting = true;
 
-        if (platform.platform != runner.platform.platform || core != runner.core) {
+        Runner.UsedFirmware[] used_firmware;
+
+        try {
+            used_firmware = yield runner.get_used_firmware ();
+        } catch (Error error) {
+            critical ("Failed to get used firmware: %s", error.message);
+            used_firmware = {};
+        }
+
+        if (should_switch_core (platform, core, used_firmware)) {
             yield switch_core (core, platform, null);
         } else {
             try {
@@ -433,9 +442,20 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             assert (snapshot_core != null);
 
-            if (snapshot_platform.platform != runner.platform.platform || snapshot_core != runner.core) {
-                yield switch_core (snapshot_core, snapshot.platform, snapshot);
+            var runner_firmware = yield runner.get_used_firmware ();
+            Runner.UsedFirmware[] snapshot_firmware = {};
+
+            foreach (var firmware in runner_firmware) {
+                Runner.UsedFirmware data = {
+                    firmware.firmware,
+                    snapshot.firmware[firmware.firmware.nick]
+                };
+
+                snapshot_firmware += data;
             }
+
+            if (should_switch_core (snapshot_platform, snapshot_core, snapshot_firmware))
+                yield switch_core (snapshot_core, snapshot.platform, snapshot);
 
             yield runner.load_snapshot (snapshot, true);
         } catch (Error e) {
@@ -735,6 +755,25 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         } catch (Error e) {
             warning ("Failed to trim snapshots: %s", e.message);
         }
+    }
+
+    private bool should_switch_core (
+        Platform new_platform,
+        Hs.CoreDescriptor new_core,
+        Runner.UsedFirmware[] used_firmware
+    ) {
+        if (new_platform.platform != runner.platform.platform)
+            return true;
+
+        if (new_core != runner.core)
+            return true;
+
+        foreach (var f in used_firmware) {
+            if (f.version != f.firmware.get_current_version ())
+                return true;
+        }
+
+        return false;
     }
 
     private async void switch_core (Hs.CoreDescriptor? core, Platform platform, Snapshot? initial_snapshot) {
