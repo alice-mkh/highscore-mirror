@@ -71,7 +71,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private uint show_controller_notification_id;
 
     private string? last_controller_type;
-    private Firmware[]? missing_firmware;
+    private Runner.UsedFirmware[]? missing_firmware;
     private bool was_restarting;
 
     private Hs.CoreDescriptor? startup_core;
@@ -609,7 +609,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         var remote = DBusError.get_remote_error (e);
 
         if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingFirmware") {
-            Firmware[] firmware = {};
+            Runner.UsedFirmware[] firmware = {};
 
             try {
                 firmware = yield runner.get_used_firmware ();
@@ -624,12 +624,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 warning ("The core has emitted a missing firmware error, but haven't actually checked it");
                 description = _("Install firmware to run the game");
             } else if (firmware.length == 1) {
-                description = _("Install %s to run the game").printf (firmware[0].name);
+                description = _("Install %s to run the game").printf (
+                    firmware[0].firmware.name
+                );
             } else {
                 string[] names = {};
 
                 foreach (var f in firmware)
-                    names += f.name;
+                    names += f.firmware.name;
 
                 var joined = string.joinv (", ", names);
                 description = _("Install the following firmware to run the game: %s").printf (joined);
@@ -1317,7 +1319,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         dialog.closed.connect (() => {
             try {
                 foreach (var f in missing_firmware)
-                    f.check ();
+                    f.firmware.check ();
             } catch (Error e) {
                 // Firmware is still missing
                 return;

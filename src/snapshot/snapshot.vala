@@ -388,7 +388,7 @@ public class Highscore.Snapshot : Object {
         string? name,
         SaveReason reason,
         ControllerData[] controllers,
-        Firmware[] firmware,
+        Runner.UsedFirmware[] firmware,
         Frame? frame,
         SnapshotPlatformMetadata? platform_metadata
     ) throws Error {
@@ -407,8 +407,9 @@ public class Highscore.Snapshot : Object {
         this.platform_metadata = platform_metadata;
 
         foreach (var f in firmware) {
-            this.firmware[f.nick] = {
-                f.get_current_md5 (), f.get_current_sha512 ()
+            this.firmware[f.firmware.nick] = {
+                f.firmware.get_current_md5 (),
+                f.firmware.get_current_sha512 ()
             };
         }
 

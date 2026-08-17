@@ -76,6 +76,13 @@ public class Highscore.Runner : Object {
 
     private GameSettings settings;
 
+    public struct UsedFirmware {
+        Firmware firmware;
+        string? version;
+    }
+
+    private UsedFirmware[] used_firmware;
+
     public Runner (
         Hs.CoreDescriptor core,
         Platform platform,
@@ -165,6 +172,8 @@ public class Highscore.Runner : Object {
             for (uint i = active_length; i < get_max_players (); i++)
                 input_handler.reset_controller (i);
         }
+
+        used_firmware = {};
     }
 
     private void settings_changed_cb () {
@@ -412,6 +421,8 @@ public class Highscore.Runner : Object {
     public async void start () throws Error requires (!running) {
         yield start_process ();
 
+        used_firmware = {};
+
         var manager = FirmwareManager.get_instance ();
         var list = manager.list_firmware_for_platform (platform);
         if (list != null) {
@@ -420,6 +431,9 @@ public class Highscore.Runner : Object {
 
                 if (file.query_exists ())
                     yield proxy.set_firmware_path (f.id, file.peek_path ());
+
+                UsedFirmware data = { f, f.get_current_version () };
+                used_firmware += data;
             }
         }
 
@@ -652,16 +666,16 @@ public class Highscore.Runner : Object {
         game.update_played_time ();
     }
 
-    public async Firmware[] get_used_firmware () throws Error {
+    public async UsedFirmware[] get_used_firmware () throws Error {
         var manager = FirmwareManager.get_instance ();
         var list = manager.list_firmware_for_platform (platform);
         if (list == null)
             return {};
 
-        Firmware[] ret = {};
+        UsedFirmware[] ret = {};
 
-        foreach (var firmware in list.list_firmware ()) {
-            if (yield proxy.get_firmware_used (firmware.id))
+        foreach (var firmware in used_firmware) {
+            if (yield proxy.get_firmware_used (firmware.firmware.id))
                 ret += firmware;
         }
 
