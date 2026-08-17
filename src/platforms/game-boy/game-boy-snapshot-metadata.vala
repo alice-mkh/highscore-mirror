@@ -9,7 +9,7 @@ public class Highscore.GameBoy.SnapshotMetadata : SnapshotPlatformMetadata {
 
             model = Model.from_string (model_str);
         } catch (Error e) {
-            model = GAME_BOY;
+            model = DMG;
         }
     }
 

@@ -3,35 +3,35 @@
 namespace Highscore.GameBoy.Model {
     public Hs.GameBoyModel from_string (string str) {
         if (str == "game-boy" || str == "Game Boy")
-            return GAME_BOY;
+            return DMG;
         if (str == "game-boy-pocket" || str == "Game Boy Pocket")
-            return GAME_BOY_POCKET;
+            return MGB;
         if (str == "game-boy-color" || str == "Game Boy Color")
-            return GAME_BOY_COLOR;
+            return CGB;
         if (str == "game-boy-advance" || str == "Game Boy Advance")
-            return GAME_BOY_ADVANCE;
+            return AGB;
         if (str == "super-game-boy" || str == "Super Game Boy")
-            return SUPER_GAME_BOY;
+            return SGB;
         if (str == "super-game-boy-2" || str == "Super Game Boy 2")
-            return SUPER_GAME_BOY_2;
+            return SGB2;
 
         critical ("Unknown Game Boy model: %s", str);
-        return GAME_BOY;
+        return DMG;
     }
 
     public string to_string (Hs.GameBoyModel model) {
         switch (model) {
-            case GAME_BOY:
+            case DMG:
                 return "game-boy";
-            case GAME_BOY_POCKET:
+            case MGB:
                 return "game-boy-pocket";
-            case GAME_BOY_COLOR:
+            case CGB:
                 return "game-boy-color";
-            case GAME_BOY_ADVANCE:
+            case AGB:
                 return "game-boy-advance";
-            case SUPER_GAME_BOY:
+            case SGB:
                 return "super-game-boy";
-            case SUPER_GAME_BOY_2:
+            case SGB2:
                 return "super-game-boy-2";
             default:
                 assert_not_reached ();
@@ -40,17 +40,17 @@ namespace Highscore.GameBoy.Model {
 
     public string to_display_name (Hs.GameBoyModel model) {
         switch (model) {
-            case GAME_BOY:
+            case DMG:
                 return _("Game Boy");
-            case GAME_BOY_POCKET:
+            case MGB:
                 return _("Game Boy Pocket");
-            case GAME_BOY_COLOR:
+            case CGB:
                 return _("Game Boy Color");
-            case GAME_BOY_ADVANCE:
+            case AGB:
                 return _("Game Boy Advance");
-            case SUPER_GAME_BOY:
+            case SGB:
                 return _("Super Game Boy");
-            case SUPER_GAME_BOY_2:
+            case SGB2:
                 return _("Super Game Boy 2");
             default:
                 assert_not_reached ();
@@ -73,14 +73,14 @@ namespace Highscore.GameBoy.Model {
         var model = get_for_game (game);
 
         switch (model) {
-            case GAME_BOY:
-            case GAME_BOY_POCKET:
+            case DMG:
+            case MGB:
                 return PlatformRegistry.get_instance ().get_platform (GAME_BOY);
-            case GAME_BOY_COLOR:
-            case GAME_BOY_ADVANCE:
+            case CGB:
+            case AGB:
                 return PlatformRegistry.get_instance ().get_platform (GAME_BOY_COLOR);
-            case SUPER_GAME_BOY:
-            case SUPER_GAME_BOY_2:
+            case SGB:
+            case SGB2:
                 return PlatformRegistry.get_instance ().get_platform (SUPER_GAME_BOY);
             default:
                 assert_not_reached ();
@@ -91,15 +91,15 @@ namespace Highscore.GameBoy.Model {
         var model = get_for_game (game);
 
         switch (model) {
-            case GAME_BOY:
-            case GAME_BOY_POCKET:
+            case DMG:
+            case MGB:
                 return PlatformRegistry.get_instance ().get_platform (GAME_BOY);
-            case GAME_BOY_COLOR:
+            case CGB:
                 return PlatformRegistry.get_instance ().get_platform (GAME_BOY_COLOR);
-            case GAME_BOY_ADVANCE:
+            case AGB:
                 return PlatformRegistry.get_instance ().get_platform (GAME_BOY_ADVANCE);
-            case SUPER_GAME_BOY:
-            case SUPER_GAME_BOY_2:
+            case SGB:
+            case SGB2:
                 return PlatformRegistry.get_instance ().get_platform (SUPER_GAME_BOY);
             default:
                 assert_not_reached ();

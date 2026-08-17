@@ -102,7 +102,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
     }
 
     private void update_error () {
-        if (model != SUPER_GAME_BOY && model != SUPER_GAME_BOY_2) {
+        if (model != SGB && model != SGB2) {
             error_message.visible = false;
             resize_dialog ();
             return;
@@ -110,7 +110,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
         Hs.SuperGameBoyFirmware id;
 
-        if (model == SUPER_GAME_BOY_2)
+        if (model == SGB2)
             id = SGB2_ROM;
         else
             id = SGB_ROM;

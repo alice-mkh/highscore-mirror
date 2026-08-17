@@ -59,12 +59,12 @@ public class Highscore.GameBoyColor.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_bool ("u_isGBA", model == GAME_BOY_ADVANCE);
+        shader.set_uniform_bool ("u_isGBA", model == AGB);
         shader.set_uniform_int ("u_gbaColorCorrectionMode", gba_color_correction_mode);
     }
 
     public override VideoFilterPlatform get_filter_platform () {
-        if (model == GAME_BOY_ADVANCE) {
+        if (model == AGB) {
             switch (gba_color_correction_mode) {
                 case AGS101:
                     return GAME_BOY_ADVANCE_AGS101;

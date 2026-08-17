@@ -72,10 +72,10 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         var models = metadata.get_supported_models ();
         ColorCorrectionPreference[] ret = {};
 
-        if (Hs.GameBoyModel.GAME_BOY_POCKET in models)
+        if (Hs.GameBoyModel.MGB in models)
             ret += get_color_correction_preference (GAME_BOY, "mgb-color-correction-mode");
 
-        if (Hs.GameBoyModel.GAME_BOY_ADVANCE in models)
+        if (Hs.GameBoyModel.AGB in models)
             ret += get_color_correction_preference (GAME_BOY_ADVANCE, "color-correction-mode");
 
         return ret;
@@ -107,17 +107,16 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         var models = metadata.get_supported_models ();
         PlatformController[] ret = {};
 
-        if (Hs.GameBoyModel.GAME_BOY in models ||
-            Hs.GameBoyModel.GAME_BOY_POCKET in models ||
-            Hs.GameBoyModel.GAME_BOY_COLOR in models ||
-            Hs.GameBoyModel.GAME_BOY_ADVANCE in models) {
+        if (Hs.GameBoyModel.DMG in models ||
+            Hs.GameBoyModel.MGB in models ||
+            Hs.GameBoyModel.CGB in models ||
+            Hs.GameBoyModel.AGB in models) {
             var controller_set = create_controller_set (game);
 
             ret += controller_set.get_controller ("game-boy");
         }
 
-        if (Hs.GameBoyModel.SUPER_GAME_BOY in models ||
-            Hs.GameBoyModel.SUPER_GAME_BOY_2 in models) {
+        if (Hs.GameBoyModel.SGB in models || Hs.GameBoyModel.SGB2 in models) {
             var registry = PlatformRegistry.get_instance ();
             var sgb_platform = registry.get_platform (SUPER_GAME_BOY);
             var controller_set = sgb_platform.create_controller_set (game);
@@ -138,8 +137,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         }
 
         var model = (Hs.GameBoyModel) settings.get_enum ("model");
-        if (model == Hs.GameBoyModel.SUPER_GAME_BOY ||
-            model == Hs.GameBoyModel.SUPER_GAME_BOY_2) {
+        if (model == Hs.GameBoyModel.SGB || model == Hs.GameBoyModel.SGB2) {
             return "super-nes";
         }
 

@@ -114,20 +114,20 @@ namespace Highscore.SnapshotMigrations {
                             var model_str = keyfile.get_string ("Game Boy", "Model");
                             model = GameBoy.Model.from_string (model_str);
                         } else {
-                            model = GAME_BOY_COLOR;
+                            model = CGB;
                         }
 
                         switch (model) {
-                            case GAME_BOY:
-                            case GAME_BOY_POCKET:
+                            case DMG:
+                            case MGB:
                                 effective_platform = registry.get_platform (GAME_BOY);
                                 break;
-                            case GAME_BOY_COLOR:
-                            case GAME_BOY_ADVANCE:
+                            case CGB:
+                            case AGB:
                                 effective_platform = registry.get_platform (GAME_BOY_COLOR);
                                 break;
-                            case SUPER_GAME_BOY:
-                            case SUPER_GAME_BOY_2:
+                            case SGB:
+                            case SGB2:
                                 effective_platform = registry.get_platform (SUPER_GAME_BOY);
                                 break;
                             default:

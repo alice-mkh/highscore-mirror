@@ -54,12 +54,12 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
     public Hs.GameBoyModel get_default_model () {
         if (supports_gbc) {
             if (is_gba_enhanced ())
-                return GAME_BOY_ADVANCE;
+                return AGB;
 
-            return GAME_BOY_COLOR;
+            return CGB;
         }
 
-        return GAME_BOY;
+        return DMG;
     }
 
     private bool is_gba_enhanced () {
@@ -75,18 +75,18 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
         Hs.GameBoyModel[] models = {};
 
         if (!requires_gbc) {
-            models += Hs.GameBoyModel.GAME_BOY;
-            models += Hs.GameBoyModel.GAME_BOY_POCKET;
+            models += Hs.GameBoyModel.DMG;
+            models += Hs.GameBoyModel.MGB;
         }
 
-        models += Hs.GameBoyModel.GAME_BOY_COLOR;
+        models += Hs.GameBoyModel.CGB;
 
         if (is_gba_enhanced ())
-            models += Hs.GameBoyModel.GAME_BOY_ADVANCE;
+            models += Hs.GameBoyModel.AGB;
 
         if (!requires_gbc) {
-            models += Hs.GameBoyModel.SUPER_GAME_BOY;
-            models += Hs.GameBoyModel.SUPER_GAME_BOY_2;
+            models += Hs.GameBoyModel.SGB;
+            models += Hs.GameBoyModel.SGB2;
         }
 
         return models;
@@ -95,8 +95,8 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
     public VideoFilterCategory get_effective_filter_categories () {
         var models = get_supported_models ();
 
-        if (Hs.GameBoyModel.SUPER_GAME_BOY in models ||
-            Hs.GameBoyModel.SUPER_GAME_BOY_2 in models) {
+        if (Hs.GameBoyModel.SGB in models ||
+            Hs.GameBoyModel.SGB2 in models) {
             return CONSOLE | HANDHELD;
         }
 
