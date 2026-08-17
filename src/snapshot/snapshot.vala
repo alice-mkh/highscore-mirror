@@ -406,8 +406,11 @@ public class Highscore.Snapshot : Object {
         this.frame = frame;
         this.platform_metadata = platform_metadata;
 
-        foreach (var f in firmware)
-            this.firmware[f.nick] = { f.get_md5 (), f.get_sha512 () };
+        foreach (var f in firmware) {
+            this.firmware[f.nick] = {
+                f.get_current_md5 (), f.get_current_sha512 ()
+            };
+        }
 
         block_metadata_writes = false;
 

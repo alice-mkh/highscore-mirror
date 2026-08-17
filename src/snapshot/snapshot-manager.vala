@@ -79,9 +79,9 @@ public class Highscore.SnapshotManager : Object {
             if (matching_firmware == null)
                 continue;
 
-            var version = matching_firmware.get_version ();
-            var md5 = matching_firmware.get_md5 ();
-            var sha512 = matching_firmware.get_sha512 ();
+            var version = matching_firmware.get_current_version ();
+            var md5 = matching_firmware.get_current_md5 ();
+            var sha512 = matching_firmware.get_current_sha512 ();
 
             if (version == null)
                 snapshot.set_incompatible (MISSING_FIRMWARE);

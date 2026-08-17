@@ -38,8 +38,8 @@ public class Highscore.Firmware : Object {
     public signal void changed ();
 
     private int current_version;
-    private string? md5;
-    private string? sha512;
+    private string? current_md5;
+    private string? current_sha512;
 
     public Firmware (
         uint id,
@@ -56,7 +56,7 @@ public class Highscore.Firmware : Object {
         current_version = -1;
 
         changed.connect (() => {
-            md5 = sha512 = null;
+            current_md5 = current_sha512 = null;
             current_version = -1;
         });
     }
@@ -69,15 +69,15 @@ public class Highscore.Firmware : Object {
         return bios_dir.get_child (filename);
     }
 
-    private void ensure_checksums () {
-        if (md5 != null && sha512 != null)
+    private void ensure_current_checksums () {
+        if (current_md5 != null && current_sha512 != null)
             return;
 
         var file = get_file ();
         Bytes bytes;
 
         if (!file.query_exists ()) {
-            md5 = sha512 = null;
+            current_md5 = current_sha512 = null;
             return;
         }
 
@@ -85,18 +85,18 @@ public class Highscore.Firmware : Object {
             bytes = file.load_bytes (null, null);
         } catch (Error e) {
             critical ("Failed to get version: %s", e.message);
-            md5 = sha512 = null;
+            current_md5 = current_sha512 = null;
             return;
         }
 
-        md5 = Checksum.compute_for_bytes (MD5, bytes);
-        sha512 = Checksum.compute_for_bytes (SHA512, bytes);
+        current_md5 = Checksum.compute_for_bytes (MD5, bytes);
+        current_sha512 = Checksum.compute_for_bytes (SHA512, bytes);
     }
 
-    private void ensure_version () {
-        ensure_checksums ();
+    private void ensure_current_version () {
+        ensure_current_checksums ();
 
-        if (md5 == null || sha512 == null) {
+        if (current_md5 == null || current_sha512 == null) {
             current_version = -1;
             return;
         }
@@ -104,7 +104,7 @@ public class Highscore.Firmware : Object {
         for (int i = 0; i < versions.length; i++) {
             var version = versions[i];
 
-            if (md5 == version.md5 && sha512 == version.sha512) {
+            if (current_md5 == version.md5 && current_sha512 == version.sha512) {
                 current_version = i;
                 return;
             }
@@ -113,20 +113,20 @@ public class Highscore.Firmware : Object {
         current_version = -1;
     }
 
-    public string? get_md5 () {
-        ensure_checksums ();
+    public string? get_current_md5 () {
+        ensure_current_checksums ();
 
-        return md5;
+        return current_md5;
     }
 
-    public string? get_sha512 () {
-        ensure_checksums ();
+    public string? get_current_sha512 () {
+        ensure_current_checksums ();
 
-        return sha512;
+        return current_sha512;
     }
 
-    public string? get_version () {
-        ensure_version ();
+    public string? get_current_version () {
+        ensure_current_version ();
 
         if (current_version < 0)
             return null;
@@ -145,9 +145,9 @@ public class Highscore.Firmware : Object {
     }
 
     public void check () throws Error {
-        ensure_version ();
+        ensure_current_version ();
 
-        if (md5 == null || sha512 == null)
+        if (current_md5 == null || current_sha512 == null)
             throw new FirmwareError.MISSING ("Firmware is missing");
 
         if (current_version < 0)
@@ -155,10 +155,13 @@ public class Highscore.Firmware : Object {
     }
 
     public bool matches (string? md5, string? sha512) {
-        ensure_checksums ();
+        for (int i = 0; i < versions.length; i++) {
+            var version = versions[i];
 
-        assert (md5 != null || sha512 != null);
+            if (md5 == version.md5 && sha512 == version.sha512)
+                return true;
+        }
 
-        return md5 == this.md5 && sha512 == this.sha512;
+        return false;
     }
 }

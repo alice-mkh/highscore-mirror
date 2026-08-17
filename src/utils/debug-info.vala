@@ -247,11 +247,11 @@ namespace Highscore.DebugInfo {
                     builder.append ("missing\n");
                     continue;
                 } catch (FirmwareError.WRONG_MD5 e) {
-                    var md5 = firmware.get_md5 ();
+                    var md5 = firmware.get_current_md5 ();
                     builder.append (@"mismatching md5 ($md5)\n");
                     continue;
                 } catch (FirmwareError.WRONG_SHA512 e) {
-                    var sha512 = firmware.get_sha512 ();
+                    var sha512 = firmware.get_current_sha512 ();
                     builder.append (@"mismatching sha512 ($sha512)\n");
                     continue;
                 } catch (Error e) {
@@ -260,7 +260,7 @@ namespace Highscore.DebugInfo {
                 }
 
                 if (firmware.has_multiple_versions ()) {
-                    var version = firmware.get_version ();
+                    var version = firmware.get_current_version ();
 
                     assert (version != null);
 
