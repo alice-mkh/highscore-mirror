@@ -2,17 +2,17 @@
 
 namespace Highscore.GameBoy.Model {
     public Hs.GameBoyModel from_string (string str) {
-        if (str == "game-boy" || str == "Game Boy")
+        if (str == "dmg" || str == "game-boy" || str == "Game Boy")
             return DMG;
-        if (str == "game-boy-pocket" || str == "Game Boy Pocket")
+        if (str == "mgb" || str == "game-boy-pocket" || str == "Game Boy Pocket")
             return MGB;
-        if (str == "game-boy-color" || str == "Game Boy Color")
+        if (str == "cgb" || str == "game-boy-color" || str == "Game Boy Color")
             return CGB;
-        if (str == "game-boy-advance" || str == "Game Boy Advance")
+        if (str == "agb" || str == "game-boy-advance" || str == "Game Boy Advance")
             return AGB;
-        if (str == "super-game-boy" || str == "Super Game Boy")
+        if (str == "sgb" || str == "super-game-boy" || str == "Super Game Boy")
             return SGB;
-        if (str == "super-game-boy-2" || str == "Super Game Boy 2")
+        if (str == "sgb2" || str == "super-game-boy-2" || str == "Super Game Boy 2")
             return SGB2;
 
         critical ("Unknown Game Boy model: %s", str);
@@ -22,17 +22,17 @@ namespace Highscore.GameBoy.Model {
     public string to_string (Hs.GameBoyModel model) {
         switch (model) {
             case DMG:
-                return "game-boy";
+                return "dmg";
             case MGB:
-                return "game-boy-pocket";
+                return "mbg";
             case CGB:
-                return "game-boy-color";
+                return "cgb";
             case AGB:
-                return "game-boy-advance";
+                return "agb";
             case SGB:
-                return "super-game-boy";
+                return "sgb";
             case SGB2:
-                return "super-game-boy-2";
+                return "sgb2";
             default:
                 assert_not_reached ();
         }
