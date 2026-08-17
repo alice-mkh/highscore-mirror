@@ -79,6 +79,15 @@ public class Highscore.FirmwareManager : Object {
         return ret;
     }
 
+    public Firmware? find_firmware (string nick) {
+        foreach (var f in all_firmware) {
+            if (f.nick == nick)
+                return f;
+        }
+
+        return null;
+    }
+
     public async bool install_firmware (File file) throws Error {
         var bytes = yield file.load_bytes_async (null, null);
 

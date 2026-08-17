@@ -134,6 +134,15 @@ public class Highscore.Firmware : Object {
         return versions[current_version].id;
     }
 
+    public string? find_version (string md5, string sha512) {
+        foreach (var version in versions) {
+            if (md5 == version.md5 && sha512 == version.sha512)
+                return version.id;
+        }
+
+        return null;
+    }
+
     public void add_version (string id, string md5, string sha512) {
         Version version = { id, md5, sha512 };
 

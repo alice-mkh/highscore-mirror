@@ -10,11 +10,6 @@ public class Highscore.Snapshot : Object {
         NO_STATE,
     }
 
-    public struct FirmwareChecksums {
-        string md5;
-        string sha512;
-    }
-
     public struct ControllerData {
         string? type;
         string[] disabled_controls;
@@ -35,7 +30,7 @@ public class Highscore.Snapshot : Object {
 
     private Frame? frame;
 
-    public HashTable<string, FirmwareChecksums?> firmware { get; private set; }
+    public HashTable<string, string?> firmware { get; private set; }
     public SnapshotPlatformMetadata? platform_metadata { get; private set; }
 
     private bool block_metadata_writes;
@@ -63,7 +58,7 @@ public class Highscore.Snapshot : Object {
             }
         });
 
-        firmware = new HashTable<string, FirmwareChecksums?> (direct_hash, direct_equal);
+        firmware = new HashTable<string, string?> (str_hash, str_equal);
 
         controllers = {};
     }
@@ -269,11 +264,29 @@ public class Highscore.Snapshot : Object {
 
             if (keyfile.has_group ("Firmware")) {
                 foreach (var k in keyfile.get_keys ("Firmware")) {
-                    var sums = keyfile.get_string_list ("Firmware", k);
-                    if (sums.length != 2)
-                        continue;
+                    var id = keyfile.get_string ("Firmware", k);
 
-                    firmware[k] = { sums[0], sums[1] };
+                    if (id.has_suffix (";")) {
+                        var sums = keyfile.get_string_list ("Firmware", k);
+
+                        if (sums.length != 2)
+                            continue;
+
+                        var f = FirmwareManager.get_instance ().find_firmware (k);
+
+                        var md5 = sums[0];
+                        var sha512 = sums[1];
+
+                        firmware[k] = f.find_version (md5, sha512);
+                        continue;
+                    }
+
+                    if (id == "none") {
+                        firmware[k] = null;
+                        continue;
+                    }
+
+                    firmware[k] = id;
                 }
             }
 
@@ -406,12 +419,8 @@ public class Highscore.Snapshot : Object {
         this.frame = frame;
         this.platform_metadata = platform_metadata;
 
-        foreach (var f in firmware) {
-            this.firmware[f.firmware.nick] = {
-                f.firmware.get_current_md5 (),
-                f.firmware.get_current_sha512 ()
-            };
-        }
+        foreach (var f in firmware)
+            this.firmware[f.firmware.nick] = f.version;
 
         block_metadata_writes = false;
 
@@ -441,13 +450,8 @@ public class Highscore.Snapshot : Object {
 
             keyfile.set_integer ("Metadata", "State Version", state_version);
 
-            foreach (var k in firmware.get_keys ()) {
-                var checksums = firmware[k];
-                string[] checksums_str = {};
-                checksums_str += checksums.md5;
-                checksums_str += checksums.sha512;
-                keyfile.set_string_list ("Firmware", k, checksums_str);
-            }
+            foreach (var k in firmware.get_keys ())
+                keyfile.set_string ("Firmware", k, firmware[k] ?? "none");
 
             for (int i = 0; i < controllers.length; i++) {
                 if (controllers[i].type != null)
