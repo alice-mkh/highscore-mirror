@@ -17,6 +17,8 @@ public class Highscore.RunnerServer : Object {
     private Dmabuf[]? dmabufs;
 
     private CoreModule module;
+    private GenericSet<Hs.Platform> registered_platforms;
+
 
     public RunnerServer (string game_title, string core_filename, string platform_name) {
         var platform = Hs.Platform.get_from_name (platform_name);
@@ -60,31 +62,28 @@ public class Highscore.RunnerServer : Object {
         runner.notify["current-media"].connect (() => {
             current_media_changed (runner.current_media);
         });
+
+        registered_platforms = new GenericSet<Hs.Platform> (direct_hash, direct_equal);
     }
 
-    internal void register_platform (DBusConnection connection) throws Error {
-        var platform = runner.core.platform;
-
-        Hs.Platform[] registered_platforms = {};
+    private void register_recursive (Hs.Platform platform, DBusConnection connection) throws Error {
+        if (platform in registered_platforms)
+            return;
 
         register_platform_server (platform, connection);
-        registered_platforms += platform;
+        registered_platforms.add (platform);
 
-        var last_platform = platform;
-        while (true) {
-            var base_platform = last_platform.get_base_platform ();
-            if (base_platform == last_platform)
-                break;
+        var base_platform = platform.get_base_platform ();
+        if (base_platform != platform)
+            register_recursive (base_platform, connection);
 
-            register_platform_server (base_platform, connection);
+        base_platform = platform.get_secondary_base_platform ();
+        if (base_platform != platform)
+            register_recursive (base_platform, connection);
+    }
 
-            registered_platforms += base_platform;
-            last_platform = base_platform;
-        }
-
-        var guest_platform = platform.get_guest_platform ();
-        if (guest_platform != UNKNOWN && !(guest_platform in registered_platforms))
-            register_platform_server (guest_platform, connection);
+    internal void register_platforms (DBusConnection connection) throws Error {
+        register_recursive (runner.core.platform, connection);
     }
 
     private uint register_platform_server (Hs.Platform platform, DBusConnection connection) throws Error {

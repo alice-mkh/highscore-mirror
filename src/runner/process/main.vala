@@ -49,7 +49,7 @@ int main (string[] args) {
 
         connection.register_object ("/app/drey/Highscore/Runner", server);
 
-        server.register_platform (connection);
+        server.register_platforms (connection);
 
         connection.start_message_processing ();
 

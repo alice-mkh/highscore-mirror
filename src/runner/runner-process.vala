@@ -81,6 +81,21 @@ public class Highscore.RunnerProcess : Object {
         process = null;
     }
 
+    private async void create_proxy_recursive (Hs.Platform platform) throws Error {
+        if (platform in platform_proxies)
+            return;
+
+        platform_proxies[platform] = yield create_platform_proxy (platform);
+
+        var base_platform = platform.get_base_platform ();
+        if (base_platform != platform)
+            yield create_proxy_recursive (base_platform);
+
+        base_platform = platform.get_secondary_base_platform ();
+        if (base_platform != platform)
+            yield create_proxy_recursive (base_platform);
+    }
+
     public async void start () throws Error requires (!running) {
         var launcher = new SubprocessLauncher (NONE);
         var conn = create_connection (launcher, 3);
@@ -118,27 +133,7 @@ public class Highscore.RunnerProcess : Object {
             DO_NOT_LOAD_PROPERTIES
         );
 
-        platform_proxies[platform] = yield create_platform_proxy (platform);
-
-        var last_platform = platform;
-        while (true) {
-            var base_platform = last_platform.get_base_platform ();
-            if (base_platform == last_platform)
-                break;
-
-            platform_proxies[base_platform] = yield create_platform_proxy (
-                base_platform
-            );
-
-            last_platform = base_platform;
-        }
-
-        var guest_platform = platform.get_guest_platform ();
-        if (guest_platform != UNKNOWN && !(guest_platform in platform_proxies)) {
-            platform_proxies[guest_platform] = yield create_platform_proxy (
-                guest_platform
-            );
-        }
+        yield create_proxy_recursive (platform);
 
         running = true;
     }
