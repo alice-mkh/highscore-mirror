@@ -430,7 +430,7 @@ public class Highscore.Runner : Object {
                 var file = f.get_file ();
 
                 var requirement = core.get_firmware_requirement (
-                    platform.platform, f.id
+                    f.platform, f.id
                 );
 
                 if (requirement == UNUSED)
