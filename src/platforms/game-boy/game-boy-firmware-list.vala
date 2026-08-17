@@ -25,5 +25,20 @@ public class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
         );
 
         add_firmware (firmware);
+
+        firmware = new Firmware (
+            Hs.GameBoyFirmware.MGB_BOOT,
+            "mgb_boot",
+            _("MGB boot ROM"),
+            "mgb_boot.bin"
+        );
+
+        firmware.add_version (
+            "mgb_boot",
+            "71a378e71ff30b2d8a1f02bf5c7896aa",
+            "23f8ad99db36fca2dbc4078495796d48a147997ad66a2cdd10dfb84e014618591c0fc50dff27d073b75d8fdd0d4c5f9e9cba7dce94b3cf64e76c32e690da3f06"
+        );
+
+        add_firmware (firmware);
     }
 }

@@ -74,8 +74,10 @@ public class Highscore.GameBoy.Metadata : Object, GameMetadata {
     public Hs.GameBoyModel[] get_supported_models () {
         Hs.GameBoyModel[] models = {};
 
-        if (!requires_gbc)
+        if (!requires_gbc) {
             models += Hs.GameBoyModel.GAME_BOY;
+            models += Hs.GameBoyModel.GAME_BOY_POCKET;
+        }
 
         models += Hs.GameBoyModel.GAME_BOY_COLOR;
 
