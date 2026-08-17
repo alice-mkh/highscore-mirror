@@ -63,6 +63,7 @@ src/platforms/fds/fds-firmware-list.vala
 src/platforms/fds/fds-platform.vala
 src/platforms/fds/fds-runner-delegate.vala
 src/platforms/game-boy/game-boy-controller-set.vala
+src/platforms/game-boy/game-boy-firmware-list.vala
 src/platforms/game-boy/game-boy-model.vala
 src/platforms/game-boy/game-boy-platform.vala
 src/platforms/game-boy/game-boy-properties.blp
@@ -71,6 +72,7 @@ src/platforms/game-boy/game-boy-screen-set.vala
 src/platforms/game-boy-advance/game-boy-advance-controller-set.vala
 src/platforms/game-boy-advance/game-boy-advance-platform.vala
 src/platforms/game-boy-advance/game-boy-advance-screen-set.vala
+src/platforms/game-boy-color/game-boy-color-firmware-list.vala
 src/platforms/game-boy-color/game-boy-color-platform.vala
 src/platforms/game-gear/game-gear-controller-set.vala
 src/platforms/game-gear/game-gear-platform.vala
