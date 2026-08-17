@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-13 22:30+0000\n"
-"PO-Revision-Date: 2026-08-14 00:37+0200\n"
+"POT-Creation-Date: 2026-08-17 11:22+0000\n"
+"PO-Revision-Date: 2026-08-17 14:52+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -79,7 +79,7 @@ msgstr "Knjižnica"
 #: src/display/display-page.blp:288
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:802 src/library/library-page.vala:805
+#: src/library/library-page.vala:825 src/library/library-page.vala:828
 msgid "Back"
 msgstr "Nazaj"
 
@@ -328,7 +328,7 @@ msgid "Face Buttons"
 msgstr "Gumbi, obrnjeni proti igralcu"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:222
+#: src/input/controls-config.vala:225
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "Gumbi C"
@@ -370,7 +370,7 @@ msgstr "Kontrolnike si lahko kadarkoli pozneje ogledate v meniju"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:798
+#: src/library/library-page.vala:821
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -392,11 +392,11 @@ msgstr "Posnetki zaslona"
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
-#: src/input/controls-config.vala:225
+#: src/input/controls-config.vala:228
 msgid "Control Pad and L"
 msgstr "Krmilna plošča in L"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -409,7 +409,7 @@ msgstr "Krmilna plošča in L"
 msgid "Right Stick"
 msgstr "Desna palica"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:234
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -889,7 +889,7 @@ msgstr "_Premakni v koš"
 msgid "Scanning…"
 msgstr "Preiskovanje …"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1000
+#: src/library/library-page.blp:65 src/library/library-page.vala:1023
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -912,8 +912,8 @@ msgstr "Iskanje iger"
 msgid "Open Library Folder"
 msgstr "Odpri mapo knjižnice"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:636
-#: src/library/library-page.vala:666
+#: src/library/library-page.blp:237 src/library/library-page.vala:659
+#: src/library/library-page.vala:689
 msgid "No Games Found"
 msgstr "Ni najdenih iger"
 
@@ -921,16 +921,16 @@ msgstr "Ni najdenih iger"
 msgid "_Rescan Library"
 msgstr "Ponovno p_reišči knjižnico"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:634
+#: src/library/library-page.vala:25 src/library/library-page.vala:657
 #: src/application.vala:207
 msgid "All Games"
 msgstr "Vse igre"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:644
+#: src/library/library-page.vala:29 src/library/library-page.vala:667
 msgid "Recently Played"
 msgstr "Nedavno predvajano"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:654
+#: src/library/library-page.vala:33 src/library/library-page.vala:677
 msgid "Starred"
 msgstr "Z zvezdico"
 
@@ -938,13 +938,13 @@ msgstr "Z zvezdico"
 msgid "Firmware Missing"
 msgstr "Manjka strojna programska oprema"
 
-#: src/library/library-page.vala:507
+#: src/library/library-page.vala:530
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:295
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Prikaz v Datotekah je spodletel: %s"
 
-#: src/library/library-page.vala:517 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -953,59 +953,59 @@ msgstr[1] "Najdena %u igra"
 msgstr[2] "Najdeni %u igri"
 msgstr[3] "Najdene %u igre"
 
-#: src/library/library-page.vala:566 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "V postopku preklica …"
 
-#: src/library/library-page.vala:618
+#: src/library/library-page.vala:641
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Pripone datotek iger: %s"
 
-#: src/library/library-page.vala:637 src/library/library-page.vala:667
+#: src/library/library-page.vala:660 src/library/library-page.vala:690
 msgid "Add some games to your library"
 msgstr "Dodajajte nekatere igre v knjižnico"
 
-#: src/library/library-page.vala:646
+#: src/library/library-page.vala:669
 msgid "No Recent Games"
 msgstr "Ni nedavnih iger"
 
-#: src/library/library-page.vala:647
+#: src/library/library-page.vala:670
 msgid "Games will appear here if you play them"
 msgstr "Igre se bodo prikazale tukaj, če jih boste igrali"
 
-#: src/library/library-page.vala:656
+#: src/library/library-page.vala:679
 msgid "No Starred Games"
 msgstr "Ni iger z zvezdico"
 
-#: src/library/library-page.vala:657
+#: src/library/library-page.vala:680
 msgid "Starred games will appear here"
 msgstr "Tukaj se bodo pojavile igre z zvezdico"
 
-#: src/library/library-page.vala:804
+#: src/library/library-page.vala:827
 msgid "Run"
 msgstr "Zaženi"
 
-#: src/library/library-page.vala:888
+#: src/library/library-page.vala:911
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "»%s« odstranjeno iz nedavnih"
 
-#: src/library/library-page.vala:891
+#: src/library/library-page.vala:914
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "»%s«: premaknjeno v koš"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:917
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "»%s« je odvzeta zvezdica"
 
-#: src/library/library-page.vala:902
+#: src/library/library-page.vala:925
 msgid "_Undo"
 msgstr "_Razveljavi"
 
-#: src/library/library-page.vala:913
+#: src/library/library-page.vala:936
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
@@ -1015,7 +1015,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igra odstranjena iz nedavnih"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igri odstranjeni iz nedavnih"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igre odstranjene iz nedavnih"
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:943
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1024,7 +1024,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igra premaknjena v koš"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igri premaknjeni v koš"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igre premaknjene v koš"
 
-#: src/library/library-page.vala:927
+#: src/library/library-page.vala:950
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
@@ -1033,22 +1033,22 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> igri odvzeta zvezdica"
 msgstr[2] "<span font_features='tnum=1'>%d</span> igrama odvzeta zvezdica"
 msgstr[3] "<span font_features='tnum=1'>%d</span> igram odvzeta zvezdica"
 
-#: src/library/library-page.vala:981
+#: src/library/library-page.vala:1004
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Premik v koš ni uspel: %s"
 
-#: src/library/library-page.vala:996
+#: src/library/library-page.vala:1019
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Ali želite izbrisati »%s«?"
 
-#: src/library/library-page.vala:997
+#: src/library/library-page.vala:1020
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Te igre ni mogoče premakniti v koš. Jo želite namesto tega trajno izbrisati?"
 
-#: src/library/library-page.vala:1001 src/snapshot/snapshot-row.blp:103
+#: src/library/library-page.vala:1024 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "_Izbriši"
 
@@ -1648,11 +1648,11 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "Pripomočki"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "Igra se upočasnjuje, razmislite o prehodu na način hitrega delovanja"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -2334,7 +2334,7 @@ msgstr "Ponastavi na privzeto"
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/preferences/controls/preferences-controls-page.vala:359
+#: src/preferences/controls/preferences-controls-page.vala:365
 msgid "Press a key or Escape to cancel"
 msgstr "Pritisnite ubežnico (Esc) za preklic"
 
@@ -2385,12 +2385,12 @@ msgid "Extensions"
 msgstr "Razširitve"
 
 #: src/preferences/cores/preferences-cores-page.blp:23
-#: src/preferences/firmware/firmware-row.vala:29
+#: src/preferences/firmware/firmware-row.vala:43
 msgid "Installed"
 msgstr "Nameščeno"
 
 #: src/preferences/cores/preferences-cores-page.vala:85
-#: src/preferences/firmware/firmware-row.vala:33
+#: src/preferences/firmware/firmware-row.vala:43
 msgid "Missing"
 msgstr "Manjkajoče"
 
@@ -2398,6 +2398,10 @@ msgstr "Manjkajoče"
 #: src/preferences/input/input-device-row.vala:57
 msgid "Auto"
 msgstr "Samodejna"
+
+#: src/preferences/firmware/firmware-row.vala:34
+msgid "Required"
+msgstr "Obvezno"
 
 #: src/preferences/firmware/preferences-firmware-page.blp:15
 msgid "Drop Firmware to Install"
