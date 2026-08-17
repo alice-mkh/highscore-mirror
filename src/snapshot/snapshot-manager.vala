@@ -80,10 +80,7 @@ public class Highscore.SnapshotManager : Object {
                 continue;
 
             var current_version = matching_firmware.get_current_version ();
-
-            var requirement = matching_firmware.get_requirement (
-                snapshot.platform.platform
-            );
+            var requirement = matching_firmware.get_requirement ();
 
             if (requirement == OPTIONAL && snapshot_version == null) {
                 // Do nothing, optional firmware is optional for a reason

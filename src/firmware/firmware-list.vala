@@ -26,6 +26,8 @@ public abstract class Highscore.FirmwareList : Object {
     protected void add_firmware (Firmware firmware) {
         this.firmware += firmware;
 
+        firmware.platform = platform;
+
         firmware.changed.connect (() => changed (firmware));
     }
 

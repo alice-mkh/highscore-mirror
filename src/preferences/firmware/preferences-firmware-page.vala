@@ -30,11 +30,11 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
             bool has_firmware = false;
 
             foreach (var f in list.list_firmware ()) {
-                var requirement = f.get_requirement (platform.platform);
+                var requirement = f.get_requirement ();
                 if ((requirement == REQUIRED) != required)
                     continue;
 
-                var row = new FirmwareRow (f, platform.platform);
+                var row = new FirmwareRow (f);
                 group.add (row);
 
                 has_firmware = true;

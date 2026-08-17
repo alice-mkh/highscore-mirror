@@ -2,14 +2,13 @@
 
 private class Highscore.FirmwareRow : Adw.ActionRow {
     public Firmware firmware { get; construct; }
-    public Hs.Platform platform {get; construct; }
     public bool installed { get; set; }
     private bool required { get; private set; }
 
     private Gtk.Label status;
 
-    public FirmwareRow (Firmware firmware, Hs.Platform platform) {
-        Object (firmware: firmware, platform: platform);
+    public FirmwareRow (Firmware firmware) {
+        Object (firmware: firmware);
     }
 
     construct {
@@ -20,7 +19,7 @@ private class Highscore.FirmwareRow : Adw.ActionRow {
         };
         add_suffix (status);
 
-        switch (firmware.get_requirement (platform)) {
+        switch (firmware.get_requirement ()) {
             case REQUIRED:
                 required = true;
                 break;

@@ -33,6 +33,8 @@ public class Highscore.Firmware : Object {
     public string filename { get; construct; }
     public FirmwareFlags flags { get; construct; }
 
+    public Hs.Platform platform { get; set; }
+
     private Version[] versions;
 
     public signal void changed ();
@@ -170,7 +172,7 @@ public class Highscore.Firmware : Object {
         return false;
     }
 
-    public Hs.FirmwareRequirement get_requirement (Hs.Platform platform) {
+    public Hs.FirmwareRequirement get_requirement () {
         bool is_used = false;
 
         var cores = CoreRegistry.get_instance ().get_cores ();
