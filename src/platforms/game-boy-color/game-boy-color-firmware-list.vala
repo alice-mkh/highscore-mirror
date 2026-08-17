@@ -8,7 +8,7 @@ public class Highscore.GameBoyColor.FirmwareList : Highscore.FirmwareList {
         var firmware = new Firmware (
             Hs.GameBoyColorFirmware.CGB_BOOT,
             "cgb_boot",
-            _("CGB boot ROM"),
+            _("Game Boy Color (CGB) boot ROM"),
             "cgb_boot.bin"
         );
 
@@ -35,7 +35,7 @@ public class Highscore.GameBoyColor.FirmwareList : Highscore.FirmwareList {
         firmware = new Firmware (
             Hs.GameBoyColorFirmware.CGB_AGB_BOOT,
             "cgb_agb_boot",
-            _("CGB-AGB boot ROM"),
+            _("Game Boy Advance (CGB-AGB) boot ROM"),
             "cgb_agb_boot.bin"
         );
 

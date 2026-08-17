@@ -8,7 +8,7 @@ public class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
         var firmware = new Firmware (
             Hs.GameBoyFirmware.DMG_BOOT,
             "dmg_boot",
-            _("DMG boot ROM"),
+            _("Game Boy (DMG) boot ROM"),
             "dmg_boot.bin"
         );
 
@@ -29,7 +29,7 @@ public class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
         firmware = new Firmware (
             Hs.GameBoyFirmware.MGB_BOOT,
             "mgb_boot",
-            _("MGB boot ROM"),
+            _("Game Boy Pocket (MGB) boot ROM"),
             "mgb_boot.bin"
         );
 
