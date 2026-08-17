@@ -70,6 +70,7 @@ src/platforms/game-boy/game-boy-properties.blp
 src/platforms/game-boy/game-boy-properties.vala
 src/platforms/game-boy/game-boy-screen-set.vala
 src/platforms/game-boy-advance/game-boy-advance-controller-set.vala
+src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala
 src/platforms/game-boy-advance/game-boy-advance-platform.vala
 src/platforms/game-boy-advance/game-boy-advance-screen-set.vala
 src/platforms/game-boy-color/game-boy-color-firmware-list.vala
