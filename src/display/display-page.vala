@@ -368,16 +368,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         was_restarting = true;
 
-        Runner.UsedFirmware[] used_firmware;
-
-        try {
-            used_firmware = yield runner.get_used_firmware ();
-        } catch (Error error) {
-            critical ("Failed to get used firmware: %s", error.message);
-            used_firmware = {};
-        }
-
-        if (should_switch_core (platform, core, used_firmware)) {
+        if (yield should_switch_core (null)) {
             yield switch_core (core, platform, null);
         } else {
             try {
@@ -438,23 +429,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         try {
             var snapshot_core = CoreRegistry.get_instance ().get_core (snapshot.core_name);
-            var snapshot_platform = snapshot.platform;
 
             assert (snapshot_core != null);
 
-            var runner_firmware = yield runner.get_used_firmware ();
-            Runner.UsedFirmware[] snapshot_firmware = {};
-
-            foreach (var firmware in runner_firmware) {
-                Runner.UsedFirmware data = {
-                    firmware.firmware,
-                    snapshot.firmware[firmware.firmware.nick]
-                };
-
-                snapshot_firmware += data;
-            }
-
-            if (should_switch_core (snapshot_platform, snapshot_core, snapshot_firmware))
+            if (yield should_switch_core (snapshot))
                 yield switch_core (snapshot_core, snapshot.platform, snapshot);
 
             yield runner.load_snapshot (snapshot, true);
@@ -757,20 +735,45 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
     }
 
-    private bool should_switch_core (
-        Platform new_platform,
-        Hs.CoreDescriptor new_core,
-        Runner.UsedFirmware[] used_firmware
-    ) {
-        if (new_platform.platform != runner.platform.platform)
+    private async bool should_switch_core (Snapshot? snapshot) {
+        Platform platform;
+        Hs.CoreDescriptor core;
+
+        var core_registry = CoreRegistry.get_instance ();
+
+        if (snapshot != null) {
+            platform = snapshot.platform;
+            core = core_registry.get_core (snapshot.core_name);
+        } else {
+            platform = game.get_effective_platform ();
+            core = core_registry.get_core_for_platform (platform);
+        }
+
+        if (platform.platform != runner.platform.platform)
             return true;
 
-        if (new_core != runner.core)
+        if (core != runner.core)
             return true;
 
-        foreach (var f in used_firmware) {
-            if (f.version != f.firmware.get_current_version ())
-                return true;
+        Runner.UsedFirmware[] runner_firmware;
+
+        try {
+            runner_firmware = yield runner.get_used_firmware ();
+        } catch (Error error) {
+            critical ("Failed to get used firmware: %s", error.message);
+            runner_firmware = {};
+        }
+
+        if (snapshot != null) {
+            foreach (var f in runner_firmware) {
+                if (f.version != snapshot.firmware[f.firmware.nick])
+                    return true;
+            }
+        } else {
+            foreach (var f in runner_firmware) {
+                if (f.version != f.firmware.get_current_version ())
+                    return true;
+            }
         }
 
         return false;
