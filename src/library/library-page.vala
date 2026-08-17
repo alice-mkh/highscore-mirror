@@ -103,7 +103,7 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
                     if (UNIMPORTANT in f.flags)
                         continue;
 
-                    if (core.get_firmware_requirement (list.platform, f.id) != REQUIRED)
+                    if (core == null || core.get_firmware_requirement (list.platform, f.id) != REQUIRED)
                         continue;
 
                     f.check ();
