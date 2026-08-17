@@ -28,6 +28,10 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
         return new ControllerSet (game);
     }
 
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
+    }
+
     public override Highscore.RunnerDelegate create_runner_delegate (Runner runner) {
         return new RunnerDelegate (runner);
     }
