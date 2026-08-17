@@ -37,6 +37,10 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         return new ControllerSet (game);
     }
 
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
+    }
+
     public override GameMetadata? create_metadata () {
         return new Metadata.empty ();
     }

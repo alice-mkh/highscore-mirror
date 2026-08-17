@@ -13,7 +13,7 @@ public class Highscore.GameBoy.Properties : PlatformProperties {
 
     public Hs.GameBoyModel model { get; set; }
 
-    private FirmwareList firmware_list;
+    private Highscore.FirmwareList firmware_list;
 
     public Properties (Game game) {
         Object (game: game);
