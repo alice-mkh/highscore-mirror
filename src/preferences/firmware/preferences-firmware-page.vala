@@ -21,7 +21,7 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
             };
 
             foreach (var f in list.list_firmware ()) {
-                var row = new FirmwareRow (f);
+                var row = new FirmwareRow (f, platform.platform);
                 group.add (row);
 
                 try {

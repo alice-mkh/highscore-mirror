@@ -2,12 +2,14 @@
 
 private class Highscore.FirmwareRow : Adw.ActionRow {
     public Firmware firmware { get; construct; }
+    public Hs.Platform platform {get; construct; }
     public bool installed { get; set; }
+    private bool required { get; private set; }
 
     private Gtk.Label status;
 
-    public FirmwareRow (Firmware firmware) {
-        Object (firmware: firmware);
+    public FirmwareRow (Firmware firmware, Hs.Platform platform) {
+        Object (firmware: firmware, platform: platform);
     }
 
     construct {
@@ -18,6 +20,19 @@ private class Highscore.FirmwareRow : Adw.ActionRow {
         };
         add_suffix (status);
 
+        var cores = CoreRegistry.get_instance ().get_cores ();
+        foreach (var core in cores) {
+            var requirement = core.get_firmware_requirement (platform, firmware.id);
+
+            if (requirement == REQUIRED) {
+                required = true;
+                break;
+            }
+        }
+
+        if (required)
+            subtitle = _("Required");
+
         update_status ();
 
         firmware.changed.connect (check);
@@ -25,14 +40,14 @@ private class Highscore.FirmwareRow : Adw.ActionRow {
     }
 
     private void update_status () {
-        if (installed) {
-            status.label = _("Installed");
-            status.add_css_class ("dimmed");
-            status.remove_css_class ("error");
-        } else {
-            status.label = _("Missing");
+        status.label = installed ? _("Installed") : _("Missing");
+
+        if (required && !installed) {
             status.add_css_class ("error");
             status.remove_css_class ("dimmed");
+        } else {
+            status.add_css_class ("dimmed");
+            status.remove_css_class ("error");
         }
     }
 
