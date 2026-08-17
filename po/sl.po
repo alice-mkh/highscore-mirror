@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-17 18:56+0000\n"
-"PO-Revision-Date: 2026-08-17 21:41+0200\n"
+"POT-Creation-Date: 2026-08-17 22:23+0000\n"
+"PO-Revision-Date: 2026-08-18 00:39+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -144,111 +144,111 @@ msgstr "Po_moč"
 msgid "_About Highscore"
 msgstr "_O programu Visok rezultat"
 
-#: src/display/display-page.vala:407
+#: src/display/display-page.vala:398
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "Igre ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:424
+#: src/display/display-page.vala:415
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "Pred nalaganjem ni bilo mogoče shraniti: %s"
 
-#: src/display/display-page.vala:595
+#: src/display/display-page.vala:573
 #: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Zagon naslova URL je spodletel: %s"
 
-#: src/display/display-page.vala:645
+#: src/display/display-page.vala:623
 msgid "Install firmware to run the game"
 msgstr "Namestite vdelano programsko opremo za zagon igre"
 
-#: src/display/display-page.vala:647
+#: src/display/display-page.vala:625
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Namestite %s za zagon igre"
 
-#: src/display/display-page.vala:657
+#: src/display/display-page.vala:635
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "Namestite naslednjo vdelano programsko opremo za zagon igre: %s"
 
-#: src/display/display-page.vala:664
+#: src/display/display-page.vala:642
 msgid "Missing Firmware"
 msgstr "Manjka vdelana programska oprema"
 
-#: src/display/display-page.vala:667
+#: src/display/display-page.vala:645
 msgid "Install _Firmware"
 msgstr "Namesti s_trojno programsko opremo"
 
-#: src/display/display-page.vala:674 src/application.vala:375
+#: src/display/display-page.vala:652 src/application.vala:375
 msgid "Unable to run the game"
 msgstr "Igre ni mogoče zagnati"
 
-#: src/display/display-page.vala:675
+#: src/display/display-page.vala:653
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:784
+#: src/display/display-page.vala:787
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:818 src/display/display-page.vala:833
+#: src/display/display-page.vala:821 src/display/display-page.vala:836
 msgid "Missing Core"
 msgstr "Manjkajoče jedro"
 
-#: src/display/display-page.vala:819
+#: src/display/display-page.vala:822
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Namestite razširitev %s za zagon igre"
 
-#: src/display/display-page.vala:821
+#: src/display/display-page.vala:824
 msgid "Install _Extension"
 msgstr "Namesti _razširitev"
 
-#: src/display/display-page.vala:834
+#: src/display/display-page.vala:837
 #, c-format
 msgid "No %s core found"
 msgstr "Jedra %s ni možno najti"
 
-#: src/display/display-page.vala:856 src/display/secondary-window.vala:192
+#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:921
+#: src/display/display-page.vala:924
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka stanja ni uspelo: %s"
 
-#: src/display/display-page.vala:972
+#: src/display/display-page.vala:975
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
-#: src/display/display-page.vala:978
+#: src/display/display-page.vala:981
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
-#: src/display/display-page.vala:979
+#: src/display/display-page.vala:982
 msgid "Press Restart to continue"
 msgstr "Pritisnite Ponovno zaženi za nadaljevanje"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:984
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/display/display-page.vala:1047 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1050 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:1051 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:1062 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1065 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -256,33 +256,33 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1097
+#: src/display/display-page.vala:1100
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1272
+#: src/display/display-page.vala:1275
 msgid "Click to view controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1298
+#: src/display/display-page.vala:1301
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1330
+#: src/display/display-page.vala:1333
 msgid "Saving Screenshot"
 msgstr "Shranjevanje posnetka zaslona"
 
-#: src/display/display-page.vala:1344
+#: src/display/display-page.vala:1347
 msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1345
+#: src/display/display-page.vala:1348
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1348
+#: src/display/display-page.vala:1351
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -388,7 +388,7 @@ msgstr "Izberi"
 msgid "Screenshots"
 msgstr "Posnetki zaslona"
 
-#: src/firmware/firmware-manager.vala:132
+#: src/firmware/firmware-manager.vala:121
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
@@ -1292,12 +1292,10 @@ msgid "Game Boy"
 msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:11
-#| msgid "Super Game Boy 2 ROM"
 msgid "Game Boy (DMG) boot ROM"
 msgstr "Game Boy (DMG) zagonski ROM"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:32
-#| msgid "Game Boy Pocket"
 msgid "Game Boy Pocket (MGB) boot ROM"
 msgstr "Game Boy Pocket (MGB) zagonski ROM"
 
@@ -1368,6 +1366,11 @@ msgstr "Gumb L"
 msgid "R Button"
 msgstr "Gumb D"
 
+#: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
+#| msgid "Game Boy Advance"
+msgid "Game Boy Advance BIOS"
+msgstr "Game Boy Advance BIOS"
+
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
 msgid "GBA SP 101"
 msgstr "GBA SP 101"
@@ -1382,12 +1385,10 @@ msgid "Dark"
 msgstr "Temna"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
-#| msgid "Game Boy Color"
 msgid "Game Boy Color (CGB) boot ROM"
 msgstr "Game Boy Color (CGB) zagonski ROM"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
-#| msgid "Game Boy Advance"
 msgid "Game Boy Advance (CGB-AGB) boot ROM"
 msgstr "Game Boy Advance (CGB-AGB) zagonski ROM"
 
