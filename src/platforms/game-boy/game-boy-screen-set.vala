@@ -1,14 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public enum Highscore.GameBoy.ColorCorrectionMode {
-    DMG,
     GAME_BOY_POCKET,
     GAME_BOY_LIGHT;
 
     public string get_display_name () {
         switch (this) {
-            case DMG:
-                return _("Game Boy");
             case GAME_BOY_POCKET:
                 return _("Game Boy Pocket");
             case GAME_BOY_LIGHT:
@@ -20,8 +17,6 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
 
     public string to_string () {
         switch (this) {
-            case DMG:
-                return "dmg";
             case GAME_BOY_POCKET:
                 return "pocket";
             case GAME_BOY_LIGHT:
@@ -32,9 +27,6 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
     }
 
     public static ColorCorrectionMode? from_string (string value) {
-        if (value == "dmg")
-            return DMG;
-
         if (value == "pocket")
             return GAME_BOY_POCKET;
 
@@ -59,7 +51,7 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
 
                 if (mode == null) {
                     critical ("Unknown color correction mode: %s", str);
-                    value = DMG;
+                    value = GAME_BOY_POCKET;
                 } else {
                     value = (ColorCorrectionMode) mode;
                 }
@@ -86,17 +78,39 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
 }
 
 public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
+    public Hs.GameBoyModel model { get; set; }
+
     private GameSettings game_settings;
-    private ColorCorrectionMode color_correction_mode;
+    private ColorCorrectionMode mgb_color_correction_mode;
 
     public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
         Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
     }
 
     construct {
+        notify["model"].connect (() => {
+            filter_changed ();
+            filter_platform_changed ();
+        });
+
+        if (snapshot != null) {
+            var metadata = snapshot.platform_metadata as GameBoy.SnapshotMetadata;
+            model = metadata.model;
+
+            if (runner != null) {
+                var delegate = runner.delegate as RunnerDelegate;
+
+                delegate.bind_property ("model", this, "model", DEFAULT);
+            }
+        } else if (runner != null) {
+            var delegate = runner.delegate as RunnerDelegate;
+
+            delegate.bind_property ("model", this, "model", SYNC_CREATE);
+        }
+
         game_settings = game.get_settings ();
 
-        game_settings.changed["game-boy:color-correction-mode"].connect (
+        game_settings.changed["game-boy:mgb-color-correction-mode"].connect (
             notify_color_correction_mode_cb
         );
 
@@ -104,14 +118,14 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     ~ScreenSet () {
-        game_settings.changed["game-boy:color-correction-mode"].disconnect (
+        game_settings.changed["game-boy:mgb-color-correction-mode"].disconnect (
             notify_color_correction_mode_cb
         );
     }
 
     private void notify_color_correction_mode_cb () {
-        color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
-            "color-correction-mode", GAME_BOY
+        mgb_color_correction_mode = (ColorCorrectionMode) game_settings.get_enum (
+            "mgb-color-correction-mode", GAME_BOY
         );
         filter_changed ();
         filter_platform_changed ();
@@ -122,19 +136,22 @@ public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     }
 
     public override void setup_filter (GLShader shader, int screen_id) {
-        shader.set_uniform_int ("u_colorCorrectionMode", color_correction_mode);
+        shader.set_uniform_bool ("u_isMGB", model == GAME_BOY_POCKET);
+        shader.set_uniform_int ("u_mgbColorCorrectionMode", mgb_color_correction_mode);
     }
 
     public override VideoFilterPlatform get_filter_platform () {
-        switch (color_correction_mode) {
-            case DMG:
-                return GAME_BOY;
-            case GAME_BOY_POCKET:
-                return GAME_BOY_POCKET;
-            case GAME_BOY_LIGHT:
-                return GAME_BOY_LIGHT;
-            default:
-                assert_not_reached ();
+        if (model == GAME_BOY_POCKET) {
+            switch (mgb_color_correction_mode) {
+                case GAME_BOY_POCKET:
+                    return GAME_BOY_POCKET;
+                case GAME_BOY_LIGHT:
+                    return GAME_BOY_LIGHT;
+                default:
+                    assert_not_reached ();
+            }
         }
+
+        return GAME_BOY;
     }
 }
