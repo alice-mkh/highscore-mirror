@@ -429,6 +429,26 @@ public class Highscore.Runner : Object {
             foreach (var f in list.list_firmware ()) {
                 var file = f.get_file ();
 
+                var requirement = core.get_firmware_requirement (
+                    platform.platform, f.id
+                );
+
+                if (requirement == UNUSED)
+                    continue;
+
+                if (requirement == OPTIONAL && initial_snapshot != null && load_on_startup) {
+                    var version = initial_snapshot.firmware[f.nick];
+
+                    // Other cases are fine since snapshots won't be compatible
+                    // anyway. The only problematic case is "we have the
+                    // firmware but the snapshot doesn't use it"
+                    if (version == null) {
+                        UsedFirmware data = { f, null };
+                        used_firmware += data;
+                        continue;
+                    }
+                }
+
                 if (file.query_exists ())
                     yield proxy.set_firmware_path (f.id, file.peek_path ());
 
