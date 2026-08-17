@@ -272,12 +272,27 @@ public class Highscore.Snapshot : Object {
                         if (sums.length != 2)
                             continue;
 
-                        var f = FirmwareManager.get_instance ().find_firmware (k);
+                        var manager = FirmwareManager.get_instance ();
+                        var firmware_list = manager.list_firmware_for_platform_and_adapters (
+                            platform
+                        );
+
+                        Firmware? matching_firmware = null;
+
+                        foreach (var f in firmware_list) {
+                            if (f.nick == k) {
+                                matching_firmware = f;
+                                break;
+                            }
+                        }
+
+                        if (matching_firmware == null)
+                            continue;
 
                         var md5 = sums[0];
                         var sha512 = sums[1];
 
-                        firmware[k] = f.find_version (md5, sha512);
+                        firmware[k] = matching_firmware.find_version (md5, sha512);
                         continue;
                     }
 

@@ -5,13 +5,11 @@ public class Highscore.FirmwareManager : Object {
 
     private Firmware[] all_firmware;
     private HashTable<Hs.Platform, FirmwareList?> platform_to_list;
-    private HashTable<string, Firmware> firmware_by_nick;
 
     private FirmwareManager () {}
 
     construct {
         platform_to_list = new HashTable<Hs.Platform, FirmwareList?> (direct_hash, direct_equal);
-        firmware_by_nick = new HashTable<string, Firmware> (str_hash, str_equal);
         all_firmware = {};
 
         var platforms = PlatformRegistry.get_instance ().get_all_platforms (
@@ -31,10 +29,8 @@ public class Highscore.FirmwareManager : Object {
             if (list.platform == platform.platform) {
                 var firmware = list.list_firmware ();
 
-                foreach (var f in firmware) {
+                foreach (var f in firmware)
                     all_firmware += f;
-                    firmware_by_nick[f.nick] = f;
-                }
             }
         }
     }
@@ -81,13 +77,6 @@ public class Highscore.FirmwareManager : Object {
         }
 
         return ret;
-    }
-
-    public Firmware? find_firmware (string nick) {
-        if (nick in firmware_by_nick)
-            return firmware_by_nick[nick];
-
-        return null;
     }
 
     public async bool install_firmware (File file) throws Error {
