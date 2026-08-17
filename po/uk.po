@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-13 22:54+0000\n"
-"PO-Revision-Date: 2026-08-14 19:18+0300\n"
+"POT-Creation-Date: 2026-08-17 14:56+0000\n"
+"PO-Revision-Date: 2026-08-17 19:48+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -52,12 +52,10 @@ msgstr "Немає опису"
 
 #: data/app.drey.Highscore.metainfo.xml.in.in:23
 #: data/app.drey.Highscore.metainfo.xml.in.in:27
-#| msgid "Game Gear"
 msgid "Game library"
 msgstr "Бібліотека ігор"
 
 #: data/app.drey.Highscore.metainfo.xml.in.in:32
-#| msgid "Run a game by uid"
 msgid "Running a game"
 msgstr "Граємося"
 
@@ -67,7 +65,6 @@ msgstr "Меню-накладка"
 
 #: data/app.drey.Highscore.metainfo.xml.in.in:42
 #: data/app.drey.Highscore.metainfo.xml.in.in:46
-#| msgid "Controls"
 msgid "Changing controls"
 msgstr "Зміна керування"
 
@@ -81,7 +78,7 @@ msgstr "Бібліотека"
 #: src/display/display-page.blp:288
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:802 src/library/library-page.vala:805
+#: src/library/library-page.vala:825 src/library/library-page.vala:828
 msgid "Back"
 msgstr "Назад"
 
@@ -330,7 +327,7 @@ msgid "Face Buttons"
 msgstr "Кнопки переднього боку"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:222
+#: src/input/controls-config.vala:225
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "Кнопки C"
@@ -372,7 +369,7 @@ msgstr "Засоби керування можна буде будь-коли п
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:798
+#: src/library/library-page.vala:821
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -394,11 +391,11 @@ msgstr "Знімки вікон"
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
 
-#: src/input/controls-config.vala:225
+#: src/input/controls-config.vala:228
 msgid "Control Pad and L"
 msgstr "Контрольний пульт і L"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -411,7 +408,7 @@ msgstr "Контрольний пульт і L"
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:234
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -891,7 +888,7 @@ msgstr "П_ересунути до смітника"
 msgid "Scanning…"
 msgstr "Сканування…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1000
+#: src/library/library-page.blp:65 src/library/library-page.vala:1023
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -914,8 +911,8 @@ msgstr "Пошук ігор"
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:636
-#: src/library/library-page.vala:666
+#: src/library/library-page.blp:237 src/library/library-page.vala:659
+#: src/library/library-page.vala:689
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
@@ -923,16 +920,16 @@ msgstr "Не знайдено жодної гри"
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:634
+#: src/library/library-page.vala:25 src/library/library-page.vala:657
 #: src/application.vala:207
 msgid "All Games"
 msgstr "Усі ігри"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:644
+#: src/library/library-page.vala:29 src/library/library-page.vala:667
 msgid "Recently Played"
 msgstr "Нещодавно зіграні"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:654
+#: src/library/library-page.vala:33 src/library/library-page.vala:677
 msgid "Starred"
 msgstr "З зірочками"
 
@@ -940,13 +937,13 @@ msgstr "З зірочками"
 msgid "Firmware Missing"
 msgstr "Бракує мікропрограми"
 
-#: src/library/library-page.vala:507
+#: src/library/library-page.vala:530
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:295
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Не вдалося показати у «Файлах»: %s"
 
-#: src/library/library-page.vala:517 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
@@ -955,59 +952,59 @@ msgstr[1] "Знайдено %u гри"
 msgstr[2] "Знайдено %u ігор"
 msgstr[3] "Знайдено %u гру"
 
-#: src/library/library-page.vala:566 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "Скасування…"
 
-#: src/library/library-page.vala:618
+#: src/library/library-page.vala:641
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Суфікси назв файлів гри: %s"
 
-#: src/library/library-page.vala:637 src/library/library-page.vala:667
+#: src/library/library-page.vala:660 src/library/library-page.vala:690
 msgid "Add some games to your library"
 msgstr "Додайте якісь ігри до вашої бібліотеки"
 
-#: src/library/library-page.vala:646
+#: src/library/library-page.vala:669
 msgid "No Recent Games"
 msgstr "Немає нещодавніх ігор"
 
-#: src/library/library-page.vala:647
+#: src/library/library-page.vala:670
 msgid "Games will appear here if you play them"
 msgstr "Тут буде показано ігри, у які ви зіграли"
 
-#: src/library/library-page.vala:656
+#: src/library/library-page.vala:679
 msgid "No Starred Games"
 msgstr "Немає ігор з зірочками"
 
-#: src/library/library-page.vala:657
+#: src/library/library-page.vala:680
 msgid "Starred games will appear here"
 msgstr "Тут буде показано ігри, у які ви оцінили зірочками"
 
-#: src/library/library-page.vala:804
+#: src/library/library-page.vala:827
 msgid "Run"
 msgstr "Запустити"
 
-#: src/library/library-page.vala:888
+#: src/library/library-page.vala:911
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "«%s» вилучено з нещодавніх"
 
-#: src/library/library-page.vala:891
+#: src/library/library-page.vala:914
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "«%s» пересунуто до смітника"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:917
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "Знято позначення зірочками «%s»"
 
-#: src/library/library-page.vala:902
+#: src/library/library-page.vala:925
 msgid "_Undo"
 msgstr "_Скасувати"
 
-#: src/library/library-page.vala:913
+#: src/library/library-page.vala:936
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural ""
@@ -1017,7 +1014,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри вилучено з н�
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор вилучено з нещодавніх"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру вилучено з нещодавніх"
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:943
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
@@ -1026,7 +1023,7 @@ msgstr[1] "<span font_features='tnum=1'>%d</span> гри пересунуто д
 msgstr[2] "<span font_features='tnum=1'>%d</span> ігор пересунуто до смітника"
 msgstr[3] "<span font_features='tnum=1'>%d</span> гру пересунуто до смітника"
 
-#: src/library/library-page.vala:927
+#: src/library/library-page.vala:950
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
@@ -1039,23 +1036,23 @@ msgstr[2] ""
 msgstr[3] ""
 "З <span font_features='tnum=1'>%d</span> гри знято позначенням зірочками"
 
-#: src/library/library-page.vala:981
+#: src/library/library-page.vala:1004
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Не вдалося пересунути до смітника: %s"
 
-#: src/library/library-page.vala:996
+#: src/library/library-page.vala:1019
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "Вилучити «%s»?"
 
-#: src/library/library-page.vala:997
+#: src/library/library-page.vala:1020
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr ""
 "Цю гру не можна пересунути до смітника. Чи слід натомість її вилучити "
 "остаточно?"
 
-#: src/library/library-page.vala:1001 src/snapshot/snapshot-row.blp:103
+#: src/library/library-page.vala:1024 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "В_илучити"
 
@@ -1295,13 +1292,22 @@ msgstr "Перемкнути бік диска"
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:17
-#: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
 msgstr "Game Boy"
 
+#: src/platforms/game-boy/game-boy-firmware-list.vala:11
+#| msgid "Super Game Boy 2 ROM"
+msgid "Game Boy (DMG) boot ROM"
+msgstr "Game Boy (DMG) завантажувальний ROM"
+
+#: src/platforms/game-boy/game-boy-firmware-list.vala:32
+#| msgid "Game Boy Pocket"
+msgid "Game Boy Pocket (MGB) boot ROM"
+msgstr "Game Boy Pocket (MGB) завантажувальний ROM"
+
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-screen-set.vala:13
+#: src/platforms/game-boy/game-boy-platform.vala:17
+#: src/platforms/game-boy/game-boy-screen-set.vala:10
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
@@ -1346,7 +1352,7 @@ msgstr "Потребує перезапуску"
 msgid "Requires %s"
 msgstr "Потребує %s"
 
-#: src/platforms/game-boy/game-boy-screen-set.vala:15
+#: src/platforms/game-boy/game-boy-screen-set.vala:12
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
@@ -1378,6 +1384,16 @@ msgstr "Оригінал"
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
 msgid "Dark"
 msgstr "Темний"
+
+#: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
+#| msgid "Game Boy Color"
+msgid "Game Boy Color (CGB) boot ROM"
+msgstr "Game Boy Color (CGB) завантажувальний ROM"
+
+#: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
+#| msgid "Game Boy Advance"
+msgid "Game Boy Advance (CGB-AGB) boot ROM"
+msgstr "Game Boy Advance (CGB-AGB) завантажувальний ROM"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
 #: src/platforms/game-gear/game-gear-platform.vala:7
@@ -1655,11 +1671,11 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "Інструменти"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "Гра уповільнюється, варто перейти у режим швидкодії"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -2341,7 +2357,7 @@ msgstr "Повернути типові значення"
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/preferences/controls/preferences-controls-page.vala:359
+#: src/preferences/controls/preferences-controls-page.vala:365
 msgid "Press a key or Escape to cancel"
 msgstr "Натисніть якусь клавішу або Escape, щоб скасувати"
 
@@ -2392,12 +2408,12 @@ msgid "Extensions"
 msgstr "Розширення"
 
 #: src/preferences/cores/preferences-cores-page.blp:23
-#: src/preferences/firmware/firmware-row.vala:29
+#: src/preferences/firmware/firmware-row.vala:39
 msgid "Installed"
 msgstr "Встановлено"
 
 #: src/preferences/cores/preferences-cores-page.vala:85
-#: src/preferences/firmware/firmware-row.vala:33
+#: src/preferences/firmware/firmware-row.vala:39
 msgid "Missing"
 msgstr "Немає"
 
@@ -2405,6 +2421,11 @@ msgstr "Немає"
 #: src/preferences/input/input-device-row.vala:57
 msgid "Auto"
 msgstr "Авто"
+
+#: src/preferences/firmware/firmware-row.vala:27
+#| msgid "Requires %s"
+msgid "Required"
+msgstr "Обов'язкове"
 
 #: src/preferences/firmware/preferences-firmware-page.blp:15
 msgid "Drop Firmware to Install"
