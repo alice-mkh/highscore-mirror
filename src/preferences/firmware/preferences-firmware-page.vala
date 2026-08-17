@@ -3,9 +3,16 @@
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/firmware/preferences-firmware-page.ui")]
 public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     [GtkChild]
-    private unowned Adw.PreferencesPage contents;
+    private unowned Adw.PreferencesPage required_page;
+    [GtkChild]
+    private unowned Adw.PreferencesPage optional_page;
 
     construct {
+        populate (required_page, true);
+        populate (optional_page, false);
+    }
+
+    private void populate (Adw.PreferencesPage page, bool required) {
         var manager = FirmwareManager.get_instance ();
         var platforms = PlatformRegistry.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
@@ -20,9 +27,17 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
                 title = platform.name
             };
 
+            bool has_firmware = false;
+
             foreach (var f in list.list_firmware ()) {
+                var requirement = f.get_requirement (platform.platform);
+                if ((requirement == REQUIRED) != required)
+                    continue;
+
                 var row = new FirmwareRow (f, platform.platform);
                 group.add (row);
+
+                has_firmware = true;
 
                 try {
                     f.check ();
@@ -31,7 +46,8 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
                 }
             }
 
-            contents.add (group);
+            if (has_firmware)
+                page.add (group);
         }
     }
 

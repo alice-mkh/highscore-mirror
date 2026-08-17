@@ -8,14 +8,30 @@ template $HighscorePreferencesFirmwarePage: Adw.NavigationPage {
     reveal-bottom-bars: bind install_button.sensitive;
 
     [top]
-    Adw.HeaderBar {}
+    Adw.HeaderBar {
+      title-widget: Adw.InlineViewSwitcher {
+        stack: stack;
+      };
+    }
 
     content: $HighscoreDropOverlay {
       icon-name: "preferences-firmware-symbolic";
       title: _("Drop Firmware to Install");
       drop => $firmware_drop_cb();
 
-      child: Adw.PreferencesPage contents {};
+      child: Adw.ViewStack stack {
+        Adw.ViewStackPage {
+          title: _("Required");
+
+          child: Adw.PreferencesPage required_page {};
+        }
+
+        Adw.ViewStackPage {
+          title: _("Optional");
+
+          child: Adw.PreferencesPage optional_page {};
+        }
+      };
     };
 
     [bottom]
