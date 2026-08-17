@@ -12,6 +12,10 @@ public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
     }
 
 #if APP
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
+    }
+
     public override Highscore.ScreenSet? create_screen_set (
         Highscore.ScreenSet.Mode mode,
         Game game,
