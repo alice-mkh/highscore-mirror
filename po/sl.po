@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-17 22:23+0000\n"
-"PO-Revision-Date: 2026-08-18 00:39+0200\n"
+"POT-Creation-Date: 2026-08-18 08:28+0000\n"
+"PO-Revision-Date: 2026-08-18 12:44+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1288,20 +1288,17 @@ msgstr "Preklopi stran diska"
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:17
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:11
-msgid "Game Boy (DMG) boot ROM"
-msgstr "Game Boy (DMG) zagonski ROM"
-
-#: src/platforms/game-boy/game-boy-firmware-list.vala:32
-msgid "Game Boy Pocket (MGB) boot ROM"
-msgstr "Game Boy Pocket (MGB) zagonski ROM"
+msgid "Game Boy boot ROM"
+msgstr "Game Boy - zagonski ROM"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-platform.vala:17
-#: src/platforms/game-boy/game-boy-screen-set.vala:10
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
@@ -1346,7 +1343,7 @@ msgstr "Zahteva vnovični zagon"
 msgid "Requires %s"
 msgstr "Zahteva %s"
 
-#: src/platforms/game-boy/game-boy-screen-set.vala:12
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
@@ -1367,7 +1364,6 @@ msgid "R Button"
 msgstr "Gumb D"
 
 #: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
-#| msgid "Game Boy Advance"
 msgid "Game Boy Advance BIOS"
 msgstr "Game Boy Advance BIOS"
 
@@ -1386,11 +1382,11 @@ msgstr "Temna"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
 msgid "Game Boy Color (CGB) boot ROM"
-msgstr "Game Boy Color (CGB) zagonski ROM"
+msgstr "Game Boy Color (CGB) - zagonski ROM"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
 msgid "Game Boy Advance (CGB-AGB) boot ROM"
-msgstr "Game Boy Advance (CGB-AGB) zagonski ROM"
+msgstr "Game Boy Advance (CGB-AGB) - zagonski ROM"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
 #: src/platforms/game-gear/game-gear-platform.vala:7
@@ -2405,12 +2401,12 @@ msgid "Extensions"
 msgstr "Razširitve"
 
 #: src/preferences/cores/preferences-cores-page.blp:23
-#: src/preferences/firmware/firmware-row.vala:43
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Installed"
 msgstr "Nameščeno"
 
 #: src/preferences/cores/preferences-cores-page.vala:85
-#: src/preferences/firmware/firmware-row.vala:43
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Missing"
 msgstr "Manjkajoče"
 
@@ -2783,12 +2779,12 @@ msgstr "_Nov posnetek stanja"
 msgid "_Load"
 msgstr "_Naloži"
 
-#: src/snapshot/snapshot-manager.vala:328 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: src/snapshot/snapshot-manager.vala:346
-#: src/snapshot/snapshot-manager.vala:378
+#: src/snapshot/snapshot-manager.vala:343
+#: src/snapshot/snapshot-manager.vala:375
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
