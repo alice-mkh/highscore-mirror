@@ -8,7 +8,7 @@ public class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
         var firmware = new Firmware (
             Hs.GameBoyFirmware.DMG_BOOT,
             "dmg_boot",
-            _("Game Boy (DMG) boot ROM"),
+            _("Game Boy boot ROM"),
             "dmg_boot.bin"
         );
 
@@ -22,21 +22,6 @@ public class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
             "dmg0",
             "a8f84a0ac44da5d3f0ee19f9cea80a8c",
             "bffc9962601e576dcd0cad1f1fed6a3964081297e1f3e6a7d3f5875a6f1eb38ced43a5ca54ae653446888e58ae8ddadd792868e29d4d5a0121f65c8842590d6e"
-        );
-
-        add_firmware (firmware);
-
-        firmware = new Firmware (
-            Hs.GameBoyFirmware.MGB_BOOT,
-            "mgb_boot",
-            _("Game Boy Pocket (MGB) boot ROM"),
-            "mgb_boot.bin"
-        );
-
-        firmware.add_version (
-            "mgb",
-            "71a378e71ff30b2d8a1f02bf5c7896aa",
-            "23f8ad99db36fca2dbc4078495796d48a147997ad66a2cdd10dfb84e014618591c0fc50dff27d073b75d8fdd0d4c5f9e9cba7dce94b3cf64e76c32e690da3f06"
         );
 
         add_firmware (firmware);
