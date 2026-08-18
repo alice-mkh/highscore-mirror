@@ -4,8 +4,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     public Hs.GameBoyModel model { get; private set; }
 
     private Settings settings;
-    private Gdk.Texture? print;
-    private NotificationPopup? print_popup;
+    private PrinterPopup? printer_popup;
 
     public RunnerDelegate (Runner runner) {
         Object (runner: runner);
@@ -38,7 +37,10 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         if (hard)
             yield reset_model ();
 
-        cancel_print ();
+        if (printer_popup != null) {
+            printer_popup.dismissed ();
+            printer_popup = null;
+        }
     }
 
     public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
@@ -50,7 +52,10 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_model (model);
         yield setup_printer ();
 
-        cancel_print ();
+        if (printer_popup != null) {
+            printer_popup.dismissed ();
+            printer_popup = null;
+        }
     }
 
     public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
@@ -82,85 +87,16 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
 
     private void print_started_cb (uint8[] data, uint width, uint height) {
         var bytes = new Bytes (data);
-        print = new Gdk.MemoryTexture ((int) width, (int) height, G8, bytes, width);
+        var print = new Gdk.MemoryTexture ((int) width, (int) height, G8, bytes, width);
 
-        if (print_popup != null)
-            print_popup.dismissed ();
+        if (printer_popup != null)
+            printer_popup.dismissed ();
 
-        print_popup = new NotificationPopup (
-            "device-printer-symbolic", _("Game Boy Printer"), _("Printing…")
-        ) {
-            loading = true,
-            activatable = false,
-        };
-
-        runner.show_notification (print_popup);
+        printer_popup = new PrinterPopup (runner, print);
+        runner.show_notification (printer_popup);
     }
 
     private void print_done_cb () {
-        if (print == null)
-            return;
-
-        finish_print.begin ();
-    }
-
-    private async void finish_print () {
-        File file;
-
-        try {
-            file = yield Print.save (runner.game, print);
-        } catch (Error e) {
-            runner.show_toast (new Adw.Toast.format (
-                _("Failed to save print: %s"),
-                e.message
-            ));
-
-            print = null;
-            print_popup.dismissed ();
-            print_popup = null;
-
-            return;
-        }
-
-        print = null;
-
-        var popup = print_popup;
-
-        print_popup.loading = false;
-        print_popup.activatable = true;
-        print_popup.description = _("Click to open");
-        print_popup.clicked.connect (() => {
-            open_print.begin (popup, file);
-        });
-        print_popup = null;
-    }
-
-    private async void open_print (Gtk.Widget widget, File print) {
-        var launcher = new Gtk.FileLauncher (print) {
-            always_ask = false,
-        };
-
-        var root = widget.get_root () as Gtk.Window;
-
-        try {
-            yield launcher.launch (root, null);
-        } catch (Error e) {
-            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
-                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
-                return;
-            }
-
-            runner.show_toast (new Adw.Toast.format (
-                _("Failed to open print: %s"), e.message)
-            );
-        }
-    }
-
-    private void cancel_print () {
-        if (print_popup != null)
-            print_popup.dismissed ();
-
-        print_popup = null;
-        print = null;
+        printer_popup.done ();
     }
 }

@@ -5,6 +5,7 @@ highscore_sources += files([
   'game-boy-model.vala',
   'game-boy-parser.vala',
   'game-boy-platform.vala',
+  'game-boy-printer-popup.vala',
   'game-boy-properties.vala',
   'game-boy-runner-delegate.vala',
   'game-boy-screen-set.vala',
