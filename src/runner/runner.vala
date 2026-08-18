@@ -615,7 +615,21 @@ public class Highscore.Runner : Object {
             var list = manager.list_firmware_for_platform (platform);
             if (list != null) {
                 foreach (var f in list.list_firmware ()) {
-                    UsedFirmware data = { f, snapshot.firmware[f.nick] };
+                    UsedFirmware data;
+
+                    if (f.nick in snapshot.firmware) {
+                        data = { f, snapshot.firmware[f.nick] };
+                    } else {
+                        var requirement = core.get_firmware_requirement (
+                            f.platform, f.id
+                        );
+
+                        if (requirement == REQUIRED)
+                            data = { f, f.get_current_version () };
+                        else
+                            data = { f, null };
+                    }
+
                     used_firmware += data;
                 }
             }
