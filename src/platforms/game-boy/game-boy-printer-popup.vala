@@ -12,7 +12,7 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
     }
 
     construct {
-        icon_name = "printer-symbolic";
+        icon_name = "image-x-generic-symbolic";
         title = _("Game Boy Printer");
         description = _("Printing…");
         loading = true;
