@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-17 14:56+0000\n"
-"PO-Revision-Date: 2026-08-17 19:48+0300\n"
+"POT-Creation-Date: 2026-08-18 08:28+0000\n"
+"PO-Revision-Date: 2026-08-18 19:53+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -153,17 +153,17 @@ msgstr "Не вдалося зберегти гру: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
-#: src/display/display-page.vala:575
+#: src/display/display-page.vala:573
 #: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
 
-#: src/display/display-page.vala:625
+#: src/display/display-page.vala:623
 msgid "Install firmware to run the game"
 msgstr "Встановіть мікропрограму, щоб почати гру"
 
-#: src/display/display-page.vala:627
+#: src/display/display-page.vala:625
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Встановіть %s, щоб почати гру"
@@ -190,64 +190,64 @@ msgstr "Не вдалося запустити гру"
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:743
+#: src/display/display-page.vala:787
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:777 src/display/display-page.vala:792
+#: src/display/display-page.vala:821 src/display/display-page.vala:836
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:778
+#: src/display/display-page.vala:822
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:780
+#: src/display/display-page.vala:824
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:793
+#: src/display/display-page.vala:837
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:815 src/display/secondary-window.vala:192
+#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:880
+#: src/display/display-page.vala:924
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:931
+#: src/display/display-page.vala:975
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:937
+#: src/display/display-page.vala:981
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:938
+#: src/display/display-page.vala:982
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:940
+#: src/display/display-page.vala:984
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:1006 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1050 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:1010 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:1021 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1065 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -255,33 +255,33 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1056
+#: src/display/display-page.vala:1100
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1231
+#: src/display/display-page.vala:1275
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1257
+#: src/display/display-page.vala:1301
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1289
+#: src/display/display-page.vala:1333
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1303
+#: src/display/display-page.vala:1347
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1304
+#: src/display/display-page.vala:1348
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1307
+#: src/display/display-page.vala:1351
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -1292,22 +1292,18 @@ msgstr "Перемкнути бік диска"
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:17
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:11
-#| msgid "Super Game Boy 2 ROM"
-msgid "Game Boy (DMG) boot ROM"
-msgstr "Game Boy (DMG) завантажувальний ROM"
-
-#: src/platforms/game-boy/game-boy-firmware-list.vala:32
-#| msgid "Game Boy Pocket"
-msgid "Game Boy Pocket (MGB) boot ROM"
-msgstr "Game Boy Pocket (MGB) завантажувальний ROM"
+#| msgid "Game Boy (DMG) boot ROM"
+msgid "Game Boy boot ROM"
+msgstr "Game Boy, завантажувальний ROM"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-platform.vala:17
-#: src/platforms/game-boy/game-boy-screen-set.vala:10
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
@@ -1352,7 +1348,7 @@ msgstr "Потребує перезапуску"
 msgid "Requires %s"
 msgstr "Потребує %s"
 
-#: src/platforms/game-boy/game-boy-screen-set.vala:12
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
@@ -1372,6 +1368,11 @@ msgstr "Кнопка L"
 msgid "R Button"
 msgstr "Кнопка R"
 
+#: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
+#| msgid "Game Boy Advance"
+msgid "Game Boy Advance BIOS"
+msgstr "Game Boy Advance, BIOS"
+
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
 msgid "GBA SP 101"
 msgstr "GBA SP 101"
@@ -1386,12 +1387,10 @@ msgid "Dark"
 msgstr "Темний"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
-#| msgid "Game Boy Color"
 msgid "Game Boy Color (CGB) boot ROM"
 msgstr "Game Boy Color (CGB) завантажувальний ROM"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
-#| msgid "Game Boy Advance"
 msgid "Game Boy Advance (CGB-AGB) boot ROM"
 msgstr "Game Boy Advance (CGB-AGB) завантажувальний ROM"
 
@@ -2408,12 +2407,12 @@ msgid "Extensions"
 msgstr "Розширення"
 
 #: src/preferences/cores/preferences-cores-page.blp:23
-#: src/preferences/firmware/firmware-row.vala:39
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Installed"
 msgstr "Встановлено"
 
 #: src/preferences/cores/preferences-cores-page.vala:85
-#: src/preferences/firmware/firmware-row.vala:39
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Missing"
 msgstr "Немає"
 
@@ -2422,28 +2421,32 @@ msgstr "Немає"
 msgid "Auto"
 msgstr "Авто"
 
-#: src/preferences/firmware/firmware-row.vala:27
-#| msgid "Requires %s"
-msgid "Required"
-msgstr "Обов'язкове"
-
-#: src/preferences/firmware/preferences-firmware-page.blp:15
+#: src/preferences/firmware/preferences-firmware-page.blp:19
 msgid "Drop Firmware to Install"
 msgstr "Скиньте мікропрограму для встановлення"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:28
+#: src/preferences/firmware/preferences-firmware-page.blp:24
+msgid "Required"
+msgstr "Обов'язкове"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:30
+#| msgid "Option"
+msgid "Optional"
+msgstr "Необов'язкове"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:44
 msgid "_Install Firmware"
 msgstr "_Встановити мікропрограму"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:53
+#: src/preferences/firmware/preferences-firmware-page.vala:69
 msgid "Select Firmware"
 msgstr "Виберіть мікропрограми"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:79
+#: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Replaced existing firmware"
 msgstr "Замінено наявну мікропрограму"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:84
+#: src/preferences/firmware/preferences-firmware-page.vala:100
 #, c-format
 msgid "Error installing: %s"
 msgstr "Помилка під час встановлення: %s"
@@ -2781,12 +2784,12 @@ msgstr "_Новий знімок"
 msgid "_Load"
 msgstr "_Завантажити"
 
-#: src/snapshot/snapshot-manager.vala:323 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "Автозбереження"
 
-#: src/snapshot/snapshot-manager.vala:341
-#: src/snapshot/snapshot-manager.vala:373
+#: src/snapshot/snapshot-manager.vala:343
+#: src/snapshot/snapshot-manager.vala:375
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новий знімок %s"
@@ -3335,6 +3338,10 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:136
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~| msgid "Game Boy Pocket"
+#~ msgid "Game Boy Pocket (MGB) boot ROM"
+#~ msgstr "Game Boy Pocket (MGB) завантажувальний ROM"
 
 #~ msgid "Use Default"
 #~ msgstr "Використати типові"
@@ -4053,9 +4060,6 @@ msgstr "Додано гру"
 
 #~ msgid "One / Start"
 #~ msgstr "Один / Start"
-
-#~ msgid "Option"
-#~ msgstr "Параметр"
 
 #~ msgid "C (Up)"
 #~ msgstr "C (вгору)"
