@@ -5,6 +5,7 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
     public Gdk.Texture texture { get; construct; }
 
     private File? file;
+    private bool finished;
 
     public PrinterPopup (Runner runner, Gdk.Texture texture) {
         Object (runner: runner, texture: texture);
@@ -20,10 +21,8 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
         clicked.connect (() => {
             open_print.begin ();
         });
-    }
 
-    public void done () {
-        finish_print.begin ();
+        save.begin ();
     }
 
     private async File select_destination () throws Error {
@@ -56,9 +55,9 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
         return FileUtils.get_file_with_unique_name (prints_dir, file_basename);
     }
 
-    private async void finish_print () {
+    private async void save () {
         try {
-            file = yield select_destination ();
+            var file = yield select_destination ();
 
             var downloader = new Gdk.TextureDownloader (texture);
             downloader.set_format (G8);
@@ -75,6 +74,11 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
             yield file.replace_contents_bytes_async (
                 encoded_bytes, null, false, REPLACE_DESTINATION, null, null
             );
+
+            this.file = file;
+
+            if (finished)
+                finish ();
         } catch (Error e) {
             runner.show_toast (new Adw.Toast.format (
                 _("Failed to save print: %s"),
@@ -82,8 +86,19 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
             ));
 
             dismissed ();
-            return;
         }
+    }
+
+    public void done () {
+        finished = true;
+
+        if (file != null)
+            finish ();
+    }
+
+    private void finish () {
+        if (!loading)
+            return;
 
         loading = false;
         activatable = true;
