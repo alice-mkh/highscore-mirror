@@ -37,6 +37,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     public override async void before_reset (bool hard) throws Error {
         if (hard)
             yield reset_model ();
+
+        cancel_print ();
     }
 
     public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
@@ -47,6 +49,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         var proxy = runner.get_platform_proxy (GAME_BOY) as Proxy;
         yield proxy.set_model (model);
         yield setup_printer ();
+
+        cancel_print ();
     }
 
     public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
@@ -94,6 +98,9 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private void print_done_cb () {
+        if (print == null)
+            return;
+
         finish_print.begin ();
     }
 
@@ -147,5 +154,13 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
                 _("Failed to open print: %s"), e.message)
             );
         }
+    }
+
+    private void cancel_print () {
+        if (print_popup != null)
+            print_popup.dismissed ();
+
+        print_popup = null;
+        print = null;
     }
 }
