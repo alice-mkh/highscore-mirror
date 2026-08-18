@@ -13,8 +13,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
 #if APP
         add_color_correction_preference (new ColorCorrectionPreference (
             GAME_BOY,
-            "mgb-color-correction-mode",
-            _("Game Boy Pocket"),
+            "color-correction-mode",
+            _("Game Boy"),
             typeof (ColorCorrectionMode),
             value => ((ColorCorrectionMode) value).get_display_name (),
             ColorCorrectionMode.bind_settings
@@ -72,8 +72,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         var models = metadata.get_supported_models ();
         ColorCorrectionPreference[] ret = {};
 
-        if (Hs.GameBoyModel.MGB in models)
-            ret += get_color_correction_preference (GAME_BOY, "mgb-color-correction-mode");
+        if (Hs.GameBoyModel.DMG in models || Hs.GameBoyModel.MGB in models)
+            ret += get_color_correction_preference (GAME_BOY, "color-correction-mode");
 
         if (Hs.GameBoyModel.AGB in models)
             ret += get_color_correction_preference (GAME_BOY_ADVANCE, "color-correction-mode");

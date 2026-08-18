@@ -4,11 +4,11 @@ void hs_main() {}
 
 #else // FRAGMENT
 
-uniform bool u_isMGB;
-uniform int u_mgbColorCorrectionMode;
+uniform int u_colorCorrectionMode;
 
-#define COLOR_CORRECTION_POCKET 0
-#define COLOR_CORRECTION_LIGHT  1
+#define COLOR_CORRECTION_DMG    0
+#define COLOR_CORRECTION_POCKET 1
+#define COLOR_CORRECTION_LIGHT  2
 
 #define display_gamma_mono 1.6
 
@@ -16,15 +16,15 @@ vec4 apply_monochrome_colors(vec4 rgba) {
   vec3 bg_color, fg_color;
   float min_opacity;
 
-  if (!u_isMGB) {
+  if (u_colorCorrectionMode == COLOR_CORRECTION_DMG) {
     bg_color = vec3(0.547058824, 0.605882353, 0.031372549);
     fg_color = vec3(0.160784314, 0.254901961, 0.223529412);
     min_opacity = 0.25;
-  } else if (u_mgbColorCorrectionMode == COLOR_CORRECTION_POCKET) {
+  } else if (u_colorCorrectionMode == COLOR_CORRECTION_POCKET) {
     bg_color = vec3(0.43137254901960786, 0.5529411764705883, 0.44313725490196076);
     fg_color = vec3(0.09019607843137255, 0.1568627450980392, 0.07450980392156863);
     min_opacity = 0.0;
-  } else if (u_mgbColorCorrectionMode == COLOR_CORRECTION_LIGHT) {
+  } else if (u_colorCorrectionMode == COLOR_CORRECTION_LIGHT) {
     bg_color = vec3(0.0, 0.8862745098039215, 0.9607843137254902);
     fg_color = vec3(0.0, 0.5372549019607843, 0.48627450980392156);
     min_opacity = 0.1;
