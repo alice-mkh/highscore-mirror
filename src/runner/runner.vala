@@ -699,11 +699,6 @@ public class Highscore.Runner : Object {
     }
 
     public async UsedFirmware[] get_used_firmware () throws Error {
-        var manager = FirmwareManager.get_instance ();
-        var list = manager.list_firmware_for_platform (platform);
-        if (list == null)
-            return {};
-
         UsedFirmware[] ret = {};
 
         foreach (var firmware in used_firmware) {
