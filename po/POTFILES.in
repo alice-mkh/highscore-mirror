@@ -66,6 +66,7 @@ src/platforms/game-boy/game-boy-controller-set.vala
 src/platforms/game-boy/game-boy-firmware-list.vala
 src/platforms/game-boy/game-boy-model.vala
 src/platforms/game-boy/game-boy-platform.vala
+src/platforms/game-boy/game-boy-printer-popup.vala
 src/platforms/game-boy/game-boy-properties.blp
 src/platforms/game-boy/game-boy-properties.vala
 src/platforms/game-boy/game-boy-screen-set.vala
