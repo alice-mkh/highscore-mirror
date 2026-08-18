@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-13 22:54+0000\n"
-"PO-Revision-Date: 2026-08-15 18:01+0800\n"
+"POT-Creation-Date: 2026-08-17 22:51+0000\n"
+"PO-Revision-Date: 2026-08-18 07:58+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -78,7 +78,7 @@ msgstr "游戏库"
 #: src/display/display-page.blp:288
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:802 src/library/library-page.vala:805
+#: src/library/library-page.vala:825 src/library/library-page.vala:828
 msgid "Back"
 msgstr "返回"
 
@@ -153,17 +153,17 @@ msgstr "保存游戏失败：%s"
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:575
+#: src/display/display-page.vala:573
 #: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:625
+#: src/display/display-page.vala:623
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:627
+#: src/display/display-page.vala:625
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
@@ -190,64 +190,64 @@ msgstr "无法运行游戏"
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:743
+#: src/display/display-page.vala:787
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:777 src/display/display-page.vala:792
+#: src/display/display-page.vala:821 src/display/display-page.vala:836
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:778
+#: src/display/display-page.vala:822
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:780
+#: src/display/display-page.vala:824
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:793
+#: src/display/display-page.vala:837
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:815 src/display/secondary-window.vala:192
+#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:880
+#: src/display/display-page.vala:924
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:931
+#: src/display/display-page.vala:975
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:937
+#: src/display/display-page.vala:981
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:938
+#: src/display/display-page.vala:982
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:940
+#: src/display/display-page.vala:984
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:1006 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1050 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:1010 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:1021 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1065 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -255,33 +255,33 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1056
+#: src/display/display-page.vala:1100
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1231
+#: src/display/display-page.vala:1275
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1257
+#: src/display/display-page.vala:1301
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1289
+#: src/display/display-page.vala:1333
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1303
+#: src/display/display-page.vala:1347
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1304
+#: src/display/display-page.vala:1348
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1307
+#: src/display/display-page.vala:1351
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -327,7 +327,7 @@ msgid "Face Buttons"
 msgstr "正面按钮"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:222
+#: src/input/controls-config.vala:225
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "C 按钮"
@@ -369,7 +369,7 @@ msgstr "随后可随时从菜单查看控制按键"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:798
+#: src/library/library-page.vala:821
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -391,11 +391,11 @@ msgstr "截图"
 msgid "Not a firmware"
 msgstr "不是固件"
 
-#: src/input/controls-config.vala:225
+#: src/input/controls-config.vala:228
 msgid "Control Pad and L"
 msgstr "控制柄和 L 键"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -408,7 +408,7 @@ msgstr "控制柄和 L 键"
 msgid "Right Stick"
 msgstr "右摇杆"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:234
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -888,7 +888,7 @@ msgstr "移至回收站(_M)"
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1000
+#: src/library/library-page.blp:65 src/library/library-page.vala:1023
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -911,8 +911,8 @@ msgstr "搜索游戏"
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:636
-#: src/library/library-page.vala:666
+#: src/library/library-page.blp:237 src/library/library-page.vala:659
+#: src/library/library-page.vala:689
 msgid "No Games Found"
 msgstr "未找到游戏"
 
@@ -920,16 +920,16 @@ msgstr "未找到游戏"
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:634
+#: src/library/library-page.vala:25 src/library/library-page.vala:657
 #: src/application.vala:207
 msgid "All Games"
 msgstr "所有游戏"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:644
+#: src/library/library-page.vala:29 src/library/library-page.vala:667
 msgid "Recently Played"
 msgstr "最近玩过"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:654
+#: src/library/library-page.vala:33 src/library/library-page.vala:677
 msgid "Starred"
 msgstr "收藏游戏"
 
@@ -937,103 +937,103 @@ msgstr "收藏游戏"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:507
+#: src/library/library-page.vala:530
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:295
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "显示文件位置失败：%s"
 
-#: src/library/library-page.vala:517 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:566 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/library/library-page.vala:618
+#: src/library/library-page.vala:641
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:637 src/library/library-page.vala:667
+#: src/library/library-page.vala:660 src/library/library-page.vala:690
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.vala:646
+#: src/library/library-page.vala:669
 msgid "No Recent Games"
 msgstr "无最近游戏"
 
-#: src/library/library-page.vala:647
+#: src/library/library-page.vala:670
 msgid "Games will appear here if you play them"
 msgstr "您游玩过的游戏会出现在这里"
 
-#: src/library/library-page.vala:656
+#: src/library/library-page.vala:679
 msgid "No Starred Games"
 msgstr "无收藏游戏"
 
-#: src/library/library-page.vala:657
+#: src/library/library-page.vala:680
 msgid "Starred games will appear here"
 msgstr "已收藏的游戏会出现在这里"
 
-#: src/library/library-page.vala:804
+#: src/library/library-page.vala:827
 msgid "Run"
 msgstr "运行"
 
-#: src/library/library-page.vala:888
+#: src/library/library-page.vala:911
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "已从最近列表移除“%s”"
 
-#: src/library/library-page.vala:891
+#: src/library/library-page.vala:914
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "已将“%s”移至回收站"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:917
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "已取消收藏“%s”"
 
-#: src/library/library-page.vala:902
+#: src/library/library-page.vala:925
 msgid "_Undo"
 msgstr "撤消(_U)"
 
-#: src/library/library-page.vala:913
+#: src/library/library-page.vala:936
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "已从最近列表移除 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:943
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "已将 <span font_features='tnum=1'>%d</span> 个游戏移至回收站"
 
-#: src/library/library-page.vala:927
+#: src/library/library-page.vala:950
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "已取消收藏 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:981
+#: src/library/library-page.vala:1004
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "移至回收站失败：%s"
 
-#: src/library/library-page.vala:996
+#: src/library/library-page.vala:1019
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "删除“%s”吗？"
 
-#: src/library/library-page.vala:997
+#: src/library/library-page.vala:1020
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
-#: src/library/library-page.vala:1001 src/snapshot/snapshot-row.blp:103
+#: src/library/library-page.vala:1024 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -1273,13 +1273,20 @@ msgstr "切换光盘盘面"
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
-#: src/platforms/game-boy/game-boy-platform.vala:17
-#: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
 msgstr "Game Boy"
 
+#: src/platforms/game-boy/game-boy-firmware-list.vala:11
+msgid "Game Boy (DMG) boot ROM"
+msgstr "Game Boy（DMG）启动 ROM"
+
+#: src/platforms/game-boy/game-boy-firmware-list.vala:32
+msgid "Game Boy Pocket (MGB) boot ROM"
+msgstr "Game Boy Pocket（MGB）启动 ROM"
+
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-screen-set.vala:13
+#: src/platforms/game-boy/game-boy-platform.vala:17
+#: src/platforms/game-boy/game-boy-screen-set.vala:10
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
@@ -1324,7 +1331,7 @@ msgstr "需要重启"
 msgid "Requires %s"
 msgstr "需要 %s"
 
-#: src/platforms/game-boy/game-boy-screen-set.vala:15
+#: src/platforms/game-boy/game-boy-screen-set.vala:12
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
@@ -1344,6 +1351,10 @@ msgstr "L 按钮"
 msgid "R Button"
 msgstr "R 按钮"
 
+#: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
+msgid "Game Boy Advance BIOS"
+msgstr "Game Boy Advance BIOS"
+
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
 msgid "GBA SP 101"
 msgstr "GBA SP 101"
@@ -1356,6 +1367,14 @@ msgstr "原始"
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
 msgid "Dark"
 msgstr "深色"
+
+#: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
+msgid "Game Boy Color (CGB) boot ROM"
+msgstr "Game Boy Color（CGB）启动 ROM"
+
+#: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
+msgid "Game Boy Advance (CGB-AGB) boot ROM"
+msgstr "Game Boy Advance（CGB-AGB）启动 ROM"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
 #: src/platforms/game-gear/game-gear-platform.vala:7
@@ -1633,11 +1652,11 @@ msgstr "任天堂 64"
 msgid "Accessories"
 msgstr "附件"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "该游戏性能低下，请考虑切换至性能模式"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:168
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -2313,7 +2332,7 @@ msgstr "重置为默认值"
 msgid "_Reset"
 msgstr "重置(_R)"
 
-#: src/preferences/controls/preferences-controls-page.vala:359
+#: src/preferences/controls/preferences-controls-page.vala:365
 msgid "Press a key or Escape to cancel"
 msgstr "按任意按键或 Esc 以取消"
 
@@ -2364,12 +2383,12 @@ msgid "Extensions"
 msgstr "扩展"
 
 #: src/preferences/cores/preferences-cores-page.blp:23
-#: src/preferences/firmware/firmware-row.vala:29
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Installed"
 msgstr "已安装"
 
 #: src/preferences/cores/preferences-cores-page.vala:85
-#: src/preferences/firmware/firmware-row.vala:33
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Missing"
 msgstr "缺失"
 
@@ -2378,23 +2397,31 @@ msgstr "缺失"
 msgid "Auto"
 msgstr "自动"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:15
+#: src/preferences/firmware/preferences-firmware-page.blp:19
 msgid "Drop Firmware to Install"
 msgstr "拖放固件以安装"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:28
+#: src/preferences/firmware/preferences-firmware-page.blp:24
+msgid "Required"
+msgstr "必需"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:30
+msgid "Optional"
+msgstr "可选"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:44
 msgid "_Install Firmware"
 msgstr "安装固件(_I)"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:53
+#: src/preferences/firmware/preferences-firmware-page.vala:69
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:79
+#: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Replaced existing firmware"
 msgstr "替换现有固件"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:84
+#: src/preferences/firmware/preferences-firmware-page.vala:100
 #, c-format
 msgid "Error installing: %s"
 msgstr "安装出错：%s"
@@ -2732,12 +2759,12 @@ msgstr "新建快照(_N)"
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/snapshot/snapshot-manager.vala:323 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "自动保存"
 
-#: src/snapshot/snapshot-manager.vala:341
-#: src/snapshot/snapshot-manager.vala:373
+#: src/snapshot/snapshot-manager.vala:343
+#: src/snapshot/snapshot-manager.vala:375
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -3907,9 +3934,6 @@ msgstr "游戏已添加"
 
 #~ msgid "One / Start"
 #~ msgstr "玩家一/开始"
-
-#~ msgid "Option"
-#~ msgstr "选项"
 
 #~ msgid "C (Up)"
 #~ msgstr "C（上）"
