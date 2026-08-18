@@ -24,7 +24,7 @@ public class Highscore.AudioPlayer : Object {
     construct {
         try {
             var pipeline_str = """
-                appsrc name="src" ! taginject tags="%s=%s" ! pulsesink name="pulse"
+                appsrc name="src" ! taginject tags="%s=(string)\"%s\"" ! pulsesink name="pulse"
             """.printf (Gst.Tags.TITLE, game_title.escape ());
 
             pipeline = Gst.parse_launch (pipeline_str) as Gst.Pipeline;
@@ -36,7 +36,7 @@ public class Highscore.AudioPlayer : Object {
 
             try {
                 var pipeline_str = """
-                    appsrc name="src" ! taginject tags="%s=%s" ! autoaudiosink
+                    appsrc name="src" ! taginject tags="%s=(string)\"%s\"" ! autoaudiosink
                 """.printf (Gst.Tags.TITLE, game_title.escape ());
 
                 pipeline = Gst.parse_launch (pipeline_str) as Gst.Pipeline;
