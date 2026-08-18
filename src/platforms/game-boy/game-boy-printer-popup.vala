@@ -103,9 +103,6 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
         loading = false;
         activatable = true;
         description = _("Click to open");
-        clicked.connect (() => {
-            open_print.begin ();
-        });
     }
 
     private async void open_print () {
