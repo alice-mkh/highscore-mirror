@@ -42,6 +42,59 @@ namespace Highscore.ImageUtils {
         }
     }
 
+    public Gly.MemoryFormat to_glycin_format (Gdk.MemoryFormat format) {
+        switch (format) {
+            case Gdk.MemoryFormat.B8G8R8A8_PREMULTIPLIED:
+                return Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED;
+            case Gdk.MemoryFormat.A8R8G8B8_PREMULTIPLIED:
+                return Gly.MemoryFormat.A8R8G8B8_PREMULTIPLIED;
+            case Gdk.MemoryFormat.R8G8B8A8_PREMULTIPLIED:
+                return Gly.MemoryFormat.R8G8B8A8_PREMULTIPLIED;
+            case Gdk.MemoryFormat.B8G8R8A8:
+                return Gly.MemoryFormat.B8G8R8A8;
+            case Gdk.MemoryFormat.A8R8G8B8:
+                return Gly.MemoryFormat.A8R8G8B8;
+            case Gdk.MemoryFormat.R8G8B8A8:
+                return Gly.MemoryFormat.R8G8B8A8;
+            case Gdk.MemoryFormat.A8B8G8R8:
+                return Gly.MemoryFormat.A8B8G8R8;
+            case Gdk.MemoryFormat.R8G8B8:
+                return Gly.MemoryFormat.R8G8B8;
+            case Gdk.MemoryFormat.B8G8R8:
+                return Gly.MemoryFormat.B8G8R8;
+            case Gdk.MemoryFormat.R16G16B16:
+                return Gly.MemoryFormat.R16G16B16;
+            case Gdk.MemoryFormat.R16G16B16A16_PREMULTIPLIED:
+                return Gly.MemoryFormat.R16G16B16A16_PREMULTIPLIED;
+            case Gdk.MemoryFormat.R16G16B16A16:
+                return Gly.MemoryFormat.R16G16B16A16;
+            case Gdk.MemoryFormat.R16G16B16_FLOAT:
+                return Gly.MemoryFormat.R16G16B16_FLOAT;
+            case Gdk.MemoryFormat.R16G16B16A16_FLOAT:
+                return Gly.MemoryFormat.R16G16B16A16_FLOAT;
+            case Gdk.MemoryFormat.R32G32B32_FLOAT:
+                return Gly.MemoryFormat.R32G32B32_FLOAT;
+            case Gdk.MemoryFormat.R32G32B32A32_FLOAT_PREMULTIPLIED:
+                return Gly.MemoryFormat.R32G32B32A32_FLOAT_PREMULTIPLIED;
+            case Gdk.MemoryFormat.R32G32B32A32_FLOAT:
+                return Gly.MemoryFormat.R32G32B32A32_FLOAT;
+            case Gdk.MemoryFormat.G8A8_PREMULTIPLIED:
+                return Gly.MemoryFormat.G8A8_PREMULTIPLIED;
+            case Gdk.MemoryFormat.G8A8:
+                return Gly.MemoryFormat.G8A8;
+            case Gdk.MemoryFormat.G8:
+                return Gly.MemoryFormat.G8;
+            case Gdk.MemoryFormat.G16A16_PREMULTIPLIED:
+                return Gly.MemoryFormat.G16A16_PREMULTIPLIED;
+            case Gdk.MemoryFormat.G16A16:
+                return Gly.MemoryFormat.G16A16;
+            case Gdk.MemoryFormat.G16:
+                return Gly.MemoryFormat.G16;
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public string? get_extension_for_mime_type (string mime_type) {
         if (extensions == null) {
             extensions = new HashTable<string, string> (str_hash, str_equal);

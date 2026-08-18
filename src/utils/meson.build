@@ -21,6 +21,7 @@ highscore_sources += files([
   'memfd.vala',
   'mobile-screen-detector.vala',
   'placeholder-model.vala',
+  'print.vala',
   'region.vala',
   'resource-utils.vala',
   'rotary-direction.vala',

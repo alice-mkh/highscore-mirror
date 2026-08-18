@@ -14,6 +14,7 @@ public class Highscore.Runner : Object {
     public signal void controls_enabled_changed (uint player);
     public signal void show_toast (Adw.Toast toast);
     public signal void power_off ();
+    public signal void show_notification (NotificationPopup popup);
 
     public signal void home_pressed ();
 

@@ -876,6 +876,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             WidgetUtils.show_toast (this, toast);
         });
 
+        runner.show_notification.connect (popup => {
+            notification_area.add (popup);
+        });
+
         this.runner = runner;
         view.runner = runner;
 
