@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-17 22:51+0000\n"
-"PO-Revision-Date: 2026-08-18 07:58+0800\n"
+"POT-Creation-Date: 2026-08-18 22:20+0000\n"
+"PO-Revision-Date: 2026-08-19 08:19+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -216,38 +216,38 @@ msgstr "未找到 %s 核心"
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:924
+#: src/display/display-page.vala:928
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:975
+#: src/display/display-page.vala:979
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:985
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:982
+#: src/display/display-page.vala:986
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:984
+#: src/display/display-page.vala:988
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:1050 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:1054 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:1065 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -255,33 +255,34 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1100
+#: src/display/display-page.vala:1104
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1275
+#: src/display/display-page.vala:1279
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1301
+#: src/display/display-page.vala:1305
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1333
+#: src/display/display-page.vala:1337
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1347
+#: src/display/display-page.vala:1351
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1348
+#: src/display/display-page.vala:1352
+#: src/platforms/game-boy/game-boy-printer-popup.vala:105
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1351
+#: src/display/display-page.vala:1355
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -1273,20 +1274,17 @@ msgstr "切换光盘盘面"
 #: src/platforms/game-boy/game-boy-controller-set.vala:12
 #: src/platforms/game-boy/game-boy-model.vala:44
 #: src/platforms/game-boy/game-boy-platform.vala:7
+#: src/platforms/game-boy/game-boy-platform.vala:17
+#: src/platforms/game-boy/game-boy-screen-set.vala:11
 msgid "Game Boy"
 msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:11
-msgid "Game Boy (DMG) boot ROM"
-msgstr "Game Boy（DMG）启动 ROM"
-
-#: src/platforms/game-boy/game-boy-firmware-list.vala:32
-msgid "Game Boy Pocket (MGB) boot ROM"
-msgstr "Game Boy Pocket（MGB）启动 ROM"
+msgid "Game Boy boot ROM"
+msgstr "Game Boy 启动 ROM"
 
 #: src/platforms/game-boy/game-boy-model.vala:46
-#: src/platforms/game-boy/game-boy-platform.vala:17
-#: src/platforms/game-boy/game-boy-screen-set.vala:10
+#: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
 msgstr "Game Boy Pocket"
 
@@ -1312,6 +1310,28 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
+#: src/platforms/game-boy/game-boy-printer-popup.vala:16
+msgid "Game Boy Printer"
+msgstr "Game Boy 打印机"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
+msgid "Printing…"
+msgstr "正在打印…"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+msgid "Prints"
+msgstr "打印"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#, c-format
+msgid "Failed to save print: %s"
+msgstr "保存打印失败：%s"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#, c-format
+msgid "Failed to open print: %s"
+msgstr "打开打印失败：%s"
+
 #: src/platforms/game-boy/game-boy-properties.blp:7
 msgid "Model"
 msgstr "型号"
@@ -1331,7 +1351,7 @@ msgstr "需要重启"
 msgid "Requires %s"
 msgstr "需要 %s"
 
-#: src/platforms/game-boy/game-boy-screen-set.vala:12
+#: src/platforms/game-boy/game-boy-screen-set.vala:15
 msgid "Game Boy Light"
 msgstr "Game Boy Light"
 
@@ -3305,6 +3325,9 @@ msgstr "添加游戏失败：%s"
 msgid "Game Added"
 msgstr "游戏已添加"
 
+#~ msgid "Game Boy Pocket (MGB) boot ROM"
+#~ msgstr "Game Boy Pocket（MGB）启动 ROM"
+
 #~ msgid "Use Default"
 #~ msgstr "使用默认值"
 
@@ -3314,10 +3337,6 @@ msgstr "游戏已添加"
 #, c-format
 #~ msgid "%s"
 #~ msgstr "%s"
-
-#, c-format
-#~ msgid "Failed to open file: %s"
-#~ msgstr "打开文件失败：%s"
 
 #~ msgid "cross"
 #~ msgstr "交叉"
