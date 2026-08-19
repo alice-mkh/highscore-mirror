@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-18 08:28+0000\n"
-"PO-Revision-Date: 2026-08-18 19:53+0300\n"
+"POT-Creation-Date: 2026-08-18 22:20+0000\n"
+"PO-Revision-Date: 2026-08-19 19:08+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -216,38 +216,38 @@ msgstr "Не знайдено ядра %s"
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:924
+#: src/display/display-page.vala:928
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:975
+#: src/display/display-page.vala:979
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:985
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:982
+#: src/display/display-page.vala:986
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:984
+#: src/display/display-page.vala:988
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:1050 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:1054 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:1065 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -255,33 +255,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1100
+#: src/display/display-page.vala:1104
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1275
+#: src/display/display-page.vala:1279
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1301
+#: src/display/display-page.vala:1305
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1333
+#: src/display/display-page.vala:1337
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1347
+#: src/display/display-page.vala:1351
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1348
+#: src/display/display-page.vala:1352
+#: src/platforms/game-boy/game-boy-printer-popup.vala:105
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1351
+#: src/display/display-page.vala:1355
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -1298,7 +1299,6 @@ msgid "Game Boy"
 msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:11
-#| msgid "Game Boy (DMG) boot ROM"
 msgid "Game Boy boot ROM"
 msgstr "Game Boy, завантажувальний ROM"
 
@@ -1328,6 +1328,32 @@ msgstr "Super Game Boy"
 #: src/platforms/game-boy/game-boy-model.vala:54
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:16
+#| msgid "Game Boy Light"
+msgid "Game Boy Printer"
+msgstr "Game Boy Printer"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
+#| msgid "Scanning…"
+msgid "Printing…"
+msgstr "Друк…"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+msgid "Prints"
+msgstr "Відбитки"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#, c-format
+#| msgid "Failed to save screenshot: %s"
+msgid "Failed to save print: %s"
+msgstr "Не вдалося зберегти відбиток: %s"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#, c-format
+#| msgid "Failed to open file: %s"
+msgid "Failed to open print: %s"
+msgstr "Не вдалося відкрити відбиток: %s"
 
 #: src/platforms/game-boy/game-boy-properties.blp:7
 msgid "Model"
@@ -1369,7 +1395,6 @@ msgid "R Button"
 msgstr "Кнопка R"
 
 #: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
-#| msgid "Game Boy Advance"
 msgid "Game Boy Advance BIOS"
 msgstr "Game Boy Advance, BIOS"
 
@@ -2430,7 +2455,6 @@ msgid "Required"
 msgstr "Обов'язкове"
 
 #: src/preferences/firmware/preferences-firmware-page.blp:30
-#| msgid "Option"
 msgid "Optional"
 msgstr "Необов'язкове"
 
@@ -3352,10 +3376,6 @@ msgstr "Додано гру"
 #, c-format
 #~ msgid "%s"
 #~ msgstr "%s"
-
-#, c-format
-#~ msgid "Failed to open file: %s"
-#~ msgstr "Не вдалося відкрити файл: %s"
 
 #~ msgid "cross"
 #~ msgstr "cross"
