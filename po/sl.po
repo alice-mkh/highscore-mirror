@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-18 08:28+0000\n"
-"PO-Revision-Date: 2026-08-18 12:44+0200\n"
+"POT-Creation-Date: 2026-08-18 22:20+0000\n"
+"PO-Revision-Date: 2026-08-19 08:57+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -217,38 +217,38 @@ msgstr "Jedra %s ni možno najti"
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:924
+#: src/display/display-page.vala:928
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka stanja ni uspelo: %s"
 
-#: src/display/display-page.vala:975
+#: src/display/display-page.vala:979
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:985
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
-#: src/display/display-page.vala:982
+#: src/display/display-page.vala:986
 msgid "Press Restart to continue"
 msgstr "Pritisnite Ponovno zaženi za nadaljevanje"
 
-#: src/display/display-page.vala:984
+#: src/display/display-page.vala:988
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/display/display-page.vala:1050 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:1054 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:1065 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -256,33 +256,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1100
+#: src/display/display-page.vala:1104
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1275
+#: src/display/display-page.vala:1279
 msgid "Click to view controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1301
+#: src/display/display-page.vala:1305
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1333
+#: src/display/display-page.vala:1337
 msgid "Saving Screenshot"
 msgstr "Shranjevanje posnetka zaslona"
 
-#: src/display/display-page.vala:1347
+#: src/display/display-page.vala:1351
 msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1348
+#: src/display/display-page.vala:1352
+#: src/platforms/game-boy/game-boy-printer-popup.vala:105
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1351
+#: src/display/display-page.vala:1355
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -1323,6 +1324,28 @@ msgstr "Super Game Boy"
 #: src/platforms/game-boy/game-boy-model.vala:54
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:16
+msgid "Game Boy Printer"
+msgstr "Game Boy Printer"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
+msgid "Printing…"
+msgstr "Tiskanje ..."
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+msgid "Prints"
+msgstr "Tiskovine"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#, c-format
+msgid "Failed to save print: %s"
+msgstr "Natisnjenega ni bilo mogoče shraniti: %s"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#, c-format
+msgid "Failed to open print: %s"
+msgstr "Natisnjenega ni bilo mogoče odpreti: %s"
 
 #: src/platforms/game-boy/game-boy-properties.blp:7
 msgid "Model"
