@@ -11,7 +11,7 @@ float getRFNoise(vec2 uv) {
   float waves = sin((uv.x + float(u_phase) * 0.4) * 201.0 * PI + uv.y * 100.0);
   float noise = rand(uv + vec2(0.0, 1.0 + float(u_phase) * 0.1));
 
-  float volume = clamp(abs(u_volume), 0.0, 1.0);
+  float audioLevel = clamp(abs(u_audioLevel), 0.0, 1.0);
 
-  return noiseLevel * (noise - waves * volume);
+  return noiseLevel * (noise - waves * audioLevel);
 }

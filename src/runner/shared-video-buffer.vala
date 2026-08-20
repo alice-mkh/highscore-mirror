@@ -26,7 +26,7 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         Hs.Border overscan;
         Colorburst colorburst;
 
-        double volume;
+        double audio_level;
     }
 
     private Metadata* metadata;
@@ -151,8 +151,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         return metadata.colorburst;
     }
 
-    public double get_volume () {
-        return metadata.volume;
+    public double get_audio_level () {
+        return metadata.audio_level;
     }
 
     public bool is_empty () {
@@ -199,8 +199,8 @@ public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
         metadata.aspect_ratio = aspect_ratio;
     }
 
-    public void set_volume (double volume) {
-        metadata.volume = volume;
+    public void set_audio_level (double audio_level) {
+        metadata.audio_level = audio_level;
     }
 #endif
 }

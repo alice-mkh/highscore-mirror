@@ -361,8 +361,8 @@ uniform int u_platform;
 // Current region. Possible values: REGION_NTSC, REGION_PAL, REGION_UNKNOWN
 uniform int u_region;
 
-// Current audio volume. Can be used to create audio visualization
-uniform float u_volume;
+// Current audio level. Can be used to create audio visualization
+uniform float u_audioLevel;
 ```
 
 # Deinterlace pass uniforms

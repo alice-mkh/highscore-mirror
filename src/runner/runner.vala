@@ -353,14 +353,14 @@ public class Highscore.Runner : Object {
         var interlacing = video_buffer.get_interlacing_mode ();
         var overscan = video_buffer.get_overscan ();
         var colorburst = video_buffer.get_colorburst ();
-        double volume = video_buffer.get_volume ();
+        double audio_level = video_buffer.get_audio_level ();
 
         if (dmabufs != null) {
             video_buffer.unlock ();
 
             push_frame (new Frame (
                 null, which, new_frame_number, region, aspect_ratio, flipped,
-                interlacing, overscan, colorburst, volume
+                interlacing, overscan, colorburst, audio_level
             ));
 
             redraw ();
@@ -407,7 +407,7 @@ public class Highscore.Runner : Object {
 
         push_frame (new Frame (
             texture, -1, new_frame_number, region, aspect_ratio, flipped,
-            interlacing, overscan, colorburst, volume
+            interlacing, overscan, colorburst, audio_level
         ));
 
         redraw ();

@@ -98,7 +98,7 @@ public class Highscore.VideoFilter : Object {
         public Colorburst colorburst;
         public VideoFilterPlatform platform;
         public Hs.Region region;
-        public double volume;
+        public double audio_level;
     }
 
     private class ScreenData {
@@ -742,7 +742,7 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_int ("u_platform", frame_data.platform);
         shader.set_uniform_int ("u_region", frame_data.region);
 
-        shader.set_uniform_float ("u_volume", (float) frame_data.volume);
+        shader.set_uniform_float ("u_audioLevel", (float) frame_data.audio_level);
 
         var uniforms = description.get_uniforms ();
         if (uniforms != null) {
@@ -869,7 +869,7 @@ public class Highscore.VideoFilter : Object {
         data.overscan = metadata.overscan;
         data.colorburst = metadata.colorburst;
         data.region = metadata.region;
-        data.volume = metadata.volume;
+        data.audio_level = metadata.audio_level;
     }
 
     public void clear_frame_data (int frame) {

@@ -10,7 +10,7 @@ public class Highscore.Frame : Object {
     public Hs.InterlacingMode interlacing { get; construct; }
     public Hs.Border overscan { get; construct; }
     public Colorburst colorburst { get; construct; }
-    public double volume { get; construct; }
+    public double audio_level { get; construct; }
 
     public Frame (
         Gdk.Texture? texture,
@@ -22,7 +22,7 @@ public class Highscore.Frame : Object {
         Hs.InterlacingMode interlacing,
         Hs.Border overscan,
         Colorburst colorburst,
-        double volume
+        double audio_level
     ) {
         Object (
             texture: texture,
@@ -34,7 +34,7 @@ public class Highscore.Frame : Object {
             interlacing: interlacing,
             overscan: overscan,
             colorburst: colorburst,
-            volume: volume
+            audio_level: audio_level
         );
     }
 
@@ -49,7 +49,7 @@ public class Highscore.Frame : Object {
             this.interlacing,
             this.overscan,
             this.colorburst,
-            this.volume
+            this.audio_level
         );
     }
 }

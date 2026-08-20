@@ -32,7 +32,7 @@ uniform int u_region;
 uniform vec4 u_overscan;
 uniform bool u_cropOverscan;
 uniform vec3 u_colorburst;
-uniform float u_volume;
+uniform float u_audioLevel;
 
 uniform bool u_interlaced;
 uniform int u_field;

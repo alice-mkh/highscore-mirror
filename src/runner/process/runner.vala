@@ -38,7 +38,7 @@ public class Highscore.Runner : Object {
 
     private List<void*> scheduled_adjusts;
 
-    private double last_volume;
+    private double last_audio_level;
     private int last_frame;
     private int current_buffer;
 
@@ -168,11 +168,11 @@ public class Highscore.Runner : Object {
             video_buffer.set_region (core.get_region ());
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
 
-            var volume = player.get_level ();
-            video_buffer.set_volume (
-                ((last_volume - volume) * 10.0).clamp (-1.0, 1.0)
+            var audio_level = player.get_level ();
+            video_buffer.set_audio_level (
+                ((last_audio_level - audio_level) * 10.0).clamp (-1.0, 1.0)
             );
-            last_volume = volume;
+            last_audio_level = audio_level;
 
             video_buffer.unlock ();
 
