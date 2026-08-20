@@ -11,6 +11,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
     public string title { get; set; }
     public string? description { get; set; }
     public bool loading { get; set; }
+    public bool auto_dismiss { get; set; default = true; }
     public bool activatable { get; set; default = true; }
 
     [GtkChild]
@@ -27,13 +28,14 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     construct {
         notify["icon-name"].connect (update_icon);
+
         notify["loading"].connect (() => {
             update_icon ();
+            update_timer ();
+        });
 
-            if (loading)
-                clear_timer ();
-            else
-                start_timer ();
+        notify["auto-dismiss"].connect (() => {
+            update_timer ();
         });
 
         notify["activatable"].connect (() => {
@@ -49,6 +51,13 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     ~NotificationPopup () {
         clear_timer ();
+    }
+
+    private void update_timer () {
+        if (!auto_dismiss || loading)
+            clear_timer ();
+        else
+            start_timer ();
     }
 
     private void update_icon () {
@@ -108,7 +117,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     [GtkCallback]
     private void leave_cb () {
-        if (!hiding && !loading)
+        if (!hiding && auto_dismiss && !loading)
             start_timer ();
     }
 
@@ -118,7 +127,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
     }
 
     public void start () {
-        if (!loading)
+        if (auto_dismiss && !loading)
             start_timer ();
     }
 }

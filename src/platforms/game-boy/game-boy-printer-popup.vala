@@ -2,10 +2,11 @@
 
 public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
     public unowned Runner runner { get; construct; }
-    public Gdk.Texture texture { get; construct; }
+    public Gdk.Texture texture { get; set; }
 
     private File? file;
-    private bool finished;
+    private bool saved;
+    private bool opening;
 
     public PrinterPopup (Runner runner, Gdk.Texture texture) {
         Object (runner: runner, texture: texture);
@@ -14,15 +15,11 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
     construct {
         icon_name = "image-x-generic-symbolic";
         title = _("Game Boy Printer");
-        description = _("Printing…");
-        loading = true;
-        activatable = false;
+        auto_dismiss = false;
 
         clicked.connect (() => {
             open_print.begin ();
         });
-
-        save.begin ();
     }
 
     private async File select_destination () throws Error {
@@ -55,9 +52,25 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
         return FileUtils.get_file_with_unique_name (prints_dir, file_basename);
     }
 
+    public void start_printing () {
+        loading = true;
+        activatable = false;
+        description = _("Printing…");
+        saved = false;
+
+        save.begin ();
+    }
+
+    public void done () {
+        loading = false;
+        activatable = true;
+        description = _("Click to open");
+    }
+
     private async void save () {
         try {
-            var file = yield select_destination ();
+            if (file == null)
+                file = yield select_destination ();
 
             var downloader = new Gdk.TextureDownloader (texture);
             downloader.set_format (G8);
@@ -75,10 +88,10 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
                 encoded_bytes, null, false, REPLACE_DESTINATION, null, null
             );
 
-            this.file = file;
+            saved = true;
 
-            if (finished)
-                finish ();
+            if (opening)
+                yield open_print ();
         } catch (Error e) {
             runner.show_toast (new Adw.Toast.format (
                 _("Failed to save print: %s"),
@@ -89,23 +102,12 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
         }
     }
 
-    public void done () {
-        finished = true;
-
-        if (file != null)
-            finish ();
-    }
-
-    private void finish () {
-        if (!loading)
-            return;
-
-        loading = false;
-        activatable = true;
-        description = _("Click to open");
-    }
-
     private async void open_print () {
+        if (!saved) {
+            opening = true;
+            return;
+        }
+
         if (file == null)
             return;
 

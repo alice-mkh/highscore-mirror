@@ -1,10 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
+    private const uint PRINT_WIDTH = 160;
+
     public Hs.GameBoyModel model { get; private set; }
 
     private Settings settings;
     private PrinterPopup? printer_popup;
+    private Array<uint8>? print_buffer;
 
     public RunnerDelegate (Runner runner) {
         Object (runner: runner);
@@ -37,10 +40,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         if (hard)
             yield reset_model ();
 
-        if (printer_popup != null) {
+        if (printer_popup != null)
             printer_popup.dismissed ();
-            printer_popup = null;
-        }
     }
 
     public override async void before_load_state (SnapshotPlatformMetadata? metadata) throws Error {
@@ -52,10 +53,8 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_model (model);
         yield setup_printer ();
 
-        if (printer_popup != null) {
+        if (printer_popup != null)
             printer_popup.dismissed ();
-            printer_popup = null;
-        }
     }
 
     public override async void save_state (SnapshotPlatformMetadata metadata) throws Error {
@@ -85,18 +84,52 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_accessory (PRINTER);
     }
 
-    private void print_started_cb (uint8[] data, uint width, uint height) {
-        var bytes = new Bytes (data);
-        var print = new Gdk.MemoryTexture ((int) width, (int) height, G8, bytes, width);
+    private void print_started_cb (uint8[] data, uint top_margin, uint bottom_margin) {
+        if (print_buffer == null)
+            print_buffer = new Array<uint8> ();
 
-        if (printer_popup != null)
-            printer_popup.dismissed ();
+        uint pos = print_buffer.length;
+        uint size = data.length + PRINT_WIDTH * (top_margin + bottom_margin);
+        print_buffer.set_size (pos + size);
 
-        printer_popup = new PrinterPopup (runner, print);
-        runner.show_notification (printer_popup);
+        Posix.memset (&((uint8[]) print_buffer.data)[pos], 0xFF, PRINT_WIDTH * top_margin);
+        pos += PRINT_WIDTH * top_margin;
+
+        Posix.memcpy (&((uint8[]) print_buffer.data)[pos], data, data.length);
+        pos += data.length;
+
+        Posix.memset (&((uint8[]) print_buffer.data)[pos], 0xFF, PRINT_WIDTH * bottom_margin);
+
+        var bytes = new Bytes (print_buffer.data);
+        uint height = print_buffer.length / PRINT_WIDTH;
+        var print = new Gdk.MemoryTexture (
+            (int) PRINT_WIDTH, (int) height, G8, bytes, PRINT_WIDTH
+        );
+
+        if (printer_popup != null) {
+            printer_popup.texture = print;
+        } else {
+            printer_popup = new PrinterPopup (runner, print);
+            runner.show_notification (printer_popup);
+
+            printer_popup.clicked.connect (() => {
+                printer_popup = null;
+                print_buffer = null;
+            });
+
+            printer_popup.dismissed.connect (() => {
+                printer_popup = null;
+                print_buffer = null;
+            });
+        }
+
+        printer_popup.start_printing ();
     }
 
     private void print_done_cb () {
+        if (printer_popup == null)
+            return;
+
         printer_popup.done ();
     }
 }
