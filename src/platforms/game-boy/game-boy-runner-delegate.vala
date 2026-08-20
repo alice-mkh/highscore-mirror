@@ -92,13 +92,15 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         uint size = data.length + PRINT_WIDTH * (top_margin + bottom_margin);
         print_buffer.set_size (pos + size);
 
-        Posix.memset (&((uint8[]) print_buffer.data)[pos], 0xFF, PRINT_WIDTH * top_margin);
+        uint8[] buffer_data = (uint8[]) print_buffer.data;
+
+        Posix.memset (&buffer_data[pos], 0xFF, PRINT_WIDTH * top_margin);
         pos += PRINT_WIDTH * top_margin;
 
-        Posix.memcpy (&((uint8[]) print_buffer.data)[pos], data, data.length);
+        Posix.memcpy (&buffer_data[pos], data, data.length);
         pos += data.length;
 
-        Posix.memset (&((uint8[]) print_buffer.data)[pos], 0xFF, PRINT_WIDTH * bottom_margin);
+        Posix.memset (&buffer_data[pos], 0xFF, PRINT_WIDTH * bottom_margin);
 
         var bytes = new Bytes (print_buffer.data);
         uint height = print_buffer.length / PRINT_WIDTH;
