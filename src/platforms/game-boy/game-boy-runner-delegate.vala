@@ -84,7 +84,7 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         yield proxy.set_accessory (PRINTER);
     }
 
-    private void print_started_cb (uint8[] data, uint top_margin, uint bottom_margin) {
+    private void print_started_cb (uint8[] data, uint top_margin, uint bottom_margin, uint exposure) {
         if (print_buffer == null)
             print_buffer = new Array<uint8> ();
 
@@ -95,7 +95,16 @@ public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
         Posix.memset (& ((uint8[]) print_buffer.data)[pos], 0xFF, PRINT_WIDTH * top_margin);
         pos += PRINT_WIDTH * top_margin;
 
-        Posix.memcpy (& ((uint8[]) print_buffer.data)[pos], data, data.length);
+        double floor = Adw.lerp (0x40, 0x0, exposure / 127.0);
+
+        for (int i = 0; i < data.length; i++) {
+            double brightness = data[i] / 255.0;
+            uint8 color = (uint8) Math.round (Adw.lerp (floor, 0xFF, brightness));
+            color = color.clamp (0, 0xFF);
+
+            ((uint8[]) print_buffer.data)[pos + i] = color;
+        }
+
         pos += data.length;
 
         Posix.memset (& ((uint8[]) print_buffer.data)[pos], 0xFF, PRINT_WIDTH * bottom_margin);

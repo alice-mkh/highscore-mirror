@@ -3,7 +3,7 @@
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
 public class Highscore.GameBoy.Server : PlatformServer {
-    public signal void print_started (uint8[] data, uint top_margin, uint bottom_margin);
+    public signal void print_started (uint8[] data, uint top_margin, uint bottom_margin, uint exposure);
     public signal void print_done ();
 
     public Server (Runner runner) {
@@ -12,8 +12,8 @@ public class Highscore.GameBoy.Server : PlatformServer {
 
     construct {
         var gb_core = core as Hs.GameBoyCore;
-        gb_core.print_started.connect ((bytes, top_margin, bottom_margin) => {
-            print_started (bytes.get_data (), top_margin, bottom_margin);
+        gb_core.print_started.connect ((bytes, top_margin, bottom_margin, exposure) => {
+            print_started (bytes.get_data (), top_margin, bottom_margin, exposure);
         });
         gb_core.print_done.connect (() => {
             print_done ();
@@ -32,7 +32,7 @@ public class Highscore.GameBoy.Server : PlatformServer {
 }
 #else
 public interface Highscore.GameBoy.Proxy : Object {
-    public signal void print_started (uint8[] data, uint top_margin, uint bottom_margin);
+    public signal void print_started (uint8[] data, uint top_margin, uint bottom_margin, uint exposure);
     public signal void print_done ();
 
     public abstract async void set_model (Hs.GameBoyModel model) throws Error;
