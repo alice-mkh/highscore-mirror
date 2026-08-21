@@ -49,7 +49,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
       if (abs(test.y) < 0.01 && abs(test.z) < 0.01)
         return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 
-      vec2 dx = vec2(u_passOutputYUVSize.z * -0.4, 0.0);
+      vec2 dx = vec2(u_passOutputYUVSize.z * -0.425, 0.0);
 
       return texture(u_passOutputYUV, uv + dx);
     }
