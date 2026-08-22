@@ -71,7 +71,7 @@ fullscreen-view .top-bar {
   background-image: none;
 }
 
-window.fullscreen .top-bar {
+window.fullscreen fullscreen-view .top-bar {
   text-shadow: 0 0 16px rgb(0 0 0 / 70%);
   -gtk-icon-shadow: 0 0 16px rgb(0 0 0 / 70%);
 }
