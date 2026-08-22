@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore gnome-40\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-07-25 09:09+0000\n"
-"PO-Revision-Date: 2026-07-26 14:49+0500\n"
+"POT-Creation-Date: 2026-08-20 07:50+0000\n"
+"PO-Revision-Date: 2026-08-22 08:31+0500\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <Kazakh>\n"
 "Language: kk\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: data/app.drey.Highscore.desktop.in.in:2
 #: data/app.drey.Highscore.metainfo.xml.in.in:12 src/library/library-page.blp:114
-#: src/runner/process/main.vala:13 src/main-window.blp:5 src/main-window.vala:83
+#: src/runner/process/main.vala:14 src/main-window.blp:5 src/main-window.vala:83
 #: src/standalone-window.blp:5
 msgid "Highscore"
 msgstr "Highscore"
@@ -48,6 +48,24 @@ msgstr "Alice Mikhaylenko және т.б."
 msgid "No description"
 msgstr "Сипаттамасы жоқ"
 
+#: data/app.drey.Highscore.metainfo.xml.in.in:23
+#: data/app.drey.Highscore.metainfo.xml.in.in:27
+msgid "Game library"
+msgstr "Ойындар кітапханасы"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:32
+msgid "Running a game"
+msgstr "Ойынды іске қосу"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:37
+msgid "Overlay menu"
+msgstr "Қабаттастыру мәзірі"
+
+#: data/app.drey.Highscore.metainfo.xml.in.in:42
+#: data/app.drey.Highscore.metainfo.xml.in.in:46
+msgid "Changing controls"
+msgstr "Басқаруды өзгерту"
+
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
 #: src/preferences/general/preferences-general-page.blp:16
@@ -58,7 +76,7 @@ msgstr "Кітапхана"
 #: src/display/display-page.blp:288
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:802 src/library/library-page.vala:805
+#: src/library/library-page.vala:825 src/library/library-page.vala:828
 msgid "Back"
 msgstr "Артқа"
 
@@ -99,7 +117,7 @@ msgid "_Properties"
 msgstr "Қа_сиеттер"
 
 #: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:154
+#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:175
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Баптаулар"
@@ -133,17 +151,17 @@ msgstr "Ойынды сақтау сәтсіз аяқталды: %s"
 msgid "Failed to save before loading: %s"
 msgstr "Жүктеу алдында сақтау сәтсіз аяқталды: %s"
 
-#: src/display/display-page.vala:575
+#: src/display/display-page.vala:573
 #: src/preferences/cores/preferences-cores-page.vala:158
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "URI ашу сәтсіз аяқталды: %s"
 
-#: src/display/display-page.vala:625
+#: src/display/display-page.vala:623
 msgid "Install firmware to run the game"
 msgstr "Ойынды іске қосу үшін микробағдарламаны орнатыңыз"
 
-#: src/display/display-page.vala:627
+#: src/display/display-page.vala:625
 #, c-format
 msgid "Install %s to run the game"
 msgstr "Ойынды іске қосу үшін %s орнатыңыз"
@@ -161,7 +179,7 @@ msgstr "Микробағдарлама табылмады"
 msgid "Install _Firmware"
 msgstr "Микробағдарламаны _орнату"
 
-#: src/display/display-page.vala:652 src/application.vala:384
+#: src/display/display-page.vala:652 src/application.vala:375
 msgid "Unable to run the game"
 msgstr "Ойынды іске қосу мүмкін емес"
 
@@ -170,64 +188,64 @@ msgstr "Ойынды іске қосу мүмкін емес"
 msgid "Failed to start the game: %s"
 msgstr "Ойынды бастау сәтсіз аяқталды: %s"
 
-#: src/display/display-page.vala:744
+#: src/display/display-page.vala:787
 msgid "Unable to stop core"
 msgstr "Өзек жұмысын тоқтату мүмкін емес"
 
-#: src/display/display-page.vala:778 src/display/display-page.vala:793
+#: src/display/display-page.vala:821 src/display/display-page.vala:836
 msgid "Missing Core"
 msgstr "Өзек табылмады"
 
-#: src/display/display-page.vala:779
+#: src/display/display-page.vala:822
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Ойынды іске қосу үшін %s кеңейтуін орнатыңыз"
 
-#: src/display/display-page.vala:781
+#: src/display/display-page.vala:824
 msgid "Install _Extension"
 msgstr "_Кеңейтуді орнату"
 
-#: src/display/display-page.vala:794
+#: src/display/display-page.vala:837
 #, c-format
 msgid "No %s core found"
 msgstr "%s өзегі табылмады"
 
-#: src/display/display-page.vala:816 src/display/secondary-window.vala:193
+#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "Ойын жұмысы күтпеген жерден аяқталды"
 
-#: src/display/display-page.vala:881
+#: src/display/display-page.vala:928
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Снапшотты жүктеу сәтсіз аяқталды: %s"
 
-#: src/display/display-page.vala:932
+#: src/display/display-page.vala:979
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Деректерді сақтау және тоқтату сәтсіз аяқталды: %s"
 
-#: src/display/display-page.vala:938
+#: src/display/display-page.vala:985
 msgid "Game Powered Off"
 msgstr "Ойын қуаты сөндірілді"
 
-#: src/display/display-page.vala:939
+#: src/display/display-page.vala:986
 msgid "Press Restart to continue"
 msgstr "Жалғастыру үшін қайта іске қосыңыз"
 
-#: src/display/display-page.vala:941
+#: src/display/display-page.vala:988
 msgid "Restart"
 msgstr "Қайта іске қосу"
 
-#: src/display/display-page.vala:1007 src/display/secondary-window.vala:158
+#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – Аялдатылды"
 
-#: src/display/display-page.vala:1011 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Аялдатылды"
 
-#: src/display/display-page.vala:1022 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -235,33 +253,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1057
+#: src/display/display-page.vala:1104
 #, c-format
 msgid "Playing %s"
 msgstr "%s ойнатылуда"
 
-#: src/display/display-page.vala:1232
+#: src/display/display-page.vala:1279
 msgid "Click to view controls"
 msgstr "Басқару тетіктерін көру үшін шертіңіз"
 
-#: src/display/display-page.vala:1258
+#: src/display/display-page.vala:1305
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Скриншотты ашу сәтсіз аяқталды: %s"
 
-#: src/display/display-page.vala:1290
+#: src/display/display-page.vala:1337
 msgid "Saving Screenshot"
 msgstr "Скриншотты сақтау"
 
-#: src/display/display-page.vala:1304
+#: src/display/display-page.vala:1351
 msgid "Screenshot Saved"
 msgstr "Скриншот сақталды"
 
-#: src/display/display-page.vala:1305
+#: src/display/display-page.vala:1352
+#: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "Ашу үшін шертіңіз"
 
-#: src/display/display-page.vala:1308
+#: src/display/display-page.vala:1355
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Скриншотты сақтау сәтсіз аяқталды: %s"
@@ -307,7 +326,7 @@ msgid "Face Buttons"
 msgstr "Негізгі батырмалар"
 
 #: src/display/overlay-menu/controls/controls-preview-gamepad.vala:515
-#: src/input/controls-config.vala:222
+#: src/input/controls-config.vala:225
 #: src/platforms/nintendo-64/nintendo-64-controller-set.vala:20
 msgid "C Buttons"
 msgstr "C батырмалары"
@@ -349,7 +368,7 @@ msgstr "Басқару тетіктерін кейінірек кез келге
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:798
+#: src/library/library-page.vala:821
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-set.vala:32
 #: src/platforms/game-boy-advance/game-boy-advance-controller-set.vala:40
@@ -371,11 +390,11 @@ msgstr "Скриншоттар"
 msgid "Not a firmware"
 msgstr "Микробағдарлама емес"
 
-#: src/input/controls-config.vala:225
+#: src/input/controls-config.vala:228
 msgid "Control Pad and L"
 msgstr "Басқару панелі және L"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:231
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -388,7 +407,7 @@ msgstr "Басқару панелі және L"
 msgid "Right Stick"
 msgstr "Оң жақ стик"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:234
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -775,7 +794,7 @@ msgid "None"
 msgstr "Ешқандай"
 
 #: src/input/input-device-manager.vala:58
-#: src/preferences/general/preferences-general-page.vala:89
+#: src/preferences/general/preferences-general-page.vala:97
 #, c-format
 msgid "Auto (%s)"
 msgstr "Авто (%s)"
@@ -868,8 +887,8 @@ msgstr "_Қоқыс шелегіне тастау"
 msgid "Scanning…"
 msgstr "Сканерлеу…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1000
-#: src/properties/properties-main-page.vala:83 src/snapshot/snapshot-row.vala:54
+#: src/library/library-page.blp:65 src/library/library-page.vala:1023
+#: src/properties/properties-main-page.vala:80 src/snapshot/snapshot-row.vala:54
 #: src/welcome/welcome-library-page.blp:80 src/widgets/progress-dialog.blp:23
 msgid "_Cancel"
 msgstr "_Бас тарту"
@@ -890,8 +909,8 @@ msgstr "Ойындарды іздеу"
 msgid "Open Library Folder"
 msgstr "Кітапхана бумасын ашу"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:636
-#: src/library/library-page.vala:666
+#: src/library/library-page.blp:237 src/library/library-page.vala:659
+#: src/library/library-page.vala:689
 msgid "No Games Found"
 msgstr "Ойындар табылмады"
 
@@ -899,16 +918,16 @@ msgstr "Ойындар табылмады"
 msgid "_Rescan Library"
 msgstr "Кітапхананы қайта _сканерлеу"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:634
-#: src/application.vala:216
+#: src/library/library-page.vala:25 src/library/library-page.vala:657
+#: src/application.vala:207
 msgid "All Games"
 msgstr "Барлық ойындар"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:644
+#: src/library/library-page.vala:29 src/library/library-page.vala:667
 msgid "Recently Played"
 msgstr "Жақында ойналған"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:654
+#: src/library/library-page.vala:33 src/library/library-page.vala:677
 msgid "Starred"
 msgstr "Таңдаулы"
 
@@ -916,103 +935,103 @@ msgstr "Таңдаулы"
 msgid "Firmware Missing"
 msgstr "Микробағдарлама табылмады"
 
-#: src/library/library-page.vala:507
+#: src/library/library-page.vala:530
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:295
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "Файлдарда көрсету сәтсіз аяқталды: %s"
 
-#: src/library/library-page.vala:517 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:540 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "%u ойын табылды"
 
-#: src/library/library-page.vala:566 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:589 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "Бас тартылуда…"
 
-#: src/library/library-page.vala:618
+#: src/library/library-page.vala:641
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "Ойын файлының кеңейтілімдері: %s"
 
-#: src/library/library-page.vala:637 src/library/library-page.vala:667
+#: src/library/library-page.vala:660 src/library/library-page.vala:690
 msgid "Add some games to your library"
 msgstr "Кітапханаңызға ойындар қосыңыз"
 
-#: src/library/library-page.vala:646
+#: src/library/library-page.vala:669
 msgid "No Recent Games"
 msgstr "Соңғы ойнатылған ойындар жоқ"
 
-#: src/library/library-page.vala:647
+#: src/library/library-page.vala:670
 msgid "Games will appear here if you play them"
 msgstr "Ойнаған ойындарыңыз осында пайда болады"
 
-#: src/library/library-page.vala:656
+#: src/library/library-page.vala:679
 msgid "No Starred Games"
 msgstr "Таңдаулы ойындар жоқ"
 
-#: src/library/library-page.vala:657
+#: src/library/library-page.vala:680
 msgid "Starred games will appear here"
 msgstr "Таңдаулы ойындар осында пайда болады"
 
-#: src/library/library-page.vala:804
+#: src/library/library-page.vala:827
 msgid "Run"
 msgstr "Іске қосу"
 
-#: src/library/library-page.vala:888
+#: src/library/library-page.vala:911
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "‘%s’ соңғылардан өшірілді"
 
-#: src/library/library-page.vala:891
+#: src/library/library-page.vala:914
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "‘%s’ қоқыс шелегіне тасталды"
 
-#: src/library/library-page.vala:894
+#: src/library/library-page.vala:917
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "‘%s’ таңдаулыдан алып тасталды"
 
-#: src/library/library-page.vala:902
+#: src/library/library-page.vala:925
 msgid "_Undo"
 msgstr "_Болдырмау"
 
-#: src/library/library-page.vala:913
+#: src/library/library-page.vala:936
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "<span font_features='tnum=1'>%d</span> ойын соңғылардан өшірілді"
 
-#: src/library/library-page.vala:920
+#: src/library/library-page.vala:943
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "<span font_features='tnum=1'>%d</span> ойын қоқыс шелегіне тасталды"
 
-#: src/library/library-page.vala:927
+#: src/library/library-page.vala:950
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "<span font_features='tnum=1'>%d</span> ойын таңдаулыдан алып тасталды"
 
-#: src/library/library-page.vala:981
+#: src/library/library-page.vala:1004
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "Қоқыс шелегіне тастау сәтсіз аяқталды: %s"
 
-#: src/library/library-page.vala:996
+#: src/library/library-page.vala:1019
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "‘%s’ өшіру керек пе?"
 
-#: src/library/library-page.vala:997
+#: src/library/library-page.vala:1020
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "Бұл ойынды қоқыс шелегіне тастау мүмкін емес. Біржола өшіру керек пе?"
 
-#: src/library/library-page.vala:1001 src/snapshot/snapshot-row.blp:103
+#: src/library/library-page.vala:1024 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "Ө_шіру"
 
@@ -1174,7 +1193,8 @@ msgid "Pause"
 msgstr "Аялдату"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
-#: src/widgets/reset-switch-row.vala:12
+#: src/widgets/reset-combo-row.vala:13 src/widgets/reset-switch-row.vala:21
+#: src/widgets/slider-row.blp:80
 msgid "Reset"
 msgstr "Ысыру"
 
@@ -1256,6 +1276,10 @@ msgstr "Диск жағын ауыстыру"
 msgid "Game Boy"
 msgstr "Game Boy"
 
+#: src/platforms/game-boy/game-boy-firmware-list.vala:11
+msgid "Game Boy boot ROM"
+msgstr "Game Boy жүктеу ROM-ы"
+
 #: src/platforms/game-boy/game-boy-model.vala:46
 #: src/platforms/game-boy/game-boy-screen-set.vala:13
 msgid "Game Boy Pocket"
@@ -1283,6 +1307,28 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
+msgid "Game Boy Printer"
+msgstr "Game Boy принтері"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:29
+msgid "Prints"
+msgstr "Басып шығарылғандар"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:58
+msgid "Printing…"
+msgstr "Басып шығарылуда…"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:97
+#, c-format
+msgid "Failed to save print: %s"
+msgstr "Басып шығарылғанды сақтау сәтсіз аяқталды: %s"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:129
+#, c-format
+msgid "Failed to open print: %s"
+msgstr "Басып шығарылғанды ашу сәтсіз аяқталды: %s"
+
 #: src/platforms/game-boy/game-boy-properties.blp:7
 msgid "Model"
 msgstr "Модель"
@@ -1291,7 +1337,7 @@ msgstr "Модель"
 #: src/platforms/master-system/master-system-properties.blp:13
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:14
-#: src/preferences/general/preferences-general-page.blp:71
+#: src/preferences/general/preferences-general-page.blp:76
 msgid "Requires restart"
 msgstr "Қайта іске қосуды талап етеді"
 
@@ -1322,6 +1368,10 @@ msgstr "L батырмасы"
 msgid "R Button"
 msgstr "R батырмасы"
 
+#: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
+msgid "Game Boy Advance BIOS"
+msgstr "Game Boy Advance BIOS-ы"
+
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:11
 msgid "GBA SP 101"
 msgstr "GBA SP 101"
@@ -1334,6 +1384,14 @@ msgstr "Түпнұсқа"
 #: src/platforms/game-boy-advance/game-boy-advance-screen-set.vala:15
 msgid "Dark"
 msgstr "Қараңғы"
+
+#: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
+msgid "Game Boy Color (CGB) boot ROM"
+msgstr "Game Boy Color (CGB) жүктеу ROM-ы"
+
+#: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
+msgid "Game Boy Advance (CGB-AGB) boot ROM"
+msgstr "Game Boy Advance (CGB-AGB) жүктеу ROM-ы"
 
 #: src/platforms/game-gear/game-gear-controller-set.vala:12
 #: src/platforms/game-gear/game-gear-platform.vala:7
@@ -1599,7 +1657,7 @@ msgstr "Rumble Pak"
 msgid "Emulation Mode"
 msgstr "Эмуляция режимі"
 
-#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:28
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:34
 msgid "Accurate mode is unavailable on this device"
 msgstr "Бұл құрылғыда дәлдік режимі қолжетімсіз"
 
@@ -1611,14 +1669,14 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "Аксессуарлар"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:145
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "Ойын баяулауда, өнімділік режиміне ауысуды қарастырыңыз"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:147
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
-#: src/properties/properties-preferences-page.blp:13
+#: src/properties/properties-preferences-page.blp:5
 msgid "Preferences"
 msgstr "Баптаулар"
 
@@ -1691,13 +1749,13 @@ msgstr "Экранды өзгерту"
 msgid "Close Lid"
 msgstr "Қақпағын жабу"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:69
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "Астыңғы экран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:69
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "Үстіңгі экран"
 
@@ -1705,15 +1763,15 @@ msgstr "Үстіңгі экран"
 msgid "DS Lite"
 msgstr "DS Lite"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:150
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:144
 msgid "Lid Closed"
 msgstr "Қақпақ жабық"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:151
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:145
 msgid "Open the lid to resume the game"
 msgstr "Ойынды жалғастыру үшін қақпақты ашыңыз"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:152
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:146
 msgid "Open Lid"
 msgstr "Қақпақты ашу"
 
@@ -2281,20 +2339,22 @@ msgstr "_Басқаруды қосу"
 msgid "Controls"
 msgstr "Басқару"
 
-#: src/preferences/controls/preferences-controls-page.blp:296
+#: src/preferences/controls/preferences-controls-page.blp:313
 #: src/preferences/video/tv-settings-page.blp:12
 #: src/preferences/video/video-filter-settings-page.blp:12
+#: src/properties/properties-preferences-page.blp:13
 msgid "Reset to Defaults"
 msgstr "Бастапқы күйге ысыру"
 
-#: src/preferences/controls/preferences-controls-page.blp:301
+#: src/preferences/controls/preferences-controls-page.blp:318
 #: src/preferences/input/preferences-gamepad-page.blp:11
 #: src/preferences/video/tv-settings-page.blp:17
 #: src/preferences/video/video-filter-settings-page.blp:17
+#: src/properties/properties-preferences-page.blp:18
 msgid "_Reset"
 msgstr "_Ысыру"
 
-#: src/preferences/controls/preferences-controls-page.vala:349
+#: src/preferences/controls/preferences-controls-page.vala:365
 msgid "Press a key or Escape to cancel"
 msgstr "Бас тарту үшін пернені немесе Escape басыңыз"
 
@@ -2345,12 +2405,12 @@ msgid "Extensions"
 msgstr "Кеңейтулер"
 
 #: src/preferences/cores/preferences-cores-page.blp:23
-#: src/preferences/firmware/firmware-row.vala:29
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Installed"
 msgstr "Орнатылды"
 
 #: src/preferences/cores/preferences-cores-page.vala:85
-#: src/preferences/firmware/firmware-row.vala:33
+#: src/preferences/firmware/firmware-row.vala:42
 msgid "Missing"
 msgstr "Жоқ"
 
@@ -2359,23 +2419,31 @@ msgstr "Жоқ"
 msgid "Auto"
 msgstr "Авто"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:15
+#: src/preferences/firmware/preferences-firmware-page.blp:19
 msgid "Drop Firmware to Install"
 msgstr "Орнату үшін микробағдарламаны осында тастаңыз"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:28
+#: src/preferences/firmware/preferences-firmware-page.blp:24
+msgid "Required"
+msgstr "Міндетті"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:30
+msgid "Optional"
+msgstr "Міндетті емес"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:44
 msgid "_Install Firmware"
 msgstr "Микробағдарламаны _орнату"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:53
+#: src/preferences/firmware/preferences-firmware-page.vala:69
 msgid "Select Firmware"
 msgstr "Микробағдарламаны таңдау"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:79
+#: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Replaced existing firmware"
 msgstr "Бар микробағдарлама алмастырылды"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:84
+#: src/preferences/firmware/preferences-firmware-page.vala:100
 #, c-format
 msgid "Error installing: %s"
 msgstr "Орнату қатесі: %s"
@@ -2402,44 +2470,51 @@ msgid "Always Use Dark Style"
 msgstr "Әрқашан қараңғы стильді қолдану"
 
 #: src/preferences/general/preferences-general-page.blp:47
-#: src/properties/properties-preferences-page.blp:43
 msgid "Game"
 msgstr "Ойын"
 
-#: src/preferences/general/preferences-general-page.blp:50
+#: src/preferences/general/preferences-general-page.blp:55
 msgid "Pause When Inactive"
 msgstr "Белсенді емес кезде аялдату"
 
-#: src/preferences/general/preferences-general-page.blp:55
-#: src/properties/properties-preferences-page.blp:46
+#: src/preferences/general/preferences-general-page.blp:60
+#: src/properties/properties-preferences-page.blp:54
 msgid "Load State on Startup"
 msgstr "Іске қосылғанда күйін жүктеу"
 
-#: src/preferences/general/preferences-general-page.blp:60
+#: src/preferences/general/preferences-general-page.blp:65
 msgid "Automatic Saving"
 msgstr "Автоматты сақтау"
 
-#: src/preferences/general/preferences-general-page.blp:61
+#: src/preferences/general/preferences-general-page.blp:66
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Ойын жүріп жатқанда әр 5 минут сайын снапшот жасау"
 
-#: src/preferences/general/preferences-general-page.blp:67
+#: src/preferences/general/preferences-general-page.blp:72
 msgid "Region"
 msgstr "Аймақ"
 
-#: src/preferences/general/preferences-general-page.blp:70
+#: src/preferences/general/preferences-general-page.blp:75
 msgid "Branding"
 msgstr "Бренд"
 
-#: src/preferences/general/preferences-general-page.vala:50
+#: src/preferences/general/preferences-general-page.vala:58
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "Кітапхана бумасын таңдау"
 
-#: src/preferences/general/preferences-general-page.vala:62
+#: src/preferences/general/preferences-general-page.vala:70
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "Кітапхана бумасын таңдау сәтсіз аяқталды: %s"
+
+#: src/preferences/general/volume-row.blp:4
+msgid "Volume"
+msgstr "Дыбыс деңгейі"
+
+#: src/preferences/general/volume-row.blp:19
+msgid "Toggle Mute"
+msgstr "Дыбысты сөндіру/қосу"
 
 #: src/preferences/input/gamepad-row.vala:34
 msgid "Connected"
@@ -2478,8 +2553,8 @@ msgstr "Егер ойындар баяуласа, осы баптауларды 
 
 #: src/preferences/video/preferences-video-page.blp:8
 #: src/preferences/preferences-dialog.blp:46
-#: src/properties/properties-preferences-page.vala:78
-#: src/properties/properties-preferences-page.vala:81
+#: src/properties/properties-preferences-page.vala:80
+#: src/properties/properties-preferences-page.vala:83
 msgid "Video"
 msgstr "Видео"
 
@@ -2489,25 +2564,25 @@ msgstr "Консоль"
 
 #: src/preferences/video/preferences-video-page.blp:19
 #: src/preferences/video/preferences-video-page.blp:76
-#: src/properties/properties-preferences-page.blp:54
-#: src/properties/properties-preferences-page.blp:123
+#: src/properties/properties-preferences-page.blp:62
+#: src/properties/properties-preferences-page.blp:119
 msgid "Filter"
 msgstr "Сүзгі"
 
 #: src/preferences/video/preferences-video-page.blp:37
 #: src/preferences/video/preferences-video-page.blp:94
-#: src/properties/properties-preferences-page.blp:78
-#: src/properties/properties-preferences-page.blp:147
+#: src/properties/properties-preferences-page.blp:81
+#: src/properties/properties-preferences-page.blp:138
 msgid "Settings"
 msgstr "Параметрлер"
 
 #: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:88
+#: src/properties/properties-preferences-page.blp:91
 msgid "Deinterlacing"
 msgstr "Деинтерлейсинг"
 
 #: src/preferences/video/preferences-video-page.blp:67
-#: src/properties/properties-preferences-page.blp:115
+#: src/properties/properties-preferences-page.blp:111
 msgid "Crop Overscan"
 msgstr "Overscan қиып жіберу"
 
@@ -2516,23 +2591,23 @@ msgid "Handheld"
 msgstr "Портативті"
 
 #: src/preferences/video/preferences-video-page.blp:104
+#: src/properties/properties-preferences-page.blp:148
 #: src/properties/properties-preferences-page.blp:157
-#: src/properties/properties-preferences-page.blp:169
 msgid "Color Correction"
 msgstr "Түсті түзету"
 
 #: src/preferences/video/preferences-video-page.blp:110
-#: src/properties/properties-preferences-page.blp:173
+#: src/properties/properties-preferences-page.blp:161
 msgid "Accessibility"
 msgstr "Арнайы мүмкіндіктер"
 
 #: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:176
+#: src/properties/properties-preferences-page.blp:164
 msgid "_Blend Frames"
 msgstr "Кадрларды арала_стыру"
 
 #: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:178
+#: src/properties/properties-preferences-page.blp:166
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr "Жыпылықтауды азайту үшін экранның елесін модельдеу"
 
@@ -2573,6 +2648,18 @@ msgstr "Реңк"
 msgid "Only applies to NTSC games"
 msgstr "Тек NTSC ойындарына қолданылады"
 
+#: src/preferences/video/tv-settings-page.blp:137
+msgid "CRT"
+msgstr "CRT"
+
+#: src/preferences/video/tv-settings-page.blp:140
+msgid "Blend Fields"
+msgstr "Өрістерді араластыру"
+
+#: src/preferences/video/tv-settings-page.blp:141
+msgid "Only applies to interlaced video"
+msgstr "Тек интерлейсті видеоға қолданылады"
+
 #: src/preferences/video/video-filter-settings-page.blp:5
 msgid "Filter Settings"
 msgstr "Сүзгі параметрлері"
@@ -2587,92 +2674,91 @@ msgstr "%s параметрлері"
 msgid "Properties"
 msgstr "Қасиеттер"
 
-#: src/properties/properties-main-page.blp:49
+#: src/properties/properties-main-page.blp:59
 msgid "Remove Custom Cover"
 msgstr "Жеке мұқабаны өшіру"
 
-#: src/properties/properties-main-page.blp:70
+#: src/properties/properties-main-page.blp:80
 msgid "Set Custom Cover…"
 msgstr "Жеке мұқабаны орнату…"
 
-#: src/properties/properties-main-page.blp:102
+#: src/properties/properties-main-page.blp:112
 msgid "Edit Title…"
 msgstr "Атауын түзету…"
 
-#: src/properties/properties-main-page.blp:129
+#: src/properties/properties-main-page.blp:140
 msgid "_Time Played"
 msgstr "Ойналған _уақыты"
 
-#: src/properties/properties-main-page.blp:142
+#: src/properties/properties-main-page.blp:153
 msgid "_Controls"
 msgstr "_Басқару"
 
-#: src/properties/properties-main-page.vala:79
+#: src/properties/properties-main-page.blp:164
+#: src/properties/properties-main-page.blp:186
+msgid "Modified"
+msgstr "Өзгертілген"
+
+#: src/properties/properties-main-page.vala:76
 msgid "Edit Title"
 msgstr "Атауын түзету"
 
-#: src/properties/properties-main-page.vala:80
+#: src/properties/properties-main-page.vala:77
 msgid "Enter a new title for this game"
 msgstr "Осы ойын үшін жаңа атау енгізіңіз"
 
-#: src/properties/properties-main-page.vala:84 src/snapshot/snapshot-row.blp:98
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
 #: src/snapshot/snapshot-row.vala:55
 msgid "_Rename"
 msgstr "_Атын өзгерту"
 
-#: src/properties/properties-main-page.vala:94 src/snapshot/snapshot-row.vala:64
+#: src/properties/properties-main-page.vala:91 src/snapshot/snapshot-row.vala:64
 msgid "Enter Name"
 msgstr "Атын енгізу"
 
-#: src/properties/properties-main-page.vala:100
+#: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr "Атауын ысыру"
 
-#: src/properties/properties-main-page.vala:139
+#: src/properties/properties-main-page.vala:136
 #, c-format
 msgid "Failed to rename game: %s"
 msgstr "Ойын атын өзгерту сәтсіз аяқталды: %s"
 
-#: src/properties/properties-main-page.vala:150
+#: src/properties/properties-main-page.vala:147
 msgid "Select Cover"
 msgstr "Мұқабаны таңдау"
 
-#: src/properties/properties-main-page.vala:155
+#: src/properties/properties-main-page.vala:152
 msgid "Image Files"
 msgstr "Сурет файлдары"
 
-#: src/properties/properties-main-page.vala:182
+#: src/properties/properties-main-page.vala:179
 #, c-format
 msgid "Failed to set custom cover: %s"
 msgstr "Жеке мұқабаны орнату сәтсіз аяқталды: %s"
 
-#: src/properties/properties-main-page.vala:195
+#: src/properties/properties-main-page.vala:192
 #, c-format
 msgid "Failed to remove custom cover: %s"
 msgstr "Жеке мұқабаны өшіру сәтсіз аяқталды: %s"
 
-#: src/properties/properties-preferences-page.blp:51
+#: src/properties/properties-preferences-page.blp:59
 msgid "Console Video"
 msgstr "Консоль видеосы"
 
-#: src/properties/properties-preferences-page.blp:120
+#: src/properties/properties-preferences-page.blp:116
 msgid "Handheld Video"
 msgstr "Портативті видео"
 
-#: src/properties/properties-preferences-page.vala:50
+#: src/properties/properties-preferences-page.vala:58
 #, c-format
 msgid "Override preferences for %s"
 msgstr "%s үшін баптауларды қайта анықтау"
 
-#: src/properties/properties-preferences-page.vala:101
+#: src/properties/properties-preferences-page.vala:100
 msgid "Color Correction Mode"
 msgstr "Түсті түзету режимі"
-
-#: src/properties/properties-preferences-page.vala:124
-#: src/properties/properties-preferences-page.vala:172
-#: src/properties/properties-preferences-page.vala:178
-msgid "Use Default"
-msgstr "Бастапқыны қолдану"
 
 #: src/snapshot/snapshot-list.blp:15
 msgid "Close"
@@ -2694,11 +2780,11 @@ msgstr "_Жаңа снапшот"
 msgid "_Load"
 msgstr "_Жүктеу"
 
-#: src/snapshot/snapshot-manager.vala:323 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "Автосақтау"
 
-#: src/snapshot/snapshot-manager.vala:341 src/snapshot/snapshot-manager.vala:373
+#: src/snapshot/snapshot-manager.vala:343 src/snapshot/snapshot-manager.vala:375
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Жаңа снапшот %s"
@@ -2932,7 +3018,7 @@ msgstr "Бразилия"
 #. "region:europe", "region:france", "region:brazil". Any other
 #. values are unsupported. If none of the regions fit, open an
 #. issue.
-#: src/utils/region.vala:89
+#: src/utils/region.vala:100
 msgid "region:north-america"
 msgstr "region:asia"
 
@@ -3121,69 +3207,65 @@ msgstr "X"
 msgid "%.01lf%% complete"
 msgstr "%.01lf%% аяқталды"
 
-#: src/application.vala:30
+#: src/application.vala:31
 msgid "Launch the game with specified uid"
 msgstr "Көрсетілген uid-пен ойынды іске қосу"
 
-#: src/application.vala:31
+#: src/application.vala:32
 msgid "Show games with the given filter"
 msgstr "Берілген сүзгімен ойындарды көрсету"
-
-#: src/application.vala:32
-msgid "Show the current version of Highscore"
-msgstr "Highscore ағымдағы нұсқасын көрсету"
 
 #: src/application.vala:33
 msgid "[FILE…]"
 msgstr "[ФАЙЛ…]"
 
-#: src/application.vala:190 src/application.vala:297
+#: src/application.vala:181 src/application.vala:288
 msgid "Failed to open game"
 msgstr "Ойынды ашу сәтсіз аяқталды"
 
-#: src/application.vala:238
+#: src/application.vala:229
 msgid "Open Game"
 msgstr "Ойынды ашу"
 
-#: src/application.vala:339
+#: src/application.vala:330
 msgid "Missing Media"
 msgstr "Медиа жоқ"
 
-#: src/application.vala:342
+#: src/application.vala:333
 msgid "Add Files"
 msgstr "Файлдарды қосу"
 
-#: src/application.vala:344
+#: src/application.vala:335
 msgid "Drop Media to Open"
 msgstr "Ашу үшін медианы тастаңыз"
 
-#: src/application.vala:454
+#: src/application.vala:445
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Alice Mikhaylenko https://nyaa.place/"
 
-#: src/application.vala:455
+#: src/application.vala:446
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:462
+#: src/application.vala:453
 msgid "translator-credits"
 msgstr "Baurzhan Muftakhidinov <baurthefirst@gmail.com>"
 
-#: src/application.vala:467
+#: src/application.vala:458
 msgid "_Chat"
 msgstr "_Чат"
 
-#: src/application.vala:472
+#: src/application.vala:463
 #, c-format
 msgid "%s Shader"
 msgstr "%s шейдері"
 
-#: src/application.vala:487
+#: src/application.vala:478
 #, c-format
 msgid "By %s"
 msgstr "%s жазған"
 
-#: src/application.vala:493
+#: src/application.vala:484
 msgid "LCD Color Correction Shaders"
 msgstr "LCD түсін түзету шейдерлері"
 
@@ -3240,6 +3322,12 @@ msgstr "Ойынды қосу сәтсіз аяқталды: %s"
 msgid "Game Added"
 msgstr "Ойын қосылды"
 
+#~ msgid "Use Default"
+#~ msgstr "Бастапқыны қолдану"
+
+#~ msgid "Show the current version of Highscore"
+#~ msgstr "Highscore ағымдағы нұсқасын көрсету"
+
 #~ msgid "Sega 32X"
 #~ msgstr "Sega 32X"
 
@@ -3252,10 +3340,6 @@ msgstr "Ойын қосылды"
 
 #~ msgid "Input"
 #~ msgstr "Енгізу"
-
-#, c-format
-#~ msgid "Failed to open file: %s"
-#~ msgstr "Файлды ашу сәтсіз аяқталды: %s"
 
 #~ msgid "NES Zapper"
 #~ msgstr "NES Zapper"
@@ -3413,9 +3497,6 @@ msgstr "Ойын қосылды"
 #~ msgid "Couldn’t export save data: %s"
 #~ msgstr "Сақтау деректерін экспорттау мүмкін болмады: %s"
 
-#~ msgid "CRT"
-#~ msgstr "CRT"
-
 #~ msgid "Configure"
 #~ msgstr "Баптау"
 
@@ -3478,9 +3559,6 @@ msgstr "Ойын қосылды"
 
 #~ msgid "Search term"
 #~ msgstr "Іздеу сөзі"
-
-#~ msgid "Run a game by uid"
-#~ msgstr "Ойынды uid арқылы іске қосу"
 
 #~ msgid "_Add"
 #~ msgstr "_Қосу"
