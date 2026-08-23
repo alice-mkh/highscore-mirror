@@ -82,7 +82,7 @@ public class Highscore.GameScanner : Object {
                 FileAttribute.STANDARD_NAME + "," +
                 FileAttribute.STANDARD_TYPE + "," +
                 FileAttribute.STANDARD_CONTENT_TYPE,
-                NOFOLLOW_SYMLINKS,
+                NONE,
                 cancellable
             );
         } catch (Error e) {
@@ -140,7 +140,7 @@ public class Highscore.GameScanner : Object {
         try {
             var info = file.query_info (
                 FileAttribute.STANDARD_CONTENT_TYPE,
-                NOFOLLOW_SYMLINKS,
+                NONE,
                 cancellable
             );
             var content_type = info.get_content_type ();

@@ -82,7 +82,7 @@ namespace Highscore.LibraryUtils {
                 FileAttribute.STANDARD_NAME + "," +
                 FileAttribute.STANDARD_TYPE + "," +
                 FileAttribute.STANDARD_CONTENT_TYPE,
-                NOFOLLOW_SYMLINKS,
+                NONE,
                 cancellable
             );
         } catch (Error e) {
