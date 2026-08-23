@@ -7,6 +7,12 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.ActionRow website_row;
     [GtkChild]
+    private unowned Adw.ActionRow donate_row;
+    [GtkChild]
+    private unowned Adw.ActionRow source_code_row;
+    [GtkChild]
+    private unowned Adw.ActionRow issues_row;
+    [GtkChild]
     private unowned Adw.PreferencesGroup authors_group;
     [GtkChild]
     private unowned Gtk.Label legal_label;
@@ -29,11 +35,10 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
         else
             version_row.subtitle = core.version;
 
-        var website = core.website;
-        if (website != null)
-            website_row.subtitle = @"<a href=\"$website\">$website</a>";
-        else
-            website_row.visible = false;
+        setup_link_row (website_row, core.website);
+        setup_link_row (donate_row, core.donate);
+        setup_link_row (source_code_row, core.source_code);
+        setup_link_row (issues_row, core.issues);
 
         create_platforms ();
 
@@ -83,6 +88,37 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
             var dialog = new CoreLicenseDialog (self.core);
             dialog.present (self);
         });
+    }
+
+    private inline void setup_link_row (Adw.ActionRow row, string? url) {
+        if (url != null)
+            row.subtitle = url;
+        else
+            row.visible = false;
+
+        row.activated.connect (() => {
+            open_uri.begin (url);
+        });
+    }
+
+    private async void open_uri (string uri) {
+        var launcher = new Gtk.UriLauncher (uri);
+        var window = get_root () as Gtk.Window;
+
+        try {
+            yield launcher.launch (window, null);
+        } catch (Error e) {
+            if (e.matches (Gtk.DialogError.quark (), Gtk.DialogError.CANCELLED) ||
+                e.matches (Gtk.DialogError.quark (), Gtk.DialogError.DISMISSED)) {
+                return;
+            }
+
+            critical ("Failed to open URI %s: %s", uri, e.message);
+
+            WidgetUtils.show_toast (this, new Adw.Toast.format (
+                _("Failed to open URI: %s"), e.message
+            ));
+        }
     }
 
     private void create_platforms () {

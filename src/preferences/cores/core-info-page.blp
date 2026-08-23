@@ -31,13 +31,51 @@ template $HighscoreCoreInfoPage: Adw.NavigationPage {
             ]
           }
         }
+      }
 
+      Adw.PreferencesGroup {
         Adw.ActionRow website_row {
           title: _("Website");
+          activatable: true;
 
-          styles [
-            "property",
-          ]
+          [suffix]
+          Image {
+            icon-name: "adw-external-link-symbolic";
+            accessible-role: presentation;
+          }
+        }
+
+        Adw.ActionRow donate_row {
+          title: _("Donate");
+          activatable: true;
+
+          [suffix]
+          Image {
+            icon-name: "adw-external-link-symbolic";
+            accessible-role: presentation;
+          }
+        }
+
+        Adw.ActionRow source_code_row {
+          title: _("Source Code");
+          activatable: true;
+
+          [suffix]
+          Image {
+            icon-name: "adw-external-link-symbolic";
+            accessible-role: presentation;
+          }
+        }
+
+        Adw.ActionRow issues_row {
+          title: _("Issue Tracker");
+          activatable: true;
+
+          [suffix]
+          Image {
+            icon-name: "adw-external-link-symbolic";
+            accessible-role: presentation;
+          }
         }
       }
 
