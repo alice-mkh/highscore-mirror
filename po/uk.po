@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-18 22:20+0000\n"
-"PO-Revision-Date: 2026-08-19 19:08+0300\n"
+"POT-Creation-Date: 2026-08-23 23:38+0000\n"
+"PO-Revision-Date: 2026-08-24 13:48+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -278,7 +278,7 @@ msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
 #: src/display/display-page.vala:1352
-#: src/platforms/game-boy/game-boy-printer-popup.vala:105
+#: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
@@ -1329,29 +1329,25 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:16
-#| msgid "Game Boy Light"
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
 msgid "Game Boy Printer"
 msgstr "Game Boy Printer"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:17
-#| msgid "Scanning…"
-msgid "Printing…"
-msgstr "Друк…"
-
-#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+#: src/platforms/game-boy/game-boy-printer-popup.vala:29
 msgid "Prints"
 msgstr "Відбитки"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#: src/platforms/game-boy/game-boy-printer-popup.vala:58
+msgid "Printing…"
+msgstr "Друк…"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:97
 #, c-format
-#| msgid "Failed to save screenshot: %s"
 msgid "Failed to save print: %s"
 msgstr "Не вдалося зберегти відбиток: %s"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#: src/platforms/game-boy/game-boy-printer-popup.vala:129
 #, c-format
-#| msgid "Failed to open file: %s"
 msgid "Failed to open print: %s"
 msgstr "Не вдалося відкрити відбиток: %s"
 
@@ -2393,27 +2389,45 @@ msgstr "Версія"
 msgid "Copy Version"
 msgstr "Копіювати версію"
 
-#: src/preferences/cores/core-info-page.blp:36
+#: src/preferences/cores/core-info-page.blp:38
 msgid "Website"
 msgstr "Сайт"
 
-#: src/preferences/cores/core-info-page.blp:45
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Donate"
+msgstr "Підтримати фінансово"
+
+#: src/preferences/cores/core-info-page.blp:60
+msgid "Source Code"
+msgstr "Початковий код"
+
+#: src/preferences/cores/core-info-page.blp:71
+msgid "Issue Tracker"
+msgstr "Стеження за вадами"
+
+#: src/preferences/cores/core-info-page.blp:83
 msgid "Platforms"
 msgstr "Платформи"
 
-#: src/preferences/cores/core-info-page.blp:49
+#: src/preferences/cores/core-info-page.blp:87
 msgid "Credits"
 msgstr "Подяки"
 
-#: src/preferences/cores/core-info-page.blp:53
+#: src/preferences/cores/core-info-page.blp:91
 msgid "Legal"
 msgstr "Правові відомості"
 
-#: src/preferences/cores/core-info-page.blp:57
+#: src/preferences/cores/core-info-page.blp:95
 msgid "License Information"
 msgstr "Дані щодо ліцензування"
 
-#: src/preferences/cores/core-info-page.vala:116
+#: src/preferences/cores/core-info-page.vala:119
+#, c-format
+#| msgid "Failed to open print: %s"
+msgid "Failed to open URI: %s"
+msgstr "Не вдалося відкрити адресу: %s"
+
+#: src/preferences/cores/core-info-page.vala:152
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
 
@@ -2535,11 +2549,11 @@ msgstr "Виберіть теку бібліотеки"
 msgid "Failed to select library folder: %s"
 msgstr "Не вдалося вибрати теку бібліотеки: %s"
 
-#: src/preferences/general/volume-row.blp:5
+#: src/preferences/general/volume-row.blp:4
 msgid "Volume"
 msgstr "Гучність"
 
-#: src/preferences/general/volume-row.blp:20
+#: src/preferences/general/volume-row.blp:19
 msgid "Toggle Mute"
 msgstr "Увімкнути або вимкнути звук"
 
