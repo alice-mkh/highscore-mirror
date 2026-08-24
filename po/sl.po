@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-18 22:20+0000\n"
-"PO-Revision-Date: 2026-08-19 08:57+0200\n"
+"POT-Creation-Date: 2026-08-23 23:38+0000\n"
+"PO-Revision-Date: 2026-08-24 08:55+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -279,7 +279,7 @@ msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
 #: src/display/display-page.vala:1352
-#: src/platforms/game-boy/game-boy-printer-popup.vala:105
+#: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
@@ -1325,24 +1325,24 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:16
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
 msgid "Game Boy Printer"
 msgstr "Game Boy Printer"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:17
-msgid "Printing…"
-msgstr "Tiskanje ..."
-
-#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+#: src/platforms/game-boy/game-boy-printer-popup.vala:29
 msgid "Prints"
 msgstr "Tiskovine"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#: src/platforms/game-boy/game-boy-printer-popup.vala:58
+msgid "Printing…"
+msgstr "Tiskanje ..."
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:97
 #, c-format
 msgid "Failed to save print: %s"
 msgstr "Natisnjenega ni bilo mogoče shraniti: %s"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#: src/platforms/game-boy/game-boy-printer-popup.vala:129
 #, c-format
 msgid "Failed to open print: %s"
 msgstr "Natisnjenega ni bilo mogoče odpreti: %s"
@@ -2385,27 +2385,44 @@ msgstr "Različica"
 msgid "Copy Version"
 msgstr "Kopiraj različico"
 
-#: src/preferences/cores/core-info-page.blp:36
+#: src/preferences/cores/core-info-page.blp:38
 msgid "Website"
 msgstr "Spletišče"
 
-#: src/preferences/cores/core-info-page.blp:45
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Donate"
+msgstr "Doniraj"
+
+#: src/preferences/cores/core-info-page.blp:60
+msgid "Source Code"
+msgstr "Izvorna koda"
+
+#: src/preferences/cores/core-info-page.blp:71
+msgid "Issue Tracker"
+msgstr "Sledilnik težav"
+
+#: src/preferences/cores/core-info-page.blp:83
 msgid "Platforms"
 msgstr "Platforme"
 
-#: src/preferences/cores/core-info-page.blp:49
+#: src/preferences/cores/core-info-page.blp:87
 msgid "Credits"
 msgstr "Zasluge"
 
-#: src/preferences/cores/core-info-page.blp:53
+#: src/preferences/cores/core-info-page.blp:91
 msgid "Legal"
 msgstr "Pravna opomba"
 
-#: src/preferences/cores/core-info-page.blp:57
+#: src/preferences/cores/core-info-page.blp:95
 msgid "License Information"
 msgstr "Podrobnosti dovoljenja"
 
-#: src/preferences/cores/core-info-page.vala:116
+#: src/preferences/cores/core-info-page.vala:119
+#, c-format
+msgid "Failed to open URI: %s"
+msgstr "Odpiranje URI-ja ni uspelo: %s"
+
+#: src/preferences/cores/core-info-page.vala:152
 msgid "Copied to clipboard"
 msgstr "Kopirano v odložišče"
 
@@ -2527,11 +2544,11 @@ msgstr "Izberite mapo knjižnice"
 msgid "Failed to select library folder: %s"
 msgstr "Mapa knjižnice ni bila izbrana: %s"
 
-#: src/preferences/general/volume-row.blp:5
+#: src/preferences/general/volume-row.blp:4
 msgid "Volume"
 msgstr "Glasnost"
 
-#: src/preferences/general/volume-row.blp:20
+#: src/preferences/general/volume-row.blp:19
 msgid "Toggle Mute"
 msgstr "Preklopi slišnost"
 
