@@ -32,8 +32,9 @@ Highscore has a lot of dependencies, so this process is fairly convoluted.
 First, install [Toolbx (toolbox)](https://containertoolbx.org/) or
 [Distrobox](https://distrobox.it/).
 
-Create a container with reasonably new system. The rest of the guide will assume
-Fedora 44, but use whatever you're comfortable with.
+Create a container with either Fedora 44 or Arch:
+
+### Dependencies (Fedora 44)
 
 Install dependencies:
 
@@ -43,10 +44,25 @@ sudo dnf install git git-remote-hg meson cmake gcc gcc-c++ valac gi-docgen \
     "pkgconfig(libadwaita-1)" "pkgconfig(glycin-2)" "pkgconfig(glycin-gtk4-2)" \
     "pkgconfig(sqlite3)" "pkgconfig(libpulse-simple)" "pkgconfig(librsvg-2.0)" \
     "pkgconfig(flac)" "pkgconfig(vorbisfile)" "pkgconfig(epoxy)" \
+    "pkgconfig(hidapi-hidraw)" "pkgconfig(gudev-1.0)" "pkgconfig(libevdev)" \
     "pkgconfig(json-glib-1.0)" "pkgconfig(libfeedback-0.0)" "pkgconfig(sdl2)" \
     "pkgconfig(libarchive)" "pkgconfig(libzstd)" "pkgconfig(glycin-2)" \
     "pkgconfig(glycin-gtk4-2)" "pkgconfig(libenet)" desktop-file-utils itstool \
     ducktype yelp blueprint-compiler
+```
+
+Switch to a directory you'll use for the dependencies.
+
+### Dependencies (Arch)
+
+Install dependencies:
+
+```sh
+sudo pacman -Sy appstream blueprint-compiler ccache cmake desktop-file-utils \
+    enet feedbackd glib2-devel glycin-gtk4 gobject-introspection \
+    gst-plugins-good gtk4 hidapi intltool itstool libadwaita libevdev libgee \
+    libgudev make mallard-ducktype meson nasm rgbds sdl2 vala vulkan-headers \
+    vulkan-intel vulkan-radeon yelp
 ```
 
 Switch to a directory you'll use for the dependencies.
@@ -69,7 +85,8 @@ sudo cmake --install .
 
 ### libmirage
 
-Build or install libmirage. Fedora doesn't have it, so we need to build it:
+Build or install libmirage. Fedora doesn't have it, while Arch builds it with
+CHD support disabled, so we need to build it:
 
 ```sh
 git clone https://github.com/cdemu/cdemu
@@ -87,7 +104,6 @@ Build libmanette. Highscore will depend on an unreleased version, so we need to
 build it:
 
 ```sh
-sudo dnf install "pkgconfig(hidapi-hidraw)" "pkgconfig(libevdev)" "pkgconfig(gudev-1.0)"
 git clone https://gitlab.gnome.org/GNOME/libmanette.git
 cd libmanette
 meson setup build --prefix=/usr
