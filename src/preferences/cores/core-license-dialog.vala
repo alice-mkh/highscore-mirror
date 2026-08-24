@@ -24,11 +24,11 @@ public class Highscore.CoreLicenseDialog : Adw.Dialog {
         }
 
         if (core.license_text != null) {
-            var license = core.license_text.strip ();
+            var license = core.license_text;
 
             legal_builder.append (license);
         }
 
-        text_buffer.text = legal_builder.free_and_steal ().strip ();
+        text_buffer.text = legal_builder.free_and_steal ();
     }
 }
