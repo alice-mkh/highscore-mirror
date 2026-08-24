@@ -869,6 +869,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         return { 0, 0, 0, 0 };
     }
 
+    private float get_effective_aspect_ratio (FrameData frame) {
+        return (float) frame.frame.aspect_ratio;
+    }
+
     private void draw_first_pass (
         FrameData frame,
         ScreenSet screen_set,
@@ -1010,7 +1014,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 left_inset * scale,
                 right_inset * scale,
             },
-            (float) current_frame.frame.aspect_ratio,
+            get_effective_aspect_ratio (current_frame),
             normalized_overscan,
             screens,
             out opacities
@@ -1053,7 +1057,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     h - effective_overscan.top - effective_overscan.bottom
                 )),
                 (float) screens[i].get_effective_aspect_ratio (
-                    (float) current_frame.frame.aspect_ratio,
+                    get_effective_aspect_ratio (current_frame),
                     NormalizedOverscan.empty ()
                 ),
                 result.angle
@@ -1331,7 +1335,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 left,
                 right,
             },
-            (float) current_frame.frame.aspect_ratio,
+            get_effective_aspect_ratio (current_frame),
             normalized_overscan,
             screens,
             null
@@ -1371,7 +1375,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 VideoFilterUtils.warp_pointer_crt (
                     current_frame.texture.width * screens[i].area.size.width,
                     current_frame.texture.height * screens[i].area.size.height,
-                    (float) current_frame.frame.aspect_ratio,
+                    get_effective_aspect_ratio (current_frame),
                     overscan,
                     point.x, point.y,
                     out warped_x, out warped_y
@@ -1707,7 +1711,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 left,
                 right,
             },
-            (float) current_frame.frame.aspect_ratio,
+            get_effective_aspect_ratio (current_frame),
             normalized_overscan,
             screens,
             null
