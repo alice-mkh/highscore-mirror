@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-18 22:20+0000\n"
-"PO-Revision-Date: 2026-08-19 08:19+0800\n"
+"POT-Creation-Date: 2026-08-23 23:38+0000\n"
+"PO-Revision-Date: 2026-08-24 08:11+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -278,7 +278,7 @@ msgid "Screenshot Saved"
 msgstr "截图已保存"
 
 #: src/display/display-page.vala:1352
-#: src/platforms/game-boy/game-boy-printer-popup.vala:105
+#: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "点击以打开"
 
@@ -1310,24 +1310,24 @@ msgstr "Super Game Boy"
 msgid "Super Game Boy 2"
 msgstr "Super Game Boy 2"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:16
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
 msgid "Game Boy Printer"
 msgstr "Game Boy 打印机"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:17
-msgid "Printing…"
-msgstr "正在打印…"
-
-#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+#: src/platforms/game-boy/game-boy-printer-popup.vala:29
 msgid "Prints"
 msgstr "打印"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#: src/platforms/game-boy/game-boy-printer-popup.vala:58
+msgid "Printing…"
+msgstr "正在打印…"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:97
 #, c-format
 msgid "Failed to save print: %s"
 msgstr "保存打印失败：%s"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#: src/platforms/game-boy/game-boy-printer-popup.vala:129
 #, c-format
 msgid "Failed to open print: %s"
 msgstr "打开打印失败：%s"
@@ -2364,27 +2364,44 @@ msgstr "版本"
 msgid "Copy Version"
 msgstr "复制版本"
 
-#: src/preferences/cores/core-info-page.blp:36
+#: src/preferences/cores/core-info-page.blp:38
 msgid "Website"
 msgstr "网站"
 
-#: src/preferences/cores/core-info-page.blp:45
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Donate"
+msgstr "捐助"
+
+#: src/preferences/cores/core-info-page.blp:60
+msgid "Source Code"
+msgstr "源代码"
+
+#: src/preferences/cores/core-info-page.blp:71
+msgid "Issue Tracker"
+msgstr "问题跟踪器"
+
+#: src/preferences/cores/core-info-page.blp:83
 msgid "Platforms"
 msgstr "平台"
 
-#: src/preferences/cores/core-info-page.blp:49
+#: src/preferences/cores/core-info-page.blp:87
 msgid "Credits"
 msgstr "鸣谢"
 
-#: src/preferences/cores/core-info-page.blp:53
+#: src/preferences/cores/core-info-page.blp:91
 msgid "Legal"
 msgstr "法律信息"
 
-#: src/preferences/cores/core-info-page.blp:57
+#: src/preferences/cores/core-info-page.blp:95
 msgid "License Information"
 msgstr "许可证信息"
 
-#: src/preferences/cores/core-info-page.vala:116
+#: src/preferences/cores/core-info-page.vala:119
+#, c-format
+msgid "Failed to open URI: %s"
+msgstr "打开 URI 失败：%s"
+
+#: src/preferences/cores/core-info-page.vala:152
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
 
@@ -2506,11 +2523,11 @@ msgstr "选择游戏库文件夹"
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
 
-#: src/preferences/general/volume-row.blp:5
+#: src/preferences/general/volume-row.blp:4
 msgid "Volume"
 msgstr "音量"
 
-#: src/preferences/general/volume-row.blp:20
+#: src/preferences/general/volume-row.blp:19
 msgid "Toggle Mute"
 msgstr "切换静音"
 
