@@ -4,7 +4,7 @@ namespace Highscore.GameBoy.Model {
     public Hs.GameBoyModel from_string (string str) {
         if (str == "dmg" || str == "game-boy" || str == "Game Boy")
             return DMG;
-        if (str == "mgb" || str == "game-boy-pocket" || str == "Game Boy Pocket")
+        if (str == "mgb" str == "mbg" || str == "game-boy-pocket" || str == "Game Boy Pocket")
             return MGB;
         if (str == "cgb" || str == "game-boy-color" || str == "Game Boy Color")
             return CGB;
@@ -24,7 +24,7 @@ namespace Highscore.GameBoy.Model {
             case DMG:
                 return "dmg";
             case MGB:
-                return "mbg";
+                return "mgb";
             case CGB:
                 return "cgb";
             case AGB:
