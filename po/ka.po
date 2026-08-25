@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-18 22:20+0000\n"
-"PO-Revision-Date: 2026-08-19 14:59+0200\n"
+"POT-Creation-Date: 2026-08-24 20:23+0000\n"
+"PO-Revision-Date: 2026-08-25 06:46+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -275,7 +275,7 @@ msgid "Screenshot Saved"
 msgstr "ეკრანის ანაბეჭდი შენახულია"
 
 #: src/display/display-page.vala:1352
-#: src/platforms/game-boy/game-boy-printer-popup.vala:105
+#: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "დააწკაპუნეთ გასახსნელად"
 
@@ -1281,7 +1281,6 @@ msgid "Game Boy"
 msgstr "Game Boy"
 
 #: src/platforms/game-boy/game-boy-firmware-list.vala:11
-#| msgid "Game Boy Color"
 msgid "Game Boy boot ROM"
 msgstr "Game Boy boot ROM"
 
@@ -1312,25 +1311,24 @@ msgstr ""
 msgid "Super Game Boy 2"
 msgstr ""
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:16
-#| msgid "Game Boy Advance"
+#: src/platforms/game-boy/game-boy-printer-popup.vala:17
 msgid "Game Boy Printer"
 msgstr "Game Boy Printer"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:17
-msgid "Printing…"
-msgstr "დაბეჭდვა…"
-
-#: src/platforms/game-boy/game-boy-printer-popup.vala:32
+#: src/platforms/game-boy/game-boy-printer-popup.vala:29
 msgid "Prints"
 msgstr ""
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:84
+#: src/platforms/game-boy/game-boy-printer-popup.vala:58
+msgid "Printing…"
+msgstr "დაბეჭდვა…"
+
+#: src/platforms/game-boy/game-boy-printer-popup.vala:97
 #, c-format
 msgid "Failed to save print: %s"
 msgstr "ბეჭდვის შენახვის შეცდომა: %s"
 
-#: src/platforms/game-boy/game-boy-printer-popup.vala:127
+#: src/platforms/game-boy/game-boy-printer-popup.vala:129
 #, c-format
 msgid "Failed to open print: %s"
 msgstr "ბეჭდვის გახსნის შეცდომა: %s"
@@ -1375,7 +1373,6 @@ msgid "R Button"
 msgstr "R ღილაკი"
 
 #: src/platforms/game-boy-advance/game-boy-advance-firmware-list.vala:11
-#| msgid "Game Boy Advance"
 msgid "Game Boy Advance BIOS"
 msgstr "Game Boy Advance BIOS"
 
@@ -1393,12 +1390,10 @@ msgid "Dark"
 msgstr "მუქი"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:11
-#| msgid "Game Boy Color"
 msgid "Game Boy Color (CGB) boot ROM"
 msgstr "Game Boy Color (CGB) boot ROM"
 
 #: src/platforms/game-boy-color/game-boy-color-firmware-list.vala:38
-#| msgid "Game Boy Advance"
 msgid "Game Boy Advance (CGB-AGB) boot ROM"
 msgstr "Game Boy Advance (CGB-AGB) boot ROM"
 
@@ -2370,27 +2365,44 @@ msgstr "ვერსია"
 msgid "Copy Version"
 msgstr ""
 
-#: src/preferences/cores/core-info-page.blp:36
+#: src/preferences/cores/core-info-page.blp:38
 msgid "Website"
 msgstr "ვებგვერდი"
 
-#: src/preferences/cores/core-info-page.blp:45
+#: src/preferences/cores/core-info-page.blp:49
+msgid "Donate"
+msgstr "შემოწირულობა"
+
+#: src/preferences/cores/core-info-page.blp:60
+msgid "Source Code"
+msgstr "საწყისი კოდი"
+
+#: src/preferences/cores/core-info-page.blp:71
+msgid "Issue Tracker"
+msgstr "შეცდომების ტრეკერი"
+
+#: src/preferences/cores/core-info-page.blp:83
 msgid "Platforms"
 msgstr "პლატფორმები"
 
-#: src/preferences/cores/core-info-page.blp:49
+#: src/preferences/cores/core-info-page.blp:87
 msgid "Credits"
 msgstr "კრედიტები"
 
-#: src/preferences/cores/core-info-page.blp:53
+#: src/preferences/cores/core-info-page.blp:91
 msgid "Legal"
 msgstr "იურიდიული ინფორმაცია"
 
-#: src/preferences/cores/core-info-page.blp:57
+#: src/preferences/cores/core-info-page.blp:95
 msgid "License Information"
 msgstr "ინფორმაცია ლიცენზიის შესახებ"
 
-#: src/preferences/cores/core-info-page.vala:116
+#: src/preferences/cores/core-info-page.vala:119
+#, c-format
+msgid "Failed to open URI: %s"
+msgstr "URI-ის გახსნის შეცდომა: %s"
+
+#: src/preferences/cores/core-info-page.vala:152
 msgid "Copied to clipboard"
 msgstr "დაკოპირდა გაცვლის ბაფერში"
 
@@ -2429,7 +2441,7 @@ msgstr ""
 
 #: src/preferences/firmware/preferences-firmware-page.blp:24
 msgid "Required"
-msgstr ""
+msgstr "აუცილებელია"
 
 #: src/preferences/firmware/preferences-firmware-page.blp:30
 msgid "Optional"
@@ -2512,11 +2524,11 @@ msgstr "აირჩიეთ ბიბლიოთეკის საქაღ�
 msgid "Failed to select library folder: %s"
 msgstr ""
 
-#: src/preferences/general/volume-row.blp:5
+#: src/preferences/general/volume-row.blp:4
 msgid "Volume"
 msgstr "ხმის სიმაღლე"
 
-#: src/preferences/general/volume-row.blp:20
+#: src/preferences/general/volume-row.blp:19
 msgid "Toggle Mute"
 msgstr "დადუმების გადართვა"
 
@@ -2567,51 +2579,51 @@ msgid "Console"
 msgstr "კონსოლი"
 
 #: src/preferences/video/preferences-video-page.blp:19
-#: src/preferences/video/preferences-video-page.blp:76
+#: src/preferences/video/preferences-video-page.blp:77
 #: src/properties/properties-preferences-page.blp:62
-#: src/properties/properties-preferences-page.blp:119
+#: src/properties/properties-preferences-page.blp:120
 msgid "Filter"
 msgstr "ფილტრი"
 
 #: src/preferences/video/preferences-video-page.blp:37
-#: src/preferences/video/preferences-video-page.blp:94
+#: src/preferences/video/preferences-video-page.blp:95
 #: src/properties/properties-preferences-page.blp:81
-#: src/properties/properties-preferences-page.blp:138
+#: src/properties/properties-preferences-page.blp:139
 msgid "Settings"
 msgstr "მორგება"
 
-#: src/preferences/video/preferences-video-page.blp:47
-#: src/properties/properties-preferences-page.blp:91
+#: src/preferences/video/preferences-video-page.blp:48
+#: src/properties/properties-preferences-page.blp:92
 msgid "Deinterlacing"
 msgstr "დეინტერლეისინგის"
 
-#: src/preferences/video/preferences-video-page.blp:67
-#: src/properties/properties-preferences-page.blp:111
+#: src/preferences/video/preferences-video-page.blp:68
+#: src/properties/properties-preferences-page.blp:112
 msgid "Crop Overscan"
 msgstr ""
 
-#: src/preferences/video/preferences-video-page.blp:73
+#: src/preferences/video/preferences-video-page.blp:74
 msgid "Handheld"
 msgstr "ჯიბის"
 
-#: src/preferences/video/preferences-video-page.blp:104
-#: src/properties/properties-preferences-page.blp:148
-#: src/properties/properties-preferences-page.blp:157
+#: src/preferences/video/preferences-video-page.blp:106
+#: src/properties/properties-preferences-page.blp:150
+#: src/properties/properties-preferences-page.blp:159
 msgid "Color Correction"
 msgstr "ფერების კორექცია"
 
-#: src/preferences/video/preferences-video-page.blp:110
-#: src/properties/properties-preferences-page.blp:161
+#: src/preferences/video/preferences-video-page.blp:112
+#: src/properties/properties-preferences-page.blp:163
 msgid "Accessibility"
 msgstr "წვდომადობა"
 
-#: src/preferences/video/preferences-video-page.blp:113
-#: src/properties/properties-preferences-page.blp:164
+#: src/preferences/video/preferences-video-page.blp:115
+#: src/properties/properties-preferences-page.blp:166
 msgid "_Blend Frames"
 msgstr ""
 
-#: src/preferences/video/preferences-video-page.blp:115
-#: src/properties/properties-preferences-page.blp:166
+#: src/preferences/video/preferences-video-page.blp:117
+#: src/properties/properties-preferences-page.blp:168
 msgid "Simulate screen ghosting to reduce flicker"
 msgstr ""
 
@@ -2752,7 +2764,7 @@ msgstr ""
 msgid "Console Video"
 msgstr ""
 
-#: src/properties/properties-preferences-page.blp:116
+#: src/properties/properties-preferences-page.blp:117
 msgid "Handheld Video"
 msgstr ""
 
@@ -3189,7 +3201,7 @@ msgstr ""
 #: src/welcome/welcome-library-page.vala:74
 #, c-format
 msgid "Found %u games"
-msgstr ""
+msgstr "აღმოჩენილია %u თამაში"
 
 #: src/welcome/welcome-start-page.blp:6
 msgid "Welcome to Highscore"
@@ -3249,7 +3261,7 @@ msgstr ""
 
 #: src/application.vala:445
 msgid "Alice Mikhaylenko https://nyaa.place/"
-msgstr ""
+msgstr "Alice Mikhaylenko https://nyaa.place/"
 
 #: src/application.vala:446
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
