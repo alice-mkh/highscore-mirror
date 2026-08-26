@@ -72,8 +72,8 @@ private class Highscore.WonderSwan.Controller : PlatformController {
     }
 }
 
-public class Highscore.WonderSwan.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.WonderSwan.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

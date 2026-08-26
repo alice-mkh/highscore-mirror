@@ -13,8 +13,8 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {
@@ -48,16 +48,16 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         bool is_analog = ANALOG in controller_flags;
         bool is_dualshock = DUALSHOCK in controller_flags;
 
-        var controller_set = create_controller_set (game);
+        var factory = create_controller_factory (game);
         PlatformController[] ret = {};
 
         if (is_digital && (is_dualshock || is_analog)) {
-            ret += controller_set.create_controller ("playstation");
-            ret += controller_set.create_controller ("playstation-dualshock");
+            ret += factory.create_controller ("playstation");
+            ret += factory.create_controller ("playstation-dualshock");
         } else if (is_digital) {
-            ret += controller_set.create_controller ("playstation");
+            ret += factory.create_controller ("playstation");
         } else {
-            ret += controller_set.create_controller ("playstation-dualshock");
+            ret += factory.create_controller ("playstation-dualshock");
         }
 
         return ret;

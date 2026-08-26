@@ -95,8 +95,8 @@ private class Highscore.NintendoDs.Controller : PlatformController {
     }
 }
 
-public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.NintendoDs.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

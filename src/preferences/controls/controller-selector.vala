@@ -72,12 +72,12 @@ public class Highscore.ControllerSelector : Adw.Bin {
         var models = new ListStore (typeof (ListModel));
 
         foreach (var platform in platforms) {
-            var controller_set = platform.create_controller_set (game);
+            var factory = platform.create_controller_factory (game);
 
-            if (game == null && controller_set.platform != platform.platform)
+            if (game == null && factory.platform != platform.platform)
                 continue;
 
-            var controllers = controller_set.get_controllers ();
+            var controllers = factory.get_controllers ();
 
             var controllers_model = new ListStore (typeof (PlatformController));
 

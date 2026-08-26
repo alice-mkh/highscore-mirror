@@ -23,8 +23,8 @@ public class Highscore.Nes.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     public override GameMetadata? create_metadata () {
@@ -59,9 +59,9 @@ public class Highscore.Nes.Platform : Highscore.Platform {
                 break;
         }
 
-        var controller_set = create_controller_set (game);
+        var factory = create_controller_factory (game);
 
-        return { controller_set.create_controller (id) };
+        return { factory.create_controller (id) };
     }
 #endif
 

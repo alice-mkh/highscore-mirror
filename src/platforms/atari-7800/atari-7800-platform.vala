@@ -13,8 +13,8 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     public override GameMetadata? create_metadata () {
@@ -58,13 +58,13 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
             }
         }
 
-        var controller_set = create_controller_set (game);
+        var factory = create_controller_factory (game);
         PlatformController[] ret = {};
 
         if (has_joystick)
-            ret += controller_set.create_controller ("atari-7800");
+            ret += factory.create_controller ("atari-7800");
         if (has_lightgun)
-            ret += controller_set.create_controller ("atari-7800-lightgun");
+            ret += factory.create_controller ("atari-7800-lightgun");
 
         return ret;
     }

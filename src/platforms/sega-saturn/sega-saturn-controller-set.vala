@@ -165,8 +165,8 @@ private class Highscore.SegaSaturn.ThreeDPadController : PlatformController {
     }
 }
 
-public class Highscore.SegaSaturn.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.SegaSaturn.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

@@ -139,8 +139,8 @@ private class Highscore.Atari7800.LightGunController : BaseController {
     }
 }
 
-public class Highscore.Atari7800.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.Atari7800.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

@@ -24,8 +24,8 @@ public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {

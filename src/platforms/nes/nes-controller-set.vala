@@ -151,8 +151,8 @@ private class Highscore.Nes.PaddleController : PlatformController {
     }
 }
 
-public class Highscore.Nes.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.Nes.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

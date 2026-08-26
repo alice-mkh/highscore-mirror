@@ -38,8 +38,8 @@ private class Highscore.GameGear.Controller : PlatformController {
     }
 }
 
-public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.GameGear.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

@@ -79,8 +79,8 @@ private class Highscore.AtariLynx.Controller : PlatformController {
     }
 }
 
-public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.AtariLynx.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

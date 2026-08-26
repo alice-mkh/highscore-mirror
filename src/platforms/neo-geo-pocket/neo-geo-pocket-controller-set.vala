@@ -41,8 +41,8 @@ private class Highscore.NeoGeoPocket.Controller : PlatformController {
     }
 }
 
-public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.NeoGeoPocket.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

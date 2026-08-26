@@ -15,7 +15,7 @@ public class Highscore.InputHandler : Object {
 
     private Gee.HashSet<Keyboard.Key> pressed_keys;
 
-    private PlatformControllerSet controller_set;
+    private ControllerFactory controller_factory;
 
     private bool running;
 
@@ -55,7 +55,7 @@ public class Highscore.InputHandler : Object {
         for (int i = 0; i < player_data.length; i++)
             player_data[i] = new PlayerData ();
 
-        controller_set = runner.platform.create_controller_set (runner.game);
+        controller_factory = runner.platform.create_controller_factory (runner.game);
 
         // We don't refresh controller set when region changes, just assume that
         // the actual controls will stay the same
@@ -100,7 +100,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void refresh_player (uint player, bool force) {
-        if (player >= controller_set.n_players)
+        if (player >= controller_factory.n_players)
             return;
 
         var manager = InputDeviceManager.get_instance ();
@@ -184,7 +184,7 @@ public class Highscore.InputHandler : Object {
         if (id == null) {
             handler = null;
         } else {
-            var controller = controller_set.create_controller (id);
+            var controller = controller_factory.create_controller (id);
 
             assert (controller != null);
 
@@ -499,7 +499,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public uint get_max_players () {
-        return controller_set.n_players;
+        return controller_factory.n_players;
     }
 
     public void freeze_controller_notify () {
@@ -545,7 +545,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void reset_controller (uint player) {
-        player_data[player].controller_type = controller_set.default_controller;
+        player_data[player].controller_type = controller_factory.default_controller;
 
         if (freeze_controllers == 0)
             maybe_refresh_player (player);

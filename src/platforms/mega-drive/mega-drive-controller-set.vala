@@ -105,8 +105,8 @@ private class Highscore.MegaDrive.SixButtonPadController : PlatformController {
     }
 }
 
-public class Highscore.MegaDrive.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.MegaDrive.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

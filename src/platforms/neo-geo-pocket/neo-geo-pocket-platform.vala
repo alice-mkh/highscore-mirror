@@ -13,8 +13,8 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     // Empty metadata and parser with a bumped version

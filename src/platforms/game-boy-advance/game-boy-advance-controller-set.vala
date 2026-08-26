@@ -47,8 +47,8 @@ private class Highscore.GameBoyAdvance.Controller : PlatformController {
     }
 }
 
-public class Highscore.GameBoyAdvance.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.GameBoyAdvance.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

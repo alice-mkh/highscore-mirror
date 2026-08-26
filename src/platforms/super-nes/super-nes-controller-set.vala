@@ -66,8 +66,8 @@ private class Highscore.SuperNes.PadController : PlatformController {
     }
 }
 
-public class Highscore.SuperNes.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.SuperNes.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

@@ -82,8 +82,8 @@ private class Highscore.Nintendo64.PadController : PlatformController {
     }
 }
 
-public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

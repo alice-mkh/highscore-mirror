@@ -27,7 +27,7 @@ public abstract class Highscore.Platform : Object {
     }
 
 #if APP
-    public abstract PlatformControllerSet create_controller_set (Game? game);
+    public abstract ControllerFactory create_controller_factory (Game? game);
 
     public virtual FirmwareList? create_firmware_list () {
         return null;
@@ -110,13 +110,13 @@ public abstract class Highscore.Platform : Object {
     public virtual PlatformController[] get_available_controllers (Game game) {
         PlatformController[] ret = {};
 
-        var controller_set = create_controller_set (game);
-        foreach (var controller in controller_set.get_controllers ())
+        var factory = create_controller_factory (game);
+        foreach (var controller in factory.get_controllers ())
             ret += controller;
 
         foreach (var adapter in adapter_platforms) {
-            controller_set = adapter.create_controller_set (game);
-            foreach (var controller in controller_set.get_controllers ())
+            factory = adapter.create_controller_factory (game);
+            foreach (var controller in factory.get_controllers ())
                 ret += controller;
         }
 

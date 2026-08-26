@@ -58,8 +58,8 @@ private class Highscore.VirtualBoy.Controller : PlatformController {
     }
 }
 
-public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
+public class Highscore.VirtualBoy.ControllerFactory : Highscore.ControllerFactory {
+    public ControllerFactory (Game? game) {
         Object (game: game);
     }
 

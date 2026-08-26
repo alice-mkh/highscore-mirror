@@ -13,8 +13,8 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {
@@ -44,13 +44,13 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
     public override PlatformController[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
 
-        var controller_set = create_controller_set (game);
+        var factory = create_controller_factory (game);
         PlatformController[] ret = {};
 
-        ret += controller_set.create_controller ("sega-saturn");
+        ret += factory.create_controller ("sega-saturn");
 
         if (metadata.supports_3d_control_pad ())
-            ret += controller_set.create_controller ("sega-saturn-3d-pad");
+            ret += factory.create_controller ("sega-saturn-3d-pad");
 
         return ret;
     }

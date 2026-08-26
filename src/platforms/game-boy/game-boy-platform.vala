@@ -33,8 +33,8 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
     }
 
 #if APP
-    public override PlatformControllerSet create_controller_set (Game? game) {
-        return new ControllerSet (game);
+    public override Highscore.ControllerFactory create_controller_factory (Game? game) {
+        return new ControllerFactory (game);
     }
 
     public override Highscore.FirmwareList? create_firmware_list () {
@@ -111,17 +111,17 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             Hs.GameBoyModel.MGB in models ||
             Hs.GameBoyModel.CGB in models ||
             Hs.GameBoyModel.AGB in models) {
-            var controller_set = create_controller_set (game);
+            var factory = create_controller_factory (game);
 
-            ret += controller_set.create_controller ("game-boy");
+            ret += factory.create_controller ("game-boy");
         }
 
         if (Hs.GameBoyModel.SGB in models || Hs.GameBoyModel.SGB2 in models) {
             var registry = PlatformRegistry.get_instance ();
             var sgb_platform = registry.get_platform (SUPER_GAME_BOY);
-            var controller_set = sgb_platform.create_controller_set (game);
+            var factory = sgb_platform.create_controller_factory (game);
 
-            ret += controller_set.create_controller ("super-nes");
+            ret += factory.create_controller ("super-nes");
         }
 
         return ret;
