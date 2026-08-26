@@ -22,7 +22,7 @@ public abstract class Highscore.ControllerFactory : Object {
 
     public abstract Controller? create_controller (string id);
 
-    public Controller[] get_controllers () {
+    public Controller[] create_all_controllers () {
         Controller[] ret = {};
         var list = new List<Controller> ();
 
@@ -41,4 +41,3 @@ public abstract class Highscore.ControllerFactory : Object {
         return ret;
     }
 }
-
