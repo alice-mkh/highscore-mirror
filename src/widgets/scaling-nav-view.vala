@@ -351,4 +351,3 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             snapshot.pop ();
     }
 }
-
