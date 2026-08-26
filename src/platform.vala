@@ -181,4 +181,3 @@ public abstract class Highscore.Platform : Object {
         return strcmp (a.id, b.id);
     }
 }
-
