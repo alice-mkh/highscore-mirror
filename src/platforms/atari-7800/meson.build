@@ -1,6 +1,6 @@
 highscore_sources += files([
   'atari-7800-controller.vala',
-  'atari-7800-controller-set.vala',
+  'atari-7800-controller-factory.vala',
   'atari-7800-metadata.vala',
   'atari-7800-overrides.vala',
   'atari-7800-parser.vala',

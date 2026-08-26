@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'game-boy-advance-controller-set.vala',
+  'game-boy-advance-controller-factory.vala',
   'game-boy-advance-firmware-list.vala',
   'game-boy-advance-platform.vala',
   'game-boy-advance-runner-delegate.vala',

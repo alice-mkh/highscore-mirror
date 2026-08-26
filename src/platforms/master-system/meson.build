@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'master-system-controller-set.vala',
+  'master-system-controller-factory.vala',
   'master-system-databases.vala',
   'master-system-metadata.vala',
   'master-system-parser.vala',

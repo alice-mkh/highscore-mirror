@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'nintendo-ds-controller-set.vala',
+  'nintendo-ds-controller-factory.vala',
   'nintendo-ds-metadata.vala',
   'nintendo-ds-layout-mode.vala',
   'nintendo-ds-layout-switcher.vala',

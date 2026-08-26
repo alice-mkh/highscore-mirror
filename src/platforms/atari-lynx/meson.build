@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'atari-lynx-controller-set.vala',
+  'atari-lynx-controller-factory.vala',
   'atari-lynx-firmware-list.vala',
   'atari-lynx-metadata.vala',
   'atari-lynx-overrides.vala',

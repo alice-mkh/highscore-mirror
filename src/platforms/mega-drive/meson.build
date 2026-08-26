@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'mega-drive-controller-set.vala',
+  'mega-drive-controller-factory.vala',
   'mega-drive-metadata.vala',
   'mega-drive-parser.vala',
   'mega-drive-platform.vala',

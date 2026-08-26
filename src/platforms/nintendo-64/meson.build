@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'nintendo-64-controller-set.vala',
+  'nintendo-64-controller-factory.vala',
   'nintendo-64-emulation-mode.vala',
   'nintendo-64-game-data.vala',
   'nintendo-64-metadata.vala',

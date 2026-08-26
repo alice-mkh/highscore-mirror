@@ -1,6 +1,6 @@
 highscore_sources += files([
   'playstation-analog-mode.vala',
-  'playstation-controller-set.vala',
+  'playstation-controller-factory.vala',
   'playstation-firmware-list.vala',
   'playstation-metadata.vala',
   'playstation-overrides.vala',

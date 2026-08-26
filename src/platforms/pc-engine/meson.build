@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'pc-engine-controller-set.vala',
+  'pc-engine-controller-factory.vala',
   'pc-engine-databases.vala',
   'pc-engine-parser.vala',
   'pc-engine-platform.vala',

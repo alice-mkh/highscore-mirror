@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'virtual-boy-controller-set.vala',
+  'virtual-boy-controller-factory.vala',
   'virtual-boy-overlay-menu.vala',
   'virtual-boy-parser.vala',
   'virtual-boy-platform.vala',

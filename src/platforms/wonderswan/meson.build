@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'wonderswan-controller-set.vala',
+  'wonderswan-controller-factory.vala',
   'wonderswan-metadata.vala',
   'wonderswan-orientation-button.vala',
   'wonderswan-parser.vala',

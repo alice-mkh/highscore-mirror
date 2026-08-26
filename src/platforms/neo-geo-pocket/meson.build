@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'neo-geo-pocket-controller-set.vala',
+  'neo-geo-pocket-controller-factory.vala',
   'neo-geo-pocket-metadata.vala',
   'neo-geo-pocket-parser.vala',
   'neo-geo-pocket-platform.vala',

@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'game-boy-controller-set.vala',
+  'game-boy-controller-factory.vala',
   'game-boy-firmware-list.vala',
   'game-boy-metadata.vala',
   'game-boy-model.vala',

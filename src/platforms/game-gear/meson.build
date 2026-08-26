@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'game-gear-controller-set.vala',
+  'game-gear-controller-factory.vala',
   'game-gear-metadata.vala',
   'game-gear-parser.vala',
   'game-gear-platform.vala',

@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'atari-2600-controller-set.vala',
+  'atari-2600-controller-factory.vala',
   'atari-2600-platform.vala',
   'atari-2600-runner-delegate.vala',
   'atari-2600-server.vala',

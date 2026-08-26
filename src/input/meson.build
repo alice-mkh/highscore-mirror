@@ -2,6 +2,8 @@ highscore_sources += files([
   'binding-error.vala',
   'control-helpers.vala',
   'control-section.vala',
+  'controller.vala',
+  'controller-factory.vala',
   'controls-config.vala',
   'controls-diagram.vala',
   'controls-watcher.vala',
@@ -10,8 +12,6 @@ highscore_sources += files([
   'input-device-manager.vala',
   'input-diagram.vala',
   'input-handler.vala',
-  'platform-controller.vala',
-  'platform-controller-set.vala',
   'player-input-handler.vala',
   'touch-detector.vala',
 ])

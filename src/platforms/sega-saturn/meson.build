@@ -1,6 +1,6 @@
 highscore_sources += files([
   'sega-saturn-analog-mode.vala',
-  'sega-saturn-controller-set.vala',
+  'sega-saturn-controller-factory.vala',
   'sega-saturn-firmware-list.vala',
   'sega-saturn-metadata.vala',
   'sega-saturn-parser.vala',

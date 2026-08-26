@@ -1,5 +1,5 @@
 highscore_sources += files([
-  'super-nes-controller-set.vala',
+  'super-nes-controller-factory.vala',
   'super-nes-databases.vala',
   'super-nes-metadata.vala',
   'super-nes-parser.vala',
