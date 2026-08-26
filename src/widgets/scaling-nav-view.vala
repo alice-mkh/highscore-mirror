@@ -77,6 +77,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
                     subpage.hiding ();
             }
 
+            queue_resize ();
+
             if (thumbnail != null)
                 thumbnail.opacity = 0;
 
@@ -109,8 +111,6 @@ public class Highscore.ScalingNavView : Gtk.Widget {
     }
 
     static construct {
-        set_layout_manager_type (typeof (Gtk.BinLayout));
-
         install_action ("navigation.pop", null, widget => {
             var self = widget as ScalingNavView;
 
@@ -130,6 +130,51 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         transition.spring_params = new Adw.SpringParams (
             reduce ? 1 : SPRING_DAMPING, 1, SPRING_STIFFNESS
         );
+    }
+
+    protected override void measure (
+        Gtk.Orientation orientation,
+        int for_size,
+        out int minimum,
+        out int natural,
+        out int minimum_baseline,
+        out int natural_baseline
+    ) {
+        minimum = natural = 0;
+
+        if (main != null && main.get_child_visible () && main.should_layout ()) {
+            int child_min, child_nat;
+
+            main.measure (
+                orientation, for_size,
+                out child_min, out child_nat, null, null
+            );
+
+            minimum = int.max (minimum, child_min);
+            natural = int.max (natural, child_nat);
+        }
+
+        if (subpage != null && subpage.get_child_visible () && subpage.should_layout ()) {
+            int child_min, child_nat;
+
+            subpage.measure (
+                orientation, for_size,
+                out child_min, out child_nat, null, null
+            );
+
+            minimum = int.max (minimum, child_min);
+            natural = int.max (natural, child_nat);
+        }
+
+        minimum_baseline = natural_baseline = -1;
+    }
+
+    protected override void size_allocate (int width, int height, int baseline) {
+        if (main != null && main.get_child_visible () && main.should_layout ())
+            main.allocate (width, height, baseline, null);
+
+        if (subpage != null && subpage.get_child_visible () && subpage.should_layout ())
+            subpage.allocate (width, height, baseline, null);
     }
 
     protected override void dispose () {
@@ -171,6 +216,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             if (main != null)
                 main.shown ();
         }
+
+        queue_resize ();
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
@@ -304,3 +351,4 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             snapshot.pop ();
     }
 }
+
