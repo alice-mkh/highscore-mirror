@@ -168,41 +168,11 @@ public class Highscore.PlayerInputHandler {
             }
         }
 
-        var global_controller = controller_set.global_controller;
-
-        if (global_controller != null) {
-            var keyboard_bindings = global_controller.get_keyboard_bindings ();
-            if (keyboard_bindings != null) {
-                try {
-                    load_keyboard_bindings (global_controller, keyboard_bindings);
-                } catch (BindingError e) {
-                    warning ("Failed to load keyboard bindings: %s", e.message);
-                }
-            }
-
-            if (gamepad != null) {
-                var gamepad_bindings = global_controller.get_gamepad_bindings (gamepad);
-                if (gamepad_bindings != null) {
-                    try {
-                        load_gamepad_bindings (global_controller, gamepad_bindings, layers[0]);
-                    } catch (BindingError e) {
-                        warning ("Failed to load gamepad bindings: %s", e.message);
-                    }
-                }
-            }
-
-            try {
-                load_pointer_controls (global_controller);
-            } catch (BindingError e) {
-                warning ("Failed to load pointer controls: %s", e.message);
-            }
-        }
-
         if (controller != null) {
             var overlay_name = controller.touch_overlay_name;
             if (overlay_name != null) {
                 try {
-                    load_touch_controls (controller, global_controller, overlay_name);
+                    load_touch_controls (controller, overlay_name);
                 } catch (BindingError e) {
                     warning ("Failed to load touch overlay: %s", e.message);
                 }
@@ -492,7 +462,6 @@ public class Highscore.PlayerInputHandler {
 
     private void load_touch_controls (
         PlatformController controller,
-        PlatformController? global_controller,
         string touch_overlay_name
     ) throws BindingError {
         if (!enable_touch)
@@ -512,9 +481,6 @@ public class Highscore.PlayerInputHandler {
                         continue;
 
                     var control = controller.get_control (parts[0]);
-                    if (control == null && global_controller != null)
-                        control = global_controller.get_control (parts[0]);
-
                     if (!get_control_enabled (control))
                         continue;
 

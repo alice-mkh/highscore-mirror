@@ -6,7 +6,6 @@ public class Highscore.PlatformControllerSet : Object {
     public uint n_players { get; protected set; default = 1; }
 
     public string default_controller { get; protected set; }
-    public PlatformController? global_controller { get; protected set; }
 
     private HashTable<string, PlatformController> controllers;
 
@@ -41,3 +40,4 @@ public class Highscore.PlatformControllerSet : Object {
         return ret;
     }
 }
+

@@ -69,22 +69,11 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     private void update_ui () {
-        var global_controller = controller_set.global_controller;
         PlatformController controller = null;
         if (controller_type != null)
             controller = controller_set.get_controller (controller_type);
 
-        KeyboardBindings? bindings, global_bindings;
-
-        if (global_controller != null)
-            global_bindings = global_controller.get_keyboard_bindings ();
-        else
-            global_bindings = null;
-
-        if (controller != null)
-            bindings = controller.get_keyboard_bindings ();
-        else
-            bindings = null;
+        var bindings = controller?.get_keyboard_bindings ();
 
         foreach (var section_widget in sections.get_values ())
             controls_box.remove (section_widget);
@@ -94,13 +83,9 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
 
         if (controller != null)
             add_controls (controller, bindings);
-        if (global_controller != null)
-            add_controls (global_controller, global_bindings);
 
         if (controller != null)
             add_pointer_controls (controller);
-        if (global_controller != null)
-            add_pointer_controls (global_controller);
 
         update_flowbox ();
     }
