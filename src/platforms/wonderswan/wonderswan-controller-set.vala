@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.WonderSwan.Controller : PlatformController {
+private class Highscore.WonderSwan.Controller : Highscore.Controller {
     public bool portrait { get; construct; }
 
     public Controller (Hs.Platform platform, Game? game, string id, bool portrait) {
@@ -84,7 +84,7 @@ public class Highscore.WonderSwan.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("wonderswan-portrait");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "wonderswan-landscape")
             return new Controller (platform, game, id, false);
 

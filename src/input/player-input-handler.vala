@@ -6,7 +6,7 @@ public class Highscore.PlayerInputHandler {
     private unowned InputHandler input_handler;
     private unowned Runner runner;
 
-    public PlatformController controller { get; private set; }
+    public Controller controller { get; private set; }
     public uint player { get; private set; }
     public bool enable_keyboard { get; private set; }
     public bool enable_pointer { get; private set; }
@@ -95,7 +95,7 @@ public class Highscore.PlayerInputHandler {
 
     public PlayerInputHandler (
         InputHandler input_handler,
-        PlatformController controller,
+        Controller controller,
         uint player,
         bool enable_keyboard,
         bool enable_pointer,
@@ -189,7 +189,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_keyboard_bindings (
-        PlatformController controller,
+        Controller controller,
         KeyboardBindings bindings
     ) throws BindingError {
         if (!enable_keyboard)
@@ -238,7 +238,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_gamepad_bindings (
-        PlatformController controller,
+        Controller controller,
         GamepadBindings bindings,
         LayerData layer
     ) throws BindingError {
@@ -305,7 +305,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_button_binding (
-        PlatformController controller,
+        Controller controller,
         LayerData layer,
         Gamepad.Button button,
         string dest
@@ -352,7 +352,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_trigger_binding (
-        PlatformController controller,
+        Controller controller,
         LayerData layer,
         Gamepad.Trigger trigger,
         string dest
@@ -399,7 +399,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_stick_binding (
-        PlatformController controller,
+        Controller controller,
         LayerData layer,
         Gamepad.Stick stick,
         InputDirection? dir,
@@ -452,7 +452,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_touch_controls (
-        PlatformController controller,
+        Controller controller,
         string touch_overlay_name
     ) throws BindingError {
         if (!enable_touch)
@@ -510,7 +510,7 @@ public class Highscore.PlayerInputHandler {
         }
     }
 
-    private void load_pointer_controls (PlatformController controller) throws BindingError {
+    private void load_pointer_controls (Controller controller) throws BindingError {
         var screens = controller.list_screens ();
         foreach (var screen in screens) {
             var control = controller.get_for_screen (screen);

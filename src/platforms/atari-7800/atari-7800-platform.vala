@@ -37,7 +37,7 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
         return yield connection.get_proxy<Proxy> (null, path);
     }
 
-    public override PlatformController[] get_available_controllers (Game game) {
+    public override Highscore.Controller[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
 
         bool has_joystick = false;
@@ -59,7 +59,7 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
         }
 
         var factory = create_controller_factory (game);
-        PlatformController[] ret = {};
+        Highscore.Controller[] ret = {};
 
         if (has_joystick)
             ret += factory.create_controller ("atari-7800");

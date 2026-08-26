@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.MegaDrive.PadController : PlatformController {
+private class Highscore.MegaDrive.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -49,7 +49,7 @@ private class Highscore.MegaDrive.PadController : PlatformController {
     }
 }
 
-private class Highscore.MegaDrive.SixButtonPadController : PlatformController {
+private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller {
     public SixButtonPadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -118,7 +118,7 @@ public class Highscore.MegaDrive.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("mega-drive-6button");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "mega-drive")
             return new PadController (platform, game, id);
 

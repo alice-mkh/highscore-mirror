@@ -102,10 +102,10 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
         return yield connection.get_proxy<Proxy> (null, path);
     }
 
-    public override PlatformController[] get_available_controllers (Game game) {
+    public override Highscore.Controller[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
         var models = metadata.get_supported_models ();
-        PlatformController[] ret = {};
+        Highscore.Controller[] ret = {};
 
         if (Hs.GameBoyModel.DMG in models ||
             Hs.GameBoyModel.MGB in models ||

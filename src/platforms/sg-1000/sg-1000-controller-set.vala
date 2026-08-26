@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private abstract class Highscore.Sg1000.BaseController : PlatformController {
+private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
     protected void add_pause () {
         add_section ("system");
 
@@ -72,7 +72,7 @@ public class Highscore.Sg1000.ControllerFactory : Highscore.ControllerFactory {
         add_controller_id ("sg-1000");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "sg-1000")
             return new JoystickController (platform, game, id);
 

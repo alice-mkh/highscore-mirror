@@ -1,14 +1,14 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ControlSection : Object {
-    public unowned PlatformController controller { get; construct; }
+    public unowned Controller controller { get; construct; }
     public string id { get; construct; }
     public string? title { get; set; }
 
     private Control[] controls;
     private HashTable<string, Control> id_to_control;
 
-    public ControlSection (PlatformController controller, string id) {
+    public ControlSection (Controller controller, string id) {
         Object (controller: controller, id: id);
     }
 

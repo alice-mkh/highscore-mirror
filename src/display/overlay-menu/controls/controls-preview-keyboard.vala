@@ -6,7 +6,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }
     public uint player { get; construct; }
-    public PlatformController? controller { get; set; }
+    public Controller? controller { get; set; }
 
     public bool compact { get; set; }
 
@@ -95,7 +95,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         }
     }
 
-    private void add_controls (PlatformController controller, KeyboardBindings? bindings) {
+    private void add_controls (Controller controller, KeyboardBindings? bindings) {
         foreach (var section in controller.list_sections ()) {
             if (runner != null) {
                 bool has_controls = false;
@@ -138,7 +138,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         }
     }
 
-    private void add_pointer_controls (PlatformController controller) {
+    private void add_pointer_controls (Controller controller) {
         var screens = controller.list_screens ();
         foreach (int screen_id in screens) {
             var control = controller.get_for_screen (screen_id);

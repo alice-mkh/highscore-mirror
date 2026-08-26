@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.PcEngine.PadController : PlatformController {
+private class Highscore.PcEngine.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -45,7 +45,7 @@ private class Highscore.PcEngine.PadController : PlatformController {
     }
 }
 
-private class Highscore.PcEngine.SixButtonPadController : PlatformController {
+private class Highscore.PcEngine.SixButtonPadController : Highscore.Controller {
     public SixButtonPadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -105,7 +105,7 @@ public class Highscore.PcEngine.ControllerFactory : Highscore.ControllerFactory 
         add_controller_id ("pc-engine-6button");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "pc-engine")
             return new PadController (platform, game, id);
 

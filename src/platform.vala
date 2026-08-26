@@ -107,8 +107,8 @@ public abstract class Highscore.Platform : Object {
         return color_correction_preferences;
     }
 
-    public virtual PlatformController[] get_available_controllers (Game game) {
-        PlatformController[] ret = {};
+    public virtual Controller[] get_available_controllers (Game game) {
+        Controller[] ret = {};
 
         var factory = create_controller_factory (game);
         foreach (var controller in factory.get_controllers ())
@@ -181,3 +181,4 @@ public abstract class Highscore.Platform : Object {
         return strcmp (a.id, b.id);
     }
 }
+

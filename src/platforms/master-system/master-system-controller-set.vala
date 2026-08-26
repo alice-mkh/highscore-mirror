@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private abstract class Highscore.MasterSystem.BaseController : PlatformController {
+private abstract class Highscore.MasterSystem.BaseController : Highscore.Controller {
     protected void add_pause () {
         add_section ("system");
 
@@ -151,7 +151,7 @@ public class Highscore.MasterSystem.ControllerFactory : Highscore.ControllerFact
         add_controller_id ("master-system-paddle");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "master-system")
             return new PadController (platform, game, id);
 

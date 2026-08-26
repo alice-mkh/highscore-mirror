@@ -387,7 +387,7 @@ public class Highscore.GameView : Adw.Bin {
         var id = snapshot.get_controller_type (player);
         var factory = snapshot.platform.create_controller_factory (game);
 
-        PlatformController? controller = null;
+        Controller? controller = null;
 
         if (id != null)
             controller = factory.create_controller (id);

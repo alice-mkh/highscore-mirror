@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.SegaSaturn.PadController : PlatformController {
+private class Highscore.SegaSaturn.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -75,7 +75,7 @@ private class Highscore.SegaSaturn.PadController : PlatformController {
     }
 }
 
-private class Highscore.SegaSaturn.ThreeDPadController : PlatformController {
+private class Highscore.SegaSaturn.ThreeDPadController : Highscore.Controller {
     public ThreeDPadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -178,7 +178,7 @@ public class Highscore.SegaSaturn.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("sega-saturn-3d-pad");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "sega-saturn")
             return new PadController (platform, game, id);
 

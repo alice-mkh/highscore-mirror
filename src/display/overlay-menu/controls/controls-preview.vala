@@ -3,7 +3,7 @@
 private class Highscore.ControlsPreviewPage : Adw.Bin {
     public Runner runner { get; construct; }
     public uint player { get; construct; }
-    public PlatformController? controller { get; set; }
+    public Controller? controller { get; set; }
 
     private Gtk.Label title;
     private Gtk.Label subtitle;

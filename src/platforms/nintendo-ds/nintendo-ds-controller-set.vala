@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.NintendoDs.Controller : PlatformController {
+private class Highscore.NintendoDs.Controller : Highscore.Controller {
     public Controller (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -106,7 +106,7 @@ public class Highscore.NintendoDs.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("nintendo-ds");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "nintendo-ds")
             return new Controller (platform, game, id);
 

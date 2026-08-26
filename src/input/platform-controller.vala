@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlatformController : Object {
+public class Highscore.Controller : Object {
     public signal void bindings_changed ();
 
     public Hs.Platform platform { get; construct; }
@@ -35,7 +35,7 @@ public class Highscore.PlatformController : Object {
         watcher.game_controls_changed.connect (game_controls_changed_cb);
     }
 
-    ~PlatformController () {
+    ~Controller () {
         var watcher = ControlsWatcher.get_instance ();
         watcher.controls_changed.disconnect (controls_changed_cb);
         watcher.game_controls_changed.disconnect (game_controls_changed_cb);
@@ -153,18 +153,18 @@ public class Highscore.PlatformController : Object {
         config.load_all ();
     }
 
-    public static uint hash (PlatformController controller) {
+    public static uint hash (Controller controller) {
         return str_hash (controller.id);
     }
 
-    public static bool equal (PlatformController a, PlatformController b) {
+    public static bool equal (Controller a, Controller b) {
         if (a == b)
             return true;
 
         return str_equal (a.id, b.id);
     }
 
-    public static int compare (PlatformController a, PlatformController b) {
+    public static int compare (Controller a, Controller b) {
         return a.name.collate (b.name);
     }
 }

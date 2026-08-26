@@ -3,7 +3,7 @@ using Adw 1;
 
 template $HighscoreControllerSelector: Adw.Bin {
   child: DropDown dropdown {
-    expression: expr item as <$HighscorePlatformController>.name;
+    expression: expr item as <$HighscoreController>.name;
     enable-search: true;
     search-match-mode: substring;
     notify::selected => $notify_selected_cb();
@@ -22,8 +22,8 @@ template $HighscoreControllerSelector: Adw.Bin {
     header-factory: BuilderListItemFactory {
       template ListHeader {
         child: Label {
-          visible: bind $get_headers_visible(template.item as <$HighscorePlatformController>.game);
-          label: bind $get_platform_name(template.item as <$HighscorePlatformController>.platform);
+          visible: bind $get_headers_visible(template.item as <$HighscoreController>.game);
+          label: bind $get_platform_name(template.item as <$HighscoreController>.platform);
           xalign: 0;
           ellipsize: end;
 

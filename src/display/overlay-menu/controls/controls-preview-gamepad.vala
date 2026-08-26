@@ -22,7 +22,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     public Game? game { get; set; }
     public Gamepad gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
-    public PlatformController? controller { get; set; }
+    public Controller? controller { get; set; }
 
     public ControlsPreviewGamepadSectionType section_type { get; set; }
     public Gtk.PackType align { get; set; default = START; }
@@ -356,7 +356,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         control_widgets += box;
     }
 
-    private string? get_control_name (PlatformController controller, string id_with_qualifier) {
+    private string? get_control_name (Controller controller, string id_with_qualifier) {
         var parts = id_with_qualifier.split (":");
 
         if (parts[0] == null)
@@ -546,7 +546,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         try_add_button (stick.get_button (), true);
     }
 
-    private void try_add_stick_for_controller (Gamepad.Stick stick, string id, PlatformController controller) {
+    private void try_add_stick_for_controller (Gamepad.Stick stick, string id, Controller controller) {
         var id_parts = id.split ("|");
 
         if (id_parts.length == 1) {
@@ -576,7 +576,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         }
     }
 
-    private void try_add_pointer (PlatformController controller) {
+    private void try_add_pointer (Controller controller) {
         heading.label = _("Pointer");
         heading.visible = true;
 
@@ -618,7 +618,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     public Runner? runner { get; construct; }
     public uint player { get; construct; }
     public Gamepad gamepad { get; construct; }
-    public PlatformController? controller { get; set; }
+    public Controller? controller { get; set; }
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
@@ -817,7 +817,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             section.controller = controller;
     }
 
-    private bool has_control (PlatformController controller, string? id_with_qualifier) {
+    private bool has_control (Controller controller, string? id_with_qualifier) {
         if (id_with_qualifier == null)
             return false;
 
@@ -835,7 +835,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         return true;
     }
 
-    private bool has_dpad (PlatformController controller, GamepadBindings bindings) {
+    private bool has_dpad (Controller controller, GamepadBindings bindings) {
         var dpad_binding = bindings.get_binding_for_dpad ();
         if (has_control (controller, dpad_binding))
             return true;
@@ -859,11 +859,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         return false;
     }
 
-    private bool has_stick (
-        PlatformController controller,
-        GamepadBindings bindings,
-        Gamepad.Stick stick
-    ) {
+    private bool has_stick (Controller controller, GamepadBindings bindings, Gamepad.Stick stick) {
         var binding = bindings.get_binding_for_stick (stick);
         if (binding == null)
             return false;

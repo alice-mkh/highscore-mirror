@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.SuperNes.PadController : PlatformController {
+private class Highscore.SuperNes.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -78,7 +78,7 @@ public class Highscore.SuperNes.ControllerFactory : Highscore.ControllerFactory 
         add_controller_id ("super-nes");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "super-nes")
             return new PadController (platform, game, id);
 

@@ -6,7 +6,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     public Game? game { get; construct; }
 
-    public PlatformController controller { get; set; }
+    public Controller controller { get; set; }
 
     public KeyboardBindings? keyboard_bindings { get; private set; }
 

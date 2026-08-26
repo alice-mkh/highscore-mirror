@@ -727,7 +727,7 @@ public class Highscore.Runner : Object {
         return ret;
     }
 
-    public PlatformController? get_controller (uint player) {
+    public Controller? get_controller (uint player) {
         return input_handler.get_controller (player);
     }
 

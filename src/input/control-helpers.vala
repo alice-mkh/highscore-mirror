@@ -5,7 +5,7 @@ namespace Highscore.ControlHelpers {
     public delegate void StickMovedFunc (Runner runner, uint player, double x, double y);
 
     public void add_button (
-        PlatformController controller,
+        Controller controller,
         ButtonPressedFunc callback,
         string id,
         string name,
@@ -19,7 +19,7 @@ namespace Highscore.ControlHelpers {
     }
 
     public void add_buttons (
-        PlatformController controller,
+        Controller controller,
         ButtonPressedFunc callback,
         string section,
         ...
@@ -39,7 +39,7 @@ namespace Highscore.ControlHelpers {
     }
 
     public void add_buttons_full (
-        PlatformController controller,
+        Controller controller,
         ButtonPressedFunc callback,
         string section,
         ...
@@ -60,7 +60,7 @@ namespace Highscore.ControlHelpers {
     }
 
     public void add_dpad (
-        PlatformController controller,
+        Controller controller,
         ButtonPressedFunc callback,
         string id,
         string name,
@@ -92,7 +92,7 @@ namespace Highscore.ControlHelpers {
     }
 
     public void add_stick (
-        PlatformController controller,
+        Controller controller,
         StickMovedFunc callback,
         string id,
         string name,
@@ -106,7 +106,7 @@ namespace Highscore.ControlHelpers {
     }
 
     public void add_stick_with_button (
-        PlatformController controller,
+        Controller controller,
         StickMovedFunc stick_callback,
         ButtonPressedFunc button_callback,
         string stick_id,

@@ -12,7 +12,7 @@ public class Highscore.ControlsDiagram : Adw.Bin {
     public bool always_dark { get; set; }
     public bool interactive { get; set; }
 
-    public PlatformController? controller { get; set; }
+    public Controller? controller { get; set; }
 
     private InputDiagram diagram;
     private Adw.TimedAnimation highlight_animation;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.PlayStation.PadController : PlatformController {
+private class Highscore.PlayStation.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -60,7 +60,7 @@ private class Highscore.PlayStation.PadController : PlatformController {
     }
 }
 
-private class Highscore.PlayStation.DualShockController : PlatformController {
+private class Highscore.PlayStation.DualShockController : Highscore.Controller {
     public DualShockController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -161,7 +161,7 @@ public class Highscore.PlayStation.ControllerFactory : Highscore.ControllerFacto
         add_controller_id ("playstation-dualshock");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "playstation")
             return new PadController (platform, game, id);
 

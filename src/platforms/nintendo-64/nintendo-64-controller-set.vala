@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.Nintendo64.PadController : PlatformController {
+private class Highscore.Nintendo64.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -94,7 +94,7 @@ public class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("nintendo-64");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "nintendo-64")
             return new PadController (platform, game, id);
 

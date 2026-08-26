@@ -38,7 +38,7 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         return yield connection.get_proxy<Proxy> (null, path);
     }
 
-    public override PlatformController[] get_available_controllers (Game game) {
+    public override Highscore.Controller[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
         var id = metadata.supports_6_button_pad () ? "mega-drive-6button" : "mega-drive";
         var factory = create_controller_factory (game);

@@ -12,9 +12,9 @@ public class Highscore.ControllerSelector : Adw.Bin {
         }
     }
 
-    public PlatformController controller {
+    public Controller controller {
         get {
-            return dropdown.selected_item as PlatformController;
+            return dropdown.selected_item as Controller;
         }
         set {
             if (controller.id == value.id)
@@ -24,7 +24,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
             uint n = model.get_n_items ();
 
             for (uint i = 0; i < n; i++) {
-                var c = model.get_item (i) as PlatformController;
+                var c = model.get_item (i) as Controller;
 
                 if (value.id == c.id) {
                     dropdown.selected = i;
@@ -39,11 +39,11 @@ public class Highscore.ControllerSelector : Adw.Bin {
     [GtkChild]
     private unowned Gtk.DropDown dropdown;
 
-    private HashTable<PlatformController, Gtk.Widget> checkmarks;
+    private HashTable<Controller, Gtk.Widget> checkmarks;
 
     construct {
-        checkmarks = new HashTable<PlatformController, Gtk.Widget> (
-            PlatformController.hash, PlatformController.equal
+        checkmarks = new HashTable<Controller, Gtk.Widget> (
+            Controller.hash, Controller.equal
         );
 
         dropdown.model = create_model ();
@@ -60,7 +60,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
     private ListModel create_model () {
         if (game != null) {
             var controllers = game.platform.get_available_controllers (game);
-            var model = new ListStore (typeof (PlatformController));
+            var model = new ListStore (typeof (Controller));
 
             foreach (var controller in controllers)
                 model.append (controller);
@@ -79,7 +79,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
 
             var controllers = factory.get_controllers ();
 
-            var controllers_model = new ListStore (typeof (PlatformController));
+            var controllers_model = new ListStore (typeof (Controller));
 
             foreach (var controller in controllers)
                 controllers_model.append (controller);
@@ -92,7 +92,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
 
     [GtkCallback]
     private void notify_selected_cb () {
-        var selected = dropdown.selected_item as PlatformController;
+        var selected = dropdown.selected_item as Controller;
 
         foreach (var controller in checkmarks.get_keys ()) {
             var checkmark = checkmarks[controller];
@@ -145,7 +145,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
     [GtkCallback]
     private void bind_item_cb (Object object) {
         var item = object as Gtk.ListItem;
-        var controller = item.item as PlatformController;
+        var controller = item.item as Controller;
 
         var icon = item.get_data<Gtk.Image> ("icon");
         var label = item.get_data<Gtk.Label> ("label");
@@ -157,7 +157,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
         var popup = item.child.get_ancestor (typeof (Gtk.Popover));
 
         if (popup != null && popup.is_ancestor (dropdown)) {
-            var selected = dropdown.selected_item as PlatformController;
+            var selected = dropdown.selected_item as Controller;
 
             checkmark.visible = true;
             checkmark.opacity = (selected.id == controller.id) ? 1 : 0;
@@ -171,7 +171,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
     [GtkCallback]
     private void unbind_item_cb (Object object) {
         var item = object as Gtk.ListItem;
-        var controller = item.item as PlatformController;
+        var controller = item.item as Controller;
 
         var popup = item.child.get_ancestor (typeof (Gtk.Popover));
 
@@ -183,7 +183,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
         uint n = dropdown.model.get_n_items ();
 
         for (int i = 0; i < n; i++) {
-            var controller = dropdown.model.get_item (i) as PlatformController;
+            var controller = dropdown.model.get_item (i) as Controller;
 
             if (controller.id == id) {
                 dropdown.selected = i;

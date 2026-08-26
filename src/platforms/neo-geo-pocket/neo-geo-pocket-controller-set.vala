@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.NeoGeoPocket.Controller : PlatformController {
+private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
     public Controller (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -52,7 +52,7 @@ public class Highscore.NeoGeoPocket.ControllerFactory : Highscore.ControllerFact
         add_controller_id ("neo-geo-pocket");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "neo-geo-pocket")
             return new Controller (platform, game, id);
 

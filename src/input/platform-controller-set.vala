@@ -20,11 +20,11 @@ public abstract class Highscore.ControllerFactory : Object {
             default_controller = id;
     }
 
-    public abstract PlatformController? create_controller (string id);
+    public abstract Controller? create_controller (string id);
 
-    public PlatformController[] get_controllers () {
-        PlatformController[] ret = {};
-        var list = new List<PlatformController> ();
+    public Controller[] get_controllers () {
+        Controller[] ret = {};
+        var list = new List<Controller> ();
 
         foreach (var id in controller_ids.get_values ()) {
             if (id == default_controller)
@@ -33,7 +33,7 @@ public abstract class Highscore.ControllerFactory : Object {
                 list.prepend (create_controller (id));
         }
 
-        list.sort (PlatformController.compare);
+        list.sort (Controller.compare);
 
         foreach (var controller in list)
             ret += controller;

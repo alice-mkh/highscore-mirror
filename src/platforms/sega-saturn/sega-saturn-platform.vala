@@ -41,11 +41,11 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         return yield connection.get_proxy<Proxy> (null, path);
     }
 
-    public override PlatformController[] get_available_controllers (Game game) {
+    public override Highscore.Controller[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
 
         var factory = create_controller_factory (game);
-        PlatformController[] ret = {};
+        Highscore.Controller[] ret = {};
 
         ret += factory.create_controller ("sega-saturn");
 

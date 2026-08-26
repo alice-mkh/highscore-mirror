@@ -43,7 +43,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
         return yield connection.get_proxy<Proxy> (null, path);
     }
 
-    public override PlatformController[] get_available_controllers (Game game) {
+    public override Highscore.Controller[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
         string id;
 

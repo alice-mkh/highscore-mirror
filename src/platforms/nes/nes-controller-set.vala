@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.Nes.PadController : PlatformController {
+private class Highscore.Nes.PadController : Highscore.Controller {
     public PadController (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -102,7 +102,7 @@ private class Highscore.Nes.ZapperController : PadController {
     }
 }
 
-private class Highscore.Nes.PaddleController : PlatformController {
+private class Highscore.Nes.PaddleController : Highscore.Controller {
     private const double PADDLE_SPEED = 4;
 
     public PaddleController (Hs.Platform platform, Game? game, string id) {
@@ -165,7 +165,7 @@ public class Highscore.Nes.ControllerFactory : Highscore.ControllerFactory {
         add_controller_id ("nes-paddle");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "nes")
             return new PadController (platform, game, id);
 

@@ -41,7 +41,7 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         return yield connection.get_proxy<Proxy> (null, path);
     }
 
-    public override PlatformController[] get_available_controllers (Game game) {
+    public override Highscore.Controller[] get_available_controllers (Game game) {
         var metadata = game.metadata as Metadata;
         var controller_flags = Overrides.get_controllers (metadata.disc_id);
         bool is_digital = DIGITAL in controller_flags;
@@ -49,7 +49,7 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         bool is_dualshock = DUALSHOCK in controller_flags;
 
         var factory = create_controller_factory (game);
-        PlatformController[] ret = {};
+        Highscore.Controller[] ret = {};
 
         if (is_digital && (is_dualshock || is_analog)) {
             ret += factory.create_controller ("playstation");

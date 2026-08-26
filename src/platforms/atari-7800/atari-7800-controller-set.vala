@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private abstract class Highscore.Atari7800.BaseController : PlatformController {
+private abstract class Highscore.Atari7800.BaseController : Highscore.Controller {
     protected void add_system () {
         add_section ("system");
 
@@ -152,7 +152,7 @@ public class Highscore.Atari7800.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("atari-7800-lightgun");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "atari-7800")
             return new JoystickController (platform, game, id);
 

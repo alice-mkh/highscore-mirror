@@ -514,7 +514,7 @@ public class Highscore.InputHandler : Object {
         freeze_controllers++;
     }
 
-    public PlatformController? get_controller (uint player) {
+    public Controller? get_controller (uint player) {
         return player_data[player].handler?.controller;
     }
 

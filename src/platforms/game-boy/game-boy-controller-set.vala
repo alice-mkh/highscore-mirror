@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private class Highscore.GameBoy.Controller : PlatformController {
+private class Highscore.GameBoy.Controller : Highscore.Controller {
     public Controller (Hs.Platform platform, Game? game, string id) {
         Object (platform: platform, game: game, id: id);
     }
@@ -50,7 +50,7 @@ public class Highscore.GameBoy.ControllerFactory : Highscore.ControllerFactory {
         add_controller_id ("game-boy");
     }
 
-    protected override PlatformController? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id) {
         if (id == "game-boy")
             return new Controller (platform, game, id);
 
