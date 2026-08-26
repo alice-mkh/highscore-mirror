@@ -11,7 +11,7 @@ public class Highscore.Snapshot : Object {
     }
 
     public struct ControllerData {
-        string? type;
+        string? id;
         string[] disabled_controls;
     }
 
@@ -245,9 +245,9 @@ public class Highscore.Snapshot : Object {
                     ControllerData data = {};
 
                     if (keyfile.has_group ("Controllers") && keyfile.has_key ("Controllers", key_name))
-                        data.type = keyfile.get_string ("Controllers", key_name);
+                        data.id = keyfile.get_string ("Controllers", key_name);
                     else
-                        data.type = null;
+                        data.id = null;
 
                     if (keyfile.has_group ("Disabled Controls") && keyfile.has_key ("Disabled Controls", key_name))
                         data.disabled_controls = keyfile.get_string_list ("Disabled Controls", key_name);
@@ -471,8 +471,8 @@ public class Highscore.Snapshot : Object {
                 keyfile.set_string ("Firmware", k, firmware[k] ?? "none");
 
             for (int i = 0; i < controllers.length; i++) {
-                if (controllers[i].type != null)
-                    keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].type);
+                if (controllers[i].id != null)
+                    keyfile.set_string ("Controllers", @"Player $(i + 1)", controllers[i].id);
 
                 if (controllers[i].disabled_controls.length > 0) {
                     keyfile.set_string_list (
@@ -576,11 +576,11 @@ public class Highscore.Snapshot : Object {
         return controllers.length;
     }
 
-    public string? get_controller_type (uint player) {
+    public string? get_controller_id (uint player) {
         if (player >= controllers.length)
             return null;
 
-        return controllers[player].type;
+        return controllers[player].id;
     }
 
     public string[] get_disabled_controls (uint player) {

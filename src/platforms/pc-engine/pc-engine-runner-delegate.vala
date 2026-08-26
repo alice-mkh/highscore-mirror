@@ -43,7 +43,7 @@ public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
             pad_mode = SIX_BUTTONS;
 
         for (int i = 0; i < Hs.PC_ENGINE_MAX_PLAYERS; i++) {
-            runner.set_controller_type (
+            runner.set_controller (
                 i, six_button_controller ? "pc-engine-6button" : "pc-engine"
             );
         }

@@ -46,13 +46,13 @@ public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
 
             switch (controllers[i]) {
                 case NONE:
-                    runner.set_controller_type (i, null);
+                    runner.set_controller (i, null);
                     break;
                 case JOYSTICK:
-                    runner.set_controller_type (i, "atari-7800");
+                    runner.set_controller (i, "atari-7800");
                     break;
                 case LIGHTGUN:
-                    runner.set_controller_type (i, "atari-7800-lightgun");
+                    runner.set_controller (i, "atari-7800-lightgun");
                     break;
                 default:
                     assert_not_reached ();

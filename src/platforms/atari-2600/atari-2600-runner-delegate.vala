@@ -64,15 +64,15 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         // There are two paddles in each port, so we present them as two players
 
         int port = 0;
-        runner.set_controller_type (port++, left_type);
+        runner.set_controller (port++, left_type);
 
         if (left_controller == PADDLES)
-            runner.set_controller_type (port++, left_type);
+            runner.set_controller (port++, left_type);
 
-        runner.set_controller_type (port++, right_type);
+        runner.set_controller (port++, right_type);
 
         if (right_controller == PADDLES)
-            runner.set_controller_type (port++, right_type);
+            runner.set_controller (port++, right_type);
 
         n_players = (left_controller == PADDLES) ? 2 : 1;
 

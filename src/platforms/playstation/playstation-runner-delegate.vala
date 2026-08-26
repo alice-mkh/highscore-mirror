@@ -117,9 +117,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
         for (uint player = 0; player < n_players; player++) {
             ds_mode[player] = yield proxy.get_dualshock_mode (player);
             if (ds_mode[player] == ANALOG)
-                runner.set_controller_type (player, "playstation-dualshock");
+                runner.set_controller (player, "playstation-dualshock");
             else
-                runner.set_controller_type (player, "playstation");
+                runner.set_controller (player, "playstation");
         }
     }
 
@@ -171,9 +171,9 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
             ds_mode[player] = yield proxy.get_dualshock_mode (player);
 
         if (ds_mode[player] == ANALOG)
-            runner.set_controller_type (player, "playstation-dualshock");
+            runner.set_controller (player, "playstation-dualshock");
         else
-            runner.set_controller_type (player, "playstation");
+            runner.set_controller (player, "playstation");
     }
 
     // Check if the game misbehaves when changing controllers, and avoid updating controllers if so.

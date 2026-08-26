@@ -40,7 +40,7 @@ public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
     }
 
     private void update_rotation () {
-        runner.set_controller_type (
+        runner.set_controller (
             0, rotated ? "wonderswan-portrait" : "wonderswan-landscape"
         );
     }

@@ -80,12 +80,12 @@ public class Highscore.SegaSaturn.RunnerDelegate : Highscore.RunnerDelegate {
                 state->saturn.pad_mode[player] = pad_mode;
             });
 
-            runner.set_controller_type (
+            runner.set_controller (
                 player, (pad_mode == ANALOG) ? "sega-saturn-3d-pad" : "sega-saturn"
             );
         } else {
             yield proxy.set_controller (player, CONTROL_PAD);
-            runner.set_controller_type (player, "sega-saturn");
+            runner.set_controller (player, "sega-saturn");
         }
     }
 

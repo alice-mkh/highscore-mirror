@@ -163,9 +163,9 @@ public class Highscore.Runner : Object {
             uint active_length = 0;
 
             for (uint i = 0; i < initial_snapshot.get_n_controllers (); i++) {
-                var type = initial_snapshot.get_controller_type (i);
-                if (type != null) {
-                    set_controller_type (i, type);
+                var id = initial_snapshot.get_controller_id (i);
+                if (id != null) {
+                    set_controller (i, id);
                     active_length = i;
                 }
 
@@ -689,7 +689,7 @@ public class Highscore.Runner : Object {
         for (uint i = 0; i < get_max_players (); i++) {
             Snapshot.ControllerData data = {};
 
-            data.type = get_controller (i)?.id;
+            data.id = get_controller (i)?.id;
             data.disabled_controls = input_handler.get_disabled_controls (i);
 
             controllers += data;
@@ -731,11 +731,11 @@ public class Highscore.Runner : Object {
         return input_handler.get_controller (player);
     }
 
-    public void set_controller_type (uint player, string? id) {
+    public void set_controller (uint player, string? id) {
         if (id == get_controller (player)?.id)
             return;
 
-        input_handler.set_controller_type (player, id);
+        input_handler.set_controller (player, id);
     }
 
     public bool get_control_enabled (uint player, string control) {

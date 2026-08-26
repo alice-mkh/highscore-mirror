@@ -15,7 +15,7 @@ public class Highscore.MegaDrive.RunnerDelegate : Highscore.RunnerDelegate {
         var metadata = runner.game.metadata as Metadata;
         if (metadata.supports_6_button_pad ()) {
             for (int i = 0; i < n_players; i++)
-                runner.set_controller_type (i, "mega-drive-6button");
+                runner.set_controller (i, "mega-drive-6button");
         }
     }
 

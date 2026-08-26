@@ -35,11 +35,11 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         switch (metadata.accessory) {
             case ZAPPER:
                 yield proxy.set_accessory (Hs.NesAccessory.ZAPPER);
-                runner.set_controller_type (0, "nes-zapper");
+                runner.set_controller (0, "nes-zapper");
                 break;
             case ARKANOID:
                 yield proxy.set_accessory (Hs.NesAccessory.ARKANOID);
-                runner.set_controller_type (0, "nes-paddle");
+                runner.set_controller (0, "nes-paddle");
                 break;
             case FOUR_PLAYERS:
                 yield proxy.set_accessory (Hs.NesAccessory.FOUR_PLAYER);

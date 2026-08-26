@@ -38,13 +38,13 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         settings = new Settings ("app.drey.Highscore");
 
         if (game != null) {
-            var controller_type = get_controller_from_runner ();
+            var controller_id = get_controller_from_runner ();
 
-            if (controller_type == null)
-                controller_type = game.platform.get_effective_controller (game);
+            if (controller_id == null)
+                controller_id = game.platform.get_effective_controller (game);
 
-            if (controller_type != null)
-                controller_selector.try_select_controller (controller_type);
+            if (controller_id != null)
+                controller_selector.try_select_controller (controller_id);
         } else {
             state_settings = new Settings ("app.drey.Highscore.state");
 

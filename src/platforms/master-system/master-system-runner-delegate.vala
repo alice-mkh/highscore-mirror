@@ -24,10 +24,10 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
             case NONE:
                 break;
             case LIGHT_PHASER:
-                runner.set_controller_type (0, "master-system-light-phaser");
+                runner.set_controller (0, "master-system-light-phaser");
                 break;
             case PADDLE:
-                runner.set_controller_type (0, "master-system-paddle");
+                runner.set_controller (0, "master-system-paddle");
                 break;
             default:
                 assert_not_reached ();
