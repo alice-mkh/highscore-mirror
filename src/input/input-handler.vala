@@ -3,6 +3,7 @@
 public class Highscore.InputHandler : Object {
     public signal void home_pressed ();
     public signal void pointer_input_changed ();
+    public signal void controller_changed (uint player);
 
     public unowned Runner runner { get; construct; }
     public bool paused { get; set; }
@@ -132,7 +133,7 @@ public class Highscore.InputHandler : Object {
 
     private void setup_player (
         uint player,
-        string? type,
+        string? id,
         bool keyboard,
         bool pointer,
         bool touch,
@@ -145,7 +146,7 @@ public class Highscore.InputHandler : Object {
             var gamepad_type = gamepad?.gamepad_type;
 
             if (!force &&
-                type == handler.get_controller_type () &&
+                id == handler.controller.id &&
                 keyboard == handler.enable_keyboard &&
                 touch == handler.enable_touch &&
                 gamepad == handler.gamepad &&
@@ -180,11 +181,15 @@ public class Highscore.InputHandler : Object {
         if (touch)
             touch_player = (int) player;
 
-        if (type == null) {
+        if (id == null) {
             handler = null;
         } else {
+            var controller = controller_set.create_controller (id);
+
+            assert (controller != null);
+
             handler = new PlayerInputHandler (
-                this, controller_set, type, player, keyboard, pointer, touch, gamepad
+                this, controller, player, keyboard, pointer, touch, gamepad
             );
 
             if (gamepad != null) {
@@ -197,6 +202,8 @@ public class Highscore.InputHandler : Object {
 
         if (running && handler != null)
             handler.ensure_pressed ();
+
+        controller_changed (player);
     }
 
     private void connect_gamepad (Gamepad gamepad) {
@@ -431,18 +438,12 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        var type = player_data[touch_player].controller_type;
-        if (type == null) {
+        if (player_data[touch_player].handler == null) {
             touch_overlay_name = null;
             return;
         }
 
-        var controller = controller_set.get_controller (type);
-
-        if (controller == null) {
-            touch_overlay_name = null;
-            return;
-        }
+        var controller = player_data[touch_player].handler.controller;
 
         touch_overlay_name = controller.touch_overlay_name;
     }
@@ -513,8 +514,8 @@ public class Highscore.InputHandler : Object {
         freeze_controllers++;
     }
 
-    public string? get_controller_type (uint player) {
-        return player_data[player].controller_type;
+    public PlatformController? get_controller (uint player) {
+        return player_data[player].handler?.controller;
     }
 
     public void set_controller_type (uint player, string? type) {

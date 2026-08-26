@@ -52,7 +52,7 @@ public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
         bool has_mic = (system == FAMICOM);
 
         for (int i = 0; i < Hs.NES_MAX_PLAYERS; i++) {
-            if (runner.get_controller_type (i) == "nes")
+            if (runner.get_controller (i)?.id == "nes")
                 runner.set_control_enabled (i, "toggle-mic", has_mic && i == 1);
         }
 

@@ -1,5 +1,63 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+private class Highscore.VirtualBoy.Controller : PlatformController {
+    public Controller (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
+    }
+
+    construct {
+        name = _("Virtual Boy");
+
+        add_sections (
+            "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
+        );
+
+        ControlHelpers.add_dpad (
+            this, set_pressed,
+            "ldpad", _("Left Control Pad"),
+            Hs.VirtualBoyButton.L_UP,
+            Hs.VirtualBoyButton.L_DOWN,
+            Hs.VirtualBoyButton.L_LEFT,
+            Hs.VirtualBoyButton.L_RIGHT
+        );
+        ControlHelpers.add_dpad (
+            this, set_pressed,
+            "rdpad", _("Right Control Pad"),
+            Hs.VirtualBoyButton.R_UP,
+            Hs.VirtualBoyButton.R_DOWN,
+            Hs.VirtualBoyButton.R_LEFT,
+            Hs.VirtualBoyButton.R_RIGHT
+        );
+        ControlHelpers.add_buttons (
+            this, set_pressed, "face-buttons",
+            "a", _("A Button"), Hs.VirtualBoyButton.A,
+            "b", _("B Button"), Hs.VirtualBoyButton.B,
+            null
+        );
+        ControlHelpers.add_buttons (
+            this, set_pressed, "shoulder-buttons",
+            "l", _("L Button"), Hs.VirtualBoyButton.L,
+            "r", _("R Button"), Hs.VirtualBoyButton.R,
+            null
+        );
+        ControlHelpers.add_buttons (
+            this, set_pressed, "menu",
+            "select", _("Select"), Hs.VirtualBoyButton.SELECT,
+            "start",  _("Start"),  Hs.VirtualBoyButton.START,
+            null
+        );
+
+        get_control ("a").color = RED;
+        get_control ("b").color = RED;
+    }
+
+    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->virtual_boy.buttons, button, pressed);
+        });
+    }
+}
+
 public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
     public ControllerSet (Game? game) {
         Object (game: game);
@@ -8,58 +66,13 @@ public class Highscore.VirtualBoy.ControllerSet : PlatformControllerSet {
     construct {
         platform = VIRTUAL_BOY;
 
-        var controller = new PlatformController (
-            platform, game, "virtual-boy", _("Virtual Boy")
-        );
-        controller.add_sections (
-            "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
-        );
-
-        ControlHelpers.add_dpad (
-            controller, set_pressed,
-            "ldpad", _("Left Control Pad"),
-            Hs.VirtualBoyButton.L_UP,
-            Hs.VirtualBoyButton.L_DOWN,
-            Hs.VirtualBoyButton.L_LEFT,
-            Hs.VirtualBoyButton.L_RIGHT
-        );
-        ControlHelpers.add_dpad (
-            controller, set_pressed,
-            "rdpad", _("Right Control Pad"),
-            Hs.VirtualBoyButton.R_UP,
-            Hs.VirtualBoyButton.R_DOWN,
-            Hs.VirtualBoyButton.R_LEFT,
-            Hs.VirtualBoyButton.R_RIGHT
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.VirtualBoyButton.A,
-            "b", _("B Button"), Hs.VirtualBoyButton.B,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
-            "l", _("L Button"), Hs.VirtualBoyButton.L,
-            "r", _("R Button"), Hs.VirtualBoyButton.R,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
-            "select", _("Select"), Hs.VirtualBoyButton.SELECT,
-            "start",  _("Start"),  Hs.VirtualBoyButton.START,
-            null
-        );
-
-        controller.get_control ("a").color = RED;
-        controller.get_control ("b").color = RED;
-
-        add_controller (controller);
-        default_controller = "virtual-boy";
+        add_controller_id ("virtual-boy");
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->virtual_boy.buttons, button, pressed);
-        });
+    protected override PlatformController? create_controller (string id) {
+        if (id == "virtual-boy")
+            return new Controller (platform, game, id);
+
+        return null;
     }
 }

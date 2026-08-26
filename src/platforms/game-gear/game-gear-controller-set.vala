@@ -1,5 +1,43 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+private class Highscore.GameGear.Controller : PlatformController {
+    public Controller (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
+    }
+
+    construct {
+        name = _("Game Gear");
+
+        add_sections ("dpad", "face-buttons", "menu", null);
+
+        ControlHelpers.add_dpad (
+            this, set_pressed,
+            "dpad", _("Directional Button"),
+            Hs.GameGearButton.UP,
+            Hs.GameGearButton.DOWN,
+            Hs.GameGearButton.LEFT,
+            Hs.GameGearButton.RIGHT
+        );
+        ControlHelpers.add_buttons (
+            this, set_pressed, "face-buttons",
+            "one", _("Button 1"), Hs.GameGearButton.ONE,
+            "two", _("Button 2"), Hs.GameGearButton.TWO,
+            null
+        );
+        ControlHelpers.add_buttons (
+            this, set_pressed, "menu",
+            "start", _("Start Button"), Hs.GameGearButton.START,
+            null
+        );
+    }
+
+    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->game_gear.buttons, button, pressed);
+        });
+    }
+}
+
 public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
     public ControllerSet (Game? game) {
         Object (game: game);
@@ -8,38 +46,13 @@ public class Highscore.GameGear.ControllerSet : PlatformControllerSet {
     construct {
         platform = GAME_GEAR;
 
-        var controller = new PlatformController (
-            platform, game, "game-gear", _("Game Gear")
-        );
-        controller.add_sections ("dpad", "face-buttons", "menu", null);
-
-        ControlHelpers.add_dpad (
-            controller, set_pressed,
-            "dpad", _("Directional Button"),
-            Hs.GameGearButton.UP,
-            Hs.GameGearButton.DOWN,
-            Hs.GameGearButton.LEFT,
-            Hs.GameGearButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
-            "one", _("Button 1"), Hs.GameGearButton.ONE,
-            "two", _("Button 2"), Hs.GameGearButton.TWO,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
-            "start", _("Start Button"), Hs.GameGearButton.START,
-            null
-        );
-
-        add_controller (controller);
-        default_controller = "game-gear";
+        add_controller_id ("game-gear");
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->game_gear.buttons, button, pressed);
-        });
+    protected override PlatformController? create_controller (string id) {
+        if (id == "game-gear")
+            return new Controller (platform, game, id);
+
+        return null;
     }
 }

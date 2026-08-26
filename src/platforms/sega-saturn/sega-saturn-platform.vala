@@ -47,10 +47,10 @@ public class Highscore.SegaSaturn.Platform : Highscore.Platform {
         var controller_set = create_controller_set (game);
         PlatformController[] ret = {};
 
-        ret += controller_set.get_controller ("sega-saturn");
+        ret += controller_set.create_controller ("sega-saturn");
 
         if (metadata.supports_3d_control_pad ())
-            ret += controller_set.get_controller ("sega-saturn-3d-pad");
+            ret += controller_set.create_controller ("sega-saturn-3d-pad");
 
         return ret;
     }

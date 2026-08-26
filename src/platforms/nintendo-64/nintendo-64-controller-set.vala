@@ -1,30 +1,26 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+private class Highscore.Nintendo64.PadController : PlatformController {
+    public PadController (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
     }
 
     construct {
-        platform = NINTENDO_64;
-        n_players = Hs.NINTENDO_64_MAX_PLAYERS;
+        name = _("Nintendo 64 Controller");
 
-        var controller = new PlatformController (
-            platform, game, "nintendo-64", _("Nintendo 64 Controller")
-        );
-        controller.add_sections (
+        add_sections (
             "stick", "dpad", "c-buttons", "buttons",
             "shoulder-buttons", "menu", null
         );
 
-        controller.get_section ("c-buttons").title = _("C Buttons");
+        get_section ("c-buttons").title = _("C Buttons");
 
         ControlHelpers.add_stick (
-            controller, control_stick_moved,
+            this, control_stick_moved,
             "stick", _("Control Stick")
         );
         ControlHelpers.add_dpad (
-            controller, set_pressed,
+            this, set_pressed,
             "dpad", _("Control Pad"),
             Hs.Nintendo64Button.UP,
             Hs.Nintendo64Button.DOWN,
@@ -32,14 +28,14 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             Hs.Nintendo64Button.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "buttons",
+            this, set_pressed, "buttons",
             "a", _("A Button"), Hs.Nintendo64Button.A,
             "b", _("B Button"), Hs.Nintendo64Button.B,
             "z", _("Z Button"), Hs.Nintendo64Button.Z,
             null
         );
         ControlHelpers.add_buttons_full (
-            controller, set_pressed, "c-buttons",
+            this, set_pressed, "c-buttons",
             "c-up",    _("C (↑) Button"), _("Up"),    Hs.Nintendo64Button.C_UP,
             "c-left",  _("C (←) Button"), _("Left"),  Hs.Nintendo64Button.C_LEFT,
             "c-down",  _("C (↓) Button"), _("Down"),  Hs.Nintendo64Button.C_DOWN,
@@ -47,32 +43,29 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
+            this, set_pressed, "shoulder-buttons",
             "l", _("L Button"), Hs.Nintendo64Button.L,
             "r", _("R Button"), Hs.Nintendo64Button.R,
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "start", _("Start"), Hs.Nintendo64Button.START,
             null
         );
 
-        controller.get_control ("c-up").label_id = "c";
-        controller.get_control ("c-left").label_id = "c";
-        controller.get_control ("c-down").label_id = "c";
-        controller.get_control ("c-right").label_id = "c";
+        get_control ("c-up").label_id = "c";
+        get_control ("c-left").label_id = "c";
+        get_control ("c-down").label_id = "c";
+        get_control ("c-right").label_id = "c";
 
-        controller.get_control ("a").color = BLUE;
-        controller.get_control ("b").color = GREEN;
-        controller.get_control ("c-up").color = YELLOW;
-        controller.get_control ("c-left").color = YELLOW;
-        controller.get_control ("c-down").color = YELLOW;
-        controller.get_control ("c-right").color = YELLOW;
-        controller.get_control ("start").color = RED;
-
-        add_controller (controller);
-        default_controller = "nintendo-64";
+        get_control ("a").color = BLUE;
+        get_control ("b").color = GREEN;
+        get_control ("c-up").color = YELLOW;
+        get_control ("c-left").color = YELLOW;
+        get_control ("c-down").color = YELLOW;
+        get_control ("c-right").color = YELLOW;
+        get_control ("start").color = RED;
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
@@ -86,5 +79,25 @@ public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
             state->nintendo_64.pad_control_stick_x[player] = x;
             state->nintendo_64.pad_control_stick_y[player] = y;
         });
+    }
+}
+
+public class Highscore.Nintendo64.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
+    construct {
+        platform = NINTENDO_64;
+        n_players = Hs.NINTENDO_64_MAX_PLAYERS;
+
+        add_controller_id ("nintendo-64");
+    }
+
+    protected override PlatformController? create_controller (string id) {
+        if (id == "nintendo-64")
+            return new PadController (platform, game, id);
+
+        return null;
     }
 }

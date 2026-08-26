@@ -43,7 +43,7 @@ public class Highscore.MegaDrive.Platform : Highscore.Platform {
         var id = metadata.supports_6_button_pad () ? "mega-drive-6button" : "mega-drive";
         var controller_set = create_controller_set (game);
 
-        return { controller_set.get_controller (id) };
+        return { controller_set.create_controller (id) };
     }
 #endif
 

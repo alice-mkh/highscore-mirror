@@ -384,17 +384,16 @@ public class Highscore.GameView : Adw.Bin {
         if (player < 0)
             return null;
 
-        var type = snapshot.get_controller_type (player);
-
+        var id = snapshot.get_controller_type (player);
         var controller_set = snapshot.platform.create_controller_set (game);
 
         PlatformController? controller = null;
 
-        if (type != null)
-            controller = controller_set.get_controller (type);
+        if (id != null)
+            controller = controller_set.create_controller (id);
 
         if (controller == null)
-            controller = controller_set.get_controller (controller_set.default_controller);
+            controller = controller_set.create_controller (controller_set.default_controller);
 
         return controller.touch_overlay_name;
     }

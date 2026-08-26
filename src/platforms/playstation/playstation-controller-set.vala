@@ -1,23 +1,19 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+private class Highscore.PlayStation.PadController : PlatformController {
+    public PadController (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
     }
 
     construct {
-        platform = PLAYSTATION;
-        n_players = Hs.PLAYSTATION_MAX_PLAYERS;
+        name = _("PlayStation Controller");
 
-        var controller = new PlatformController (
-            platform, game, "playstation", _("PlayStation Controller")
-        );
-        controller.add_sections (
+        add_sections (
             "dpad", "face-buttons", "shoulder-buttons", "menu", null
         );
 
         ControlHelpers.add_dpad (
-            controller, set_pressed,
+            this, set_pressed,
             "dpad", _("Directional Buttons"),
             Hs.PlayStationButton.UP,
             Hs.PlayStationButton.DOWN,
@@ -25,7 +21,7 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             Hs.PlayStationButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            this, set_pressed, "face-buttons",
             // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
             "triangle", _("@PS_TRIANGLE@ Button"), Hs.PlayStationButton.TRIANGLE,
             // Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
@@ -37,7 +33,7 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
+            this, set_pressed, "shoulder-buttons",
             "l1", _("L1 Button"), Hs.PlayStationButton.L1,
             "l2", _("L2 Button"), Hs.PlayStationButton.L2,
             "r1", _("R1 Button"), Hs.PlayStationButton.R1,
@@ -45,32 +41,41 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "select", _("Select Button"), Hs.PlayStationButton.SELECT,
             "start",  _("Start Button"),  Hs.PlayStationButton.START,
             null
         );
 
-        controller.get_control ("l1").label_id = "l";
-        controller.get_control ("l2").label_id = "l";
-        controller.get_control ("r1").label_id = "r";
-        controller.get_control ("r2").label_id = "r";
+        get_control ("l1").label_id = "l";
+        get_control ("l2").label_id = "l";
+        get_control ("r1").label_id = "r";
+        get_control ("r2").label_id = "r";
+    }
 
-        add_controller (controller);
+    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->psx.pad_buttons[player], button, pressed);
+        });
+    }
+}
 
-        controller = new PlatformController (
-            platform, game,
-            "playstation-dualshock",
-            _("DualShock"),
-            "platform-playstation-dualshock-symbolic"
-        );
-        controller.add_sections (
+private class Highscore.PlayStation.DualShockController : PlatformController {
+    public DualShockController (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
+    }
+
+    construct {
+        name = _("DualShock");
+        icon_name = "platform-playstation-dualshock-symbolic";
+
+        add_sections (
             "left-stick", "right-stick", "dpad",
             "face-buttons", "shoulder-buttons", "menu", null
         );
 
         ControlHelpers.add_dpad (
-            controller, set_pressed,
+            this, set_pressed,
             "dpad", _("Directional Buttons"),
             Hs.PlayStationButton.UP,
             Hs.PlayStationButton.DOWN,
@@ -78,17 +83,17 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             Hs.PlayStationButton.RIGHT
         );
         ControlHelpers.add_stick_with_button (
-            controller, left_stick_moved, set_pressed,
+            this, left_stick_moved, set_pressed,
             "left-stick", _("Left Stick"),
             "l3", _("L3 Button"), Hs.PlayStationButton.L3
         );
         ControlHelpers.add_stick_with_button (
-            controller, right_stick_moved, set_pressed,
+            this, right_stick_moved, set_pressed,
             "right-stick", _("Right Stick"),
             "r3", _("R3 Button"), Hs.PlayStationButton.R3
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            this, set_pressed, "face-buttons",
             // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
             "triangle", _("@PS_TRIANGLE@ Button"), Hs.PlayStationButton.TRIANGLE,
             // Translators: @PS_CIRCLE@ will be shown as an icon, don't change it
@@ -100,7 +105,7 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
+            this, set_pressed, "shoulder-buttons",
             "l1", _("L1 Button"), Hs.PlayStationButton.L1,
             "l2", _("L2 Button"), Hs.PlayStationButton.L2,
             "r1", _("R1 Button"), Hs.PlayStationButton.R1,
@@ -108,20 +113,16 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "select", _("Select Button"), Hs.PlayStationButton.SELECT,
             "start",  _("Start Button"),  Hs.PlayStationButton.START,
             null
         );
 
-        controller.get_control ("l1").label_id = "l";
-        controller.get_control ("l2").label_id = "l";
-        controller.get_control ("r1").label_id = "r";
-        controller.get_control ("r2").label_id = "r";
-
-        add_controller (controller);
-
-        default_controller = "playstation";
+        get_control ("l1").label_id = "l";
+        get_control ("l2").label_id = "l";
+        get_control ("r1").label_id = "r";
+        get_control ("r2").label_id = "r";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
@@ -144,5 +145,29 @@ public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
             state->psx.pad_sticks_x[stick_index] = x;
             state->psx.pad_sticks_y[stick_index] = y;
         });
+    }
+}
+
+public class Highscore.PlayStation.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
+    construct {
+        platform = PLAYSTATION;
+        n_players = Hs.PLAYSTATION_MAX_PLAYERS;
+
+        add_controller_id ("playstation");
+        add_controller_id ("playstation-dualshock");
+    }
+
+    protected override PlatformController? create_controller (string id) {
+        if (id == "playstation")
+            return new PadController (platform, game, id);
+
+        if (id == "playstation-dualshock")
+            return new DualShockController (platform, game, id);
+
+        return null;
     }
 }

@@ -1,23 +1,20 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+private class Highscore.NintendoDs.Controller : PlatformController {
+    public Controller (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
     }
 
     construct {
-        platform = NINTENDO_DS;
+        name = _("Nintendo DS");
 
-        var controller = new PlatformController (
-            platform, game, "nintendo-ds", _("Nintendo DS")
-        );
-        controller.add_sections (
+        add_sections (
             "dpad", "face-buttons", "shoulder-buttons",
             "menu", "touchscreen", "shortcuts", null
         );
 
         ControlHelpers.add_dpad (
-            controller, set_pressed,
+            this, set_pressed,
             "dpad", _("Control Pad"),
             Hs.NintendoDsButton.UP,
             Hs.NintendoDsButton.DOWN,
@@ -25,7 +22,7 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
             Hs.NintendoDsButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            this, set_pressed, "face-buttons",
             "a", _("A Button"), Hs.NintendoDsButton.A,
             "b", _("B Button"), Hs.NintendoDsButton.B,
             "x", _("X Button"), Hs.NintendoDsButton.X,
@@ -33,13 +30,13 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "shoulder-buttons",
+            this, set_pressed, "shoulder-buttons",
             "l", _("L Button"), Hs.NintendoDsButton.L,
             "r", _("R Button"), Hs.NintendoDsButton.R,
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "select", _("Select"), Hs.NintendoDsButton.SELECT,
             "start",  _("Start"),  Hs.NintendoDsButton.START,
             null
@@ -49,22 +46,18 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
         touchscreen.pressed.connect (touchscreen_moved_cb);
         touchscreen.moved.connect (touchscreen_moved_cb);
         touchscreen.released.connect (touchscreen_released_cb);
-        controller.add_control ("touchscreen", touchscreen);
+        add_control ("touchscreen", touchscreen);
 
-        controller.set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
+        set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
 
 
         var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));
         shortcut.activate.connect (swap_screens_cb);
-        controller.add_control ("shortcuts", shortcut);
+        add_control ("shortcuts", shortcut);
 
         shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
         shortcut.activate.connect (toggle_mic_cb);
-        controller.add_control ("shortcuts", shortcut);
-
-        add_controller (controller);
-
-        default_controller = "nintendo-ds";
+        add_control ("shortcuts", shortcut);
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
@@ -99,5 +92,24 @@ public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
         var delegate = runner.delegate as RunnerDelegate;
 
         delegate.mic_active = pressed;
+    }
+}
+
+public class Highscore.NintendoDs.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
+    construct {
+        platform = NINTENDO_DS;
+
+        add_controller_id ("nintendo-ds");
+    }
+
+    protected override PlatformController? create_controller (string id) {
+        if (id == "nintendo-ds")
+            return new Controller (platform, game, id);
+
+        return null;
     }
 }

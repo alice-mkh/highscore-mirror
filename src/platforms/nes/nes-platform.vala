@@ -61,7 +61,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
 
         var controller_set = create_controller_set (game);
 
-        return { controller_set.get_controller (id) };
+        return { controller_set.create_controller (id) };
     }
 #endif
 

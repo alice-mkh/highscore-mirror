@@ -6,10 +6,10 @@ public class Highscore.PlatformController : Object {
     public Hs.Platform platform { get; construct; }
     public Game? game { get; construct; }
     public string id { get; construct; }
-    public string name { get; construct; }
-    public string icon_name { get; construct; }
-    public string? touch_overlay_name { get; set; }
-    public string? diagram_name { get; set; }
+    public string name { get; protected set; }
+    public string icon_name { get; protected set; }
+    public string? touch_overlay_name { get; protected set; }
+    public string? diagram_name { get; protected set; }
 
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
@@ -18,28 +18,18 @@ public class Highscore.PlatformController : Object {
 
     private ControlsConfig config;
 
-    public PlatformController (Hs.Platform platform, Game? game, string id, string name, string? icon_name = null) {
-        string real_icon_name;
+    construct {
+        var registry = PlatformRegistry.get_instance ();
+        icon_name = registry.get_platform (platform).icon_name;
 
-        if (icon_name != null) {
-            real_icon_name = icon_name;
-        } else {
-            var registry = PlatformRegistry.get_instance ();
-            real_icon_name = registry.get_platform (platform).icon_name;
-        }
-
-        Object (platform: platform, game: game, id: id, name: name, icon_name: real_icon_name);
+        touch_overlay_name = id;
+        diagram_name = id;
 
         sections = {};
         id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         control_id_to_section = new HashTable<string, ControlSection> (str_hash, str_equal);
         pointer_controls = new HashTable<int, Control> (direct_hash, direct_equal);
 
-        touch_overlay_name = id;
-        diagram_name = id;
-    }
-
-    construct {
         var watcher = ControlsWatcher.get_instance ();
         watcher.controls_changed.connect (controls_changed_cb);
         watcher.game_controls_changed.connect (game_controls_changed_cb);

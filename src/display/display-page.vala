@@ -70,7 +70,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private uint save_timeout_cb_id;
     private uint show_controller_notification_id;
 
-    private string? last_controller_type;
+    private string? last_controller_id;
     private Runner.UsedFirmware[]? missing_firmware;
     private bool was_restarting;
 
@@ -850,7 +850,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             view.runner = null;
             this.runner = null;
 
-            last_controller_type = null;
+            last_controller_id = null;
 
             if (error == null)
                 return;
@@ -905,7 +905,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
         }
 
-        runner.controller_type_changed.connect (() => {
+        runner.controller_changed.connect (() => {
             if (show_controller_notification_id > 0)
                 Source.remove (show_controller_notification_id);
 
@@ -1260,18 +1260,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         }
 
-        var controller_set = runner.platform.create_controller_set (game);
-        var controller_type = runner.get_controller_type (0);
-        var controller = controller_set.get_controller (controller_type);
+        var controller = runner.get_controller (0);
 
-        if (last_controller_type != null) {
-            var last_controller = controller_set.get_controller (last_controller_type);
-
-            if (last_controller != null) {
-                if (controller == last_controller)
-                    return;
-            }
-        }
+        if (last_controller_id == controller?.id)
+            return;
 
         var popup = new NotificationPopup (
             controller.icon_name,
@@ -1283,7 +1275,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         });
         notification_area.add (popup);
 
-        last_controller_type = controller_type;
+        last_controller_id = controller?.id;
     }
 
     private async void open_screenshot (File screenshot) {

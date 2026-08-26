@@ -6,11 +6,10 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }
     public uint player { get; construct; }
-    public string? controller_type { get; set; }
+    public PlatformController? controller { get; set; }
 
     public bool compact { get; set; }
 
-    private PlatformControllerSet controller_set;
     private HashTable<string, Gtk.Box> sections;
     private HashTable<string, Gtk.SizeGroup> size_groups;
 
@@ -22,13 +21,10 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     construct {
-        controller_set = platform.create_controller_set (game);
-        controller_type = controller_set.default_controller;
-
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);
         size_groups = new HashTable<string, Gtk.SizeGroup> (str_hash, str_equal);
 
-        notify["controller-type"].connect (update_ui);
+        notify["controller"].connect (update_ui);
         notify["compact"].connect (update_flowbox);
 
         if (runner != null)
@@ -59,7 +55,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     private void controls_changed_cb (string id) {
-        if (id == controller_type)
+        if (id == controller?.id)
             update_ui ();
     }
 
@@ -69,10 +65,6 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     private void update_ui () {
-        PlatformController controller = null;
-        if (controller_type != null)
-            controller = controller_set.get_controller (controller_type);
-
         var bindings = controller?.get_keyboard_bindings ();
 
         foreach (var section_widget in sections.get_values ())

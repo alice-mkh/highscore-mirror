@@ -1,19 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+private class Highscore.NeoGeoPocket.Controller : PlatformController {
+    public Controller (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
     }
 
     construct {
-        platform = NEO_GEO_POCKET;
-        var controller = new PlatformController (
-            platform, game, "neo-geo-pocket", _("Neo Geo Pocket")
-        );
-        controller.add_sections ("joystick", "face-buttons", "menu", null);
+        name = _("Neo Geo Pocket");
+
+        add_sections ("joystick", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
-            controller, set_pressed,
+            this, set_pressed,
             "joystick", _("Joystick"),
             Hs.NeoGeoPocketButton.UP,
             Hs.NeoGeoPocketButton.DOWN,
@@ -21,27 +19,43 @@ public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
             Hs.NeoGeoPocketButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            this, set_pressed, "face-buttons",
             "a", _("A Button"), Hs.NeoGeoPocketButton.A,
             "b", _("B Button"), Hs.NeoGeoPocketButton.B,
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "option", _("Option Button"), Hs.NeoGeoPocketButton.OPTION,
             null
         );
 
-        var joystick = controller.get_control ("joystick") as DpadControl;
+        var joystick = get_control ("joystick") as DpadControl;
         joystick.behavior = THUMBSTICK;
-
-        add_controller (controller);
-        default_controller = "neo-geo-pocket";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->neo_geo_pocket.buttons, button, pressed);
         });
+    }
+}
+
+public class Highscore.NeoGeoPocket.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
+    construct {
+        platform = NEO_GEO_POCKET;
+
+        add_controller_id ("neo-geo-pocket");
+    }
+
+    protected override PlatformController? create_controller (string id) {
+        if (id == "neo-geo-pocket")
+            return new Controller (platform, game, id);
+
+        return null;
     }
 }

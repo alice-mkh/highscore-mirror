@@ -62,9 +62,9 @@ public class Highscore.Atari7800.Platform : Highscore.Platform {
         PlatformController[] ret = {};
 
         if (has_joystick)
-            ret += controller_set.get_controller ("atari-7800");
+            ret += controller_set.create_controller ("atari-7800");
         if (has_lightgun)
-            ret += controller_set.get_controller ("atari-7800-lightgun");
+            ret += controller_set.create_controller ("atari-7800-lightgun");
 
         return ret;
     }

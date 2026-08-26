@@ -5,9 +5,8 @@ public class Highscore.PlayerInputHandler {
 
     private unowned InputHandler input_handler;
     private unowned Runner runner;
-    private PlatformControllerSet controller_set;
-    private string controller_type;
 
+    public PlatformController controller { get; private set; }
     public uint player { get; private set; }
     public bool enable_keyboard { get; private set; }
     public bool enable_pointer { get; private set; }
@@ -96,8 +95,7 @@ public class Highscore.PlayerInputHandler {
 
     public PlayerInputHandler (
         InputHandler input_handler,
-        PlatformControllerSet controller_set,
-        string controller_type,
+        PlatformController controller,
         uint player,
         bool enable_keyboard,
         bool enable_pointer,
@@ -106,9 +104,8 @@ public class Highscore.PlayerInputHandler {
     ) {
         this.input_handler = input_handler;
         this.runner = input_handler.runner;
-        this.controller_set = controller_set;
+        this.controller = controller;
         this.player = player;
-        this.controller_type = controller_type;
 
         this.enable_keyboard = enable_keyboard;
         this.enable_pointer = enable_pointer;
@@ -138,44 +135,38 @@ public class Highscore.PlayerInputHandler {
         pointer_handlers = new HashTable<int, ControlHandler> (direct_hash, direct_equal);
         touch_handlers = new HashTable<string, ControlHandler> (str_hash, str_equal);
 
-        var controller = controller_set.get_controller (controller_type);
-
-        if (controller != null) {
-            var keyboard_bindings = controller.get_keyboard_bindings ();
-            if (keyboard_bindings != null) {
-                try {
-                    load_keyboard_bindings (controller, keyboard_bindings);
-                } catch (BindingError e) {
-                    warning ("Failed to load keyboard bindings: %s", e.message);
-                }
-            }
-
-            if (gamepad != null) {
-                var gamepad_bindings = controller.get_gamepad_bindings (gamepad);
-                if (gamepad_bindings != null) {
-                    try {
-                        load_gamepad_bindings (controller, gamepad_bindings, layers[0]);
-                    } catch (BindingError e) {
-                        warning ("Failed to load gamepad bindings: %s", e.message);
-                    }
-                }
-            }
-
+        var keyboard_bindings = controller.get_keyboard_bindings ();
+        if (keyboard_bindings != null) {
             try {
-                load_pointer_controls (controller);
+                load_keyboard_bindings (controller, keyboard_bindings);
             } catch (BindingError e) {
-                warning ("Failed to load pointer controls: %s", e.message);
+                warning ("Failed to load keyboard bindings: %s", e.message);
             }
         }
 
-        if (controller != null) {
-            var overlay_name = controller.touch_overlay_name;
-            if (overlay_name != null) {
+        if (gamepad != null) {
+            var gamepad_bindings = controller.get_gamepad_bindings (gamepad);
+            if (gamepad_bindings != null) {
                 try {
-                    load_touch_controls (controller, overlay_name);
+                    load_gamepad_bindings (controller, gamepad_bindings, layers[0]);
                 } catch (BindingError e) {
-                    warning ("Failed to load touch overlay: %s", e.message);
+                    warning ("Failed to load gamepad bindings: %s", e.message);
                 }
+            }
+        }
+
+        try {
+            load_pointer_controls (controller);
+        } catch (BindingError e) {
+            warning ("Failed to load pointer controls: %s", e.message);
+        }
+
+        var overlay_name = controller.touch_overlay_name;
+        if (overlay_name != null) {
+            try {
+                load_touch_controls (controller, overlay_name);
+            } catch (BindingError e) {
+                warning ("Failed to load touch overlay: %s", e.message);
             }
         }
 
@@ -931,10 +922,6 @@ public class Highscore.PlayerInputHandler {
 
     public void ensure_pressed () {
         ensure_state (true);
-    }
-
-    public string get_controller_type () {
-        return controller_type;
     }
 
     public void rumble (double strong_magnitude, double weak_magnitude, uint16 milliseconds) {

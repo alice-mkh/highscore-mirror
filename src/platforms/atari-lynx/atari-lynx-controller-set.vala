@@ -1,39 +1,32 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
-    public ControllerSet (Game? game) {
-        Object (game: game);
+private class Highscore.AtariLynx.Controller : PlatformController {
+    public Controller (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
     }
 
     construct {
-        platform = ATARI_LYNX;
+        name = _("Atari Lynx");
 
-        var controller = new PlatformController (
-            platform, game, "atari-lynx", _("Atari Lynx")
-        );
-        controller.add_sections ("joypad", "face-buttons", "menu", null);
+        add_sections ("joypad", "face-buttons", "menu", null);
 
         var control = new DpadControl ("joypad", _("Joypad"));
         control.activate.connect (dpad_pressed_cb);
-        controller.add_control ("joypad", control);
+        add_control ("joypad", control);
 
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            this, set_pressed, "face-buttons",
             "a", _("A Button"), Hs.AtariLynxButton.A,
             "b", _("B Button"), Hs.AtariLynxButton.B,
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "option1", _("Option 1"), Hs.AtariLynxButton.OPTION1,
             "option2", _("Option 2"), Hs.AtariLynxButton.OPTION2,
             "pause",   _("Pause"),    Hs.AtariLynxButton.PAUSE,
             null
         );
-
-        add_controller (controller);
-
-        default_controller = "atari-lynx";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
@@ -83,5 +76,24 @@ public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
         }
 
         set_pressed (runner, player, button, pressed);
+    }
+}
+
+public class Highscore.AtariLynx.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
+    construct {
+        platform = ATARI_LYNX;
+
+        add_controller_id ("atari-lynx");
+    }
+
+    protected override PlatformController? create_controller (string id) {
+        if (id == "atari-lynx")
+            return new Controller (platform, game, id);
+
+        return null;
     }
 }

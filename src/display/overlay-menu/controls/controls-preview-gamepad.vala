@@ -22,18 +22,15 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     public Game? game { get; set; }
     public Gamepad gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
-    public PlatformControllerSet controller_set { get; set; }
-    public string controller_type { get; set; }
+    public PlatformController? controller { get; set; }
 
     public ControlsPreviewGamepadSectionType section_type { get; set; }
     public Gtk.PackType align { get; set; default = START; }
     public bool autohide { get; set; default = true; }
 
     private Gtk.Label heading;
-
     private Gtk.Box[] control_widgets;
 
-    private PlatformController? controller;
     private GamepadBindings? bindings;
 
     private class LayerData {
@@ -65,8 +62,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         notify["gamepad"].connect (rebuild_ui);
         notify["gamepad-type"].connect (rebuild_ui);
-        notify["controller-set"].connect (rebuild_ui);
-        notify["controller-type"].connect (rebuild_ui);
+        notify["controller"].connect (rebuild_ui);
 
         notify["section-type"].connect (rebuild_ui);
         notify["align"].connect (rebuild_ui);
@@ -198,16 +194,13 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     }
 
     public void rebuild_ui () {
-        if (gamepad == null || controller_set == null)
+        if (gamepad == null)
             return;
 
         foreach (var control in control_widgets)
             remove (control);
 
         control_widgets = {};
-
-        if (controller_type != null)
-            controller = controller_set.get_controller (controller_type);
 
         bindings = controller?.get_gamepad_bindings (gamepad);
 
@@ -625,7 +618,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     public Runner? runner { get; construct; }
     public uint player { get; construct; }
     public Gamepad gamepad { get; construct; }
-    public string controller_type { get; set; }
+    public PlatformController? controller { get; set; }
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
@@ -658,7 +651,6 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     [GtkChild]
     private unowned ControlsPreviewGamepadSection pointer_section;
 
-    private PlatformControllerSet controller_set;
     private ControlsPreviewGamepadSection[] sections;
 
     private class LayerData {
@@ -706,9 +698,6 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             "gamepad-type", diagram, "gamepad-type", SYNC_CREATE
         );
 
-        controller_set = platform.create_controller_set (game);
-        controller_type = controller_set.default_controller;
-
         foreach (var section in sections) {
             section.game = game;
             section.gamepad = gamepad;
@@ -720,7 +709,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             );
         }
 
-        notify["controller-type"].connect (() => {
+        notify["controller"].connect (() => {
             update_layers ();
             update_ui ();
         });
@@ -767,7 +756,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     }
 
     private void controls_changed_cb (string id) {
-        if (id == controller_type)
+        if (id == controller?.id)
             update ();
     }
 
@@ -786,10 +775,6 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
 
     private void update_layers () {
         layers = {};
-
-        PlatformController controller = null;
-        if (controller_type != null)
-            controller = controller_set.get_controller (controller_type);
 
         var bindings = controller?.get_gamepad_bindings (gamepad);
 
@@ -828,10 +813,8 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     private void update_ui () {
         update_dimming ();
 
-        foreach (var section in sections) {
-            section.controller_set = controller_set;
-            section.controller_type = controller_type;
-        }
+        foreach (var section in sections)
+            section.controller = controller;
     }
 
     private bool has_control (PlatformController controller, string? id_with_qualifier) {
@@ -908,12 +891,8 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     }
 
     private void update_dimming () {
-        if (gamepad == null || controller_set == null)
+        if (gamepad == null)
             return;
-
-        PlatformController controller = null;
-        if (controller_type != null)
-            controller = controller_set.get_controller (controller_type);
 
         var bindings = controller?.get_gamepad_bindings (gamepad);
 

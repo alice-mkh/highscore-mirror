@@ -10,7 +10,7 @@ public class Highscore.Runner : Object {
     public signal void redraw ();
     public signal void dmabuf_changed ();
     public signal void loading_snapshot (Snapshot snapshot);
-    public signal void controller_type_changed (uint player);
+    public signal void controller_changed (uint player);
     public signal void controls_enabled_changed (uint player);
     public signal void show_toast (Adw.Toast toast);
     public signal void power_off ();
@@ -142,6 +142,10 @@ public class Highscore.Runner : Object {
         input_handler.home_pressed.connect (() => {
             if (!paused)
                 home_pressed ();
+        });
+
+        input_handler.controller_changed.connect (player => {
+            controller_changed (player);
         });
 
         delegate = platform.create_runner_delegate (this);
@@ -685,7 +689,7 @@ public class Highscore.Runner : Object {
         for (uint i = 0; i < get_max_players (); i++) {
             Snapshot.ControllerData data = {};
 
-            data.type = get_controller_type (i);
+            data.type = get_controller (i)?.id;
             data.disabled_controls = input_handler.get_disabled_controls (i);
 
             controllers += data;
@@ -723,17 +727,15 @@ public class Highscore.Runner : Object {
         return ret;
     }
 
-    public string? get_controller_type (uint player) {
-        return input_handler.get_controller_type (player);
+    public PlatformController? get_controller (uint player) {
+        return input_handler.get_controller (player);
     }
 
-    public void set_controller_type (uint player, string? type) {
-        if (type == get_controller_type (player))
+    public void set_controller_type (uint player, string? id) {
+        if (id == get_controller (player)?.id)
             return;
 
-        input_handler.set_controller_type (player, type);
-
-        controller_type_changed (player);
+        input_handler.set_controller_type (player, id);
     }
 
     public bool get_control_enabled (uint player, string control) {

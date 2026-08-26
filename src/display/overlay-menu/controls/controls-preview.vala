@@ -3,7 +3,7 @@
 private class Highscore.ControlsPreviewPage : Adw.Bin {
     public Runner runner { get; construct; }
     public uint player { get; construct; }
-    public string? controller_type { get; set; }
+    public PlatformController? controller { get; set; }
 
     private Gtk.Label title;
     private Gtk.Label subtitle;
@@ -73,9 +73,6 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
     private void update_subtitle () {
         string? virtual_name = null;
 
-        var controller_set = runner.platform.create_controller_set (runner.game);
-        var controller = controller_set.get_controller (controller_type);
-
         if (controller != null)
             virtual_name = controller.name;
 
@@ -99,7 +96,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         var preview = new ControlsPreviewGamepad (
             runner.game, runner.platform, gamepad, runner, player
         );
-        bind_property ("controller-type", preview, "controller-type", SYNC_CREATE);
+        bind_property ("controller", preview, "controller", SYNC_CREATE);
 
         notify_gamepad_name_cb ();
 
@@ -115,7 +112,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
         var preview = new ControlsPreviewKeyboard (
             runner.game, runner.platform, runner, player
         );
-        bind_property ("controller-type", preview, "controller-type", SYNC_CREATE);
+        bind_property ("controller", preview, "controller", SYNC_CREATE);
 
         physical_name = _("Keyboard");
         update_subtitle ();
@@ -181,7 +178,7 @@ public class Highscore.ControlsPreview : Adw.Bin {
 
         for (uint i = 0; i < n_players; i++) {
             var preview = new ControlsPreviewPage (runner, i);
-            preview.controller_type = runner.get_controller_type (i);
+            preview.controller = runner.get_controller (i);
 
             var page = stack.add (preview);
             page.name = @"player-$(i + 1)";
@@ -201,7 +198,7 @@ public class Highscore.ControlsPreview : Adw.Bin {
         sync_actions ();
 
         manager.device_changed.connect (device_changed_cb);
-        runner.controller_type_changed.connect (controller_type_changed_cb);
+        runner.controller_changed.connect (controller_changed_cb);
     }
 
     ~ControlsPreview () {
@@ -210,7 +207,7 @@ public class Highscore.ControlsPreview : Adw.Bin {
         manager.device_changed.disconnect (device_changed_cb);
 
         if (runner != null)
-            runner.controller_type_changed.disconnect (controller_type_changed_cb);
+            runner.controller_changed.disconnect (controller_changed_cb);
     }
 
     static construct {
@@ -257,13 +254,13 @@ public class Highscore.ControlsPreview : Adw.Bin {
         sync_actions ();
     }
 
-    private void controller_type_changed_cb (uint player) {
+    private void controller_changed_cb (uint player) {
         if (player >= n_players)
             return;
 
         var preview = previews[player];
 
-        preview.controller_type = runner.get_controller_type (player);
+        preview.controller = runner.get_controller (player);
     }
 
     private void set_page_for_player (uint player) {

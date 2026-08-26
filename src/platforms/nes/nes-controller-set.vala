@@ -1,27 +1,20 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nes.ControllerSet : PlatformControllerSet {
-    private const double PADDLE_SPEED = 4;
-
-    public ControllerSet (Game? game) {
-        Object (game: game);
+private class Highscore.Nes.PadController : PlatformController {
+    public PadController (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
     }
 
     construct {
-        platform = NES;
-        n_players = Hs.NES_MAX_PLAYERS;
-
         var region = RegionUtils.get_current ();
         bool is_famicom = region == ASIA;
 
-        var controller = new PlatformController (
-            platform, game, "nes",
-            is_famicom ? _("Famicom Controller") : _("NES Controller")
-        );
-        controller.add_sections ("dpad", "face-buttons", "menu", "mic", null);
+        name = is_famicom ? _("Famicom Controller") : _("NES Controller");
+
+        add_sections ("dpad", "face-buttons", "menu", "mic", null);
 
         ControlHelpers.add_dpad (
-            controller, set_pressed,
+            this, set_pressed,
             "dpad", _("Control Pad"),
             Hs.NesButton.UP,
             Hs.NesButton.DOWN,
@@ -29,13 +22,13 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
             Hs.NesButton.RIGHT
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
+            this, set_pressed, "face-buttons",
             "a", _("A Button"), Hs.NesButton.A,
             "b", _("B Button"), Hs.NesButton.B,
             null
         );
         ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
+            this, set_pressed, "menu",
             "select", _("Select"), Hs.NesButton.SELECT,
             "start",  _("Start"),  Hs.NesButton.START,
             null
@@ -45,93 +38,14 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         toggle_mic_button.activate.connect ((runner, player, pressed) => {
             set_toggle_mic_button_pressed (runner, pressed);
         });
-        controller.add_control ("mic", toggle_mic_button);
+        add_control ("mic", toggle_mic_button);
 
         if (is_famicom) {
-            controller.diagram_name = "famicom";
+            diagram_name = "famicom";
         } else {
-            controller.get_control ("a").color = RED;
-            controller.get_control ("b").color = RED;
+            get_control ("a").color = RED;
+            get_control ("b").color = RED;
         }
-
-        add_controller (controller);
-
-        // Zapper
-
-        controller = new PlatformController (
-            platform, game,
-            "nes-zapper",
-            _("Zapper"),
-            "platform-nes-zapper-symbolic"
-        );
-        controller.add_sections ("dpad", "face-buttons", "menu", "zapper", null);
-
-        ControlHelpers.add_dpad (
-            controller, set_pressed,
-            "dpad", _("Control Pad"),
-            Hs.NesButton.UP,
-            Hs.NesButton.DOWN,
-            Hs.NesButton.LEFT,
-            Hs.NesButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.NesButton.A,
-            "b", _("B Button"), Hs.NesButton.B,
-            null
-        );
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
-            "select", _("Select"), Hs.NesButton.SELECT,
-            "start",  _("Start"),  Hs.NesButton.START,
-            null
-        );
-
-        var zapper = new PointerControl ("zapper", _("Zapper"));
-        zapper.pressed.connect (zapper_fire_cb);
-        zapper.moved.connect (zapper_fire_cb);
-        zapper.released.connect (zapper_stop_cb);
-        controller.add_control ("zapper", zapper);
-
-        controller.set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, zapper);
-
-        controller.touch_overlay_name = "nes";
-
-        if (!is_famicom) {
-            controller.get_control ("a").color = RED;
-            controller.get_control ("b").color = RED;
-        }
-
-        add_controller (controller);
-
-        // Arkanoid paddle controller
-
-        controller = new PlatformController (
-            platform, game,
-            "nes-paddle",
-            _("Arkanoid Controller"),
-            "platform-nes-arkanoid-symbolic"
-        );
-        controller.add_sections ("paddle", "buttons", "menu", null);
-
-        var paddle = new RotaryControl ("paddle", _("Paddle"));
-        paddle.rotated.connect (paddle_rotated_cb);
-        controller.add_control ("paddle", paddle);
-
-        var button = new ButtonControl ("button", _("Button"));
-        button.activate.connect (paddle_button_cb);
-        controller.add_control ("buttons", button);
-
-        ControlHelpers.add_buttons (
-            controller, set_pressed, "menu",
-            "select", _("Select"), Hs.NesButton.SELECT,
-            "start",  _("Start"),  Hs.NesButton.START,
-            null
-        );
-
-        add_controller (controller);
-
-        default_controller = "nes";
     }
 
     private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
@@ -148,6 +62,30 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         else
             delegate.mic_level = QUIET;
     }
+}
+
+private class Highscore.Nes.ZapperController : PadController {
+    public ZapperController (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
+    }
+
+    construct {
+        name = _("Zapper");
+        icon_name = "platform-nes-zapper-symbolic";
+
+        add_section ("zapper");
+
+        var zapper = new PointerControl ("zapper", _("Zapper"));
+        zapper.pressed.connect (zapper_fire_cb);
+        zapper.moved.connect (zapper_fire_cb);
+        zapper.released.connect (zapper_stop_cb);
+        add_control ("zapper", zapper);
+
+        set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, zapper);
+
+        diagram_name = "nes-zapper";
+        touch_overlay_name = "nes";
+    }
 
     private static void zapper_fire_cb (Runner runner, uint player, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
@@ -162,6 +100,42 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
             state->nes.zapper_fire = false;
         });
     }
+}
+
+private class Highscore.Nes.PaddleController : PlatformController {
+    private const double PADDLE_SPEED = 4;
+
+    public PaddleController (Hs.Platform platform, Game? game, string id) {
+        Object (platform: platform, game: game, id: id);
+    }
+
+    construct {
+        name = _("Arkanoid Controller");
+        icon_name = "platform-nes-arkanoid-symbolic";
+
+        add_sections ("paddle", "buttons", "menu", null);
+
+        var paddle = new RotaryControl ("paddle", _("Paddle"));
+        paddle.rotated.connect (paddle_rotated_cb);
+        add_control ("paddle", paddle);
+
+        var button = new ButtonControl ("button", _("Button"));
+        button.activate.connect (paddle_button_cb);
+        add_control ("buttons", button);
+
+        ControlHelpers.add_buttons (
+            this, set_pressed, "menu",
+            "select", _("Select"), Hs.NesButton.SELECT,
+            "start",  _("Start"),  Hs.NesButton.START,
+            null
+        );
+    }
+
+    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+        runner.input_buffer.modify_input_state (state => {
+            set_bit (ref state->nes.pad_buttons[player], button, pressed);
+        });
+    }
 
     private static void paddle_rotated_cb (Runner runner, uint player, double delta) {
         runner.input_buffer.modify_input_state (state => {
@@ -174,5 +148,33 @@ public class Highscore.Nes.ControllerSet : PlatformControllerSet {
         runner.input_buffer.modify_input_state (state => {
             state->nes.paddle_button = pressed;
         });
+    }
+}
+
+public class Highscore.Nes.ControllerSet : PlatformControllerSet {
+    public ControllerSet (Game? game) {
+        Object (game: game);
+    }
+
+    construct {
+        platform = NES;
+        n_players = Hs.NES_MAX_PLAYERS;
+
+        add_controller_id ("nes");
+        add_controller_id ("nes-zapper");
+        add_controller_id ("nes-paddle");
+    }
+
+    protected override PlatformController? create_controller (string id) {
+        if (id == "nes")
+            return new PadController (platform, game, id);
+
+        if (id == "nes-zapper")
+            return new ZapperController (platform, game, id);
+
+        if (id == "nes-paddle")
+            return new PaddleController (platform, game, id);
+
+        return null;
     }
 }

@@ -90,9 +90,9 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         uint n = runner.get_n_players ();
 
         for (uint i = 0; i < n; i++) {
-            var controller_type = runner.get_controller_type (i);
-            if (controller_type != null)
-                return controller_type;
+            var controller_id = runner.get_controller (i)?.id;
+            if (controller_id != null)
+                return controller_id;
         }
 
         return null;
