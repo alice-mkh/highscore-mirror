@@ -193,25 +193,26 @@ public class Highscore.TriggerHandler : ControlHandler {
         if ((pressed_keys != null && pressed_keys.size > 0) ||
             (pressed_buttons != null && pressed_buttons.size > 0) ||
             (pressed_touch != null && pressed_touch.length > 0)) {
-            trigger.moved (runner, player, 1.0);
-            return;
+            trigger.set_pressure (1.0);
+        } else {
+            double pressure = 0.0;
+
+            for (int i = 0; i < Gamepad.N_TRIGGERS; i++)
+                pressure += triggers[i];
+
+            for (int i = 0; i < Gamepad.N_STICKS; i++) {
+                if (sticks[i] == null)
+                    continue;
+
+                if (sticks[i].active)
+                    pressure += sticks[i].distance;
+            }
+
+            pressure = pressure.clamp (0.0, 1.0);
+
+            trigger.set_pressure (pressure);
         }
 
-        double pressure = 0.0;
-
-        for (int i = 0; i < Gamepad.N_TRIGGERS; i++)
-            pressure += triggers[i];
-
-        for (int i = 0; i < Gamepad.N_STICKS; i++) {
-            if (sticks[i] == null)
-                continue;
-
-            if (sticks[i].active)
-                pressure += sticks[i].distance;
-        }
-
-        pressure = pressure.clamp (0.0, 1.0);
-
-        trigger.moved (runner, player, pressure);
+        trigger.moved (runner, player, trigger.get_pressure ());
     }
 }

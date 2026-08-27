@@ -5,6 +5,8 @@ public class Highscore.TriggerControl : Control {
 
     public string? short_name { get; construct; }
 
+    private double pressure;
+
     public TriggerControl (string id, string name, string? short_name = null) {
         Object (id: id, name: name, short_name: short_name);
     }
@@ -23,5 +25,13 @@ public class Highscore.TriggerControl : Control {
 
     public override string get_short_name_for_qualifier (string? qualifier) {
         return short_name ?? name;
+    }
+
+    public double get_pressure () {
+        return pressure;
+    }
+
+    public void set_pressure (double pressure) {
+        this.pressure = pressure;
     }
 }
