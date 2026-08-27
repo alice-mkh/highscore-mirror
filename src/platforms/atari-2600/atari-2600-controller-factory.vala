@@ -2,8 +2,6 @@
 
 private abstract class Highscore.Atari2600.BaseController : Highscore.Controller {
     protected void add_switches () {
-        add_section ("system");
-
         var button = new ButtonControl ("tv-type", _("TV Type"));
         button.activate.connect (tv_type_cb);
         add_control ("system", button);
@@ -81,8 +79,6 @@ private class Highscore.Atari2600.JoystickController : BaseController {
     construct {
         name = _("Joystick Controller");
 
-        add_sections ("joystick", "buttons", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "joystick", _("Joystick"),
@@ -156,8 +152,6 @@ private class Highscore.Atari2600.PaddleController : BaseController {
         name = _("Paddle Controller");
         icon_name = "platform-atari-2600-paddle-symbolic";
 
-        add_sections ("knob", "buttons", null);
-
         var knob = new RotaryControl ("knob", _("Knob"));
         knob.rotated.connect (paddle_rotated_cb);
         add_control ("knob", knob);
@@ -191,8 +185,6 @@ private class Highscore.Atari2600.DrivingController : BaseController {
     construct {
         name = _("Driving Controller");
         icon_name = "platform-atari-2600-paddle-symbolic";
-
-        add_sections ("knob", "buttons", null);
 
         var driving = new RotaryControl ("knob", _("Knob"));
         driving.rotated.connect (driving_rotated_cb);

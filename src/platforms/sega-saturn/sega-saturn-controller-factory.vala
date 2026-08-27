@@ -8,10 +8,6 @@ private class Highscore.SegaSaturn.PadController : Highscore.Controller {
     construct {
         name = _("Control Pad");
 
-        add_sections (
-            "dpad", "face-buttons", "shoulder-buttons", "menu", null
-        );
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Directional Button"),
@@ -83,10 +79,6 @@ private class Highscore.SegaSaturn.ThreeDPadController : Highscore.Controller {
     construct {
         name = _("3D Control Pad");
         icon_name = "platform-sega-saturn-3d-pad-symbolic";
-
-        add_sections (
-            "stick", "dpad", "face-buttons", "triggers", "menu", null
-        );
 
         ControlHelpers.add_stick (
             this, stick_moved,

@@ -13,10 +13,6 @@ private class Highscore.SuperNes.PadController : Highscore.Controller {
         else
             name = _("Super NES Controller");
 
-        add_sections (
-            "dpad", "face-buttons", "shoulder-buttons", "menu", null
-        );
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Control Pad"),

@@ -8,8 +8,6 @@ private class Highscore.GameGear.Controller : Highscore.Controller {
     construct {
         name = _("Game Gear");
 
-        add_sections ("dpad", "face-buttons", "menu", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Directional Button"),

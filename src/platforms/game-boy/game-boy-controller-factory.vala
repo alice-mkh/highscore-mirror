@@ -8,8 +8,6 @@ private class Highscore.GameBoy.Controller : Highscore.Controller {
     construct {
         name = _("Game Boy");
 
-        add_sections ("dpad", "face-buttons", "menu", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Control Pad"),

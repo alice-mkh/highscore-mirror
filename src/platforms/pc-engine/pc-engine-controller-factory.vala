@@ -11,8 +11,6 @@ private class Highscore.PcEngine.PadController : Highscore.Controller {
 
         name = is_tg16 ? _("Turbo Pad") : _("PC Engine Pad");
 
-        add_sections ("dpad", "face-buttons", "menu", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Direction Key"),
@@ -56,8 +54,6 @@ private class Highscore.PcEngine.SixButtonPadController : Highscore.Controller {
 
         name = _("Arcade Pad 6");
         icon_name = "platform-pc-engine-6button-symbolic";
-
-        add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
             this, set_pressed,

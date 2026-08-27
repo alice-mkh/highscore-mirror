@@ -57,24 +57,6 @@ public class Highscore.Controller : Object {
         }
     }
 
-    public void add_section (string id) requires (!(id in id_to_section)) {
-        var section = new ControlSection (this, id);
-        sections += section;
-        id_to_section[id] = section;
-    }
-
-    public void add_sections (...) {
-        var l = va_list ();
-
-        while (true) {
-            string? id = l.arg ();
-            if (id == null)
-                break;
-
-            add_section (id);
-        }
-    }
-
     public Control? get_control (string id) {
         var section = control_id_to_section[id];
 
@@ -108,7 +90,12 @@ public class Highscore.Controller : Object {
 
     public void add_control (string section_id, Control control) requires (get_control (control.id) == null) {
         var section = id_to_section[section_id];
-        assert (section != null);
+
+        if (section == null) {
+            section = new ControlSection (this, section_id);
+            sections += section;
+            id_to_section[section_id] = section;
+        }
 
         control_id_to_section[control.id] = section;
         section.add_control (control);

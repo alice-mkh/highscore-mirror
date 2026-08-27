@@ -2,8 +2,6 @@
 
 private abstract class Highscore.Atari7800.BaseController : Highscore.Controller {
     protected void add_system () {
-        add_section ("system");
-
         var button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
         button.activate.connect (left_difficulty_cb);
         add_control ("system", button);
@@ -75,8 +73,6 @@ private class Highscore.Atari7800.JoystickController : BaseController {
     construct {
         name = _("Pro-Line Joystick");
 
-        add_sections ("joystick", "buttons", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "joystick", _("Joystick"),
@@ -110,8 +106,6 @@ private class Highscore.Atari7800.LightGunController : BaseController {
     construct {
         name = _("Light Gun");
         icon_name = "platform-atari-7800-lightgun-symbolic";
-
-        add_section ("lightgun");
 
         var lightgun = new PointerControl ("lightgun", _("Light Gun"));
         lightgun.pressed.connect (lightgun_fire_cb);

@@ -8,10 +8,6 @@ private class Highscore.VirtualBoy.Controller : Highscore.Controller {
     construct {
         name = _("Virtual Boy");
 
-        add_sections (
-            "ldpad", "rdpad", "face-buttons", "shoulder-buttons", "menu", null
-        );
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "ldpad", _("Left Control Pad"),

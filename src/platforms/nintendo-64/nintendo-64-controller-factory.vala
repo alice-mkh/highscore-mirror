@@ -8,17 +8,11 @@ private class Highscore.Nintendo64.PadController : Highscore.Controller {
     construct {
         name = _("Nintendo 64 Controller");
 
-        add_sections (
-            "stick", "dpad", "c-buttons", "buttons",
-            "shoulder-buttons", "menu", null
-        );
-
-        get_section ("c-buttons").title = _("C Buttons");
-
         ControlHelpers.add_stick (
             this, control_stick_moved,
             "stick", _("Control Stick")
         );
+
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Control Pad"),
@@ -27,13 +21,7 @@ private class Highscore.Nintendo64.PadController : Highscore.Controller {
             Hs.Nintendo64Button.LEFT,
             Hs.Nintendo64Button.RIGHT
         );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "buttons",
-            "a", _("A Button"), Hs.Nintendo64Button.A,
-            "b", _("B Button"), Hs.Nintendo64Button.B,
-            "z", _("Z Button"), Hs.Nintendo64Button.Z,
-            null
-        );
+
         ControlHelpers.add_buttons_full (
             this, set_pressed, "c-buttons",
             "c-up",    _("C (↑) Button"), _("Up"),    Hs.Nintendo64Button.C_UP,
@@ -42,12 +30,23 @@ private class Highscore.Nintendo64.PadController : Highscore.Controller {
             "c-right", _("C (→) Button"), _("Right"), Hs.Nintendo64Button.C_RIGHT,
             null
         );
+        get_section ("c-buttons").title = _("C Buttons");
+
+        ControlHelpers.add_buttons (
+            this, set_pressed, "buttons",
+            "a", _("A Button"), Hs.Nintendo64Button.A,
+            "b", _("B Button"), Hs.Nintendo64Button.B,
+            "z", _("Z Button"), Hs.Nintendo64Button.Z,
+            null
+        );
+
         ControlHelpers.add_buttons (
             this, set_pressed, "shoulder-buttons",
             "l", _("L Button"), Hs.Nintendo64Button.L,
             "r", _("R Button"), Hs.Nintendo64Button.R,
             null
         );
+
         ControlHelpers.add_buttons (
             this, set_pressed, "menu",
             "start", _("Start"), Hs.Nintendo64Button.START,
@@ -101,3 +100,4 @@ public class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactor
         return null;
     }
 }
+

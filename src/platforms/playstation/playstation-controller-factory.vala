@@ -8,10 +8,6 @@ private class Highscore.PlayStation.PadController : Highscore.Controller {
     construct {
         name = _("PlayStation Controller");
 
-        add_sections (
-            "dpad", "face-buttons", "shoulder-buttons", "menu", null
-        );
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Directional Buttons"),
@@ -69,9 +65,16 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
         name = _("DualShock");
         icon_name = "platform-playstation-dualshock-symbolic";
 
-        add_sections (
-            "left-stick", "right-stick", "dpad",
-            "face-buttons", "shoulder-buttons", "menu", null
+        ControlHelpers.add_stick_with_button (
+            this, left_stick_moved, set_pressed,
+            "left-stick", _("Left Stick"),
+            "l3", _("L3 Button"), Hs.PlayStationButton.L3
+        );
+
+        ControlHelpers.add_stick_with_button (
+            this, right_stick_moved, set_pressed,
+            "right-stick", _("Right Stick"),
+            "r3", _("R3 Button"), Hs.PlayStationButton.R3
         );
 
         ControlHelpers.add_dpad (
@@ -82,16 +85,7 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
             Hs.PlayStationButton.LEFT,
             Hs.PlayStationButton.RIGHT
         );
-        ControlHelpers.add_stick_with_button (
-            this, left_stick_moved, set_pressed,
-            "left-stick", _("Left Stick"),
-            "l3", _("L3 Button"), Hs.PlayStationButton.L3
-        );
-        ControlHelpers.add_stick_with_button (
-            this, right_stick_moved, set_pressed,
-            "right-stick", _("Right Stick"),
-            "r3", _("R3 Button"), Hs.PlayStationButton.R3
-        );
+
         ControlHelpers.add_buttons (
             this, set_pressed, "face-buttons",
             // Translators: @PS_TRIANGLE@ will be shown as an icon, don't change it
@@ -104,6 +98,7 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
             "square",   _("@PS_SQUARE@ Button"),   Hs.PlayStationButton.SQUARE,
             null
         );
+
         ControlHelpers.add_buttons (
             this, set_pressed, "shoulder-buttons",
             "l1", _("L1 Button"), Hs.PlayStationButton.L1,
@@ -112,6 +107,7 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
             "r2", _("R2 Button"), Hs.PlayStationButton.R2,
             null
         );
+
         ControlHelpers.add_buttons (
             this, set_pressed, "menu",
             "select", _("Select Button"), Hs.PlayStationButton.SELECT,
@@ -171,3 +167,4 @@ public class Highscore.PlayStation.ControllerFactory : Highscore.ControllerFacto
         return null;
     }
 }
+

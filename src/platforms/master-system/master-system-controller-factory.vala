@@ -2,8 +2,6 @@
 
 private abstract class Highscore.MasterSystem.BaseController : Highscore.Controller {
     protected void add_pause () {
-        add_section ("system");
-
         var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect (set_pause_button_pressed);
         add_control ("system", pause_button);
@@ -26,8 +24,6 @@ private class Highscore.MasterSystem.PadController : BaseController {
 
     construct {
         name = _("Control Pad");
-
-        add_sections ("dpad", "face-buttons", null);
 
         ControlHelpers.add_dpad (
             this, set_pressed,
@@ -69,8 +65,6 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
         name = _("Light Phaser");
         icon_name = "platform-master-system-light-phaser-symbolic";
 
-        add_section ("phaser");
-
         var phaser = new PointerControl ("phaser", _("Light Phaser"));
         phaser.pressed.connect (phaser_fire_cb);
         phaser.moved.connect (phaser_fire_cb);
@@ -107,8 +101,6 @@ private class Highscore.MasterSystem.PaddleController : BaseController {
     construct {
         name = _("Paddle Control");
         icon_name = "platform-master-system-paddle-symbolic";
-
-        add_sections ("paddle", "buttons", null);
 
         var paddle = new RotaryControl ("paddle", _("Paddle"));
         paddle.rotated.connect (paddle_rotated_cb);

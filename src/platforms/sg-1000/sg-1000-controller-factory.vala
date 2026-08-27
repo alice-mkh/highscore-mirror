@@ -2,8 +2,6 @@
 
 private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
     protected void add_pause () {
-        add_section ("system");
-
         var pause_button = new ButtonControl ("pause", _("Pause Button"));
         pause_button.activate.connect (set_pause_button_pressed);
         pause_button.color = RED;
@@ -24,8 +22,6 @@ private class Highscore.Sg1000.JoystickController : BaseController {
 
     construct {
         name = _("SG-1000 Joystick");
-
-        add_sections ("joystick", "buttons", null);
 
         ControlHelpers.add_dpad (
             this, set_pressed,

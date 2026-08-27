@@ -8,8 +8,6 @@ private class Highscore.MegaDrive.PadController : Highscore.Controller {
     construct {
         name = _("Control Pad");
 
-        add_sections ("dpad", "face-buttons", "menu", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Directional Button"),
@@ -57,8 +55,6 @@ private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller 
     construct {
         name = _("Control Pad (6-Button)");
         icon_name = "platform-mega-drive-6button-symbolic";
-
-        add_sections ("dpad", "face-buttons", "menu", null);
 
         ControlHelpers.add_dpad (
             this, set_pressed,

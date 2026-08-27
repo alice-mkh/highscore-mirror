@@ -11,8 +11,6 @@ private class Highscore.Nes.PadController : Highscore.Controller {
 
         name = is_famicom ? _("Famicom Controller") : _("NES Controller");
 
-        add_sections ("dpad", "face-buttons", "menu", "mic", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Control Pad"),
@@ -71,8 +69,6 @@ private class Highscore.Nes.ZapperController : PadController {
         name = _("Zapper");
         icon_name = "platform-nes-zapper-symbolic";
 
-        add_section ("zapper");
-
         var zapper = new PointerControl ("zapper", _("Zapper"));
         zapper.pressed.connect (zapper_fire_cb);
         zapper.moved.connect (zapper_fire_cb);
@@ -110,8 +106,6 @@ private class Highscore.Nes.PaddleController : Highscore.Controller {
     construct {
         name = _("Arkanoid Controller");
         icon_name = "platform-nes-arkanoid-symbolic";
-
-        add_sections ("paddle", "buttons", "menu", null);
 
         var paddle = new RotaryControl ("paddle", _("Paddle"));
         paddle.rotated.connect (paddle_rotated_cb);

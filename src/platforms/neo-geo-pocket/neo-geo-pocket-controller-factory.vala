@@ -8,8 +8,6 @@ private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
     construct {
         name = _("Neo Geo Pocket");
 
-        add_sections ("joystick", "face-buttons", "menu", null);
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "joystick", _("Joystick"),

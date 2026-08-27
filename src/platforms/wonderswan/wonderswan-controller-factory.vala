@@ -16,11 +16,6 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
         if (portrait)
             icon_name = "platform-wonderswan-portrait-symbolic";
 
-        add_sections ("x", "y", "ab", "menu", "shortcuts", null);
-
-        get_section ("x").title = _("X Buttons");
-        get_section ("y").title = _("Y Buttons");
-
         ControlHelpers.add_buttons_full (
             this, set_pressed, "x",
             "x1", _("X1 Button"), _("X1"), Hs.WonderSwanButton.X1,
@@ -29,6 +24,8 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
             "x4", _("X4 Button"), _("X4"), Hs.WonderSwanButton.X4,
             null
         );
+        get_section ("x").title = _("X Buttons");
+
         ControlHelpers.add_buttons_full (
             this, set_pressed, "y",
             "y1", _("Y1 Button"), _("Y1"), Hs.WonderSwanButton.Y1,
@@ -37,12 +34,15 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
             "y4", _("Y4 Button"), _("Y4"), Hs.WonderSwanButton.Y4,
             null
         );
+        get_section ("y").title = _("Y Buttons");
+
         ControlHelpers.add_buttons (
             this, set_pressed, "ab",
             "a", _("A Button"), Hs.WonderSwanButton.A,
             "b", _("B Button"), Hs.WonderSwanButton.B,
             null
         );
+
         ControlHelpers.add_buttons (
             this, set_pressed, "menu",
             "start", _("Start Button"), Hs.WonderSwanButton.START,

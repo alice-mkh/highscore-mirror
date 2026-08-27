@@ -8,8 +8,6 @@ private class Highscore.AtariLynx.Controller : Highscore.Controller {
     construct {
         name = _("Atari Lynx");
 
-        add_sections ("joypad", "face-buttons", "menu", null);
-
         var control = new DpadControl ("joypad", _("Joypad"));
         control.activate.connect (dpad_pressed_cb);
         add_control ("joypad", control);

@@ -8,11 +8,6 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
     construct {
         name = _("Nintendo DS");
 
-        add_sections (
-            "dpad", "face-buttons", "shoulder-buttons",
-            "menu", "touchscreen", "shortcuts", null
-        );
-
         ControlHelpers.add_dpad (
             this, set_pressed,
             "dpad", _("Control Pad"),
