@@ -5,6 +5,9 @@ public class Highscore.StickControl : Control {
 
     public unowned ButtonControl associated_button { get; set; }
 
+    private double x;
+    private double y;
+
     public StickControl (string id, string name) {
         Object (id: id, name: name);
     }
@@ -40,5 +43,18 @@ public class Highscore.StickControl : Control {
         }
 
         return name;
+    }
+
+    public double get_x () {
+        return x;
+    }
+
+    public double get_y () {
+        return y;
+    }
+
+    public void set_position (double x, double y) {
+        this.x = x;
+        this.y = y;
     }
 }

@@ -325,6 +325,7 @@ public class Highscore.StickHandler : ControlHandler {
             y /= length;
         }
 
+        stick.set_position (x, y);
         stick.moved (runner, player, x, y);
     }
 }
