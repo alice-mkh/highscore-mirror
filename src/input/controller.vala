@@ -114,6 +114,20 @@ public class Highscore.Controller : Object {
         section.add_control (control);
     }
 
+    public void add_controls (string section_id, Control first_control, ...) {
+        add_control (section_id, first_control);
+
+        var l = va_list ();
+
+        while (true) {
+            Control? control = l.arg ();
+            if (control == null)
+                break;
+
+            add_control (section_id, control);
+        }
+    }
+
     public Control get_for_screen (int screen_id) {
         return pointer_controls[screen_id];
     }
