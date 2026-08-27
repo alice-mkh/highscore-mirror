@@ -65,7 +65,7 @@ public enum Highscore.InputDirection {
         }
     }
 
-    public double get_x () {
+    public int get_x () {
         switch (this) {
             case UP:
             case DOWN:
@@ -79,7 +79,7 @@ public enum Highscore.InputDirection {
         }
     }
 
-    public double get_y () {
+    public int get_y () {
         switch (this) {
             case UP:
                 return -1;
