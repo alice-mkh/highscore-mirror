@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.Nes.PadController : Highscore.Controller {
-    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -46,13 +46,13 @@ private class Highscore.Nes.PadController : Highscore.Controller {
         }
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nes.pad_buttons[player], button, pressed);
         });
     }
 
-    private void set_toggle_mic_button_pressed (Runner runner, bool pressed) {
+    private void set_toggle_mic_button_pressed (bool pressed) {
         var delegate = runner.delegate as RunnerDelegate;
 
         if (pressed)
@@ -63,8 +63,8 @@ private class Highscore.Nes.PadController : Highscore.Controller {
 }
 
 private class Highscore.Nes.ZapperController : PadController {
-    public ZapperController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public ZapperController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -85,7 +85,7 @@ private class Highscore.Nes.ZapperController : PadController {
         touch_overlay_name = "nes";
     }
 
-    private void zapper_fire_cb (Runner runner, double x, double y) {
+    private void zapper_fire_cb (double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->nes.zapper_fire = true;
             state->nes.zapper_x = x;
@@ -93,7 +93,7 @@ private class Highscore.Nes.ZapperController : PadController {
         });
     }
 
-    private void zapper_stop_cb (Runner runner) {
+    private void zapper_stop_cb () {
         runner.input_buffer.modify_input_state (state => {
             state->nes.zapper_fire = false;
         });
@@ -103,8 +103,8 @@ private class Highscore.Nes.ZapperController : PadController {
 private class Highscore.Nes.PaddleController : Highscore.Controller {
     private const double PADDLE_SPEED = 4;
 
-    public PaddleController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public PaddleController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -129,20 +129,20 @@ private class Highscore.Nes.PaddleController : Highscore.Controller {
         );
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nes.pad_buttons[player], button, pressed);
         });
     }
 
-    private void paddle_rotated_cb (Runner runner, double delta) {
+    private void paddle_rotated_cb (double delta) {
         runner.input_buffer.modify_input_state (state => {
             state->nes.paddle_speed = delta * PADDLE_SPEED;
             state->nes.paddle_position = double.NAN;
         });
     }
 
-    private void paddle_button_cb (Runner runner, bool pressed) {
+    private void paddle_button_cb (bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->nes.paddle_button = pressed;
         });
@@ -163,15 +163,15 @@ public class Highscore.Nes.ControllerFactory : Highscore.ControllerFactory {
         add_controller_id ("nes-paddle");
     }
 
-    protected override Highscore.Controller? create_controller (string id, uint player) {
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "nes")
-            return new PadController (platform, game, player, id);
+            return new PadController (platform, game, runner, player, id);
 
         if (id == "nes-zapper")
-            return new ZapperController (platform, game, player, id);
+            return new ZapperController (platform, game, runner, player, id);
 
         if (id == "nes-paddle")
-            return new PaddleController (platform, game, player, id);
+            return new PaddleController (platform, game, runner, player, id);
 
         return null;
     }

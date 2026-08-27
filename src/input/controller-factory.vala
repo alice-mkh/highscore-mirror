@@ -20,17 +20,17 @@ public abstract class Highscore.ControllerFactory : Object {
             default_controller = id;
     }
 
-    public abstract Controller? create_controller (string id, uint player);
+    public abstract Controller? create_controller (string id, Runner? runner, uint player);
 
-    public Controller[] create_all_controllers (uint player) {
+    public Controller[] create_all_controllers (Runner? runner, uint player) {
         Controller[] ret = {};
         var list = new List<Controller> ();
 
         foreach (var id in controller_ids.get_values ()) {
             if (id == default_controller)
-                ret += create_controller (id, player);
+                ret += create_controller (id, runner, player);
             else
-                list.prepend (create_controller (id, player));
+                list.prepend (create_controller (id, runner, player));
         }
 
         list.sort (Controller.compare);

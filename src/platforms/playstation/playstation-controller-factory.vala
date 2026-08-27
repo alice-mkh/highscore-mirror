@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.PlayStation.PadController : Highscore.Controller {
-    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -53,7 +53,7 @@ private class Highscore.PlayStation.PadController : Highscore.Controller {
         get_control ("r2").label_id = "r";
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->psx.pad_buttons[player], button, pressed);
         });
@@ -61,8 +61,8 @@ private class Highscore.PlayStation.PadController : Highscore.Controller {
 }
 
 private class Highscore.PlayStation.DualShockController : Highscore.Controller {
-    public DualShockController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public DualShockController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -125,13 +125,13 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
         get_control ("r2").label_id = "r";
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->psx.pad_buttons[player], button, pressed);
         });
     }
 
-    private void left_stick_moved (Runner runner, double x, double y) {
+    private void left_stick_moved (double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             var stick_index = (player * Hs.PLAYSTATION_N_STICKS) + Hs.PlayStationStick.LEFT;
             state->psx.pad_sticks_x[stick_index] = x;
@@ -139,7 +139,7 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
         });
     }
 
-    private void right_stick_moved (Runner runner, double x, double y) {
+    private void right_stick_moved (double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             var stick_index = (player * Hs.PLAYSTATION_N_STICKS) + Hs.PlayStationStick.RIGHT;
             state->psx.pad_sticks_x[stick_index] = x;
@@ -161,12 +161,12 @@ public class Highscore.PlayStation.ControllerFactory : Highscore.ControllerFacto
         add_controller_id ("playstation-dualshock");
     }
 
-    protected override Highscore.Controller? create_controller (string id, uint player) {
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "playstation")
-            return new PadController (platform, game, player, id);
+            return new PadController (platform, game, runner, player, id);
 
         if (id == "playstation-dualshock")
-            return new DualShockController (platform, game, player, id);
+            return new DualShockController (platform, game, runner, player, id);
 
         return null;
     }

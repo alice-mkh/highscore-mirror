@@ -12,7 +12,7 @@ private abstract class Highscore.MasterSystem.BaseController : Highscore.Control
             pause_button.color = YELLOW;
     }
 
-    private void set_pause_button_pressed (Runner runner, bool pressed) {
+    private void set_pause_button_pressed (bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->master_system.pause_button = pressed;
         });
@@ -20,8 +20,8 @@ private abstract class Highscore.MasterSystem.BaseController : Highscore.Control
 }
 
 private class Highscore.MasterSystem.PadController : BaseController {
-    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -53,7 +53,7 @@ private class Highscore.MasterSystem.PadController : BaseController {
             diagram_name = "sega-mark-iii";
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->master_system.pad_buttons[player], button, pressed);
         });
@@ -61,8 +61,8 @@ private class Highscore.MasterSystem.PadController : BaseController {
 }
 
 private class Highscore.MasterSystem.LightPhaserController : BaseController {
-    public LightPhaserController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public LightPhaserController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -82,7 +82,7 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
         add_pause ();
     }
 
-    private void phaser_fire_cb (Runner runner, double x, double y) {
+    private void phaser_fire_cb (double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->master_system.light_phaser_fire = true;
             state->master_system.light_phaser_x = x;
@@ -90,7 +90,7 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
         });
     }
 
-    private void phaser_stop_cb (Runner runner) {
+    private void phaser_stop_cb () {
         runner.input_buffer.modify_input_state (state => {
             state->master_system.light_phaser_fire = false;
         });
@@ -100,8 +100,8 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
 private class Highscore.MasterSystem.PaddleController : BaseController {
     private const double PADDLE_SPEED = 4;
 
-    public PaddleController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public PaddleController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -121,14 +121,14 @@ private class Highscore.MasterSystem.PaddleController : BaseController {
         add_pause ();
     }
 
-    private void paddle_rotated_cb (Runner runner, double delta) {
+    private void paddle_rotated_cb (double delta) {
         runner.input_buffer.modify_input_state (state => {
             state->master_system.paddle_speed = delta * PADDLE_SPEED;
             state->master_system.paddle_position = double.NAN;
         });
     }
 
-    private void paddle_button_cb (Runner runner, bool pressed) {
+    private void paddle_button_cb (bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->master_system.paddle_button = pressed;
         });
@@ -149,15 +149,15 @@ public class Highscore.MasterSystem.ControllerFactory : Highscore.ControllerFact
         add_controller_id ("master-system-paddle");
     }
 
-    protected override Highscore.Controller? create_controller (string id, uint player) {
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "master-system")
-            return new PadController (platform, game, player, id);
+            return new PadController (platform, game, runner, player, id);
 
         if (id == "master-system-light-phaser")
-            return new LightPhaserController (platform, game, player, id);
+            return new LightPhaserController (platform, game, runner, player, id);
 
         if (id == "master-system-paddle")
-            return new PaddleController (platform, game, player, id);
+            return new PaddleController (platform, game, runner, player, id);
 
         return null;
     }

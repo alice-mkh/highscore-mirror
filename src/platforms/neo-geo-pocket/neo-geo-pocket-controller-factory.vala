@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
-    public Controller (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -34,7 +34,7 @@ private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
         joystick.behavior = THUMBSTICK;
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->neo_geo_pocket.buttons, button, pressed);
         });
@@ -52,9 +52,9 @@ public class Highscore.NeoGeoPocket.ControllerFactory : Highscore.ControllerFact
         add_controller_id ("neo-geo-pocket");
     }
 
-    protected override Highscore.Controller? create_controller (string id, uint player) {
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "neo-geo-pocket")
-            return new Controller (platform, game, player, id);
+            return new Controller (platform, game, runner, player, id);
 
         return null;
     }

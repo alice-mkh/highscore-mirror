@@ -179,11 +179,8 @@ public class Highscore.PlayerInputHandler {
     }
 
     private ControlHandler ensure_handler (Control control) {
-        if (!(control in control_handlers)) {
-            var handler = ControlHandler.create (runner, control);
-
-            control_handlers[control] = handler;
-        }
+        if (!(control in control_handlers))
+            control_handlers[control] = ControlHandler.create (control);
 
         return control_handlers[control];
     }

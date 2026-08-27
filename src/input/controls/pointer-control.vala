@@ -1,9 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PointerControl : Control {
-    public signal void pressed (Runner runner, double x, double y);
-    public signal void moved (Runner runner, double x, double y);
-    public signal void released (Runner runner);
+    public signal void pressed (double x, double y);
+    public signal void moved (double x, double y);
+    public signal void released ();
 
     public PointerControl (string id, string name) {
         Object (id: id, name: name);

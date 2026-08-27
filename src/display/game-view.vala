@@ -390,10 +390,13 @@ public class Highscore.GameView : Adw.Bin {
         Controller? controller = null;
 
         if (id != null)
-            controller = factory.create_controller (id, player);
+            controller = factory.create_controller (id, runner, player);
 
-        if (controller == null)
-            controller = factory.create_controller (factory.default_controller, player);
+        if (controller == null) {
+            controller = factory.create_controller (
+                factory.default_controller, runner, player
+            );
+        }
 
         return controller.touch_overlay_name;
     }

@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.AtariLynx.Controller : Highscore.Controller {
-    public Controller (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -29,13 +29,13 @@ private class Highscore.AtariLynx.Controller : Highscore.Controller {
         );
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->atari_lynx.buttons, button, pressed);
         });
     }
 
-    private void dpad_pressed_cb (Runner runner, InputDirection direction, bool pressed) {
+    private void dpad_pressed_cb (InputDirection direction, bool pressed) {
         // Games running in portrait orientations will use the dpad accordingly
         // We always display it upright, so rotate what inputs we report instead
         var metadata = runner.game.metadata as Metadata;
@@ -70,7 +70,7 @@ private class Highscore.AtariLynx.Controller : Highscore.Controller {
                 assert_not_reached ();
         }
 
-        set_pressed (runner, button, pressed);
+        set_pressed (button, pressed);
     }
 }
 
@@ -85,9 +85,9 @@ public class Highscore.AtariLynx.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("atari-lynx");
     }
 
-    protected override Highscore.Controller? create_controller (string id, uint player) {
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "atari-lynx")
-            return new Controller (platform, game, player, id);
+            return new Controller (platform, game, runner, player, id);
 
         return null;
     }

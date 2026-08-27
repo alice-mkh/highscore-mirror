@@ -77,7 +77,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
             if (game == null && factory.platform != platform.platform)
                 continue;
 
-            var controllers = factory.create_all_controllers (0);
+            var controllers = factory.create_all_controllers (null, 0);
 
             var controllers_model = new ListStore (typeof (Controller));
 

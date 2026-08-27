@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.SuperNes.PadController : Highscore.Controller {
-    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
-        Object (platform: platform, game: game, player: player, id: id);
+    public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
 
     construct {
@@ -59,7 +59,7 @@ private class Highscore.SuperNes.PadController : Highscore.Controller {
         }
     }
 
-    private void set_pressed (Runner runner, int button, bool pressed) {
+    private void set_pressed (int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->super_nes.pad_buttons[player], button, pressed);
         });
@@ -78,9 +78,9 @@ public class Highscore.SuperNes.ControllerFactory : Highscore.ControllerFactory 
         add_controller_id ("super-nes");
     }
 
-    protected override Highscore.Controller? create_controller (string id, uint player) {
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "super-nes")
-            return new PadController (platform, game, player, id);
+            return new PadController (platform, game, runner, player, id);
 
         return null;
     }

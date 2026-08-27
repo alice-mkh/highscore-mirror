@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.StickControl : Control {
-    public signal void moved (Runner runner, double x, double y);
+    public signal void moved (double x, double y);
 
     public unowned ButtonControl associated_button { get; set; }
 

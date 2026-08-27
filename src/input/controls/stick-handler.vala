@@ -26,8 +26,7 @@ public class Highscore.StickHandler : ControlHandler {
     private HashTable<string, InputDirection> touch_directions;
     private HashTable<string, StickData?> touch_sticks;
 
-    public StickHandler (Runner runner, Control control) {
-        this.runner = runner;
+    public StickHandler (Control control) {
         this.control = control;
     }
 
@@ -325,6 +324,6 @@ public class Highscore.StickHandler : ControlHandler {
         }
 
         stick.set_position (x, y);
-        stick.moved (runner, x, y);
+        stick.moved (x, y);
     }
 }

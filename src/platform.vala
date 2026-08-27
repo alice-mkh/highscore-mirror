@@ -111,12 +111,12 @@ public abstract class Highscore.Platform : Object {
         Controller[] ret = {};
 
         var factory = create_controller_factory (game);
-        foreach (var controller in factory.create_all_controllers (0))
+        foreach (var controller in factory.create_all_controllers (null, 0))
             ret += controller;
 
         foreach (var adapter in adapter_platforms) {
             factory = adapter.create_controller_factory (game);
-            foreach (var controller in factory.create_all_controllers (0))
+            foreach (var controller in factory.create_all_controllers (null, 0))
                 ret += controller;
         }
 

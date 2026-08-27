@@ -1,7 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public abstract class Highscore.ControlHandler {
-    protected unowned Runner runner;
     protected Control control;
 
     public string get_id () {
@@ -32,20 +31,20 @@ public abstract class Highscore.ControlHandler {
     public abstract void touch_stick_moved (string element, double x, double y);
     public abstract void touch_clear (string element);
 
-    public static ControlHandler create (Runner runner, Control control) {
+    public static ControlHandler create (Control control) {
         switch (control.get_control_type ()) {
             case BUTTON:
-               return new ButtonHandler (runner, control);
+               return new ButtonHandler (control);
             case DPAD:
-                return new DpadHandler (runner, control);
+                return new DpadHandler (control);
             case STICK:
-                return new StickHandler (runner, control);
+                return new StickHandler (control);
             case TRIGGER:
-                return new TriggerHandler (runner, control);
+                return new TriggerHandler (control);
             case POINTER:
-                return new PointerHandler (runner, control);
+                return new PointerHandler (control);
             case ROTARY:
-                return new RotaryHandler (runner, control);
+                return new RotaryHandler (control);
             default:
                 assert_not_reached ();
         }

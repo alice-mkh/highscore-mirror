@@ -4,7 +4,8 @@ public class Highscore.Controller : Object {
     public signal void bindings_changed ();
 
     public Hs.Platform platform { get; construct; }
-    public Game? game { get; construct; }
+    public unowned Game? game { get; construct; }
+    public unowned Runner? runner { get; construct; }
     public uint player { get; construct; }
     public string id { get; construct; }
     public string name { get; protected set; }

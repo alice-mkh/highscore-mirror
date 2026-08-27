@@ -61,7 +61,7 @@ public class Highscore.Nes.Platform : Highscore.Platform {
 
         var factory = create_controller_factory (game);
 
-        return { factory.create_controller (id, 0) };
+        return { factory.create_controller (id, null, 0) };
     }
 #endif
 

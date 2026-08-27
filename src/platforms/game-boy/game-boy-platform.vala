@@ -113,7 +113,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             Hs.GameBoyModel.AGB in models) {
             var factory = create_controller_factory (game);
 
-            ret += factory.create_controller ("game-boy", 0);
+            ret += factory.create_controller ("game-boy", null, 0);
         }
 
         if (Hs.GameBoyModel.SGB in models || Hs.GameBoyModel.SGB2 in models) {
@@ -121,7 +121,7 @@ public class Highscore.GameBoy.Platform : Highscore.Platform {
             var sgb_platform = registry.get_platform (SUPER_GAME_BOY);
             var factory = sgb_platform.create_controller_factory (game);
 
-            ret += factory.create_controller ("super-nes", 0);
+            ret += factory.create_controller ("super-nes", null, 0);
         }
 
         return ret;
