@@ -30,8 +30,6 @@ public class Highscore.DpadHandler : ControlHandler {
     private HashTable<string, InputDirection> touch_directions;
     private HashTable<string, StickData?> touch_sticks;
 
-    private bool last_active[InputDirection.N_DIRECTIONS];
-
     public DpadHandler (Runner runner, uint player, Control control) {
         this.runner = runner;
         this.player = player;
@@ -150,13 +148,11 @@ public class Highscore.DpadHandler : ControlHandler {
             return;
 
         var direction = key_directions[key];
-        bool was_active = is_active (direction);
         var keys = direction_data[direction].keys;
 
         keys.add (key);
 
-        if (!was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void key_released (Keyboard.Key key) {
@@ -167,9 +163,7 @@ public class Highscore.DpadHandler : ControlHandler {
         var keys = direction_data[direction].keys;
 
         keys.remove (key);
-
-        if (!is_active (direction))
-            notify_control ();
+        notify_control ();
     }
 
     public override void button_pressed (Gamepad.Button button) {
@@ -177,13 +171,10 @@ public class Highscore.DpadHandler : ControlHandler {
             return;
 
         var direction = button_directions[button];
-        bool was_active = is_active (direction);
         var buttons = direction_data[direction].buttons;
-
         buttons.add (button);
 
-        if (!was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void button_released (Gamepad.Button button) {
@@ -195,20 +186,14 @@ public class Highscore.DpadHandler : ControlHandler {
 
         buttons.remove (button);
 
-        if (!is_active (direction))
-            notify_control ();
+        notify_control ();
     }
 
     public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {
         if (triggers[trigger] == null)
             return;
 
-        bool was_active = triggers[trigger].active;
-        bool active = pressure > TRIGGER_THRESHOLD;
-        if (was_active == active)
-            return;
-
-        triggers[trigger].active = active;
+        triggers[trigger].active = pressure > TRIGGER_THRESHOLD;
 
         notify_control ();
     }
@@ -247,13 +232,10 @@ public class Highscore.DpadHandler : ControlHandler {
             direction = touch_directions[element];
         }
 
-        bool was_active = is_active (direction);
         var touch = direction_data[direction].touch;
-
         touch.add (element);
 
-        if (!was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void touch_button_released (string element, string? qualifier) {
@@ -277,9 +259,7 @@ public class Highscore.DpadHandler : ControlHandler {
             return;
 
         touch.remove (element);
-
-        if (!is_active (direction))
-            notify_control ();
+        notify_control ();
     }
 
     public override void touch_stick_moved (string element, double x, double y) {
@@ -340,34 +320,34 @@ public class Highscore.DpadHandler : ControlHandler {
     }
 
     private void notify_control () {
-        notify_for_directions (UP, DOWN);
-        notify_for_directions (LEFT, RIGHT);
-    }
-
-    private void notify_for_directions (InputDirection dir1, InputDirection dir2) {
         var dpad = control as DpadControl;
+        int old_x = dpad.get_x ();
+        int old_y = dpad.get_y ();
+        int x = 0, y = 0;
 
-        bool old_active1 = last_active[dir1];
-        bool old_active2 = last_active[dir2];
+        if (is_active (LEFT))
+            x--;
+        if (is_active (RIGHT))
+            x++;
 
-        bool new_active1 = is_active (dir1);
-        bool new_active2 = is_active (dir2);
+        if (is_active (UP))
+            y--;
+        if (is_active (DOWN))
+            y++;
 
-        if (old_active1 == new_active1 && old_active2 == new_active2)
+        if (x == old_x && y == old_y)
             return;
 
-        if (new_active1 && new_active2) {
-            new_active1 = false;
-            new_active2 = false;
+        dpad.set_pressed (x, y);
+
+        if (x != old_x) {
+            dpad.activate (runner, player, LEFT,  x < 0);
+            dpad.activate (runner, player, RIGHT, x > 0);
         }
 
-        if (old_active1 != new_active1)
-            dpad.activate (runner, player, dir1, new_active1);
-
-        if (old_active2 != new_active2)
-            dpad.activate (runner, player, dir2, new_active2);
-
-        last_active[dir1] = new_active1;
-        last_active[dir2] = new_active2;
+        if (y != old_y) {
+            dpad.activate (runner, player, UP,   y < 0);
+            dpad.activate (runner, player, DOWN, y > 0);
+        }
     }
 }

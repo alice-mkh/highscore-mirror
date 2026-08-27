@@ -5,6 +5,9 @@ public class Highscore.DpadControl : Control {
 
     public DpadBehavior behavior { get; set; }
 
+    private int x;
+    private int y;
+
     public DpadControl (string id, string name) {
         Object (id: id, name: name);
     }
@@ -40,5 +43,28 @@ public class Highscore.DpadControl : Control {
         }
 
         return name;
+    }
+
+    public bool get_pressed (InputDirection dir) {
+        if (dir == UP || dir == DOWN)
+            return y == dir.get_y ();
+
+        if (dir == LEFT || dir == RIGHT)
+            return x == dir.get_x ();
+
+        assert_not_reached ();
+    }
+
+    public int get_x () {
+        return x;
+    }
+
+    public int get_y () {
+        return y;
+    }
+
+    public void set_pressed (int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 }
