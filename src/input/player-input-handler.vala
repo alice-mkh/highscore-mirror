@@ -4,7 +4,6 @@ public class Highscore.PlayerInputHandler {
     public const double TRIGGER_THRESHOLD = 0.8;
 
     private unowned InputHandler input_handler;
-    private unowned Runner runner;
 
     public Controller controller { get; private set; }
     public uint player { get; private set; }
@@ -103,7 +102,6 @@ public class Highscore.PlayerInputHandler {
         Gamepad? gamepad
     ) {
         this.input_handler = input_handler;
-        this.runner = input_handler.runner;
         this.controller = controller;
         this.player = player;
 
