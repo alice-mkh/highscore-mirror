@@ -6,6 +6,8 @@ public class Highscore.ButtonControl : Control {
     public string? short_name { get; construct; }
     public unowned StickControl associated_stick { get; set; }
 
+    private bool pressed;
+
     public ButtonControl (string id, string name, string? short_name = null) {
         Object (id: id, name: name, short_name: short_name);
     }
@@ -24,5 +26,13 @@ public class Highscore.ButtonControl : Control {
 
     public override string get_short_name_for_qualifier (string? qualifier) {
         return short_name ?? name;
+    }
+
+    public bool get_pressed () {
+        return pressed;
+    }
+
+    public void set_pressed (bool pressed) {
+        this.pressed = pressed;
     }
 }

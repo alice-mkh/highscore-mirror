@@ -91,12 +91,8 @@ public class Highscore.ButtonHandler : ControlHandler {
         if (pressed_keys == null)
             return;
 
-        bool was_active = is_active ();
-
         pressed_keys.add (key);
-
-        if (!was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void key_released (Keyboard.Key key) {
@@ -104,21 +100,15 @@ public class Highscore.ButtonHandler : ControlHandler {
             return;
 
         pressed_keys.remove (key);
-
-        if (!is_active ())
-            notify_control ();
+        notify_control ();
     }
 
     public override void button_pressed (Gamepad.Button button) {
         if (pressed_buttons == null)
             return;
 
-        bool was_active = is_active ();
-
         pressed_buttons.add (button);
-
-        if (!was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void button_released (Gamepad.Button button) {
@@ -126,20 +116,11 @@ public class Highscore.ButtonHandler : ControlHandler {
             return;
 
         pressed_buttons.remove (button);
-
-        if (!is_active ())
-            notify_control ();
+        notify_control ();
     }
 
     public override void trigger_moved (Gamepad.Trigger trigger, double pressure) {
-        bool was_active = active_triggers[trigger];
-        bool active = pressure > TRIGGER_THRESHOLD;
-
-        if (was_active == active)
-            return;
-
-        active_triggers[trigger] = active;
-
+        active_triggers[trigger] = pressure > TRIGGER_THRESHOLD;
         notify_control ();
     }
 
@@ -153,7 +134,6 @@ public class Highscore.ButtonHandler : ControlHandler {
         double length = Math.sqrt (x * x + y * y);
         double angle = Math.atan2 (y, x);
 
-        bool was_active = sticks[stick].active;
         bool active = false;
 
         if (length > STICK_DEADZONE) {
@@ -166,11 +146,7 @@ public class Highscore.ButtonHandler : ControlHandler {
             }
         }
 
-        if (was_active == active)
-            return;
-
         sticks[stick].active = active;
-
         notify_control ();
     }
 
@@ -182,24 +158,16 @@ public class Highscore.ButtonHandler : ControlHandler {
         if (pressed_touch == null || qualifier != null)
             return;
 
-        bool was_active = is_active ();
-
         pressed_touch.add (element);
-
-        if (!was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void touch_button_released (string element, string? qualifier) {
         if (pressed_touch == null || qualifier != null)
             return;
 
-        bool was_active = is_active ();
-
         pressed_touch.remove (element);
-
-        if (was_active)
-            notify_control ();
+        notify_control ();
     }
 
     public override void touch_stick_moved (string element, double x, double y) {
@@ -231,6 +199,13 @@ public class Highscore.ButtonHandler : ControlHandler {
 
     private void notify_control () {
         var btn = control as ButtonControl;
-        btn.activate (runner, player, is_active ());
+        bool was_pressed = btn.get_pressed ();
+        bool pressed = is_active ();
+
+        if (pressed == was_pressed)
+            return;
+
+        btn.set_pressed (pressed);
+        btn.activate (runner, player, pressed);
     }
 }
