@@ -2,7 +2,6 @@
 
 public abstract class Highscore.ControlHandler {
     protected unowned Runner runner;
-    protected uint player;
     protected Control control;
 
     public string get_id () {
@@ -33,20 +32,20 @@ public abstract class Highscore.ControlHandler {
     public abstract void touch_stick_moved (string element, double x, double y);
     public abstract void touch_clear (string element);
 
-    public static ControlHandler create (Runner runner, uint player, Control control) {
+    public static ControlHandler create (Runner runner, Control control) {
         switch (control.get_control_type ()) {
             case BUTTON:
-               return new ButtonHandler (runner, player, control);
+               return new ButtonHandler (runner, control);
             case DPAD:
-                return new DpadHandler (runner, player, control);
+                return new DpadHandler (runner, control);
             case STICK:
-                return new StickHandler (runner, player, control);
+                return new StickHandler (runner, control);
             case TRIGGER:
-                return new TriggerHandler (runner, player, control);
+                return new TriggerHandler (runner, control);
             case POINTER:
-                return new PointerHandler (runner, player, control);
+                return new PointerHandler (runner, control);
             case ROTARY:
-                return new RotaryHandler (runner, player, control);
+                return new RotaryHandler (runner, control);
             default:
                 assert_not_reached ();
         }

@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.VirtualBoy.Controller : Highscore.Controller {
-    public Controller (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public Controller (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -51,7 +51,7 @@ private class Highscore.VirtualBoy.Controller : Highscore.Controller {
         get_control ("b").color = RED;
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->virtual_boy.buttons, button, pressed);
         });
@@ -69,9 +69,9 @@ public class Highscore.VirtualBoy.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("virtual-boy");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "virtual-boy")
-            return new Controller (platform, game, id);
+            return new Controller (platform, game, player, id);
 
         return null;
     }

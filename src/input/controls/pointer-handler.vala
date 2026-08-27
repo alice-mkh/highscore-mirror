@@ -3,9 +3,8 @@
 public class Highscore.PointerHandler : ControlHandler {
     private int screen_id;
 
-    public PointerHandler (Runner runner, uint player, Control control) {
+    public PointerHandler (Runner runner, Control control) {
         this.runner = runner;
-        this.player = player;
         this.control = control;
 
         screen_id = -1;
@@ -48,17 +47,17 @@ public class Highscore.PointerHandler : ControlHandler {
 
     public override void drag_begin (double x, double y) {
         var pointer = control as PointerControl;
-        pointer.pressed (runner, player, x, y);
+        pointer.pressed (runner, x, y);
     }
 
     public override void drag_update (double x, double y) {
         var pointer = control as PointerControl;
-        pointer.moved (runner, player, x, y);
+        pointer.moved (runner, x, y);
     }
 
     public override void drag_end () {
         var pointer = control as PointerControl;
-        pointer.released (runner, player);
+        pointer.released (runner);
     }
 
     public override void touch_button_pressed (string element, string? qualifier) {}

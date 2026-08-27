@@ -25,7 +25,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
         add_control ("system", button);
     }
 
-    private static void tv_type_cb (Runner runner, uint player, bool pressed) {
+    private void tv_type_cb (Runner runner, bool pressed) {
         if (pressed)
             return;
 
@@ -37,7 +37,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
             delegate.tv_type = COLOR;
     }
 
-    private static void left_difficulty_cb (Runner runner, uint player, bool pressed) {
+    private void left_difficulty_cb (Runner runner, bool pressed) {
         if (pressed)
             return;
 
@@ -49,7 +49,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
             delegate.left_difficulty = ADVANCED;
     }
 
-    private static void right_difficulty_cb (Runner runner, uint player, bool pressed) {
+    private void right_difficulty_cb (Runner runner, bool pressed) {
         if (pressed)
             return;
 
@@ -61,21 +61,21 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
             delegate.right_difficulty = ADVANCED;
     }
 
-    private static void select_cb (Runner runner, uint player, bool pressed) {
+    private void select_cb (Runner runner, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.select_switch = pressed;
         });
     }
 
-    private static void reset_cb (Runner runner, uint player, bool pressed) {
+    private void reset_cb (Runner runner, bool pressed) {
         if (pressed)
             runner.reset.begin (false);
     }
 }
 
 private class Highscore.Atari2600.JoystickController : BaseController {
-    public JoystickController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public JoystickController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -100,7 +100,7 @@ private class Highscore.Atari2600.JoystickController : BaseController {
         add_switches ();
     }
 
-    protected static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    protected void set_pressed (Runner runner, int button, bool pressed) {
         if (player > Hs.ATARI_2600_MAX_PLAYERS)
             return;
 
@@ -111,8 +111,8 @@ private class Highscore.Atari2600.JoystickController : BaseController {
 }
 
 private class Highscore.Atari2600.TwoButtonController : JoystickController {
-    public TwoButtonController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public TwoButtonController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -128,8 +128,8 @@ private class Highscore.Atari2600.TwoButtonController : JoystickController {
 }
 
 private class Highscore.Atari2600.ThreeButtonController : JoystickController {
-    public ThreeButtonController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public ThreeButtonController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -148,8 +148,8 @@ private class Highscore.Atari2600.ThreeButtonController : JoystickController {
 private class Highscore.Atari2600.PaddleController : BaseController {
     private const double PADDLE_SPEED = 4;
 
-    public PaddleController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public PaddleController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -169,14 +169,14 @@ private class Highscore.Atari2600.PaddleController : BaseController {
         add_switches ();
     }
 
-    private void paddle_rotated_cb (Runner runner, uint player, double delta) {
+    private void paddle_rotated_cb (Runner runner, double delta) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.paddle_speed[player] = delta * PADDLE_SPEED;
             state->atari_2600.paddle_axis[player] = double.NAN;
         });
     }
 
-    private void paddle_button_cb (Runner runner, uint player, bool pressed) {
+    private void paddle_button_cb (Runner runner, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_2600.paddle_fire[player] = pressed;
         });
@@ -184,8 +184,8 @@ private class Highscore.Atari2600.PaddleController : BaseController {
 }
 
 private class Highscore.Atari2600.DrivingController : BaseController {
-    public DrivingController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public DrivingController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -205,7 +205,7 @@ private class Highscore.Atari2600.DrivingController : BaseController {
         add_switches ();
     }
 
-    private void driving_rotated_cb (Runner runner, uint player, double delta) {
+    private void driving_rotated_cb (Runner runner, double delta) {
         if (player > Hs.ATARI_2600_MAX_PLAYERS)
             return;
 
@@ -214,7 +214,7 @@ private class Highscore.Atari2600.DrivingController : BaseController {
         });
     }
 
-    private void driving_button_cb (Runner runner, uint player, bool pressed) {
+    private void driving_button_cb (Runner runner, bool pressed) {
         if (player > Hs.ATARI_2600_MAX_PLAYERS)
             return;
 
@@ -242,21 +242,21 @@ public class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("atari-2600-driving");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "atari-2600")
-            return new JoystickController (platform, game, id);
+            return new JoystickController (platform, game, player, id);
 
         if (id == "atari-2600-2button")
-            return new TwoButtonController (platform, game, id);
+            return new TwoButtonController (platform, game, player, id);
 
         if (id == "atari-2600-3button")
-            return new ThreeButtonController (platform, game, id);
+            return new ThreeButtonController (platform, game, player, id);
 
         if (id == "atari-2600-paddle")
-            return new PaddleController (platform, game, id);
+            return new PaddleController (platform, game, player, id);
 
         if (id == "atari-2600-driving")
-            return new DrivingController (platform, game, id);
+            return new DrivingController (platform, game, player, id);
 
         return null;
     }

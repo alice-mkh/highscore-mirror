@@ -180,7 +180,7 @@ public class Highscore.PlayerInputHandler {
 
     private ControlHandler ensure_handler (Control control) {
         if (!(control in control_handlers)) {
-            var handler = ControlHandler.create (runner, player, control);
+            var handler = ControlHandler.create (runner, control);
 
             control_handlers[control] = handler;
         }

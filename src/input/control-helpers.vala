@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.ControlHelpers {
-    public delegate void ButtonPressedFunc (Runner runner, uint player, int button, bool pressed);
-    public delegate void StickMovedFunc (Runner runner, uint player, double x, double y);
+    public delegate void ButtonPressedFunc (Runner runner, int button, bool pressed);
+    public delegate void StickMovedFunc (Runner runner, double x, double y);
 
     public void add_button (
         Controller controller,
@@ -14,7 +14,7 @@ namespace Highscore.ControlHelpers {
         string? section = null
     ) {
         var control = new ButtonControl (id, name, short_name);
-        control.activate.connect ((runner, player, pressed) => callback (runner, player, button, pressed));
+        control.activate.connect ((runner, pressed) => callback (runner, button, pressed));
         controller.add_control (section ?? id, control);
     }
 
@@ -70,19 +70,19 @@ namespace Highscore.ControlHelpers {
         int right_button
     ) {
         var control = new DpadControl (id, name);
-        control.activate.connect ((runner, player, direction, pressed) => {
+        control.activate.connect ((runner, direction, pressed) => {
             switch (direction) {
                 case UP:
-                    callback (runner, player, up_button, pressed);
+                    callback (runner, up_button, pressed);
                     break;
                 case DOWN:
-                    callback (runner, player, down_button, pressed);
+                    callback (runner, down_button, pressed);
                     break;
                 case LEFT:
-                    callback (runner, player, left_button, pressed);
+                    callback (runner, left_button, pressed);
                     break;
                 case RIGHT:
-                    callback (runner, player, right_button, pressed);
+                    callback (runner, right_button, pressed);
                     break;
                 default:
                     assert_not_reached ();
@@ -99,8 +99,8 @@ namespace Highscore.ControlHelpers {
         string? section = null
     ) {
         var stick = new StickControl (id, name);
-        stick.moved.connect ((runner, player, x, y) => {
-            callback (runner, player, x, y);
+        stick.moved.connect ((runner, x, y) => {
+            callback (runner, x, y);
         });
         controller.add_control (section ?? id, stick);
     }

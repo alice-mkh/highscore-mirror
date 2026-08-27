@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.RotaryControl : Control {
-    public signal void rotated (Runner runner, uint player, double delta);
+    public signal void rotated (Runner runner, double delta);
 
     public RotaryControl (string id, string name) {
         Object (id: id, name: name);

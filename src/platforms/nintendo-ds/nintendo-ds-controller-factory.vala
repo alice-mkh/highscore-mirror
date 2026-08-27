@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.NintendoDs.Controller : Highscore.Controller {
-    public Controller (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public Controller (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -60,13 +60,13 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
         add_control ("shortcuts", shortcut);
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nintendo_ds.buttons, button, pressed);
         });
     }
 
-    private static void touchscreen_moved_cb (Runner runner, uint player, double x, double y) {
+    private void touchscreen_moved_cb (Runner runner, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->nintendo_ds.touch_pressed = true;
             state->nintendo_ds.touch_x = x;
@@ -74,13 +74,13 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
         });
     }
 
-    private static void touchscreen_released_cb (Runner runner, uint player) {
+    private void touchscreen_released_cb (Runner runner) {
         runner.input_buffer.modify_input_state (state => {
             state->nintendo_ds.touch_pressed = false;
         });
     }
 
-    private static void swap_screens_cb (Runner runner, uint player, bool pressed) {
+    private void swap_screens_cb (Runner runner, bool pressed) {
         if (runner.paused || !pressed)
             return;
 
@@ -88,7 +88,7 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
         delegate.swap_screens ();
     }
 
-    private static void toggle_mic_cb (Runner runner, uint player, bool pressed) {
+    private void toggle_mic_cb (Runner runner, bool pressed) {
         var delegate = runner.delegate as RunnerDelegate;
 
         delegate.mic_active = pressed;
@@ -106,9 +106,9 @@ public class Highscore.NintendoDs.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("nintendo-ds");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "nintendo-ds")
-            return new Controller (platform, game, id);
+            return new Controller (platform, game, player, id);
 
         return null;
     }

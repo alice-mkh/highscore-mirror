@@ -25,9 +25,8 @@ public class Highscore.ButtonHandler : ControlHandler {
     private StickData? sticks[Gamepad.N_STICKS];
     private GenericSet<string>? pressed_touch;
 
-    public ButtonHandler (Runner runner, uint player, Control control) {
+    public ButtonHandler (Runner runner, Control control) {
         this.runner = runner;
-        this.player = player;
         this.control = control;
     }
 
@@ -206,6 +205,6 @@ public class Highscore.ButtonHandler : ControlHandler {
             return;
 
         btn.set_pressed (pressed);
-        btn.activate (runner, player, pressed);
+        btn.activate (runner, pressed);
     }
 }

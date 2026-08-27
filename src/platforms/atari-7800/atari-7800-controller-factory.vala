@@ -25,7 +25,7 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
         add_control ("system", button);
     }
 
-    private static void left_difficulty_cb (Runner runner, uint player, bool pressed) {
+    private void left_difficulty_cb (Runner runner, bool pressed) {
         if (pressed)
             return;
 
@@ -37,7 +37,7 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
             delegate.left_difficulty = ADVANCED;
     }
 
-    private static void right_difficulty_cb (Runner runner, uint player, bool pressed) {
+    private void right_difficulty_cb (Runner runner, bool pressed) {
         if (pressed)
             return;
 
@@ -49,27 +49,27 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
             delegate.right_difficulty = ADVANCED;
     }
 
-    private static void pause_cb (Runner runner, uint player, bool pressed) {
+    private void pause_cb (Runner runner, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_7800.pause_button = pressed;
         });
     }
 
-    private static void select_cb (Runner runner, uint player, bool pressed) {
+    private void select_cb (Runner runner, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_7800.select_button = pressed;
         });
     }
 
-    private static void reset_cb (Runner runner, uint player, bool pressed) {
+    private void reset_cb (Runner runner, bool pressed) {
         if (pressed)
             runner.reset.begin (false);
     }
 }
 
 private class Highscore.Atari7800.JoystickController : BaseController {
-    public JoystickController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public JoystickController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -95,7 +95,7 @@ private class Highscore.Atari7800.JoystickController : BaseController {
         add_system ();
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->atari_7800.joystick[player], button, pressed);
         });
@@ -103,8 +103,8 @@ private class Highscore.Atari7800.JoystickController : BaseController {
 }
 
 private class Highscore.Atari7800.LightGunController : BaseController {
-    public LightGunController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public LightGunController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -124,7 +124,7 @@ private class Highscore.Atari7800.LightGunController : BaseController {
         add_system ();
     }
 
-    private static void lightgun_fire_cb (Runner runner, uint player, double x, double y) {
+    private void lightgun_fire_cb (Runner runner, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_7800.lightgun_fire = true;
             state->atari_7800.lightgun_x = x;
@@ -132,7 +132,7 @@ private class Highscore.Atari7800.LightGunController : BaseController {
         });
     }
 
-    private static void lightgun_stop_cb (Runner runner, uint player) {
+    private void lightgun_stop_cb (Runner runner) {
         runner.input_buffer.modify_input_state (state => {
             state->atari_7800.lightgun_fire = false;
         });
@@ -152,12 +152,12 @@ public class Highscore.Atari7800.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("atari-7800-lightgun");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "atari-7800")
-            return new JoystickController (platform, game, id);
+            return new JoystickController (platform, game, player, id);
 
         if (id == "atari-7800-lightgun")
-            return new LightGunController (platform, game, id);
+            return new LightGunController (platform, game, player, id);
 
         return null;
     }

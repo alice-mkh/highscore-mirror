@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.Nintendo64.PadController : Highscore.Controller {
-    public PadController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -68,13 +68,13 @@ private class Highscore.Nintendo64.PadController : Highscore.Controller {
         get_control ("start").color = RED;
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->nintendo_64.pad_buttons[player], button, pressed);
         });
     }
 
-    private static void control_stick_moved (Runner runner, uint player, double x, double y) {
+    private void control_stick_moved (Runner runner, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->nintendo_64.pad_control_stick_x[player] = x;
             state->nintendo_64.pad_control_stick_y[player] = y;
@@ -94,9 +94,9 @@ public class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("nintendo-64");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "nintendo-64")
-            return new PadController (platform, game, id);
+            return new PadController (platform, game, player, id);
 
         return null;
     }

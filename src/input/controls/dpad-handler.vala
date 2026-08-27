@@ -30,9 +30,8 @@ public class Highscore.DpadHandler : ControlHandler {
     private HashTable<string, InputDirection> touch_directions;
     private HashTable<string, StickData?> touch_sticks;
 
-    public DpadHandler (Runner runner, uint player, Control control) {
+    public DpadHandler (Runner runner, Control control) {
         this.runner = runner;
-        this.player = player;
         this.control = control;
     }
 
@@ -341,13 +340,13 @@ public class Highscore.DpadHandler : ControlHandler {
         dpad.set_pressed (x, y);
 
         if (x != old_x) {
-            dpad.activate (runner, player, LEFT,  x < 0);
-            dpad.activate (runner, player, RIGHT, x > 0);
+            dpad.activate (runner, LEFT,  x < 0);
+            dpad.activate (runner, RIGHT, x > 0);
         }
 
         if (y != old_y) {
-            dpad.activate (runner, player, UP,   y < 0);
-            dpad.activate (runner, player, DOWN, y > 0);
+            dpad.activate (runner, UP,   y < 0);
+            dpad.activate (runner, DOWN, y > 0);
         }
     }
 }

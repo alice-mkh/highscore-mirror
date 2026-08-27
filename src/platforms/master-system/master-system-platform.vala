@@ -67,7 +67,7 @@ public class Highscore.MasterSystem.Platform : Highscore.Platform {
 
         var factory = create_controller_factory (game);
 
-        return { factory.create_controller (id) };
+        return { factory.create_controller (id, 0) };
     }
 #endif
 

@@ -184,7 +184,7 @@ public class Highscore.InputHandler : Object {
         if (id == null) {
             handler = null;
         } else {
-            var controller = controller_factory.create_controller (id);
+            var controller = controller_factory.create_controller (id, player);
 
             assert (controller != null);
 

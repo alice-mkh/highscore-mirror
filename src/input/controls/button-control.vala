@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.ButtonControl : Control {
-    public signal void activate (Runner runner, uint player, bool pressed);
+    public signal void activate (Runner runner, bool pressed);
 
     public string? short_name { get; construct; }
     public unowned StickControl associated_stick { get; set; }

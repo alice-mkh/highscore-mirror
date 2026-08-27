@@ -5,9 +5,7 @@ private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
         add_section ("system");
 
         var pause_button = new ButtonControl ("pause", _("Pause Button"));
-        pause_button.activate.connect ((runner, player, pressed) => {
-            set_pause_button_pressed (runner, pressed);
-        });
+        pause_button.activate.connect (set_pause_button_pressed);
         pause_button.color = RED;
         add_control ("system", pause_button);
     }
@@ -20,8 +18,8 @@ private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
 }
 
 private class Highscore.Sg1000.JoystickController : BaseController {
-    public JoystickController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public JoystickController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -53,7 +51,7 @@ private class Highscore.Sg1000.JoystickController : BaseController {
         add_pause ();
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->sg1000.pad_buttons[player], button, pressed);
         });
@@ -72,9 +70,9 @@ public class Highscore.Sg1000.ControllerFactory : Highscore.ControllerFactory {
         add_controller_id ("sg-1000");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "sg-1000")
-            return new JoystickController (platform, game, id);
+            return new JoystickController (platform, game, player, id);
 
         return null;
     }

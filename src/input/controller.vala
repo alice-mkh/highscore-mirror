@@ -5,6 +5,7 @@ public class Highscore.Controller : Object {
 
     public Hs.Platform platform { get; construct; }
     public Game? game { get; construct; }
+    public uint player { get; construct; }
     public string id { get; construct; }
     public string name { get; protected set; }
     public string icon_name { get; protected set; }

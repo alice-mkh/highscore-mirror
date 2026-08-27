@@ -3,8 +3,8 @@
 private class Highscore.WonderSwan.Controller : Highscore.Controller {
     public bool portrait { get; construct; }
 
-    public Controller (Hs.Platform platform, Game? game, string id, bool portrait) {
-        Object (platform: platform, game: game, id: id, portrait: portrait);
+    public Controller (Hs.Platform platform, Game? game, uint player, string id, bool portrait) {
+        Object (platform: platform, game: game, player: player, id: id, portrait: portrait);
     }
 
     construct {
@@ -57,13 +57,13 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
         add_control ("shortcuts", shortcut);
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->wonderswan.buttons, button, pressed);
         });
     }
 
-    private static void rotate_cb (Runner runner, uint player, bool pressed) {
+    private void rotate_cb (Runner runner, bool pressed) {
         if (runner.paused || !pressed)
             return;
 
@@ -84,12 +84,12 @@ public class Highscore.WonderSwan.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("wonderswan-portrait");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "wonderswan-landscape")
-            return new Controller (platform, game, id, false);
+            return new Controller (platform, game, player, id, false);
 
         if (id == "wonderswan-portrait")
-            return new Controller (platform, game, id, true);
+            return new Controller (platform, game, player, id, true);
 
         return null;
     }

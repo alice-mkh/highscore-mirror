@@ -25,9 +25,8 @@ public class Highscore.TriggerHandler : ControlHandler {
     private StickData? sticks[Gamepad.N_STICKS];
     private GenericSet<string>? pressed_touch;
 
-    public TriggerHandler (Runner runner, uint player, Control control) {
+    public TriggerHandler (Runner runner, Control control) {
         this.runner = runner;
-        this.player = player;
         this.control = control;
     }
 
@@ -213,6 +212,6 @@ public class Highscore.TriggerHandler : ControlHandler {
             trigger.set_pressure (pressure);
         }
 
-        trigger.moved (runner, player, trigger.get_pressure ());
+        trigger.moved (runner, trigger.get_pressure ());
     }
 }

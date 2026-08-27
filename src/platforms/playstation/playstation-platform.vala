@@ -52,12 +52,12 @@ public class Highscore.PlayStation.Platform : Highscore.Platform {
         Highscore.Controller[] ret = {};
 
         if (is_digital && (is_dualshock || is_analog)) {
-            ret += factory.create_controller ("playstation");
-            ret += factory.create_controller ("playstation-dualshock");
+            ret += factory.create_controller ("playstation", 0);
+            ret += factory.create_controller ("playstation-dualshock", 0);
         } else if (is_digital) {
-            ret += factory.create_controller ("playstation");
+            ret += factory.create_controller ("playstation", 0);
         } else {
-            ret += factory.create_controller ("playstation-dualshock");
+            ret += factory.create_controller ("playstation-dualshock", 0);
         }
 
         return ret;

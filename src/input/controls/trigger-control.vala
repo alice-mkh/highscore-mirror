@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.TriggerControl : Control {
-    public signal void moved (Runner runner, uint player, double pressure);
+    public signal void moved (Runner runner, double pressure);
 
     public string? short_name { get; construct; }
 

@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.MegaDrive.PadController : Highscore.Controller {
-    public PadController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -42,7 +42,7 @@ private class Highscore.MegaDrive.PadController : Highscore.Controller {
             get_control ("start").color = RED;
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->mega_drive.pad_buttons[player], button, pressed);
         });
@@ -50,8 +50,8 @@ private class Highscore.MegaDrive.PadController : Highscore.Controller {
 }
 
 private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller {
-    public SixButtonPadController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public SixButtonPadController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -98,7 +98,7 @@ private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller 
         }
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->mega_drive.pad_buttons[player], button, pressed);
         });
@@ -118,12 +118,12 @@ public class Highscore.MegaDrive.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("mega-drive-6button");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "mega-drive")
-            return new PadController (platform, game, id);
+            return new PadController (platform, game, player, id);
 
         if (id == "mega-drive-6button")
-            return new SixButtonPadController (platform, game, id);
+            return new SixButtonPadController (platform, game, player, id);
 
         return null;
     }

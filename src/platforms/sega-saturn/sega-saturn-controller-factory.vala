@@ -1,8 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.SegaSaturn.PadController : Highscore.Controller {
-    public PadController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public PadController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -56,13 +56,13 @@ private class Highscore.SegaSaturn.PadController : Highscore.Controller {
         }
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->saturn.pad_buttons[player], button, pressed);
         });
     }
 
-    private static void shoulder_set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void shoulder_set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->saturn.pad_buttons[player], button, pressed);
 
@@ -76,8 +76,8 @@ private class Highscore.SegaSaturn.PadController : Highscore.Controller {
 }
 
 private class Highscore.SegaSaturn.ThreeDPadController : Highscore.Controller {
-    public ThreeDPadController (Hs.Platform platform, Game? game, string id) {
-        Object (platform: platform, game: game, id: id);
+    public ThreeDPadController (Hs.Platform platform, Game? game, uint player, string id) {
+        Object (platform: platform, game: game, player: player, id: id);
     }
 
     construct {
@@ -139,26 +139,26 @@ private class Highscore.SegaSaturn.ThreeDPadController : Highscore.Controller {
         }
     }
 
-    private static void set_pressed (Runner runner, uint player, int button, bool pressed) {
+    private void set_pressed (Runner runner, int button, bool pressed) {
         runner.input_buffer.modify_input_state (state => {
             set_bit (ref state->saturn.pad_buttons[player], button, pressed);
         });
     }
 
-    private static void stick_moved (Runner runner, uint player, double x, double y) {
+    private void stick_moved (Runner runner, double x, double y) {
         runner.input_buffer.modify_input_state (state => {
             state->saturn.pad_stick_x[player] = x;
             state->saturn.pad_stick_y[player] = y;
         });
     }
 
-    private static void l_trigger_moved_cb (Runner runner, uint player, double pressure) {
+    private void l_trigger_moved_cb (Runner runner, double pressure) {
         runner.input_buffer.modify_input_state (state => {
             state->saturn.pad_left_trigger[player] = pressure;
         });
     }
 
-    private static void r_trigger_moved_cb (Runner runner, uint player, double pressure) {
+    private void r_trigger_moved_cb (Runner runner, double pressure) {
         runner.input_buffer.modify_input_state (state => {
             state->saturn.pad_right_trigger[player] = pressure;
         });
@@ -178,12 +178,12 @@ public class Highscore.SegaSaturn.ControllerFactory : Highscore.ControllerFactor
         add_controller_id ("sega-saturn-3d-pad");
     }
 
-    protected override Highscore.Controller? create_controller (string id) {
+    protected override Highscore.Controller? create_controller (string id, uint player) {
         if (id == "sega-saturn")
-            return new PadController (platform, game, id);
+            return new PadController (platform, game, player, id);
 
         if (id == "sega-saturn-3d-pad")
-            return new ThreeDPadController (platform, game, id);
+            return new ThreeDPadController (platform, game, player, id);
 
         return null;
     }

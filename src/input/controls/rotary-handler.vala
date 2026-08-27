@@ -18,9 +18,8 @@ public class Highscore.RotaryHandler : ControlHandler {
     private HashTable<string, RotaryDirection> touch_directions;
     private HashTable<string, double?> touch_sticks;
 
-    public RotaryHandler (Runner runner, uint player, Control control) {
+    public RotaryHandler (Runner runner, Control control) {
         this.runner = runner;
-        this.player = player;
         this.control = control;
     }
 
@@ -299,6 +298,6 @@ public class Highscore.RotaryHandler : ControlHandler {
         if (length > 0)
             delta /= length;
 
-        rotary.rotated (runner, player, delta);
+        rotary.rotated (runner, delta);
     }
 }
