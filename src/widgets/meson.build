@@ -1,4 +1,5 @@
 highscore_sources += files([
+  'context-menu-bin.vala',
   'drop-overlay.vala',
   'fade-in-spinner.vala',
   'fast-blur-bin.vala',
