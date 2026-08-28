@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.StickControl : Control {
-    public signal void moved (double x, double y);
-
     public unowned ButtonControl associated_button { get; set; }
 
     private double x;
@@ -56,5 +54,7 @@ public class Highscore.StickControl : Control {
     public void set_position (double x, double y) {
         this.x = x;
         this.y = y;
+
+        invalidate ();
     }
 }

@@ -319,8 +319,6 @@ public class Highscore.DpadHandler : ControlHandler {
 
     private void notify_control () {
         var dpad = control as DpadControl;
-        int old_x = dpad.get_x ();
-        int old_y = dpad.get_y ();
         int x = 0, y = 0;
 
         if (is_active (LEFT))
@@ -333,19 +331,6 @@ public class Highscore.DpadHandler : ControlHandler {
         if (is_active (DOWN))
             y++;
 
-        if (x == old_x && y == old_y)
-            return;
-
         dpad.set_pressed (x, y);
-
-        if (x != old_x) {
-            dpad.activate (LEFT,  x < 0);
-            dpad.activate (RIGHT, x > 0);
-        }
-
-        if (y != old_y) {
-            dpad.activate (UP,   y < 0);
-            dpad.activate (DOWN, y > 0);
-        }
     }
 }

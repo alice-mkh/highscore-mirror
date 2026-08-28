@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.DpadControl : Control {
-    public signal void activate (InputDirection direction, bool pressed);
-
     public DpadBehavior behavior { get; set; }
 
     private int x;
@@ -64,7 +62,12 @@ public class Highscore.DpadControl : Control {
     }
 
     public void set_pressed (int x, int y) {
+        if (this.x == x && this.y == y)
+            return;
+
         this.x = x;
         this.y = y;
+
+        invalidate ();
     }
 }

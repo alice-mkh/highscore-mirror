@@ -1,10 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.PointerControl : Control {
-    public signal void pressed (double x, double y);
-    public signal void moved (double x, double y);
-    public signal void released ();
-
     private double x;
     private double y;
     private bool is_pressed;

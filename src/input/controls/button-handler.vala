@@ -204,6 +204,5 @@ public class Highscore.ButtonHandler : ControlHandler {
             return;
 
         btn.set_pressed (pressed);
-        btn.activate (pressed);
     }
 }

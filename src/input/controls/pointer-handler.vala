@@ -47,19 +47,16 @@ public class Highscore.PointerHandler : ControlHandler {
     public override void drag_begin (double x, double y) {
         var pointer = control as PointerControl;
         pointer.set_pressed (x, y);
-        pointer.pressed (x, y);
     }
 
     public override void drag_update (double x, double y) {
         var pointer = control as PointerControl;
         pointer.set_pressed (x, y);
-        pointer.moved (x, y);
     }
 
     public override void drag_end () {
         var pointer = control as PointerControl;
         pointer.set_released ();
-        pointer.released ();
     }
 
     public override void touch_button_pressed (string element, string? qualifier) {}

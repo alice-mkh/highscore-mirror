@@ -1,8 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.TriggerControl : Control {
-    public signal void moved (double pressure);
-
     public string? short_name { get; construct; }
 
     private double pressure;
@@ -33,5 +31,7 @@ public class Highscore.TriggerControl : Control {
 
     public void set_pressure (double pressure) {
         this.pressure = pressure;
+
+        invalidate ();
     }
 }

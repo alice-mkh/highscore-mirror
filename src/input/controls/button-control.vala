@@ -33,6 +33,12 @@ public class Highscore.ButtonControl : Control {
     }
 
     public void set_pressed (bool pressed) {
+        if (pressed == this.pressed)
+            return;
+
         this.pressed = pressed;
+
+        invalidate ();
+        activate (pressed);
     }
 }

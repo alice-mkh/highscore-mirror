@@ -210,7 +210,5 @@ public class Highscore.TriggerHandler : ControlHandler {
 
             trigger.set_pressure (pressure);
         }
-
-        trigger.moved (trigger.get_pressure ());
     }
 }
