@@ -654,7 +654,7 @@ public class Highscore.VideoFilterDescription : Object {
 
     private Texture try_parse_texture (KeyFile keyfile, string name) throws KeyFileError, VideoFilterError {
         var group_name = @"Texture $(name)";
-        var ret = new Texture();
+        var ret = new Texture ();
 
         ret.name = name;
 
