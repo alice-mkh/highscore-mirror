@@ -1,21 +1,25 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
+    private ButtonControl pause;
+
     protected void add_pause () {
-        var pause_button = new ButtonControl ("pause", _("Pause Button"));
-        pause_button.activate.connect (set_pause_button_pressed);
-        pause_button.color = RED;
-        add_control ("system", pause_button);
+        pause = new ButtonControl ("pause", _("Pause Button"));
+        pause.color = RED;
+        add_control ("system", pause);
     }
 
-    private void set_pause_button_pressed (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->sg1000.pause_button = pressed;
-        });
+    protected override void write_state (Hs.InputState* state) {
+        if (player == 0)
+            state->sg1000.pause_button = pause.get_pressed ();
     }
 }
 
 private class Highscore.Sg1000.JoystickController : BaseController {
+    private DpadControl joystick;
+    private ButtonControl left;
+    private ButtonControl right;
+
     public JoystickController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -23,34 +27,31 @@ private class Highscore.Sg1000.JoystickController : BaseController {
     construct {
         name = _("SG-1000 Joystick");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "joystick", _("Joystick"),
-            Hs.Sg1000Button.UP,
-            Hs.Sg1000Button.DOWN,
-            Hs.Sg1000Button.LEFT,
-            Hs.Sg1000Button.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "buttons",
-            "left", _("Left Button"),  Hs.Sg1000Button.ONE,
-            "right", _("Right Button"), Hs.Sg1000Button.TWO,
-            null
-        );
-
-        var joystick = get_control ("joystick") as DpadControl;
+        joystick = new DpadControl ("joystick", _("Joystick"));
         joystick.behavior = THUMBSTICK;
+        add_control ("joystick", joystick);
 
-        get_control ("left").color = RED;
-        get_control ("right").color = RED;
+        left  = new ButtonControl ("left",  _("Left Button"));
+        right = new ButtonControl ("right", _("Right Button"));
+        left.color = right.color = RED;
+        add_controls ("buttons", left, right, null);
 
         add_pause ();
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->sg1000.pad_buttons[player], button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.Sg1000Button.UP,    joystick.get_pressed (UP));
+        set_bit (ref buttons, Hs.Sg1000Button.DOWN,  joystick.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.Sg1000Button.LEFT,  joystick.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.Sg1000Button.RIGHT, joystick.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.Sg1000Button.ONE,   left.get_pressed ());
+        set_bit (ref buttons, Hs.Sg1000Button.TWO,   right.get_pressed ());
+
+        state->sg1000.pad_buttons[player] = buttons;
+
+        base.write_state (state);
     }
 }
 

@@ -1,6 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.WonderSwan.Controller : Highscore.Controller {
+    private ButtonControl x[4];
+    private ButtonControl y[4];
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl start;
+
     public bool portrait { get; construct; }
 
     public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id, bool portrait) {
@@ -16,38 +22,26 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
         if (portrait)
             icon_name = "platform-wonderswan-portrait-symbolic";
 
-        ControlHelpers.add_buttons_full (
-            this, set_pressed, "x",
-            "x1", _("X1 Button"), _("X1"), Hs.WonderSwanButton.X1,
-            "x2", _("X2 Button"), _("X2"), Hs.WonderSwanButton.X2,
-            "x3", _("X3 Button"), _("X3"), Hs.WonderSwanButton.X3,
-            "x4", _("X4 Button"), _("X4"), Hs.WonderSwanButton.X4,
-            null
-        );
+        x[0] = new ButtonControl ("x1", _("X1 Button"), _("X1"));
+        x[1] = new ButtonControl ("x2", _("X2 Button"), _("X2"));
+        x[2] = new ButtonControl ("x3", _("X3 Button"), _("X3"));
+        x[3] = new ButtonControl ("x4", _("X4 Button"), _("X4"));
+        add_controls ("x", x[0], x[1], x[2], x[3], null);
         get_section ("x").title = _("X Buttons");
 
-        ControlHelpers.add_buttons_full (
-            this, set_pressed, "y",
-            "y1", _("Y1 Button"), _("Y1"), Hs.WonderSwanButton.Y1,
-            "y2", _("Y2 Button"), _("Y2"), Hs.WonderSwanButton.Y2,
-            "y3", _("Y3 Button"), _("Y3"), Hs.WonderSwanButton.Y3,
-            "y4", _("Y4 Button"), _("Y4"), Hs.WonderSwanButton.Y4,
-            null
-        );
+        y[0] = new ButtonControl ("y1", _("Y1 Button"), _("Y1"));
+        y[1] = new ButtonControl ("y2", _("Y2 Button"), _("Y2"));
+        y[2] = new ButtonControl ("y3", _("Y3 Button"), _("Y3"));
+        y[3] = new ButtonControl ("y4", _("Y4 Button"), _("Y4"));
+        add_controls ("y", y[0], y[1], y[2], y[3], null);
         get_section ("y").title = _("Y Buttons");
 
-        ControlHelpers.add_buttons (
-            this, set_pressed, "ab",
-            "a", _("A Button"), Hs.WonderSwanButton.A,
-            "b", _("B Button"), Hs.WonderSwanButton.B,
-            null
-        );
+        a = new ButtonControl ("a", _("A Button"));
+        b = new ButtonControl ("b", _("B Button"));
+        add_controls ("ab", a, b, null);
 
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "start", _("Start Button"), Hs.WonderSwanButton.START,
-            null
-        );
+        start = new ButtonControl ("start", _("Start Button"));
+        add_control ("start", start);
 
         var shortcut = new ButtonControl (
             "rotate",
@@ -57,14 +51,26 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
         add_control ("shortcuts", shortcut);
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->wonderswan.buttons, button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.WonderSwanButton.X1,    x[0].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.X2,    x[1].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.X3,    x[2].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.X4,    x[3].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.Y1,    y[0].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.Y2,    y[1].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.Y3,    y[2].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.Y4,    y[3].get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.A,     a.get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.B,     b.get_pressed ());
+        set_bit (ref buttons, Hs.WonderSwanButton.START, start.get_pressed ());
+
+        state->wonderswan.buttons = buttons;
     }
 
     private void rotate_cb (bool pressed) {
-        if (runner.paused || !pressed)
+        if (runner == null || runner.paused || !pressed)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;

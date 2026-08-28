@@ -1,6 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.SegaSaturn.PadController : Highscore.Controller {
+    private DpadControl dpad;
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl c;
+    private ButtonControl x;
+    private ButtonControl y;
+    private ButtonControl z;
+    private ButtonControl l;
+    private ButtonControl r;
+    private ButtonControl start;
+
     public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -8,70 +19,71 @@ private class Highscore.SegaSaturn.PadController : Highscore.Controller {
     construct {
         name = _("Control Pad");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Directional Button"),
-            Hs.SegaSaturnButton.UP,
-            Hs.SegaSaturnButton.DOWN,
-            Hs.SegaSaturnButton.LEFT,
-            Hs.SegaSaturnButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "a", _("Button A"), Hs.SegaSaturnButton.A,
-            "b", _("Button B"), Hs.SegaSaturnButton.B,
-            "c", _("Button C"), Hs.SegaSaturnButton.C,
-            "x", _("Button X"), Hs.SegaSaturnButton.X,
-            "y", _("Button Y"), Hs.SegaSaturnButton.Y,
-            "z", _("Button Z"), Hs.SegaSaturnButton.Z,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, shoulder_set_pressed, "shoulder-buttons",
-            "l", _("Button L"), Hs.SegaSaturnButton.L,
-            "r", _("Button R"), Hs.SegaSaturnButton.R,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "start", _("Start Button"), Hs.SegaSaturnButton.START,
-            null
-        );
-
-        var dpad = get_control ("dpad") as DpadControl;
+        dpad = new DpadControl ("dpad", _("Directional Button"));
         dpad.behavior = LOOSE;
+        add_control ("dpad", dpad);
 
-        var region = RegionUtils.get_current ();
-        if (region == ASIA) {
-            get_control ("a").color = GREEN;
-            get_control ("b").color = YELLOW;
-            get_control ("c").color = BLUE;
-            get_control ("l").color = MAGENTA;
-            get_control ("r").color = MAGENTA;
-            get_control ("start").color = MAGENTA;
+        a = new ButtonControl ("a", _("Button A"));
+        b = new ButtonControl ("b", _("Button B"));
+        c = new ButtonControl ("c", _("Button C"));
+        x = new ButtonControl ("x", _("Button X"));
+        y = new ButtonControl ("y", _("Button Y"));
+        z = new ButtonControl ("z", _("Button Z"));
+        add_controls ("face-buttons", a, b, c, x, y, z, null);
+
+        l = new ButtonControl ("l", _("Button L"));
+        r = new ButtonControl ("r", _("Button R"));
+        add_controls ("shoulder-buttons", l, r, null);
+
+        start = new ButtonControl ("start", _("Start Button"));
+        add_control ("menu", start);
+
+        if (RegionUtils.get_current () == ASIA) {
+            a.color = GREEN;
+            b.color = YELLOW;
+            c.color = BLUE;
+            l.color = r.color = start.color = MAGENTA;
         }
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->saturn.pad_buttons[player], button, pressed);
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
 
-    private void shoulder_set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->saturn.pad_buttons[player], button, pressed);
+        set_bit (ref buttons, Hs.SegaSaturnButton.UP,    dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.SegaSaturnButton.DOWN,  dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.SegaSaturnButton.LEFT,  dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.SegaSaturnButton.RIGHT, dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.SegaSaturnButton.A,     a.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.B,     b.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.C,     c.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.X,     x.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.Y,     y.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.Z,     z.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.L,     l.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.R,     r.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.START, start.get_pressed ());
 
-            // 3D Control Pad in digital mode still needs triggers
-            if (button == Hs.SegaSaturnButton.L)
-                state->saturn.pad_left_trigger[player] = (pressed ? 1.0 : 0.0);
-            else if (button == Hs.SegaSaturnButton.R)
-                state->saturn.pad_right_trigger[player] = (pressed ? 1.0 : 0.0);
-        });
+        state->saturn.pad_buttons[player] = buttons;
+
+        // 3D Control Pad in digital mode still needs triggers
+        state->saturn.pad_left_trigger[player]  = l.get_pressed () ? 1 : 0;
+        state->saturn.pad_right_trigger[player] = r.get_pressed () ? 1 : 0;
     }
 }
 
 private class Highscore.SegaSaturn.ThreeDPadController : Highscore.Controller {
+    private StickControl stick;
+    private DpadControl dpad;
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl c;
+    private ButtonControl x;
+    private ButtonControl y;
+    private ButtonControl z;
+    private TriggerControl l;
+    private TriggerControl r;
+    private ButtonControl start;
+
     public ThreeDPadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -80,80 +92,59 @@ private class Highscore.SegaSaturn.ThreeDPadController : Highscore.Controller {
         name = _("3D Control Pad");
         icon_name = "platform-sega-saturn-3d-pad-symbolic";
 
-        ControlHelpers.add_stick (
-            this, stick_moved,
-            "stick", _("3D Directional Pad")
-        );
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Directional Pad"),
-            Hs.SegaSaturnButton.UP,
-            Hs.SegaSaturnButton.DOWN,
-            Hs.SegaSaturnButton.LEFT,
-            Hs.SegaSaturnButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "a", _("Button A"), Hs.SegaSaturnButton.A,
-            "b", _("Button B"), Hs.SegaSaturnButton.B,
-            "c", _("Button C"), Hs.SegaSaturnButton.C,
-            "x", _("Button X"), Hs.SegaSaturnButton.X,
-            "y", _("Button Y"), Hs.SegaSaturnButton.Y,
-            "z", _("Button Z"), Hs.SegaSaturnButton.Z,
-            null
-        );
+        stick = new StickControl ("stick", _("3D Directional Pad"));
+        add_control ("stick", stick);
 
-        var l_trigger = new TriggerControl ("l", _("Left Trigger"));
-        l_trigger.moved.connect (l_trigger_moved_cb);
-        add_control ("triggers", l_trigger);
-
-        var r_trigger = new TriggerControl ("r", _("Right Trigger"));
-        r_trigger.moved.connect (r_trigger_moved_cb);
-        add_control ("triggers", r_trigger);
-
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "start", _("Start Button"), Hs.SegaSaturnButton.START,
-            null
-        );
-
-        var dpad = get_control ("dpad") as DpadControl;
+        dpad = new DpadControl ("dpad", _("Directional Pad"));
         dpad.behavior = LOOSE;
+        add_control ("dpad", dpad);
 
-        var region = RegionUtils.get_current ();
-        if (region == ASIA) {
-            get_control ("a").color = GREEN;
-            get_control ("b").color = YELLOW;
-            get_control ("c").color = BLUE;
-            get_control ("l").color = MAGENTA;
-            get_control ("r").color = MAGENTA;
-            get_control ("start").color = MAGENTA;
+        a = new ButtonControl ("a", _("Button A"));
+        b = new ButtonControl ("b", _("Button B"));
+        c = new ButtonControl ("c", _("Button C"));
+        x = new ButtonControl ("x", _("Button X"));
+        y = new ButtonControl ("y", _("Button Y"));
+        z = new ButtonControl ("z", _("Button Z"));
+        add_controls ("face-buttons", a, b, c, x, y, z, null);
+
+        l = new TriggerControl ("l", _("Left Trigger"));
+        r = new TriggerControl ("r", _("Right Trigger"));
+        add_controls ("triggers", l, r, null);
+
+        start = new ButtonControl ("start", _("Start Button"));
+        add_control ("menu", start);
+
+        if (RegionUtils.get_current () == ASIA) {
+            a.color = GREEN;
+            b.color = YELLOW;
+            c.color = BLUE;
+            l.color = r.color = start.color = MAGENTA;
         }
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->saturn.pad_buttons[player], button, pressed);
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
 
-    private void stick_moved (double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->saturn.pad_stick_x[player] = x;
-            state->saturn.pad_stick_y[player] = y;
-        });
-    }
+        set_bit (ref buttons, Hs.SegaSaturnButton.UP,    dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.SegaSaturnButton.DOWN,  dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.SegaSaturnButton.LEFT,  dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.SegaSaturnButton.RIGHT, dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.SegaSaturnButton.A,     a.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.B,     b.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.C,     c.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.X,     x.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.Y,     y.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.Z,     z.get_pressed ());
+        set_bit (ref buttons, Hs.SegaSaturnButton.START, start.get_pressed ());
 
-    private void l_trigger_moved_cb (double pressure) {
-        runner.input_buffer.modify_input_state (state => {
-            state->saturn.pad_left_trigger[player] = pressure;
-        });
-    }
+        state->saturn.pad_buttons[player] = buttons;
 
-    private void r_trigger_moved_cb (double pressure) {
-        runner.input_buffer.modify_input_state (state => {
-            state->saturn.pad_right_trigger[player] = pressure;
-        });
+        state->saturn.pad_stick_x[player] = stick.get_x ();
+        state->saturn.pad_stick_y[player] = stick.get_y ();
+
+        // 3D Control Pad in digital mode still needs triggers
+        state->saturn.pad_left_trigger[player]  = l.get_pressure ();
+        state->saturn.pad_right_trigger[player] = r.get_pressure ();
     }
 }
 

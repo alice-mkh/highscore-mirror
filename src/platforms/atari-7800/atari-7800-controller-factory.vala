@@ -1,30 +1,38 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private abstract class Highscore.Atari7800.BaseController : Highscore.Controller {
+    private ButtonControl left_difficulty;
+    private ButtonControl right_difficulty;
+    private ButtonControl pause;
+    private ButtonControl select;
+    private ButtonControl reset;
+
     protected void add_system () {
-        var button = new ButtonControl ("left-difficulty", _("Left Difficulty"));
-        button.activate.connect (left_difficulty_cb);
-        add_control ("system", button);
+        left_difficulty = new ButtonControl ("left-difficulty", _("Left Difficulty"));
+        left_difficulty.activate.connect (left_difficulty_cb);
 
-        button = new ButtonControl ("right-difficulty", _("Right Difficulty"));
-        button.activate.connect (right_difficulty_cb);
-        add_control ("system", button);
+        right_difficulty = new ButtonControl ("right-difficulty", _("Right Difficulty"));
+        right_difficulty.activate.connect (right_difficulty_cb);
 
-        button = new ButtonControl ("pause", _("Pause Button"));
-        button.activate.connect (pause_cb);
-        add_control ("system", button);
+        pause = new ButtonControl ("pause", _("Pause Button"));
+        select = new ButtonControl ("select", _("Select Button"));
+        reset = new ButtonControl ("reset", _("Reset Button"));
+        reset.activate.connect (reset_cb);
 
-        button = new ButtonControl ("select", _("Select Button"));
-        button.activate.connect (select_cb);
-        add_control ("system", button);
+        add_controls (
+            "system", left_difficulty, right_difficulty, pause, select, reset, null
+        );
+    }
 
-        button = new ButtonControl ("reset", _("Reset Button"));
-        button.activate.connect (reset_cb);
-        add_control ("system", button);
+    protected override void write_state (Hs.InputState* state) {
+        if (player == 0) {
+            state->atari_7800.pause_button = pause.get_pressed ();
+            state->atari_7800.select_button = select.get_pressed ();
+        }
     }
 
     private void left_difficulty_cb (bool pressed) {
-        if (pressed)
+        if (runner == null || pressed || player != 0)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -36,7 +44,7 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
     }
 
     private void right_difficulty_cb (bool pressed) {
-        if (pressed)
+        if (runner == null || pressed || player != 0)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -47,25 +55,17 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
             delegate.right_difficulty = ADVANCED;
     }
 
-    private void pause_cb (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.pause_button = pressed;
-        });
-    }
-
-    private void select_cb (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.select_button = pressed;
-        });
-    }
-
     private void reset_cb (bool pressed) {
-        if (pressed)
+        if (runner != null && player == 0 && pressed)
             runner.reset.begin (false);
     }
 }
 
 private class Highscore.Atari7800.JoystickController : BaseController {
+    private DpadControl joystick;
+    private ButtonControl left;
+    private ButtonControl right;
+
     public JoystickController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -73,32 +73,35 @@ private class Highscore.Atari7800.JoystickController : BaseController {
     construct {
         name = _("Pro-Line Joystick");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "joystick", _("Joystick"),
-            Hs.Atari7800JoystickButton.UP,
-            Hs.Atari7800JoystickButton.DOWN,
-            Hs.Atari7800JoystickButton.LEFT,
-            Hs.Atari7800JoystickButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "buttons",
-            "left",  _("Left Button"),  Hs.Atari7800JoystickButton.ONE,
-            "right", _("Right Button"), Hs.Atari7800JoystickButton.TWO,
-            null
-        );
+        joystick = new DpadControl ("joystick", _("Joystick"));
+        add_control ("joystick", joystick);
+
+        left  = new ButtonControl ("left",  _("Left Button"));
+        right = new ButtonControl ("right", _("Right Button"));
+        add_controls ("buttons", left, right, null);
 
         add_system ();
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->atari_7800.joystick[player], button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.Atari7800JoystickButton.UP,    joystick.get_pressed (UP));
+        set_bit (ref buttons, Hs.Atari7800JoystickButton.DOWN,  joystick.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.Atari7800JoystickButton.LEFT,  joystick.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.Atari7800JoystickButton.RIGHT, joystick.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.Atari7800JoystickButton.ONE,   left.get_pressed ());
+        set_bit (ref buttons, Hs.Atari7800JoystickButton.TWO,   right.get_pressed ());
+
+        state->atari_7800.joystick[player] = buttons;
+
+        base.write_state (state);
     }
 }
 
 private class Highscore.Atari7800.LightGunController : BaseController {
+    private PointerControl lightgun;
+
     public LightGunController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -107,29 +110,22 @@ private class Highscore.Atari7800.LightGunController : BaseController {
         name = _("Light Gun");
         icon_name = "platform-atari-7800-lightgun-symbolic";
 
-        var lightgun = new PointerControl ("lightgun", _("Light Gun"));
-        lightgun.pressed.connect (lightgun_fire_cb);
-        lightgun.moved.connect (lightgun_fire_cb);
-        lightgun.released.connect (lightgun_stop_cb);
+        lightgun = new PointerControl ("lightgun", _("Light Gun"));
         add_control ("lightgun", lightgun);
-
         set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, lightgun);
 
         add_system ();
     }
 
-    private void lightgun_fire_cb (double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.lightgun_fire = true;
-            state->atari_7800.lightgun_x = x;
-            state->atari_7800.lightgun_y = y;
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        state->atari_7800.lightgun_fire = lightgun.get_pressed ();
 
-    private void lightgun_stop_cb () {
-        runner.input_buffer.modify_input_state (state => {
-            state->atari_7800.lightgun_fire = false;
-        });
+        if (state->atari_7800.lightgun_fire) {
+            state->atari_7800.lightgun_x = lightgun.get_x ();
+            state->atari_7800.lightgun_y = lightgun.get_y ();
+        }
+
+        base.write_state (state);
     }
 }
 

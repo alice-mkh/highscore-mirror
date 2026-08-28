@@ -1,6 +1,19 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.Nintendo64.PadController : Highscore.Controller {
+    private StickControl stick;
+    private DpadControl dpad;
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl c_up;
+    private ButtonControl c_down;
+    private ButtonControl c_left;
+    private ButtonControl c_right;
+    private ButtonControl l;
+    private ButtonControl r;
+    private ButtonControl z;
+    private ButtonControl start;
+
     public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -8,76 +21,61 @@ private class Highscore.Nintendo64.PadController : Highscore.Controller {
     construct {
         name = _("Nintendo 64 Controller");
 
-        ControlHelpers.add_stick (
-            this, control_stick_moved,
-            "stick", _("Control Stick")
-        );
+        stick = new StickControl ("stick", _("Control Stick"));
+        add_control ("stick", stick);
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Control Pad"),
-            Hs.Nintendo64Button.UP,
-            Hs.Nintendo64Button.DOWN,
-            Hs.Nintendo64Button.LEFT,
-            Hs.Nintendo64Button.RIGHT
-        );
+        dpad = new DpadControl ("dpad", _("Control Pad"));
+        add_control ("dpad", dpad);
 
-        ControlHelpers.add_buttons_full (
-            this, set_pressed, "c-buttons",
-            "c-up",    _("C (↑) Button"), _("Up"),    Hs.Nintendo64Button.C_UP,
-            "c-left",  _("C (←) Button"), _("Left"),  Hs.Nintendo64Button.C_LEFT,
-            "c-down",  _("C (↓) Button"), _("Down"),  Hs.Nintendo64Button.C_DOWN,
-            "c-right", _("C (→) Button"), _("Right"), Hs.Nintendo64Button.C_RIGHT,
-            null
-        );
+        c_up    = new ButtonControl ("c-up",    _("C (↑) Button"), _("Up"));
+        c_down  = new ButtonControl ("c-down",  _("C (↓) Button"), _("Down"));
+        c_left  = new ButtonControl ("c-left",  _("C (←) Button"), _("Left"));
+        c_right = new ButtonControl ("c-right", _("C (→) Button"), _("Right"));
+        add_controls ("c-buttons", c_up, c_left, c_down, c_right, null);
+
+        c_up.color = c_down.color = c_left.color = c_right.color = YELLOW;
+        c_up.label_id = c_down.label_id = c_left.label_id = c_right.label_id = "c";
+
         get_section ("c-buttons").title = _("C Buttons");
 
-        ControlHelpers.add_buttons (
-            this, set_pressed, "buttons",
-            "a", _("A Button"), Hs.Nintendo64Button.A,
-            "b", _("B Button"), Hs.Nintendo64Button.B,
-            "z", _("Z Button"), Hs.Nintendo64Button.Z,
-            null
-        );
+        a = new ButtonControl ("a", _("A Button"));
+        a.color = BLUE;
+        b = new ButtonControl ("b", _("B Button"));
+        b.color = GREEN;
+        z = new ButtonControl ("z", _("Z Button"));
+        add_controls ("buttons", a, b, z, null);
 
-        ControlHelpers.add_buttons (
-            this, set_pressed, "shoulder-buttons",
-            "l", _("L Button"), Hs.Nintendo64Button.L,
-            "r", _("R Button"), Hs.Nintendo64Button.R,
-            null
-        );
+        l = new ButtonControl ("l", _("L Button"));
+        r = new ButtonControl ("r", _("R Button"));
+        add_controls ("shoulder-buttons", l, r, null);
 
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "start", _("Start"), Hs.Nintendo64Button.START,
-            null
-        );
+        start = new ButtonControl ("start", _("Start"));
+        add_control ("menu", start);
 
-        get_control ("c-up").label_id = "c";
-        get_control ("c-left").label_id = "c";
-        get_control ("c-down").label_id = "c";
-        get_control ("c-right").label_id = "c";
-
-        get_control ("a").color = BLUE;
-        get_control ("b").color = GREEN;
-        get_control ("c-up").color = YELLOW;
-        get_control ("c-left").color = YELLOW;
-        get_control ("c-down").color = YELLOW;
-        get_control ("c-right").color = YELLOW;
-        get_control ("start").color = RED;
+        start.color = RED;
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->nintendo_64.pad_buttons[player], button, pressed);
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
 
-    private void control_stick_moved (double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->nintendo_64.pad_control_stick_x[player] = x;
-            state->nintendo_64.pad_control_stick_y[player] = y;
-        });
+        set_bit (ref buttons, Hs.Nintendo64Button.UP,      dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.Nintendo64Button.DOWN,    dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.Nintendo64Button.LEFT,    dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.Nintendo64Button.RIGHT,   dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.Nintendo64Button.A,       a.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.B,       b.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.C_UP,    c_up.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.C_DOWN,  c_down.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.C_LEFT,  c_left.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.C_RIGHT, c_right.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.L,       l.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.R,       r.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.Z,       z.get_pressed ());
+        set_bit (ref buttons, Hs.Nintendo64Button.START,   start.get_pressed ());
+
+        state->nintendo_64.pad_buttons[player] = buttons;
+        state->nintendo_64.pad_control_stick_x[player] = stick.get_x ();
+        state->nintendo_64.pad_control_stick_y[player] = stick.get_y ();
     }
 }
 

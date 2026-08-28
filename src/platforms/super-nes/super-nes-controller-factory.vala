@@ -1,6 +1,16 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.SuperNes.PadController : Highscore.Controller {
+    private DpadControl dpad;
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl x;
+    private ButtonControl y;
+    private ButtonControl l;
+    private ButtonControl r;
+    private ButtonControl select;
+    private ButtonControl start;
+
     public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -13,52 +23,52 @@ private class Highscore.SuperNes.PadController : Highscore.Controller {
         else
             name = _("Super NES Controller");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Control Pad"),
-            Hs.SuperNesButton.UP,
-            Hs.SuperNesButton.DOWN,
-            Hs.SuperNesButton.LEFT,
-            Hs.SuperNesButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.SuperNesButton.A,
-            "b", _("B Button"), Hs.SuperNesButton.B,
-            "x", _("X Button"), Hs.SuperNesButton.X,
-            "y", _("Y Button"), Hs.SuperNesButton.Y,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "shoulder-buttons",
-            "l", _("L Button"), Hs.SuperNesButton.L,
-            "r", _("R Button"), Hs.SuperNesButton.R,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "select", _("Select"), Hs.SuperNesButton.SELECT,
-            "start",  _("Start"),  Hs.SuperNesButton.START,
-            null
-        );
+        dpad = new DpadControl ("dpad", _("Control Pad"));
+        add_control ("dpad", dpad);
+
+        a = new ButtonControl ("a", _("A Button"));
+        b = new ButtonControl ("b", _("B Button"));
+        x = new ButtonControl ("x", _("X Button"));
+        y = new ButtonControl ("y", _("Y Button"));
 
         if (region == NORTH_AMERICA) {
-            get_control ("a").color = DARK_PURPLE;
-            get_control ("b").color = DARK_PURPLE;
-            get_control ("x").color = LIGHT_PURPLE;
-            get_control ("y").color = LIGHT_PURPLE;
+            a.color = b.color = DARK_PURPLE;
+            x.color = y.color = LIGHT_PURPLE;
         } else {
-            get_control ("a").color = RED;
-            get_control ("b").color = YELLOW;
-            get_control ("x").color = BLUE;
-            get_control ("y").color = GREEN;
+            a.color = RED;
+            b.color = YELLOW;
+            x.color = BLUE;
+            y.color = GREEN;
         }
+
+        add_controls ("face-buttons", a, b, x, y, null);
+
+        l = new ButtonControl ("l", _("L Button"));
+        r = new ButtonControl ("r", _("R Button"));
+        add_controls ("shoulder-buttons", l, r, null);
+
+        select = new ButtonControl ("select", _("Select"));
+        start  = new ButtonControl ("start",  _("Start"));
+        add_controls ("menu", select, start, null);
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->super_nes.pad_buttons[player], button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.SuperNesButton.UP,     dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.SuperNesButton.DOWN,   dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.SuperNesButton.LEFT,   dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.SuperNesButton.RIGHT,  dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.SuperNesButton.A,      a.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.B,      b.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.X,      x.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.Y,      y.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.SELECT, select.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.START,  start.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.L,      l.get_pressed ());
+        set_bit (ref buttons, Hs.SuperNesButton.R,      r.get_pressed ());
+
+        state->super_nes.pad_buttons[player] = buttons;
     }
 }
 

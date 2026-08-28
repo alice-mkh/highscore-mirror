@@ -1,6 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
+    private DpadControl joystick;
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl option;
+
     public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -8,34 +13,30 @@ private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
     construct {
         name = _("Neo Geo Pocket");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "joystick", _("Joystick"),
-            Hs.NeoGeoPocketButton.UP,
-            Hs.NeoGeoPocketButton.DOWN,
-            Hs.NeoGeoPocketButton.LEFT,
-            Hs.NeoGeoPocketButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.NeoGeoPocketButton.A,
-            "b", _("B Button"), Hs.NeoGeoPocketButton.B,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "option", _("Option Button"), Hs.NeoGeoPocketButton.OPTION,
-            null
-        );
-
-        var joystick = get_control ("joystick") as DpadControl;
+        joystick = new DpadControl ("joystick", _("Joystick"));
         joystick.behavior = THUMBSTICK;
+        add_control ("joystick", joystick);
+
+        a = new ButtonControl ("a", _("A Button"));
+        b = new ButtonControl ("b", _("B Button"));
+        add_controls ("face-buttons", a, b, null);
+
+        option = new ButtonControl ("option", _("Option Button"));
+        add_control ("menu", option);
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->neo_geo_pocket.buttons, button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.UP,     joystick.get_pressed (UP));
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.DOWN,   joystick.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.LEFT,   joystick.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.RIGHT,  joystick.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.A,      a.get_pressed ());
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.B,      b.get_pressed ());
+        set_bit (ref buttons, Hs.NeoGeoPocketButton.OPTION, option.get_pressed ());
+
+        state->game_boy.buttons = buttons;
     }
 }
 

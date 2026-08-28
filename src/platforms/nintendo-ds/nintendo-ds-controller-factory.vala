@@ -1,6 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.NintendoDs.Controller : Highscore.Controller {
+    private DpadControl dpad;
+    private ButtonControl a;
+    private ButtonControl b;
+    private ButtonControl x;
+    private ButtonControl y;
+    private ButtonControl l;
+    private ButtonControl r;
+    private ButtonControl select;
+    private ButtonControl start;
+    private PointerControl touchscreen;
+
     public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -8,43 +19,26 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
     construct {
         name = _("Nintendo DS");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Control Pad"),
-            Hs.NintendoDsButton.UP,
-            Hs.NintendoDsButton.DOWN,
-            Hs.NintendoDsButton.LEFT,
-            Hs.NintendoDsButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "a", _("A Button"), Hs.NintendoDsButton.A,
-            "b", _("B Button"), Hs.NintendoDsButton.B,
-            "x", _("X Button"), Hs.NintendoDsButton.X,
-            "y", _("Y Button"), Hs.NintendoDsButton.Y,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "shoulder-buttons",
-            "l", _("L Button"), Hs.NintendoDsButton.L,
-            "r", _("R Button"), Hs.NintendoDsButton.R,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "select", _("Select"), Hs.NintendoDsButton.SELECT,
-            "start",  _("Start"),  Hs.NintendoDsButton.START,
-            null
-        );
+        dpad = new DpadControl ("dpad", _("Control Pad"));
+        add_control ("dpad", dpad);
 
-        var touchscreen = new PointerControl ("touchscreen", _("Touchscreen"));
-        touchscreen.pressed.connect (touchscreen_moved_cb);
-        touchscreen.moved.connect (touchscreen_moved_cb);
-        touchscreen.released.connect (touchscreen_released_cb);
+        a = new ButtonControl ("a", _("A Button"));
+        b = new ButtonControl ("b", _("B Button"));
+        x = new ButtonControl ("x", _("X Button"));
+        y = new ButtonControl ("y", _("Y Button"));
+        add_controls ("face-buttons", a, b, x, y, null);
+
+        l = new ButtonControl ("l", _("L Button"));
+        r = new ButtonControl ("r", _("R Button"));
+        add_controls ("shoulder-buttons", l, r, null);
+
+        select = new ButtonControl ("select", _("Select"));
+        start  = new ButtonControl ("start",  _("Start"));
+        add_controls ("menu", select, start, null);
+
+        touchscreen = new PointerControl ("touchscreen", _("Touchscreen"));
         add_control ("touchscreen", touchscreen);
-
         set_for_screen (ScreenSet.TOUCH_ID, touchscreen);
-
 
         var shortcut = new ButtonControl ("swap-screens", _("Swap Screens"));
         shortcut.activate.connect (swap_screens_cb);
@@ -55,28 +49,34 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
         add_control ("shortcuts", shortcut);
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->nintendo_ds.buttons, button, pressed);
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
 
-    private void touchscreen_moved_cb (double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->nintendo_ds.touch_pressed = true;
-            state->nintendo_ds.touch_x = x;
-            state->nintendo_ds.touch_y = y;
-        });
-    }
+        set_bit (ref buttons, Hs.NintendoDsButton.UP,     dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.NintendoDsButton.DOWN,   dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.NintendoDsButton.LEFT,   dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.NintendoDsButton.RIGHT,  dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.NintendoDsButton.A,      a.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.B,      b.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.X,      x.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.Y,      y.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.SELECT, select.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.START,  start.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.L,      l.get_pressed ());
+        set_bit (ref buttons, Hs.NintendoDsButton.R,      r.get_pressed ());
 
-    private void touchscreen_released_cb () {
-        runner.input_buffer.modify_input_state (state => {
-            state->nintendo_ds.touch_pressed = false;
-        });
+        state->nintendo_ds.buttons = buttons;
+
+        state->nintendo_ds.touch_pressed = touchscreen.get_pressed ();
+
+        if (state->nintendo_ds.touch_pressed) {
+            state->nintendo_ds.touch_x = touchscreen.get_x ();
+            state->nintendo_ds.touch_y = touchscreen.get_y ();
+        }
     }
 
     private void swap_screens_cb (bool pressed) {
-        if (runner.paused || !pressed)
+        if (!pressed || runner == null || runner.paused)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -84,6 +84,9 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
     }
 
     private void toggle_mic_cb (bool pressed) {
+        if (runner == null)
+            return;
+
         var delegate = runner.delegate as RunnerDelegate;
 
         delegate.mic_active = pressed;

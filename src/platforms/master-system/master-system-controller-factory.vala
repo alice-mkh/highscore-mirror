@@ -1,23 +1,27 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private abstract class Highscore.MasterSystem.BaseController : Highscore.Controller {
+    private ButtonControl pause;
+
     protected void add_pause () {
-        var pause_button = new ButtonControl ("pause", _("Pause Button"));
-        pause_button.activate.connect (set_pause_button_pressed);
-        add_control ("system", pause_button);
+        pause = new ButtonControl ("pause", _("Pause Button"));
+        add_control ("system", pause);
 
         if (RegionUtils.get_current () == ASIA)
-            pause_button.color = YELLOW;
+            pause.color = YELLOW;
     }
 
-    private void set_pause_button_pressed (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->master_system.pause_button = pressed;
-        });
+    protected override void write_state (Hs.InputState* state) {
+        if (player == 0)
+            state->master_system.pause_button = pause.get_pressed ();
     }
 }
 
 private class Highscore.MasterSystem.PadController : BaseController {
+    private DpadControl dpad;
+    private ButtonControl one;
+    private ButtonControl two;
+
     public PadController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -25,23 +29,13 @@ private class Highscore.MasterSystem.PadController : BaseController {
     construct {
         name = _("Control Pad");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Directional Button"),
-            Hs.MasterSystemButton.UP,
-            Hs.MasterSystemButton.DOWN,
-            Hs.MasterSystemButton.LEFT,
-            Hs.MasterSystemButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "one", _("Button 1"), Hs.MasterSystemButton.ONE,
-            "two", _("Button 2"), Hs.MasterSystemButton.TWO,
-            null
-        );
-
-        var dpad = get_control ("dpad") as DpadControl;
+        dpad = new DpadControl ("dpad", _("Directional Button"));
         dpad.behavior = LOOSE;
+        add_control ("dpad", dpad);
+
+        one = new ButtonControl ("one", _("Button 1"));
+        two = new ButtonControl ("two", _("Button 2"));
+        add_controls ("face-buttons", one, two, null);
 
         add_pause ();
 
@@ -49,14 +43,25 @@ private class Highscore.MasterSystem.PadController : BaseController {
             diagram_name = "sega-mark-iii";
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->master_system.pad_buttons[player], button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.MasterSystemButton.UP,    dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.MasterSystemButton.DOWN,  dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.MasterSystemButton.LEFT,  dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.MasterSystemButton.RIGHT, dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.MasterSystemButton.ONE,   one.get_pressed ());
+        set_bit (ref buttons, Hs.MasterSystemButton.TWO,   two.get_pressed ());
+
+        state->master_system.pad_buttons[player] = buttons;
+
+        base.write_state (state);
     }
 }
 
 private class Highscore.MasterSystem.LightPhaserController : BaseController {
+    private PointerControl phaser;
+
     public LightPhaserController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -65,34 +70,30 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
         name = _("Light Phaser");
         icon_name = "platform-master-system-light-phaser-symbolic";
 
-        var phaser = new PointerControl ("phaser", _("Light Phaser"));
-        phaser.pressed.connect (phaser_fire_cb);
-        phaser.moved.connect (phaser_fire_cb);
-        phaser.released.connect (phaser_stop_cb);
+        phaser = new PointerControl ("phaser", _("Light Phaser"));
         add_control ("phaser", phaser);
-
         set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
 
         add_pause ();
     }
 
-    private void phaser_fire_cb (double x, double y) {
-        runner.input_buffer.modify_input_state (state => {
-            state->master_system.light_phaser_fire = true;
-            state->master_system.light_phaser_x = x;
-            state->master_system.light_phaser_y = y;
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        state->master_system.light_phaser_fire = phaser.get_pressed ();
 
-    private void phaser_stop_cb () {
-        runner.input_buffer.modify_input_state (state => {
-            state->master_system.light_phaser_fire = false;
-        });
+        if (state->master_system.light_phaser_fire) {
+            state->master_system.light_phaser_x = phaser.get_x ();
+            state->master_system.light_phaser_y = phaser.get_y ();
+        }
+
+        base.write_state (state);
     }
 }
 
 private class Highscore.MasterSystem.PaddleController : BaseController {
     private const double PADDLE_SPEED = 4;
+
+    private RotaryControl paddle;
+    private ButtonControl button;
 
     public PaddleController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
@@ -102,28 +103,21 @@ private class Highscore.MasterSystem.PaddleController : BaseController {
         name = _("Paddle Control");
         icon_name = "platform-master-system-paddle-symbolic";
 
-        var paddle = new RotaryControl ("paddle", _("Paddle"));
-        paddle.rotated.connect (paddle_rotated_cb);
+        paddle = new RotaryControl ("paddle", _("Paddle"));
         add_control ("paddle", paddle);
 
-        var button = new ButtonControl ("button", _("Fire Button"));
-        button.activate.connect (paddle_button_cb);
-        add_control ("buttons", button);
+        button = new ButtonControl ("button", _("Fire Button"));
+        add_control ("button", button);
 
         add_pause ();
     }
 
-    private void paddle_rotated_cb (double delta) {
-        runner.input_buffer.modify_input_state (state => {
-            state->master_system.paddle_speed = delta * PADDLE_SPEED;
-            state->master_system.paddle_position = double.NAN;
-        });
-    }
+    protected override void write_state (Hs.InputState* state) {
+        state->master_system.paddle_speed = paddle.get_delta () * PADDLE_SPEED;
+        state->master_system.paddle_position = double.NAN;
+        state->master_system.paddle_button = button.get_pressed ();
 
-    private void paddle_button_cb (bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            state->master_system.paddle_button = pressed;
-        });
+        base.write_state (state);
     }
 }
 

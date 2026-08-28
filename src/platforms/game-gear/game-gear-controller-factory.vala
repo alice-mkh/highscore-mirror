@@ -1,6 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 private class Highscore.GameGear.Controller : Highscore.Controller {
+    private DpadControl dpad;
+    private ButtonControl one;
+    private ButtonControl two;
+    private ButtonControl start;
+
     public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
         Object (platform: platform, game: game, runner: runner, player: player, id: id);
     }
@@ -8,31 +13,29 @@ private class Highscore.GameGear.Controller : Highscore.Controller {
     construct {
         name = _("Game Gear");
 
-        ControlHelpers.add_dpad (
-            this, set_pressed,
-            "dpad", _("Directional Button"),
-            Hs.GameGearButton.UP,
-            Hs.GameGearButton.DOWN,
-            Hs.GameGearButton.LEFT,
-            Hs.GameGearButton.RIGHT
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "face-buttons",
-            "one", _("Button 1"), Hs.GameGearButton.ONE,
-            "two", _("Button 2"), Hs.GameGearButton.TWO,
-            null
-        );
-        ControlHelpers.add_buttons (
-            this, set_pressed, "menu",
-            "start", _("Start Button"), Hs.GameGearButton.START,
-            null
-        );
+        dpad = new DpadControl ("dpad", _("Directional Button"));
+        add_control ("dpad", dpad);
+
+        one = new ButtonControl ("one", _("Button 1"));
+        two = new ButtonControl ("two", _("Button 2"));
+        add_controls ("face-buttons", one, two, null);
+
+        start  = new ButtonControl ("start", _("Start Button"));
+        add_control ("menu", start);
     }
 
-    private void set_pressed (int button, bool pressed) {
-        runner.input_buffer.modify_input_state (state => {
-            set_bit (ref state->game_gear.buttons, button, pressed);
-        });
+    protected override void write_state (Hs.InputState* state) {
+        uint32 buttons = 0;
+
+        set_bit (ref buttons, Hs.GameGearButton.UP,    dpad.get_pressed (UP));
+        set_bit (ref buttons, Hs.GameGearButton.DOWN,  dpad.get_pressed (DOWN));
+        set_bit (ref buttons, Hs.GameGearButton.LEFT,  dpad.get_pressed (LEFT));
+        set_bit (ref buttons, Hs.GameGearButton.RIGHT, dpad.get_pressed (RIGHT));
+        set_bit (ref buttons, Hs.GameGearButton.ONE,   one.get_pressed ());
+        set_bit (ref buttons, Hs.GameGearButton.TWO,   two.get_pressed ());
+        set_bit (ref buttons, Hs.GameGearButton.START, start.get_pressed ());
+
+        state->game_gear.buttons = buttons;
     }
 }
 
