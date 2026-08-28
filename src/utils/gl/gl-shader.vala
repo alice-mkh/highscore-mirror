@@ -12,6 +12,7 @@ public class Highscore.GLShader : Object {
     public string source { get; construct; }
 
     private GLuint program;
+    private HashTable<string, int> uniform_locations;
 
     public GLShader (Gdk.GLContext context, string source) throws GLShaderError {
         Object (source: source);
@@ -20,6 +21,8 @@ public class Highscore.GLShader : Object {
         bool legacy = context.is_legacy ();
 
         program = init_shader (es, legacy);
+
+        uniform_locations = new HashTable<string, int> (str_hash, str_equal);
     }
 
     ~GLShader () {
@@ -134,9 +137,21 @@ public class Highscore.GLShader : Object {
         set_uniform_int (name, value ? 1 : 0);
     }
 
-    public void set_uniform_int (string name, int value) {
-        var location = glGetUniformLocation (program, name);
+    private inline GLint get_uniform_location (string name) {
+        GLint ret;
 
+        if (likely (uniform_locations.lookup_extended (name, null, out ret)))
+            return ret;
+
+            ret = glGetUniformLocation (program, name);
+            uniform_locations[name] = ret;
+        }
+
+        return ret;
+    }
+
+    public void set_uniform_int (string name, int value) {
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -144,8 +159,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_int_array (string name, int[] values) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -153,8 +167,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_float (string name, float value) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -162,8 +175,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_vec2 (string name, Graphene.Vec2 value) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -171,8 +183,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_vec3 (string name, Graphene.Vec3 value) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -182,8 +193,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_vec3_array (string name, Graphene.Vec3[] value) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -201,8 +211,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_vec4 (string name, Graphene.Vec4 value) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
@@ -213,8 +222,7 @@ public class Highscore.GLShader : Object {
     }
 
     public void set_uniform_matrix (string name, Graphene.Matrix value) {
-        var location = glGetUniformLocation (program, name);
-
+        GLint location = get_uniform_location (name);
         if (location < 0)
             return;
 
