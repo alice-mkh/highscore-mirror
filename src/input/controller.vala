@@ -128,7 +128,7 @@ public abstract class Highscore.Controller : Object {
             runner.input_buffer.modify_input_state (write_state);
     }
 
-    protected virtual void write_state (Hs.InputState* state);
+    protected abstract void write_state (Hs.InputState* state);
 
     public GamepadBindings get_gamepad_bindings (Gamepad gamepad) {
         ensure_config ();
