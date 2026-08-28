@@ -572,7 +572,7 @@ public class Highscore.VideoFilter : Object {
         shader.set_uniform_vec4 (@"$(name)Size", size);
     }
 
-    private FrameData get_frame (int frame, int screen) {
+    private unowned FrameData get_frame (int frame, int screen) {
         frame = int.min (frame, frames.length - 1);
 
         for (int i = frame; i >= 0; i--) {
@@ -585,12 +585,12 @@ public class Highscore.VideoFilter : Object {
         return frames[frame];
     }
 
-    private GLFramebuffer get_pass_output (int pass, int frame, int screen) requires (pass >= -1) {
+    private unowned GLFramebuffer get_pass_output (int pass, int frame, int screen) requires (pass >= -1) {
         if (pass < 0)
             return get_frame (frame, screen).screens[screen];
 
-        var pass_data = passes[pass];
-        var pass_screen_data = pass_data.screens[screen];
+        unowned var pass_data = passes[pass];
+        unowned var pass_screen_data = pass_data.screens[screen];
 
         if (frame == 0)
             return pass_screen_data.framebuffer;
@@ -601,11 +601,11 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void start_render (int frame, int pass, int screen) requires (realized) {
-        var screen_data = screens[screen];
-        var desc = description.get_passes ()[pass];
-        var pass_data = passes[pass];
-        var pass_screen_data = pass_data.screens[screen];
-        var shader = pass_data.shader;
+        unowned var screen_data = screens[screen];
+        unowned var desc = description.get_passes ()[pass];
+        unowned var pass_data = passes[pass];
+        unowned var pass_screen_data = pass_data.screens[screen];
+        unowned var shader = pass_data.shader;
 
         assert (frame <= pass_data.history_frames);
 
@@ -627,7 +627,7 @@ public class Highscore.VideoFilter : Object {
         bind_fb_texture (shader, next_texture, "u_original", orig);
 
         if (pass > 0) {
-            var prev_pass_desc = description.get_passes ()[pass - 1];
+            unowned var prev_pass_desc = description.get_passes ()[pass - 1];
             var framebuffer = get_pass_output (pass - 1, frame, screen);
 
             bind_fb_texture (shader, ++next_texture, "u_source", framebuffer);
@@ -640,7 +640,7 @@ public class Highscore.VideoFilter : Object {
             }
 
             for (int i = 0; i < pass - 1; i++) {
-                var nth_pass_desc = description.get_passes ()[i];
+                unowned var nth_pass_desc = description.get_passes ()[i];
 
                 if (nth_pass_desc.name != null) {
                     bind_fb_texture (
@@ -661,8 +661,8 @@ public class Highscore.VideoFilter : Object {
         }
 
         for (int i = 0; i < textures.length; i++) {
-            var texture_data = textures[i];
-            var texture_desc = description.get_textures ()[i];
+            unowned var texture_data = textures[i];
+            unowned var texture_desc = description.get_textures ()[i];
 
             bind_texture (
                 shader,
@@ -744,13 +744,13 @@ public class Highscore.VideoFilter : Object {
 
         shader.set_uniform_float ("u_audioLevel", (float) frame_data.audio_level);
 
-        var uniforms = description.get_uniforms ();
+        unowned var uniforms = description.get_uniforms ();
         if (uniforms != null) {
             foreach (unowned var uniform in uniforms)
                 uniform.apply (shader);
         }
 
-        var settings = description.get_settings ();
+        unowned var settings = description.get_settings ();
         foreach (unowned var setting in settings) {
             if (setting_values != null && setting.uniform in setting_values) {
                 unowned var uniform = setting_values[setting.uniform];
@@ -800,10 +800,10 @@ public class Highscore.VideoFilter : Object {
             return;
 
         for (int i = 0; i < passes.length; i++) {
-            var data = passes[i];
+            unowned var data = passes[i];
 
             for (int j = 0; j < data.screens.length; j++) {
-                var screen = data.screens[j];
+                unowned var screen = data.screens[j];
 
                 // No history, just invalidate the screen
                 if (data.history_frames == 0) {
@@ -815,7 +815,7 @@ public class Highscore.VideoFilter : Object {
                 if (frames_elapsed > screen.history.length) {
                     screen.framebuffer.set_data<bool> ("invalidated", true);
 
-                    foreach (var fb in screen.history)
+                    foreach (unowned var fb in screen.history)
                         fb.set_data<bool> ("invalidated", true);
 
                     continue;
@@ -843,8 +843,8 @@ public class Highscore.VideoFilter : Object {
             return;
 
         for (int i = 0; i < passes.length; i++) {
-            var desc = description.get_passes ()[i];
-            var data = passes[i];
+            unowned var desc = description.get_passes ()[i];
+            unowned var data = passes[i];
 
             data.phase = (data.phase + (int) frames_elapsed) % desc.modulo;
         }
@@ -860,7 +860,7 @@ public class Highscore.VideoFilter : Object {
         VideoFilterPlatform platform,
         Frame metadata
     ) requires (realized) {
-        var data = frames[frame];
+        unowned var data = frames[frame];
 
         data.screens = framebuffers;
         data.platform = platform;
@@ -873,7 +873,7 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void clear_frame_data (int frame) {
-        var data = frames[frame];
+        unowned var data = frames[frame];
 
         for (int i = 0; i < data.screens.length; i++)
             data.screens[i] = null;
@@ -884,8 +884,8 @@ public class Highscore.VideoFilter : Object {
     }
 
     public bool get_frame_invalidated (int frame, int pass, int screen) {
-        var pass_data = passes[pass];
-        var pass_screen_data = pass_data.screens[screen];
+        unowned var pass_data = passes[pass];
+        unowned var pass_screen_data = pass_data.screens[screen];
         GLFramebuffer fb;
 
         if (frame > 0)
@@ -930,7 +930,7 @@ public class Highscore.VideoFilter : Object {
         Variant? val = null;
 
         while (iter.next ("{sv}", out key, out val)) {
-            var setting = description.get_setting (key);
+            unowned var setting = description.get_setting (key);
             if (setting == null)
                 continue;
 
@@ -968,7 +968,7 @@ public class Highscore.VideoFilter : Object {
             setting_values = new HashTable<string, VideoFilterUniform> (str_hash, str_equal);
 
         var name = uniform.get_name ();
-        var setting = description.get_setting (name);
+        unowned var setting = description.get_setting (name);
         if (setting == null) {
             critical ("Nonexistent setting: %s", name);
             return;
@@ -1008,11 +1008,11 @@ public class Highscore.VideoFilter : Object {
     }
 
     public void invalidate_all () {
-        foreach (var pass in passes) {
-            foreach (var screen in pass.screens) {
+        foreach (unowned var pass in passes) {
+            foreach (unowned var screen in pass.screens) {
                 screen.framebuffer.set_data<bool> ("invalidated", true);
 
-                foreach (var fb in screen.history)
+                foreach (unowned var fb in screen.history)
                     fb.set_data<bool> ("invalidated", true);
             }
         }

@@ -64,31 +64,31 @@ public class Highscore.VideoFilterDescription : Object {
     private File dir;
     private VideoFilterUniform[]? uniforms;
 
-    public struct Pass {
-        string? name;
-        VideoFilterDimensionType width_type;
-        float width;
-        int min_width;
-        int max_width;
-        VideoFilterDimensionType height_type;
-        float height;
-        int min_height;
-        int max_height;
-        GLFilterMode filter_mode;
-        GLWrapMode wrap_mode;
-        GLInternalTextureFormat format;
-        int modulo;
-        string? vertex;
-        string? fragment;
-        VideoFilterUniform[]? uniforms;
-        bool deinterlacing;
+    public class Pass {
+        public string? name;
+        public VideoFilterDimensionType width_type;
+        public float width;
+        public int min_width;
+        public int max_width;
+        public VideoFilterDimensionType height_type;
+        public float height;
+        public int min_height;
+        public int max_height;
+        public GLFilterMode filter_mode;
+        public GLWrapMode wrap_mode;
+        public GLInternalTextureFormat format;
+        public int modulo;
+        public string? vertex;
+        public string? fragment;
+        public VideoFilterUniform[]? uniforms;
+        public bool deinterlacing;
     }
 
-    public struct Texture {
-        string name;
-        string path;
-        GLFilterMode filter_mode;
-        GLWrapMode wrap_mode;
+    public class Texture {
+        public string name;
+        public string path;
+        public GLFilterMode filter_mode;
+        public GLWrapMode wrap_mode;
     }
 
     public VideoFilterDescription (File file, string name) throws VideoFilterError {
@@ -398,7 +398,7 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     private void insert_deinterlacing_pass () {
-        Pass data = {};
+        var data = new Pass ();
 
         data.deinterlacing = true;
         data.name = null;
@@ -423,7 +423,7 @@ public class Highscore.VideoFilterDescription : Object {
 
     private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
         var group_name = @"Pass $(i + 1)";
-        Pass ret = {};
+        var ret = new Pass ();
 
         ret.deinterlacing = false;
 
@@ -654,7 +654,7 @@ public class Highscore.VideoFilterDescription : Object {
 
     private Texture try_parse_texture (KeyFile keyfile, string name) throws KeyFileError, VideoFilterError {
         var group_name = @"Texture $(name)";
-        Texture ret = {};
+        var ret = new Texture();
 
         ret.name = name;
 
@@ -1239,23 +1239,23 @@ public class Highscore.VideoFilterDescription : Object {
         }
     }
 
-    public Pass[] get_passes () {
+    public unowned Pass[] get_passes () {
         return passes;
     }
 
-    public Texture[] get_textures () {
+    public unowned Texture[] get_textures () {
         return textures;
     }
 
-    public VideoFilterUniform[]? get_uniforms () {
+    public unowned VideoFilterUniform[]? get_uniforms () {
         return uniforms;
     }
 
-    public VideoFilterSetting? get_setting (string uniform) {
+    public unowned VideoFilterSetting? get_setting (string uniform) {
         return uniform_to_setting[uniform];
     }
 
-    public VideoFilterSetting[] get_settings () {
+    public unowned VideoFilterSetting[] get_settings () {
         return settings;
     }
 
