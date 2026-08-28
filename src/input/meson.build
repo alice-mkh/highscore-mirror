@@ -1,6 +1,5 @@
 highscore_sources += files([
   'binding-error.vala',
-  'control-helpers.vala',
   'control-section.vala',
   'controller.vala',
   'controller-factory.vala',
