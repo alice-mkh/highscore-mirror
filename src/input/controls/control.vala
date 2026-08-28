@@ -44,4 +44,8 @@ public abstract class Highscore.Control : Object {
     construct {
         label_id = id;
     }
+
+    protected void invalidate () {
+        section.controller.invalidate ();
+    }
 }

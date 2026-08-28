@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Controller : Object {
+public abstract class Highscore.Controller : Object {
     public signal void bindings_changed ();
 
     public Hs.Platform platform { get; construct; }
@@ -122,6 +122,13 @@ public class Highscore.Controller : Object {
     public void set_for_screen (int screen_id, Control control) requires (get_control (control.id) != null) {
         pointer_controls[screen_id] = control;
     }
+
+    public void invalidate () {
+        if (runner != null)
+            runner.input_buffer.modify_input_state (write_state);
+    }
+
+    protected virtual void write_state (Hs.InputState* state);
 
     public GamepadBindings get_gamepad_bindings (Gamepad gamepad) {
         ensure_config ();
