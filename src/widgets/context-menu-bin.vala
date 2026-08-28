@@ -1,5 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+// A bin that has a context menu for a given model, and a signal for setting up
+// actions. Unlike GtkPopoverBin, it creates a popover on demand and not
+// immediately, so it has less overhead in gridview items
 public class Highscore.ContextMenuBin : Adw.Bin {
     private Gtk.PopoverMenu? popover;
 
