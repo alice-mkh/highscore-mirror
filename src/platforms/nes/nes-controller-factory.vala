@@ -167,4 +167,3 @@ public class Highscore.Nes.ControllerFactory : Highscore.ControllerFactory {
         return null;
     }
 }
-

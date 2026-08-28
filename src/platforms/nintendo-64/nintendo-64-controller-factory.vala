@@ -98,4 +98,3 @@ public class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactor
         return null;
     }
 }
-

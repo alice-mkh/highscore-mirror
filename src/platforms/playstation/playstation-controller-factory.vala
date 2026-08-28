@@ -186,4 +186,3 @@ public class Highscore.PlayStation.ControllerFactory : Highscore.ControllerFacto
         return null;
     }
 }
-
