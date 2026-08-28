@@ -3,6 +3,8 @@
 public class Highscore.RotaryControl : Control {
     public signal void rotated (double delta);
 
+    private double delta;
+
     public RotaryControl (string id, string name) {
         Object (id: id, name: name);
     }
@@ -36,5 +38,21 @@ public class Highscore.RotaryControl : Control {
         }
 
         return name;
+    }
+
+    public void rotate_by (double delta) {
+        this.delta = delta;
+
+        invalidate ();
+    }
+
+    public void stop () {
+        delta = 0;
+
+        invalidate ();
+    }
+
+    public double get_delta () {
+        return delta;
     }
 }

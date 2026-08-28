@@ -294,8 +294,12 @@ public class Highscore.RotaryHandler : ControlHandler {
             }
         }
 
-        if (length > 0)
+        if (length > 0) {
             delta /= length;
+            rotary.rotate_by (delta);
+        } else {
+            rotary.stop ();
+        }
 
         rotary.rotated (delta);
     }
