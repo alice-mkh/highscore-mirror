@@ -56,7 +56,7 @@ public class Highscore.FeedbackdRumble : Object {
     }
 
     public static FeedbackdRumble get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new FeedbackdRumble ();
 
         return instance;

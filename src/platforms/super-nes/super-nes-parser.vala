@@ -129,7 +129,7 @@ public class Highscore.SuperNes.Parser : GameParser {
         uint offset = get_header_offset (data);
 
         // No header
-        if (offset == 0)
+        if (unlikely (offset == 0))
             return null;
 
         var builder = new StringBuilder ();
@@ -179,7 +179,7 @@ public class Highscore.SuperNes.Parser : GameParser {
             parser_debug ("Found title override: '%s'", title);
         }
 
-        if (title == "Super GAMEBOY" || title == "Super GAMEBOY2") {
+        if (unlikely (title == "Super GAMEBOY" || title == "Super GAMEBOY2")) {
             parser_debug (
                 "Skipping SGB%s firmware",
                 title.has_suffix ("2") ? "2" : ""

@@ -471,7 +471,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             if (self.standalone) {
                 var root = self.get_root ();
-                if (root == null)
+                if (unlikely (root == null))
                     return;
 
                 assert (root is Gtk.Window);
@@ -561,7 +561,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private async void show_extension (string extension) {
         var root = get_root ();
-        if (root == null)
+        if (unlikely (root == null))
             return;
 
         assert (root is Gtk.Window);
@@ -618,7 +618,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             string description;
 
-            if (firmware.length == 0) {
+            if (unlikely (firmware.length == 0)) {
                 warning ("The core has emitted a missing firmware error, but haven't actually checked it");
                 description = _("Install firmware to run the game");
             } else if (firmware.length == 1) {
@@ -809,7 +809,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         bool load_state,
         bool first_time
     ) {
-        if (core == null) {
+        if (unlikely (core == null)) {
             if (FlatpakUtils.is_flatpak ()) {
                 var suggested_core = CoreRegistry.get_instance ().get_suggested_core (
                     platform
@@ -852,7 +852,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             last_controller_id = null;
 
-            if (error == null)
+            if (likely (error == null))
                 return;
 
             error_view.content = new ErrorPage () {
@@ -918,7 +918,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         if (first_time && load_state) {
             try {
-                if (!yield runner.load_snapshot (snapshot, false))
+                if (unlikely (!yield runner.load_snapshot (snapshot, false)))
                     yield runner.reset (true);
             } catch (Error e) {
                 DBusError.strip_remote_error (e);

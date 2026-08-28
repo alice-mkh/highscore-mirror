@@ -17,7 +17,7 @@ public class Highscore.VirtualBoy.Parser : GameParser {
 
         ssize_t read = 0;
 
-        if (size < MAGIC_OFFSET) {
+        if (unlikely (size < MAGIC_OFFSET)) {
             parser_debug ("File is too small, discarding");
             return false;
         }
@@ -27,7 +27,7 @@ public class Highscore.VirtualBoy.Parser : GameParser {
         var buffer = new uint8[MAGIC_VALUE.length];
         read = stream.read (buffer);
 
-        if (read < MAGIC_VALUE.length) {
+        if (unlikely (read < MAGIC_VALUE.length)) {
             parser_debug ("Failed to read magic number");
             return false;
         }

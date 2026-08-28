@@ -12,7 +12,7 @@ public class Highscore.PlayStation.Parser : GameParser {
     }
 
     private void ensure_disc_id_regex () {
-        if (disc_id_regex != null)
+        if (likely (disc_id_regex != null))
             return;
 
         try {
@@ -23,14 +23,14 @@ public class Highscore.PlayStation.Parser : GameParser {
     }
 
     private string fixup_disc_id (string letters, string numbers) {
-        if (letters == "SLUSP")
+        if (unlikely (letters == "SLUSP"))
             letters = "SLUS";
 
         return @"$letters-$numbers";
     }
 
     private string? get_disc_id_from_volume_id (owned string volume_id) {
-        if (volume_id == "")
+        if (unlikely (volume_id == ""))
             return null;
 
         ensure_disc_id_regex ();
@@ -73,7 +73,7 @@ public class Highscore.PlayStation.Parser : GameParser {
     }
 
     private void find_disc_set () {
-        if (disc_id == null)
+        if (unlikely (disc_id == null))
             return;
 
         var disc_set = Overrides.get_disc_set (disc_id);
@@ -84,7 +84,7 @@ public class Highscore.PlayStation.Parser : GameParser {
     }
 
     private void ensure_sbi () throws Error {
-        if (disc_id == null)
+        if (unlikely (disc_id == null))
             return;
 
         bool needs_sbi = Overrides.get_needs_sbi (disc_id);
@@ -92,7 +92,7 @@ public class Highscore.PlayStation.Parser : GameParser {
             return;
 
         var sbi_file = FileUtils.replace_extension (file, "sbi");
-        if (sbi_file.query_exists ()) {
+        if (likely (sbi_file.query_exists ())) {
             data_paths += sbi_file.get_path ();
             parser_debug ("Found SBI file");
             return;
@@ -174,7 +174,7 @@ public class Highscore.PlayStation.Parser : GameParser {
         }
 
         if (boot_line != null) {
-            if ("BOOT2" in boot_line.up ()) {
+            if (unlikely ("BOOT2" in boot_line.up ())) {
                 parser_debug ("This is a PS2 game, skipping");
                 return false;
             }
@@ -206,7 +206,7 @@ public class Highscore.PlayStation.Parser : GameParser {
 
         if (boot_line == null) {
             try {
-                if (!parser.file_exists ("/PSX.EXE;1")) {
+                if (unlikely (!parser.file_exists ("/PSX.EXE;1"))) {
                     parser_debug ("PSX.EXE doesn't exist, discarding");
                     return false;
                 }
@@ -225,7 +225,7 @@ public class Highscore.PlayStation.Parser : GameParser {
         data_paths = CdUtils.get_disc_extra_paths (file.get_path (), disc);
         find_disc_set ();
 
-        if (disc_id == null)
+        if (unlikely (disc_id == null))
             warning ("Failed to find disc ID for %s", file.get_basename ());
 
         ensure_sbi ();

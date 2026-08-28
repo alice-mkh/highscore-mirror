@@ -24,7 +24,7 @@ public class Highscore.OverlayDecoration : Gtk.Widget {
         if (w != last_width || h != last_height)
             child_node = null;
 
-        if (child_node == null) {
+        if (unlikely (child_node == null)) {
             var snapshot2 = new Gtk.Snapshot ();
             var cr = snapshot2.append_cairo ({{ 0, 0 }, { w, h }});
 

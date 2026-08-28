@@ -17,10 +17,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
     public Runner? runner {
         get {
-            if (display_page != null)
-                return display_page.runner;
-
-            return null;
+            return display_page?.runner;
         }
     }
 
@@ -40,7 +37,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
         action_set_enabled ("game.add-to-library", false);
 
         var detector = TouchDetector.get_instance ();
-        if (detector != null)
+        if (unlikely (detector != null))
             detector.register (this);
 
         var group = new Gtk.WindowGroup ();

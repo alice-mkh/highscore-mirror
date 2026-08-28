@@ -134,7 +134,7 @@ public class Highscore.Snapshot : Object {
     }
 
     public Gdk.Texture get_screenshot () throws Error {
-        if (screenshot == null) {
+        if (unlikely (screenshot == null)) {
             var file = get_screenshot_file ();
 
             screenshot = ImageUtils.load_from_file (file);
@@ -186,11 +186,11 @@ public class Highscore.Snapshot : Object {
             block_metadata_writes = false;
         }
 
-        if (keyfile.has_key ("Metadata", "Save Reason")) {
+        if (likely (keyfile.has_key ("Metadata", "Save Reason"))) {
             var reason_str = keyfile.get_string ("Metadata", "Save Reason");
             var reason = SaveReason.from_string (reason_str);
 
-            if (reason != null) {
+            if (likely (reason != null)) {
                 this.reason = reason;
             } else {
                 warning ("Unknown save reason: %s", reason_str);
@@ -204,7 +204,7 @@ public class Highscore.Snapshot : Object {
             reason = MANUAL;
         }
 
-        if (keyfile.has_key ("Metadata", "Platform")) {
+        if (likely (keyfile.has_key ("Metadata", "Platform"))) {
             var platform_str = keyfile.get_string ("Metadata", "Platform");
             var registry = PlatformRegistry.get_instance ();
 
@@ -221,22 +221,22 @@ public class Highscore.Snapshot : Object {
         if (reason.needs_state ()) {
             core_name = keyfile.get_string ("Metadata", "Core");
 
-            if (keyfile.has_key ("Metadata", "Core Version"))
+            if (likely (keyfile.has_key ("Metadata", "Core Version")))
                 core_version = keyfile.get_string ("Metadata", "Core Version");
             else
                 core_version = "";
 
-            if (keyfile.has_key ("Metadata", "Core Commit"))
+            if (likely (keyfile.has_key ("Metadata", "Core Commit")))
                 core_commit = keyfile.get_string ("Metadata", "Core Commit");
             else
                 core_commit = null;
 
-            if (keyfile.has_key ("Metadata", "State Version"))
+            if (likely (keyfile.has_key ("Metadata", "State Version")))
                 state_version = keyfile.get_integer ("Metadata", "State Version");
             else
                 state_version = 0;
 
-            if (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls")) {
+            if (likely (keyfile.has_group ("Controllers") || keyfile.has_group ("Disabled Controls"))) {
                 ControllerData[] controllers = {};
 
                 for (int i = 0; i < InputDeviceManager.N_PLAYERS; i++) {
@@ -266,7 +266,7 @@ public class Highscore.Snapshot : Object {
                 foreach (var k in keyfile.get_keys ("Firmware")) {
                     var id = keyfile.get_string ("Firmware", k);
 
-                    if (id.has_suffix (";")) {
+                    if (unlikely (id.has_suffix (";"))) {
                         var sums = keyfile.get_string_list ("Firmware", k);
 
                         if (sums.length != 2)
@@ -305,7 +305,7 @@ public class Highscore.Snapshot : Object {
                 }
             }
 
-            if (keyfile.has_group ("Screenshot"))
+            if (likely (keyfile.has_group ("Screenshot")))
                 frame = load_frame (keyfile);
 
             if (platform_metadata != null)
@@ -328,7 +328,7 @@ public class Highscore.Snapshot : Object {
         string? region_str = null;
         Hs.Region region;
 
-        if (keyfile.has_key (group, "Region"))
+        if (likely (keyfile.has_key (group, "Region")))
             region_str = keyfile.get_string (group, "Region");
         else if (keyfile.has_key ("Metadata", "Region"))
             region_str = keyfile.get_string ("Metadata", "Region");
@@ -345,7 +345,7 @@ public class Highscore.Snapshot : Object {
 
         Hs.InterlacingMode interlacing = NONE;
 
-        if (keyfile.has_key (group, "Interlacing")) {
+        if (likely (keyfile.has_key (group, "Interlacing"))) {
             int field = keyfile.get_integer (group, "Interlacing");
 
             if (field == 0)
@@ -358,14 +358,14 @@ public class Highscore.Snapshot : Object {
 
         double audio_level = 0.0;
 
-        if (keyfile.has_key (group, "Audio Level"))
+        if (likely (keyfile.has_key (group, "Audio Level")))
             audio_level = keyfile.get_double (group, "Audio Level");
         else if (keyfile.has_key (group, "Volume"))
             audio_level = keyfile.get_double (group, "Volume");
 
         Colorburst colorburst = {};
 
-        if (keyfile.has_group (colorburst_group)) {
+        if (likely (keyfile.has_group (colorburst_group))) {
             colorburst.cycle_length = keyfile.get_double (colorburst_group, "Cycle Length");
             colorburst.line_offset  = keyfile.get_double (colorburst_group, "Line Offset");
             colorburst.frame_offset = keyfile.get_double (colorburst_group, "Frame Offset");
@@ -394,7 +394,7 @@ public class Highscore.Snapshot : Object {
 
         Hs.Border overscan = {};
 
-        if (keyfile.has_group (overscan_group)) {
+        if (likely (keyfile.has_group (overscan_group))) {
             int top    = keyfile.get_integer (overscan_group, "Top");
             int bottom = keyfile.get_integer (overscan_group, "Bottom");
             int left   = keyfile.get_integer (overscan_group, "Left");
@@ -441,7 +441,7 @@ public class Highscore.Snapshot : Object {
 
         block_metadata_writes = false;
 
-        if (frame != null) {
+        if (likely (frame != null)) {
             assert (frame.texture != null);
             yield save_screenshot (frame);
         }
@@ -462,7 +462,7 @@ public class Highscore.Snapshot : Object {
         if (reason.needs_state ()) {
             keyfile.set_string ("Metadata", "Core", core_name);
             keyfile.set_string ("Metadata", "Core Version", core_version);
-            if (core_commit != null)
+            if (likely (core_commit != null))
                 keyfile.set_string ("Metadata", "Core Commit", core_commit);
 
             keyfile.set_integer ("Metadata", "State Version", state_version);
@@ -481,7 +481,7 @@ public class Highscore.Snapshot : Object {
                 }
             }
 
-            if (frame != null)
+            if (likely (frame != null))
                 write_frame (keyfile, frame);
 
             if (platform_metadata != null)
@@ -594,7 +594,7 @@ public class Highscore.Snapshot : Object {
         if (frame == null)
             return null;
 
-        if (frame.texture == null)
+        if (unlikely (frame.texture == null))
             frame = frame.replace_texture (get_screenshot ());
 
         return frame;

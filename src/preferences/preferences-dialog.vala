@@ -35,7 +35,7 @@ public class Highscore.PreferencesDialog : Adw.Dialog {
 
         var initial_item = sidebar.get_item (0) as PreferencesSidebarItem;
 
-        if (settings.get_user_value ("last-preferences-page") != null) {
+        if (likely (settings.get_user_value ("last-preferences-page") != null)) {
             uint n = sidebar.items.get_n_items ();
 
             for (uint i = 0; i < n; i++) {

@@ -8,7 +8,7 @@ namespace Highscore.ImageUtils {
         var loader = new Gly.Loader (file);
         var image = loader.load ();
         var frame = image.next_frame ();
-        if (frame == null)
+        if (unlikely (frame == null))
             return null;
 
         return GlyGtk4.frame_get_texture (frame);
@@ -96,7 +96,7 @@ namespace Highscore.ImageUtils {
     }
 
     public string? get_extension_for_mime_type (string mime_type) {
-        if (extensions == null) {
+        if (unlikely (extensions == null)) {
             extensions = new HashTable<string, string> (str_hash, str_equal);
 
             extensions["image/apng"] = "apng";
@@ -126,7 +126,7 @@ namespace Highscore.ImageUtils {
             extensions["image/x-tga"] = "tga";
         }
 
-        if (mime_type in extensions)
+        if (likely (mime_type in extensions))
             return extensions[mime_type];
 
         return null;

@@ -83,7 +83,7 @@ namespace Highscore.RegionUtils {
 
         var region = Region.from_string (region_str);
 
-        if (region == null)
+        if (unlikely (region == null))
             warning ("Unknown region: %s", region_str);
 
         return region;
@@ -112,7 +112,7 @@ namespace Highscore.RegionUtils {
     }
 
     public Region get_current () {
-        if (current == null) {
+        if (unlikely (current == null)) {
             current = determine_current ();
 
             if (current == null)

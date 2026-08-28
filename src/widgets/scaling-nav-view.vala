@@ -226,18 +226,18 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             return;
         }
 
-        if (main != null)
+        if (likely (main != null))
             snapshot_child (main, snapshot);
 
-        if (subpage == null)
+        if (unlikely (subpage == null))
             return;
 
         Graphene.Rect source = {};
-        if (thumbnail != null && !thumbnail.compute_bounds (this, out source))
+        if (unlikely (thumbnail != null && !thumbnail.compute_bounds (this, out source)))
             return;
 
         if (WidgetUtils.get_reduce_motion (this) || thumbnail == null) {
-            if (thumbnail != null) {
+            if (likely (thumbnail != null)) {
                 Gsk.RoundedRect thumbnail_clip = {};
                 thumbnail_clip.init_from_rect (source, THUMBNAIL_RADIUS);
                 snapshot.push_rounded_clip (thumbnail_clip);
@@ -311,7 +311,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         Gdk.RGBA rgba = { 0, 0, 0, (float) (dim_opacity * transition.value.clamp (0, 1)) };
         snapshot.append_color (rgba, target);
 
-        if (transition.value > 0) {
+        if (likely (transition.value > 0)) {
             Gsk.RoundedRect clip = {};
             clip.init_from_rect (clip_bounds, radius);
             snapshot.push_rounded_clip (clip);
@@ -347,7 +347,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         snapshot_child (subpage, snapshot);
         snapshot.pop ();
 
-        if (transition.value > 0)
+        if (likely (transition.value > 0))
             snapshot.pop ();
     }
 }

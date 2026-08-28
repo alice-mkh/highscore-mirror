@@ -87,7 +87,7 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
 
         buffer.lock ();
 
-        if (!invalidated) {
+        if (unlikely (!invalidated)) {
             buffer.unlock ();
             return false;
         }

@@ -37,11 +37,11 @@ public class Highscore.PcEngineCd.Parser : GameParser {
             // Get the first sector
             int start = track.get_track_start ();
             var sector = track.get_sector (start + 1, false);
-            if (sector == null)
+            if (unlikely (sector == null))
                 throw new ParserError.IO_ERROR ("Failed to get sector 1");
 
             unowned uint8[] data;
-            if (!sector.get_data (out data))
+            if (unlikely (!sector.get_data (out data)))
                 throw new ParserError.IO_ERROR ("Failed to read sector data");
 
             for (int i = 0; i < MAGIC_STRING.length; i++) {

@@ -50,7 +50,7 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
 
         var renderer = runner.get_renderer ();
 
-        if (renderer != null)
+        if (likely (renderer != null))
             return (float) renderer.get_colorburst ().frame_offset;
 
         return 0;

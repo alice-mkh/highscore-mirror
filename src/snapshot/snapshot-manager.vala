@@ -97,7 +97,7 @@ public class Highscore.SnapshotManager : Object {
             return;
 
         var save_dir = get_save_dir ();
-        if (!save_dir.query_exists ())
+        if (unlikely (!save_dir.query_exists ()))
             return;
 
         scanned = true;
@@ -125,7 +125,7 @@ public class Highscore.SnapshotManager : Object {
                     var child = save_dir.get_child (name);
                     var snapshot = new Snapshot (this, child);
 
-                    if (snapshot.is_empty ())
+                    if (unlikely (snapshot.is_empty ()))
                         continue;
 
                     try {
@@ -135,7 +135,7 @@ public class Highscore.SnapshotManager : Object {
                         continue;
                     }
 
-                    if (!snapshot.is_valid ())
+                    if (unlikely (!snapshot.is_valid ()))
                         continue;
 
                     check_compatible (snapshot, cores, firmware);
@@ -169,7 +169,7 @@ public class Highscore.SnapshotManager : Object {
                 return null;
 
             var latest = save_dir.get_child ("latest");
-            if (!latest.query_exists ()) {
+            if (unlikely (!latest.query_exists ())) {
                 yield scan ();
                 return yield get_latest ();
             }
@@ -179,7 +179,7 @@ public class Highscore.SnapshotManager : Object {
 
                 snapshot.load_metadata ();
 
-                if (!snapshot.is_valid ()) {
+                if (unlikely (!snapshot.is_valid ())) {
                     yield scan ();
                     return yield get_latest ();
                 }
@@ -306,7 +306,7 @@ public class Highscore.SnapshotManager : Object {
 
     public async void delete_snapshot (Snapshot snapshot) throws Error requires (!readonly) {
          uint index;
-         if (!snapshots.find (snapshot, out index)) {
+         if (unlikely (!snapshots.find (snapshot, out index))) {
              critical ("Trying to delete a nonexistent snapshot");
              return;
          }
@@ -338,7 +338,7 @@ public class Highscore.SnapshotManager : Object {
     }
 
     private string make_name () {
-        if (new_snapshot_regex == null) {
+        if (unlikely (new_snapshot_regex == null)) {
             try {
                 new_snapshot_regex = new Regex (_("New Snapshot %s").printf ("([1-9]\\d*)"));
             } catch (Error e) {

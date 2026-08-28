@@ -18,10 +18,10 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
 
 #if RUNNER
     public Dmabuf.export (GLuint texture) throws DmabufError {
-        if (NO_DMABUF in Debug.get_flags ())
+        if (unlikely (NO_DMABUF in Debug.get_flags ()))
             throw new DmabufError.UNAVAILABLE ("Dmabuf support disabled");
 
-        if (!check_available ())
+        if (unlikely (!check_available ()))
             throw new DmabufError.UNAVAILABLE ("Dmabuf support unavailable");
 
         bool ret = export_dmabuf (
@@ -35,7 +35,7 @@ public class Highscore.Dmabuf : Object, FileDescriptorBased {
             out fd
         );
 
-        if (!ret)
+        if (unlikely (!ret))
             throw new DmabufError.EXPORT_FAILED ("Dmabuf export failed");
 
         debug ("Exported a %d×%d dmabuf texture", width, height);

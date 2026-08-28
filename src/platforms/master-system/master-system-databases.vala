@@ -55,7 +55,7 @@ namespace Highscore.MasterSystem {
     private static GameDatabase? accessories_db;
 
     public SupportedAccessories get_accessories (uint64 id) {
-        if (accessories_db == null)
+        if (unlikely (accessories_db == null))
             accessories_db = new GameDatabase ("master-system-accessories");
 
         var id_str = "%016llX".printf (id);

@@ -101,7 +101,7 @@ public class Highscore.VideoFilterDescription : Object {
             var keyfile = new KeyFile ();
             keyfile.load_from_file (path, KeyFileFlags.NONE);
 
-            if (keyfile.has_key ("Metadata", "Name"))
+            if (likely (keyfile.has_key ("Metadata", "Name")))
                 display_name = keyfile.get_locale_string ("Metadata", "Name");
             else
                 throw new VideoFilterError.MISSING_NAME ("Filter must have a name");
@@ -182,7 +182,7 @@ public class Highscore.VideoFilterDescription : Object {
             if (keyfile.has_key ("Metadata", "Passes")) {
                 n_passes = keyfile.get_integer ("Metadata", "Passes");
 
-                if (n_passes < 1) {
+                if (unlikely (n_passes < 1)) {
                     throw new VideoFilterError.INVALID_PASSES (
                         "Filter must have 1 or more passes, specified %d", n_passes
                     );
@@ -192,7 +192,7 @@ public class Highscore.VideoFilterDescription : Object {
             if (keyfile.has_key ("Metadata", "HistoryFrames")) {
                 history_frames = keyfile.get_integer ("Metadata", "HistoryFrames");
 
-                if (history_frames < 0) {
+                if (unlikely (history_frames < 0)) {
                     throw new VideoFilterError.INVALID_HISTORY (
                         "Filter cannot have a negative number of history " +
                         "frames, specified %d", n_passes
@@ -206,7 +206,7 @@ public class Highscore.VideoFilterDescription : Object {
                 var overscan_str = keyfile.get_string ("Metadata", "Overscan");
                 var mode = VideoFilterOverscanMode.from_string (overscan_str);
 
-                if (mode == null) {
+                if (unlikely (mode == null)) {
                     throw new VideoFilterError.INVALID_OVERSCAN_MODE (
                         "Invalid overscan mode: %s", overscan_str
                     );
@@ -259,7 +259,7 @@ public class Highscore.VideoFilterDescription : Object {
                 insert_deinterlacing_pass ();
 
             if (deinterlace_pass != null) {
-                if (deinterlace_frames < 1) {
+                if (unlikely (deinterlace_frames < 1)) {
                     throw new VideoFilterError.INVALID_DEINTERLACING (
                         "DeinterlaceFrames must be 1 or more"
                     );
@@ -271,32 +271,32 @@ public class Highscore.VideoFilterDescription : Object {
             for (int i = 0; i < n_passes; i++) {
                 var pass = try_parse_pass (keyfile, i);
 
-                if ((pass.min_width >= 0 || pass.max_width >= 0) && pass.width_type != PERCENTAGE) {
+                if (unlikely ((pass.min_width >= 0 || pass.max_width >= 0) && pass.width_type != PERCENTAGE)) {
                     throw new VideoFilterError.INVALID_DIMENSION (
                         "MinWidth and MaxWidth can only be used with percentage widths"
                     );
                 }
 
-                if ((pass.min_height >= 0 || pass.max_height >= 0) && pass.height_type != PERCENTAGE) {
+                if (unlikely ((pass.min_height >= 0 || pass.max_height >= 0) && pass.height_type != PERCENTAGE)) {
                     throw new VideoFilterError.INVALID_DIMENSION (
                         "MinHeight and MaxHeight can only be used with percentage heights"
                     );
                 }
 
-                if (pass.min_width >= 0 && pass.max_width >= 0 && pass.min_width > pass.max_width) {
+                if (unlikely (pass.min_width >= 0 && pass.max_width >= 0 && pass.min_width > pass.max_width)) {
                     throw new VideoFilterError.INVALID_DIMENSION (
                         "MinWidth cannot be smaller than MaxWidth"
                     );
                 }
 
-                if (pass.min_height >= 0 && pass.max_height >= 0 && pass.min_height > pass.max_height) {
+                if (unlikely (pass.min_height >= 0 && pass.max_height >= 0 && pass.min_height > pass.max_height)) {
                     throw new VideoFilterError.INVALID_DIMENSION (
                         "MinHeight cannot be smaller than MaxHeight"
                     );
                 }
 
                 if (pass.name != null) {
-                    if (pass.name in pass_names) {
+                    if (unlikely (pass.name in pass_names)) {
                         throw new VideoFilterError.DUPLICATE_PASS_NAME (
                             "Duplicate pass name: %s", pass.name
                         );
@@ -326,7 +326,7 @@ public class Highscore.VideoFilterDescription : Object {
                 if (group.has_prefix ("Texture ")) {
                     var texture_name = group.substring (8).strip ();
 
-                    if (texture_name in texture_names) {
+                    if (unlikely (texture_name in texture_names)) {
                         throw new VideoFilterError.DUPLICATE_TEXTURE (
                             "Duplicate texture: %s", texture_name
                         );
@@ -339,7 +339,7 @@ public class Highscore.VideoFilterDescription : Object {
                 if (group.has_prefix ("Setting ")) {
                     var uniform = group.substring (7).strip ();
 
-                    if (uniform in uniform_to_setting) {
+                    if (unlikely (uniform in uniform_to_setting)) {
                         throw new VideoFilterError.DUPLICATE_SETTING (
                             "Duplicate setting: %s", uniform
                         );
@@ -352,20 +352,20 @@ public class Highscore.VideoFilterDescription : Object {
                 }
             }
 
-            if (deinterlace_after != null && deinterlace_pass != null) {
+            if (unlikely (deinterlace_after != null && deinterlace_pass != null)) {
                 throw new VideoFilterError.INVALID_DEINTERLACING (
                     "Both DeinterlaceAfter and DeinterlacePass are specified"
                 );
             }
 
-            if (deinterlace_pass == null && deinterlace_frames != 0) {
+            if (unlikely (deinterlace_pass == null && deinterlace_frames != 0)) {
                 throw new VideoFilterError.INVALID_DEINTERLACING (
                     "DeinterlaceFrames is specified while DeinterlacePass isn't"
                 );
             }
 
             if (deinterlace_pass != null) {
-                if (!(deinterlace_pass in pass_names)) {
+                if (unlikely (!(deinterlace_pass in pass_names))) {
                     throw new VideoFilterError.INVALID_DEINTERLACING (
                         "DeinterlacePass pass doesn't exist: %s", deinterlace_pass
                     );
@@ -373,7 +373,7 @@ public class Highscore.VideoFilterDescription : Object {
             }
 
             if (deinterlace_after != null) {
-                if (!(deinterlace_after in pass_names)) {
+                if (unlikely (!(deinterlace_after in pass_names))) {
                     throw new VideoFilterError.INVALID_DEINTERLACING (
                         "DeinterlaceAfter pass doesn't exist: %s", deinterlace_after
                     );
@@ -383,7 +383,7 @@ public class Highscore.VideoFilterDescription : Object {
                     if (pass.deinterlacing)
                         break;
 
-                    if (pass.height_type != PERCENTAGE || pass.height != 1.0) {
+                    if (unlikely (pass.height_type != PERCENTAGE || pass.height != 1.0)) {
                         throw new VideoFilterError.INVALID_DEINTERLACING (
                             "All passes before the DeinterlaceAfter pass must have height set to 100%"
                         );
@@ -496,7 +496,7 @@ public class Highscore.VideoFilterDescription : Object {
             string filter_str = keyfile.get_string (group_name, "Filter");
             var filter_mode = GLFilterMode.from_string (filter_str);
 
-            if (filter_mode == null) {
+            if (unlikely (filter_mode == null)) {
                 throw new VideoFilterError.INVALID_FILTER_MODE (
                     "Invalid filter mode: %s", filter_str
                 );
@@ -511,7 +511,7 @@ public class Highscore.VideoFilterDescription : Object {
             string wrap_str = keyfile.get_string (group_name, "Wrap");
             var wrap_mode = GLWrapMode.from_string (wrap_str);
 
-            if (wrap_mode == null) {
+            if (unlikely (wrap_mode == null)) {
                 throw new VideoFilterError.INVALID_WRAP_MODE (
                     "Invalid wrap mode: %s", wrap_str
                 );
@@ -526,7 +526,7 @@ public class Highscore.VideoFilterDescription : Object {
             string format_str = keyfile.get_string (group_name, "Format");
             var format = GLInternalTextureFormat.from_string (format_str);
 
-            if (format == null) {
+            if (unlikely (format == null)) {
                 throw new VideoFilterError.INVALID_FORMAT (
                     "Invalid format: %s", format_str
                 );
@@ -540,7 +540,7 @@ public class Highscore.VideoFilterDescription : Object {
         if (keyfile.has_key (group_name, "Modulo")) {
             ret.modulo = keyfile.get_integer (group_name, "Modulo");
 
-            if (ret.modulo < 1) {
+            if (unlikely (ret.modulo < 1)) {
                 throw new VideoFilterError.INVALID_MODULO (
                     "Modulo must be greater than 0, specified %d", ret.modulo
                 );
@@ -658,7 +658,7 @@ public class Highscore.VideoFilterDescription : Object {
 
         ret.name = name;
 
-        if (keyfile.has_key (group_name, "Path")) {
+        if (likely (keyfile.has_key (group_name, "Path"))) {
             ret.path = keyfile.get_string (group_name, "Path");
 
             ensure_file (ret.path);
@@ -670,7 +670,7 @@ public class Highscore.VideoFilterDescription : Object {
             string filter_str = keyfile.get_string (group_name, "Filter");
             var filter_mode = GLFilterMode.from_string (filter_str);
 
-            if (filter_mode == null) {
+            if (unlikely (filter_mode == null)) {
                 throw new VideoFilterError.INVALID_FILTER_MODE (
                     "Invalid filter mode: %s", filter_str
                 );
@@ -685,7 +685,7 @@ public class Highscore.VideoFilterDescription : Object {
             string wrap_str = keyfile.get_string (group_name, "Wrap");
             var wrap_mode = GLWrapMode.from_string (wrap_str);
 
-            if (wrap_mode == null) {
+            if (unlikely (wrap_mode == null)) {
                 throw new VideoFilterError.INVALID_WRAP_MODE (
                     "Invalid wrap mode: %s", wrap_str
                 );
@@ -715,7 +715,7 @@ public class Highscore.VideoFilterDescription : Object {
 
         SharedSettingData data = {};
 
-        if (keyfile.has_key (group_name, "Name")) {
+        if (likely (keyfile.has_key (group_name, "Name"))) {
             data.name = keyfile.get_locale_string (group_name, "Name");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -738,10 +738,10 @@ public class Highscore.VideoFilterDescription : Object {
         else
             data.section_title = null;
 
-        if (keyfile.has_key (group_name, "Type")) {
+        if (likely (keyfile.has_key (group_name, "Type"))) {
             string type_str = keyfile.get_string (group_name, "Type");
             var setting_type = VideoFilterSetting.SettingType.from_string (type_str);
-            if (setting_type == null) {
+            if (unlikely (setting_type == null)) {
                 throw new VideoFilterError.INVALID_SETTING (
                     "Setting %s has invalid type %s", uniform, type_str
                 );
@@ -775,7 +775,7 @@ public class Highscore.VideoFilterDescription : Object {
         var group_name = @"Setting $(uniform)";
         bool default_value;
 
-        if (keyfile.has_key (group_name, "Default")) {
+        if (likely (keyfile.has_key (group_name, "Default"))) {
             default_value = keyfile.get_boolean (group_name, "Default");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -803,7 +803,7 @@ public class Highscore.VideoFilterDescription : Object {
             var presentation_str = keyfile.get_string (group_name, "Presentation");
             var pr = VideoFilterSettingNumeric.Presentation.from_string (presentation_str);
 
-            if (pr == null) {
+            if (unlikely (pr == null)) {
                 throw new VideoFilterError.INVALID_SETTING (
                     "Invalid presentation %s for setting %s",
                     presentation_str, uniform
@@ -815,7 +815,7 @@ public class Highscore.VideoFilterDescription : Object {
             presentation = SLIDER;
         }
 
-        if (keyfile.has_key (group_name, "Default")) {
+        if (likely (keyfile.has_key (group_name, "Default"))) {
             default_value = keyfile.get_integer (group_name, "Default");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -823,7 +823,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Minimum")) {
+        if (likely (keyfile.has_key (group_name, "Minimum"))) {
             minimum = keyfile.get_integer (group_name, "Minimum");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -831,7 +831,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Maximum")) {
+        if (likely (keyfile.has_key (group_name, "Maximum"))) {
             maximum = keyfile.get_integer (group_name, "Maximum");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -839,7 +839,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Step")) {
+        if (likely (keyfile.has_key (group_name, "Step"))) {
             step = keyfile.get_integer (group_name, "Step");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -847,19 +847,19 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (minimum > maximum) {
+        if (unlikely (minimum > maximum)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Minimum cannot be larger than maximum for setting %s", uniform
             );
         }
 
-        if (default_value < minimum) {
+        if (unlikely (default_value < minimum)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Default cannot be smaller than minimum for setting %s", uniform
             );
         }
 
-        if (default_value > maximum) {
+        if (unlikely (default_value > maximum)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Default cannot be larger than maximum for setting %s", uniform
             );
@@ -885,7 +885,7 @@ public class Highscore.VideoFilterDescription : Object {
             var presentation_str = keyfile.get_string (group_name, "Presentation");
             var pr = VideoFilterSettingNumeric.Presentation.from_string (presentation_str);
 
-            if (pr == null) {
+            if (unlikely (pr == null)) {
                 throw new VideoFilterError.INVALID_SETTING (
                     "Invalid presentation %s for setting %s",
                     presentation_str, uniform
@@ -897,7 +897,7 @@ public class Highscore.VideoFilterDescription : Object {
             presentation = SLIDER;
         }
 
-        if (keyfile.has_key (group_name, "Default")) {
+        if (likely (keyfile.has_key (group_name, "Default"))) {
             default_value = (float) keyfile.get_double (group_name, "Default");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -905,7 +905,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Minimum")) {
+        if (likely (keyfile.has_key (group_name, "Minimum"))) {
             minimum = (float) keyfile.get_double (group_name, "Minimum");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -913,7 +913,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Maximum")) {
+        if (likely (keyfile.has_key (group_name, "Maximum"))) {
             maximum = (float) keyfile.get_double (group_name, "Maximum");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -921,7 +921,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Step")) {
+        if (likely (keyfile.has_key (group_name, "Step"))) {
             step = (float) keyfile.get_double (group_name, "Step");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -929,19 +929,19 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (minimum > maximum) {
+        if (unlikely (minimum > maximum)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Minimum cannot be larger than maximum for setting %s", uniform
             );
         }
 
-        if (default_value < minimum) {
+        if (unlikely (default_value < minimum)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Default cannot be smaller than minimum for setting %s", uniform
             );
         }
 
-        if (default_value > maximum) {
+        if (unlikely (default_value > maximum)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Default cannot be larger than maximum for setting %s", uniform
             );
@@ -964,7 +964,7 @@ public class Highscore.VideoFilterDescription : Object {
         string[] values;
         string[] value_names;
 
-        if (keyfile.has_key (group_name, "Default")) {
+        if (likely (keyfile.has_key (group_name, "Default"))) {
             default_value = keyfile.get_string (group_name, "Default");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -972,7 +972,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "Values")) {
+        if (likely (keyfile.has_key (group_name, "Values"))) {
             values = keyfile.get_string_list (group_name, "Values");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -980,7 +980,7 @@ public class Highscore.VideoFilterDescription : Object {
             );
         }
 
-        if (keyfile.has_key (group_name, "ValueNames")) {
+        if (likely (keyfile.has_key (group_name, "ValueNames"))) {
             value_names = keyfile.get_locale_string_list (group_name, "ValueNames");
         } else {
             throw new VideoFilterError.INVALID_SETTING (
@@ -991,7 +991,7 @@ public class Highscore.VideoFilterDescription : Object {
         var value_set = new GenericSet<string> (str_hash, str_equal);
 
         foreach (var value in values) {
-            if (value in value_set) {
+            if (unlikely (value in value_set)) {
                 throw new VideoFilterError.INVALID_SETTING (
                     "Duplicate value '%s' in setting %s", value, uniform
                 );
@@ -1000,7 +1000,7 @@ public class Highscore.VideoFilterDescription : Object {
             value_set.add (value);
         }
 
-        if (values.length != value_names.length) {
+        if (unlikely (values.length != value_names.length)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "The number of values and value names doesn't match for setting %s",
                 uniform
@@ -1015,7 +1015,7 @@ public class Highscore.VideoFilterDescription : Object {
             }
         }
 
-        if (index < 0) {
+        if (unlikely (index < 0)) {
             throw new VideoFilterError.INVALID_SETTING (
                 "Default value '%s' for setting %s is not a value",
                 default_value, uniform
@@ -1040,7 +1040,7 @@ public class Highscore.VideoFilterDescription : Object {
 
         float value = 0;
 
-        if (dimension_regex == null) {
+        if (unlikely (dimension_regex == null)) {
             try {
                 dimension_regex = new Regex ("^([0-9]+(\\.[0-9]+)?)(%|px)$");
             } catch (Error e) {
@@ -1049,7 +1049,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         MatchInfo info;
-        if (dimension_regex.match (dimension_str, 0, out info)) {
+        if (likely (dimension_regex.match (dimension_str, 0, out info))) {
             string value_str = info.fetch (1);
             string prefix = info.fetch (3);
 
@@ -1074,7 +1074,7 @@ public class Highscore.VideoFilterDescription : Object {
     private int parse_dimension_px (string dimension_str) throws VideoFilterError {
         int value = 0;
 
-        if (dimension_px_regex == null) {
+        if (unlikely (dimension_px_regex == null)) {
             try {
                 dimension_px_regex = new Regex ("^([0-9]+)px$");
             } catch (Error e) {
@@ -1083,7 +1083,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         MatchInfo info;
-        if (dimension_px_regex.match (dimension_str, 0, out info)) {
+        if (likely (dimension_px_regex.match (dimension_str, 0, out info))) {
             string value_str = info.fetch (1);
 
             value = int.parse (value_str);
@@ -1097,7 +1097,7 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     private Graphene.Vec2 parse_vec2 (string str) throws VideoFilterError {
-        if (vec2_regex == null) {
+        if (unlikely (vec2_regex == null)) {
             try {
                 vec2_regex = new Regex (
                     "^vec2\\(\\s*" +
@@ -1113,7 +1113,7 @@ public class Highscore.VideoFilterDescription : Object {
         float x, y;
 
         MatchInfo info;
-        if (vec2_regex.match (str, 0, out info)) {
+        if (likely (vec2_regex.match (str, 0, out info))) {
             string x_str = info.fetch (1);
             string y_str = info.fetch (2);
 
@@ -1132,7 +1132,7 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     private Graphene.Vec3 parse_vec3 (string str) throws VideoFilterError {
-        if (vec3_regex == null) {
+        if (unlikely (vec3_regex == null)) {
             try {
                 vec3_regex = new Regex (
                     "^vec3\\(\\s*" +
@@ -1149,7 +1149,7 @@ public class Highscore.VideoFilterDescription : Object {
         float x, y, z;
 
         MatchInfo info;
-        if (vec3_regex.match (str, 0, out info)) {
+        if (likely (vec3_regex.match (str, 0, out info))) {
             string x_str = info.fetch (1);
             string y_str = info.fetch (2);
             string z_str = info.fetch (3);
@@ -1170,7 +1170,7 @@ public class Highscore.VideoFilterDescription : Object {
     }
 
     private Graphene.Vec4 parse_vec4 (string str) throws VideoFilterError {
-        if (vec4_regex == null) {
+        if (unlikely (vec4_regex == null)) {
             try {
                 vec4_regex = new Regex (
                     "^vec4\\(\\s*" +
@@ -1188,7 +1188,7 @@ public class Highscore.VideoFilterDescription : Object {
         float x, y, z, w;
 
         MatchInfo info;
-        if (vec4_regex.match (str, 0, out info)) {
+        if (likely (vec4_regex.match (str, 0, out info))) {
             string x_str = info.fetch (1);
             string y_str = info.fetch (2);
             string z_str = info.fetch (3);
@@ -1232,7 +1232,7 @@ public class Highscore.VideoFilterDescription : Object {
     private void ensure_file (string file_path) throws VideoFilterError {
         var file = get_file (file_path);
 
-        if (!file.query_exists ()) {
+        if (unlikely (!file.query_exists ())) {
             throw new VideoFilterError.INVALID_FILE (
                 "File %s doesn't exist", file_path
             );

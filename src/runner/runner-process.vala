@@ -31,7 +31,7 @@ public class Highscore.RunnerProcess : Object {
 
     private SocketConnection? create_connection (SubprocessLauncher launcher, int subprocess_fd) throws Error {
         int sv[2];
-        if (Posix.socketpair (Posix.AF_UNIX, Posix.SOCK_STREAM, 0, sv) != 0)
+        if (unlikely (Posix.socketpair (Posix.AF_UNIX, Posix.SOCK_STREAM, 0, sv) != 0))
             return null;
 
         Unix.set_fd_nonblocking (sv[0], true);
@@ -42,7 +42,7 @@ public class Highscore.RunnerProcess : Object {
         var socket = new Socket.from_fd (sv[0]);
         var conn = SocketConnection.factory_create_connection (socket);
 
-        if (conn != null)
+        if (likely (conn != null))
             assert (conn is UnixConnection);
 
         return conn;
@@ -55,12 +55,10 @@ public class Highscore.RunnerProcess : Object {
         try {
             success = yield process.wait_check_async (cancellable);
         } catch (Error e) {
-            if (e.domain == IOError.quark () && e.code == IOError.CANCELLED) {
+            if (e.domain == IOError.quark () && e.code == IOError.CANCELLED)
                 success = true;
-
-            } else {
+            else
                 message = e.message;
-            }
         }
 
         platform_proxies.remove_all ();
@@ -69,7 +67,7 @@ public class Highscore.RunnerProcess : Object {
         cancellable = null;
         running = false;
 
-        if (success) {
+        if (likely (success)) {
             stopped (null);
             return;
         }

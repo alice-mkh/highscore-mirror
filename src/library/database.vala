@@ -236,7 +236,7 @@ private class Highscore.Database : Object {
 
         bool newly_created = !db_file.query_exists ();
 
-        if (Sqlite.Database.open (path, out database) != Sqlite.OK)
+        if (unlikely (Sqlite.Database.open (path, out database) != Sqlite.OK))
             throw new DatabaseError.COULDNT_OPEN ("Couldn’t open the database for “%s”.", path);
 
         int version = 0;
@@ -254,7 +254,7 @@ private class Highscore.Database : Object {
                 return 0;
             });
 
-            if (version < VERSION) {
+            if (unlikely (version < VERSION)) {
                 message ("Updating database from version %d to %d", version, VERSION);
 
                 DatabaseUtils.begin_transaction (database);
@@ -367,7 +367,7 @@ private class Highscore.Database : Object {
         if (metadata != null) {
             int required_version = metadata.get_version ();
 
-            if (version != required_version) {
+            if (unlikely (version != required_version)) {
                 throw new DatabaseError.INVALID_GAME (
                     "Wrong metadata version %d, should be %d",
                     version, required_version
@@ -411,13 +411,13 @@ private class Highscore.Database : Object {
 
         var result = add_game_query.step ();
 
-        if (result == Sqlite.CONSTRAINT) {
+        if (unlikely (result == Sqlite.CONSTRAINT)) {
             if (transaction)
                 DatabaseUtils.rollback (database);
             return false;
         }
 
-        if (result != Sqlite.DONE) {
+        if (unlikely (result != Sqlite.DONE)) {
             if (transaction)
                 DatabaseUtils.rollback (database);
 
@@ -443,13 +443,13 @@ private class Highscore.Database : Object {
 
             result = add_media_query.step ();
 
-            if (result == Sqlite.CONSTRAINT) {
+            if (unlikely (result == Sqlite.CONSTRAINT)) {
                 if (transaction)
                     DatabaseUtils.rollback (database);
                 return false;
             }
 
-            if (result != Sqlite.DONE) {
+            if (unlikely (result != Sqlite.DONE)) {
                 if (transaction)
                     DatabaseUtils.rollback (database);
 
@@ -484,7 +484,7 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_text (update_game_query, "$METADATA", metadata);
         DatabaseUtils.bind_int (update_game_query, "$METADATA_VERSION", metadata_version);
 
-        if (update_game_query.step () != Sqlite.DONE) {
+        if (unlikely (update_game_query.step () != Sqlite.DONE)) {
             DatabaseUtils.rollback (database);
 
             throw new DatabaseError.EXECUTION_FAILED (
@@ -503,7 +503,7 @@ private class Highscore.Database : Object {
             DatabaseUtils.bind_text (update_media_query, "$PATH", path);
             DatabaseUtils.bind_text (update_media_query, "$EXTRA_PATHS", extra_paths);
 
-            if (update_media_query.step () != Sqlite.DONE) {
+            if (unlikely (update_media_query.step () != Sqlite.DONE)) {
                 DatabaseUtils.rollback (database);
 
                 throw new DatabaseError.EXECUTION_FAILED (
@@ -662,10 +662,10 @@ private class Highscore.Database : Object {
         DatabaseUtils.bind_text (remove_game_query, "$UID", uid);
 
         var result = remove_game_query.step ();
-        if (result == Sqlite.ROW)
+        if (likely (result == Sqlite.ROW))
             return;
 
-        if (result != Sqlite.DONE)
+        if (unlikely (result != Sqlite.DONE))
             throw new DatabaseError.EXECUTION_FAILED ("Failed to delete game '%s'", uid);
     }
 
@@ -675,13 +675,13 @@ private class Highscore.Database : Object {
         string? extra_paths_str
     ) throws DatabaseError {
         var file = File.new_for_path (path);
-        if (!file.query_exists ())
+        if (unlikely (!file.query_exists ()))
             throw new DatabaseError.INVALID_GAME ("File doesn't exist %s", path);
 
         var extra_paths = deserialize_extra_paths (extra_paths_str);
         foreach (var extra_path in extra_paths) {
             var extra_file = File.new_for_path (extra_path);
-            if (!extra_file.query_exists ())
+            if (unlikely (!extra_file.query_exists ()))
                 throw new DatabaseError.INVALID_GAME ("Extra file doesn't exist %s", path);
         }
 
@@ -741,7 +741,7 @@ private class Highscore.Database : Object {
 
         var result = update_title_query.step ();
 
-        if (result != Sqlite.DONE) {
+        if (unlikely (result != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't rename game '%s' to '%s'",
                 game.title, title
@@ -753,7 +753,7 @@ private class Highscore.Database : Object {
         remove_title_query.reset ();
         DatabaseUtils.bind_text (remove_title_query, "$UID", game.uid);
 
-        if (remove_title_query.step () != Sqlite.DONE) {
+        if (unlikely (remove_title_query.step () != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't reset title for the game '%s'",
                 game.title
@@ -790,7 +790,7 @@ private class Highscore.Database : Object {
 
         var result = update_recent_query.step ();
 
-        if (result != Sqlite.DONE) {
+        if (unlikely (result != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't update last played time for '%s' to '%s'",
                 game.title, last_played
@@ -805,7 +805,7 @@ private class Highscore.Database : Object {
 
         var result = update_played_time_query.step ();
 
-        if (result != Sqlite.DONE) {
+        if (unlikely (result != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't update played time for '%s' to %lld",
                 game.title, game.played_time
@@ -817,7 +817,7 @@ private class Highscore.Database : Object {
         remove_recent_query.reset ();
         DatabaseUtils.bind_text (remove_recent_query, "$UID", game.uid);
 
-        if (remove_recent_query.step () != Sqlite.DONE) {
+        if (unlikely (remove_recent_query.step () != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't remove game '%s' from recent", game.title
             );
@@ -830,7 +830,7 @@ private class Highscore.Database : Object {
 
         var result = star_game_query.step ();
 
-        if (result != Sqlite.DONE) {
+        if (unlikely (result != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't star game '%s'", game.title
             );
@@ -843,7 +843,7 @@ private class Highscore.Database : Object {
 
         var result = unstar_game_query.step ();
 
-        if (result != Sqlite.DONE) {
+        if (unlikely (result != Sqlite.DONE)) {
             throw new DatabaseError.EXECUTION_FAILED (
                 "Couldn't star game '%s'", game.title
             );

@@ -9,7 +9,7 @@ namespace Highscore.Nes {
     }
 
     public GameData find_game_data (string sha1) {
-        if (db == null)
+        if (unlikely (db == null))
             db = new GameDatabase ("nes-game-data");
 
         if (!db.has_record (sha1))

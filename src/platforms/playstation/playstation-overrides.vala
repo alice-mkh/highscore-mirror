@@ -74,7 +74,7 @@ namespace Highscore.PlayStation.Overrides {
     }
 
     public string[]? get_disc_set (string disc_id) {
-        if (disc_sets_db == null)
+        if (unlikely (disc_sets_db == null))
             disc_sets_db = new GameDatabase ("playstation-disc-sets");
 
         if (!disc_sets_db.has_record (disc_id))
@@ -84,7 +84,7 @@ namespace Highscore.PlayStation.Overrides {
     }
 
     public string? get_disc_id (string checksum) {
-        if (missing_id_db == null)
+        if (unlikely (missing_id_db == null))
             missing_id_db = new GameDatabase ("playstation-missing-ids");
 
         if (!missing_id_db.has_record (checksum))
@@ -94,7 +94,7 @@ namespace Highscore.PlayStation.Overrides {
     }
 
     public Quirks get_quirks (string disc_id) {
-        if (quirks_db == null)
+        if (unlikely (quirks_db == null))
             quirks_db = new GameDatabase ("playstation-quirks");
 
         if (!quirks_db.has_record (disc_id))
@@ -103,21 +103,21 @@ namespace Highscore.PlayStation.Overrides {
         var str = quirks_db.get_string (disc_id);
         var quirks = Quirks.from_string (str);
 
-        if (quirks == null)
+        if (unlikely (quirks == null))
             error ("Invalid quirks: %s", str);
 
         return quirks;
     }
 
     public bool get_needs_sbi (string disc_id) {
-        if (sbi_db == null)
+        if (unlikely (sbi_db == null))
             sbi_db = new GameDatabase ("playstation-sbi-games");
 
         return sbi_db.has_record (disc_id);
     }
 
     public ControllerFlags get_controllers (string disc_id) {
-        if (controllers_db == null)
+        if (unlikely (controllers_db == null))
             controllers_db = new GameDatabase ("playstation-controllers");
 
         if (!controllers_db.has_record (disc_id))
@@ -126,7 +126,7 @@ namespace Highscore.PlayStation.Overrides {
         var str = controllers_db.get_string (disc_id);
         var flags = ControllerFlags.from_string (str);
 
-        if (flags == null)
+        if (unlikely (flags == null))
             error ("Invalid controllers: %s", str);
 
         return flags;

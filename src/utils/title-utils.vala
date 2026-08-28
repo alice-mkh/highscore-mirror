@@ -75,7 +75,7 @@ namespace Highscore.TitleUtils {
     public string get_title (string name) {
         string filtered_name;
 
-        if (number_regex == null || article_regex == null)
+        if (unlikely (number_regex == null || article_regex == null))
             init_regexes ();
 
         FileUtils.split_filename (name, out filtered_name, null);

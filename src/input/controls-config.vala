@@ -165,7 +165,7 @@ public class Highscore.ControlsConfig : Object {
                 } else {
                     layout = GamepadLayout.from_string (qualifier);
 
-                    if (!is_defaults && layout != null) {
+                    if (unlikely (!is_defaults && layout != null)) {
                         throw new BindingError.INVALID_GAMEPAD (
                             "User controls cannot define bindings for gamepad types"
                         );
@@ -191,7 +191,7 @@ public class Highscore.ControlsConfig : Object {
                     continue;
                 }
 
-                if (is_defaults) {
+                if (unlikely (is_defaults)) {
                     throw new BindingError.INVALID_GAMEPAD (
                         "Default controls cannot have bindings for specific gamepads"
                     );
@@ -211,7 +211,7 @@ public class Highscore.ControlsConfig : Object {
             var control = keyfile.get_string (group, key);
             var keyboard_key = Keyboard.Key.parse (key);
 
-            if (keyboard_key == NONE)
+            if (unlikely (keyboard_key == NONE))
                 warning ("Unknown key: %s", key);
             else
                 bindings.bind (keyboard_key, control.strip ());
@@ -273,7 +273,7 @@ public class Highscore.ControlsConfig : Object {
                 if (parts.length > 1) {
                     dir = InputDirection.from_string (parts[1]);
 
-                    if (dir == null) {
+                    if (unlikely (dir == null)) {
                         throw new BindingError.INVALID_CONTROL (
                             "Invalid stick direction: %s", parts[1]
                         );
@@ -285,7 +285,7 @@ public class Highscore.ControlsConfig : Object {
                 continue;
             }
 
-            if (parts.length > 1) {
+            if (unlikely (parts.length > 1)) {
                 throw new BindingError.INVALID_CONTROL (
                     "Invalid control: %s", key
                 );

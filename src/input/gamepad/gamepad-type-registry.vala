@@ -55,7 +55,7 @@ public class Highscore.GamepadTypeRegistry : Object {
     }
 
     public static GamepadTypeRegistry get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new GamepadTypeRegistry ();
 
         return instance;

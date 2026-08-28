@@ -10,7 +10,7 @@ public class Highscore.PlatformProperties : Adw.Bin {
     protected void resize_dialog () {
         var dialog = get_dialog ();
 
-        if (dialog != null)
+        if (likely (dialog != null))
             dialog.resize ();
     }
 }

@@ -299,7 +299,7 @@ public class Highscore.Application : Adw.Application {
         var window = new StandaloneWindow (this);
         window.present ();
 
-        if (LibraryUtils.has_library_dir ())
+        if (likely (LibraryUtils.has_library_dir ()))
             yield load_games ();
 
         var loader = new GameLoader ();
@@ -321,7 +321,7 @@ public class Highscore.Application : Adw.Application {
                 return;
             }
 
-            if (error != null) {
+            if (unlikely (error != null)) {
                 try {
                     throw error;
                 } catch (GameLoaderError.MISSING_MEDIA e) {
@@ -411,7 +411,7 @@ public class Highscore.Application : Adw.Application {
 
         var game = Library.get_instance ().find_game_by_uid (uid);
 
-        if (game == null) {
+        if (unlikely (game == null)) {
             print ("No game found with uid: %s\n", uid);
             return;
         }
@@ -491,7 +491,7 @@ public class Highscore.Application : Adw.Application {
     }
 
     public async void show_help (string page) {
-        if (active_window == null)
+        if (unlikely (active_window == null))
             return;
 
         var uri = @"help:$(Config.APPLICATION_ID)/$page";

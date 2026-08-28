@@ -10,7 +10,7 @@ namespace Highscore.PcEngine.Databases {
     private static GameDatabase? sgx_db;
 
     public SuperGrafxSupport get_supergrafx_support (Game game) {
-        if (sgx_db == null)
+        if (unlikely (sgx_db == null))
             sgx_db = new GameDatabase ("supergrafx-games");
 
         var md5 = game.uid.replace ("pc-engine-cd-", "").replace ("pc-engine-", "");

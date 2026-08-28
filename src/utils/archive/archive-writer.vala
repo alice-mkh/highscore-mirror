@@ -62,7 +62,7 @@ public class Highscore.ArchiveWriter : Object {
         else
             entry.set_filetype (IFREG);
 
-        if (archive.write_header (entry) != OK) {
+        if (unlikely (archive.write_header (entry) != OK)) {
             throw new ArchiveError.WRITE_HEADER_FAILED (
                 "Failed to write “%s”: %s (%d)",
                 file.get_path (),
@@ -162,7 +162,7 @@ public class Highscore.ArchiveWriter : Object {
         if (cancellable != null && cancellable.is_cancelled ())
             return;
 
-        if (archive.open_filename (destination.get_path ()) == FAILED) {
+        if (unlikely (archive.open_filename (destination.get_path ()) == FAILED)) {
             throw new ArchiveError.OPEN_ARCHIVE_FAILED (
                 "Failed to open file for writing"
             );
@@ -182,7 +182,7 @@ public class Highscore.ArchiveWriter : Object {
             write_file_recursively (data.file, data.parent);
         }
 
-        if (archive.close () != OK) {
+        if (unlikely (archive.close () != OK)) {
             destination.delete ();
 
             throw new ArchiveError.CLOSE_ARCHIVE_FAILED (
@@ -231,7 +231,7 @@ public class Highscore.ArchiveWriter : Object {
 
         thread = null;
 
-        if (error != null)
+        if (unlikely (error != null))
             throw error;
     }
 }

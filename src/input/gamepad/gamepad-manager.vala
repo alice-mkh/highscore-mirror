@@ -14,7 +14,7 @@ public class Highscore.GamepadManager : Object {
     public signal void gamepad_forgotten (Gamepad gamepad, uint index);
 
     public static GamepadManager get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new GamepadManager ();
 
         return instance;

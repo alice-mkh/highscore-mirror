@@ -75,7 +75,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         int major, minor;
         context.get_version (out major, out minor);
 
-        if (major_version * 10 + minor_version > major * 10 + minor) {
+        if (unlikely (major_version * 10 + minor_version > major * 10 + minor)) {
             unrealize ();
 
             throw new Hs.GLContextError.INCOMPATIBLE_VERSION (
@@ -159,7 +159,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
             }
 
             var status = glCheckFramebufferStatus (GL_FRAMEBUFFER);
-            if (status != GL_FRAMEBUFFER_COMPLETE)
+            if (unlikely (status != GL_FRAMEBUFFER_COMPLETE))
                 critical ("Framebuffer not complete: %d", (int) status);
 
             glBindTexture (GL_TEXTURE_2D, 0);
@@ -173,14 +173,14 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
             data.buffer.lock ();
 
-            if (data.dmabuf != null)
+            if (likely (data.dmabuf != null))
                 data.buffer.resize (0);
             else
                 data.buffer.resize (height * width * 4);
 
             data.buffer.unlock ();
 
-            if (data.dmabuf != null)
+            if (likely (data.dmabuf != null))
                 dmabufs += data.dmabuf;
         }
 
@@ -191,17 +191,17 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
     public void unrealize () {
         foreach (var data in buffer_data) {
-            if (data.texture > 0) {
+            if (likely (data.texture > 0)) {
                 glDeleteTextures (1, (GLuint[]) &data.texture);
                 data.texture = 0;
             }
 
-            if (data.renderbuffer > 0) {
+            if (likely (data.renderbuffer > 0)) {
                 glDeleteRenderbuffers (1, (GLuint[]) &data.renderbuffer);
                 data.renderbuffer = 0;
             }
 
-            if (data.framebuffer > 0) {
+            if (likely (data.framebuffer > 0)) {
                 glDeleteFramebuffers (1, (GLuint[]) &data.framebuffer);
                 data.framebuffer = 0;
             }
@@ -213,7 +213,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public uint get_default_framebuffer () {
-        if (current_buffer < 0) {
+        if (unlikely (current_buffer < 0)) {
             warning ("Calling get_default_framebuffer() outside of a frame");
             return buffer_data[0].framebuffer;
         }
@@ -226,7 +226,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     }
 
     public void swap_buffers () {
-        if (current_buffer < 0)
+        if (unlikely (current_buffer < 0))
             return;
 
         glFlush ();
@@ -236,7 +236,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
 
         buffer.lock ();
 
-        if (data.dmabuf != null) {
+        if (likely (data.dmabuf != null)) {
             // UI process already got the data, nothing to do here
         } else {
             // Slow path, read pixels into the same framebuffer as for
@@ -288,14 +288,14 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     // Frontend functions
 
     public void start_frame (int which) {
-        if (width == 0 || height == 0 || context == null)
+        if (unlikely (width == 0 || height == 0 || context == null))
             return;
 
         current_buffer = which;
     }
 
     public bool end_frame (int frame_number, int next_buffer) {
-        if (width == 0 || height == 0)
+        if (unlikely (width == 0 || height == 0))
             return false;
 
         var buffer = buffer_data[current_buffer].buffer;
@@ -304,7 +304,7 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         buffer.lock ();
         bool ret = invalidated;
 
-        if (invalidated) {
+        if (likely (invalidated)) {
             buffer.set_frame_data (
                 frame_number,
                 R8G8B8X8, area, width * 4, 0, FLIPPED in flags,

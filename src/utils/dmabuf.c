@@ -71,13 +71,13 @@ highscore_dmabuf_export_dmabuf (GLuint        texture,
                                           &num_planes,
                                           modifier);
 
-  if (!result) {
+  if (G_UNLIKELY (!result)) {
     g_warning ("eglExportDMABUFImageQueryMESA failed");
     eglDestroyImage (display, image);
     return FALSE;
   }
 
-  if (num_planes > 1) {
+  if (G_UNLIKELY (num_planes > 1)) {
     g_warning ("Multi-planar textures are not supported"); // TODO
     eglDestroyImage (display, image);
     return FALSE;
@@ -88,7 +88,7 @@ highscore_dmabuf_export_dmabuf (GLuint        texture,
                                      fd,
                                      stride,
                                      offset);
-  if (!result) {
+  if (G_UNLIKELY (!result)) {
     g_warning ("eglExportDMABUFImageMESA failed");
     eglDestroyImage (display, image);
     return FALSE;

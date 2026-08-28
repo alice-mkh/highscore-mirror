@@ -812,7 +812,7 @@ public class Highscore.VideoFilter : Object {
                 }
 
                 // Too many frames elapsed, just invalidate them all
-                if (frames_elapsed > screen.history.length) {
+                if (unlikely (frames_elapsed > screen.history.length)) {
                     screen.framebuffer.set_data<bool> ("invalidated", true);
 
                     foreach (unowned var fb in screen.history)

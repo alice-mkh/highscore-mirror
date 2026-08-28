@@ -5,7 +5,7 @@ public class Highscore.ControllerSelector : Adw.Bin {
     public Game? game { get; set; }
     public bool has_multiple {
         get {
-            if (dropdown.model == null)
+            if (unlikely (dropdown.model == null))
                 return false;
 
             return dropdown.model.get_n_items () > 1;

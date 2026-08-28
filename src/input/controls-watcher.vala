@@ -7,7 +7,7 @@ public class Highscore.ControlsWatcher : Object {
     private static ControlsWatcher instance;
 
     public static ControlsWatcher get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new ControlsWatcher ();
 
         return instance;

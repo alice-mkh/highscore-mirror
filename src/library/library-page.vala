@@ -508,8 +508,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         var library_file = File.new_for_path (library_path);
 
         var root = get_root ();
-
-        if (root == null)
+        if (unlikely (root == null))
             return;
 
         var window = root as Gtk.Window;

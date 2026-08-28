@@ -81,7 +81,7 @@ public class Highscore.OverlayDescription : Object {
             string[] layout_names = {};
             layouts = {};
 
-            if (keyfile.has_key ("Metadata", "Layouts")) {
+            if (likely (keyfile.has_key ("Metadata", "Layouts"))) {
                 layout_names = keyfile.get_string_list ("Metadata", "Layouts");
             } else {
                 throw new OverlayError.MISSING_LAYOUTS (
@@ -95,7 +95,7 @@ public class Highscore.OverlayDescription : Object {
                 var layout = try_parse_layout (keyfile, layout_name);
 
                 if (layout.condition == null) {
-                    if (has_default_layout) {
+                    if (unlikely (has_default_layout)) {
                         throw new OverlayError.INVALID_CONDITION (
                             "Non-default layouts must have a condition"
                         );
@@ -106,7 +106,7 @@ public class Highscore.OverlayDescription : Object {
                 }
 
                 if (layout.name != null) {
-                    if (layout.name in layout_names_set) {
+                    if (unlikely (layout.name in layout_names_set)) {
                         throw new OverlayError.DUPLICATE_LAYOUT_NAME (
                             "Duplicate layout name: %s", layout.name
                         );
@@ -118,7 +118,7 @@ public class Highscore.OverlayDescription : Object {
                 layouts += layout;
             }
 
-            if (!has_default_layout)
+            if (unlikely (!has_default_layout))
                 throw new OverlayError.INVALID_CONDITION ("Missing default layout");
         } catch (KeyFileError e) {
             throw new OverlayError.INVALID_OVERLAY ("Invalid overlay: %s", e.message);
@@ -145,7 +145,7 @@ public class Highscore.OverlayDescription : Object {
         if (keyfile.has_key (group_name, "Condition")) {
             ret.condition = keyfile.get_string (group_name, "Condition");
 
-            if (Adw.BreakpointCondition.parse (ret.condition) == null)
+            if (unlikely (Adw.BreakpointCondition.parse (ret.condition) == null))
                 throw new OverlayError.INVALID_CONDITION ("Invalid condition: %s", ret.condition);
         } else {
             ret.condition = null;
@@ -181,11 +181,10 @@ public class Highscore.OverlayDescription : Object {
         else
             inset_plane_names[InputDirection.RIGHT] = null;
 
-        if (keyfile.has_key (group_name, "Planes")) {
+        if (keyfile.has_key (group_name, "Planes"))
             plane_names = keyfile.get_string_list (group_name, "Planes");
-        } else {
+        else
             plane_names = {};
-        }
 
         foreach (var plane_name in plane_names) {
             var data = try_parse_plane (keyfile, name, plane_name);
@@ -212,7 +211,7 @@ public class Highscore.OverlayDescription : Object {
             try {
                 default_file = lookup_file (layout_path);
 
-                if (!default_file.query_exists ()) {
+                if (unlikely (!default_file.query_exists ())) {
                     throw new OverlayError.INVALID_PATH (
                         "File %s doesn't exist", layout_path
                     );
@@ -222,7 +221,7 @@ public class Highscore.OverlayDescription : Object {
                     "Failed to get layout path: %s", e.message
                 );
             }
-        } else if (planes.length > 0) {
+        } else if (unlikely (planes.length > 0)) {
             throw new OverlayError.INVALID_PATH (
                 "Path is not specified"
             );
@@ -244,7 +243,7 @@ public class Highscore.OverlayDescription : Object {
 
                     files += f;
 
-                    if (!f.query_exists ()) {
+                    if (unlikely (!f.query_exists ())) {
                         throw new OverlayError.INVALID_PATH (
                             "File %s doesn't exist", layout_path
                         );
@@ -290,7 +289,7 @@ public class Highscore.OverlayDescription : Object {
         if (keyfile.has_key (group_name, "MinScale")) {
             ret.min_scale = keyfile.get_double (group_name, "MinScale");
 
-            if (ret.min_scale <= 0.0)
+            if (unlikely (ret.min_scale <= 0.0))
                 throw new OverlayError.INVALID_SCALE ("Minimum scale must be greater than 0");
         } else {
             ret.min_scale = 1.0;
@@ -299,7 +298,7 @@ public class Highscore.OverlayDescription : Object {
         if (keyfile.has_key (group_name, "MaxScale")) {
             ret.max_scale = keyfile.get_double (group_name, "MaxScale");
 
-            if (ret.max_scale <= 0.0)
+            if (unlikely (ret.max_scale <= 0.0))
                 throw new OverlayError.INVALID_SCALE ("Maximum scale must be greater than 0");
         } else {
             ret.max_scale = 2.0;
@@ -371,7 +370,7 @@ public class Highscore.OverlayDescription : Object {
                 var type_str = keyfile.get_string (control_group_name, "Type").strip ();
                 var type = Control.ControlType.from_string (type_str);
 
-                if (type == null || type == POINTER) {
+                if (unlikely (type == null || type == POINTER)) {
                     throw new OverlayError.INVALID_CONTROL_TYPE (
                         "Invalid control type: %s", type_str
                     );
@@ -390,7 +389,7 @@ public class Highscore.OverlayDescription : Object {
 
         if (keyfile.has_group (control_group_name)) {
             if (keyfile.has_key (control_group_name, "Hitbox")) {
-                if (ret.type != BUTTON)
+                if (unlikely (ret.type != BUTTON))
                     throw new OverlayError.INVALID_KEY ("Hitbox can only specified for buttons");
 
                 var hitbox = keyfile.get_string (control_group_name, "Hitbox").strip ();

@@ -9,7 +9,7 @@ highscore_gl_utils_get_vendor (void)
 {
   EGLDisplay display = eglGetCurrentDisplay ();
 
-  if (display)
+  if (G_LIKELY (display))
     return g_strdup (eglQueryString (display, EGL_VENDOR));
 
   return NULL;

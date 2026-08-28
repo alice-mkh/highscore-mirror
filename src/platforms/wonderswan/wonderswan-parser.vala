@@ -23,7 +23,7 @@ public class Highscore.WonderSwan.Parser : GameParser {
         );
         int64 size = info.get_size ();
 
-        if (size < HEADER_LENGTH) {
+        if (unlikely (size < HEADER_LENGTH)) {
             parser_debug ("File is too short, discarding");
             return false;
         }
@@ -31,7 +31,7 @@ public class Highscore.WonderSwan.Parser : GameParser {
         stream.seek (size - HEADER_LENGTH, SET);
 
         uint8 magic = stream.read_byte ();
-        if (magic != MAGIC_NUMBER) {
+        if (unlikely (magic != MAGIC_NUMBER)) {
             parser_debug ("Magic file mismatch, discarding");
             return false;
         }

@@ -57,10 +57,10 @@ namespace Highscore.CdUtils {
         unowned uint8[] sector_data;
 
         for (int i = start; i < length; i++) {
-            if (!track.read_sector (i, false, sector))
+            if (unlikely (!track.read_sector (i, false, sector)))
                 continue;
 
-            if (!sector.get_data (out sector_data))
+            if (unlikely (!sector.get_data (out sector_data)))
                 continue;
 
             crc = CrcUtils.calculate_crc32_fast (crc, sector_data, true);

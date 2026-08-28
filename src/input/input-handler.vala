@@ -67,7 +67,7 @@ public class Highscore.InputHandler : Object {
         var watcher = ControlsWatcher.get_instance ();
         watcher.controls_changed.connect (controls_changed_cb);
 
-        if (runner.game != null)
+        if (likely (runner.game != null))
             watcher.game_controls_changed.connect (game_controls_changed_cb);
     }
 
@@ -79,7 +79,7 @@ public class Highscore.InputHandler : Object {
         var watcher = ControlsWatcher.get_instance ();
         watcher.controls_changed.disconnect (controls_changed_cb);
 
-        if (runner.game != null)
+        if (likely (runner.game != null))
             watcher.game_controls_changed.disconnect (game_controls_changed_cb);
     }
 
@@ -225,7 +225,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_button_pressed_cb (Gamepad gamepad, Gamepad.Button button) {
-        if (!running)
+        if (unlikely (!running))
             return;
 
         if (button == HOME) {
@@ -240,7 +240,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_button_released_cb (Gamepad gamepad, Gamepad.Button button) {
-        if (!running)
+        if (unlikely (!running))
             return;
 
         if (button == HOME)
@@ -253,7 +253,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_trigger_moved_cb (Gamepad gamepad, Gamepad.Trigger trigger, double pressure) {
-        if (!running)
+        if (unlikely (!running))
             return;
 
         var handler = gamepad_handlers[gamepad];
@@ -263,7 +263,7 @@ public class Highscore.InputHandler : Object {
     }
 
     private void gamepad_stick_moved_cb (Gamepad gamepad, Gamepad.Stick stick, double x, double y) {
-        if (!running)
+        if (unlikely (!running))
             return;
 
         var handler = gamepad_handlers[gamepad];
@@ -322,7 +322,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
-        if (!running || pointer_player < 0)
+        if (unlikely (!running || pointer_player < 0))
             return Gdk.EVENT_PROPAGATE;
 
         var handler = player_data[pointer_player].handler;
@@ -330,7 +330,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void drag_update (double x, double y) {
-        if (!running || pointer_player < 0)
+        if (unlikely (!running || pointer_player < 0))
             return;
 
         var handler = player_data[pointer_player].handler;
@@ -338,7 +338,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void drag_end () {
-        if (!running || pointer_player < 0)
+        if (unlikely (!running || pointer_player < 0))
             return;
 
         var handler = player_data[pointer_player].handler;
@@ -350,7 +350,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void touch_button_pressed (string element) {
-        if (!running || touch_player < 0)
+        if (unlikely (!running || touch_player < 0))
             return;
 
         if (element == "menu")
@@ -361,7 +361,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void touch_button_released (string element) {
-        if (!running || touch_player < 0)
+        if (unlikely (!running || touch_player < 0))
             return;
 
         if (element == "menu") {
@@ -374,7 +374,7 @@ public class Highscore.InputHandler : Object {
     }
 
     public void touch_stick_moved (string element, double x, double y) {
-        if (!running || touch_player < 0)
+        if (unlikely (!running || touch_player < 0))
             return;
 
         var handler = player_data[touch_player].handler;

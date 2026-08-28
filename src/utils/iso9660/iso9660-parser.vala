@@ -44,13 +44,13 @@ public class Highscore.ISO9660.Parser : Object {
         unowned uint8[] sector_data;
 
         for (uint i = 0; i < length; i++) {
-            if (!read_sector (address + i, sector)) {
+            if (unlikely (!read_sector (address + i, sector))) {
                 throw new ParserError.CANNOT_READ_SECTOR (
                     "Failed to read sector %u", address
                 );
             }
 
-            if (!sector.get_data (out sector_data)) {
+            if (unlikely (!sector.get_data (out sector_data))) {
                 throw new ParserError.CANNOT_READ_SECTOR (
                     "Failed to extract data from the sector %u", address
                 );
@@ -71,13 +71,13 @@ public class Highscore.ISO9660.Parser : Object {
         uint i = 0;
 
         while (buffer.length < length * block_size) {
-            if (!read_sector (address + i, sector)) {
+            if (unlikely (!read_sector (address + i, sector))) {
                 throw new ParserError.CANNOT_READ_SECTOR (
                     "Failed to read sector %u", address
                 );
             }
 
-            if (!sector.get_data (out sector_data)) {
+            if (unlikely (!sector.get_data (out sector_data))) {
                 throw new ParserError.CANNOT_READ_SECTOR (
                     "Failed to extract data from the sector %u", address
                 );

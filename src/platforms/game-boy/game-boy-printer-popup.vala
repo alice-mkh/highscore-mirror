@@ -40,7 +40,7 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
             );
             var file_type = info.get_file_type ();
 
-            if (file_type != DIRECTORY) {
+            if (unlikely (file_type != DIRECTORY)) {
                 throw new ScreenshotError.NOT_A_DIRECTORY (
                     "Destination is not a folder"
                 );
@@ -108,7 +108,7 @@ public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
             return;
         }
 
-        if (file == null)
+        if (unlikely (file == null))
             return;
 
         var launcher = new Gtk.FileLauncher (file) {

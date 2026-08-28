@@ -108,8 +108,7 @@ public class Highscore.SnapshotList : Adw.Bin {
     [GtkCallback]
     private void items_changed_cb () {
         var model = selection.model as PlaceholderModel;
-
-        if (model == null)
+        if (unlikely (model == null))
             return;
 
         bool empty = selection.get_n_items () == (model.placeholder_enabled ? 1 : 0);

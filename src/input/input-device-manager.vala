@@ -69,7 +69,7 @@ public class Highscore.InputDeviceManager : Object {
     public bool touch_enabled { get; set; }
 
     public static InputDeviceManager get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new InputDeviceManager ();
 
         return instance;

@@ -65,7 +65,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
         var info = file.query_info (FileAttribute.STANDARD_SIZE, NONE);
         int64 size = info.get_size ();
 
-        if (size < OFFSET + SIZE) {
+        if (unlikely (size < OFFSET + SIZE)) {
             parser_debug ("File is too small, discarding");
             return false;
         }
@@ -118,7 +118,7 @@ public class Highscore.MegaDrive.Parser : GameParser {
         var list = FirmwareManager.get_instance ().list_firmware_for_platform (mcd_platform);
 
         // Mega-CD firmware ROMs are valid MD ROMs, but we should skip them
-        if (list.matches (checksum, null))
+        if (unlikely (list.matches (checksum, null)))
             return false;
 
         parser_debug ("Found metadata: serial '%s', devices '%s'", serial, devices);

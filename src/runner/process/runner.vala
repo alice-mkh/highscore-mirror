@@ -130,7 +130,7 @@ public class Highscore.Runner : Object {
     }
 
     private bool run_frame () {
-        if (main_loop == 0)
+        if (unlikely (main_loop == 0))
             return false;
 
         int64 frame_time = get_monotonic_time ();
@@ -152,10 +152,7 @@ public class Highscore.Runner : Object {
         core.poll_input (state);
         core.run_frame ();
 
-        int frame_number = last_frame + 1;
-
-        if (frame_number == SharedVideoBuffer.MAX_FRAME_NUMBER)
-            frame_number = 0;
+        int frame_number = (last_frame + 1) % (int) SharedVideoBuffer.MAX_FRAME_NUMBER;
 
         last_frame = frame_number;
 
@@ -163,7 +160,7 @@ public class Highscore.Runner : Object {
 
         int next_buffer = (current_buffer + 1) % video_buffers.length;
 
-        if (renderer != null && renderer.end_frame (frame_number, next_buffer)) {
+        if (likely (renderer != null && renderer.end_frame (frame_number, next_buffer))) {
             video_buffer.lock ();
             video_buffer.set_region (core.get_region ());
             video_buffer.set_aspect_ratio (core.get_aspect_ratio ());
@@ -191,7 +188,7 @@ public class Highscore.Runner : Object {
         update_frame_time_history (frame_time);
         double average_frame_time = get_frame_time_average ();
 
-        if (frame_time_index == 1) {
+        if (unlikely (frame_time_index == 1)) {
             double actual_fps = 1000000.0 / average_frame_time;
 
             performance_report (actual_fps, frame_rate);

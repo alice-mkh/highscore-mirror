@@ -175,15 +175,15 @@ public class Highscore.FastBlurBin : Adw.Bin {
             }
         };
 
-        if (blurred_texture != null &&
-            (blurred_texture.width != (int) scaled_bounds.size.width ||
-             blurred_texture.height != (int) scaled_bounds.size.height)) {
+        if (unlikely (blurred_texture != null &&
+                      (blurred_texture.width != (int) scaled_bounds.size.width ||
+                       blurred_texture.height != (int) scaled_bounds.size.height))) {
             blurred_texture = null;
         }
 
         bool invalidated = false;
 
-        if (blurred_texture == null) {
+        if (unlikely (blurred_texture == null)) {
             var renderer = get_native ().get_renderer ();
 
             var snapshot2 = new Gtk.Snapshot ();
@@ -219,9 +219,8 @@ public class Highscore.FastBlurBin : Adw.Bin {
             invalidated = true;
         }
 
-        if (cached_texture != null &&
-            (cached_texture.width != w ||
-             cached_texture.height != h)) {
+        if (unlikely (cached_texture != null &&
+                      (cached_texture.width != w || cached_texture.height != h))) {
             cached_texture = null;
         }
 

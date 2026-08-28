@@ -325,7 +325,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         out int minimum_baseline,
         out int natural_baseline
     ) {
-        if (handle == null) {
+        if (unlikely (handle == null)) {
             minimum = natural = 0;
             minimum_baseline = natural_baseline = -1;
             return;
@@ -370,7 +370,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        if (handle == null)
+        if (unlikely (handle == null))
             return;
 
         double image_width, image_height;
@@ -392,7 +392,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     private void reload_image () {
-        if (file == null) {
+        if (unlikely (file == null)) {
             handle = null;
             queue_resize ();
             return;
@@ -409,7 +409,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (handle == null)
+        if (unlikely (handle == null))
             return;
 
         var fg_color = get_color ();

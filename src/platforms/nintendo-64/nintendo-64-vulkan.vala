@@ -13,7 +13,7 @@ namespace Highscore.Nintendo64.Vulkan {
     private extern LLESupport check_lle_support ();
 
     public LLESupport get_lle_support () {
-        if (lle_support == null)
+        if (unlikely (lle_support == null))
             lle_support = check_lle_support ();
 
         return lle_support;

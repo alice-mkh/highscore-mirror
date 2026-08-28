@@ -60,7 +60,7 @@ public class Highscore.VideoFilterRegistry : Object {
             if (user)
                 name = @"user:$name";
 
-            if (name in filters) {
+            if (unlikely (name in filters)) {
                 critical ("Duplicate filter: %s", name);
                 continue;
             }
@@ -76,7 +76,7 @@ public class Highscore.VideoFilterRegistry : Object {
     }
 
     public static VideoFilterRegistry get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new VideoFilterRegistry ();
 
         return instance;

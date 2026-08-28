@@ -24,7 +24,7 @@ public class Highscore.GameDatabase : Object {
 
         var root = parser.get_root ();
 
-        if (!(root.get_value_type () == typeof (Json.Object)))
+        if (unlikely (!(root.get_value_type () == typeof (Json.Object))))
             error ("%s database is not an object", name);
 
         data = root.get_object ();

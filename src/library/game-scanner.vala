@@ -196,7 +196,7 @@ public class Highscore.GameScanner : Object {
     }
 
     private void add_game (Game? game) {
-        if (game == null)
+        if (unlikely (game == null))
             return;
 
         game.cover = LibraryUtils.find_cover (game, cancellable);

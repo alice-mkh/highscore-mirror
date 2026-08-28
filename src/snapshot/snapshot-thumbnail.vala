@@ -146,7 +146,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         make_current ();
 
-        if (get_error () != null)
+        if (unlikely (get_error () != null))
             return;
 
         vertex_array = new GLVertexArray ();
@@ -191,7 +191,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         make_current ();
 
-        if (get_error () != null) {
+        if (unlikely (get_error () != null)) {
             base.unrealize ();
             return;
         }
@@ -209,7 +209,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
     public override bool render (Gdk.GLContext context) {
         var error = get_error ();
-        if (error != null)
+        if (unlikely (error != null))
             critical (error.message);
 
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
@@ -245,16 +245,16 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
     }
 
     private void draw_frame () {
-        if (frame == null || frame.texture == null)
+        if (unlikely (frame == null || frame.texture == null))
             return;
 
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
         int widget_width = get_width () * scale;
         int widget_height = get_height () * scale;
 
-        if (context_recreated ||
-            frame.texture.width != framebuffer.width ||
-            frame.texture.height != framebuffer.height) {
+        if (unlikely (context_recreated ||
+                      frame.texture.width != framebuffer.width ||
+                      frame.texture.height != framebuffer.height)) {
             framebuffer.bind ();
             framebuffer.create_texture (
                 frame.texture.width, frame.texture.height, LINEAR, LINEAR, BORDER, RGBA8
@@ -275,10 +275,10 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
 
         var overscan = get_effective_overscan ();
 
-        if (frame_changed ||
-            screen_layout_changed ||
-            platform_filter_changed ||
-            context_recreated) {
+        if (unlikely (frame_changed ||
+                      screen_layout_changed ||
+                      platform_filter_changed ||
+                      context_recreated)) {
             framebuffer.bind (GL_DRAW_FRAMEBUFFER);
 
             glViewport (0, 0, framebuffer.width, framebuffer.height);

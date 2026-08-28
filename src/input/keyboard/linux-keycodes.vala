@@ -13,7 +13,7 @@ namespace Highscore.LinuxKeycodes {
     }
 
     private void ensure () {
-        if (keymap != null)
+        if (likely (keymap != null))
             return;
 
         keymap = new HashTable<uint, Keyboard.Key> (direct_hash, direct_equal);

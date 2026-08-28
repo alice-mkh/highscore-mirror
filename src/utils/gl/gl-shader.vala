@@ -61,7 +61,7 @@ public class Highscore.GLShader : Object {
         glCompileShader (shader);
 
         glGetShaderiv (shader, GL_COMPILE_STATUS, (GLint[]) &status);
-        if (status == GL_FALSE) {
+        if (unlikely (status == GL_FALSE)) {
             GLint log_len = 0;
 
             glGetShaderiv (shader, GL_INFO_LOG_LENGTH, (GLint[]) &log_len);
@@ -86,11 +86,11 @@ public class Highscore.GLShader : Object {
         GLint status = GL_FALSE;
 
         vertex = create_shader (GL_VERTEX_SHADER, es, legacy);
-        if (vertex == 0)
+        if (unlikely (vertex == 0))
             return 0;
 
         fragment = create_shader (GL_FRAGMENT_SHADER, es, legacy);
-        if (fragment == 0) {
+        if (unlikely (fragment == 0)) {
             glDeleteShader (vertex);
             return 0;
         }
@@ -102,7 +102,7 @@ public class Highscore.GLShader : Object {
         glLinkProgram (program);
 
         glGetProgramiv (program, GL_LINK_STATUS, (GLint[]) &status);
-        if (status == GL_FALSE) {
+        if (unlikely (status == GL_FALSE)) {
             GLint log_len = 0;
 
             glGetProgramiv (program, GL_INFO_LOG_LENGTH, (GLint[]) &log_len);
@@ -140,9 +140,7 @@ public class Highscore.GLShader : Object {
     private inline GLint get_uniform_location (string name) {
         GLint ret;
 
-        if (likely (uniform_locations.lookup_extended (name, null, out ret)))
-            return ret;
-
+        if (unlikely (!uniform_locations.lookup_extended (name, null, out ret))) {
             ret = glGetUniformLocation (program, name);
             uniform_locations[name] = ret;
         }
@@ -152,7 +150,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_int (string name, int value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         glProgramUniform1i (program, location, value);
@@ -160,7 +158,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_int_array (string name, int[] values) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         glProgramUniform1iv (program, location, values.length, values);
@@ -168,7 +166,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_float (string name, float value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         glProgramUniform1f (program, location, value);
@@ -176,7 +174,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_vec2 (string name, Graphene.Vec2 value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         glProgramUniform2f (program, location, value.get_x (), value.get_y ());
@@ -184,7 +182,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_vec3 (string name, Graphene.Vec3 value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         glProgramUniform3f (
@@ -194,7 +192,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_vec3_array (string name, Graphene.Vec3[] value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         float[] values = {};
@@ -212,7 +210,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_vec4 (string name, Graphene.Vec4 value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         glProgramUniform4f (
@@ -223,7 +221,7 @@ public class Highscore.GLShader : Object {
 
     public void set_uniform_matrix (string name, Graphene.Matrix value) {
         GLint location = get_uniform_location (name);
-        if (location < 0)
+        if (unlikely (location < 0))
             return;
 
         float values[16];

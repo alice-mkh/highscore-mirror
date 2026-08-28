@@ -23,7 +23,7 @@ public class Highscore.PcEngine.Parser : GameParser {
         var list = FirmwareManager.get_instance ().list_firmware_for_platform (cd_platform);
 
         // System cards are valid PC Engine ROMs, but we should skip them
-        if (list.matches (checksum, null))
+        if (unlikely (list.matches (checksum, null)))
             return false;
 
         return true;

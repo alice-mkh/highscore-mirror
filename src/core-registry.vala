@@ -52,7 +52,7 @@ public class Highscore.CoreRegistry : Object {
                 var core = new Hs.CoreDescriptor (child_file);
                 core.parse ();
 
-                if (core.id in cores) {
+                if (unlikely (core.id in cores)) {
                     debug ("Duplicate core: %s", core.id);
                     continue;
                 }
@@ -65,7 +65,7 @@ public class Highscore.CoreRegistry : Object {
     }
 
     public static CoreRegistry get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new CoreRegistry ();
 
         return instance;
@@ -215,7 +215,7 @@ public class Highscore.CoreRegistry : Object {
 
             foreach (var group in keyfile.get_groups ()) {
                 var platform = Hs.Platform.get_from_name (group);
-                if (platform == UNKNOWN) {
+                if (unlikely (platform == UNKNOWN)) {
                     warning ("Unknown platform in suggested cores: %s", group);
                     continue;
                 }

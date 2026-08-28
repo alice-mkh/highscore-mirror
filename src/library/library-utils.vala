@@ -69,7 +69,7 @@ namespace Highscore.LibraryUtils {
 
     public File? find_cover_for_file (File file, Cancellable? cancellable) {
         var parent = file.get_parent ();
-        if (parent == null)
+        if (unlikely (parent == null))
             return null;
 
         if (cancellable != null && cancellable.is_cancelled ())

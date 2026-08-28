@@ -72,14 +72,14 @@ namespace Highscore.Nintendo64 {
         var paks_str = db.get_array_string_element (key, 1);
         var paks = SupportedPaks.from_string (paks_str);
 
-        if (paks == null)
+        if (unlikely (paks == null))
             error ("Unknown paks: %s", paks_str);
 
         return { players, paks };
     }
 
     public GameData find_game_data (string md5, uint64 crc) {
-        if (crc_db == null)
+        if (unlikely (crc_db == null))
             crc_db = new GameDatabase ("nintendo-64-game-data-crc");
 
         var crc_str = "%16llX".printf (crc);
@@ -87,7 +87,7 @@ namespace Highscore.Nintendo64 {
         if (crc_db.has_record (crc_str))
             return get_game_data_from_db (crc_db, crc_str);
 
-        if (md5_db == null)
+        if (unlikely (md5_db == null))
             md5_db = new GameDatabase ("nintendo-64-game-data-md5");
 
         if (md5_db.has_record (md5))

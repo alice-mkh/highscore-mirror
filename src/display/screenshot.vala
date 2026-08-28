@@ -69,7 +69,7 @@ public class Highscore.Screenshot : Object {
 
         if (parent.query_exists ()) {
             var file_type = parent.query_file_type (NOFOLLOW_SYMLINKS);
-            if (file_type != DIRECTORY) {
+            if (unlikely (file_type != DIRECTORY)) {
                 throw new ScreenshotError.NOT_A_DIRECTORY (
                     "Destination is not a folder"
                 );
@@ -193,7 +193,7 @@ public class Highscore.Screenshot : Object {
 
         thread = null;
 
-        if (error != null)
+        if (unlikely (error != null))
             throw error;
 
         return ret;

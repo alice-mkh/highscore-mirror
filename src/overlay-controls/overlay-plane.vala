@@ -43,7 +43,7 @@ public class Highscore.OverlayPlane : Gtk.Widget {
 
     public void build () {
         foreach (var data in desc.decorations) {
-            if (!handle.has_sub (@"#$(data.element)$suffix")) {
+            if (unlikely (!handle.has_sub (@"#$(data.element)$suffix"))) {
                 warning ("Nonexistent decoration on plane %s: %s", desc.name, data.element);
                 continue;
             }
@@ -57,7 +57,7 @@ public class Highscore.OverlayPlane : Gtk.Widget {
         foreach (var data in desc.controls) {
             OverlayControl control;
 
-            if (!handle.has_sub (@"#$(data.element)$suffix")) {
+            if (unlikely (!handle.has_sub (@"#$(data.element)$suffix"))) {
                 warning ("Nonexistent control on plane %s: %s", desc.name, data.element);
                 continue;
             }

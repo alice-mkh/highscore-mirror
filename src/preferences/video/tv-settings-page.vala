@@ -81,7 +81,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
         );
 
         var dialog = get_ancestor (typeof (PropertiesDialog));
-        if (dialog != null) {
+        if (unlikely (dialog != null)) {
             var props = dialog as PropertiesDialog;
 
             props.resize ();

@@ -193,7 +193,7 @@ public class Highscore.PlayerInputHandler {
         foreach (var key in bindings.list_key_bindings ()) {
             var parts = key.control.split (":", 2);
 
-            if (key.key in key_handlers) {
+            if (unlikely (key.key in key_handlers)) {
                 var control1 = key_handlers[key.key].get_id ();
                 var control2 = parts[0];
                 throw new BindingError.DUPLICATE_BINDING (
@@ -208,14 +208,14 @@ public class Highscore.PlayerInputHandler {
             if (!get_control_enabled (control))
                 continue;
 
-            if (control == null) {
+            if (unlikely (control == null)) {
                 throw new BindingError.INVALID_CONTROL (
                     "No such control: '%s'", key.control
                 );
             }
 
             var handler = ensure_handler (control);
-            if (!handler.add_key (key.key, qualifier)) {
+            if (unlikely (!handler.add_key (key.key, qualifier))) {
                 if (qualifier == null) {
                     throw new BindingError.INVALID_QUALIFIER (
                         "'%s' needs a qualifier", handler.get_id ()
@@ -258,9 +258,9 @@ public class Highscore.PlayerInputHandler {
                     var data = layer.stick_data[binding.stick];
                     var handler = data.get_for_direction (binding.direction);
 
-                    if (handler != null ||
-                        (binding.direction != null && data.handler != null) ||
-                        (binding.direction == null && data.has_directions ())) {
+                    if (unlikely ((handler != null) ||
+                                  (binding.direction != null && data.handler != null) ||
+                                  (binding.direction == null && data.has_directions ()))) {
                         var stick_id = binding.stick.get_id ();
                         var control1 = data.to_string ();
                         var control2 = binding.control;
@@ -280,7 +280,7 @@ public class Highscore.PlayerInputHandler {
         }
 
         foreach (var l in bindings.list_layers ()) {
-            if (layer.index != 0) {
+            if (unlikely (layer.index != 0)) {
                 throw new BindingError.INVALID_LAYER (
                     "Non-default layers cannot contain other layers"
                 );
@@ -313,14 +313,14 @@ public class Highscore.PlayerInputHandler {
         if (!get_control_enabled (control))
             return;
 
-        if (control == null) {
+        if (unlikely (control == null)) {
             throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
             );
         }
 
         var handler = ensure_handler (control);
-        if (!handler.add_button (button, qualifier)) {
+        if (unlikely (!handler.add_button (button, qualifier))) {
             if (qualifier == null) {
                 throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
@@ -333,7 +333,7 @@ public class Highscore.PlayerInputHandler {
             }
         }
 
-        if (button in layer.button_handlers) {
+        if (unlikely (button in layer.button_handlers)) {
             var button_id = button.get_id ();
             var control1 = layer.button_handlers[button].get_id ();
             var control2 = handler.get_id ();
@@ -360,14 +360,14 @@ public class Highscore.PlayerInputHandler {
         if (!get_control_enabled (control))
             return;
 
-        if (control == null) {
+        if (unlikely (control == null)) {
             throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
             );
         }
 
         var handler = ensure_handler (control);
-        if (!handler.add_trigger (trigger, qualifier)) {
+        if (unlikely (!handler.add_trigger (trigger, qualifier))) {
             if (qualifier == null) {
                 throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
@@ -380,7 +380,7 @@ public class Highscore.PlayerInputHandler {
             }
         }
 
-        if (trigger in layer.trigger_handlers) {
+        if (unlikely (trigger in layer.trigger_handlers)) {
             var trigger_id = trigger.get_id ();
             var control1 = layer.trigger_handlers[trigger].get_id ();
             var control2 = handler.get_id ();
@@ -408,13 +408,13 @@ public class Highscore.PlayerInputHandler {
         if (!get_control_enabled (control))
             return;
 
-        if (control == null) {
+        if (unlikely (control == null)) {
             throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
             );
         }
 
-        if (control.get_control_type () == BUTTON && dir == null) {
+        if (unlikely (control.get_control_type () == BUTTON && dir == null)) {
             var stick_id = stick.get_id ();
             throw new BindingError.INVALID_BINDING (
                 "Stick %s cannot be bound to a single button", stick_id
@@ -422,7 +422,7 @@ public class Highscore.PlayerInputHandler {
         }
 
         var handler = ensure_handler (control);
-        if (!handler.add_stick (stick, dir, qualifier)) {
+        if (unlikely (!handler.add_stick (stick, dir, qualifier))) {
             if (qualifier == null) {
                 throw new BindingError.INVALID_QUALIFIER (
                     "'%s' needs a qualifier", handler.get_id ()
@@ -472,7 +472,7 @@ public class Highscore.PlayerInputHandler {
 
                     var qualifier = parts.length > 1 ? parts[1] : null;
 
-                    if (control == null) {
+                    if (unlikely (control == null)) {
                         throw new BindingError.INVALID_CONTROL (
                             "No such control: '%s'", parts[0]
                         );
@@ -486,7 +486,7 @@ public class Highscore.PlayerInputHandler {
                     var element = control_desc.element;
                     var type = control_desc.type;
 
-                    if (!handler.add_touch (element, type, qualifier)) {
+                    if (unlikely (!handler.add_touch (element, type, qualifier))) {
                         if (qualifier == null) {
                             throw new BindingError.INVALID_QUALIFIER (
                                 "'%s' needs a qualifier", handler.get_id ()
@@ -513,7 +513,7 @@ public class Highscore.PlayerInputHandler {
             if (!get_control_enabled (control))
                 continue;
 
-            if (screen in pointer_handlers) {
+            if (unlikely (screen in pointer_handlers)) {
                 throw new BindingError.DUPLICATE_BINDING (
                     "Multiple pointer controls on the screen %d: %s and %s",
                     screen, pointer_handlers[screen].get_id (), control.id

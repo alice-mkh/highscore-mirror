@@ -114,7 +114,7 @@ public class Highscore.Runner : Object {
         process.stopped.connect (error => {
             running = false;
 
-            if (error != null)
+            if (unlikely (error != null))
                 stopped (error);
         });
 
@@ -197,7 +197,7 @@ public class Highscore.Runner : Object {
     }
 
     public Object? get_platform_proxy (Hs.Platform platform) {
-        if (process == null)
+        if (unlikely (process == null))
             return null;
 
         return process.get_platform_proxy (platform);
@@ -280,7 +280,7 @@ public class Highscore.Runner : Object {
 
             last_current_media = current_media;
 
-            if (proxy == null)
+            if (unlikely (proxy == null))
                 return;
 
             proxy.set_current_media.begin (current_media);
@@ -344,7 +344,7 @@ public class Highscore.Runner : Object {
         video_buffer.lock ();
 
         int new_frame_number = video_buffer.get_frame_number ();
-        if (new_frame_number == frame_number) {
+        if (unlikely (new_frame_number == frame_number)) {
             video_buffer.unlock ();
             return;
         }
@@ -466,7 +466,7 @@ public class Highscore.Runner : Object {
 
         save_location = yield create_save_location ();
 
-        if (initial_snapshot != null)
+        if (likely (initial_snapshot != null))
             yield initial_snapshot.load_data (save_location);
 
         string[] rom_paths = {};
@@ -494,7 +494,7 @@ public class Highscore.Runner : Object {
     }
 
     public async void stop () throws Error {
-        if (!running)
+        if (unlikely (!running))
             return;
 
         input_handler.stop_rumble ();
@@ -655,7 +655,7 @@ public class Highscore.Runner : Object {
             return source;
 
         var texture = provider.get_raw_texture (which);
-        if (texture == null)
+        if (unlikely (texture == null))
             return null;
 
         return source.replace_texture (texture);
@@ -668,7 +668,7 @@ public class Highscore.Runner : Object {
         ScreenshotProvider provider
     ) throws Error requires (running || !reason.needs_state ()) {
         // Save
-        if (running)
+        if (likely (running))
             yield proxy.sync_save ();
         yield snapshot.save_data (save_location);
 
@@ -749,56 +749,56 @@ public class Highscore.Runner : Object {
     }
 
     public bool key_pressed (Keyboard.Key key) {
-        if (running)
+        if (likely (running))
             return input_handler.key_pressed (key);
 
         return false;
     }
 
     public void key_released (Keyboard.Key key) {
-        if (running)
+        if (likely (running))
             input_handler.key_released (key);
     }
 
     public void focus_leave () {
-        if (running)
+        if (likely (running))
             input_handler.focus_leave ();
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
-        if (running)
+        if (likely (running))
             return input_handler.drag_begin (screen_id, x, y);
 
         return false;
     }
 
     public void drag_update (double x, double y) {
-        if (running)
+        if (likely (running))
             input_handler.drag_update (x, y);
     }
 
     public void drag_end () {
-        if (running)
+        if (likely (running))
             input_handler.drag_end ();
     }
 
     public void touch_button_pressed (string element) {
-        if (running)
+        if (likely (running))
             input_handler.touch_button_pressed (element);
     }
 
     public void touch_button_released (string element) {
-        if (running)
+        if (likely (running))
             input_handler.touch_button_released (element);
     }
 
     public void touch_stick_moved (string element, double x, double y) {
-        if (running)
+        if (likely (running))
             input_handler.touch_stick_moved (element, x, y);
     }
 
     public void clear_touch_controls () {
-        if (input_buffer == null)
+        if (unlikely (input_handler == null))
             return;
 
         input_handler.clear_touch_controls ();
@@ -842,7 +842,7 @@ public class Highscore.Runner : Object {
     }
 
     public Frame?[] get_frames () {
-        if (frames == null)
+        if (unlikely (frames == null))
             return {};
 
         return frames;

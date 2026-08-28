@@ -20,7 +20,7 @@ public class Highscore.CoverLoader : Object {
     }
 
     public static CoverLoader get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new CoverLoader ();
 
         return instance;
@@ -52,10 +52,7 @@ public class Highscore.CoverLoader : Object {
         while (true) {
             var request = request_queue.pop ();
 
-            if (request.game == null)
-                return;
-
-            if (request.callback == null)
+            if (unlikely (request.game == null || request.callback == null))
                 continue;
 
             var texture = load_cover (request);

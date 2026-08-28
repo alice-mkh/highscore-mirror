@@ -56,13 +56,13 @@ public class Highscore.AudioPlayer : Object {
         src.handle_segment_change = false;
 
         var volume = pipeline.get_by_interface (typeof (Gst.Audio.StreamVolume));
-        if (volume != null) {
+        if (likely (volume != null)) {
             bind_property ("volume", volume, "volume", SYNC_CREATE);
             bind_property ("mute", volume, "mute", SYNC_CREATE);
         }
 
         var sink = pipeline.get_by_name ("pulse");
-        if (sink != null) {
+        if (likely (sink != null)) {
             var app_name = Environment.get_application_name ();
 
             var props = new Gst.Structure ("props",
@@ -111,9 +111,9 @@ public class Highscore.AudioPlayer : Object {
     public void setup (int channels, int sample_rate, double frame_rate) {
         int samples_per_frame = (int) Math.round (sample_rate / frame_rate);
 
-        if (channels == this.channels &&
-            sample_rate == this.sample_rate &&
-            samples_per_frame == this.samples_per_frame) {
+        if (likely (channels == this.channels &&
+                    sample_rate == this.sample_rate &&
+                    samples_per_frame == this.samples_per_frame)) {
             return;
         }
 
@@ -152,7 +152,7 @@ public class Highscore.AudioPlayer : Object {
     }
 
     public void pause () {
-        if (sample_rate > 0)
+        if (likely (sample_rate > 0))
             pipeline.set_state (PAUSED);
 
         paused = true;
@@ -161,7 +161,7 @@ public class Highscore.AudioPlayer : Object {
     public void resume () {
         paused = false;
 
-        if (sample_rate > 0)
+        if (likely (sample_rate > 0))
             pipeline.set_state (PLAYING);
     }
 

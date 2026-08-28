@@ -36,7 +36,7 @@ public class Highscore.FirmwareManager : Object {
     }
 
     public static FirmwareManager? get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new FirmwareManager ();
 
         return instance;
@@ -117,7 +117,7 @@ public class Highscore.FirmwareManager : Object {
             did_install = true;
         }
 
-        if (!did_install)
+        if (unlikely (!did_install))
             throw new FirmwareError.MISSING (_("Not a firmware"));
 
         return did_reinstall;

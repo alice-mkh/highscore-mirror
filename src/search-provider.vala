@@ -41,22 +41,22 @@ public class Highscore.SearchProvider : Gtk.Application {
         );
 
         var db_file = File.new_for_path (db_path);
-        if (!db_file.query_exists ())
+        if (unlikely (!db_file.query_exists ()))
             return;
 
-        if (Sqlite.Database.open (db_path, out db) != Sqlite.OK) {
+        if (unlikely (Sqlite.Database.open (db_path, out db) != Sqlite.OK)) {
             critical ("Couldn’t open the database for '%s'", db_path);
             return;
         }
 
-        if (db.prepare_v2 (DB_QUERY, DB_QUERY.length, out statement) != Sqlite.OK) {
+        if (unlikely (db.prepare_v2 (DB_QUERY, DB_QUERY.length, out statement) != Sqlite.OK)) {
             critical ("Preparation failed: %s", db.errmsg ());
             return;
         }
     }
 
     public string[] get_initial_result_set (string[] terms) throws Error {
-        if (statement == null)
+        if (unlikely (statement == null))
             return {};
 
         statement.reset ();
@@ -64,7 +64,7 @@ public class Highscore.SearchProvider : Gtk.Application {
         var position = statement.bind_parameter_index ("$TERMS");
         var terms_str = "%%" + string.joinv (" ", terms) + "%%";
 
-        if (statement.bind_text (position, terms_str) != Sqlite.OK) {
+        if (unlikely (statement.bind_text (position, terms_str) != Sqlite.OK)) {
             critical ("Couldn't bind value: %s", db.errmsg ());
             return {};
         }
@@ -112,7 +112,7 @@ public class Highscore.SearchProvider : Gtk.Application {
          * returned by the first invocation of get_initial_result_set () on
          * startup.
          */
-        if (is_first_subsearch) {
+        if (unlikely (is_first_subsearch)) {
             is_first_subsearch = false;
             if (previous_results.length == 0)
                 return get_initial_result_set (terms);
@@ -135,7 +135,7 @@ public class Highscore.SearchProvider : Gtk.Application {
         );
 
         var cache_dir = File.new_for_path (cache_path);
-        if (!cache_dir.query_exists ())
+        if (unlikely (!cache_dir.query_exists ()))
             return null;
 
         if (sizes == null) {

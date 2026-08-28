@@ -16,7 +16,7 @@ public class Highscore.SegaSaturn.Parser : GameParser {
     }
 
     private void extract_media_set_info (string device_info) {
-        if (device_info_regex == null) {
+        if (unlikely (device_info_regex == null)) {
             try {
                 device_info_regex = new Regex ("CD-([0-9]+)/([0-9]+)");
             } catch (Error e) {
@@ -25,7 +25,7 @@ public class Highscore.SegaSaturn.Parser : GameParser {
         }
 
         MatchInfo info;
-        if (device_info_regex.match (device_info, 0, out info)) {
+        if (likely (device_info_regex.match (device_info, 0, out info))) {
             string disc_number_str = info.fetch (1);
             string discs_total_str = info.fetch (2);
 

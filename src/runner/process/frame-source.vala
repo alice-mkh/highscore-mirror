@@ -37,7 +37,7 @@ public class Highscore.FrameSource : Source {
     protected override bool dispatch (SourceFunc? callback) {
         int64 time = skip_frame_clock ? 0 : get_time ();
 
-        if (callback == null)
+        if (unlikely (callback == null))
             return Source.REMOVE;
 
         bool ret = callback ();

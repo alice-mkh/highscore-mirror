@@ -48,7 +48,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         } else {
             state_settings = new Settings ("app.drey.Highscore.state");
 
-            if (state_settings.get_user_value ("last-controller") != null) {
+            if (likely (state_settings.get_user_value ("last-controller") != null)) {
                 var last_controller = state_settings.get_string ("last-controller");
 
                 controller_selector.try_select_controller (last_controller);
@@ -64,7 +64,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         var child = contents.get_first_child ().get_first_child ();
 
-        if (child is Gtk.Viewport) {
+        if (likely (child is Gtk.Viewport)) {
             var viewport = child as Gtk.Viewport;
             viewport.vscroll_policy = NATURAL;
         }

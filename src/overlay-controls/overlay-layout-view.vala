@@ -40,7 +40,7 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
 
     public void build () {
         foreach (var plane in desc.planes) {
-            if (!handle.has_sub (@"#$(plane.name)$(desc.suffix)")) {
+            if (unlikely (!handle.has_sub (@"#$(plane.name)$(desc.suffix)"))) {
                 warning ("Nonexistent plane: %s", plane.name);
                 continue;
             }

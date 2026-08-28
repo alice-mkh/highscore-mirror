@@ -124,7 +124,7 @@ public class Highscore.SnapshotRow : Adw.Bin {
 
     [GtkCallback]
     private string get_date_label (DateTime? date) {
-        if (date == null)
+        if (unlikely (date == null))
             return "";
 
         return date.format (get_date_format (date));
@@ -226,7 +226,7 @@ public class Highscore.SnapshotRow : Adw.Bin {
 
     [GtkCallback]
     private void menu_notify_active_cb () {
-        if (parent == null || parent.parent == null)
+        if (unlikely (parent == null || parent.parent == null))
             return;
 
         if (menu_button.active)

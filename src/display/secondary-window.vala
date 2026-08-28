@@ -42,7 +42,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
     construct {
         var touch_detector = TouchDetector.get_instance ();
-        if (touch_detector != null)
+        if (unlikely (touch_detector != null))
             touch_detector.register (this);
 
         var group = new Gtk.WindowGroup ();
@@ -187,7 +187,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     }
 
     private void game_stopped (string? error) {
-        if (error != null) {
+        if (unlikely (error != null)) {
             error_view.content = new ErrorPage () {
                 title = _("Game Crashed"),
                 description = error,

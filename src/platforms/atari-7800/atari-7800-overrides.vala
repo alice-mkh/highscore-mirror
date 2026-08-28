@@ -4,7 +4,7 @@ namespace Highscore.Atari7800.Overrides {
     private static GameDatabase? db;
 
     public Hs.Atari7800Controller?[] find_controllers (string md5) {
-        if (db == null)
+        if (unlikely (db == null))
             db = new GameDatabase ("atari-7800-controllers");
 
         if (!db.has_record (md5))

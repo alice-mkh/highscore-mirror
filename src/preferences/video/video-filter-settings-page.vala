@@ -262,7 +262,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
         // Restore settings where we can
         while (iter.next ("{sv}", out key, out val)) {
             var setting = description.get_setting (key);
-            if (setting == null)
+            if (unlikely (setting == null))
                 continue;
 
             leftover_settings.remove (setting.uniform);
@@ -286,7 +286,7 @@ public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
                     var row = rows[setting.uniform] as Adw.ComboRow;
                     var enum_setting = setting as VideoFilterSettingEnum;
                     int index = enum_setting.find_value_index (val.get_string ());
-                    if (index < 0)
+                    if (unlikely (index < 0))
                         index = enum_setting.default_value;
 
                     row.selected = index;

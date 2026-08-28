@@ -23,7 +23,7 @@ private class Highscore.PlatformRegistry : Object {
     }
 
     public static PlatformRegistry get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new PlatformRegistry ();
 
         return instance;

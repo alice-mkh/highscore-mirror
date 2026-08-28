@@ -70,11 +70,11 @@ public class Highscore.TouchDetector : Object {
     }
 
     public static TouchDetector? get_instance () {
-        if (instance != null)
+        if (unlikely (instance != null))
             return instance;
 
         var settings = new Settings ("app.drey.Highscore");
-        if (!settings.get_boolean ("detecting-touch"))
+        if (likely (!settings.get_boolean ("detecting-touch")))
             return null;
 
         instance = new TouchDetector ();

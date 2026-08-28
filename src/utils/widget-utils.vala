@@ -163,7 +163,7 @@ namespace Highscore.WidgetUtils {
         if (list is Gtk.Box)
             list = list.get_first_child ().get_next_sibling ();
 
-        if (!(list is Gtk.ListBox))
+        if (unlikely (!(list is Gtk.ListBox)))
             return;
 
         var listbox = list as Gtk.ListBox;
@@ -206,7 +206,7 @@ namespace Highscore.WidgetUtils {
     }
 
     public bool is_window_round (Gtk.Root root) {
-        if (!(root is Gtk.Window) || !root.get_realized ())
+        if (unlikely (!(root is Gtk.Window) || !root.get_realized ()))
             return false;
 
         var surface = root.get_surface () as Gdk.Toplevel;

@@ -37,7 +37,7 @@ private class Highscore.CoreModule : TypeModule {
                 debug ("Set %s=%s for %s", parts[0], parts[1], descriptor.name);
             }
 
-            if (!load ()) {
+            if (unlikely (!load ())) {
                 throw new CoreModuleError.NOT_A_CORE (
                     "Failed to load the core module: %s", Module.error ()
                 );
@@ -46,7 +46,7 @@ private class Highscore.CoreModule : TypeModule {
 
         var object = Object.new (type, descriptor: descriptor, platform: platform);
 
-        if (!(object is Hs.Core)) {
+        if (unlikely (!(object is Hs.Core))) {
             throw new CoreModuleError.NOT_A_CORE (
                 "Couldn’t create a new instance of the “%s” core", descriptor.id
             );
@@ -79,7 +79,7 @@ private class Highscore.CoreModule : TypeModule {
 
         void* function;
         module.symbol ("hs_get_core_type", out function);
-        if (function == null)
+        if (unlikely (function == null))
             return false;
 
         unowned GetCoreTypeFunc get_core_type = (GetCoreTypeFunc) function;

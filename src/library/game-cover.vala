@@ -219,12 +219,11 @@ private class Highscore.GameCover : Gtk.Widget {
 
     [GtkCallback]
     private void drop_notify_value_cb () {
-        if (game == null)
+        if (unlikely (game == null))
             return;
 
         var value = target.get_value ();
-
-        if (value == null)
+        if (unlikely (value == null))
             return;
 
         if (value.holds (typeof (Gdk.Texture))) {
@@ -269,7 +268,7 @@ private class Highscore.GameCover : Gtk.Widget {
 
     [GtkCallback]
     private bool drop_cb (Value value, double x, double y) {
-        if (game == null)
+        if (unlikely (game == null))
             return false;
 
         if (value.holds (typeof (Gdk.Texture))) {

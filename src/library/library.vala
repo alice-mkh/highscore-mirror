@@ -41,7 +41,7 @@ public class Highscore.Library : Object {
     }
 
     public static Library get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new Library ();
 
         return instance;
@@ -95,7 +95,7 @@ public class Highscore.Library : Object {
                     // we have to treat it as removing the old game and adding
                     // a new one, atomically. We also migrate cover, settings
                     // and controls
-                    if (new_game.uid != game.uid) {
+                    if (unlikely (new_game.uid != game.uid)) {
                         database.update_game_with_uid (game, new_game);
 
                         var old_cover = LibraryUtils.get_cover_override (game);
@@ -175,7 +175,7 @@ public class Highscore.Library : Object {
                 }
             }
 
-            if (!parsed) {
+            if (unlikely (!parsed)) {
                 throw new LibraryError.RESCAN_FAILED (
                     "Failed to rescan %s", game.title
                 );
@@ -258,7 +258,7 @@ public class Highscore.Library : Object {
                 AtomicUint.set (ref n_files, n_f);
                 AtomicUint.set (ref n_scanned, n_s);
 
-                if (callback != null) {
+                if (likely (callback != null)) {
                     Idle.add_once (() => {
                         var n = AtomicUint.get (ref n_games);
                         var f = AtomicUint.get (ref n_files);
@@ -307,7 +307,7 @@ public class Highscore.Library : Object {
                         continue;
                     }
 
-                    if (strcmp (new_game.uid, old_game.uid) > 0) {
+                    if (unlikely (strcmp (new_game.uid, old_game.uid) > 0)) {
                         i++;
                         try {
                             database.remove_game (old_game, false);
@@ -477,14 +477,14 @@ public class Highscore.Library : Object {
     }
 
     public bool has_game (Game game) {
-        if (games_table == null)
+        if (unlikely (games_table == null))
             return false;
 
         return game.uid in games_table;
     }
 
     public Game? find_game_by_uid (string uid) {
-        if (games_table == null)
+        if (unlikely (games_table == null))
             return null;
 
         return games_table[uid];

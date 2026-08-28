@@ -76,7 +76,7 @@ public class Highscore.OverlayRegistry : Object {
     }
 
     public static OverlayRegistry get_instance () {
-        if (instance == null)
+        if (unlikely (instance == null))
             instance = new OverlayRegistry ();
 
         return instance;

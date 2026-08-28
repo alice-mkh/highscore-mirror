@@ -19,7 +19,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
 
         resize (sizeof (Hs.InputState));
 
-        if (metadata.semaphore.init (1, 1) != 0)
+        if (unlikely (metadata.semaphore.init (1, 1) != 0))
             critical ("Failed to init semaphore: %s", strerror (Posix.errno));
     }
 #else
@@ -32,8 +32,8 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
 
     ~SharedInputBuffer () {
 #if RUNNER
-            if (metadata.semaphore.destroy () != 0)
-                critical ("Failed to destroy semaphore: %s", strerror (Posix.errno));
+        if (unlikely (metadata.semaphore.destroy () != 0))
+            critical ("Failed to destroy semaphore: %s", strerror (Posix.errno));
 #endif
 
         Posix.munmap (data, size);
@@ -53,7 +53,7 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
 
         this.size = size;
 
-        if (Posix.ftruncate (fd, size) != 0)
+        if (unlikely (Posix.ftruncate (fd, size) != 0))
             critical ("Failed to truncate framebuffer: %s", strerror (Posix.errno));
 
         data = Posix.mmap (
@@ -74,12 +74,12 @@ public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     }
 
     private void lock () {
-        if (metadata.semaphore.wait () != 0)
+        if (unlikely (metadata.semaphore.wait () != 0))
             critical ("Failed to lock semaphore: %s", strerror (Posix.errno));
     }
 
     private void unlock () {
-        if (metadata.semaphore.post () != 0)
+        if (unlikely (metadata.semaphore.post () != 0))
             critical ("Failed to unlock semaphore: %s", strerror (Posix.errno));
     }
 

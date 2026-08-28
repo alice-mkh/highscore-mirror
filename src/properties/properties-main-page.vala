@@ -214,7 +214,7 @@ public class Highscore.PropertiesMainPage : Adw.NavigationPage {
         scroll_idle_cb_id = 0;
 
         Graphene.Rect bounds = {};
-        if (!title_box.compute_bounds (scrolled_window, out bounds)) {
+        if (unlikely (!title_box.compute_bounds (scrolled_window, out bounds))) {
             title_revealer.reveal_child = false;
             return;
         }

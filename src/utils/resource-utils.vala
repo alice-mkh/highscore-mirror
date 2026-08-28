@@ -15,10 +15,10 @@ namespace Highscore.ResourceUtils {
         var builder = new Gtk.Builder.from_resource (path);
         var menu = builder.get_object (name);
 
-        if (menu == null)
+        if (unlikely (menu == null))
             error ("Missing menu in %s", path);
 
-        if (!(menu is Menu)) {
+        if (unlikely (!(menu is Menu))) {
             error (
                 "Invalid menu type %s in %s",
                 menu.get_class ().get_name (), path

@@ -198,7 +198,7 @@ private class Highscore.GameLoader : Object {
             game = main_parser.create_game (media);
         }
 
-        if (game == null)
+        if (unlikely (game == null))
             throw new GameLoaderError.NOT_A_GAME (_("Unsupported format"));
 
         var library = Library.get_instance ();

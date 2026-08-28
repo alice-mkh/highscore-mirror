@@ -146,7 +146,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
 
     private async void show_extension (string extension) {
         var root = get_root ();
-        if (root == null)
+        if (unlikely (root == null))
             return;
 
         assert (root is Gtk.Window);

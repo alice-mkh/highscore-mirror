@@ -28,7 +28,7 @@ public class Highscore.ArchiveExtractor : Object {
         archive.support_filter_all ();
         archive.support_format_all ();
 
-        if (archive.open_filename (file.get_path (), 4096) != OK) {
+        if (unlikely (archive.open_filename (file.get_path (), 4096) != OK)) {
             throw new ArchiveError.OPEN_ARCHIVE_FAILED (
                 "Failed to open “%s”: %s (%d)",
                 file.get_basename (),
@@ -68,7 +68,7 @@ public class Highscore.ArchiveExtractor : Object {
                 parent.make_directory_with_parents ();
 
             entry.set_pathname (path);
-            if (extractor.write_header (entry) != OK) {
+            if (unlikely (extractor.write_header (entry) != OK)) {
                 cancellable.cancel ();
                 archive.close ();
                 extractor.close ();
@@ -93,19 +93,19 @@ public class Highscore.ArchiveExtractor : Object {
             report_progress ((double) archive.position_compressed () / (double) size);
         }
 
-        if (last_result != EOF) {
+        if (unlikely (last_result != EOF)) {
             throw new ArchiveError.DIDNT_REACH_EOF (
                 "%s (%d)", archive.error_string (), archive.errno ()
             );
         }
 
-        if (archive.close () != OK) {
+        if (unlikely (archive.close () != OK)) {
             throw new ArchiveError.CLOSE_ARCHIVE_FAILED (
                 "%s (%d)", archive.error_string (), archive.errno ()
             );
         }
 
-        if (extractor.close () != OK) {
+        if (unlikely (extractor.close () != OK)) {
             throw new ArchiveError.CLOSE_ARCHIVE_FAILED (
                 "%s (%d)", archive.error_string (), archive.errno ()
             );
@@ -143,7 +143,7 @@ public class Highscore.ArchiveExtractor : Object {
 
         thread = null;
 
-        if (error != null)
+        if (unlikely (error != null))
             throw error;
     }
 }

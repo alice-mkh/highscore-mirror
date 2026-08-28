@@ -158,11 +158,11 @@ public class Highscore.GameView : Adw.Bin {
 
     [GtkCallback]
     private bool key_pressed_cb (uint keyval, uint keycode) {
-        if (runner == null || screen_set.has_placeholder)
+        if (unlikely (runner == null || screen_set.has_placeholder))
             return Gdk.EVENT_PROPAGATE;
 
         var key = Keyboard.Key.from_keycode (keycode - 8);
-        if (key == NONE)
+        if (unlikely (key == NONE))
             return Gdk.EVENT_PROPAGATE;
 
         return runner.key_pressed (key);
@@ -170,11 +170,11 @@ public class Highscore.GameView : Adw.Bin {
 
     [GtkCallback]
     private void key_released_cb (uint keyval, uint keycode) {
-        if (runner == null)
+        if (unlikely (runner == null))
             return;
 
         var key = Keyboard.Key.from_keycode (keycode - 8);
-        if (key == NONE)
+        if (unlikely (key == NONE))
             return;
 
         runner.key_released (key);
@@ -182,7 +182,7 @@ public class Highscore.GameView : Adw.Bin {
 
     [GtkCallback]
     private void focus_leave_cb () {
-        if (runner == null || screen_set.has_placeholder)
+        if (unlikely (runner == null || screen_set.has_placeholder))
             return;
 
         runner.focus_leave ();
@@ -213,7 +213,7 @@ public class Highscore.GameView : Adw.Bin {
 
     [GtkCallback]
     private bool event_cb (Gdk.Event event) {
-        if (runner == null || screen_set.has_placeholder)
+        if (unlikely (runner == null || screen_set.has_placeholder))
             return Gdk.EVENT_PROPAGATE;
 
         var type = event.get_event_type ();
@@ -369,7 +369,7 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     private inline int get_touch_player () {
-        if (runner != null)
+        if (likely (runner != null))
             return runner.touch_player;
 
         var controller_manager = InputDeviceManager.get_instance ();
@@ -448,7 +448,7 @@ public class Highscore.GameView : Adw.Bin {
             touch_overlay = null;
         }
 
-        if (overlay_name == null) {
+        if (unlikely (overlay_name == null)) {
             update_insets ();
             return;
         }
@@ -456,7 +456,7 @@ public class Highscore.GameView : Adw.Bin {
         var registry = OverlayRegistry.get_instance ();
         var desc = registry.get_overlay (overlay_name);
 
-        if (desc == null)
+        if (unlikely (desc == null))
             return;
 
         touch_overlay = new OverlayView (desc, touch_player);
@@ -470,17 +470,17 @@ public class Highscore.GameView : Adw.Bin {
         touch_overlay.notify["right-inset"].connect (update_insets);
 
         touch_overlay.button_pressed.connect (element => {
-            if (runner != null)
+            if (likely (runner != null))
                 runner.touch_button_pressed (element);
         });
 
         touch_overlay.button_released.connect (element => {
-            if (runner != null)
+            if (likely (runner != null))
                 runner.touch_button_released (element);
         });
 
         touch_overlay.stick_moved.connect ((element, x, y) => {
-            if (runner != null)
+            if (likely (runner != null))
                 runner.touch_stick_moved (element, x, y);
         });
 
@@ -499,7 +499,7 @@ public class Highscore.GameView : Adw.Bin {
         });
 
         touch_overlay.clear_touch_controls.connect (() => {
-            if (runner != null)
+            if (likely (runner != null))
                 runner.clear_touch_controls ();
         });
 

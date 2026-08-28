@@ -225,7 +225,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         filter_platform = UNKNOWN;
 
         var effective = get_effective_filter ();
-        if (effective != null) {
+        if (unlikely (effective != null)) {
             filter_settings_changed_cb_id =
                 settings.filter_changed[effective].connect (filter_settings_changed_cb);
         }
@@ -237,12 +237,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void update_dmabuf () {
-        if (!get_realized ())
+        if (unlikely (!get_realized ()))
             return;
 
         make_current ();
 
-        if (runner != null) {
+        if (unlikely (runner != null)) {
             var dmabufs = runner.get_dmabufs ();
 
             if (dmabufs == null) {
@@ -264,14 +264,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private bool get_is_crt () {
         var effective = get_effective_filter ();
-        if (effective == null)
+        if (unlikely (effective == null))
             return false;
 
         return VideoFilterUtils.is_crt_filter (effective);
     }
 
     private string? get_effective_filter () {
-        if (screen_set == null)
+        if (unlikely (screen_set == null))
             return null;
 
         var category = filter_platform.get_category ();
@@ -292,7 +292,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var registry = VideoFilterRegistry.get_instance ();
 
         var desc = registry.get_filter (name);
-        if (desc == null) {
+        if (unlikely (desc == null)) {
             warning ("No such filter: %s, using nearest instead", name);
 
             return create_filter ("nearest");
@@ -302,7 +302,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private inline void apply_filter_settings () {
-        if (video_filter == null)
+        if (unlikely (video_filter == null))
             return;
 
         var filter_name = video_filter.description.name;
@@ -385,7 +385,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void update_filter_platform () {
-        if (screen_set == null)
+        if (unlikely (screen_set == null))
             filter_platform = UNKNOWN;
         else
             filter_platform = screen_set.get_filter_platform ();
@@ -416,11 +416,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private void update_history () {
         int length = 0;
 
-        if (video_filter != null)
+        if (likely (video_filter != null))
             length = video_filter.get_history_length ();
 
         // These frames we get for free, so keep them around
-        if (runner != null)
+        if (likely (runner != null))
             length = int.max (length, runner.get_frames ().length - 1);
 
         set_history_length (length);
@@ -447,14 +447,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         for (int i = 0; i < next_history_frames.length; i++)
             next_history_frames[i] = null;
 
-        if (video_filter != null)
+        if (likely (video_filter != null))
             video_filter.invalidate_all ();
 
         update_history ();
     }
 
     private void invalidate_prepare_filter () {
-        if (video_filter != null)
+        if (likely (video_filter != null))
             video_filter.invalidate_all ();
 
         invalidate_all_frames ();
@@ -495,7 +495,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void copy_frame (FrameData src, ref FrameData? dest) {
-        if (dest == null) {
+        if (unlikely (dest == null)) {
             dest = create_frame (new GLTexture ());
             dest.texture.bind ();
             dest.texture.set_storage (
@@ -506,10 +506,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             GLTexture.unbind ();
         }
 
-        if (history_framebuffer == null)
+        if (unlikely (history_framebuffer == null))
             history_framebuffer = new GLFramebuffer ();
 
-        if (blit_shader == null) {
+        if (unlikely (blit_shader == null)) {
             var blit_src = ResourceUtils.load_to_string (
                 "/app/drey/Highscore/display/blit.glsl"
             );
@@ -573,7 +573,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         make_current ();
 
-        if (get_error () != null)
+        if (unlikely (get_error () != null))
             return;
 
         vertex_array = new GLVertexArray ();
@@ -608,7 +608,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         make_current ();
 
-        if (get_error () != null) {
+        if (unlikely (get_error () != null)) {
             base.unrealize ();
             return;
         }
@@ -649,10 +649,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     public override bool render (Gdk.GLContext context) {
         var gl_error = get_error ();
-        if (gl_error != null)
+        if (unlikely (gl_error != null))
             critical (gl_error.message);
 
-        if (context_recreated) {
+        if (unlikely (context_recreated)) {
             if (snapshot_frame != null)
                 process_frame (snapshot_frame, true);
             else
@@ -674,7 +674,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         last_frame_number = frame_number;
 
-        if (filter_changed) {
+        if (unlikely (filter_changed)) {
             if (last_filter != null) {
                 last_filter.unrealize ();
                 last_filter = null;
@@ -704,7 +704,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         glClearColor (0.0f, 0.0f, 0.0f, 0.0f);
         glClear (GL_COLOR_BUFFER_BIT);
 
-        if (current_frame == null)
+        if (unlikely (current_frame == null))
             return Gdk.EVENT_STOP;
 
         video_filter.start_frame (frames_elapsed);
@@ -722,7 +722,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void process_frames () {
-        if (runner == null || !get_realized ())
+        if (unlikely (runner == null || !get_realized ()))
             return;
 
         var frames = runner.get_frames ();
@@ -973,7 +973,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private void draw_frame () {
-        if ((screens_changed || context_recreated) && screens != null) {
+        if (unlikely ((screens_changed || context_recreated) && screens != null)) {
             if (current_frame != null)
                 current_frame.set_n_screens (screens.length);
 
@@ -1022,7 +1022,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         assert (screens.length == layout_result.length);
 
-        if (prepare_filter_recreated || context_recreated) {
+        if (unlikely (prepare_filter_recreated || context_recreated)) {
             create_prepare_shader ();
             prepare_filter_recreated = false;
         }
@@ -1228,7 +1228,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         int[] indices,
         Gsk.Transform?[] transforms
     ) {
-        if (finalize_shader == null) {
+        if (unlikely (finalize_shader == null)) {
             var src = ResourceUtils.load_to_string (
                 "/app/drey/Highscore/display/finalize.glsl"
             );
@@ -1302,7 +1302,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         out double out_x,
         out double out_y
     ) {
-        if (current_frame == null) {
+        if (unlikely (current_frame == null)) {
             out_screen = null;
             out_x = -1;
             out_y = -1;
@@ -1405,7 +1405,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Screen? find_screen (double x, double y) {
-        if (screens == null)
+        if (unlikely (screens == null))
             return null;
 
         Screen? ret;
@@ -1425,7 +1425,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             snapshot_frame = snapshot.get_frame ();
 
-            if (get_realized ())
+            if (likely (get_realized ()))
                 process_frame (snapshot_frame, true);
 
             invalidate_and_queue_render ();
@@ -1445,7 +1445,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             snapshot_frame = null;
 
-            if (get_realized ())
+            if (likely (get_realized ()))
                 process_frames ();
 
             set_screen_set (runner.screen_set);
@@ -1588,7 +1588,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private Gsk.RenderNode? take_unscaled_screenshot () {
-        if (current_frame == null)
+        if (unlikely (current_frame == null))
             return null;
 
         var screenshot_screen_set = ScreenSet.create (SCREENSHOT, screen_set.runner, screen_set.snapshot);
@@ -1683,7 +1683,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     public Graphene.Rect? get_display_bounds () {
-        if (current_frame == null || current_frame.texture == null)
+        if (unlikely (current_frame == null || current_frame.texture == null))
             return null;
 
         int widget_width = get_width ();
@@ -1750,18 +1750,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 bounds = bounds.union (screen_bounds);
         }
 
-        if (bounds == null)
-            return null;
-
         return bounds;
     }
 
     private Gsk.RenderNode? take_filtered_screenshot () {
-        if (current_frame == null)
+        if (unlikely (current_frame == null))
             return null;
 
         var bounds = get_display_bounds ();
-        if (bounds == null)
+        if (unlikely (bounds == null))
             return null;
 
         var snapshot = new Gtk.Snapshot ();
