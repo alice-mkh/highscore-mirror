@@ -3,7 +3,6 @@
     "buildsystem" : "meson",
     "subdir" : "platform/highscore",
     "config-opts": [
-        "--optimization=2",
         "-Dcore_install_dir=."
     ],
     "build-options" : {
