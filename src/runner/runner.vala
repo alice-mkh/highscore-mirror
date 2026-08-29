@@ -167,6 +167,8 @@ public class Highscore.Runner : Object {
                 if (id != null) {
                     set_controller (i, id);
                     active_length = i;
+                } else {
+                    input_handler.reset_controller (i);
                 }
 
                 var disabled_controls = initial_snapshot.get_disabled_controls (i);
@@ -177,7 +179,7 @@ public class Highscore.Runner : Object {
                 controls_enabled_changed (i);
             }
 
-            for (uint i = active_length; i < get_max_players (); i++)
+            for (uint i = active_length + 1; i < get_max_players (); i++)
                 input_handler.reset_controller (i);
         }
 
