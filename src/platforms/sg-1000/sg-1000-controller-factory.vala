@@ -5,6 +5,7 @@ private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
 
     protected void add_pause () {
         pause = new ButtonControl ("pause", _("Pause Button"));
+        pause.enabled = (player == 0);
         pause.color = RED;
         add_control ("system", pause);
     }
