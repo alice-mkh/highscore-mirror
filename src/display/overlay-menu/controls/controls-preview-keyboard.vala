@@ -101,7 +101,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
                 bool has_controls = false;
 
                 foreach (var control in section.list_controls ()) {
-                    if (runner.get_control_enabled (player, control.id)) {
+                    if (control.enabled) {
                         has_controls = true;
                         break;
                     }
@@ -150,7 +150,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     private void add_control (Control control, KeyboardBindings? bindings) {
-        if (runner != null && !runner.get_control_enabled (player, control.id))
+        if (!control.enabled)
             return;
 
         if (control.get_control_type () == POINTER) {
@@ -214,7 +214,7 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     }
 
     private void add_pointer_control (Control control) {
-        if (runner != null && !runner.get_control_enabled (player, control.id))
+        if (!control.enabled)
             return;
 
         var box = new Gtk.Box (HORIZONTAL, 12);

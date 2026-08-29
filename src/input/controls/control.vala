@@ -34,6 +34,8 @@ public abstract class Highscore.Control : Object {
     public ControlColor color { get; set; default = DEFAULT; }
     public string label_id { get; set; }
 
+    public bool enabled { get; set; default = true; }
+
     public abstract ControlType get_control_type ();
 
     public abstract string[] get_qualifiers ();

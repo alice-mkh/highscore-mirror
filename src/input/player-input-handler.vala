@@ -6,7 +6,6 @@ public class Highscore.PlayerInputHandler {
     private unowned InputHandler input_handler;
 
     public Controller controller { get; private set; }
-    public uint player { get; private set; }
     public bool enable_keyboard { get; private set; }
     public bool enable_pointer { get; private set; }
     public bool enable_touch { get; private set; }
@@ -95,7 +94,6 @@ public class Highscore.PlayerInputHandler {
     public PlayerInputHandler (
         InputHandler input_handler,
         Controller controller,
-        uint player,
         bool enable_keyboard,
         bool enable_pointer,
         bool enable_touch,
@@ -103,7 +101,6 @@ public class Highscore.PlayerInputHandler {
     ) {
         this.input_handler = input_handler;
         this.controller = controller;
-        this.player = player;
 
         this.enable_keyboard = enable_keyboard;
         this.enable_pointer = enable_pointer;
@@ -172,10 +169,6 @@ public class Highscore.PlayerInputHandler {
         uses_pointer = (pointer_handlers.size () > 0);
     }
 
-    private inline bool get_control_enabled (Control control) {
-        return input_handler.get_control_enabled (player, control.id);
-    }
-
     private ControlHandler ensure_handler (Control control) {
         if (!(control in control_handlers))
             control_handlers[control] = ControlHandler.create (control);
@@ -204,9 +197,6 @@ public class Highscore.PlayerInputHandler {
 
             var control = controller.get_control (parts[0]);
             var qualifier = parts.length > 1 ? parts[1] : null;
-
-            if (!get_control_enabled (control))
-                continue;
 
             if (unlikely (control == null)) {
                 throw new BindingError.INVALID_CONTROL (
@@ -310,9 +300,6 @@ public class Highscore.PlayerInputHandler {
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
 
-        if (!get_control_enabled (control))
-            return;
-
         if (unlikely (control == null)) {
             throw new BindingError.INVALID_CONTROL (
                 "No such control: '%s'", parts[0]
@@ -356,9 +343,6 @@ public class Highscore.PlayerInputHandler {
 
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
-
-        if (!get_control_enabled (control))
-            return;
 
         if (unlikely (control == null)) {
             throw new BindingError.INVALID_CONTROL (
@@ -404,9 +388,6 @@ public class Highscore.PlayerInputHandler {
 
         var control = controller.get_control (parts[0]);
         var qualifier = parts.length > 1 ? parts[1] : null;
-
-        if (!get_control_enabled (control))
-            return;
 
         if (unlikely (control == null)) {
             throw new BindingError.INVALID_CONTROL (
@@ -467,8 +448,6 @@ public class Highscore.PlayerInputHandler {
                         continue;
 
                     var control = controller.get_control (parts[0]);
-                    if (!get_control_enabled (control))
-                        continue;
 
                     var qualifier = parts.length > 1 ? parts[1] : null;
 
@@ -509,9 +488,6 @@ public class Highscore.PlayerInputHandler {
         var screens = controller.list_screens ();
         foreach (var screen in screens) {
             var control = controller.get_for_screen (screen);
-
-            if (!get_control_enabled (control))
-                continue;
 
             if (unlikely (screen in pointer_handlers)) {
                 throw new BindingError.DUPLICATE_BINDING (
@@ -617,7 +593,7 @@ public class Highscore.PlayerInputHandler {
             return;
 
         var handler = layer.button_handlers[button];
-        if (handler == null)
+        if (handler == null || !handler.get_enabled ())
             return;
 
         layer.buttons_held.add (button);
@@ -637,7 +613,7 @@ public class Highscore.PlayerInputHandler {
             return;
 
         var handler = layer.button_handlers[button];
-        if (handler == null)
+        if (handler == null || !handler.get_enabled ())
             return;
 
         layer.buttons_held.remove (button);
@@ -657,7 +633,7 @@ public class Highscore.PlayerInputHandler {
             return;
 
         var handler = layer.trigger_handlers[trigger];
-        if (handler == null)
+        if (handler == null || !handler.get_enabled ())
             return;
 
         var held = layer.triggers_held.contains (trigger);
@@ -679,7 +655,7 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void stick_moved_for_handler (StickData data, Gamepad.Stick stick, double x, double y) {
-        if (data.handler != null) {
+        if (data.handler != null && data.handler.get_enabled ()) {
             data.handler.stick_moved (stick, x, y);
             return;
         }
@@ -687,7 +663,7 @@ public class Highscore.PlayerInputHandler {
         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
             var handler = data.direction_handlers[i];
 
-            if (handler != null)
+            if (handler != null && handler.get_enabled ())
                 handler.stick_moved (stick, x, y);
         }
     }
@@ -731,7 +707,7 @@ public class Highscore.PlayerInputHandler {
     public bool key_pressed (Keyboard.Key key) {
         var handler = key_handlers[key];
 
-        if (handler != null) {
+        if (handler != null && handler.get_enabled ()) {
             handler.key_pressed (key);
             return Gdk.EVENT_STOP;
         }
@@ -742,14 +718,14 @@ public class Highscore.PlayerInputHandler {
     public void key_released (Keyboard.Key key) {
         var handler = key_handlers[key];
 
-        if (handler != null)
+        if (handler != null && handler.get_enabled ())
             handler.key_released (key);
     }
 
     public bool drag_begin (int screen_id, double x, double y) {
         var handler = pointer_handlers[screen_id];
 
-        if (handler != null) {
+        if (handler != null && handler.get_enabled ()) {
             handler.drag_begin (x, y);
             active_screen = screen_id;
             return Gdk.EVENT_STOP;
@@ -764,7 +740,7 @@ public class Highscore.PlayerInputHandler {
 
         var handler = pointer_handlers[active_screen];
 
-        if (handler != null)
+        if (handler != null && handler.get_enabled ())
             handler.drag_update (x, y);
     }
 
@@ -774,7 +750,7 @@ public class Highscore.PlayerInputHandler {
 
         var handler = pointer_handlers[active_screen];
 
-        if (handler != null)
+        if (handler != null && handler.get_enabled ())
             handler.drag_end ();
 
         active_screen = -1;
@@ -786,7 +762,7 @@ public class Highscore.PlayerInputHandler {
         var handler = touch_handlers[element];
         if (handler == null)
             handler = touch_handlers[parts[0]];
-        if (handler == null)
+        if (handler == null || !handler.get_enabled ())
             return;
 
         var qualifier = parts.length > 1 ? parts[1] : null;
@@ -800,7 +776,7 @@ public class Highscore.PlayerInputHandler {
         var handler = touch_handlers[element];
         if (handler == null)
             handler = touch_handlers[parts[0]];
-        if (handler == null)
+        if (handler == null || !handler.get_enabled ())
             return;
 
         var qualifier = parts.length > 1 ? parts[1] : null;
@@ -811,6 +787,9 @@ public class Highscore.PlayerInputHandler {
     public void touch_stick_moved (string element, double x, double y) {
         var handler = touch_handlers[element];
 
+        if (handler == null || !handler.get_enabled ())
+            return;
+
         if (handler != null)
             handler.touch_stick_moved (element, x, y);
     }
@@ -819,6 +798,10 @@ public class Highscore.PlayerInputHandler {
         if (enable_touch && !active) {
             foreach (var element in touch_handlers.get_keys ()) {
                 var handler = touch_handlers[element];
+
+                if (handler == null || !handler.get_enabled ())
+                    return;
+
                 handler.touch_clear (element);
             }
         }
@@ -826,6 +809,9 @@ public class Highscore.PlayerInputHandler {
         if (enable_keyboard) {
             foreach (var key in key_handlers.get_keys ()) {
                 var handler = key_handlers[key];
+
+                if (handler == null || !handler.get_enabled ())
+                    return;
 
                 if (!input_handler.get_key_pressed (key))
                     continue;
@@ -865,7 +851,7 @@ public class Highscore.PlayerInputHandler {
                     if (!gamepad.get_button_pressed (button))
                         continue;
 
-                    if (handler != null) {
+                    if (handler != null && handler.get_enabled ()) {
                         if (active)
                             handler.button_pressed (button);
                         else
@@ -876,7 +862,7 @@ public class Highscore.PlayerInputHandler {
                 foreach (var trigger in layer.trigger_handlers.get_keys ()) {
                     var handler = layer.trigger_handlers[trigger];
 
-                    if (handler == null)
+                    if (handler == null || !handler.get_enabled ())
                         continue;
 
                     if (active) {
@@ -897,7 +883,7 @@ public class Highscore.PlayerInputHandler {
                         for (int i = 0; i < InputDirection.N_DIRECTIONS; i++) {
                             var handler = data.direction_handlers[i];
 
-                            if (handler == null)
+                            if (handler == null || !handler.get_enabled ())
                                 continue;
 
                             double x = active ? gamepad.get_stick_x (stick) : 0;

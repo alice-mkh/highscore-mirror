@@ -363,10 +363,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             return null;
 
         var control = controller.get_control (parts[0]);
-        if (control == null)
-            return null;
-
-        if (runner != null && !runner.get_control_enabled (player, control.id))
+        if (control == null || !control.enabled)
             return null;
 
         if (parts.length > 1)
@@ -826,13 +823,8 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             return false;
 
         var control = controller.get_control (parts[0]);
-        if (control == null)
-            return false;
 
-        if (runner != null && !runner.get_control_enabled (player, control.id))
-            return false;
-
-        return true;
+        return control != null && control.enabled;
     }
 
     private bool has_dpad (Controller controller, GamepadBindings bindings) {

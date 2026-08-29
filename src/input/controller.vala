@@ -163,6 +163,19 @@ public abstract class Highscore.Controller : Object {
         config.load_all ();
     }
 
+    public string[] get_disabled_controls () {
+        string[] ret = {};
+
+        foreach (var section in sections) {
+            foreach (var control in section.list_controls ()) {
+                if (!control.enabled)
+                    ret += control.id;
+            }
+        }
+
+        return ret;
+    }
+
     public static uint hash (Controller controller) {
         return str_hash (controller.id);
     }

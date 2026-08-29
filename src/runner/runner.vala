@@ -170,7 +170,10 @@ public class Highscore.Runner : Object {
                 }
 
                 var disabled_controls = initial_snapshot.get_disabled_controls (i);
-                input_handler.set_disabled_controls (i, disabled_controls);
+
+                foreach (var control in disabled_controls)
+                    input_handler.set_control_enabled (i, control, false);
+
                 controls_enabled_changed (i);
             }
 
@@ -689,8 +692,15 @@ public class Highscore.Runner : Object {
         for (uint i = 0; i < get_max_players (); i++) {
             Snapshot.ControllerData data = {};
 
-            data.id = get_controller (i)?.id;
-            data.disabled_controls = input_handler.get_disabled_controls (i);
+            var controller = get_controller (i);
+
+            if (controller != null) {
+                data.id = controller.id;
+                data.disabled_controls = controller.get_disabled_controls ();
+            } else {
+                data.id = null;
+                data.disabled_controls = {};
+            }
 
             controllers += data;
         }

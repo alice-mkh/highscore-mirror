@@ -7,6 +7,10 @@ public abstract class Highscore.ControlHandler {
         return control.id;
     }
 
+    public bool get_enabled () {
+        return control.enabled;
+    }
+
     public abstract bool add_key (Keyboard.Key key, string? qualifier);
     public abstract bool add_button (Gamepad.Button button, string? qualifier);
     public abstract bool add_trigger (Gamepad.Trigger trigger, string? qualifier);
