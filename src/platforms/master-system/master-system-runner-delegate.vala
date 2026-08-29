@@ -34,9 +34,6 @@ public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
         }
 
         yield proxy.set_accessory (accessory);
-
-        for (int i = 1; i < n_players; i++)
-            runner.set_control_enabled (i, "pause", false);
     }
 
     public override async void before_reset (bool hard) throws Error {

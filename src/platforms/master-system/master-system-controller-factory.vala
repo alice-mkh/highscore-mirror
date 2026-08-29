@@ -5,6 +5,7 @@ private abstract class Highscore.MasterSystem.BaseController : Highscore.Control
 
     protected void add_pause () {
         pause = new ButtonControl ("pause", _("Pause Button"));
+        pause.enabled = (player == 0);
         add_control ("system", pause);
 
         if (RegionUtils.get_current () == ASIA)
