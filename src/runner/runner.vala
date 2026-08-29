@@ -744,9 +744,6 @@ public class Highscore.Runner : Object {
     }
 
     public void set_controller (uint player, string? id) {
-        if (id == get_controller (player)?.id)
-            return;
-
         input_handler.set_controller (player, id);
     }
 

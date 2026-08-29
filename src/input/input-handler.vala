@@ -498,18 +498,19 @@ public class Highscore.InputHandler : Object {
     }
 
     public void set_controller (uint player, string? id) {
+        if (freeze_controllers > 0) {
+            player_data[player].pending_controller_id = id;
+            return;
+        }
+
         if (id == player_data[player].controller?.id)
             return;
 
-        if (freeze_controllers == 0) {
-            player_data[player].controller = controller_factory.create_controller (
-                id, runner, player
-            );
+        player_data[player].controller = controller_factory.create_controller (
+            id, runner, player
+        );
 
-            maybe_refresh_player (player);
-        } else {
-            player_data[player].pending_controller_id = id;
-        }
+        maybe_refresh_player (player);
     }
 
     public bool get_control_enabled (uint player, string control_id) {
@@ -535,18 +536,19 @@ public class Highscore.InputHandler : Object {
     public void reset_controller (uint player) {
         var id = controller_factory.default_controller;
 
+        if (freeze_controllers > 0) {
+            player_data[player].pending_controller_id = id;
+            return;
+        }
+
         if (id == player_data[player].controller?.id)
             return;
 
-        if (freeze_controllers == 0) {
-            player_data[player].controller = controller_factory.create_controller (
-                id, runner, player
-            );
+        player_data[player].controller = controller_factory.create_controller (
+            id, runner, player
+        );
 
-            maybe_refresh_player (player);
-        } else {
-            player_data[player].pending_controller_id = id;
-        }
+        maybe_refresh_player (player);
     }
 
     public void freeze_controller_notify () {
