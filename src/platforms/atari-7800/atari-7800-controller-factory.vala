@@ -22,17 +22,26 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
         add_controls (
             "system", left_difficulty, right_difficulty, pause, select, reset, null
         );
-    }
 
-    protected override void write_state (Hs.InputState* state) {
-        if (player == 0) {
-            state->atari_7800.pause_button = pause.get_pressed ();
-            state->atari_7800.select_button = select.get_pressed ();
+        if (player != 0) {
+            left_difficulty.enabled = false;
+            right_difficulty.enabled = false;
+            pause.enabled = false;
+            select.enabled = false;
+            reset.enabled = false;
         }
     }
 
+    protected override void write_state (Hs.InputState* state) {
+        if (player != 0)
+            return;
+
+        state->atari_7800.pause_button = pause.get_pressed ();
+        state->atari_7800.select_button = select.get_pressed ();
+    }
+
     private void left_difficulty_cb (bool pressed) {
-        if (runner == null || pressed || player != 0)
+        if (runner == null || pressed)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -44,7 +53,7 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
     }
 
     private void right_difficulty_cb (bool pressed) {
-        if (runner == null || pressed || player != 0)
+        if (runner == null || pressed)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -56,7 +65,7 @@ private abstract class Highscore.Atari7800.BaseController : Highscore.Controller
     }
 
     private void reset_cb (bool pressed) {
-        if (runner != null && player == 0 && pressed)
+        if (runner != null && pressed)
             runner.reset.begin (false);
     }
 }
