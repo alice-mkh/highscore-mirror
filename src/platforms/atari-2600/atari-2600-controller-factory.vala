@@ -23,6 +23,14 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
         reset.activate.connect (reset_cb);
 
         add_controls ("system", tv_type, left_difficulty, right_difficulty, select, reset, null);
+
+        if (player != 0) {
+            tv_type.enabled = false;
+            left_difficulty.enabled = false;
+            right_difficulty.enabled = false;
+            select.enabled = false;
+            reset.enabled = false;
+        }
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -33,7 +41,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
     }
 
     private void tv_type_cb (bool pressed) {
-        if (pressed || player != 0 || runner == null)
+        if (pressed || runner == null)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -45,7 +53,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
     }
 
     private void left_difficulty_cb (bool pressed) {
-        if (pressed || player != 0 || runner == null)
+        if (pressed || runner == null)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -57,7 +65,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
     }
 
     private void right_difficulty_cb (bool pressed) {
-        if (pressed || player != 0 || runner == null)
+        if (pressed || runner == null)
             return;
 
         var delegate = runner.delegate as RunnerDelegate;
@@ -69,7 +77,7 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
     }
 
     private void reset_cb (bool pressed) {
-        if (pressed || player != 0 || runner == null)
+        if (pressed || runner == null)
             runner.reset.begin (false);
     }
 }

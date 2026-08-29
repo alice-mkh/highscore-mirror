@@ -81,14 +81,6 @@ public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
         else if (right_controller != NONE)
             n_players++;
 
-        for (int i = 1; i < n_players; i++) {
-            runner.set_control_enabled (i, "tv-type", false);
-            runner.set_control_enabled (i, "left-difficulty", false);
-            runner.set_control_enabled (i, "right-difficulty", false);
-            runner.set_control_enabled (i, "select", false);
-            runner.set_control_enabled (i, "reset", false);
-        }
-
         tv_type = COLOR;
         left_difficulty = yield proxy.get_default_difficulty (0);
         right_difficulty = yield proxy.get_default_difficulty (1);
