@@ -34,12 +34,12 @@ public enum Highscore.ControlColor {
                 ret.parse (dark ? "#D56099" : "#B3417B");
                 break;
             case LIGHT_PURPLE:
-                // oklch(0.85 0.2 290), oklch(0.65 0.2 290)
-                ret.parse (dark ? "#CCC3FF" : "#9172FE");
+                // oklch(0.85 0.2 290), oklch(0.75 0.2 290)
+                ret.parse (dark ? "#CCC3FF" : "#AE99FF");
                 break;
             case DARK_PURPLE:
-                // oklch(0.7 0.2 290), oklch(0.5 0.2 290)
-                ret.parse (dark ? "#A083FF" : "#6741CA");
+                // oklch(0.6 0.2 290), oklch(0.5 0.2 290)
+                ret.parse (dark ? "#8362ED" : "#6741CA");
                 break;
             default:
                 assert_not_reached ();
