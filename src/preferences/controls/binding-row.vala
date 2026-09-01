@@ -42,14 +42,9 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
 
         keys = {};
 
-        notify["editing"].connect (() => {
-            update_ui ();
+        notify["editing"].connect (update_ui);
 
-            if (editing)
-                add_css_class ("editing");
-            else
-                remove_css_class ("editing");
-        });
+        Adw.bind_property_to_css_class (this, "editing", this, "editing", SYNC_CREATE);
 
         WidgetUtils.setup_row_activate_signal (this, "activated");
     }

@@ -57,12 +57,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
         open_pages = new List<OverlayMenuPage> ();
 
-        notify["compact"].connect (() => {
-            if (compact)
-                add_css_class ("compact");
-            else
-                remove_css_class ("compact");
-        });
+        Adw.bind_property_to_css_class (this, "compact", this, "compact", SYNC_CREATE);
     }
 
     static construct {

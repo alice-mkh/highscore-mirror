@@ -300,12 +300,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
                 split_view.show_sidebar = true;
         });
 
-        notify["compact"].connect (() => {
-            if (compact)
-                grid_view.add_css_class ("compact");
-            else
-                grid_view.remove_css_class ("compact");
-        });
+        Adw.bind_property_to_css_class (
+            this, "compact", grid_view, "compact", SYNC_CREATE
+        );
 
         search_bar.connect_entry (search_entry);
 

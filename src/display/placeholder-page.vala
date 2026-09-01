@@ -59,12 +59,7 @@ public class Highscore.PlaceholderPage : Adw.Bin {
 
         bind_property ("screen-set", screen_set_bindings, "source", DEFAULT);
 
-        notify["compact"].connect (() => {
-            if (compact)
-                add_css_class ("compact");
-            else
-                remove_css_class ("compact");
-        });
+        Adw.bind_property_to_css_class (this, "compact", this, "compact", SYNC_CREATE);
     }
 
     [GtkCallback]

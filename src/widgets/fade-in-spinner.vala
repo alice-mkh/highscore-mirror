@@ -30,12 +30,9 @@ public class Highscore.FadeInSpinner : Adw.Bin {
             revealer.reveal_child = true;
         });
 
-        notify["dim-background"].connect (() => {
-            if (dim_background)
-                spinner.add_css_class ("dim-background");
-            else
-                spinner.remove_css_class ("dim-background");
-        });
+        Adw.bind_property_to_css_class (
+            this, "dim-background", spinner, "dim-background", SYNC_CREATE
+        );
     }
 
     protected override void map () {
