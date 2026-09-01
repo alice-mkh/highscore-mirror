@@ -583,10 +583,9 @@ public class Highscore.GamepadController : Object {
             main_gamepad_type = null;
         }
 
-        if (main_gamepad != null)
-            widget.add_css_class ("gamepad-available");
-        else
-            widget.remove_css_class ("gamepad-available");
+        WidgetUtils.toggle_css_class (
+            widget, "gamepad-available", main_gamepad != null
+        );
     }
 
     public string[] get_select_icon_names () {

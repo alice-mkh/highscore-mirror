@@ -22,12 +22,11 @@ public class Highscore.WonderSwan.OrientationButton : Adw.Bin {
     }
 
     private void update_button () {
-        if (rotated) {
-            button.add_css_class ("rotated");
+        if (rotated)
             button.tooltip_text = _("Rotate to Landscape");
-        } else {
-            button.remove_css_class ("rotated");
+        else
             button.tooltip_text = _("Rotate to Portrait");
-        }
+
+        WidgetUtils.toggle_css_class (button, "rotated", rotated);
     }
 }

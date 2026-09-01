@@ -199,10 +199,7 @@ namespace Highscore.WidgetUtils {
                 item.tooltip = null;
         }
 
-        if (compact)
-            sidebar.add_css_class ("compact");
-        else
-            sidebar.remove_css_class ("compact");
+        WidgetUtils.toggle_css_class (sidebar, "compact", compact);
     }
 
     public bool is_window_round (Gtk.Root root) {

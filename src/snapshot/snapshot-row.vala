@@ -229,10 +229,9 @@ public class Highscore.SnapshotRow : Adw.Bin {
         if (unlikely (parent == null || parent.parent == null))
             return;
 
-        if (menu_button.active)
-            parent.parent.add_css_class ("has-open-popup");
-        else
-            parent.parent.remove_css_class ("has-open-popup");
+        WidgetUtils.toggle_css_class (
+            parent.parent, "has-open-popup", menu_button.active
+        );
     }
 
     [GtkCallback]

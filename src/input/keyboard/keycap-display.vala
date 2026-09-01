@@ -31,13 +31,11 @@ public class Highscore.KeycapDisplay : Adw.Bin {
             child = new MaskBin () {
                 child = label,
             };
-
-            add_css_class ("mask");
         } else {
             child = label;
-
-            remove_css_class ("mask");
         }
+
+        WidgetUtils.toggle_css_class (this, "mask", mask);
     }
 
     static construct {

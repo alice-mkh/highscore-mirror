@@ -136,13 +136,12 @@ public class Highscore.OverlayDpad : OverlayControl {
             else
                 y_changed = true;
 
-            if (active[i]) {
-                add_css_class (direction.to_string ());
+            WidgetUtils.toggle_css_class (this, direction.to_string (), active[i]);
+
+            if (active[i])
                 direction_pressed (direction);
-            } else {
-                remove_css_class (direction.to_string ());
+            else
                 direction_released (direction);
-            }
         }
 
         if (x_changed) {

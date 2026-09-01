@@ -700,10 +700,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         if (selection != null && selection.n_items > 0)
             grid_view.scroll_to (0, SELECT, null);
 
-        if (current_view_type == STARRED)
-            add_css_class ("starred");
-        else
-            remove_css_class ("starred");
+        WidgetUtils.toggle_css_class (this, "starred", current_view_type == STARRED);
     }
 
     [GtkCallback]
@@ -828,10 +825,7 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private void set_focusing_sidebar (bool sidebar) {
         focusing_sidebar = sidebar;
 
-        if (focusing_sidebar)
-            add_css_class ("focusing-sidebar");
-        else
-            remove_css_class ("focusing-sidebar");
+        WidgetUtils.toggle_css_class (this, "focusing-sidebar", focusing_sidebar);
 
         split_view.pin_sidebar = focusing_sidebar;
 

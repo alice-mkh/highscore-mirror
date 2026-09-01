@@ -41,13 +41,8 @@ private class Highscore.FirmwareRow : Adw.ActionRow {
     private void update_status () {
         status.label = installed ? _("Installed") : _("Missing");
 
-        if (required && !installed) {
-            status.add_css_class ("error");
-            status.remove_css_class ("dimmed");
-        } else {
-            status.add_css_class ("dimmed");
-            status.remove_css_class ("error");
-        }
+        WidgetUtils.toggle_css_class (status, "error", required && !installed);
+        WidgetUtils.toggle_css_class (status, "dimmed", !required || installed);
     }
 
     private void check () {
