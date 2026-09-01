@@ -1,7 +1,6 @@
 build
 _build
 .flatpak-builder
-subprojects/blueprint-compiler
 tools/cache
 tools/cores
 tools/repo
