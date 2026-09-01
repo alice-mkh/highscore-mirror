@@ -54,7 +54,7 @@ public class Highscore.SliderRow : Adw.PreferencesRow, ResetRow {
         notify["show-mark"].connect (update_marks);
         notify["mark"].connect (update_marks);
 
-        Adw.bind_property_to_css_class (this, "has-title", this, "has-title", SYNC_CREATE);
+        Adw.bind_property_to_css_class (this, "show-title", this, "has-title", SYNC_CREATE);
         Adw.bind_property_to_css_class (this, "show-reset", this, "reset", SYNC_CREATE);
 
         update_marks ();
