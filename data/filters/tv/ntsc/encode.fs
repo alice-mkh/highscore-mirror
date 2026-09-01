@@ -16,10 +16,8 @@ vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
 
   if (u_platform == PLATFORM_MEGA_DRIVE_32X)
     yStrength = 0.5;
-  else if (SignalType == SIGNAL_RF)
-    yStrength = 0.75;
   else
-    yStrength = 0.65;
+    yStrength = 0.75;
 
   return mix(
     getTexel(tex, size, uv - dx),
