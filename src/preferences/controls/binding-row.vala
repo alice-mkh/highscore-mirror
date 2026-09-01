@@ -28,6 +28,8 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
     private unowned Gtk.Box bindings_box;
     [GtkChild]
     private unowned Gtk.Label editing_placeholder;
+    [GtkChild]
+    private unowned Gtk.MenuButton menu_button;
 
     private bool adding;
 
@@ -44,7 +46,12 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
 
         notify["editing"].connect (update_ui);
 
-        Adw.bind_property_to_css_class (this, "editing", this, "editing", SYNC_CREATE);
+        Adw.bind_property_to_css_class (
+            this, "editing", this, "editing", SYNC_CREATE
+        );
+        Adw.bind_property_to_css_class (
+            menu_button, "active", this, "has-open-popup", DEFAULT
+        );
 
         WidgetUtils.setup_row_activate_signal (this, "activated");
     }
