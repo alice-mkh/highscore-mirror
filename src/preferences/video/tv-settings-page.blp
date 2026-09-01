@@ -37,9 +37,9 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         Adw.ComboRow signal_row {
           title: _("Signal");
           selected: bind template.signal-type bidirectional;
-          expression: expr $get_signal_name(item as <Adw.EnumListItem>.value) as <string>;
+          expression: expr $get_signal_name(item as <EnumListItem>.value) as <string>;
 
-          model: Adw.EnumListModel deinterlacing_model {
+          model: EnumList {
             enum-type: typeof<$HighscoreTVSignal>;
           };
         }

@@ -4,7 +4,7 @@ using Adw 1;
 template $HighscorePreferencesVideoPage: Adw.NavigationPage {
   console-video-filter: bind console_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
   handheld-video-filter: bind handheld_video_filter_row.selected-item as <$HighscoreVideoFilterModelItem>.id;
-  deinterlacing: bind deinterlacing_row.selected-item as <Adw.EnumListItem>.value;
+  deinterlacing: bind deinterlacing_row.selected-item as <EnumListItem>.value;
   title: _("Video");
 
   child: Adw.ToolbarView {
@@ -46,12 +46,12 @@ template $HighscorePreferencesVideoPage: Adw.NavigationPage {
 
         Adw.ComboRow deinterlacing_row {
           title: _("Deinterlacing");
-          expression: expr $get_deinterlacing_mode_name(item as <Adw.EnumListItem>.value) as <string>;
+          expression: expr $get_deinterlacing_mode_name(item as <EnumListItem>.value) as <string>;
           sensitive: bind console_video_filter_row
             .selected-item as <$HighscoreVideoFilterModelItem>
             .supports-deinterlacing;
 
-          model: Adw.EnumListModel deinterlacing_model {
+          model: EnumList deinterlacing_model {
             enum-type: typeof<$HighscoreDeinterlacingMode>;
           };
 

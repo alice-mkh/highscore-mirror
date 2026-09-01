@@ -28,7 +28,7 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
     [GtkChild]
     private unowned VideoFilterModel handheld_video_filter_model;
     [GtkChild]
-    private unowned Adw.EnumListModel deinterlacing_model;
+    private unowned Gtk.EnumList deinterlacing_model;
 
     private Settings settings;
     private Settings[] platform_settings;
@@ -72,7 +72,7 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
                 expression = new Gtk.CClosureExpression (
                     typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
                 ),
-                model = new Adw.EnumListModel (pref.value_type),
+                model = new Gtk.EnumList (pref.value_type),
             };
 
             pref.bind_settings (settings, row, "selected", DEFAULT);
@@ -81,7 +81,7 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
         }
     }
 
-    private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
+    private static string get_color_correction_name (Gtk.EnumListItem item, ColorCorrectionPreference pref) {
         return pref.get_value_name (item.value);
     }
 
@@ -97,7 +97,7 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
         handheld_video_filter_row.selected = handheld_video_filter_model.find_by_id (
             handheld_video_filter
         );
-        deinterlacing_row.selected = deinterlacing_model.find_position ((int) deinterlacing);
+        deinterlacing_row.selected = deinterlacing_model.find (deinterlacing);
 
         console_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (console_video_filter);
         handheld_video_filter_settings.visible = VideoFilterUtils.get_filter_has_settings (handheld_video_filter);

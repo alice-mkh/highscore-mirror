@@ -9,7 +9,7 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
     [GtkChild]
     private unowned Adw.ComboRow analog_mode_row;
     [GtkChild]
-    private unowned Adw.EnumListModel analog_mode_model;
+    private unowned Gtk.EnumList analog_mode_model;
 
     private Settings settings;
 
@@ -40,7 +40,7 @@ public class Highscore.PlayStation.Properties : PlatformProperties {
     }
 
     private void update () {
-        analog_mode_row.selected = analog_mode_model.find_position ((int) analog_mode);
+        analog_mode_row.selected = analog_mode_model.find (analog_mode);
     }
 
     [GtkCallback]

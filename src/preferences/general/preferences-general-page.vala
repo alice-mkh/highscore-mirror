@@ -90,7 +90,7 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
     }
 
     [GtkCallback]
-    private string get_region_name (Adw.EnumListItem? item) {
+    private string get_region_name (Gtk.EnumListItem? item) {
         if (item == null) {
             var region = RegionUtils.get_auto ();
 
@@ -103,7 +103,7 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
     }
 
     [GtkCallback]
-    private string get_region_str (Adw.EnumListItem? item) {
+    private string get_region_str (Gtk.EnumListItem? item) {
         if (item == null)
             return "auto";
 

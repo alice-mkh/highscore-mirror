@@ -93,7 +93,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
                     typeof (string), null, {}, (Callback) get_color_correction_name, pref, null
                 ),
                 header_factory = WidgetUtils.create_separator_header_factory (),
-                model = new Adw.EnumListModel (pref.value_type),
+                model = new Gtk.EnumList (pref.value_type),
             };
 
             if (only_one_pref) {
@@ -135,7 +135,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             game_settings.disconnect (setting.changed_id);
     }
 
-    private static string get_color_correction_name (Adw.EnumListItem item, ColorCorrectionPreference pref) {
+    private static string get_color_correction_name (Gtk.EnumListItem item, ColorCorrectionPreference pref) {
         return pref.get_value_name (item.value);
     }
 
@@ -247,7 +247,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             if (block_changes)
                 return;
 
-            var item = row.selected_item as Adw.EnumListItem;
+            var item = row.selected_item as Gtk.EnumListItem;
 
             game_settings.set_enum (key, item.value);
         });
@@ -310,7 +310,7 @@ public class Highscore.PropertiesPreferencesPage : Adw.NavigationPage {
             if (block_changes)
                 return;
 
-            var item = row.selected_item as Adw.EnumListItem;
+            var item = row.selected_item as Gtk.EnumListItem;
 
             game_settings.set_enum (key, item.value, platform);
         });

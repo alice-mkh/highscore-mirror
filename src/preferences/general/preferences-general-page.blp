@@ -3,7 +3,7 @@ using Adw 1;
 
 template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
   region: bind $get_region_str(
-    region_row.selected-item as <$HighscorePlaceholderModelItem>.object as <$Adw.EnumListItem>
+    region_row.selected-item as <$HighscorePlaceholderModelItem>.object as <EnumListItem>
     ) as <string>;
   title: _("General");
 
@@ -75,11 +75,11 @@ template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
           title: _("Branding");
           subtitle: _("Requires restart");
           expression: expr $get_region_name(
-            item as <$HighscorePlaceholderModelItem>.object as <Adw.EnumListItem>
+            item as <$HighscorePlaceholderModelItem>.object as <EnumListItem>
             ) as <string>;
 
           model: $HighscorePlaceholderModel {
-            model: Adw.EnumListModel {
+            model: EnumList {
               enum-type: typeof<$HighscoreRegion>;
             };
           };

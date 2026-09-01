@@ -5,9 +5,9 @@ template $HighscoreNintendo64PerformanceGroup: $HighscorePlatformPerformanceGrou
   Adw.ComboRow emulation_mode_row {
     title: _("Emulation Mode");
     selected: bind template.emulation_mode bidirectional;
-    expression: expr $get_emulation_mode_name(item as <Adw.EnumListItem>.value) as <string>;
+    expression: expr $get_emulation_mode_name(item as <EnumListItem>.value) as <string>;
 
-    model: Adw.EnumListModel {
+    model: EnumList {
       enum-type: typeof<$HsNintendo64EmulationMode>;
     };
   }
