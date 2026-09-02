@@ -3,33 +3,39 @@ using Adw 1;
 
 template $HighscorePreferencesFirmwarePage: Adw.NavigationPage {
   title: _("Firmware");
+  view-name: bind switcher.active-name;
 
   child: Adw.ToolbarView {
     reveal-bottom-bars: bind install_button.sensitive;
 
     [top]
-    Adw.HeaderBar {
-      title-widget: Adw.InlineViewSwitcher {
-        stack: stack;
-      };
-    }
+    Adw.HeaderBar {}
 
     content: $HighscoreDropOverlay {
       icon-name: "preferences-firmware-symbolic";
       title: _("Drop Firmware to Install");
       drop => $firmware_drop_cb();
 
-      child: Adw.ViewStack stack {
-        Adw.ViewStackPage {
-          title: _("Required");
+      child: Adw.PreferencesPage contents {
+        styles [
+          "toggle",
+        ]
 
-          child: Adw.PreferencesPage required_page {};
-        }
+        Adw.PreferencesGroup {
+          Adw.ToggleGroup switcher {
+            halign: center;
+            width-request: 240;
 
-        Adw.ViewStackPage {
-          title: _("Optional");
+            Adw.Toggle {
+              name: "required";
+              label: _("Required");
+            }
 
-          child: Adw.PreferencesPage optional_page {};
+            Adw.Toggle {
+              name: "optional";
+              label: _("Optional");
+            }
+          }
         }
       };
     };

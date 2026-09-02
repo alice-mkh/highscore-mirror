@@ -3,16 +3,37 @@
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/firmware/preferences-firmware-page.ui")]
 public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     [GtkChild]
-    private unowned Adw.PreferencesPage required_page;
-    [GtkChild]
-    private unowned Adw.PreferencesPage optional_page;
+    private unowned Adw.PreferencesPage contents;
+
+    private Adw.PreferencesGroup[] required_groups;
+    private Adw.PreferencesGroup[] optional_groups;
+
+    public string view_name { get; set; }
 
     construct {
-        populate (required_page, true);
-        populate (optional_page, false);
+        required_groups = {};
+        optional_groups = {};
+
+        populate (true);
+        populate (false);
+
+        notify["view-name"].connect (update_view);
+
+        update_view ();
     }
 
-    private void populate (Adw.PreferencesPage page, bool required) {
+    private void update_view () {
+        bool is_required = view_name == "required";
+        bool is_optional = view_name == "optional";
+
+        foreach (var group in required_groups)
+            group.visible = is_required;
+
+        foreach (var group in optional_groups)
+            group.visible = is_optional;
+    }
+
+    private void populate (bool required) {
         var manager = FirmwareManager.get_instance ();
         var platforms = PlatformRegistry.get_instance ().get_all_platforms (
             INCLUDE_ADAPTERS
@@ -47,7 +68,12 @@ public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
             }
 
             if (has_firmware)
-                page.add (group);
+                contents.add (group);
+
+            if (required)
+                required_groups += group;
+            else
+                optional_groups += group;
         }
     }
 
