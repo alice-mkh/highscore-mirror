@@ -74,7 +74,7 @@ public enum Highscore.Region {
 namespace Highscore.RegionUtils {
     private Region? current;
 
-    private Region? determine_current () {
+    public Region? determine_current () {
         var settings = new Settings ("app.drey.Highscore");
         var region_str = settings.get_string ("region");
 

@@ -12,6 +12,11 @@ template $HighscorePreferencesGeneralPage: Adw.NavigationPage {
     Adw.HeaderBar {}
 
     content: Adw.PreferencesPage {
+      banner: Adw.Banner region_banner {
+        title: _("Restart to apply changes");
+        revealed: bind template.region-changed;
+      };
+
       Adw.PreferencesGroup {
         title: _("Library");
 

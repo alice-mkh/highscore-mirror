@@ -17,6 +17,8 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
     public bool autosave { get; set; }
     public string region { get; set; }
 
+    public bool region_changed { get; set; }
+
     private Settings settings;
 
     [GtkChild]
@@ -119,5 +121,10 @@ public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
             region_row.selected = 0;
         else
             region_row.selected = 1 + r;
+
+        var current_region = RegionUtils.get_current ();
+        var new_region = RegionUtils.determine_current ();
+
+        region_changed = current_region != new_region;
     }
 }
