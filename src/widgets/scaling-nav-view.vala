@@ -108,6 +108,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         settings.notify["gtk-interface-reduced-motion"].connect (update_reduced_motion_cb);
 
         update_reduced_motion_cb ();
+
+        inset_mode = EXTEND;
     }
 
     static construct {
@@ -170,11 +172,17 @@ public class Highscore.ScalingNavView : Gtk.Widget {
     }
 
     protected override void size_allocate (int width, int height, int baseline) {
-        if (main != null && main.get_child_visible () && main.should_layout ())
-            main.allocate (width, height, baseline, null);
+        var inset = get_inset ();
 
-        if (subpage != null && subpage.get_child_visible () && subpage.should_layout ())
+        if (main != null && main.get_child_visible () && main.should_layout ()) {
+            main.allocate_inset (inset);
+            main.allocate (width, height, baseline, null);
+        }
+
+        if (subpage != null && subpage.get_child_visible () && subpage.should_layout ()) {
+            subpage.allocate_inset (inset);
             subpage.allocate (width, height, baseline, null);
+        }
     }
 
     protected override void dispose () {
@@ -256,8 +264,24 @@ public class Highscore.ScalingNavView : Gtk.Widget {
             return;
         }
 
-        Graphene.Rect target = {{ 0, 0 }, { get_width (), get_height () }};
-        var display_bounds = get_subpage_bounds () ?? target;
+        var inset = get_inset ();
+
+        Graphene.Rect target = {
+            { -inset.left, -inset.top },
+            {
+                get_width () + inset.left + inset.right,
+                get_height () + inset.top + inset.bottom
+            }
+        };
+        Graphene.Rect target_without_insets = {
+            { 0, 0 }, { get_width (), get_height () }
+        };
+        var display_bounds = get_subpage_bounds () ?? target_without_insets;
+        display_bounds.origin.x += inset.left;
+        display_bounds.origin.y += inset.top;
+        display_bounds.size.width -= inset.left + inset.right;
+        display_bounds.size.height -= inset.top + inset.bottom;
+
         Graphene.Rect inset_source = { source.origin, display_bounds.size };
 
         float game_scale;
@@ -295,7 +319,7 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         }
 
         var clip_bounds = source.interpolate (target, transition.value);
-        var subpage_bounds = inset_source.interpolate (target, transition.value);
+        var subpage_bounds = inset_source.interpolate (target_without_insets, transition.value);
         var thumbnail_bounds = source.interpolate (thumbnail_target, transition.value);
 
         var root = get_root ();
@@ -337,8 +361,8 @@ public class Highscore.ScalingNavView : Gtk.Widget {
         }
 
         float scale = float.max (
-            subpage_bounds.size.width / target.size.width,
-            subpage_bounds.size.height / target.size.height
+            subpage_bounds.size.width / target_without_insets.size.width,
+            subpage_bounds.size.height / target_without_insets.size.height
         );
 
         snapshot.push_opacity ((transition.value * 2.0).clamp (0.0, 1.0));

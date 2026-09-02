@@ -84,7 +84,6 @@ glycin = dependency('glycin-2')
 glycin_gtk = dependency('glycin-gtk4-2')
 json_glib = dependency('json-glib-1.0')
 m = cc.find_library('m', required : false)
-gtk_ext = valac.find_library('gtk-ext', dirs: vapidir)
 posix_ext = valac.find_library('posix-ext', dirs: vapidir)
 
 python3 = python.find_installation('python3')
@@ -99,6 +98,7 @@ add_global_arguments(
 
 add_global_arguments(
   '--vapidir=@0@'.format(vapidir),
+  '--disable-since-check',
   language: 'vala'
 )
 

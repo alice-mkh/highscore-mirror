@@ -65,7 +65,6 @@ highscore_deps = [
   gl,
   vulkan,
   posix_ext,
-  gtk_ext,
   m,
   valac.find_library('linux'),
 ]

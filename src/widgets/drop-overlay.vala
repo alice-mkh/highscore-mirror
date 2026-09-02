@@ -36,6 +36,10 @@ public class Highscore.DropOverlay : Gtk.Widget {
         overlay.add_overlay (revealer);
         overlay.set_parent (this);
 
+        var overlay_child = overlay.layout_manager.get_layout_child (revealer) as Gtk.OverlayLayoutChild;
+        overlay_child.hinset = true;
+        overlay_child.vinset = true;
+
         var target = new Gtk.DropTarget (typeof (Gdk.FileList), COPY);
         target.notify["current-drop"].connect (() => {
             revealer.reveal_child = target.current_drop != null;
@@ -54,6 +58,8 @@ public class Highscore.DropOverlay : Gtk.Widget {
             else
                 target.propagation_phase = NONE;
         });
+
+        inset_mode = EXTEND;
     }
 
     static construct {

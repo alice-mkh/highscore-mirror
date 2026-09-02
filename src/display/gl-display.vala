@@ -229,6 +229,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             filter_settings_changed_cb_id =
                 settings.filter_changed[effective].connect (filter_settings_changed_cb);
         }
+
+        inset_mode = EXTEND;
     }
 
     ~GLDisplay () {
