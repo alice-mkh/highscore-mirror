@@ -82,9 +82,8 @@ public enum Highscore.DeinterlacingMode {
                 return 1.0f;
             case WEAVE:
             case LINEAR:
-                return 2.0f;
             case BLEND:
-                return 4.0f;
+                return 2.0f;
             default:
                 assert_not_reached ();
         }

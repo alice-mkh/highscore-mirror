@@ -28,29 +28,41 @@ vec4 mixLinear(vec4 color1, vec4 color2, float t) {
   return ret;
 }
 
+vec4 getWeave() {
+  float line = floor(v_texCoord.y * u_outputSize.y) + 0.1;
+
+  return getField(int(mod(line, 2.0)), 0.0);
+}
+
+vec4 getSingle(int which) {
+  return getField(which, 0.0);
+}
+
+vec4 getInterpolated(int which) {
+  float line = floor(v_texCoord.y * u_outputSize.y) + 0.1;
+
+  if (int(mod(line, 2.0)) == which)
+    return getField(which, 0.0);
+  else
+    return mixLinear(getField(which, 1.0), getField(which, -1.0), 0.5);
+}
+
 vec4 hs_main() {
   if (u_interlaced) {
 #if DEINTERLACING_MODE == WEAVE
-      float line = floor(v_texCoord.y * u_outputSize.y) + 0.1;
-
-      return getField(int(mod(line, 2.0)), 0.0);
+      return getWeave();
 #elif DEINTERLACING_MODE == BOB
-      return texture(u_source0, v_texCoord);
+      return getSingle(u_field);
 #elif DEINTERLACING_MODE == LINEAR
-      float line = floor(v_texCoord.y * u_outputSize.y) + 0.1;
-
-      if (int(mod(line, 2.0)) == u_field)
-        return texture(u_source0, v_texCoord);
-      else
-        return mixLinear(getField(u_field, 1.0), getField(u_field, -1.0), 0.5);
+      return getInterpolated(u_field);
 #elif DEINTERLACING_MODE == MEAN
-      return mixLinear(texture(u_source0, v_texCoord), texture(u_source1, v_texCoord), 0.5);
+      return mixLinear(getSingle(FIELD_ODD), getSingle(FIELD_EVEN), 0.5);
 #elif DEINTERLACING_MODE == BLEND
-      return mixLinear(getField(FIELD_ODD, 1.0), getField(FIELD_EVEN, -1.0), 0.5);
+      return mixLinear(getInterpolated(FIELD_ODD), getInterpolated(FIELD_EVEN), 0.5);
 #elif DEINTERLACING_MODE == ODD_ONLY
-      return getField(FIELD_ODD, 0.0);
+      return getSingle(FIELD_ODD);
 #elif DEINTERLACING_MODE == EVEN_ONLY
-      return getField(FIELD_EVEN, 0.0);
+      return getSingle(FIELD_EVEN);
 #endif
   }
 
