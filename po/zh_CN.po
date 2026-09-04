@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-08-29 11:26+0000\n"
-"PO-Revision-Date: 2026-09-01 08:31+0800\n"
+"POT-Creation-Date: 2026-09-02 22:02+0000\n"
+"PO-Revision-Date: 2026-09-04 08:16+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -70,7 +70,7 @@ msgstr "更改控制"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
-#: src/preferences/general/preferences-general-page.blp:16
+#: src/preferences/general/preferences-general-page.blp:21
 msgid "Library"
 msgstr "游戏库"
 
@@ -78,7 +78,7 @@ msgstr "游戏库"
 #: src/display/display-page.blp:288
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
-#: src/library/library-page.vala:824 src/library/library-page.vala:827
+#: src/library/library-page.vala:818 src/library/library-page.vala:821
 msgid "Back"
 msgstr "返回"
 
@@ -370,7 +370,7 @@ msgstr "随后可随时从菜单查看控制按键"
 #: src/display/overlay-menu/overlay-menu-page-menu.vala:31
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:104
 #: src/input/gamepad/types/gamepad-type-unknown.vala:18
-#: src/library/library-page.vala:820
+#: src/library/library-page.vala:814
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:61
 #: src/platforms/game-boy/game-boy-controller-factory.vala:24
 #: src/platforms/game-boy-advance/game-boy-advance-controller-factory.vala:30
@@ -791,7 +791,7 @@ msgid "None"
 msgstr "无"
 
 #: src/input/input-device-manager.vala:58
-#: src/preferences/general/preferences-general-page.vala:97
+#: src/preferences/general/preferences-general-page.vala:99
 #, c-format
 msgid "Auto (%s)"
 msgstr "自动（%s）"
@@ -884,7 +884,7 @@ msgstr "移至回收站(_M)"
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: src/library/library-page.blp:65 src/library/library-page.vala:1022
+#: src/library/library-page.blp:65 src/library/library-page.vala:1013
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -907,8 +907,8 @@ msgstr "搜索游戏"
 msgid "Open Library Folder"
 msgstr "打开游戏库文件夹"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:658
-#: src/library/library-page.vala:688
+#: src/library/library-page.blp:237 src/library/library-page.vala:655
+#: src/library/library-page.vala:685
 msgid "No Games Found"
 msgstr "未找到游戏"
 
@@ -916,16 +916,16 @@ msgstr "未找到游戏"
 msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
-#: src/library/library-page.vala:25 src/library/library-page.vala:656
+#: src/library/library-page.vala:25 src/library/library-page.vala:653
 #: src/application.vala:207
 msgid "All Games"
 msgstr "所有游戏"
 
-#: src/library/library-page.vala:29 src/library/library-page.vala:666
+#: src/library/library-page.vala:29 src/library/library-page.vala:663
 msgid "Recently Played"
 msgstr "最近玩过"
 
-#: src/library/library-page.vala:33 src/library/library-page.vala:676
+#: src/library/library-page.vala:33 src/library/library-page.vala:673
 msgid "Starred"
 msgstr "收藏游戏"
 
@@ -933,103 +933,103 @@ msgstr "收藏游戏"
 msgid "Firmware Missing"
 msgstr "缺少固件"
 
-#: src/library/library-page.vala:529
+#: src/library/library-page.vala:526
 #: src/preferences/backup-restore/preferences-backup-restore-page.vala:295
 #, c-format
 msgid "Failed to show in Files: %s"
 msgstr "显示文件位置失败：%s"
 
-#: src/library/library-page.vala:539 src/welcome/welcome-library-page.vala:97
+#: src/library/library-page.vala:536 src/welcome/welcome-library-page.vala:97
 #, c-format
 msgid "Found %u game"
 msgid_plural "Found %u games"
 msgstr[0] "找到 %u 个游戏"
 
-#: src/library/library-page.vala:588 src/welcome/welcome-library-page.vala:89
+#: src/library/library-page.vala:585 src/welcome/welcome-library-page.vala:89
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/library/library-page.vala:640
+#: src/library/library-page.vala:637
 #, c-format
 msgid "Game file extensions: %s"
 msgstr "游戏文件扩展名：%s"
 
-#: src/library/library-page.vala:659 src/library/library-page.vala:689
+#: src/library/library-page.vala:656 src/library/library-page.vala:686
 msgid "Add some games to your library"
 msgstr "将一些游戏添加到您的游戏库"
 
-#: src/library/library-page.vala:668
+#: src/library/library-page.vala:665
 msgid "No Recent Games"
 msgstr "无最近游戏"
 
-#: src/library/library-page.vala:669
+#: src/library/library-page.vala:666
 msgid "Games will appear here if you play them"
 msgstr "您游玩过的游戏会出现在这里"
 
-#: src/library/library-page.vala:678
+#: src/library/library-page.vala:675
 msgid "No Starred Games"
 msgstr "无收藏游戏"
 
-#: src/library/library-page.vala:679
+#: src/library/library-page.vala:676
 msgid "Starred games will appear here"
 msgstr "已收藏的游戏会出现在这里"
 
-#: src/library/library-page.vala:826
+#: src/library/library-page.vala:820
 msgid "Run"
 msgstr "运行"
 
-#: src/library/library-page.vala:910
+#: src/library/library-page.vala:901
 #, c-format
 msgid "‘%s’ removed from recent"
 msgstr "已从最近列表移除“%s”"
 
-#: src/library/library-page.vala:913
+#: src/library/library-page.vala:904
 #, c-format
 msgid "‘%s’ moved to trash"
 msgstr "已将“%s”移至回收站"
 
-#: src/library/library-page.vala:916
+#: src/library/library-page.vala:907
 #, c-format
 msgid "‘%s’ unstarred"
 msgstr "已取消收藏“%s”"
 
-#: src/library/library-page.vala:924
+#: src/library/library-page.vala:915
 msgid "_Undo"
 msgstr "撤消(_U)"
 
-#: src/library/library-page.vala:935
+#: src/library/library-page.vala:926
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game removed from recent"
 msgid_plural "<span font_features='tnum=1'>%d</span> games removed from recent"
 msgstr[0] "已从最近列表移除 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:942
+#: src/library/library-page.vala:933
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game moved to trash"
 msgid_plural "<span font_features='tnum=1'>%d</span> games moved to trash"
 msgstr[0] "已将 <span font_features='tnum=1'>%d</span> 个游戏移至回收站"
 
-#: src/library/library-page.vala:949
+#: src/library/library-page.vala:940
 #, c-format
 msgid "<span font_features='tnum=1'>%d</span> game unstarred"
 msgid_plural "<span font_features='tnum=1'>%d</span> games unstarred"
 msgstr[0] "已取消收藏 <span font_features='tnum=1'>%d</span> 个游戏"
 
-#: src/library/library-page.vala:1003
+#: src/library/library-page.vala:994
 #, c-format
 msgid "Failed to move to trash: %s"
 msgstr "移至回收站失败：%s"
 
-#: src/library/library-page.vala:1018
+#: src/library/library-page.vala:1009
 #, c-format
 msgid "Delete ‘%s’?"
 msgstr "删除“%s”吗？"
 
-#: src/library/library-page.vala:1019
+#: src/library/library-page.vala:1010
 msgid "This game cannot be moved to trash. Permanently delete it instead?"
 msgstr "此游戏无法移至回收站。是否将其永久删除？"
 
-#: src/library/library-page.vala:1023 src/snapshot/snapshot-row.blp:103
+#: src/library/library-page.vala:1014 src/snapshot/snapshot-row.blp:103
 msgid "_Delete"
 msgstr "删除(_D)"
 
@@ -1184,7 +1184,7 @@ msgstr "暂停"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
 #: src/widgets/reset-combo-row.vala:13 src/widgets/reset-switch-row.vala:21
-#: src/widgets/slider-row.blp:80
+#: src/widgets/slider-row.blp:79
 msgid "Reset"
 msgstr "重置"
 
@@ -1323,7 +1323,7 @@ msgstr "型号"
 #: src/platforms/master-system/master-system-properties.blp:13
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:14
-#: src/preferences/general/preferences-general-page.blp:76
+#: src/preferences/general/preferences-general-page.blp:81
 msgid "Requires restart"
 msgstr "需要重启"
 
@@ -2153,12 +2153,12 @@ msgid "Y Buttons"
 msgstr "Y 按钮"
 
 #: src/platforms/wonderswan/wonderswan-controller-factory.vala:48
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:27
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:26
 msgid "Rotate to Landscape"
 msgstr "旋转为横向"
 
 #: src/platforms/wonderswan/wonderswan-controller-factory.vala:48
-#: src/platforms/wonderswan/wonderswan-orientation-button.vala:30
+#: src/platforms/wonderswan/wonderswan-orientation-button.vala:28
 msgid "Rotate to Portrait"
 msgstr "旋转为竖向"
 
@@ -2410,31 +2410,31 @@ msgstr "缺失"
 msgid "Auto"
 msgstr "自动"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:19
+#: src/preferences/firmware/preferences-firmware-page.blp:16
 msgid "Drop Firmware to Install"
 msgstr "拖放固件以安装"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:24
+#: src/preferences/firmware/preferences-firmware-page.blp:31
 msgid "Required"
 msgstr "必需"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:30
+#: src/preferences/firmware/preferences-firmware-page.blp:36
 msgid "Optional"
 msgstr "可选"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:44
+#: src/preferences/firmware/preferences-firmware-page.blp:50
 msgid "_Install Firmware"
 msgstr "安装固件(_I)"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:69
+#: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Select Firmware"
 msgstr "选择固件"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:95
+#: src/preferences/firmware/preferences-firmware-page.vala:121
 msgid "Replaced existing firmware"
 msgstr "替换现有固件"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:100
+#: src/preferences/firmware/preferences-firmware-page.vala:126
 #, c-format
 msgid "Error installing: %s"
 msgstr "安装出错：%s"
@@ -2444,57 +2444,61 @@ msgstr "安装出错：%s"
 msgid "General"
 msgstr "常规"
 
-#: src/preferences/general/preferences-general-page.blp:19
+#: src/preferences/general/preferences-general-page.blp:16
+msgid "Restart to apply changes"
+msgstr "重启以应用更改"
+
+#: src/preferences/general/preferences-general-page.blp:24
 msgid "Library Folder"
 msgstr "游戏库文件夹"
 
-#: src/preferences/general/preferences-general-page.blp:20
+#: src/preferences/general/preferences-general-page.blp:25
 msgid "Browse…"
 msgstr "浏览…"
 
-#: src/preferences/general/preferences-general-page.blp:36
+#: src/preferences/general/preferences-general-page.blp:41
 msgid "Show Empty Platforms"
 msgstr "显示空平台"
 
-#: src/preferences/general/preferences-general-page.blp:41
+#: src/preferences/general/preferences-general-page.blp:46
 msgid "Always Use Dark Style"
 msgstr "总是使用暗色样式"
 
-#: src/preferences/general/preferences-general-page.blp:47
+#: src/preferences/general/preferences-general-page.blp:52
 msgid "Game"
 msgstr "游戏"
 
-#: src/preferences/general/preferences-general-page.blp:55
+#: src/preferences/general/preferences-general-page.blp:60
 msgid "Pause When Inactive"
 msgstr "不活动时暂停"
 
-#: src/preferences/general/preferences-general-page.blp:60
+#: src/preferences/general/preferences-general-page.blp:65
 #: src/properties/properties-preferences-page.blp:54
 msgid "Load State on Startup"
 msgstr "启动时加载状态"
 
-#: src/preferences/general/preferences-general-page.blp:65
+#: src/preferences/general/preferences-general-page.blp:70
 msgid "Automatic Saving"
 msgstr "自动保存"
 
-#: src/preferences/general/preferences-general-page.blp:66
+#: src/preferences/general/preferences-general-page.blp:71
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "在游戏运行时每 5 分钟建立一次快照"
 
-#: src/preferences/general/preferences-general-page.blp:72
+#: src/preferences/general/preferences-general-page.blp:77
 msgid "Region"
 msgstr "区域"
 
-#: src/preferences/general/preferences-general-page.blp:75
+#: src/preferences/general/preferences-general-page.blp:80
 msgid "Branding"
 msgstr "品牌"
 
-#: src/preferences/general/preferences-general-page.vala:58
+#: src/preferences/general/preferences-general-page.vala:60
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "选择游戏库文件夹"
 
-#: src/preferences/general/preferences-general-page.vala:70
+#: src/preferences/general/preferences-general-page.vala:72
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr "选择游戏库文件夹失败：%s"
