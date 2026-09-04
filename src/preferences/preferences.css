@@ -94,3 +94,13 @@ preferencespage.controls box.single-line {
 preferencespage.toggle > scrolledwindow > viewport > clamp > box {
   margin-top: 6px;
 }
+
+preferencespage.fab scrolledwindow > viewport > clamp > box {
+  margin-bottom: 72px;
+}
+
+button.fab {
+  margin: 18px;
+  padding: 6px;
+  border-radius: 999px;
+}

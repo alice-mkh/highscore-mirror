@@ -6,8 +6,6 @@ template $HighscorePreferencesFirmwarePage: Adw.NavigationPage {
   view-name: bind switcher.active-name;
 
   child: Adw.ToolbarView {
-    reveal-bottom-bars: bind install_button.sensitive;
-
     [top]
     Adw.HeaderBar {}
 
@@ -16,52 +14,46 @@ template $HighscorePreferencesFirmwarePage: Adw.NavigationPage {
       title: _("Drop Firmware to Install");
       drop => $firmware_drop_cb();
 
-      child: Adw.PreferencesPage contents {
-        styles [
-          "toggle",
-        ]
+      child: Overlay {
+        child: Adw.PreferencesPage contents {
+          styles [
+            "toggle",
+            "fab",
+          ]
 
-        Adw.PreferencesGroup {
-          Adw.ToggleGroup switcher {
-            halign: center;
-            width-request: 240;
+          Adw.PreferencesGroup {
+            Adw.ToggleGroup switcher {
+              halign: center;
+              width-request: 240;
 
-            Adw.Toggle {
-              name: "required";
-              label: _("Required");
-            }
+              Adw.Toggle {
+                name: "required";
+                label: _("Required");
+              }
 
-            Adw.Toggle {
-              name: "optional";
-              label: _("Optional");
+              Adw.Toggle {
+                name: "optional";
+                label: _("Optional");
+              }
             }
           }
+        };
+
+        [overlay]
+        Button {
+          halign: end;
+          valign: end;
+          icon-name: "list-add-symbolic";
+          tooltip-text: _("Install Firmware");
+          action-name: "firmware.install";
+
+          styles [
+            "suggested-action",
+            "circular",
+            "fab",
+          ]
         }
       };
     };
-
-    [bottom]
-    Adw.Bin {
-      styles [
-        "toolbar",
-      ]
-
-      child: Button install_button {
-        label: _("_Install Firmware");
-        use-underline: true;
-        can-shrink: true;
-        action-name: "firmware.install";
-        halign: center;
-        margin-top: 6;
-        margin-bottom: 6;
-        margin-start: 6;
-        margin-end: 6;
-
-        styles [
-          "pill",
-          "suggested-action",
-        ]
-      };
-    }
   };
 }
