@@ -69,10 +69,10 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         notify["autohide"].connect (rebuild_ui);
     }
 
-    private GamepadBindings.Binding[] get_system_controls (GamepadType.SystemPosition pos) {
+    private GamepadBinding[] get_system_controls (GamepadType.SystemPosition pos) {
         GamepadType.SystemPosition? secondary_pos = null;
 
-        GamepadBindings.Binding[] ret = {};
+        GamepadBinding[] ret = {};
 
         if (gamepad_type.layout == NINTENDO_64 || gamepad_type.layout == SEGA) {
             if (pos == TOP_LEFT)
@@ -87,57 +87,57 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         }
 
         if (gamepad_type.select_position == pos || gamepad_type.select_position == secondary_pos)
-            ret += GamepadBindings.Binding.for_button (SELECT);
+            ret += GamepadBinding.for_button (SELECT);
         if (gamepad_type.start_position == pos || gamepad_type.start_position == secondary_pos)
-            ret += GamepadBindings.Binding.for_button (START);
+            ret += GamepadBinding.for_button (START);
         if (gamepad_type.home_position == pos || gamepad_type.home_position == secondary_pos)
-            ret += GamepadBindings.Binding.for_button (HOME);
+            ret += GamepadBinding.for_button (HOME);
         if (gamepad_type.misc1_position == pos || gamepad_type.misc1_position == secondary_pos)
-            ret += GamepadBindings.Binding.for_button (MISC1);
+            ret += GamepadBinding.for_button (MISC1);
         if (gamepad_type.misc2_position == pos || gamepad_type.misc2_position == secondary_pos)
-            ret += GamepadBindings.Binding.for_button (MISC2);
+            ret += GamepadBinding.for_button (MISC2);
 
         return ret;
     }
 
-    private GamepadBindings.Binding[] get_face_buttons_controls () {
-        GamepadBindings.Binding[] ret = {};
+    private GamepadBinding[] get_face_buttons_controls () {
+        GamepadBinding[] ret = {};
 
         foreach (var button in gamepad_type.get_face_buttons ())
-            ret += GamepadBindings.Binding.for_button (button);
+            ret += GamepadBinding.for_button (button);
 
         return ret;
     }
 
-    private GamepadBindings.Binding[] get_c_buttons_controls () {
-        GamepadBindings.Binding[] ret = {};
+    private GamepadBinding[] get_c_buttons_controls () {
+        GamepadBinding[] ret = {};
 
         foreach (var button in GamepadLayoutNintendo64.get_c_buttons ())
-            ret += GamepadBindings.Binding.for_button (button);
+            ret += GamepadBinding.for_button (button);
 
         return ret;
     }
 
-    private GamepadBindings.Binding[] get_stick_controls (Gamepad.Stick stick) {
+    private GamepadBinding[] get_stick_controls (Gamepad.Stick stick) {
         if (!gamepad_type.has_stick (stick))
             return {};
 
         return {
-            GamepadBindings.Binding.for_stick (stick, null),
-            GamepadBindings.Binding.for_stick (stick, UP),
-            GamepadBindings.Binding.for_stick (stick, LEFT),
-            GamepadBindings.Binding.for_stick (stick, DOWN),
-            GamepadBindings.Binding.for_stick (stick, RIGHT),
-            GamepadBindings.Binding.for_button (stick.get_button ()),
+            GamepadBinding.for_stick (stick, null),
+            GamepadBinding.for_stick (stick, UP),
+            GamepadBinding.for_stick (stick, LEFT),
+            GamepadBinding.for_stick (stick, DOWN),
+            GamepadBinding.for_stick (stick, RIGHT),
+            GamepadBinding.for_button (stick.get_button ()),
         };
     }
 
-    private GamepadBindings.Binding[] get_possible_controls () {
+    private GamepadBinding[] get_possible_controls () {
         switch (section_type) {
             case TOP_LEFT:
-                return { GamepadBindings.Binding.for_trigger (LEFT), GamepadBindings.Binding.for_button (L) };
+                return { GamepadBinding.for_trigger (LEFT), GamepadBinding.for_button (L) };
             case TOP_RIGHT:
-                return { GamepadBindings.Binding.for_trigger (RIGHT), GamepadBindings.Binding.for_button (R) };
+                return { GamepadBinding.for_trigger (RIGHT), GamepadBinding.for_button (R) };
             case SYSTEM_TOP_LEFT:
                 return get_system_controls (TOP_LEFT);
             case SYSTEM_TOP_RIGHT:
@@ -147,29 +147,29 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             case SYSTEM_BOTTOM_RIGHT:
                 return get_system_controls (BOTTOM_RIGHT);
             case BACK_LEFT:
-                return { GamepadBindings.Binding.for_button (L4), GamepadBindings.Binding.for_button (L5) };
+                return { GamepadBinding.for_button (L4), GamepadBinding.for_button (L5) };
             case BACK_RIGHT:
-                return { GamepadBindings.Binding.for_button (R4), GamepadBindings.Binding.for_button (R5) };
+                return { GamepadBinding.for_button (R4), GamepadBinding.for_button (R5) };
             case FACE_TOP_LEFT:
                 if (gamepad_type.left_stick_above_dpad) {
                     return get_stick_controls (LEFT);
                 } else {
                     return {
-                        GamepadBindings.Binding.for_dpad (),
-                        GamepadBindings.Binding.for_button (UP),
-                        GamepadBindings.Binding.for_button (LEFT),
-                        GamepadBindings.Binding.for_button (DOWN),
-                        GamepadBindings.Binding.for_button (RIGHT),
+                        GamepadBinding.for_dpad (),
+                        GamepadBinding.for_button (UP),
+                        GamepadBinding.for_button (LEFT),
+                        GamepadBinding.for_button (DOWN),
+                        GamepadBinding.for_button (RIGHT),
                     };
                 }
             case FACE_BOTTOM_LEFT:
                 if (gamepad_type.left_stick_above_dpad) {
                     return {
-                        GamepadBindings.Binding.for_dpad (),
-                        GamepadBindings.Binding.for_button (UP),
-                        GamepadBindings.Binding.for_button (LEFT),
-                        GamepadBindings.Binding.for_button (DOWN),
-                        GamepadBindings.Binding.for_button (RIGHT),
+                        GamepadBinding.for_dpad (),
+                        GamepadBinding.for_button (UP),
+                        GamepadBinding.for_button (LEFT),
+                        GamepadBinding.for_button (DOWN),
+                        GamepadBinding.for_button (RIGHT),
                     };
                 } else {
                     return get_stick_controls (LEFT);

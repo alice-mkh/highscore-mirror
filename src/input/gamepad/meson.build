@@ -1,5 +1,6 @@
 highscore_sources += files([
   'gamepad.vala',
+  'gamepad-binding.vala',
   'gamepad-bindings.vala',
   'gamepad-controller.vala',
   'gamepad-diagram.vala',
