@@ -13,6 +13,18 @@ public class Highscore.KeyboardBindings : Object {
         control_to_keys = new HashTable<string, GenericSet<Keyboard.Key>?> (str_hash, str_equal);
     }
 
+    public void unbind (Keyboard.Key key) {
+        var control = get_binding (key);
+        if (control == null)
+            return;
+
+        bindings.remove (key);
+        control_to_keys[control].remove (key);
+
+        if (control_to_keys[control].length == 0)
+            control_to_keys.remove (control);
+    }
+
     public void bind (
         Keyboard.Key key,
         string control
