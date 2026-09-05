@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-02 22:02+0000\n"
-"PO-Revision-Date: 2026-09-03 22:04+0300\n"
+"POT-Creation-Date: 2026-09-05 12:57+0000\n"
+"PO-Revision-Date: 2026-09-05 20:22+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -319,22 +319,22 @@ msgstr "Використовувати екранні засоби керува�
 msgid "No Controller"
 msgstr "Немає контролера"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:382
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:384
 msgid "Open Menu"
 msgstr "Відкрити меню"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:465
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:467
 msgid "Face Buttons"
 msgstr "Кнопки переднього боку"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:473
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:475
 #: src/input/controls-config.vala:225
 #: src/platforms/nintendo-64/nintendo-64-controller-factory.vala:39
 msgid "C Buttons"
 msgstr "Кнопки C"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:577
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:586
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:585
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:594
 msgid "Pointer"
 msgstr "Вказівник"
 
@@ -2353,7 +2353,7 @@ msgstr "Повернути типові значення"
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/preferences/controls/preferences-controls-page.vala:365
+#: src/preferences/controls/preferences-controls-page.vala:329
 msgid "Press a key or Escape to cancel"
 msgstr "Натисніть якусь клавішу або Escape, щоб скасувати"
 
@@ -2435,7 +2435,7 @@ msgstr "Немає"
 msgid "Auto"
 msgstr "Авто"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:16
+#: src/preferences/firmware/preferences-firmware-page.blp:14
 msgid "Drop Firmware to Install"
 msgstr "Скиньте мікропрограму для встановлення"
 
@@ -2447,9 +2447,10 @@ msgstr "Обов'язкове"
 msgid "Optional"
 msgstr "Необов'язкове"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:50
-msgid "_Install Firmware"
-msgstr "_Встановити мікропрограму"
+#: src/preferences/firmware/preferences-firmware-page.blp:47
+#| msgid "_Install Firmware"
+msgid "Install Firmware"
+msgstr "Встановити мікропрограму"
 
 #: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Select Firmware"
