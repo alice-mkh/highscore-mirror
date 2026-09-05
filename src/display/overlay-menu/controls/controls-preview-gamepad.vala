@@ -522,57 +522,63 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 
         bool found_stick = false;
 
+        InputDirection[] dirs = { UP, LEFT, DOWN, RIGHT };
+
         foreach (var layer in layers) {
             if (!layer.active)
                 continue;
 
             string? id = layer.bindings.get_binding_for_stick (stick, null);
             if (id != null) {
-                try_add_stick_for_controller (stick, id, controller);
+                try_add_stick_for_direction (stick, null, id);
                 found_stick = true;
                 break;
+            }
+
+            foreach (var dir in dirs) {
+                id = layer.bindings.get_binding_for_stick (stick, dir);
+                if (id != null) {
+                    try_add_stick_for_direction (stick, dir, id);
+                    found_stick = true;
+                }
             }
         }
 
         if (!found_stick && bindings != null) {
             string? id = bindings.get_binding_for_stick (stick, null);
             if (id != null) {
-                try_add_stick_for_controller (stick, id, controller);
+                try_add_stick_for_direction (stick, null, id);
                 found_stick = true;
+            }
+
+            if (!found_stick) {
+                foreach (var dir in dirs) {
+                    id = bindings.get_binding_for_stick (stick, dir);
+                    if (id != null)
+                        try_add_stick_for_direction (stick, dir, id);
+                }
             }
         }
 
         try_add_button (stick.get_button (), true);
     }
 
-    private void try_add_stick_for_controller (Gamepad.Stick stick, string id, Controller controller) {
-        var id_parts = id.split ("|");
+    private void try_add_stick_for_direction (Gamepad.Stick stick, InputDirection? dir, string id) {
+        var control_name = get_control_name (controller, id);
+        if (control_name == null)
+            return;
 
-        if (id_parts.length == 1) {
-            var control_name = get_control_name (controller, id);
-            if (control_name == null)
-                return;
+        string name, icon_name;
 
-            var icon_name = gamepad_type.get_stick_icon_name (stick);
-            var name = gamepad_type.get_stick_name (stick);
-
-            add_control (icon_name, name, control_name);
+        if (dir != null) {
+            icon_name = gamepad_type.get_stick_icon_name (stick, dir);
+            name = dir.get_display_name ();
+        } else {
+            icon_name = gamepad_type.get_stick_icon_name (stick);
+            name = gamepad_type.get_stick_name (stick);
         }
 
-        if (id_parts.length == InputDirection.N_DIRECTIONS) {
-            InputDirection[] dirs = { UP, LEFT, DOWN, RIGHT };
-
-            foreach (var dir in dirs) {
-                var control_name = get_control_name (controller, id_parts[dir]);
-                if (control_name == null)
-                    continue;
-
-                var icon_name = gamepad_type.get_stick_icon_name (stick, dir);
-                var name = dir.get_display_name ();
-
-                add_control (icon_name, name, control_name);
-            }
-        }
+        add_control (icon_name, name, control_name);
     }
 
     private void try_add_pointer (Controller controller) {
