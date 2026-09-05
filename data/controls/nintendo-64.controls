@@ -56,6 +56,7 @@ z-right=z
 start=start
 
 [Gamepad sega]
+Layers=n64-dpad-l;
 dpad=stick
 left-stick=stick
 a=a
