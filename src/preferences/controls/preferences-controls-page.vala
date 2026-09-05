@@ -236,13 +236,13 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         update_status_message ();
         update_modified ();
+        setup_device ();
+        reload_controls ();
     }
 
     private void reset_bindings () {
         keyboard_bindings = null;
         save_bindings ();
-        setup_device ();
-        reload_controls ();
     }
 
     private void update_modified () {
@@ -295,9 +295,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     private void key_added_cb (BindingRow row, Keyboard.Key key) {
         replace_key (key, row.get_qualified_control ());
-
         save_bindings ();
-        reload_controls ();
     }
 
     private void keys_replaced_cb (BindingRow row, Keyboard.Key[] old_keys) {
@@ -308,7 +306,6 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             replace_key (key, row.get_qualified_control ());
 
         save_bindings ();
-        reload_controls ();
 
         for (int i = 0; i < rows.length; i++) {
             if (rows[i] == row && i + 1 < rows.length) {
@@ -325,7 +322,6 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             keyboard_bindings.unbind (key);
 
         save_bindings ();
-        reload_controls ();
     }
 
     private void update_status_message () {
