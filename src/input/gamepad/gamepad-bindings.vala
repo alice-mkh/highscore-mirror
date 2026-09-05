@@ -163,16 +163,26 @@ public class Highscore.GamepadBindings : Object {
 
         GamepadBinding[] ret = {};
 
-        if (!(qualified_control in control_to_bindings))
-            return ret;
+        if (qualified_control in control_to_bindings) {
+            var values = control_to_bindings[qualified_control].get_values ();
 
-        var values = control_to_bindings[qualified_control].get_values ();
+            if (values != null) {
+                values.sort (GamepadBinding.compare);
 
-        if (values != null) {
-            values.sort (GamepadBinding.compare);
+                foreach (var key in values)
+                    ret += key;
+            }
+        }
 
-            foreach (var key in values)
-                ret += key;
+        if (qualifier != null && control in control_to_bindings) {
+            var values = control_to_bindings[control].get_values ();
+
+            if (values != null) {
+                values.sort (GamepadBinding.compare);
+
+                foreach (var key in values)
+                    ret += key;
+            }
         }
 
         return ret;
