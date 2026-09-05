@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-02 22:02+0000\n"
-"PO-Revision-Date: 2026-09-03 09:43+0200\n"
+"POT-Creation-Date: 2026-09-05 10:30+0000\n"
+"PO-Revision-Date: 2026-09-05 12:50+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -2349,7 +2349,7 @@ msgstr "Ponastavi na privzeto"
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/preferences/controls/preferences-controls-page.vala:365
+#: src/preferences/controls/preferences-controls-page.vala:333
 msgid "Press a key or Escape to cancel"
 msgstr "Pritisnite ubežnico (Esc) za preklic"
 
@@ -2431,7 +2431,7 @@ msgstr "Manjkajoče"
 msgid "Auto"
 msgstr "Samodejna"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:16
+#: src/preferences/firmware/preferences-firmware-page.blp:14
 msgid "Drop Firmware to Install"
 msgstr "Spustite vdelano programsko opremo za namestitev"
 
@@ -2443,9 +2443,9 @@ msgstr "Obvezno"
 msgid "Optional"
 msgstr "Neobvezno"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:50
-msgid "_Install Firmware"
-msgstr "_Namesti strojno programsko opremo"
+#: src/preferences/firmware/preferences-firmware-page.blp:47
+msgid "Install Firmware"
+msgstr "Namesti strojno programsko opremo"
 
 #: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Select Firmware"
