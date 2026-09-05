@@ -49,5 +49,8 @@
     <key name="last-controller" type="s">
       <default>''</default>
     </key>
+    <key name="last-input-device" type="s">
+      <default>''</default>
+    </key>
   </schema>
 </schemalist>

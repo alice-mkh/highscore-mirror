@@ -45,6 +45,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     construct {
         settings = new Settings ("app.drey.Highscore");
+        state_settings = new Settings ("app.drey.Highscore.state");
 
         if (game != null) {
             var controller_id = get_controller_from_runner ();
@@ -55,13 +56,20 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             if (controller_id != null)
                 controller_selector.try_select_controller (controller_id);
         } else {
-            state_settings = new Settings ("app.drey.Highscore.state");
-
             if (likely (state_settings.get_user_value ("last-controller") != null)) {
                 var last_controller = state_settings.get_string ("last-controller");
 
                 controller_selector.try_select_controller (last_controller);
             }
+        }
+
+        if (likely (state_settings.get_user_value ("last-input-device") != null)) {
+            var last_input_device = state_settings.get_string ("last-input-device");
+            var model = device_row.model as ControlsDevicesModel;
+            uint position = model.find (last_input_device);
+
+            if (position != Gtk.INVALID_LIST_POSITION)
+                device_row.selected = position;
         }
 
         groups = new HashTable<string, Adw.PreferencesGroup> (str_hash, str_equal);
@@ -153,6 +161,9 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     }
 
     private void setup_device () {
+        if (config == null)
+            return;
+
         var item = device_row.selected_item as ControlsDevicesModel.Item;
 
         if (item.gamepad != null) {
@@ -178,6 +189,8 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             gamepad_bindings = null;
             current_layer = null;
         }
+
+        state_settings.set_string ("last-input-device", item.to_string ());
 
         reload_layers ();
 

@@ -13,6 +13,13 @@ public class Highscore.ControlsDevicesModel : Object, ListModel, Gtk.SectionMode
             if (gamepad != null)
                 gamepad.bind_property ("name", this, "name", SYNC_CREATE);
         }
+
+        public string to_string () {
+            if (gamepad != null)
+                return gamepad.guid;
+
+            return "keyboard";
+        }
     }
 
     public ListModel gamepads { get; private set; }
@@ -66,5 +73,19 @@ public class Highscore.ControlsDevicesModel : Object, ListModel, Gtk.SectionMode
 
         start = N_BUILTIN;
         end = get_n_items ();
+    }
+
+    public uint find (string str) {
+        if (str == "keyboard")
+            return 0;
+
+        for (uint i = N_BUILTIN; i < get_n_items (); i++) {
+            var item = get_item (i) as Item;
+
+            if (item.gamepad.guid == str)
+                return i;
+        }
+
+        return Gtk.INVALID_LIST_POSITION;
     }
 }
