@@ -259,41 +259,6 @@ public class Highscore.ControlsConfig : Object {
             if (is_layer && key == "Name")
                 continue;
 
-            if (key == "dpad") {
-                bindings.bind (GamepadBinding.for_dpad (), control);
-                continue;
-            }
-
-            var parts = key.split (":", 2);
-
-            var stick = layout.parse_stick (parts[0]);
-            if (stick != null) {
-                InputDirection? dir = null;
-
-                if (parts.length > 1) {
-                    dir = InputDirection.from_string (parts[1]);
-
-                    if (unlikely (dir == null)) {
-                        throw new BindingError.INVALID_CONTROL (
-                            "Invalid stick direction: %s", parts[1]
-                        );
-                    }
-                }
-
-                bindings.bind (GamepadBinding.for_stick (stick, dir), control);
-
-                continue;
-            }
-
-            if (unlikely (parts.length > 1)) {
-                throw new BindingError.INVALID_CONTROL (
-                    "Invalid control: %s", key
-                );
-            }
-
-            var button = layout.parse_button (key);
-            var trigger = layout.parse_trigger (key);
-
             if (!is_layer && control.has_prefix ("layer(") && control.has_suffix (")")) {
                 var layer_id = control.substring (6, control.length - 7);
                 var layer_group = @"Layer $layer_id";
@@ -309,6 +274,9 @@ public class Highscore.ControlsConfig : Object {
                 else
                     layer_name = get_builtin_layer_name (layer_id);
 
+                var button = layout.parse_button (key);
+                var trigger = layout.parse_trigger (key);
+
                 if (button != null)
                     bindings.add_layer_for_button (button, layer_name, layer);
                 else if (trigger != null)
@@ -321,13 +289,9 @@ public class Highscore.ControlsConfig : Object {
                 continue;
             }
 
-            if (button != null) {
-                bindings.bind (GamepadBinding.for_button (button), control);
-                continue;
-            }
-
-            if (trigger != null) {
-                bindings.bind (GamepadBinding.for_trigger (trigger), control);
+            var binding = GamepadBinding.from_string (layout, key);
+            if (binding != null) {
+                bindings.bind (binding, control);
                 continue;
             }
 
@@ -416,32 +380,11 @@ public class Highscore.ControlsConfig : Object {
         GamepadBindings bindings
     ) throws Error {
         foreach (var binding in bindings.list_bindings ()) {
-            var control = bindings.get_control (binding);
-            string gamepad_control;
-            InputDirection? dir = null;
-
-            switch (binding.type) {
-                case DPAD:
-                    gamepad_control = "dpad";
-                    break;
-                case BUTTON:
-                    gamepad_control = layout.get_button_id (binding.button);
-                    break;
-                case TRIGGER:
-                    gamepad_control = layout.get_trigger_id (binding.trigger);
-                    break;
-                case STICK:
-                    gamepad_control = layout.get_stick_id (binding.stick);
-                    dir = binding.direction;
-                    break;
-                default:
-                    assert_not_reached ();
-            }
-
-            if (dir != null)
-                keyfile.set_string (group, @"$gamepad_control:$dir", control);
-            else
-                keyfile.set_string (group, gamepad_control, control);
+            keyfile.set_string (
+                group,
+                binding.to_string (layout),
+                bindings.get_control (binding)
+            );
         }
 
         string[] layer_ids = {};

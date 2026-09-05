@@ -96,6 +96,58 @@ public struct Highscore.GamepadBinding {
         return 0;
     }
 
+    public static GamepadBinding? from_string (GamepadLayout layout, string str) {
+        if (str == "dpad")
+            return GamepadBinding.for_dpad ();
+
+        var parts = str.split (":", 2);
+
+        var stick = layout.parse_stick (parts[0]);
+        if (stick != null) {
+            InputDirection? dir = null;
+
+            if (parts.length > 1) {
+                dir = InputDirection.from_string (parts[1]);
+
+                if (unlikely (dir == null))
+                    return null;
+            }
+
+            return GamepadBinding.for_stick (stick, dir);
+        }
+
+        if (unlikely (parts.length > 1))
+            return null;
+
+        var button = layout.parse_button (str);
+        if (button != null)
+            return GamepadBinding.for_button (button);
+
+        var trigger = layout.parse_trigger (str);
+        if (trigger != null)
+            return GamepadBinding.for_trigger (trigger);
+
+        return null;
+    }
+
+    public string to_string (GamepadLayout layout) {
+        switch (type) {
+            case DPAD:
+                return "dpad";
+            case BUTTON:
+                return layout.get_button_id (button);
+            case TRIGGER:
+                return layout.get_trigger_id (trigger);
+            case STICK:
+                string id = layout.get_stick_id (stick);
+                if (direction != null)
+                    return @"$id:$direction";
+                return id;
+            default:
+                assert_not_reached ();
+        }
+    }
+
     public static GamepadBinding for_dpad () {
         return {
             type: DPAD,
