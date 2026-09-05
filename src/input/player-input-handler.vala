@@ -184,7 +184,7 @@ public class Highscore.PlayerInputHandler {
             return;
 
         foreach (var key in bindings.list_keys ()) {
-            var control_name = bindings.get_binding (key);
+            var control_name = bindings.get_control (key);
             var parts = control_name.split (":", 2);
 
             if (unlikely (key in key_handlers)) {
@@ -232,18 +232,20 @@ public class Highscore.PlayerInputHandler {
             return;
 
         foreach (var binding in bindings.list_bindings ()) {
+            var control = bindings.get_control (binding);
+
             if (binding.type == DPAD) {
                 foreach (var dir in InputDirection.all ()) {
                     var dir_str = dir.to_string ();
                     var button = dir.get_button ();
-                    var control = @"$(binding.control):$dir_str";
+                    var qualified_control = @"$control:$dir_str";
 
-                    load_button_binding (controller, layer, button, control);
+                    load_button_binding (controller, layer, button, qualified_control);
                 }
             } else if (binding.type == BUTTON) {
-                load_button_binding (controller, layer, binding.button, binding.control);
+                load_button_binding (controller, layer, binding.button, control);
             } else if (binding.type == TRIGGER) {
-                load_trigger_binding (controller, layer, binding.trigger, binding.control);
+                load_trigger_binding (controller, layer, binding.trigger, control);
             } else if (binding.type == STICK) {
                 if (binding.stick in layer.stick_data) {
                     var data = layer.stick_data[binding.stick];
@@ -254,7 +256,7 @@ public class Highscore.PlayerInputHandler {
                                   (binding.direction == null && data.has_directions ()))) {
                         var stick_id = binding.stick.get_id ();
                         var control1 = data.to_string ();
-                        var control2 = binding.control;
+                        var control2 = control;
                         throw new BindingError.DUPLICATE_BINDING (
                             "Stick '%s' cannot be bound to both '%s' and '%s'",
                             stick_id, control1, control2
@@ -263,7 +265,7 @@ public class Highscore.PlayerInputHandler {
                 }
 
                 load_stick_binding (
-                    controller, layer, binding.stick, binding.direction, binding.control
+                    controller, layer, binding.stick, binding.direction, control
                 );
             } else {
                 assert_not_reached ();

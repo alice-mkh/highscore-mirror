@@ -69,10 +69,10 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         notify["autohide"].connect (rebuild_ui);
     }
 
-    private string[] get_system_controls (GamepadType.SystemPosition pos) {
+    private GamepadBindings.Binding[] get_system_controls (GamepadType.SystemPosition pos) {
         GamepadType.SystemPosition? secondary_pos = null;
 
-        string[] ret = {};
+        GamepadBindings.Binding[] ret = {};
 
         if (gamepad_type.layout == NINTENDO_64 || gamepad_type.layout == SEGA) {
             if (pos == TOP_LEFT)
@@ -87,59 +87,57 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         }
 
         if (gamepad_type.select_position == pos || gamepad_type.select_position == secondary_pos)
-            ret += Gamepad.Button.SELECT.get_id ();
+            ret += GamepadBindings.Binding.for_button (SELECT);
         if (gamepad_type.start_position == pos || gamepad_type.start_position == secondary_pos)
-            ret += Gamepad.Button.START.get_id ();
+            ret += GamepadBindings.Binding.for_button (START);
         if (gamepad_type.home_position == pos || gamepad_type.home_position == secondary_pos)
-            ret += Gamepad.Button.HOME.get_id ();
+            ret += GamepadBindings.Binding.for_button (HOME);
         if (gamepad_type.misc1_position == pos || gamepad_type.misc1_position == secondary_pos)
-            ret += Gamepad.Button.MISC1.get_id ();
+            ret += GamepadBindings.Binding.for_button (MISC1);
         if (gamepad_type.misc2_position == pos || gamepad_type.misc2_position == secondary_pos)
-            ret += Gamepad.Button.MISC2.get_id ();
+            ret += GamepadBindings.Binding.for_button (MISC2);
 
         return ret;
     }
 
-    private string[] get_face_buttons_controls () {
-        string[] ret = {};
+    private GamepadBindings.Binding[] get_face_buttons_controls () {
+        GamepadBindings.Binding[] ret = {};
 
         foreach (var button in gamepad_type.get_face_buttons ())
-            ret += button.get_id ();
+            ret += GamepadBindings.Binding.for_button (button);
 
         return ret;
     }
 
-    private inline string[] get_c_buttons_controls () {
-        string[] ret = {};
+    private GamepadBindings.Binding[] get_c_buttons_controls () {
+        GamepadBindings.Binding[] ret = {};
 
         foreach (var button in GamepadLayoutNintendo64.get_c_buttons ())
-            ret += button.get_id ();
+            ret += GamepadBindings.Binding.for_button (button);
 
         return ret;
     }
 
-    private string[] get_stick_controls (Gamepad.Stick stick) {
+    private GamepadBindings.Binding[] get_stick_controls (Gamepad.Stick stick) {
         if (!gamepad_type.has_stick (stick))
             return {};
 
-        var id = stick.get_id ();
-
         return {
-            id,
-            @"$id:up",
-            @"$id:left",
-            @"$id:down",
-            @"$id:right",
-            stick.get_button ().get_id ()
+            GamepadBindings.Binding.for_stick (stick, null),
+            GamepadBindings.Binding.for_stick (stick, UP),
+            GamepadBindings.Binding.for_stick (stick, LEFT),
+            GamepadBindings.Binding.for_stick (stick, DOWN),
+            GamepadBindings.Binding.for_stick (stick, RIGHT),
+            GamepadBindings.Binding.for_button (stick.get_button ()),
         };
     }
 
-    private string[] get_possible_controls () {
+    private GamepadBindings.Binding[] get_possible_controls () {
         switch (section_type) {
             case TOP_LEFT:
-                return { Gamepad.Trigger.LEFT.get_id (), Gamepad.Button.L.get_id () };
+                return { GamepadBindings.Binding.for_trigger (LEFT), GamepadBindings.Binding.for_button (L) };
             case TOP_RIGHT:
-                return { Gamepad.Trigger.RIGHT.get_id (), Gamepad.Button.R.get_id () };
+                return { GamepadBindings.Binding.for_trigger (RIGHT), GamepadBindings.Binding.for_button (R) };
             case SYSTEM_TOP_LEFT:
                 return get_system_controls (TOP_LEFT);
             case SYSTEM_TOP_RIGHT:
@@ -149,25 +147,29 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             case SYSTEM_BOTTOM_RIGHT:
                 return get_system_controls (BOTTOM_RIGHT);
             case BACK_LEFT:
-                return { Gamepad.Button.L4.get_id (), Gamepad.Button.L5.get_id () };
+                return { GamepadBindings.Binding.for_button (L4), GamepadBindings.Binding.for_button (L5) };
             case BACK_RIGHT:
-                return { Gamepad.Button.R4.get_id (), Gamepad.Button.R5.get_id () };
+                return { GamepadBindings.Binding.for_button (R4), GamepadBindings.Binding.for_button (R5) };
             case FACE_TOP_LEFT:
                 if (gamepad_type.left_stick_above_dpad) {
                     return get_stick_controls (LEFT);
                 } else {
                     return {
-                        "dpad",
-                        Gamepad.Button.UP.get_id (), Gamepad.Button.LEFT.get_id (),
-                        Gamepad.Button.DOWN.get_id (), Gamepad.Button.RIGHT.get_id ()
+                        GamepadBindings.Binding.for_dpad (),
+                        GamepadBindings.Binding.for_button (UP),
+                        GamepadBindings.Binding.for_button (LEFT),
+                        GamepadBindings.Binding.for_button (DOWN),
+                        GamepadBindings.Binding.for_button (RIGHT),
                     };
                 }
             case FACE_BOTTOM_LEFT:
                 if (gamepad_type.left_stick_above_dpad) {
                     return {
-                        "dpad",
-                        Gamepad.Button.UP.get_id (), Gamepad.Button.LEFT.get_id (),
-                        Gamepad.Button.DOWN.get_id (), Gamepad.Button.RIGHT.get_id ()
+                        GamepadBindings.Binding.for_dpad (),
+                        GamepadBindings.Binding.for_button (UP),
+                        GamepadBindings.Binding.for_button (LEFT),
+                        GamepadBindings.Binding.for_button (DOWN),
+                        GamepadBindings.Binding.for_button (RIGHT),
                     };
                 } else {
                     return get_stick_controls (LEFT);
@@ -194,7 +196,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     }
 
     public void rebuild_ui () {
-        if (gamepad == null)
+        if (gamepad == null || gamepad_type == null)
             return;
 
         foreach (var control in control_widgets)
@@ -280,14 +282,14 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
                 break;
         }
 
-        var controls = get_possible_controls ();
+        var bindings = get_possible_controls ();
 
         int max_n_controls = control_widgets.length;
         int max_from_layers = 0;
 
-        foreach (var control in controls) {
+        foreach (var binding in bindings) {
             foreach (var layer in layers) {
-                if (layer.bindings.has_binding_for_physical_control (control)) {
+                if (layer.bindings.has_binding (binding)) {
                     max_from_layers++;
                     break;
                 }
@@ -524,7 +526,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
             if (!layer.active)
                 continue;
 
-            string? id = layer.bindings.get_binding_for_stick (stick);
+            string? id = layer.bindings.get_binding_for_stick (stick, null);
             if (id != null) {
                 try_add_stick_for_controller (stick, id, controller);
                 found_stick = true;
@@ -533,7 +535,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         }
 
         if (!found_stick && bindings != null) {
-            string? id = bindings.get_binding_for_stick (stick);
+            string? id = bindings.get_binding_for_stick (stick, null);
             if (id != null) {
                 try_add_stick_for_controller (stick, id, controller);
                 found_stick = true;
@@ -852,7 +854,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     }
 
     private bool has_stick (Controller controller, GamepadBindings bindings, Gamepad.Stick stick) {
-        var binding = bindings.get_binding_for_stick (stick);
+        var binding = bindings.get_binding_for_stick (stick, null);
         if (binding == null)
             return false;
 

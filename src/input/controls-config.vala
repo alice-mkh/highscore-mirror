@@ -403,7 +403,7 @@ public class Highscore.ControlsConfig : Object {
         KeyboardBindings bindings
     ) throws Error {
         foreach (var key in bindings.list_keys ()) {
-            var control_name = bindings.get_binding (key);
+            var control_name = bindings.get_control (key);
 
             keyfile.set_string (group, key.get_name (), control_name);
         }
@@ -416,21 +416,22 @@ public class Highscore.ControlsConfig : Object {
         GamepadBindings bindings
     ) throws Error {
         foreach (var binding in bindings.list_bindings ()) {
-            string control;
+            var control = bindings.get_control (binding);
+            string gamepad_control;
             InputDirection? dir = null;
 
             switch (binding.type) {
                 case DPAD:
-                    control = "dpad";
+                    gamepad_control = "dpad";
                     break;
                 case BUTTON:
-                    control = layout.get_button_id (binding.button);
+                    gamepad_control = layout.get_button_id (binding.button);
                     break;
                 case TRIGGER:
-                    control = layout.get_trigger_id (binding.trigger);
+                    gamepad_control = layout.get_trigger_id (binding.trigger);
                     break;
                 case STICK:
-                    control = layout.get_stick_id (binding.stick);
+                    gamepad_control = layout.get_stick_id (binding.stick);
                     dir = binding.direction;
                     break;
                 default:
@@ -438,9 +439,9 @@ public class Highscore.ControlsConfig : Object {
             }
 
             if (dir != null)
-                keyfile.set_string (group, @"$control:$dir", binding.control);
+                keyfile.set_string (group, @"$gamepad_control:$dir", control);
             else
-                keyfile.set_string (group, control, binding.control);
+                keyfile.set_string (group, gamepad_control, control);
         }
 
         string[] layer_ids = {};
@@ -451,21 +452,21 @@ public class Highscore.ControlsConfig : Object {
 
             if (layer.binding != null) {
                 var binding = layer.binding;
-                string control;
+                string gamepad_control;
 
                 switch (binding.type) {
                     case BUTTON:
-                        control = layout.get_button_id (binding.button);
+                        gamepad_control = layout.get_button_id (binding.button);
                         break;
                     case TRIGGER:
-                        control = layout.get_trigger_id (binding.trigger);
+                        gamepad_control = layout.get_trigger_id (binding.trigger);
                         break;
                     case STICK:
                     default:
                         assert_not_reached ();
                 }
 
-                keyfile.set_string (group, control, @"layer($layer_id)");
+                keyfile.set_string (group, gamepad_control, @"layer($layer_id)");
             }
 
             var layer_group = @"Layer $layer_id";

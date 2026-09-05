@@ -1,20 +1,20 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.KeyboardBindings : Object {
-    private struct KeyBinding {
+    private struct Action {
         string control;
     }
 
-    private HashTable<Keyboard.Key, KeyBinding?> bindings;
+    private HashTable<Keyboard.Key, Action?> bindings;
     private HashTable<string, GenericSet<Keyboard.Key>?> control_to_keys;
 
     construct {
-        bindings = new HashTable<Keyboard.Key, KeyBinding?> (direct_hash, direct_equal);
+        bindings = new HashTable<Keyboard.Key, Action?> (direct_hash, direct_equal);
         control_to_keys = new HashTable<string, GenericSet<Keyboard.Key>?> (str_hash, str_equal);
     }
 
     public void unbind (Keyboard.Key key) {
-        var control = get_binding (key);
+        var control = get_control (key);
         if (control == null)
             return;
 
@@ -29,12 +29,12 @@ public class Highscore.KeyboardBindings : Object {
         Keyboard.Key key,
         string control
     ) requires (key != NONE) requires (!has_binding (key)) {
-        KeyBinding binding = { control };
+        Action action = { control };
 
         if (!(control in control_to_keys))
             control_to_keys[control] = new GenericSet<Keyboard.Key> (direct_hash, direct_equal);
 
-        bindings[key] = binding;
+        bindings[key] = action;
         control_to_keys[control].add (key);
     }
 
@@ -53,7 +53,7 @@ public class Highscore.KeyboardBindings : Object {
         return key in bindings;
     }
 
-    public string? get_binding (Keyboard.Key key) {
+    public string? get_control (Keyboard.Key key) {
         if (!has_binding (key))
             return null;
 

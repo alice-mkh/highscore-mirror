@@ -14,9 +14,8 @@ public class Highscore.GamepadBindings : Object {
         Gamepad.Trigger? trigger;
         Gamepad.Stick? stick;
         InputDirection? direction;
-        string control;
 
-        public static uint input_hash (Binding? binding) {
+        public static uint hash (Binding? binding) {
             if (binding == null)
                 return -1;
 
@@ -37,7 +36,7 @@ public class Highscore.GamepadBindings : Object {
             }
         }
 
-        public static bool input_equal (Binding? a, Binding? b) {
+        public static bool equal (Binding? a, Binding? b) {
             if (a == null || b == null)
                 return a == b;
 
@@ -95,52 +94,52 @@ public class Highscore.GamepadBindings : Object {
                     assert_not_reached ();
             }
 
-            return strcmp (a.control, b.control);
+            return 0;
         }
 
-        public static Binding for_dpad (string control) {
+        public static Binding for_dpad () {
             return {
                 type: DPAD,
                 button: null,
                 trigger: null,
                 stick: null,
-                direction: null,
-                control: control
+                direction: null
             };
         }
 
-        public static Binding for_button (Gamepad.Button button, string control) {
+        public static Binding for_button (Gamepad.Button button) {
             return {
                 type: BUTTON,
                 button: button,
                 trigger: null,
                 stick: null,
-                direction: null,
-                control: control
+                direction: null
             };
         }
 
-        public static Binding for_trigger (Gamepad.Trigger trigger, string control) {
+        public static Binding for_trigger (Gamepad.Trigger trigger) {
             return {
                 type: TRIGGER,
                 button: null,
                 trigger: trigger,
                 stick: null,
-                direction: null,
-                control: control
+                direction: null
             };
         }
 
-        public static Binding for_stick (Gamepad.Stick stick, InputDirection? dir, string control) {
+        public static Binding for_stick (Gamepad.Stick stick, InputDirection? dir) {
             return {
                 type: STICK,
                 button: null,
                 trigger: null,
                 stick: stick,
-                direction: dir,
-                control: control
+                direction: dir
             };
         }
+    }
+
+    private struct Action {
+        string control;
     }
 
     public struct LayerBinding {
@@ -171,52 +170,53 @@ public class Highscore.GamepadBindings : Object {
         GamepadBindings bindings;
     }
 
-    private Binding[] bindings;
+    private HashTable<Binding?, Action?> bindings;
     private Layer[] layers;
     private HashTable<string, GenericSet<Binding?>?> control_to_bindings;
 
     construct {
-        bindings = {};
+        bindings = new HashTable<Binding?, Action?> (Binding.hash, Binding.equal);
         layers = {};
         control_to_bindings = new HashTable<string, GenericSet<Binding?>?> (
             str_hash, str_equal
         );
     }
 
-    private void add_reverse_binding (Binding binding) {
-        if (!(binding.control in control_to_bindings)) {
-            control_to_bindings[binding.control] = new GenericSet<Binding?> (
-                Binding.input_hash, Binding.input_equal
-            );
-        }
-
-        control_to_bindings[binding.control].add (binding);
+    public bool has_binding (Binding binding) {
+        return binding in bindings;
     }
 
-    public void add_binding (Binding binding) {
+    public void bind (Binding binding, string control) requires (!has_binding (binding)) {
         assert ((binding.type == BUTTON) == (binding.button != null));
         assert ((binding.type == TRIGGER) == (binding.trigger != null));
         assert ((binding.type == STICK) == (binding.stick != null));
 
-        bindings += binding;
+        Action action = { control };
 
-        add_reverse_binding (binding);
+        if (!(control in control_to_bindings)) {
+            control_to_bindings[control] = new GenericSet<Binding?> (
+                Binding.hash, Binding.equal
+            );
+        }
+
+        bindings[binding] = action;
+        control_to_bindings[control].add (binding);
     }
 
     public void bind_button (Gamepad.Button button, string control) {
-        add_binding (Binding.for_button (button, control));
+        bind (Binding.for_button (button), control);
     }
 
     public void bind_dpad (string control) {
-        add_binding (Binding.for_dpad (control));
+        bind (Binding.for_dpad (), control);
     }
 
     public void bind_trigger (Gamepad.Trigger trigger, string control) {
-        add_binding (Binding.for_trigger (trigger, control));
+        bind (Binding.for_trigger (trigger), control);
     }
 
     public void bind_stick (Gamepad.Stick stick, InputDirection? dir, string control) {
-        add_binding (Binding.for_stick (stick, dir, control));
+        bind (Binding.for_stick (stick, dir), control);
     }
 
     public void add_layer_for_button (Gamepad.Button button, string name, GamepadBindings bindings) {
@@ -249,34 +249,41 @@ public class Highscore.GamepadBindings : Object {
         layers += layer;
     }
 
-    public void clear_layers () {
+    public void clear_layers () { // TODO make it remove_layer()
         layers = {};
     }
 
-    public Binding[] list_bindings () {
-        return bindings;
+    public Binding?[] list_bindings () {
+        Binding?[] ret = {};
+
+        foreach (var binding in bindings.get_keys ())
+            ret += binding;
+
+        qsort_with_data<Binding?> (ret, sizeof (Binding?), Binding.compare);
+
+        return ret;
     }
 
     public Layer[] list_layers () {
         return layers;
     }
 
-    public string? get_binding_for_dpad () {
-        foreach (var binding in bindings) {
-            if (binding.type == DPAD)
-                return binding.control;
-        }
+    public string? get_control (Binding binding) {
+        return bindings[binding]?.control;
+    }
 
-        return null;
+    public string? get_binding_for_dpad () {
+        var binding = Binding.for_dpad ();
+        var action = bindings[binding];
+
+        return action?.control;
     }
 
     public string? get_binding_for_button (Gamepad.Button button) {
-        foreach (var binding in bindings) {
-            if (binding.type == BUTTON && binding.button == button)
-                return binding.control;
-        }
+        var binding = Binding.for_button (button);
+        var action = bindings[binding];
 
-        return null;
+        return action?.control;
     }
 
     public GamepadBindings? get_layer_for_button (Gamepad.Button button) {
@@ -304,12 +311,10 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public string? get_binding_for_trigger (Gamepad.Trigger trigger) {
-        foreach (var binding in bindings) {
-            if (binding.type == TRIGGER && binding.trigger == trigger)
-                return binding.control;
-        }
+        var binding = Binding.for_trigger (trigger);
+        var action = bindings[binding];
 
-        return null;
+        return action?.control;
     }
 
     public GamepadBindings? get_layer_for_trigger (Gamepad.Trigger trigger) {
@@ -336,46 +341,11 @@ public class Highscore.GamepadBindings : Object {
         return null;
     }
 
-    public string? get_binding_for_stick (Gamepad.Stick stick) {
-        foreach (var binding in bindings) {
-            if (binding.type == STICK && binding.stick == stick)
-                return binding.control;
-        }
+    public string? get_binding_for_stick (Gamepad.Stick stick, InputDirection? dir) {
+        var binding = Binding.for_stick (stick, dir);
+        var action = bindings[binding];
 
-        return null;
-    }
-
-    public bool has_binding_for_physical_control (string control) {
-        if (control == "dpad")
-            return get_binding_for_dpad () != null;
-
-        foreach (var binding in bindings) {
-            if (binding.type == BUTTON) {
-                if (binding.button == UP || binding.button == DOWN ||
-                    binding.button == LEFT || binding.button == RIGHT) {
-                    if (get_binding_for_dpad () != null)
-                        return false;
-
-                    if (binding.button.get_id () == control)
-                        return true;
-                }
-
-                if (binding.button.get_id () == control)
-                    return true;
-            } else if (binding.type == TRIGGER) {
-                if (binding.trigger.get_id () == control)
-                    return true;
-            } else if (binding.type == STICK) {
-                if (!control.has_prefix (binding.stick.get_id ()))
-                    continue;
-
-                bool has_separate_bindings = binding.control.split ("|").length == 4;
-
-                return (":" in control) == has_separate_bindings;
-            }
-        }
-
-        return false;
+        return action?.control;
     }
 
     public Binding[] get_bindings_for_control (string control, string? qualifier = null) {
