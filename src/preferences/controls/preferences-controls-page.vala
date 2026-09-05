@@ -295,6 +295,9 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
     private void key_added_cb (BindingRow row, Keyboard.Key key) {
         replace_key (key, row.get_qualified_control ());
+
+        save_bindings ();
+        reload_controls ();
     }
 
     private void keys_replaced_cb (BindingRow row, Keyboard.Key[] old_keys) {
