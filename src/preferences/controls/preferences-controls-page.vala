@@ -392,7 +392,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         row.binding_added.connect (binding_added_cb);
         row.bindings_replaced.connect (bindings_replaced_cb);
-        row.keys_cleared.connect (bindings_cleared_cb);
+        row.bindings_cleared.connect (bindings_cleared_cb);
     }
 
     private void reload_controls () {
