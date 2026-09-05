@@ -344,7 +344,7 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
 
         Adw.PreferencesGroup {
           Adw.ComboRow device_row {
-            title: _("Device");
+            title: _("Input Device");
             use-subtitle: true;
             expression: expr item as <$HighscoreControlsDevicesModelItem>.name;
             notify::selected => $notify_device_cb();
