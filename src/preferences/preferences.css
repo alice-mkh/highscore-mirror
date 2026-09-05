@@ -73,24 +73,6 @@ row.binding > box:dir(rtl) {
   margin-left: 6px;
 }
 
-row.binding .icon {
-  -gtk-icon-size: 24px;
-}
-
-row.binding .icon.button-select,
-row.binding .icon.button-start,
-row.binding .icon.button-8bitdo-select,
-row.binding .icon.button-8bitdo-start,
-row.binding .icon.button-steam-steam,
-row.binding .icon.button-steam-qam,
-row.binding .icon.button-ps4-share,
-row.binding .icon.button-ps4-options,
-row.binding .icon.button-ps5-share,
-row.binding .icon.button-ps5-options {
-  -gtk-icon-size: 32px;
-  margin: -4px;
-}
-
 preferencespage.controls > scrolledwindow > viewport > clamp > box {
   margin-top: 6px;
   margin-bottom: 12px;

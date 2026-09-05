@@ -42,9 +42,9 @@ public class Highscore.GamepadHintIcon : Adw.Bin {
     }
 
     construct {
-        icon = new Gtk.Image () {
-            pixel_size = 24,
-        };
+        icon = new Gtk.Image ();
+
+        icon.add_css_class ("gamepad-icon");
 
         child = icon;
     }
@@ -61,6 +61,12 @@ public class Highscore.GamepadHintIcon : Adw.Bin {
             return;
         }
 
+        if (icon.icon_name != null) {
+            icon.remove_css_class (
+                icon.icon_name.replace ("gamepad-", "").replace ("-symbolic", "")
+            );
+        }
+
         switch (hint_type) {
             case PREV_PAGE:
                 icon.icon_name = controller.get_prev_page_icon_name ();
@@ -69,6 +75,10 @@ public class Highscore.GamepadHintIcon : Adw.Bin {
                 icon.icon_name = controller.get_next_page_icon_name ();
                 break;
         }
+
+        icon.add_css_class (
+            icon.icon_name.replace ("gamepad-", "").replace ("-symbolic", "")
+        );
 
         visible = true;
     }

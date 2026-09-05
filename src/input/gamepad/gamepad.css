@@ -2,7 +2,6 @@
   min-height: 34px;
   padding: 0 6px;
   border-spacing: 6px;
-  -gtk-icon-size: 24px;
 }
 
 .gamepad-hint > box,
@@ -28,4 +27,22 @@
   color: var(--accent-fg-color);
   padding: 4px;
   border-radius: 999px;
+}
+
+.gamepad-icon {
+  -gtk-icon-size: 24px;
+}
+
+.gamepad-icon.button-select,
+.gamepad-icon.button-start,
+.gamepad-icon.button-8bitdo-select,
+.gamepad-icon.button-8bitdo-start,
+.gamepad-icon.button-steam-steam,
+.gamepad-icon.button-steam-qam,
+.gamepad-icon.button-ps4-share,
+.gamepad-icon.button-ps4-options,
+.gamepad-icon.button-ps5-share,
+.gamepad-icon.button-ps5-options {
+  -gtk-icon-size: 32px;
+  margin: -4px;
 }

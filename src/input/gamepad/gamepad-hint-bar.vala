@@ -112,6 +112,12 @@ public class Highscore.GamepadHintBar : Adw.Bin {
             }
 
             var icon = new Gtk.Image.from_icon_name (icon_names[i]);
+
+            icon.add_css_class ("gamepad-icon");
+            icon.add_css_class (
+                icon.icon_name.replace ("gamepad-", "").replace ("-symbolic", "")
+            );
+
             box.append (icon);
         }
     }

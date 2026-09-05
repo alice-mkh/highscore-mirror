@@ -316,7 +316,9 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
         else
             box.halign = END;
 
-        var prefix = new Gtk.Image.from_icon_name (icon_name ?? "a");
+        var prefix = new Gtk.Image.from_icon_name (icon_name ?? "");
+
+        prefix.add_css_class ("gamepad-icon");
 
         prefix.add_css_class (
             icon_name.replace ("gamepad-", "").replace ("-symbolic", "")

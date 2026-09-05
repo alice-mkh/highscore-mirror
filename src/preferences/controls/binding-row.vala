@@ -201,7 +201,7 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
 
                 icon.query_tooltip.connect (icon_query_tooltip_cb);
 
-                icon.add_css_class ("icon");
+                icon.add_css_class ("gamepad-icon");
                 icon.add_css_class (
                     icon_name.replace ("gamepad-", "").replace ("-symbolic", "")
                 );

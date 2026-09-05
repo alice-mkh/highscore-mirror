@@ -25,20 +25,6 @@ controls-preview-keyboard icon-label {
   -gtk-icon-weight: bold;
 }
 
-controls-preview-gamepad .button-select,
-controls-preview-gamepad .button-start,
-controls-preview-gamepad .button-8bitdo-select,
-controls-preview-gamepad .button-8bitdo-start,
-controls-preview-gamepad .button-steam-steam,
-controls-preview-gamepad .button-steam-qam,
-controls-preview-gamepad .button-ps4-share,
-controls-preview-gamepad .button-ps4-options,
-controls-preview-gamepad .button-ps5-share,
-controls-preview-gamepad .button-ps5-options {
-  -gtk-icon-size: 32px;
-  margin: -4px;
-}
-
 controls-preview-keyboard .pointer-icon {
   min-height: 32px;
 }
