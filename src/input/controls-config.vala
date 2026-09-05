@@ -282,9 +282,9 @@ public class Highscore.ControlsConfig : Object {
                     layer_name = get_builtin_layer_name (layer_id);
 
                 if (binding.type == BUTTON || binding.type == TRIGGER)
-                    bindings.add_layer (binding, layer_name, layer);
+                    bindings.add_layer (binding, layer_id, layer_name, layer);
                 else
-                    bindings.add_layer (null, layer_name, layer);
+                    bindings.add_layer (null, layer_id, layer_name, layer);
 
                 layer_ids.remove (layer_id);
 
@@ -309,7 +309,7 @@ public class Highscore.ControlsConfig : Object {
             else
                 layer_name = get_builtin_layer_name (layer_id);
 
-            bindings.add_layer (null, layer_name, layer);
+            bindings.add_layer (null, layer_id, layer_name, layer);
         }
 
         return bindings;
@@ -384,21 +384,20 @@ public class Highscore.ControlsConfig : Object {
         string[] layer_ids = {};
 
         foreach (var layer in bindings.list_layers ()) {
-            var layer_id = @"layer-$next_layer_id";
             next_layer_id++;
 
             if (layer.binding != null) {
                 var gamepad_control = layer.binding.to_string (layout);
 
-                keyfile.set_string (group, gamepad_control, @"layer($layer_id)");
+                keyfile.set_string (group, gamepad_control, @"layer($(layer.id))");
             }
 
-            var layer_group = @"Layer $layer_id";
+            var layer_group = @"Layer $(layer.id)";
 
             keyfile.set_string (layer_group, "Name", layer.name);
             write_gamepad (keyfile, layer_group, layout, layer.bindings);
 
-            layer_ids += layer_id;
+            layer_ids += layer.id;
         }
 
         if (layer_ids.length > 0)

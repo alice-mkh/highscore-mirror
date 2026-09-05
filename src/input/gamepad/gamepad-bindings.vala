@@ -7,22 +7,28 @@ public class Highscore.GamepadBindings : Object {
 
     public struct Layer {
         GamepadBinding? binding;
+        string id;
         string name;
         GamepadBindings bindings;
     }
 
     private HashTable<GamepadBinding?, Action?> bindings;
-    private Layer[] layers;
     private HashTable<string, GenericSet<GamepadBinding?>?> control_to_bindings;
+
+    private List<string> layer_ids;
+    private HashTable<string, Layer?> layers;
 
     construct {
         bindings = new HashTable<GamepadBinding?, Action?> (
             GamepadBinding.hash, GamepadBinding.equal
         );
-        layers = {};
+
         control_to_bindings = new HashTable<string, GenericSet<GamepadBinding?>?> (
             str_hash, str_equal
         );
+
+        layer_ids = new List<string> ();
+        layers = new HashTable<string, Layer?> (str_hash, str_equal);
     }
 
     public bool has_binding (GamepadBinding binding) {
@@ -46,17 +52,46 @@ public class Highscore.GamepadBindings : Object {
         control_to_bindings[control].add (binding);
     }
 
-    public void add_layer (GamepadBinding? binding, string name, GamepadBindings bindings) {
+    public void add_layer (
+        GamepadBinding? binding,
+        string id,
+        string name,
+        GamepadBindings bindings
+    ) requires (!has_layer (id)) {
         if (binding != null)
             assert (binding.type == BUTTON || binding.type == TRIGGER);
 
-        Layer layer = { binding, name, bindings };
+        Layer layer = { binding, id, name, bindings };
 
-        layers += layer;
+        layer_ids.append (id);
+        layers[id] = layer;
     }
 
-    public void clear_layers () { // TODO make it remove_layer()
-        layers = {};
+    public bool has_layer (string id) {
+        return id in layers;
+    }
+
+    public void remove_layer (string id) requires (has_layer (id)) {
+        unowned var link = layer_ids.find_custom (id, strcmp);
+        layer_ids.remove_link (link);
+        layers.remove (id);
+    }
+
+    public void set_layer_name (string id, string name) requires (has_layer (id)) {
+        var layer = layers[id];
+        Layer new_layer = { layer.binding, layer.id, name, layer.bindings };
+
+        layers[id] = new_layer;
+    }
+
+    public void set_layer_binding (string id, GamepadBinding? binding) requires (has_layer (id)) {
+        if (binding != null)
+            assert (binding.type == BUTTON || binding.type == TRIGGER);
+
+        var layer = layers[id];
+        Layer new_layer = { binding, layer.id, layer.name, layer.bindings };
+
+        layers[id] = new_layer;
     }
 
     public GamepadBinding[] list_bindings () {
@@ -72,7 +107,12 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public Layer[] list_layers () {
-        return layers;
+        Layer[] ret = {};
+
+        foreach (var id in layer_ids)
+            ret += layers[id];
+
+        return ret;
     }
 
     public string? get_control (GamepadBinding binding) {
@@ -94,7 +134,7 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public GamepadBindings? get_layer_for_button (Gamepad.Button button) {
-        foreach (var layer in layers) {
+        foreach (var layer in layers.get_values ()) {
             if (layer.binding == null)
                 continue;
 
@@ -106,7 +146,7 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public string? get_layer_name_for_button (Gamepad.Button button) {
-        foreach (var layer in layers) {
+        foreach (var layer in layers.get_values ()) {
             if (layer.binding == null)
                 continue;
 
@@ -125,7 +165,7 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public GamepadBindings? get_layer_for_trigger (Gamepad.Trigger trigger) {
-        foreach (var layer in layers) {
+        foreach (var layer in layers.get_values ()) {
             if (layer.binding == null)
                 continue;
 
@@ -137,7 +177,7 @@ public class Highscore.GamepadBindings : Object {
     }
 
     public string? get_layer_name_for_trigger (Gamepad.Trigger trigger) {
-        foreach (var layer in layers) {
+        foreach (var layer in layers.get_values ()) {
             if (layer.binding == null)
                 continue;
 
