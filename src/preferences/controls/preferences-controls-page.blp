@@ -341,6 +341,28 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
         styles [
           "controls",
         ]
+
+        Adw.PreferencesGroup {
+          Adw.ComboRow device_row {
+            title: _("Device");
+            use-subtitle: true;
+            expression: expr item as <$HighscoreControlsDevicesModelItem>.name;
+            model: $HighscoreControlsDevicesModel {};
+            notify::selected => $notify_device_cb();
+
+            header-factory: BuilderListItemFactory {
+              template ListHeader {
+                child: Separator {
+                  visible: bind template.start as <bool>;
+                };
+              }
+            };
+          }
+        }
+
+        Adw.PreferencesGroup layers_group {
+          title: _("Layers");
+        }
       }
     };
   };

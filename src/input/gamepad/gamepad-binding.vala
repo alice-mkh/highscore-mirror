@@ -148,6 +148,37 @@ public struct Highscore.GamepadBinding {
         }
     }
 
+    public GamepadBinding[] get_conflicts () {
+        GamepadBinding[] ret = {};
+
+        // D-pad conflicts with up/down/left/right buttons and vice versa
+
+        if (type == DPAD) {
+            foreach (var dir in InputDirection.all ())
+                ret += GamepadBinding.for_button (dir.get_button ());
+        }
+
+        if (type == BUTTON && InputDirection.from_button (button) != null)
+            ret += GamepadBinding.for_dpad ();
+
+        // Stick without direction conflicts with stick with direction
+
+        if (type == STICK) {
+            if (direction == null) {
+                foreach (var dir in InputDirection.all ())
+                    ret += GamepadBinding.for_stick (stick, dir);
+            } else {
+                ret += GamepadBinding.for_stick (stick, null);
+            }
+        }
+
+        return ret;
+    }
+
+    public bool get_ignores_direction () {
+        return type == DPAD || (type == STICK && direction == null);
+    }
+
     public static GamepadBinding for_dpad () {
         return {
             type: DPAD,

@@ -73,11 +73,22 @@ row.binding > box:dir(rtl) {
   margin-left: 6px;
 }
 
-row.control > icon-label {
-  margin-left: 12px;
-  margin-right: 12px;
-  border-spacing: 6px;
-  min-height: 50px;
+row.binding .icon {
+  -gtk-icon-size: 24px;
+}
+
+row.binding .icon.button-select,
+row.binding .icon.button-start,
+row.binding .icon.button-8bitdo-select,
+row.binding .icon.button-8bitdo-start,
+row.binding .icon.button-steam-steam,
+row.binding .icon.button-steam-qam,
+row.binding .icon.button-ps4-share,
+row.binding .icon.button-ps4-options,
+row.binding .icon.button-ps5-share,
+row.binding .icon.button-ps5-options {
+  -gtk-icon-size: 32px;
+  margin: -4px;
 }
 
 preferencespage.controls > scrolledwindow > viewport > clamp > box {
@@ -89,6 +100,14 @@ preferencespage.controls > scrolledwindow > viewport > clamp > box {
 preferencespage.controls box.single-line {
   min-height: 0;
   margin-bottom: 6px;
+}
+
+row.layer .selected-checkmark {
+  opacity: 0;
+}
+
+row.layer.active .selected-checkmark {
+  opacity: 1;
 }
 
 preferencespage.toggle > scrolledwindow > viewport > clamp > box {

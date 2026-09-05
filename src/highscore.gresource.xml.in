@@ -248,6 +248,7 @@
 
     <file preprocess="xml-stripblanks">preferences/controls/binding-row.ui</file>
     <file preprocess="xml-stripblanks">preferences/controls/controller-selector.ui</file>
+    <file preprocess="xml-stripblanks">preferences/controls/layer-row.ui</file>
     <file preprocess="xml-stripblanks">preferences/controls/preferences-controls-page.ui</file>
 
     <file preprocess="xml-stripblanks">preferences/cores/core-info-page.ui</file>

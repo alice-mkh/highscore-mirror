@@ -1,0 +1,94 @@
+using Gtk 4.0;
+
+template $HighscoreLayerRow: ListBoxRow {
+  styles [
+    "binding",
+    "layer",
+  ]
+
+  child: Box {
+    orientation: horizontal;
+
+    Label label {
+      label: bind template.layer-name;
+      ellipsize: end;
+    }
+
+    Image {
+      icon-name: "object-select-symbolic";
+      accessible-role: presentation;
+      hexpand: true;
+      halign: start;
+
+      styles [
+        "selected-checkmark",
+      ]
+    }
+
+    Stack stack {
+      hhomogeneous: false;
+      vhomogeneous: false;
+      valign: center;
+
+      Label placeholder {
+        label: _("None");
+
+        styles [
+          "dimmed",
+        ]
+      }
+
+      Image control_icon {
+        has-tooltip: true;
+        query-tooltip => $icon_query_tooltip_cb();
+
+        styles [
+          "icon",
+        ]
+      }
+
+      Label editing_placeholder {
+        label: _("Press a control");
+        margin-end: 12;
+
+        styles [
+          "dimmed",
+        ]
+      }
+    }
+
+    MenuButton menu_button {
+      icon-name: "view-more-symbolic";
+      valign: center;
+
+      menu-model: menu {
+        section {
+          item {
+            label: _("Rename…");
+            action: "layer.rename";
+          }
+
+          item {
+            label: _("_Remove");
+            action: "layer.remove";
+          }
+        }
+      };
+
+      styles [
+        "flat",
+        "circular",
+      ]
+    }
+  };
+
+  EventControllerKey {
+    propagation-phase: capture;
+    key-pressed => $key_pressed_cb();
+  }
+
+  EventControllerFocus {
+    propagation-phase: capture;
+    leave => $focus_leave_cb();
+  }
+}
