@@ -1,18 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.KeyboardBindings : Object {
-    public struct KeyBinding {
-        Keyboard.Key key;
+    private struct KeyBinding {
         string control;
     }
 
-    private KeyBinding[] keys;
-    private HashTable<Keyboard.Key, string> key_to_control;
+    private HashTable<Keyboard.Key, KeyBinding?> bindings;
     private HashTable<string, GenericSet<Keyboard.Key>?> control_to_keys;
 
     construct {
-        keys = {};
-        key_to_control = new HashTable<Keyboard.Key, string> (direct_hash, direct_equal);
+        bindings = new HashTable<Keyboard.Key, KeyBinding?> (direct_hash, direct_equal);
         control_to_keys = new HashTable<string, GenericSet<Keyboard.Key>?> (str_hash, str_equal);
     }
 
@@ -20,27 +17,35 @@ public class Highscore.KeyboardBindings : Object {
         Keyboard.Key key,
         string control
     ) requires (key != NONE) requires (!has_binding (key)) {
-        KeyBinding binding = { key, control };
-
-        keys += binding;
+        KeyBinding binding = { control };
 
         if (!(control in control_to_keys))
             control_to_keys[control] = new GenericSet<Keyboard.Key> (direct_hash, direct_equal);
 
-        key_to_control[key] = control;
+        bindings[key] = binding;
         control_to_keys[control].add (key);
     }
 
-    public KeyBinding[] list_key_bindings () {
-        return keys;
+    public Keyboard.Key[] list_keys () {
+        Keyboard.Key[] ret = {};
+
+        foreach (var key in bindings.get_keys ())
+            ret += key;
+
+        qsort_with_data<Keyboard.Key> (ret, sizeof (Keyboard.Key), Keyboard.Key.compare);
+
+        return ret;
     }
 
     public bool has_binding (Keyboard.Key key) {
-        return key in key_to_control;
+        return key in bindings;
     }
 
     public string? get_binding (Keyboard.Key key) {
-        return key_to_control[key];
+        if (!has_binding (key))
+            return null;
+
+        return bindings[key].control;
     }
 
     public Keyboard.Key[] get_keys_for_control (string control, string? qualifier = null) {

@@ -402,8 +402,11 @@ public class Highscore.ControlsConfig : Object {
         string group,
         KeyboardBindings bindings
     ) throws Error {
-        foreach (var binding in bindings.list_key_bindings ())
-            keyfile.set_string (group, binding.key.get_name (), binding.control);
+        foreach (var key in bindings.list_keys ()) {
+            var control_name = bindings.get_binding (key);
+
+            keyfile.set_string (group, key.get_name (), control_name);
+        }
     }
 
     private void write_gamepad (

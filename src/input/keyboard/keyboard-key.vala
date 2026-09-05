@@ -85,6 +85,14 @@ namespace Highscore.Keyboard {
 
             return ret;
         }
+
+        public static int compare (Keyboard.Key a, Keyboard.Key b) {
+            if (a < b)
+                return -1;
+            if (a > b)
+                return 1;
+            return 0;
+        }
     }
 
     public const int N_KEYS = Key.KP_EQUAL + 1;

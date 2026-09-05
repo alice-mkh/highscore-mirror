@@ -183,15 +183,16 @@ public class Highscore.PlayerInputHandler {
         if (!enable_keyboard)
             return;
 
-        foreach (var key in bindings.list_key_bindings ()) {
-            var parts = key.control.split (":", 2);
+        foreach (var key in bindings.list_keys ()) {
+            var control_name = bindings.get_binding (key);
+            var parts = control_name.split (":", 2);
 
-            if (unlikely (key.key in key_handlers)) {
-                var control1 = key_handlers[key.key].get_id ();
+            if (unlikely (key in key_handlers)) {
+                var control1 = key_handlers[key].get_id ();
                 var control2 = parts[0];
                 throw new BindingError.DUPLICATE_BINDING (
                     "Key %s cannot be bound to both '%s' and '%s'",
-                    key.key.get_name (), control1, control2
+                    key.get_name (), control1, control2
                 );
             }
 
@@ -200,12 +201,12 @@ public class Highscore.PlayerInputHandler {
 
             if (unlikely (control == null)) {
                 throw new BindingError.INVALID_CONTROL (
-                    "No such control: '%s'", key.control
+                    "No such control: '%s'", control_name
                 );
             }
 
             var handler = ensure_handler (control);
-            if (unlikely (!handler.add_key (key.key, qualifier))) {
+            if (unlikely (!handler.add_key (key, qualifier))) {
                 if (qualifier == null) {
                     throw new BindingError.INVALID_QUALIFIER (
                         "'%s' needs a qualifier", handler.get_id ()
@@ -218,7 +219,7 @@ public class Highscore.PlayerInputHandler {
                 }
             }
 
-            key_handlers[key.key] = handler;
+            key_handlers[key] = handler;
         }
     }
 
