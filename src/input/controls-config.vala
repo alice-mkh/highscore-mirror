@@ -8,8 +8,6 @@ public class Highscore.ControlsConfig : Object {
     private GamepadBindings? default_gamepad_bindings[GamepadLayout.N_LAYOUTS];
     private HashTable<string, GamepadBindings>? gamepad_bindings;
 
-    private int next_layer_id;
-
     public ControlsConfig (string id, Game? game = null) {
         Object (id: id, game: game);
     }
@@ -243,11 +241,24 @@ public class Highscore.ControlsConfig : Object {
         bool is_layer
     ) throws Error {
         var bindings = new GamepadBindings ();
-        var layer_ids = new GenericSet<string> (str_hash, str_equal);
 
         if (!is_layer && keyfile.has_key (group, "Layers")) {
-            foreach (var id in keyfile.get_string_list (group, "Layers"))
-                layer_ids.add (id);
+            foreach (var id in keyfile.get_string_list (group, "Layers")) {
+                var layer_group = @"Layer $id";
+
+                var layer = parse_gamepad (
+                    keyfile, layer_group, layout, true
+                );
+
+                string? layer_name = null;
+
+                if (keyfile.has_key (layer_group, "Name"))
+                    layer_name = keyfile.get_string (layer_group, "Name");
+                else
+                    layer_name = get_builtin_layer_name (id);
+
+                bindings.add_layer (null, id, layer_name, layer);
+            }
         }
 
         foreach (var key in keyfile.get_keys (group)) {
@@ -268,25 +279,9 @@ public class Highscore.ControlsConfig : Object {
 
             if (!is_layer && control.has_prefix ("layer(") && control.has_suffix (")")) {
                 var layer_id = control.substring (6, control.length - 7);
-                var layer_group = @"Layer $layer_id";
-
-                var layer = parse_gamepad (
-                    keyfile, layer_group, layout, true
-                );
-
-                string? layer_name = null;
-
-                if (keyfile.has_key (layer_group, "Name"))
-                    layer_name = keyfile.get_string (layer_group, "Name");
-                else
-                    layer_name = get_builtin_layer_name (layer_id);
 
                 if (binding.type == BUTTON || binding.type == TRIGGER)
-                    bindings.add_layer (binding, layer_id, layer_name, layer);
-                else
-                    bindings.add_layer (null, layer_id, layer_name, layer);
-
-                layer_ids.remove (layer_id);
+                    bindings.set_layer_binding (layer_id, binding);
 
                 continue;
             }
@@ -294,30 +289,11 @@ public class Highscore.ControlsConfig : Object {
             bindings.bind (binding, control);
         }
 
-        // Load layers without any control bound to them too
-        foreach (var layer_id in layer_ids.get_values ()) {
-            var layer_group = @"Layer $layer_id";
-
-            var layer = parse_gamepad (
-                keyfile, layer_group, layout, true
-            );
-
-            string? layer_name = null;
-
-            if (keyfile.has_key (layer_group, "Name"))
-                layer_name = keyfile.get_string (layer_group, "Name");
-            else
-                layer_name = get_builtin_layer_name (layer_id);
-
-            bindings.add_layer (null, layer_id, layer_name, layer);
-        }
-
         return bindings;
     }
 
     private void save_to_file (File file) throws Error {
         var keyfile = new KeyFile ();
-        next_layer_id = 0;
 
         if (keyboard_bindings != null)
             write_keyboard (keyfile, "Keyboard", keyboard_bindings);
@@ -374,24 +350,24 @@ public class Highscore.ControlsConfig : Object {
         GamepadBindings bindings
     ) throws Error {
         foreach (var binding in bindings.list_bindings ()) {
-            keyfile.set_string (
-                group,
-                binding.to_string (layout),
-                bindings.get_control (binding)
-            );
+            string value;
+
+            var control = bindings.get_control (binding);
+            var layer = bindings.get_layer (binding);
+
+            if (control != null)
+                value = control;
+            else if (layer != null)
+                value = @"layer($layer)";
+            else
+                continue;
+
+            keyfile.set_string (group, binding.to_string (layout), value);
         }
 
         string[] layer_ids = {};
 
         foreach (var layer in bindings.list_layers ()) {
-            next_layer_id++;
-
-            if (layer.binding != null) {
-                var gamepad_control = layer.binding.to_string (layout);
-
-                keyfile.set_string (group, gamepad_control, @"layer($(layer.id))");
-            }
-
             var layer_group = @"Layer $(layer.id)";
 
             keyfile.set_string (layer_group, "Name", layer.name);
