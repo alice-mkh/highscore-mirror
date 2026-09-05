@@ -234,6 +234,9 @@ public class Highscore.PlayerInputHandler {
         foreach (var binding in bindings.list_bindings ()) {
             var control = bindings.get_control (binding);
 
+            if (control == null)
+                continue;
+
             if (binding.type == DPAD) {
                 foreach (var dir in InputDirection.all ()) {
                     var dir_str = dir.to_string ();
