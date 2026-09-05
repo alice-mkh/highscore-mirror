@@ -190,8 +190,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         row.key_added.connect (key_added_cb);
         row.keys_replaced.connect (keys_replaced_cb);
-
-        row.cleared.connect (cleared_cb);
+        row.keys_cleared.connect (keys_cleared_cb);
     }
 
     private void reload_controls () {
@@ -225,51 +224,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         update_status_message ();
     }
 
-    private void save_bindings (BindingRow last_row) {
-        var key_to_row = new HashTable<Keyboard.Key, BindingRow> (direct_hash, direct_equal);
-
-        // Remove duplicates
-        foreach (var row in rows) {
-            foreach (var key in row.get_keys ()) {
-                if (key in key_to_row) {
-                    var other_row = key_to_row[key];
-
-                    // Prioritize keys from the last row, so that if we have
-                    // duplicates, we remove the keys from the other row,
-                    // not from this one
-                    if (other_row == last_row)
-                        other_row = row;
-
-                    Keyboard.Key[] filtered_keys = {};
-
-                    foreach (var k in other_row.get_keys ()) {
-                        if (k != key)
-                            filtered_keys += k;
-                    }
-
-                    other_row.set_keyboard_bindings (filtered_keys);
-                }
-
-                key_to_row[key] = row;
-            }
-        }
-
-        var bindings = new KeyboardBindings ();
-
-        foreach (var row in rows) {
-            string qualified_string;
-
-            if (row.qualifier != null)
-                qualified_string = @"$(row.control.id):$(row.qualifier)";
-            else
-                qualified_string = row.control.id;
-
-            foreach (var key in row.get_keys ())
-                bindings.bind (key, qualified_string);
-        }
-
-        keyboard_bindings = bindings;
-
+    private void save_bindings () {
         config.set_keyboard_bindings (keyboard_bindings);
 
         try {
@@ -284,16 +239,8 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     }
 
     private void reset_bindings () {
-        config.set_keyboard_bindings (null);
-        try {
-            config.save_bindings ();
-        } catch (Error e) {
-            critical ("Failed to save bindings: %s", e.message);
-            error_message = e.message;
-        }
-
-        update_status_message ();
-
+        keyboard_bindings = null;
+        save_bindings ();
         setup_device ();
         reload_controls ();
     }
@@ -339,12 +286,26 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         }
     }
 
-    private void key_added_cb (BindingRow row, Keyboard.Key key) {
-        save_bindings (row);
+    private void replace_key (Keyboard.Key key, string control) {
+        if (keyboard_bindings.has_binding (key))
+            keyboard_bindings.unbind (key);
+
+        keyboard_bindings.bind (key, control);
     }
 
-    private void keys_replaced_cb (BindingRow row) {
-        save_bindings (row);
+    private void key_added_cb (BindingRow row, Keyboard.Key key) {
+        replace_key (key, row.get_qualified_control ());
+    }
+
+    private void keys_replaced_cb (BindingRow row, Keyboard.Key[] old_keys) {
+        foreach (var key in old_keys)
+            keyboard_bindings.unbind (key);
+
+        foreach (var key in row.get_keys ())
+            replace_key (key, row.get_qualified_control ());
+
+        save_bindings ();
+        reload_controls ();
 
         for (int i = 0; i < rows.length; i++) {
             if (rows[i] == row && i + 1 < rows.length) {
@@ -356,8 +317,12 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         }
     }
 
-    private void cleared_cb (BindingRow row) {
-        save_bindings (row);
+    private void keys_cleared_cb (BindingRow row, Keyboard.Key[] old_keys) {
+        foreach (var key in old_keys)
+            keyboard_bindings.unbind (key);
+
+        save_bindings ();
+        reload_controls ();
     }
 
     private void update_status_message () {

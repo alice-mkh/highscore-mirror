@@ -7,9 +7,8 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
     private const double DIAGONAL_AREA = Math.PI / 6;
 
     public signal void key_added (Keyboard.Key key);
-    public signal void keys_replaced ();
-
-    public signal void cleared ();
+    public signal void keys_replaced (Keyboard.Key[] old_keys);
+    public signal void keys_cleared (Keyboard.Key[] old_keys);
 
     public signal void activated ();
 
@@ -85,14 +84,22 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
     }
 
     public void clear () {
+        var old_keys = keys;
         keys = {};
-        cleared ();
+        keys_cleared (old_keys);
 
         update_ui ();
     }
 
     public Keyboard.Key[] get_keys () {
         return keys;
+    }
+
+    public string get_qualified_control () {
+        if (qualifier != null)
+            return @"$(control.id):$qualifier";
+
+        return control.id;
     }
 
     private void update_ui () {
@@ -138,8 +145,9 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
                 key_added (key);
             }
         } else {
+            var old_keys = keys;
             keys = { key };
-            keys_replaced ();
+            keys_replaced (old_keys);
         }
 
         adding = false;
