@@ -68,22 +68,6 @@ public class Highscore.GamepadBindings : Object {
         control_to_bindings[control].add (binding);
     }
 
-    public void bind_button (Gamepad.Button button, string control) {
-        bind (GamepadBinding.for_button (button), control);
-    }
-
-    public void bind_dpad (string control) {
-        bind (GamepadBinding.for_dpad (), control);
-    }
-
-    public void bind_trigger (Gamepad.Trigger trigger, string control) {
-        bind (GamepadBinding.for_trigger (trigger), control);
-    }
-
-    public void bind_stick (Gamepad.Stick stick, InputDirection? dir, string control) {
-        bind (GamepadBinding.for_stick (stick, dir), control);
-    }
-
     public void add_layer_for_button (Gamepad.Button button, string name, GamepadBindings bindings) {
         Layer layer = {
             binding: LayerBinding.for_button (button),

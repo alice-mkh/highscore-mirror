@@ -260,7 +260,7 @@ public class Highscore.ControlsConfig : Object {
                 continue;
 
             if (key == "dpad") {
-                bindings.bind_dpad (control);
+                bindings.bind (GamepadBinding.for_dpad (), control);
                 continue;
             }
 
@@ -280,7 +280,7 @@ public class Highscore.ControlsConfig : Object {
                     }
                 }
 
-                bindings.bind_stick (stick, dir, control);
+                bindings.bind (GamepadBinding.for_stick (stick, dir), control);
 
                 continue;
             }
@@ -322,12 +322,12 @@ public class Highscore.ControlsConfig : Object {
             }
 
             if (button != null) {
-                bindings.bind_button (button, control);
+                bindings.bind (GamepadBinding.for_button (button), control);
                 continue;
             }
 
             if (trigger != null) {
-                bindings.bind_trigger (trigger, control);
+                bindings.bind (GamepadBinding.for_trigger (trigger), control);
                 continue;
             }
 
