@@ -259,6 +259,13 @@ public class Highscore.ControlsConfig : Object {
             if (is_layer && key == "Name")
                 continue;
 
+            var binding = GamepadBinding.from_string (layout, key);
+            if (binding == null) {
+                throw new BindingError.INVALID_CONTROL (
+                    "Invalid control: %s", key
+                );
+            }
+
             if (!is_layer && control.has_prefix ("layer(") && control.has_suffix (")")) {
                 var layer_id = control.substring (6, control.length - 7);
                 var layer_group = @"Layer $layer_id";
@@ -274,30 +281,17 @@ public class Highscore.ControlsConfig : Object {
                 else
                     layer_name = get_builtin_layer_name (layer_id);
 
-                var button = layout.parse_button (key);
-                var trigger = layout.parse_trigger (key);
-
-                if (button != null)
-                    bindings.add_layer_for_button (button, layer_name, layer);
-                else if (trigger != null)
-                    bindings.add_layer_for_trigger (trigger, layer_name, layer);
+                if (binding.type == BUTTON || binding.type == TRIGGER)
+                    bindings.add_layer (binding, layer_name, layer);
                 else
-                    bindings.add_unbound_layer (layer_name, layer);
+                    bindings.add_layer (null, layer_name, layer);
 
                 layer_ids.remove (layer_id);
 
                 continue;
             }
 
-            var binding = GamepadBinding.from_string (layout, key);
-            if (binding != null) {
-                bindings.bind (binding, control);
-                continue;
-            }
-
-            throw new BindingError.INVALID_CONTROL (
-                "Invalid control: %s", key
-            );
+            bindings.bind (binding, control);
         }
 
         // Load layers without any control bound to them too
@@ -315,7 +309,7 @@ public class Highscore.ControlsConfig : Object {
             else
                 layer_name = get_builtin_layer_name (layer_id);
 
-            bindings.add_unbound_layer (layer_name, layer);
+            bindings.add_layer (null, layer_name, layer);
         }
 
         return bindings;
@@ -394,20 +388,7 @@ public class Highscore.ControlsConfig : Object {
             next_layer_id++;
 
             if (layer.binding != null) {
-                var binding = layer.binding;
-                string gamepad_control;
-
-                switch (binding.type) {
-                    case BUTTON:
-                        gamepad_control = layout.get_button_id (binding.button);
-                        break;
-                    case TRIGGER:
-                        gamepad_control = layout.get_trigger_id (binding.trigger);
-                        break;
-                    case STICK:
-                    default:
-                        assert_not_reached ();
-                }
+                var gamepad_control = layer.binding.to_string (layout);
 
                 keyfile.set_string (group, gamepad_control, @"layer($layer_id)");
             }

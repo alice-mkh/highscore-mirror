@@ -792,6 +792,8 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
                     continue;
 
                 var b = l.binding;
+                if (b.type != BUTTON && b.type != TRIGGER)
+                    continue;
 
                 var layer_data = new LayerData (l.bindings, b.button, b.trigger);
 

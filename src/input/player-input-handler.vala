@@ -283,6 +283,8 @@ public class Highscore.PlayerInputHandler {
                 continue;
 
             var binding = l.binding;
+            if (binding.type != BUTTON && binding.type != TRIGGER)
+                continue;
 
             var layer_data = new LayerData (
                 layers.length, binding.button, binding.trigger

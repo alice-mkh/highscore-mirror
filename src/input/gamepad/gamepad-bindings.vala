@@ -5,30 +5,8 @@ public class Highscore.GamepadBindings : Object {
         string control;
     }
 
-    public struct LayerBinding {
-        GamepadBindingType type;
-        Gamepad.Button? button;
-        Gamepad.Trigger? trigger;
-
-        public static LayerBinding for_button (Gamepad.Button button) {
-            return {
-                type: BUTTON,
-                button: button,
-                trigger: null
-            };
-        }
-
-        public static LayerBinding for_trigger (Gamepad.Trigger trigger) {
-            return {
-                type: TRIGGER,
-                button: null,
-                trigger: trigger
-            };
-        }
-    }
-
     public struct Layer {
-        LayerBinding? binding;
+        GamepadBinding? binding;
         string name;
         GamepadBindings bindings;
     }
@@ -68,32 +46,11 @@ public class Highscore.GamepadBindings : Object {
         control_to_bindings[control].add (binding);
     }
 
-    public void add_layer_for_button (Gamepad.Button button, string name, GamepadBindings bindings) {
-        Layer layer = {
-            binding: LayerBinding.for_button (button),
-            name: name,
-            bindings: bindings
-        };
+    public void add_layer (GamepadBinding? binding, string name, GamepadBindings bindings) {
+        if (binding != null)
+            assert (binding.type == BUTTON || binding.type == TRIGGER);
 
-        layers += layer;
-    }
-
-    public void add_layer_for_trigger (Gamepad.Trigger trigger, string name, GamepadBindings bindings) {
-        Layer layer = {
-            binding: LayerBinding.for_trigger (trigger),
-            name: name,
-            bindings: bindings
-        };
-
-        layers += layer;
-    }
-
-    public void add_unbound_layer (string name, GamepadBindings bindings) {
-        Layer layer = {
-            binding: null,
-            name: name,
-            bindings: bindings
-        };
+        Layer layer = { binding, name, bindings };
 
         layers += layer;
     }
