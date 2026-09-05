@@ -347,8 +347,9 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
             title: _("Device");
             use-subtitle: true;
             expression: expr item as <$HighscoreControlsDevicesModelItem>.name;
-            model: $HighscoreControlsDevicesModel {};
             notify::selected => $notify_device_cb();
+
+            model: $HighscoreControlsDevicesModel {};
 
             header-factory: BuilderListItemFactory {
               template ListHeader {
