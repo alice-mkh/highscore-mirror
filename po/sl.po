@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-05 10:30+0000\n"
-"PO-Revision-Date: 2026-09-05 12:50+0200\n"
+"POT-Creation-Date: 2026-09-05 23:29+0000\n"
+"PO-Revision-Date: 2026-09-06 11:15+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -299,6 +299,7 @@ msgstr "Igralec %u"
 
 #: src/display/overlay-menu/controls/controls-preview.vala:117
 #: src/input/input-device-manager.vala:46
+#: src/preferences/controls/controls-devices-model.vala:38
 #: src/preferences/input/input-device-row.vala:59
 msgid "Keyboard"
 msgstr "Tipkovnica"
@@ -320,22 +321,22 @@ msgstr "Uporabi zaslonske kontrolnike za nadzor igre"
 msgid "No Controller"
 msgstr "Brez krmilnika"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:382
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:386
 msgid "Open Menu"
 msgstr "Odpri meni"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:465
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:469
 msgid "Face Buttons"
 msgstr "Gumbi, obrnjeni proti igralcu"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:473
-#: src/input/controls-config.vala:225
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:477
+#: src/input/controls-config.vala:223
 #: src/platforms/nintendo-64/nintendo-64-controller-factory.vala:39
 msgid "C Buttons"
 msgstr "Gumbi C"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:577
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:586
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:587
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:596
 msgid "Pointer"
 msgstr "Kazalec"
 
@@ -392,11 +393,11 @@ msgstr "Posnetki zaslona"
 msgid "Not a firmware"
 msgstr "Ni strojno prog. oprema"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:226
 msgid "Control Pad and L"
 msgstr "Krmilna plošča in L"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:229
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -409,7 +410,7 @@ msgstr "Krmilna plošča in L"
 msgid "Right Stick"
 msgstr "Desna palica"
 
-#: src/input/controls-config.vala:234
+#: src/input/controls-config.vala:232
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -787,6 +788,7 @@ msgstr "Poskusite drugačno iskanje"
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
 #: src/preferences/controls/binding-row.blp:22
+#: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
 msgstr "Brez"
@@ -886,6 +888,7 @@ msgid "Scanning…"
 msgstr "Preiskovanje …"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1013
+#: src/preferences/controls/layer-row.vala:152
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -2313,21 +2316,61 @@ msgstr "Pokaži v Datotekah"
 msgid "Extracting Firmware Backup"
 msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
 
-#: src/preferences/controls/binding-row.blp:36
-msgid "Press a Key"
-msgstr "Pritisnite tipko"
-
-#: src/preferences/controls/binding-row.blp:52
+#: src/preferences/controls/binding-row.blp:51
 msgid "_Clear"
 msgstr "Po_čisti"
 
-#: src/preferences/controls/binding-row.blp:57
+#: src/preferences/controls/binding-row.blp:56
 msgid "_Add Key"
 msgstr "_Dodaj tipko"
 
-#: src/preferences/controls/binding-row.blp:63
+#: src/preferences/controls/binding-row.blp:62
 msgid "_Add Control"
 msgstr "_Dodaj krmilnik"
+
+#: src/preferences/controls/binding-row.vala:412
+#: src/preferences/controls/layer-row.blp:51
+msgid "Press a control"
+msgstr "Pritisnite kontrolnik"
+
+#: src/preferences/controls/binding-row.vala:416
+msgid "Press a key"
+msgstr "Pritisnite tipko"
+
+#: src/preferences/controls/layer-row.vala:53
+msgid "Default"
+msgstr "Privzeto"
+
+#: src/preferences/controls/layer-row.vala:149
+#: src/snapshot/snapshot-row.vala:52
+msgid "Rename"
+msgstr "Preimenuj"
+
+#: src/preferences/controls/layer-row.vala:149
+#: src/snapshot/snapshot-row.vala:50
+#, c-format
+msgid "Enter new name for %s"
+msgstr "Vnesite novo ime za %s"
+
+#: src/preferences/controls/layer-row.vala:153
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
+#: src/snapshot/snapshot-row.vala:55
+msgid "_Rename"
+msgstr "_Preimenuj"
+
+#: src/preferences/controls/layer-row.vala:161
+#: src/properties/properties-main-page.vala:91
+#: src/snapshot/snapshot-row.vala:64
+msgid "Enter Name"
+msgstr "Vnesi ime"
+
+#: src/preferences/controls/layer-row.blp:67
+msgid "Rename…"
+msgstr "Preimenuj …"
+
+#: src/preferences/controls/layer-row.blp:72
+msgid "_Remove"
+msgstr "_Odstrani"
 
 #: src/preferences/controls/preferences-controls-page.blp:6
 #: src/preferences/preferences-dialog.blp:53
@@ -2349,7 +2392,33 @@ msgstr "Ponastavi na privzeto"
 msgid "_Reset"
 msgstr "Po_nastavi"
 
-#: src/preferences/controls/preferences-controls-page.vala:333
+#: src/preferences/controls/preferences-controls-page.blp:347
+msgid "Input Device"
+msgstr "Vhodna naprava"
+
+#: src/preferences/controls/preferences-controls-page.blp:365
+msgid "Layers"
+msgstr "Plasti"
+
+#: src/preferences/controls/preferences-controls-page.vala:289
+msgid "New Layer…"
+msgstr "Nova plast ..."
+
+#: src/preferences/controls/preferences-controls-page.vala:346
+msgid "New Layer"
+msgstr "Nova plast"
+
+#: src/preferences/controls/preferences-controls-page.vala:678
+#, c-format
+msgid "Connect %s to change controls"
+msgstr "Priključite %s za spremembo kontrolnikov"
+
+#: src/preferences/controls/preferences-controls-page.vala:689
+#, c-format
+msgid "Press a control or %s button to cancel"
+msgstr "Pritisnite kontrolnik ali gumb %s za preklic"
+
+#: src/preferences/controls/preferences-controls-page.vala:695
 msgid "Press a key or Escape to cancel"
 msgstr "Pritisnite ubežnico (Esc) za preklic"
 
@@ -2725,16 +2794,6 @@ msgstr "Uredi naslov"
 msgid "Enter a new title for this game"
 msgstr "Vnesite nov naslov za to igro"
 
-#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
-#: src/snapshot/snapshot-row.vala:55
-msgid "_Rename"
-msgstr "_Preimenuj"
-
-#: src/properties/properties-main-page.vala:91
-#: src/snapshot/snapshot-row.vala:64
-msgid "Enter Name"
-msgstr "Vnesi ime"
-
 #: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr "Ponastavi naslov"
@@ -2816,15 +2875,6 @@ msgstr "Dodatno"
 #: src/snapshot/snapshot-row.vala:48
 msgid "Enter a name for this snapshot"
 msgstr "Vnesite ime za ta posnetek stanja"
-
-#: src/snapshot/snapshot-row.vala:50
-#, c-format
-msgid "Enter new name for %s"
-msgstr "Vnesite novo ime za %s"
-
-#: src/snapshot/snapshot-row.vala:52
-msgid "Rename"
-msgstr "Preimenuj"
 
 #: src/snapshot/snapshot-row.vala:110
 msgid "Quick Save"
