@@ -145,7 +145,7 @@ src/preferences/backup-restore/preferences-backup-restore-page.blp
 src/preferences/backup-restore/preferences-backup-restore-page.vala
 src/preferences/controls/binding-row.blp
 src/preferences/controls/binding-row.vala
-src/preferences/controls/controls-devices-model.vala
+src/preferences/controls/input-devices-model.vala
 src/preferences/controls/layer-row.vala
 src/preferences/controls/layer-row.blp
 src/preferences/controls/preferences-controls-page.blp
