@@ -2,6 +2,7 @@ highscore_sources = [
   'application.vala',
   'core-registry.vala',
   'main-window.vala',
+  'main.vala',
   'platform.vala',
   'platform-registry.vala',
   'runner-window.vala',
@@ -153,25 +154,10 @@ search_provider_vala_args = [
   '-D', 'SEARCH_PROVIDER',
 ]
 
-highscore_lib = static_library(
-  'highscore',
+executable('highscore',
   highscore_sources + highscore_resources,
   dependencies: highscore_deps,
   include_directories: confinc,
-  c_args: highscore_c_args,
-  vala_args: highscore_vala_args,
-  install: false,
-)
-
-highscore_dep = declare_dependency(
-  dependencies: highscore_deps,
-  include_directories: [confinc, '.'],
-  link_with: highscore_lib,
-)
-
-executable('highscore',
-  highscore_resources + [ 'main.vala' ],
-  dependencies: highscore_dep,
   c_args: highscore_c_args,
   vala_args: highscore_vala_args,
   install: true,

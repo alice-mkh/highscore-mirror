@@ -1,10 +1,21 @@
 if get_option('tests')
 
-tests = [
-  'utils/test-analog-utils',
-  'utils/test-time-utils',
-  'utils/test-title-utils',
-]
+tests = {
+  'test-analog-utils' : [
+    'utils/test-analog-utils.vala',
+    srcdir / 'utils/analog-utils.vala',
+    srcdir / 'utils/input-direction.vala',
+  ],
+  'test-time-utils' : [
+    'utils/test-time-utils.vala',
+    srcdir / 'utils/time-utils.vala',
+  ],
+  'test-title-utils' : [
+    'utils/test-title-utils.vala',
+    srcdir / 'utils/file-utils.vala',
+    srcdir / 'utils/title-utils.vala',
+  ],
+}
 
 test_env = {
   'G_DEBUG': 'gc-friendly,fatal-warnings',
@@ -22,15 +33,13 @@ test_env = {
   'NO_AT_BRIDGE': '1'
 }
 
-foreach test : tests
+foreach test, sources : tests
   test(
     test,
-    executable(
-      '@0@'.format(fs.name(test)),
-      '@0@.vala'.format(test),
+    executable(test, sources,
       c_args: highscore_c_args,
-      vala_args: highscore_vala_args,
-      dependencies: highscore_dep,
+      vala_args: [highscore_vala_args, '-D', 'TESTS'],
+      dependencies: highscore_deps,
     ),
     env: test_env,
     protocol: 'tap',
