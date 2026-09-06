@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ToggleMultiSelection : Object, ListModel, Gtk.SelectionModel, Gtk.SectionModel {
+internal class Highscore.ToggleMultiSelection : Object, ListModel, Gtk.SelectionModel, Gtk.SectionModel {
     private bool _selection_mode;
     public bool selection_mode {
         get { return _selection_mode; }

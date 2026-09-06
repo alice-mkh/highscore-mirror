@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ControlSection : Object {
+internal class Highscore.ControlSection : Object {
     public unowned Controller controller { get; construct; }
     public string id { get; construct; }
     public string? title { get; set; }

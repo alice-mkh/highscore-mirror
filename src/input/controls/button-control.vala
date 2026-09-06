@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ButtonControl : Control {
+internal class Highscore.ButtonControl : Control {
     public signal void activate (bool pressed);
 
     public string? short_name { get; construct; }

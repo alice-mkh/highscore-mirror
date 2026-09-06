@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.Atari7800.Server : PlatformServer {
+internal class Highscore.Atari7800.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -30,7 +30,7 @@ public class Highscore.Atari7800.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.Atari7800.Proxy : Object {
+internal interface Highscore.Atari7800.Proxy : Object {
     public abstract async void set_controller (uint port, Hs.Atari7800Controller controller) throws Error;
     public abstract async Hs.Atari7800Difficulty get_default_difficulty (uint player) throws Error;
     public abstract async void press_pause () throws Error;

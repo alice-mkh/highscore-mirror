@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public struct Highscore.NormalizedOverscan {
+internal struct Highscore.NormalizedOverscan {
     public float top;
     public float bottom;
     public float left;

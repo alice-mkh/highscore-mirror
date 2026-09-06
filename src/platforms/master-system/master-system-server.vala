@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.MasterSystem.Server : PlatformServer {
+internal class Highscore.MasterSystem.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -23,7 +23,7 @@ public class Highscore.MasterSystem.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.MasterSystem.Proxy : Object {
+internal interface Highscore.MasterSystem.Proxy : Object {
     public abstract async uint get_players () throws Error;
     public abstract async void set_enable_fm_audio (bool enable_fm_audio) throws Error;
     public abstract async void set_accessory (Hs.MasterSystemAccessory accessory) throws Error;

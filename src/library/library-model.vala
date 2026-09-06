@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.LibraryModel : Object, ListModel {
+internal class Highscore.LibraryModel : Object, ListModel {
     private ListStore games;
 
     construct {

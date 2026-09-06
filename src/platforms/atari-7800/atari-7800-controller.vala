@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Atari7800.Controller {
-    public Hs.Atari7800Controller? from_string (string str) {
+    internal Hs.Atari7800Controller? from_string (string str) {
         if (str == "none")
             return NONE;
 
@@ -14,7 +14,7 @@ namespace Highscore.Atari7800.Controller {
         return null;
     }
 
-    public string to_string (Hs.Atari7800Controller controller) {
+    internal string to_string (Hs.Atari7800Controller controller) {
         switch (controller) {
             case NONE:
                 return "none";

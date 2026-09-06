@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.OverlayDpad : OverlayControl {
+internal class Highscore.OverlayDpad : OverlayControl {
     private const double DEADZONE = 0.25;
     private const double CORNER_SIZE = 1f / 3f;
     private const uint TRANSITION_MS = 100;

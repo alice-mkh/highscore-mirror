@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadMappingEditor : Object {
+internal class Highscore.GamepadMappingEditor : Object {
     public Gamepad gamepad { get; construct; }
 
     public bool modified {

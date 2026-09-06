@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0+.
 // vala-lint=skip-file
 
-public class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
+internal class Highscore.MegaCd.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = MEGA_CD;
 

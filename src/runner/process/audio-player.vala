@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.AudioPlayer : Object {
+internal class Highscore.AudioPlayer : Object {
     private const int MAX_FRAMES_DELAY = 2;
 
     public string game_title { get; construct; }

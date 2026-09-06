@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public abstract class Highscore.GamepadMapPopover : Gtk.Popover {
+internal abstract class Highscore.GamepadMapPopover : Gtk.Popover {
     public GamepadMappingEditor editor { get; construct; }
     public GamepadType gamepad_type { get; construct; }
     public string control_id { get; protected set; }

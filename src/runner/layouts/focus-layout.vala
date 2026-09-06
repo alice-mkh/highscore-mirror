@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.FocusLayout : ScreenLayout {
+internal class Highscore.FocusLayout : ScreenLayout {
     private int focused_screen_id;
     private float screen_gap;
 

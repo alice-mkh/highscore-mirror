@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ErrorPage : Adw.Bin {
+internal class Highscore.ErrorPage : Adw.Bin {
     public signal void button_clicked ();
     public signal bool drop (Gdk.FileList list);
 

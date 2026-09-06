@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Sg1000.Platform : Highscore.Platform {
+internal class Highscore.Sg1000.Platform : Highscore.Platform {
     construct {
         platform = SG1000;
         id = "sg-1000";

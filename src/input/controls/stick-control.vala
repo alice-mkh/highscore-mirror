@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.StickControl : Control {
+internal class Highscore.StickControl : Control {
     public unowned ButtonControl associated_button { get; set; }
 
     private double x;

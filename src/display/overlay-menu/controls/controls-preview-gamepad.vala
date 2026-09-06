@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.ControlsPreviewGamepadSectionType {
+internal enum Highscore.ControlsPreviewGamepadSectionType {
     TOP_LEFT,
     TOP_RIGHT,
     FACE_TOP_LEFT,
@@ -16,7 +16,7 @@ public enum Highscore.ControlsPreviewGamepadSectionType {
     POINTER,
 }
 
-public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
+internal class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
     public Runner? runner { get; set; }
     public uint player { get; set; }
     public Game? game { get; set; }
@@ -619,7 +619,7 @@ public class Highscore.ControlsPreviewGamepadSection : Gtk.Box {
 }
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/controls-preview-gamepad.ui")]
-public class Highscore.ControlsPreviewGamepad : Adw.Bin {
+internal class Highscore.ControlsPreviewGamepad : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }

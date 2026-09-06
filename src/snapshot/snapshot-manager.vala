@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SnapshotManager : Object {
+internal class Highscore.SnapshotManager : Object {
     private const uint MAX_AUTOSAVES = 10;
 
     public enum TrimMode {

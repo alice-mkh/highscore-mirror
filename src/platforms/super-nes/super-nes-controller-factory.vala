@@ -72,7 +72,7 @@ private class Highscore.SuperNes.PadController : Highscore.Controller {
     }
 }
 
-public class Highscore.SuperNes.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.SuperNes.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

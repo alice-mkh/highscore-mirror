@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/layer-row.ui")]
-public class Highscore.LayerRow : Gtk.ListBoxRow {
+internal class Highscore.LayerRow : Gtk.ListBoxRow {
     private const double TRIGGER_THRESHOLD = 0.8;
 
     public signal void activated ();

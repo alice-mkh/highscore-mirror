@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
+internal class Highscore.NintendoDs.OverlayMenu : OverlayMenuAddin {
     public LayoutMode layout_mode { get; set; }
     public bool screen_gap { get; set; }
     public bool flipped { get; set; }

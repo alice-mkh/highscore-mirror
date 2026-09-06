@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlayStation.Metadata : Object, GameMetadata {
+internal class Highscore.PlayStation.Metadata : Object, GameMetadata {
     public string disc_id { get; set; }
 
     public Metadata (string disc_id) {

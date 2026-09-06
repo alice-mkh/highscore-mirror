@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
+internal class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
     public const int LEFT_ID = 0;
     public const int RIGHT_ID = 1;
 

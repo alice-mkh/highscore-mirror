@@ -2,7 +2,7 @@
 
 using GL;
 
-public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
+internal class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
     public signal void set_dmabuf (Dmabuf[]? dmabufs);
 
     private class BufferData {

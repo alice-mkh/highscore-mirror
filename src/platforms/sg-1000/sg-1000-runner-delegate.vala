@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Sg1000.RunnerDelegate : Highscore.RunnerDelegate {
+internal class Highscore.Sg1000.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public RunnerDelegate (Runner runner) {

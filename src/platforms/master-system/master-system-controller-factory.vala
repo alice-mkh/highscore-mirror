@@ -122,7 +122,7 @@ private class Highscore.MasterSystem.PaddleController : BaseController {
     }
 }
 
-public class Highscore.MasterSystem.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.MasterSystem.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

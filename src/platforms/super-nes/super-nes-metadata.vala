@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SuperNes.Metadata : Object, GameMetadata {
+internal class Highscore.SuperNes.Metadata : Object, GameMetadata {
     public string title { get; set; }
 
     public Metadata (string title) {

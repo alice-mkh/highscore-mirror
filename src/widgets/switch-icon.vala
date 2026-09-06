@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SwitchIcon : Gtk.Widget {
+internal class Highscore.SwitchIcon : Gtk.Widget {
     private const int SPACING = 4;
     private const int SWITCH_WIDTH = 8;
     private const int SWITCH_HEIGHT = 16;

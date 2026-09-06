@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadMapTriggerPopover : GamepadMapPopover {
+internal class Highscore.GamepadMapTriggerPopover : GamepadMapPopover {
     public const double DEADZONE = 0.5;
 
     public Gamepad.Trigger trigger { get; construct; }

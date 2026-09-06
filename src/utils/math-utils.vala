@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.MathUtils {
-    public Graphene.Matrix get_saturation_matrix (float value) {
+    internal Graphene.Matrix get_saturation_matrix (float value) {
         const float R = 0.2126f;
         const float G = 0.7152f;
         const float B = 0.0722f;

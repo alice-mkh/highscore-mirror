@@ -43,7 +43,7 @@ namespace Highscore.DatabaseMigrations {
         null);
     }
 
-    public void migrate (Sqlite.Database database, int version) throws DatabaseError {
+    internal void migrate (Sqlite.Database database, int version) throws DatabaseError {
         if (version == 1)
             migrate_to_1 (database);
 

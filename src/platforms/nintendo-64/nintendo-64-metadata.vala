@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nintendo64.Metadata : Object, GameMetadata {
+internal class Highscore.Nintendo64.Metadata : Object, GameMetadata {
     public uint8 players { get; set; }
     public SupportedPaks paks1 { get; set; }
     public SupportedPaks paks2 { get; set; }

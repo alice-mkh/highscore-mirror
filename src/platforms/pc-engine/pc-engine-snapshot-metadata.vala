@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PcEngine.SnapshotMetadata : SnapshotPlatformMetadata {
+internal class Highscore.PcEngine.SnapshotMetadata : SnapshotPlatformMetadata {
     public int is_sgx { get; set; default = -1; }
 
     public override void load (KeyFile keyfile) {

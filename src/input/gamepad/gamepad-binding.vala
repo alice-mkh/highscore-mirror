@@ -1,13 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.GamepadBindingType {
+internal enum Highscore.GamepadBindingType {
     DPAD,
     BUTTON,
     TRIGGER,
     STICK;
 }
 
-public struct Highscore.GamepadBinding {
+internal struct Highscore.GamepadBinding {
     GamepadBindingType type;
     Gamepad.Button? button;
     Gamepad.Trigger? trigger;

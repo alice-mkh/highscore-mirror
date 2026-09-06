@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.VirtualBoy.OverlayMenu : OverlayMenuAddin {
+internal class Highscore.VirtualBoy.OverlayMenu : OverlayMenuAddin {
     public StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
 

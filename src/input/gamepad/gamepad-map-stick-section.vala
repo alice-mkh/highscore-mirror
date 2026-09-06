@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadMapStickSection : Adw.Bin {
+internal class Highscore.GamepadMapStickSection : Adw.Bin {
     public const double DEADZONE = 0.5;
 
     public signal void save_and_close ();

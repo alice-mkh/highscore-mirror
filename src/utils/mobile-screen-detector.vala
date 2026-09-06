@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.MobileScreenDetector : Object {
+internal class Highscore.MobileScreenDetector : Object {
     public enum State {
         NONE,
         PORTRAIT,

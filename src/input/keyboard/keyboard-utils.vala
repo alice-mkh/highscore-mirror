@@ -45,7 +45,7 @@ namespace Highscore.KeyboardUtils {
         return "%s <small><b>%s</b></small>".printf (label, subscript);
     }
 
-    public string get_key_label (Keyboard.Key key) {
+    internal string get_key_label (Keyboard.Key key) {
         switch (key) {
             case NONE:
                 return "";

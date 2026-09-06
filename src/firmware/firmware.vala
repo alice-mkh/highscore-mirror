@@ -1,12 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.FirmwareError {
+internal errordomain Highscore.FirmwareError {
     MISSING,
     WRONG_MD5,
     WRONG_SHA512
 }
 
-public class Highscore.Firmware : Object {
+internal class Highscore.Firmware : Object {
     public struct Version {
         string id;
         string md5;

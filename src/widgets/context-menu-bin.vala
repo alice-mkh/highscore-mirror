@@ -3,7 +3,7 @@
 // A bin that has a context menu for a given model, and a signal for setting up
 // actions. Unlike GtkPopoverBin, it creates a popover on demand and not
 // immediately, so it has less overhead in gridview items
-public class Highscore.ContextMenuBin : Adw.Bin {
+internal class Highscore.ContextMenuBin : Adw.Bin {
     private Gtk.PopoverMenu? popover;
 
     public MenuModel? menu_model { get; set; }

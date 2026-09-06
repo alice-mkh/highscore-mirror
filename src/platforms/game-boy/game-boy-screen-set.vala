@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.GameBoy.ColorCorrectionMode {
+internal enum Highscore.GameBoy.ColorCorrectionMode {
     DMG,
     GAME_BOY_POCKET,
     GAME_BOY_LIGHT;
@@ -85,7 +85,7 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
     }
 }
 
-public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
+internal class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
     private GameSettings game_settings;
     private ColorCorrectionMode color_correction_mode;
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
+internal class Highscore.SuperGameBoy.Platform : SuperNes.Platform {
     construct {
         platform = SUPER_GAME_BOY;
         id = "super-game-boy";

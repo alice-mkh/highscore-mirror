@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadTypeStadia : GamepadType {
+internal class Highscore.GamepadTypeStadia : GamepadType {
     construct {
         category_id = "stadia";
         category_name = _("Stadia");

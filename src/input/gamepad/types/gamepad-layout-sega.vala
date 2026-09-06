@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.GamepadLayoutSega {
-    public enum Button {
+    internal enum Button {
         A, B, C, X, Y, Z;
 
         public static Button[] all () {
@@ -88,7 +88,7 @@ namespace Highscore.GamepadLayoutSega {
         }
     }
 
-    public enum Trigger {
+    internal enum Trigger {
         L, R;
 
         public static Trigger[] all () {
@@ -139,7 +139,7 @@ namespace Highscore.GamepadLayoutSega {
         }
     }
 
-    public Gamepad.Button? parse_button (string id) {
+    internal Gamepad.Button? parse_button (string id) {
         var button = Button.from_string (id);
         if (button != null)
             return button.get_button ();
@@ -152,7 +152,7 @@ namespace Highscore.GamepadLayoutSega {
         return Gamepad.Button.from_id (id);
     }
 
-    public Gamepad.Trigger? parse_trigger (string id) {
+    internal Gamepad.Trigger? parse_trigger (string id) {
         var trigger = Trigger.from_string (id);
 
         if (trigger != null)
@@ -166,11 +166,11 @@ namespace Highscore.GamepadLayoutSega {
         return Gamepad.Trigger.from_id (id);
     }
 
-    public Gamepad.Stick? parse_stick (string id) {
+    internal Gamepad.Stick? parse_stick (string id) {
         return Gamepad.Stick.from_id (id);
     }
 
-    public string? get_button_id (Gamepad.Button button) {
+    internal string? get_button_id (Gamepad.Button button) {
         var sega_button = Button.from_button (button);
         if (sega_button != null)
             return sega_button.to_string ();
@@ -178,7 +178,7 @@ namespace Highscore.GamepadLayoutSega {
         return button.get_id ();
     }
 
-    public string? get_trigger_id (Gamepad.Trigger trigger) {
+    internal string? get_trigger_id (Gamepad.Trigger trigger) {
         var sega_trigger = Trigger.from_trigger (trigger);
         if (sega_trigger != null)
             return sega_trigger.to_string ();
@@ -186,19 +186,19 @@ namespace Highscore.GamepadLayoutSega {
         return trigger.get_id ();
     }
 
-    public string? get_stick_id (Gamepad.Stick stick) {
+    internal string? get_stick_id (Gamepad.Stick stick) {
         return stick.get_id ();
     }
 
-    public Gamepad.Button[] get_select_buttons () {
+    internal Gamepad.Button[] get_select_buttons () {
         return { Button.A.get_button (), Button.C.get_button () };
     }
 
-    public Gamepad.Button[] get_cancel_buttons () {
+    internal Gamepad.Button[] get_cancel_buttons () {
         return { Button.B.get_button () };
     }
 
-    public Gamepad.Button[] get_face_buttons () {
+    internal Gamepad.Button[] get_face_buttons () {
         return {
             Button.A.get_button (),
             Button.B.get_button (),

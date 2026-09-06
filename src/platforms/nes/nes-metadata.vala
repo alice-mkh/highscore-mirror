@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nes.Metadata : Object, GameMetadata {
+internal class Highscore.Nes.Metadata : Object, GameMetadata {
     public System system { get; set; }
     public Accessory accessory { get; set; }
 

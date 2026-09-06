@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.SegaSaturn.Metadata : Object, GameMetadata {
+internal class Highscore.SegaSaturn.Metadata : Object, GameMetadata {
     public string product_number { get; set; }
     public string regions { get; set; }
     public string devices { get; set; }

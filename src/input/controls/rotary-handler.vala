@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.RotaryHandler : ControlHandler {
+internal class Highscore.RotaryHandler : ControlHandler {
     private Gee.HashSet<Keyboard.Key>? pressed_keys;
     private HashTable<Keyboard.Key, RotaryDirection> key_directions;
 

@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.Nintendo64.Server : PlatformServer {
+internal class Highscore.Nintendo64.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -23,7 +23,7 @@ public class Highscore.Nintendo64.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.Nintendo64.Proxy : Object {
+internal interface Highscore.Nintendo64.Proxy : Object {
     public abstract async uint get_players () throws Error;
 
     public abstract async void set_controller (uint player, bool present, Hs.Nintendo64Pak pak) throws Error;

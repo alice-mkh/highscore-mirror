@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.CdUtils {
-    public string[] get_disc_extra_paths (string original, Mirage.Disc disc) {
+    internal string[] get_disc_extra_paths (string original, Mirage.Disc disc) {
         var filenames = new Gee.TreeSet<string> ((a, b) => strcmp (a, b));
 
         disc.enumerate_sessions (session => {
@@ -23,7 +23,7 @@ namespace Highscore.CdUtils {
         return filenames.to_array ();
     }
 
-    public string get_disc_checksum (Mirage.Disc disc) throws Error {
+    internal string get_disc_checksum (Mirage.Disc disc) throws Error {
         var builder = new StringBuilder ();
 
         disc.enumerate_sessions (session => {

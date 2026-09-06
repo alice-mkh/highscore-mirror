@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Atari2600.SnapshotMetadata : SnapshotPlatformMetadata {
+internal class Highscore.Atari2600.SnapshotMetadata : SnapshotPlatformMetadata {
     public Hs.Atari2600TVType tv_type { get; set; }
     public Hs.Atari2600Difficulty left_difficulty { get; set; }
     public Hs.Atari2600Difficulty right_difficulty { get; set; }

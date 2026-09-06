@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/preferences-dialog.ui")]
-public class Highscore.PreferencesDialog : Adw.Dialog {
+internal class Highscore.PreferencesDialog : Adw.Dialog {
     [GtkChild]
     private unowned Adw.Sidebar sidebar;
     [GtkChild]

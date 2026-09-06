@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/widgets/media-switcher.ui")]
-public class Highscore.MediaSwitcher : Adw.Bin {
+internal class Highscore.MediaSwitcher : Adw.Bin {
     public enum MediaType {
         FLOPPY,
         CD;

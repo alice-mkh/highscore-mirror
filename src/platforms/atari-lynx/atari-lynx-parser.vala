@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://atarigamer.com/lynx/lnxhdrgen
-public class Highscore.AtariLynx.Parser : GameParser {
+internal class Highscore.AtariLynx.Parser : GameParser {
     private const string MAGIC_NUMBER = "LYNX";
     private const size_t ROTATION_OFFSET = 0x3A;
     private const size_t HEADER_SIZE = 0x40;

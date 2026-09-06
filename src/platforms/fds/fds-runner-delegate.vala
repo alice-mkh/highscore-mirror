@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
+internal class Highscore.Fds.RunnerDelegate : Nes.RunnerDelegate {
     public RunnerDelegate (Runner runner) {
         Object (runner: runner);
     }

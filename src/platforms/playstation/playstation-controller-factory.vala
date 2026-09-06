@@ -163,7 +163,7 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
     }
 }
 
-public class Highscore.PlayStation.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.PlayStation.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

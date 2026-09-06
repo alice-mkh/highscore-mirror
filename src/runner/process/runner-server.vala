@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [DBus (name = "app.drey.Highscore.Runner")]
-public class Highscore.RunnerServer : Object {
+internal class Highscore.RunnerServer : Object {
     public signal void redraw (int which);
     public signal void render_mode_changed (bool dmabuf);
     public signal void rumble (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds);

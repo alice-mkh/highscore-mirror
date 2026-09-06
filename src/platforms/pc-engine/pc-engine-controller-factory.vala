@@ -106,7 +106,7 @@ private class Highscore.PcEngine.SixButtonPadController : Highscore.Controller {
     }
 }
 
-public class Highscore.PcEngine.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.PcEngine.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

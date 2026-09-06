@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ControlsConfig : Object {
+internal class Highscore.ControlsConfig : Object {
     public string id { get; construct; }
     public Game? game { get; construct; }
 

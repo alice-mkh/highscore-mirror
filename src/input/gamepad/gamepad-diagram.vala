@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadDiagram : Adw.Bin {
+internal class Highscore.GamepadDiagram : Adw.Bin {
     public signal void button_clicked (Gamepad.Button button, Graphene.Rect bounds);
     public signal void dpad_clicked (Graphene.Rect bounds);
     public signal void trigger_clicked (Gamepad.Trigger trigger, Graphene.Rect bounds);

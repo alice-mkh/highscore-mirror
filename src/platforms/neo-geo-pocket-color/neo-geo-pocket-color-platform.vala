@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NeoGeoPocketColor.Platform : NeoGeoPocket.Platform {
+internal class Highscore.NeoGeoPocketColor.Platform : NeoGeoPocket.Platform {
     construct {
         platform = NEO_GEO_POCKET_COLOR;
         id = "neo-geo-pocket-color";

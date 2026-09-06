@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.FrontendImpl : Object, Hs.Frontend {
+internal class Highscore.FrontendImpl : Object, Hs.Frontend {
     private weak Runner runner;
 
     public FrontendImpl (Runner runner) {

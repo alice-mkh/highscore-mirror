@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://plutiedev.com/rom-header
-public class Highscore.MegaDrive.Parser : GameParser {
+internal class Highscore.MegaDrive.Parser : GameParser {
     private const size_t OFFSET = 0x100;
     private const size_t SIZE = 0xFF;
 

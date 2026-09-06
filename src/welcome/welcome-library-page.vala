@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/welcome/welcome-library-page.ui")]
-public class Highscore.WelcomeLibraryPage : WelcomePage {
+internal class Highscore.WelcomeLibraryPage : WelcomePage {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]

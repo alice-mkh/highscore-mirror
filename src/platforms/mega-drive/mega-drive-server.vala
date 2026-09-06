@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.MegaDrive.Server : PlatformServer {
+internal class Highscore.MegaDrive.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -13,7 +13,7 @@ public class Highscore.MegaDrive.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.MegaDrive.Proxy : Object {
+internal interface Highscore.MegaDrive.Proxy : Object {
     public abstract async uint get_players () throws Error;
 }
 #endif

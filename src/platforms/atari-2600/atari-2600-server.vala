@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.Atari2600.Server : PlatformServer {
+internal class Highscore.Atari2600.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -24,7 +24,7 @@ public class Highscore.Atari2600.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.Atari2600.Proxy : Object {
+internal interface Highscore.Atari2600.Proxy : Object {
     public abstract async Hs.Atari2600Controller get_controller (uint player) throws Error;
     public abstract async Hs.Atari2600Difficulty get_default_difficulty (uint player) throws Error;
     public abstract async void flick_select () throws Error;

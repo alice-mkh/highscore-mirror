@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Keep in sync with SNES delegate
-public class Highscore.SuperGameBoy.RunnerDelegate : GameBoy.RunnerDelegate {
+internal class Highscore.SuperGameBoy.RunnerDelegate : GameBoy.RunnerDelegate {
     private uint n_players;
 
     public RunnerDelegate (Runner runner) {

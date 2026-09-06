@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.InputDevicesModel : Object, ListModel, Gtk.SectionModel {
+internal class Highscore.InputDevicesModel : Object, ListModel, Gtk.SectionModel {
     public const uint N_BUILTIN = 1;
 
     public class Item : Object {

@@ -113,7 +113,7 @@ namespace Highscore.LicenseUtils {
         },
     };
 
-    public Gtk.License spdx_to_license (string spdx) {
+    internal Gtk.License spdx_to_license (string spdx) {
         foreach (var info in LICENSE_INFO) {
             if (spdx == info.spdx_id)
                 return info.license;
@@ -123,7 +123,7 @@ namespace Highscore.LicenseUtils {
         return UNKNOWN;
     }
 
-    public string? get_blurb (Gtk.License license) {
+    internal string? get_blurb (Gtk.License license) {
         if (license == UNKNOWN || license == CUSTOM)
             return null;
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.DropOverlay : Gtk.Widget {
+internal class Highscore.DropOverlay : Gtk.Widget {
     public signal bool drop (Gdk.FileList list);
 
     private Gtk.Overlay overlay;

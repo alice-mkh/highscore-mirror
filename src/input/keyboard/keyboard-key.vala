@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Keyboard {
-    public enum Key {
+    internal enum Key {
         NONE,
 
         ESCAPE,
@@ -95,7 +95,7 @@ namespace Highscore.Keyboard {
         }
     }
 
-    public const int N_KEYS = Key.KP_EQUAL + 1;
+    internal const int N_KEYS = Key.KP_EQUAL + 1;
 
     private const uint[] BUTTON_KEYVALS = {
         0,

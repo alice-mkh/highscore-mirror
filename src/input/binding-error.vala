@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.BindingError {
+internal errordomain Highscore.BindingError {
     INVALID_CONTROL,
     INVALID_QUALIFIER,
     DUPLICATE_BINDING,

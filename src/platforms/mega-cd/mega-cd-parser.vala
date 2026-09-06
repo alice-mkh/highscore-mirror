@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Reference: https://en.wikibooks.org/wiki/Genesis_Programming
-public class Highscore.MegaCd.Parser : GameParser {
+internal class Highscore.MegaCd.Parser : GameParser {
     private const size_t OFFSET = 0x100;
 
     private const size_t SERIAL_OFFSET = 0x180;

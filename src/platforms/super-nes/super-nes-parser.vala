@@ -10,7 +10,7 @@
 // - https://gitlab.com/jgemu/bsnes/-/blob/c7e1139df816e72cb15621917cebdedee21edb03/src/heuristics.cpp#L982-1040
 // - https://gitlab.com/jgemu/bsnes/-/blob/c7e1139df816e72cb15621917cebdedee21edb03/src/heuristics.cpp#L466-478
 // - https://gitlab.com/jgemu/bsnes/-/blob/c7e1139df816e72cb15621917cebdedee21edb03/src/heuristics.cpp#L778-881
-public class Highscore.SuperNes.Parser : GameParser {
+internal class Highscore.SuperNes.Parser : GameParser {
     private const uint LOROM_OFFSET = 0x7FB0;
     private const uint HIROM_OFFSET = 0xFFB0;
     private const uint EXLOROM_OFFSET = 0x407FB0;

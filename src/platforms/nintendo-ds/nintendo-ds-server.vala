@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.NintendoDs.Server : PlatformServer {
+internal class Highscore.NintendoDs.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -13,7 +13,7 @@ public class Highscore.NintendoDs.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.NintendoDs.Proxy : Object {
+internal interface Highscore.NintendoDs.Proxy : Object {
     public abstract async void set_lid_closed (bool closed) throws Error;
 }
 #endif

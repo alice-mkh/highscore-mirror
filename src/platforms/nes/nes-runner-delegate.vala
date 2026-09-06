@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
+internal class Highscore.Nes.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public Hs.NesMicLevel mic_level { get; set; default = QUIET; }

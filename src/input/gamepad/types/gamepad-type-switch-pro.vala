@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadTypeSwitchPro : GamepadType {
+internal class Highscore.GamepadTypeSwitchPro : GamepadType {
     construct {
         category_id = "nintendo";
         category_name = _("Nintendo");

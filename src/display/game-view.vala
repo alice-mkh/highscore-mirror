@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/game-view.ui")]
-public class Highscore.GameView : Adw.Bin {
+internal class Highscore.GameView : Adw.Bin {
     private const int CURSOR_HIDE_TIMEOUT = 1000;
 
     public Game game { get; construct; }

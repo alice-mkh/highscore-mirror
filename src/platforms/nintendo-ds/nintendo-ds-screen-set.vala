@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.NintendoDs.ColorCorrectionMode {
+internal enum Highscore.NintendoDs.ColorCorrectionMode {
     DS_LITE,
     ORIGINAL;
 
@@ -76,7 +76,7 @@ public enum Highscore.NintendoDs.ColorCorrectionMode {
     }
 }
 
-public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
+internal class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public const int MAIN_ID = 0;
     public const int TOUCH_ID = 1;
 

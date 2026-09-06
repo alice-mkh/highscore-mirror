@@ -2,7 +2,7 @@
 
 namespace Highscore.MasterSystem {
     [Flags]
-    public enum SupportedAccessories {
+    internal enum SupportedAccessories {
         NONE,
         LIGHT_PHASER,
         PADDLE;
@@ -54,7 +54,7 @@ namespace Highscore.MasterSystem {
 
     private static GameDatabase? accessories_db;
 
-    public SupportedAccessories get_accessories (uint64 id) {
+    internal SupportedAccessories get_accessories (uint64 id) {
         if (unlikely (accessories_db == null))
             accessories_db = new GameDatabase ("master-system-accessories");
 

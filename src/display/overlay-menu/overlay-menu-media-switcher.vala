@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.OverlayMenuMediaSwitcher : OverlayMenuAddin {
+internal class Highscore.OverlayMenuMediaSwitcher : OverlayMenuAddin {
     public string prefix { get; construct; }
     public string label { get; construct; }
     public string[] media { get; construct; }

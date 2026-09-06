@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.AnalogUtils {
-    public bool is_pointing_at_direction (
+    internal bool is_pointing_at_direction (
         double angle,
         double diagonal_area,
         InputDirection direction
@@ -22,7 +22,7 @@ namespace Highscore.AnalogUtils {
         }
     }
 
-    public InputDirection find_closest_direction (double angle) {
+    internal InputDirection find_closest_direction (double angle) {
         if (angle <= Math.PI / 4 && angle >= -Math.PI / 4)
             return RIGHT;
 

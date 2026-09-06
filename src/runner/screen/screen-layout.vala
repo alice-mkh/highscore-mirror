@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public abstract class Highscore.ScreenLayout : Object {
+internal abstract class Highscore.ScreenLayout : Object {
     public struct Result {
         bool visible;
         float width;

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/overlay-menu-page-menu.ui")]
-public class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
+internal class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
     public string? title { get; construct; }
     public MenuModel model { get; construct; }
 

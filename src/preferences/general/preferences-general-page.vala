@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/general/preferences-general-page.ui")]
-public class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
+internal class Highscore.PreferencesGeneralPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.ComboRow region_row;
 

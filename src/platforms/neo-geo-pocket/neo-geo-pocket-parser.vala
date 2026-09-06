@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NeoGeoPocket.Parser : GameParser {
+internal class Highscore.NeoGeoPocket.Parser : GameParser {
     public Parser (Highscore.Platform platform, File file) {
         base (platform, file);
     }

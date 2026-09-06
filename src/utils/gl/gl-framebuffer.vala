@@ -2,7 +2,7 @@
 
 using GL;
 
-public class Highscore.GLFramebuffer : Object {
+internal class Highscore.GLFramebuffer : Object {
     public int width { get; private set; }
     public int height { get; private set; }
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
+internal class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
     public signal void activated ();
 
     public enum Role {

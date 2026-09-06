@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
+internal class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     private const int FULLSCREEN_HIDE_DELAY = 300;
     private const int SHOW_HEADERBAR_DISTANCE_PX = 5;
 

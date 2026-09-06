@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Runner : Object {
+internal class Highscore.Runner : Object {
     private const int FRAME_TIME_LENGTH = 60;
 
     public delegate void AdjustInputStateFunc (Hs.InputState* state);

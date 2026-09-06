@@ -8,7 +8,7 @@ namespace Highscore.PlayStation.Overrides {
     private static GameDatabase? sbi_db;
 
     [Flags]
-    public enum ControllerFlags {
+    internal enum ControllerFlags {
         DIGITAL,
         ANALOG,
         DUALSHOCK,
@@ -45,7 +45,7 @@ namespace Highscore.PlayStation.Overrides {
     }
 
     [Flags]
-    public enum Quirks {
+    internal enum Quirks {
         // These games misbehave when switching between the standard and DualShock controllers
         ANALOG_TOGGLE_BUG;
 
@@ -73,7 +73,7 @@ namespace Highscore.PlayStation.Overrides {
         }
     }
 
-    public string[]? get_disc_set (string disc_id) {
+    internal string[]? get_disc_set (string disc_id) {
         if (unlikely (disc_sets_db == null))
             disc_sets_db = new GameDatabase ("playstation-disc-sets");
 
@@ -83,7 +83,7 @@ namespace Highscore.PlayStation.Overrides {
         return disc_sets_db.get_string_array (disc_id);
     }
 
-    public string? get_disc_id (string checksum) {
+    internal string? get_disc_id (string checksum) {
         if (unlikely (missing_id_db == null))
             missing_id_db = new GameDatabase ("playstation-missing-ids");
 
@@ -93,7 +93,7 @@ namespace Highscore.PlayStation.Overrides {
         return missing_id_db.get_string (checksum);
     }
 
-    public Quirks get_quirks (string disc_id) {
+    internal Quirks get_quirks (string disc_id) {
         if (unlikely (quirks_db == null))
             quirks_db = new GameDatabase ("playstation-quirks");
 
@@ -109,14 +109,14 @@ namespace Highscore.PlayStation.Overrides {
         return quirks;
     }
 
-    public bool get_needs_sbi (string disc_id) {
+    internal bool get_needs_sbi (string disc_id) {
         if (unlikely (sbi_db == null))
             sbi_db = new GameDatabase ("playstation-sbi-games");
 
         return sbi_db.has_record (disc_id);
     }
 
-    public ControllerFlags get_controllers (string disc_id) {
+    internal ControllerFlags get_controllers (string disc_id) {
         if (unlikely (controllers_db == null))
             controllers_db = new GameDatabase ("playstation-controllers");
 

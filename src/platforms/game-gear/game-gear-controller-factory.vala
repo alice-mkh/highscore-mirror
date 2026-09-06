@@ -39,7 +39,7 @@ private class Highscore.GameGear.Controller : Highscore.Controller {
     }
 }
 
-public class Highscore.GameGear.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.GameGear.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

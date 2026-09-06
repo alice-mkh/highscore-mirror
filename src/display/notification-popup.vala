@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/notification-popup.ui")]
-public class Highscore.NotificationPopup : Adw.Bin {
+internal class Highscore.NotificationPopup : Adw.Bin {
     private const int TIMEOUT_MS = 3000;
 
     public signal void clicked ();

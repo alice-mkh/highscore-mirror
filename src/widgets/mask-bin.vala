@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.MaskBin : Adw.Bin {
+internal class Highscore.MaskBin : Adw.Bin {
     construct {
         overflow = HIDDEN;
     }

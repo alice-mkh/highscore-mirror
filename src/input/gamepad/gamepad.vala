@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Gamepad : Object {
+internal class Highscore.Gamepad : Object {
     public signal void button_pressed (Button button);
     public signal void button_released (Button button);
     public signal void trigger_moved (Trigger trigger, double pressure);

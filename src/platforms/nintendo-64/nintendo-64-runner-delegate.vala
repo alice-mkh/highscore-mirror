@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
+internal class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
     public const int MAX_SLOWDOWN_REPORTS = 5;
 
     private Settings settings;

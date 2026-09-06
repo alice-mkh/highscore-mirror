@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameDatabase : Object {
+internal class Highscore.GameDatabase : Object {
     public string name { get; construct; }
 
     private Json.Object data;

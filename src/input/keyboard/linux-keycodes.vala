@@ -3,7 +3,7 @@
 namespace Highscore.LinuxKeycodes {
     private HashTable<uint, Keyboard.Key>? keymap;
 
-    public Keyboard.Key get_key (uint keycode) {
+    internal Keyboard.Key get_key (uint keycode) {
         ensure ();
 
         if (!(keycode in keymap))

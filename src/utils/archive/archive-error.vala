@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.ArchiveError {
+internal errordomain Highscore.ArchiveError {
     OPEN_ARCHIVE_FAILED,
     CLOSE_ARCHIVE_FAILED,
     WRITE_HEADER_FAILED,

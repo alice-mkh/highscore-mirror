@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://7800.8bitdev.org/index.php/A78_Header_Specification
-public class Highscore.Atari7800.Parser : GameParser {
+internal class Highscore.Atari7800.Parser : GameParser {
     private const string MAGIC_NUMBER = "ATARI7800";
     private const size_t CONTROLLER_OFFSET = 0x37;
     private const size_t HEADER_SIZE = 0x00;

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-grid-item.ui")]
-public class Highscore.LibraryGridItem : ContextMenuBin {
+internal class Highscore.LibraryGridItem : ContextMenuBin {
     [GtkChild]
     private unowned GameCover cover;
 

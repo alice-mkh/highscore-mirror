@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [Compact (opaque = true)]
-public class Highscore.FrameSource : Source {
+internal class Highscore.FrameSource : Source {
     private bool skip_frame_clock;
     private double delay;
     private int64 next_time;

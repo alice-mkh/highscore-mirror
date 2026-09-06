@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/playstation/playstation-properties.ui")]
-public class Highscore.PlayStation.Properties : PlatformProperties {
+internal class Highscore.PlayStation.Properties : PlatformProperties {
     public AnalogMode analog_mode { get; set; }
 
     [GtkChild]

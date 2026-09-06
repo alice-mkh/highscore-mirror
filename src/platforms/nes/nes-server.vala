@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.Nes.Server : PlatformServer {
+internal class Highscore.Nes.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -18,7 +18,7 @@ public class Highscore.Nes.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.Nes.Proxy : Object {
+internal interface Highscore.Nes.Proxy : Object {
     public abstract async uint get_players () throws Error;
 
     public abstract async void set_accessory (Hs.NesAccessory accessory) throws Error;

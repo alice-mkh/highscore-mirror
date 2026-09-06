@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
+internal class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
     public LayoutMode layout_mode { get; set; }
     public bool screen_gap { get; set; }
     public bool flipped { get; set; }

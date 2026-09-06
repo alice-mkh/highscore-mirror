@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-dialog.ui")]
-public class Highscore.PropertiesDialog : Adw.Dialog {
+internal class Highscore.PropertiesDialog : Adw.Dialog {
     // Same as what AdwNavigationView is using
     private const double DEFAULT_STIFFNESS = 1000;
     private const double LOOSE_STIFFNESS = 400;

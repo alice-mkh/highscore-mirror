@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NintendoDs.Platform : Highscore.Platform {
+internal class Highscore.NintendoDs.Platform : Highscore.Platform {
     construct {
         platform = NINTENDO_DS;
         id = "nintendo-ds";

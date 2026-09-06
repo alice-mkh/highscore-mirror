@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.PlayStation.Server : PlatformServer {
+internal class Highscore.PlayStation.Server : PlatformServer {
     public signal void dualshock_mode_changed (uint player);
 
     public Server (Runner runner) {
@@ -32,7 +32,7 @@ public class Highscore.PlayStation.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.PlayStation.Proxy : Object {
+internal interface Highscore.PlayStation.Proxy : Object {
     public signal void dualshock_mode_changed (uint player);
     public abstract async uint get_players () throws Error;
     public abstract async Hs.PlayStationDualShockMode get_dualshock_mode (uint player) throws Error;

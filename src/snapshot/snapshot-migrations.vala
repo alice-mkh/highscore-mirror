@@ -32,7 +32,7 @@ namespace Highscore.SnapshotMigrations {
         );
     }
 
-    public async void migrate (File save_dir) throws Error {
+    internal async void migrate (File save_dir) throws Error {
         int version = yield read_version (save_dir);
         if (version >= VERSION)
             return;

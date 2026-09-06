@@ -2,12 +2,12 @@
 
 using GL;
 
-public errordomain Highscore.DmabufError {
+internal errordomain Highscore.DmabufError {
     UNAVAILABLE,
     EXPORT_FAILED,
 }
 
-public class Highscore.Dmabuf : Object, FileDescriptorBased {
+internal class Highscore.Dmabuf : Object, FileDescriptorBased {
     private int width;
     private int height;
     private int fourcc;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
+internal class Highscore.MegaCd32X.Platform : MegaCd.Platform {
     construct {
         platform = MEGA_CD_32X;
         id = "mega-cd-32x";

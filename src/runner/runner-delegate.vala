@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.RunnerDelegate : Object {
+internal class Highscore.RunnerDelegate : Object {
     public unowned Runner runner { get; construct; }
 
     public RunnerDelegate (Runner runner) {

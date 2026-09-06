@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
+internal class Highscore.Atari2600.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.Atari2600Difficulty difficulty[Hs.ATARI_2600_MAX_PLAYERS];
 
     private Hs.Atari2600TVType _tv_type;

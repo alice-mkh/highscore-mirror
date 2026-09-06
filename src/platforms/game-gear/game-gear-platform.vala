@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameGear.Platform : Highscore.Platform {
+internal class Highscore.GameGear.Platform : Highscore.Platform {
     construct {
         platform = GAME_GEAR;
         id = "game-gear";

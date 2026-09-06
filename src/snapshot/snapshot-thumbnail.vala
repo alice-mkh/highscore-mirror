@@ -2,7 +2,7 @@
 
 using GL;
 
-public class Highscore.SnapshotThumbnail : Gtk.GLArea {
+internal class Highscore.SnapshotThumbnail : Gtk.GLArea {
     public bool secondary { get; set; }
 
     private unowned Snapshot _snapshot;

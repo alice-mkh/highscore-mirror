@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.RotaryControl : Control {
+internal class Highscore.RotaryControl : Control {
     public signal void rotated (double delta);
 
     private double delta;

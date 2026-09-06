@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/firmware/preferences-firmware-page.ui")]
-public class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
+internal class Highscore.PreferencesFirmwarePage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesPage contents;
 

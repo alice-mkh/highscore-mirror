@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/widgets/slider-row.ui")]
-public class Highscore.SliderRow : Adw.PreferencesRow, ResetRow {
+internal class Highscore.SliderRow : Adw.PreferencesRow, ResetRow {
     public string subtitle { get; set; }
     public Gtk.Adjustment adjustment { get; set; }
     public bool show_mark { get; set; }

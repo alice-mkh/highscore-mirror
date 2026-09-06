@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/controls-preview-keyboard.ui")]
-public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
+internal class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     public Game? game { get; construct; }
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }

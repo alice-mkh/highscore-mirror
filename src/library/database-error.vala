@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.DatabaseError {
+internal errordomain Highscore.DatabaseError {
     COULDNT_OPEN,
     EXECUTION_FAILED,
     PREPARATION_FAILED,

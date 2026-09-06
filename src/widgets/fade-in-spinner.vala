@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.FadeInSpinner : Adw.Bin {
+internal class Highscore.FadeInSpinner : Adw.Bin {
     private const int DELAY_MS = 500;
     private const int DURATION_MS = 1000;
 

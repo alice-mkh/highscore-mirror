@@ -57,7 +57,7 @@ public class Highscore.Application : Adw.Application {
             style_manager.color_scheme = DEFAULT;
     }
 
-    public override int command_line (ApplicationCommandLine command_line) {
+    internal override int command_line (ApplicationCommandLine command_line) {
         var options = command_line.get_options_dict ();
 
         if (options.contains ("uid")) {
@@ -245,7 +245,7 @@ public class Highscore.Application : Adw.Application {
         return files;
     }
 
-    public RunnerWindow? get_window_for_game (Game game) {
+    internal RunnerWindow? get_window_for_game (Game game) {
         foreach (var window in get_windows ()) {
             if (!(window is RunnerWindow))
                 continue;
@@ -268,7 +268,7 @@ public class Highscore.Application : Adw.Application {
         return null;
     }
 
-    public bool try_focus_existing_window (Game game) {
+    internal bool try_focus_existing_window (Game game) {
         var window = get_window_for_game (game);
 
         if (window == null)
@@ -396,7 +396,7 @@ public class Highscore.Application : Adw.Application {
         release ();
     }
 
-    public async void run_game_standalone (Game game) {
+    internal async void run_game_standalone (Game game) {
         if (try_focus_existing_window (game))
             return;
 
@@ -490,7 +490,7 @@ public class Highscore.Application : Adw.Application {
         new PreferencesDialog ().present (active_window);
     }
 
-    public async void show_help (string page) {
+    internal async void show_help (string page) {
         if (unlikely (active_window == null))
             return;
 

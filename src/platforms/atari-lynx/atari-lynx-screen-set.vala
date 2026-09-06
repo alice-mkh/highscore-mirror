@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
+internal class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
     private Rotation rotation;
 
     public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {

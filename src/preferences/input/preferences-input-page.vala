@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/input/preferences-input-page.ui")]
-public class Highscore.PreferencesInputPage : Adw.NavigationPage {
+internal class Highscore.PreferencesInputPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup gamepads_group;
     [GtkChild]

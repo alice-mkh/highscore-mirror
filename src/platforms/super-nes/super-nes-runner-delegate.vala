@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Keep this in sync with SGB delegate
-public class Highscore.SuperNes.RunnerDelegate : Highscore.RunnerDelegate {
+internal class Highscore.SuperNes.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
 
     public RunnerDelegate (Runner runner) {

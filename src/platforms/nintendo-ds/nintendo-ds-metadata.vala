@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.NintendoDs.Metadata : Object, GameMetadata {
+internal class Highscore.NintendoDs.Metadata : Object, GameMetadata {
     private const float SCREEN_HEIGHT = 192;
     private const int DEFAULT_SCREEN_GAP = 80;
 

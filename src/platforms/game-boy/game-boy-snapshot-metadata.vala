@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameBoy.SnapshotMetadata : SnapshotPlatformMetadata {
+internal class Highscore.GameBoy.SnapshotMetadata : SnapshotPlatformMetadata {
     public Hs.GameBoyModel model { get; set; }
 
     public override void load (KeyFile keyfile) {

@@ -1,19 +1,19 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.DatabaseUtils {
-    public void begin_transaction (Sqlite.Database database) throws DatabaseError {
+    internal void begin_transaction (Sqlite.Database database) throws DatabaseError {
         exec (database, "BEGIN TRANSACTION;", null);
     }
 
-    public void commit (Sqlite.Database database) throws DatabaseError {
+    internal void commit (Sqlite.Database database) throws DatabaseError {
         exec (database, "COMMIT;", null);
     }
 
-    public void rollback (Sqlite.Database database) throws DatabaseError {
+    internal void rollback (Sqlite.Database database) throws DatabaseError {
         exec (database, "ROLLBACK;", null);
     }
 
-    public void exec (Sqlite.Database database, string query, Sqlite.Callback? callback) throws DatabaseError {
+    internal void exec (Sqlite.Database database, string query, Sqlite.Callback? callback) throws DatabaseError {
         string error_message;
 
         if (unlikely (database.exec (query, callback, out error_message) != Sqlite.OK)) {
@@ -23,7 +23,7 @@ namespace Highscore.DatabaseUtils {
         }
     }
 
-    public static Sqlite.Statement prepare (Sqlite.Database database, string query) throws DatabaseError {
+    internal static Sqlite.Statement prepare (Sqlite.Database database, string query) throws DatabaseError {
         Sqlite.Statement statement;
         if (unlikely (database.prepare_v2 (query, query.length, out statement) != Sqlite.OK)) {
             throw new DatabaseError.PREPARATION_FAILED (
@@ -34,7 +34,7 @@ namespace Highscore.DatabaseUtils {
         return statement;
     }
 
-    public static void bind_text (Sqlite.Statement statement, string parameter, string? text) throws DatabaseError {
+    internal static void bind_text (Sqlite.Statement statement, string parameter, string? text) throws DatabaseError {
         var position = statement.bind_parameter_index (parameter);
         if (unlikely (position <= 0)) {
             throw new DatabaseError.BINDING_FAILED (
@@ -49,7 +49,7 @@ namespace Highscore.DatabaseUtils {
             statement.bind_null (position);
     }
 
-    public static void bind_int (Sqlite.Statement statement, string parameter, int value) throws DatabaseError {
+    internal static void bind_int (Sqlite.Statement statement, string parameter, int value) throws DatabaseError {
         var position = statement.bind_parameter_index (parameter);
         if (unlikely (position <= 0)) {
             throw new DatabaseError.BINDING_FAILED (
@@ -61,7 +61,7 @@ namespace Highscore.DatabaseUtils {
         statement.bind_int (position, value);
     }
 
-    public static void bind_int64 (Sqlite.Statement statement, string parameter, int64 value) throws DatabaseError {
+    internal static void bind_int64 (Sqlite.Statement statement, string parameter, int64 value) throws DatabaseError {
         var position = statement.bind_parameter_index (parameter);
         if (unlikely (position <= 0)) {
             throw new DatabaseError.BINDING_FAILED (

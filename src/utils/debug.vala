@@ -2,7 +2,7 @@
 
 namespace Highscore.Debug {
     [Flags]
-    public enum Flags {
+    internal enum Flags {
         BACKTRACE,
         VALGRIND,
         WELCOME,
@@ -104,7 +104,7 @@ namespace Highscore.Debug {
 
     private static Flags flags;
 
-    public static Flags get_flags () {
+    internal static Flags get_flags () {
         return flags;
     }
 

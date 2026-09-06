@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadHintIcon : Adw.Bin {
+internal class Highscore.GamepadHintIcon : Adw.Bin {
     private Gtk.Image icon;
 
     public enum HintType {

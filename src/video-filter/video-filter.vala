@@ -2,14 +2,14 @@
 
 using GL;
 
-public enum Highscore.VideoFilterDimensionType {
+internal enum Highscore.VideoFilterDimensionType {
     FILL,
     PERCENTAGE,
     ABSOLUTE,
     DEINTERLACING
 }
 
-public enum Highscore.VideoFilterOverscanMode {
+internal enum Highscore.VideoFilterOverscanMode {
     KEEP,
     BLANK,
     CLAMP;
@@ -28,7 +28,7 @@ public enum Highscore.VideoFilterOverscanMode {
     }
 }
 
-public class Highscore.VideoFilter : Object {
+internal class Highscore.VideoFilter : Object {
     private const int MAX_BLENDING_FRAMES = 1;
 
     public const string DEFAULT_VERTEX_SHADER = """

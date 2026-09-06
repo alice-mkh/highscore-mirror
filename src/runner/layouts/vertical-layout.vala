@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.VerticalLayout : ScreenLayout {
+internal class Highscore.VerticalLayout : ScreenLayout {
     private float screen_gap;
     private Rotation rotation;
 

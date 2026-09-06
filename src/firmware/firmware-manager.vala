@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.FirmwareManager : Object {
+internal class Highscore.FirmwareManager : Object {
     private static FirmwareManager? instance;
 
     private Firmware[] all_firmware;

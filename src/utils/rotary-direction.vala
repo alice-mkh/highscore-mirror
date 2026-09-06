@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.RotaryDirection {
+internal enum Highscore.RotaryDirection {
     LEFT,
     RIGHT;
 

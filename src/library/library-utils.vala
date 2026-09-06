@@ -1,13 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.LibraryUtils {
-    public bool has_library_dir () {
+    internal bool has_library_dir () {
         var settings = new Settings ("app.drey.Highscore");
 
         return settings.get_string ("library-dir") != "";
     }
 
-    public File get_cover_cache_dir () {
+    internal File get_cover_cache_dir () {
         var cache_path = Path.build_filename (
             Environment.get_user_cache_dir (), "highscore", "covers"
         );
@@ -15,7 +15,7 @@ namespace Highscore.LibraryUtils {
         return File.new_for_path (cache_path);
     }
 
-    public File get_cover_override (Game game) {
+    internal File get_cover_override (Game game) {
         var override_path = Path.build_filename (
             Environment.get_user_data_dir (),
             "highscore",
@@ -26,7 +26,7 @@ namespace Highscore.LibraryUtils {
         return File.new_for_path (override_path);
     }
 
-    public File? find_cover (Game game, Cancellable? cancellable) {
+    internal File? find_cover (Game game, Cancellable? cancellable) {
         foreach (var media in game.get_media ()) {
             var cover = find_cover_for_media (media, cancellable);
             if (cover != null)
@@ -67,7 +67,7 @@ namespace Highscore.LibraryUtils {
         return null;
     }
 
-    public File? find_cover_for_file (File file, Cancellable? cancellable) {
+    internal File? find_cover_for_file (File file, Cancellable? cancellable) {
         var parent = file.get_parent ();
         if (unlikely (parent == null))
             return null;
@@ -152,7 +152,7 @@ namespace Highscore.LibraryUtils {
         return covers[0];
     }
 
-    public string? get_common_name (Media[] media) {
+    internal string? get_common_name (Media[] media) {
         string[] names = {};
 
         foreach (var m in media) {

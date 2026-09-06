@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PointerControl : Control {
+internal class Highscore.PointerControl : Control {
     private double x;
     private double y;
     private bool is_pressed;

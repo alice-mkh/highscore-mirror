@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.KeycapDisplay : Adw.Bin {
+internal class Highscore.KeycapDisplay : Adw.Bin {
     public Keyboard.Key key { get; set; }
     public bool mask { get; set; }
 

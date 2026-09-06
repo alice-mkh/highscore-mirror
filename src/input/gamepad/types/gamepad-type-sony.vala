@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadTypeSony : GamepadType {
+internal class Highscore.GamepadTypeSony : GamepadType {
     public enum Model {
         DUALSHOCK_4,
         DUALSENSE,

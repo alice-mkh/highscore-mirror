@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.OverlayButton : OverlayControl {
+internal class Highscore.OverlayButton : OverlayControl {
     private const uint TRANSITION_MS = 100;
     private const double PRESSED_SCALE = 0.9;
 

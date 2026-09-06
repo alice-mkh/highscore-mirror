@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.Fds.Platform : Nes.Platform {
+internal class Highscore.Fds.Platform : Nes.Platform {
     construct {
         platform = FAMICOM_DISK_SYSTEM;
         id = "fds";

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 // vala-lint=skip-file
 
-public class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
+internal class Highscore.SegaSaturn.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = SEGA_SATURN;
 

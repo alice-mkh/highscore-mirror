@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.OverlayError {
+internal errordomain Highscore.OverlayError {
     INVALID_OVERLAY,
     MISSING_LAYOUTS,
     MISSING_PLANES,
@@ -14,7 +14,7 @@ public errordomain Highscore.OverlayError {
     DUPLICATE_LAYOUT_NAME,
 }
 
-public class Highscore.OverlayDescription : Object {
+internal class Highscore.OverlayDescription : Object {
     public File dir { get; construct; }
     public string name { get; construct; }
 

@@ -2,7 +2,7 @@
 
 using GL;
 
-public class Highscore.GLVertexArray : Object {
+internal class Highscore.GLVertexArray : Object {
     private GLuint vao;
 
     public GLVertexArray () {

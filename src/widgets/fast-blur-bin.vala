@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.FastBlurBin : Adw.Bin {
+internal class Highscore.FastBlurBin : Adw.Bin {
     private const int BLUR_TRANSITION_MS = 200;
     private const float DOWNSCALE = 16;
     private const float BLUR_RADIUS = 5;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameBoyColor.ScreenSet : Highscore.ScreenSet {
+internal class Highscore.GameBoyColor.ScreenSet : Highscore.ScreenSet {
     public Hs.GameBoyModel model { get; set; }
 
     private GameBoyAdvance.ColorCorrectionMode gba_color_correction_mode;

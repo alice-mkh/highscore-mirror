@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadTypeXbox : GamepadType {
+internal class Highscore.GamepadTypeXbox : GamepadType {
     public enum Model {
         XBOX_360,
         XBOX_ONE,

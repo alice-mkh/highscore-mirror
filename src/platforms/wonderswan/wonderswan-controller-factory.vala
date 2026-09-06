@@ -78,7 +78,7 @@ private class Highscore.WonderSwan.Controller : Highscore.Controller {
     }
 }
 
-public class Highscore.WonderSwan.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.WonderSwan.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

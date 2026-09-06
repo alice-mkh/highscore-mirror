@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/cores/core-license-dialog.ui")]
-public class Highscore.CoreLicenseDialog : Adw.Dialog {
+internal class Highscore.CoreLicenseDialog : Adw.Dialog {
     [GtkChild]
     private unowned Gtk.TextBuffer text_buffer;
 

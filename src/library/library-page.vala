@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public enum Highscore.LibraryViewType {
+internal enum Highscore.LibraryViewType {
     ALL,
     RECENT,
     STARRED,
@@ -120,7 +120,7 @@ private class Highscore.LibrarySidebarItem : Adw.SidebarItem {
 }
 
 [GtkTemplate (ui = "/app/drey/Highscore/library/library-page.ui")]
-public class Highscore.LibraryPage : Adw.NavigationPage {
+internal class Highscore.LibraryPage : Adw.NavigationPage {
     public signal void game_activated (Game game, Gtk.Widget? thumbnail);
 
     [GtkChild]

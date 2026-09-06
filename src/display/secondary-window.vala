@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/secondary-window.ui")]
-public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvider {
+internal class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvider {
     [GtkChild]
     private unowned Gtk.Stack stack;
     [GtkChild]

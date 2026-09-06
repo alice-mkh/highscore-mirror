@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Nintendo64 {
-    public const uint8 DEFAULT_PLAYERS = 4;
-    public const SupportedPaks DEFAULT_PAKS = MEMORY_PAK | RUMBLE_PAK;
+    internal const uint8 DEFAULT_PLAYERS = 4;
+    internal const SupportedPaks DEFAULT_PAKS = MEMORY_PAK | RUMBLE_PAK;
 
     [Flags]
-    public enum SupportedPaks {
+    internal enum SupportedPaks {
         MEMORY_PAK,
         RUMBLE_PAK,
         TRANSFER_PAK,
@@ -62,7 +62,7 @@ namespace Highscore.Nintendo64 {
     private static GameDatabase? crc_db;
     private static GameDatabase? md5_db;
 
-    public struct GameData {
+    internal struct GameData {
         uint8 players;
         SupportedPaks paks;
     }
@@ -78,7 +78,7 @@ namespace Highscore.Nintendo64 {
         return { players, paks };
     }
 
-    public GameData find_game_data (string md5, uint64 crc) {
+    internal GameData find_game_data (string md5, uint64 crc) {
         if (unlikely (crc_db == null))
             crc_db = new GameDatabase ("nintendo-64-game-data-crc");
 

@@ -72,7 +72,7 @@ namespace Highscore.TitleUtils {
         }
     }
 
-    public string get_title (string name) {
+    internal string get_title (string name) {
         string filtered_name;
 
         if (unlikely (number_regex == null || article_regex == null))
@@ -122,7 +122,7 @@ namespace Highscore.TitleUtils {
     }
 #endif
 
-    public string trim_article (string title) {
+    internal string trim_article (string title) {
         foreach (var article in ARTICLES) {
             string article_with_space;
 
@@ -146,7 +146,7 @@ namespace Highscore.TitleUtils {
         return title;
     }
 
-    public string make_search_key (string title) {
+    internal string make_search_key (string title) {
        return trim_article (title).collate_key ();
     }
 }

@@ -4,7 +4,7 @@ namespace Highscore.ImageUtils {
     private static string[]? mime_types = null;
     private static HashTable<string, string>? extensions = null;
 
-    public Gdk.Texture? load_from_file (File file) throws Error {
+    internal Gdk.Texture? load_from_file (File file) throws Error {
         var loader = new Gly.Loader (file);
         var image = loader.load ();
         var frame = image.next_frame ();
@@ -14,16 +14,16 @@ namespace Highscore.ImageUtils {
         return GlyGtk4.frame_get_texture (frame);
     }
 
-    public void init_glycin () {
+    internal void init_glycin () {
         if (mime_types == null)
             mime_types = Gly.Loader.get_mime_types ();
     }
 
-    public string[] get_mime_types () {
+    internal string[] get_mime_types () {
         return mime_types;
     }
 
-    public bool is_opaque (Gdk.MemoryFormat format) {
+    internal bool is_opaque (Gdk.MemoryFormat format) {
         switch (format) {
             case R8G8B8:
             case B8G8R8:
@@ -42,7 +42,7 @@ namespace Highscore.ImageUtils {
         }
     }
 
-    public Gly.MemoryFormat to_glycin_format (Gdk.MemoryFormat format) {
+    internal Gly.MemoryFormat to_glycin_format (Gdk.MemoryFormat format) {
         switch (format) {
             case Gdk.MemoryFormat.B8G8R8A8_PREMULTIPLIED:
                 return Gly.MemoryFormat.B8G8R8A8_PREMULTIPLIED;
@@ -95,7 +95,7 @@ namespace Highscore.ImageUtils {
         }
     }
 
-    public string? get_extension_for_mime_type (string mime_type) {
+    internal string? get_extension_for_mime_type (string mime_type) {
         if (unlikely (extensions == null)) {
             extensions = new HashTable<string, string> (str_hash, str_equal);
 

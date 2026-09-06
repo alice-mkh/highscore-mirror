@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameScanner : Object {
+internal class Highscore.GameScanner : Object {
     public delegate void ProgressCallback (uint n_files, uint n_scanned, uint n_games);
     public delegate void GameCallback (Game game);
 

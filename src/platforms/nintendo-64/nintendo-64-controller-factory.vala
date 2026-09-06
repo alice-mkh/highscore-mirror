@@ -79,7 +79,7 @@ private class Highscore.Nintendo64.PadController : Highscore.Controller {
     }
 }
 
-public class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.Nintendo64.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

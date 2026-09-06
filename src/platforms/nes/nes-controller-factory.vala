@@ -140,7 +140,7 @@ private class Highscore.Nes.PaddleController : Highscore.Controller {
     }
 }
 
-public class Highscore.Nes.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.Nes.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

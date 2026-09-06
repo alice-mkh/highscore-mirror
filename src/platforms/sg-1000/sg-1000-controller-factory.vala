@@ -56,7 +56,7 @@ private class Highscore.Sg1000.JoystickController : BaseController {
     }
 }
 
-public class Highscore.Sg1000.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.Sg1000.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

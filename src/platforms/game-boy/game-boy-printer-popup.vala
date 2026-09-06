@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
+internal class Highscore.GameBoy.PrinterPopup : Highscore.NotificationPopup {
     public unowned Runner runner { get; construct; }
     public Gdk.Texture texture { get; set; }
 

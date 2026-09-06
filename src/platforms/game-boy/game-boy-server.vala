@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-public class Highscore.GameBoy.Server : PlatformServer {
+internal class Highscore.GameBoy.Server : PlatformServer {
     public signal void print_started (uint8[] data, uint top_margin, uint bottom_margin, uint exposure);
     public signal void print_done ();
 
@@ -31,7 +31,7 @@ public class Highscore.GameBoy.Server : PlatformServer {
     }
 }
 #else
-public interface Highscore.GameBoy.Proxy : Object {
+internal interface Highscore.GameBoy.Proxy : Object {
     public signal void print_started (uint8[] data, uint top_margin, uint bottom_margin, uint exposure);
     public signal void print_done ();
 

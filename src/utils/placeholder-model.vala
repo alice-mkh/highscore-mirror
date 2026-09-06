@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
+internal class Highscore.PlaceholderModel : Object, ListModel, Gtk.SectionModel {
     public class Item : Object {
         public Object? object { get; construct; }
         public bool is_placeholder {

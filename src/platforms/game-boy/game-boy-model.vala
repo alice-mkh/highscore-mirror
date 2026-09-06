@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.GameBoy.Model {
-    public Hs.GameBoyModel from_string (string str) {
+    internal Hs.GameBoyModel from_string (string str) {
         if (str == "dmg" || str == "game-boy" || str == "Game Boy")
             return DMG;
         if (str == "mgb" || str == "mbg" || str == "game-boy-pocket" || str == "Game Boy Pocket")
@@ -19,7 +19,7 @@ namespace Highscore.GameBoy.Model {
         return DMG;
     }
 
-    public string to_string (Hs.GameBoyModel model) {
+    internal string to_string (Hs.GameBoyModel model) {
         switch (model) {
             case DMG:
                 return "dmg";
@@ -38,7 +38,7 @@ namespace Highscore.GameBoy.Model {
         }
     }
 
-    public string to_display_name (Hs.GameBoyModel model) {
+    internal string to_display_name (Hs.GameBoyModel model) {
         switch (model) {
             case DMG:
                 return _("Game Boy");
@@ -69,7 +69,7 @@ namespace Highscore.GameBoy.Model {
         return metadata.get_default_model ();
     }
 
-    public Highscore.Platform get_effective_platform (Game game) {
+    internal Highscore.Platform get_effective_platform (Game game) {
         var model = get_for_game (game);
 
         switch (model) {
@@ -87,7 +87,7 @@ namespace Highscore.GameBoy.Model {
         }
     }
 
-    public Highscore.Platform get_presentation_platform (Game game) {
+    internal Highscore.Platform get_presentation_platform (Game game) {
         var model = get_for_game (game);
 
         switch (model) {

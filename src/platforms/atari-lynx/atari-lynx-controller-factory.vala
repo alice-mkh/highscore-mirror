@@ -65,7 +65,7 @@ private class Highscore.AtariLynx.Controller : Highscore.Controller {
     }
 }
 
-public class Highscore.AtariLynx.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.AtariLynx.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

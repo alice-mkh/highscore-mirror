@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/general/volume-row.ui")]
-public class Highscore.VolumeRow : SliderRow {
+internal class Highscore.VolumeRow : SliderRow {
     public double volume { get; set; }
     public bool mute { get; set; }
 

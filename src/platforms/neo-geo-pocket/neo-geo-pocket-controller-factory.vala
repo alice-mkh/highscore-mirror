@@ -40,7 +40,7 @@ private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
     }
 }
 
-public class Highscore.NeoGeoPocket.ControllerFactory : Highscore.ControllerFactory {
+internal class Highscore.NeoGeoPocket.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

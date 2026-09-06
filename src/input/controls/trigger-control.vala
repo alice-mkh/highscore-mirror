@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.TriggerControl : Control {
+internal class Highscore.TriggerControl : Control {
     public string? short_name { get; construct; }
 
     private double pressure;

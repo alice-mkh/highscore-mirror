@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://gbdev.io/pandocs/The_Cartridge_Header.html
-public class Highscore.NintendoDs.Parser : GameParser {
+internal class Highscore.NintendoDs.Parser : GameParser {
     private const size_t GAME_CODE_OFFSET = 12;
     private const size_t GAME_CODE_LENGTH = 4;
 

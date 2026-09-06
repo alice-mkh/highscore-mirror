@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public abstract class Highscore.VideoFilterSetting : Object {
+internal abstract class Highscore.VideoFilterSetting : Object {
     public enum SettingType {
         BOOL,
         INT,
@@ -49,7 +49,7 @@ public abstract class Highscore.VideoFilterSetting : Object {
     public abstract VideoFilterUniform get_default ();
 }
 
-public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
+internal class Highscore.VideoFilterSettingBool : VideoFilterSetting {
     public bool default_value { get; construct; }
 
     public VideoFilterSettingBool (
@@ -76,7 +76,7 @@ public class Highscore.VideoFilterSettingBool : VideoFilterSetting {
     }
 }
 
-public abstract class Highscore.VideoFilterSettingNumeric : VideoFilterSetting {
+internal abstract class Highscore.VideoFilterSettingNumeric : VideoFilterSetting {
     public enum Presentation {
         SLIDER,
         SPIN_BUTTON;
@@ -106,7 +106,7 @@ public abstract class Highscore.VideoFilterSettingNumeric : VideoFilterSetting {
     public Presentation presentation { get; construct; }
 }
 
-public class Highscore.VideoFilterSettingInt : VideoFilterSettingNumeric {
+internal class Highscore.VideoFilterSettingInt : VideoFilterSettingNumeric {
     public int default_value { get; construct; }
     public int minimum { get; construct; }
     public int maximum { get; construct; }
@@ -144,7 +144,7 @@ public class Highscore.VideoFilterSettingInt : VideoFilterSettingNumeric {
     }
 }
 
-public class Highscore.VideoFilterSettingFloat : VideoFilterSettingNumeric {
+internal class Highscore.VideoFilterSettingFloat : VideoFilterSettingNumeric {
     public float default_value { get; construct; }
     public float minimum { get; construct; }
     public float maximum { get; construct; }
@@ -182,7 +182,7 @@ public class Highscore.VideoFilterSettingFloat : VideoFilterSettingNumeric {
     }
 }
 
-public class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
+internal class Highscore.VideoFilterSettingEnum : VideoFilterSetting {
     public int default_value { get; construct; }
     public string[] values { get; construct; }
     public string[] value_names { get; construct; }

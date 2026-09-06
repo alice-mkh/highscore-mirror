@@ -1,11 +1,11 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public errordomain Highscore.ParserError {
+internal errordomain Highscore.ParserError {
     INCOMPLETE_GAME,
     IO_ERROR,
 }
 
-public class Highscore.GameParser : Object {
+internal class Highscore.GameParser : Object {
     public Platform platform { get; construct; }
     public File file { get; construct; }
 

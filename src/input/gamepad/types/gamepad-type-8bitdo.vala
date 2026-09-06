@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GamepadType8BitDo : GamepadType {
+internal class Highscore.GamepadType8BitDo : GamepadType {
     public enum Model {
         M30,
         MICRO,

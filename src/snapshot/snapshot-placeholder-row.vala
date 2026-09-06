@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/snapshot/snapshot-placeholder-row.ui")]
-public class Highscore.SnapshotPlaceholderRow : Adw.Bin {
+internal class Highscore.SnapshotPlaceholderRow : Adw.Bin {
     static construct {
         set_css_name ("snapshot-row");
     }
