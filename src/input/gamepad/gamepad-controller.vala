@@ -632,4 +632,3 @@ public class Highscore.GamepadController : Object {
         return main_gamepad_type.get_button_icon_name (R);
     }
 }
-
