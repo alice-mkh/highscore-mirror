@@ -75,7 +75,7 @@ public abstract class Highscore.GamepadType : Object {
         this.dpad_icon = "gamepad-dpad";
 
         foreach (var dir in InputDirection.all ()) {
-            var button = dir.get_button ();
+            var button = Gamepad.Button.from_direction (dir);
 
             button_icons[button] = get_dpad_icon_name (dir);
         }
@@ -160,7 +160,7 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string? get_button_name (Gamepad.Button button) {
-        var direction = InputDirection.from_button (button);
+        var direction = button.get_direction ();
         if (direction != null) {
             var dir_name = direction.get_display_name ();
 
@@ -171,7 +171,7 @@ public abstract class Highscore.GamepadType : Object {
     }
 
     public string? get_button_display_name (Gamepad.Button button) {
-        var direction = InputDirection.from_button (button);
+        var direction = button.get_direction ();
         if (direction != null) {
             var dir_name = direction.get_symbol ();
 

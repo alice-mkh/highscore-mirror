@@ -38,7 +38,7 @@ foreach test, sources : tests
     test,
     executable(test, sources,
       c_args: highscore_c_args,
-      vala_args: [highscore_vala_args, '-D', 'TESTS'],
+      vala_args: highscore_vala_args,
       dependencies: highscore_deps,
     ),
     env: test_env,

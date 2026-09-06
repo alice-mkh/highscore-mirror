@@ -48,6 +48,36 @@ public class Highscore.Gamepad : Object {
             };
         }
 
+        public InputDirection? get_direction () {
+            switch (this) {
+                case UP:
+                    return InputDirection.UP;
+                case DOWN:
+                    return InputDirection.DOWN;
+                case LEFT:
+                    return InputDirection.LEFT;
+                case RIGHT:
+                    return InputDirection.RIGHT;
+                default:
+                    return null;
+            }
+        }
+
+        public static Gamepad.Button from_direction (InputDirection dir) {
+            switch (dir) {
+                case InputDirection.UP:
+                    return UP;
+                case InputDirection.DOWN:
+                    return DOWN;
+                case InputDirection.LEFT:
+                    return LEFT;
+                case InputDirection.RIGHT:
+                    return RIGHT;
+                default:
+                    assert_not_reached ();
+            }
+        }
+
         public static uint hash (Button button) {
             return button;
         }

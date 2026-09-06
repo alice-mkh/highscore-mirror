@@ -98,7 +98,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
         foreach (var button in Gamepad.Button.all ()) {
             // Skip dpad buttons
-            if (InputDirection.from_button (button) != null)
+            if (button.get_direction () != null)
                 continue;
 
             var id = gamepad_type.get_button_id (button);
@@ -152,7 +152,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
         foreach (var button in Gamepad.Button.all ()) {
             // Skip dpad buttons
-            if (InputDirection.from_button (button) != null)
+            if (button.get_direction () != null)
                 continue;
 
             var id = gamepad_type.get_button_id (button);
@@ -189,7 +189,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
 
         bool pressed = gamepad.get_button_pressed (button);
 
-        var dir = InputDirection.from_button (button);
+        var dir = button.get_direction ();
 
         if (dir != null) {
             if (diagram.has_element ("dpad"))
@@ -266,7 +266,7 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         }
 
         foreach (var button in Gamepad.Button.all ()) {
-            if (InputDirection.from_button (button) != null)
+            if (button.get_direction () != null)
                 continue;
 
             var button_id = gamepad_type.get_button_id (button);

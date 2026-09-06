@@ -240,7 +240,7 @@ public class Highscore.PlayerInputHandler {
             if (binding.type == DPAD) {
                 foreach (var dir in InputDirection.all ()) {
                     var dir_str = dir.to_string ();
-                    var button = dir.get_button ();
+                    var button = Gamepad.Button.from_direction (dir);
                     var qualified_control = @"$control:$dir_str";
 
                     load_button_binding (controller, layer, button, qualified_control);

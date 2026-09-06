@@ -351,7 +351,7 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
         GamepadBinding binding;
 
         // Make sure dpad is bound to the entire dpad/stick
-        if (InputDirection.from_button (button) != null && (type == DPAD || type == STICK))
+        if (button.get_direction () != null && (type == DPAD || type == STICK))
             binding = GamepadBinding.for_dpad ();
         else
             binding = GamepadBinding.for_button (button);

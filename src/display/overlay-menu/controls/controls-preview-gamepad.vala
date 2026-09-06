@@ -923,7 +923,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         }
 
         foreach (var button in Gamepad.Button.all ()) {
-            if (InputDirection.from_button (button) != null)
+            if (button.get_direction () != null)
                 continue;
 
             if (button == HOME)

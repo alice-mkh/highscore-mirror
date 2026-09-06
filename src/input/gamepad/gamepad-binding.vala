@@ -154,11 +154,14 @@ public struct Highscore.GamepadBinding {
         // D-pad conflicts with up/down/left/right buttons and vice versa
 
         if (type == DPAD) {
-            foreach (var dir in InputDirection.all ())
-                ret += GamepadBinding.for_button (dir.get_button ());
+            foreach (var dir in InputDirection.all ()) {
+                ret += GamepadBinding.for_button (
+                    Gamepad.Button.from_direction (dir)
+                );
+            }
         }
 
-        if (type == BUTTON && InputDirection.from_button (button) != null)
+        if (type == BUTTON && button.get_direction () != null)
             ret += GamepadBinding.for_dpad ();
 
         // Stick without direction conflicts with stick with direction

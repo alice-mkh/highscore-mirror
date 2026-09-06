@@ -138,23 +138,6 @@ public enum Highscore.InputDirection {
         }
     }
 
-#if !TESTS
-    public Gamepad.Button get_button () {
-        switch (this) {
-            case UP:
-                return Gamepad.Button.UP;
-            case DOWN:
-                return Gamepad.Button.DOWN;
-            case LEFT:
-                return Gamepad.Button.LEFT;
-            case RIGHT:
-                return Gamepad.Button.RIGHT;
-            default:
-                assert_not_reached ();
-        }
-    }
-#endif
-
     public Gtk.DirectionType get_focus_direction () {
         switch (this) {
             case UP:
@@ -169,23 +152,6 @@ public enum Highscore.InputDirection {
                 assert_not_reached ();
         }
     }
-
-#if !TESTS
-    public static InputDirection? from_button (Gamepad.Button button) {
-        switch (button) {
-            case Gamepad.Button.UP:
-                return UP;
-            case Gamepad.Button.DOWN:
-                return DOWN;
-            case Gamepad.Button.LEFT:
-                return LEFT;
-            case Gamepad.Button.RIGHT:
-                return RIGHT;
-            default:
-                return null;
-        }
-    }
-#endif
 
     public static InputDirection[] all () {
         return { UP, DOWN, LEFT, RIGHT };

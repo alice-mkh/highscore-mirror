@@ -187,7 +187,7 @@ public class Highscore.GamepadController : Object {
             return;
 
         foreach (var dir in InputDirection.all ()) {
-            if (button == dir.get_button ()) {
+            if (button.get_direction () == dir) {
                 var data = find_player_data (gamepad);
 
                 if (data.dpad_pressed[dir])
@@ -240,7 +240,7 @@ public class Highscore.GamepadController : Object {
             return;
 
         foreach (var dir in InputDirection.all ()) {
-            if (button == dir.get_button ()) {
+            if (button.get_direction () == dir) {
                 var data = find_player_data (gamepad);
 
                 if (!data.dpad_pressed[dir])
@@ -632,3 +632,4 @@ public class Highscore.GamepadController : Object {
         return main_gamepad_type.get_button_icon_name (R);
     }
 }
+
