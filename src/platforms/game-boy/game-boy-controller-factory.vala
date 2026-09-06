@@ -42,7 +42,7 @@ private class Highscore.GameBoy.Controller : Highscore.Controller {
     }
 }
 
-internal class Highscore.GameBoy.ControllerFactory : Highscore.ControllerFactory {
+public class Highscore.GameBoy.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

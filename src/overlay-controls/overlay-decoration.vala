@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.OverlayDecoration : Gtk.Widget {
+public class Highscore.OverlayDecoration : Gtk.Widget {
     public OverlayDescription.DecorationData desc { get; construct; }
     public Rsvg.Handle handle { get; construct; }
     public string suffix { get; construct; }

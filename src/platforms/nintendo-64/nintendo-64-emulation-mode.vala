@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Nintendo64.EmulationMode {
-    internal static Hs.Nintendo64EmulationMode? from_string (string value) {
+    public static Hs.Nintendo64EmulationMode? from_string (string value) {
         if (value == "hle")
             return HLE;
 
@@ -11,7 +11,7 @@ namespace Highscore.Nintendo64.EmulationMode {
         return null;
     }
 
-    internal string to_string (Hs.Nintendo64EmulationMode mode) {
+    public string to_string (Hs.Nintendo64EmulationMode mode) {
         switch (mode) {
             case HLE:
                 return "hle";
@@ -22,7 +22,7 @@ namespace Highscore.Nintendo64.EmulationMode {
         }
     }
 
-    internal string to_display_name (Hs.Nintendo64EmulationMode mode) {
+    public string to_display_name (Hs.Nintendo64EmulationMode mode) {
         switch (mode) {
             case HLE:
                 return _("Performance");
@@ -33,7 +33,7 @@ namespace Highscore.Nintendo64.EmulationMode {
         }
     }
 
-    internal static void bind_settings (
+    public static void bind_settings (
         Settings settings,
         string key,
         Object obj,

@@ -50,7 +50,7 @@ private class Highscore.GameBoyAdvance.Controller : Highscore.Controller {
     }
 }
 
-internal class Highscore.GameBoyAdvance.ControllerFactory : Highscore.ControllerFactory {
+public class Highscore.GameBoyAdvance.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

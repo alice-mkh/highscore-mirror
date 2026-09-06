@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.Nintendo64.Pak {
-    internal Hs.Nintendo64Pak from_string (string str) {
+    public Hs.Nintendo64Pak from_string (string str) {
         if (str == "none")
             return NONE;
         if (str == "memory-pak")
@@ -13,7 +13,7 @@ namespace Highscore.Nintendo64.Pak {
         return NONE;
     }
 
-    internal string to_string (Hs.Nintendo64Pak model) {
+    public string to_string (Hs.Nintendo64Pak model) {
         switch (model) {
             case NONE:
                 return "none";
@@ -26,7 +26,7 @@ namespace Highscore.Nintendo64.Pak {
         }
     }
 
-    internal string to_display_name (Hs.Nintendo64Pak model) {
+    public string to_display_name (Hs.Nintendo64Pak model) {
         switch (model) {
             case NONE:
                 return _("None");
@@ -39,7 +39,7 @@ namespace Highscore.Nintendo64.Pak {
         }
     }
 
-    internal Hs.Nintendo64Pak get_auto_for_game (Game game, uint player) {
+    public Hs.Nintendo64Pak get_auto_for_game (Game game, uint player) {
         var metadata = game.metadata as Metadata;
 
         if (player > metadata.players)
@@ -56,7 +56,7 @@ namespace Highscore.Nintendo64.Pak {
         return NONE;
     }
 
-    internal void bind_settings (
+    public void bind_settings (
         Settings settings,
         string key,
         Object obj,

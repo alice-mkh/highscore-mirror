@@ -116,7 +116,7 @@ private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller 
     }
 }
 
-internal class Highscore.MegaDrive.ControllerFactory : Highscore.ControllerFactory {
+public class Highscore.MegaDrive.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

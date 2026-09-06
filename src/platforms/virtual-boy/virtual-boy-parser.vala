@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://www.planetvb.com/content/downloads/documents/stsvb.html
-internal class Highscore.VirtualBoy.Parser : GameParser {
+public class Highscore.VirtualBoy.Parser : GameParser {
     private const size_t MAGIC_OFFSET = 0x20C;
     private const uint8[] MAGIC_VALUE = { 0, 0, 0, 0, 0 };
 

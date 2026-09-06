@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://ws.nesdev.org/wiki/ROM_header
-internal class Highscore.WonderSwan.Parser : GameParser {
+public class Highscore.WonderSwan.Parser : GameParser {
     private const size_t HEADER_LENGTH = 0x10;
     // Not really a magic number, but every WS ROM has this, might as well
     private const uint8 MAGIC_NUMBER = 0xEA;

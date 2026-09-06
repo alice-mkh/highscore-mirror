@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 // vala-lint=skip-file
 
-internal class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
+public class Highscore.GameBoy.FirmwareList : Highscore.FirmwareList {
     construct {
         platform = GAME_BOY;
 

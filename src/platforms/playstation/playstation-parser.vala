@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PlayStation.Parser : GameParser {
+public class Highscore.PlayStation.Parser : GameParser {
     private static Regex? disc_id_regex;
 
     private string[] data_paths;

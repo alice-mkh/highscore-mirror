@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.GamepadLayoutNintendo64 {
-    internal enum Button {
+    public enum Button {
         A, B, C_UP, C_LEFT, C_DOWN, C_RIGHT;
 
         public static Button[] all () {
@@ -88,7 +88,7 @@ namespace Highscore.GamepadLayoutNintendo64 {
         }
     }
 
-    internal enum Trigger {
+    public enum Trigger {
         Z_LEFT, Z_RIGHT;
 
         public static Trigger[] all () {
@@ -139,7 +139,7 @@ namespace Highscore.GamepadLayoutNintendo64 {
         }
     }
 
-    internal Gamepad.Button? parse_button (string id) {
+    public Gamepad.Button? parse_button (string id) {
         var button = Button.from_string (id);
         if (button != null)
             return button.get_button ();
@@ -152,7 +152,7 @@ namespace Highscore.GamepadLayoutNintendo64 {
         return Gamepad.Button.from_id (id);
     }
 
-    internal Gamepad.Trigger? parse_trigger (string id) {
+    public Gamepad.Trigger? parse_trigger (string id) {
         var trigger = Trigger.from_string (id);
 
         if (trigger != null)
@@ -166,14 +166,14 @@ namespace Highscore.GamepadLayoutNintendo64 {
         return Gamepad.Trigger.from_id (id);
     }
 
-    internal Gamepad.Stick? parse_stick (string id) {
+    public Gamepad.Stick? parse_stick (string id) {
         if (id == "stick")
             return Gamepad.Stick.LEFT;
 
         return null;
     }
 
-    internal string? get_button_id (Gamepad.Button button) {
+    public string? get_button_id (Gamepad.Button button) {
         var n64_button = Button.from_button (button);
         if (n64_button != null)
             return n64_button.to_string ();
@@ -181,7 +181,7 @@ namespace Highscore.GamepadLayoutNintendo64 {
         return button.get_id ();
     }
 
-    internal string? get_trigger_id (Gamepad.Trigger trigger) {
+    public string? get_trigger_id (Gamepad.Trigger trigger) {
         var n64_trigger = Trigger.from_trigger (trigger);
         if (n64_trigger != null)
             return n64_trigger.to_string ();
@@ -189,29 +189,29 @@ namespace Highscore.GamepadLayoutNintendo64 {
         return trigger.get_id ();
     }
 
-    internal string? get_stick_id (Gamepad.Stick stick) {
+    public string? get_stick_id (Gamepad.Stick stick) {
         if (stick == LEFT)
             return "stick";
 
         return null;
     }
 
-    internal Gamepad.Button[] get_select_buttons () {
+    public Gamepad.Button[] get_select_buttons () {
         return { Button.A.get_button () };
     }
 
-    internal Gamepad.Button[] get_cancel_buttons () {
+    public Gamepad.Button[] get_cancel_buttons () {
         return { Button.B.get_button () };
     }
 
-    internal Gamepad.Button[] get_face_buttons () {
+    public Gamepad.Button[] get_face_buttons () {
         return {
             Button.A.get_button (),
             Button.B.get_button (),
         };
     }
 
-    internal Gamepad.Button[] get_c_buttons () {
+    public Gamepad.Button[] get_c_buttons () {
         return {
             Button.C_UP.get_button (),
             Button.C_LEFT.get_button (),

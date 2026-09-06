@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.InputDeviceRow : Adw.ActionRow {
+public class Highscore.InputDeviceRow : Adw.ActionRow {
     private const int N_BUILTIN = 4;
 
     public uint player { get; construct; }

@@ -2,13 +2,13 @@
 
 using GL;
 
-internal errordomain Highscore.GLShaderError {
+public errordomain Highscore.GLShaderError {
     PREPROCESSOR_FAILURE,
     COMPILE_FAILURE,
     LINKING_FAILURE,
 }
 
-internal class Highscore.GLShader : Object {
+public class Highscore.GLShader : Object {
     public string source { get; construct; }
 
     private GLuint program;

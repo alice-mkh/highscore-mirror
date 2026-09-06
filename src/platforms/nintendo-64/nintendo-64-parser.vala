@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://n64brew.dev/wiki/ROM_Header
-internal class Highscore.Nintendo64.Parser : GameParser {
+public class Highscore.Nintendo64.Parser : GameParser {
     private const size_t CRC_OFFSET = 0x10;
     private const size_t CRC_LENGTH = 0x8;
 

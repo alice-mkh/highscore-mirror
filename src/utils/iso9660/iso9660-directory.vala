@@ -3,7 +3,7 @@
 // Documentation: https://wiki.osdev.org/ISO_9660
 
 namespace Highscore.ISO9660 {
-    internal struct DirectoryDateTime {
+    public struct DirectoryDateTime {
         uint8 data[7];
 
         public uint years_since_1900 {
@@ -36,7 +36,7 @@ namespace Highscore.ISO9660 {
     }
 
     [Flags]
-    internal enum FileFlags {
+    public enum FileFlags {
         HIDDEN,
         DIRECTORY,
         ASSOCIATED,
@@ -47,7 +47,7 @@ namespace Highscore.ISO9660 {
         NOT_FINAL,
     }
 
-    internal struct DirectoryRecord {
+    public struct DirectoryRecord {
         uint8 data[255];
 
         public uint8 length {

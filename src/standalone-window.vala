@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/standalone-window.ui")]
-internal class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
+public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild]

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Frame : Object {
+public class Highscore.Frame : Object {
     public Gdk.Texture? texture { get; construct; }
     public int dmabuf { get; construct; }
     public int frame_number { get; construct; }

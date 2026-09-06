@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [Flags]
-internal enum Highscore.Nes.System {
+public enum Highscore.Nes.System {
     FAMICOM,
     NES_NTSC,
     NES_PAL,

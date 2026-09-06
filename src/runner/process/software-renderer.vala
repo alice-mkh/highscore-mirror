@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
+public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
     private SharedVideoBuffer[] buffers;
     private uint width;
     private uint height;

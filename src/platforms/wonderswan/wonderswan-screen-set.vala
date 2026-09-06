@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
+public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
     public bool rotated { get; set; }
 
     private Settings platform_settings;

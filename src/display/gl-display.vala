@@ -2,7 +2,7 @@
 
 using GL;
 
-internal class Highscore.GLDisplay : Gtk.GLArea {
+public class Highscore.GLDisplay : Gtk.GLArea {
     public signal void invalidated ();
 
     public Game game { get; construct; }

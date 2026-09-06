@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.ResourceUtils {
-    internal static string load_to_string (string path) {
+    public static string load_to_string (string path) {
         try {
             var bytes = GLib.resources_lookup_data (path, NONE);
 
@@ -11,7 +11,7 @@ namespace Highscore.ResourceUtils {
         }
     }
 
-    internal Menu load_menu (string path, string name = "menu") {
+    public Menu load_menu (string path, string name = "menu") {
         var builder = new Gtk.Builder.from_resource (path);
         var menu = builder.get_object (name);
 

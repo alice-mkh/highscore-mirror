@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.StarredIndicator : Gtk.Widget {
+public class Highscore.StarredIndicator : Gtk.Widget {
     public bool revealed { get; set; }
 
     private Gtk.Image icon;

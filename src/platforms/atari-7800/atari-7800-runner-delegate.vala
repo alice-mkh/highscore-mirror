@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.Atari7800.RunnerDelegate : Highscore.RunnerDelegate {
     private Hs.Atari7800Difficulty difficulty[2];
     private uint n_players;
 

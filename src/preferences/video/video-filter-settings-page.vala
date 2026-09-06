@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/video/video-filter-settings-page.ui")]
-internal class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
+public class Highscore.VideoFilterSettingsPage : Adw.NavigationPage {
     private const int MAX_DIGITS = 20;
 
     public string id { get; construct; }

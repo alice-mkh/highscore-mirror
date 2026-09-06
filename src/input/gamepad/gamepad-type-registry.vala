@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadTypeRegistry : Object {
+public class Highscore.GamepadTypeRegistry : Object {
     private static GamepadTypeRegistry? instance;
 
     private GamepadType unknown;

@@ -242,7 +242,7 @@ private class Highscore.Atari2600.DrivingController : BaseController {
     }
 }
 
-internal class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory {
+public class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

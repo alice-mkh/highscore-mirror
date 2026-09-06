@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.ControlsDiagram : Adw.Bin {
+public class Highscore.ControlsDiagram : Adw.Bin {
     private const int ANIMATION_DURATION_MS = 300;
     private const double BUTTON_PRESS_FRACTION = 0.3;
 

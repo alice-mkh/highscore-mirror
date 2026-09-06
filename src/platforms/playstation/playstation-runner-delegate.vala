@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
     private uint n_players;
     public AnalogMode analog_mode { get; set; }
 

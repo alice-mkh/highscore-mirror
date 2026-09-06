@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PlayerInputHandler {
+public class Highscore.PlayerInputHandler {
     public const double TRIGGER_THRESHOLD = 0.8;
 
     private unowned InputHandler input_handler;

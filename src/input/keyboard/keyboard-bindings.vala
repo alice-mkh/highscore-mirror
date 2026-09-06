@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.KeyboardBindings : Object {
+public class Highscore.KeyboardBindings : Object {
     private struct Action {
         string control;
     }

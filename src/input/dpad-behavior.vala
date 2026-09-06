@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.DpadBehavior {
+public enum Highscore.DpadBehavior {
     DEFAULT,
     LOOSE,
     THUMBSTICK;

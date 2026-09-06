@@ -3,12 +3,12 @@
 namespace Highscore.Nes {
     private static GameDatabase? db;
 
-    internal struct GameData {
+    public struct GameData {
         System system;
         Accessory accessory;
     }
 
-    internal GameData find_game_data (string sha1) {
+    public GameData find_game_data (string sha1) {
         if (unlikely (db == null))
             db = new GameDatabase ("nes-game-data");
 

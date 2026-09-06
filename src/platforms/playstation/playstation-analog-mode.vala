@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.PlayStation.AnalogMode {
+public enum Highscore.PlayStation.AnalogMode {
     AUTO,
     DIGITAL,
     ANALOG;

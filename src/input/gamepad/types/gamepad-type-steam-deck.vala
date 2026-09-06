@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadTypeSteamDeck : GamepadType {
+public class Highscore.GamepadTypeSteamDeck : GamepadType {
     construct {
         category_id = "steam";
         category_name = _("Steam");

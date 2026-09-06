@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-main-page.ui")]
-internal class Highscore.PropertiesMainPage : Adw.NavigationPage {
+public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Gtk.Revealer title_revealer;
     [GtkChild]

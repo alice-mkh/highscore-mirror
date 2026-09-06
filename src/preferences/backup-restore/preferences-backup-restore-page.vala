@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/backup-restore/preferences-backup-restore-page.ui")]
-internal class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
+public class Highscore.PreferencesBackupRestorePage : Adw.NavigationPage {
     private async File? select_backup_destination (Cancellable cancellable, string name) throws Error {
         var file_filter = new Gtk.FileFilter ();
         file_filter.add_suffix ("tar.gz");

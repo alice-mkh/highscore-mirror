@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.HorizontalLayout : ScreenLayout {
+public class Highscore.HorizontalLayout : ScreenLayout {
     private bool reversed;
 
     public HorizontalLayout (bool reversed = false) {

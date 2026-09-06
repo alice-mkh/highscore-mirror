@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.ArchiveWriter : Object {
+public class Highscore.ArchiveWriter : Object {
     public File destination { get; construct; }
     public Cancellable? cancellable { get; construct; }
 

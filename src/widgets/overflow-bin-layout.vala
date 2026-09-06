@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.OverflowBinLayout : Gtk.LayoutManager {
+public class Highscore.OverflowBinLayout : Gtk.LayoutManager {
     public int target_width { get; set; default = -1; }
     public int target_height { get; set; default = -1; }
     public float xalign { get; set; default = 0.5f; }

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/controller-selector.ui")]
-internal class Highscore.ControllerSelector : Adw.Bin {
+public class Highscore.ControllerSelector : Adw.Bin {
     public Game? game { get; set; }
     public bool has_multiple {
         get {

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.DebugInfo {
-    internal string get_debug_info () {
+    public string get_debug_info () {
         var builder = new StringBuilder ();
 
         append_version (builder);

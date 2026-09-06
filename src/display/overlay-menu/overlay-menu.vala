@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/overlay-menu.ui")]
-internal class Highscore.OverlayMenu : Adw.Bin {
+public class Highscore.OverlayMenu : Adw.Bin {
     public signal void resume ();
 
     [GtkChild]

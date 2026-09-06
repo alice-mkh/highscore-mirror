@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.GameBoy.RunnerDelegate : Highscore.RunnerDelegate {
     private const uint PRINT_WIDTH = 160;
 
     public Hs.GameBoyModel model { get; private set; }

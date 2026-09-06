@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.NintendoDs.SnapshotMetadata : SnapshotPlatformMetadata {
+public class Highscore.NintendoDs.SnapshotMetadata : SnapshotPlatformMetadata {
     public bool lid_closed { get; set; }
 
     public override void load (KeyFile keyfile) {

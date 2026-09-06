@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.Control : Object {
+public abstract class Highscore.Control : Object {
     public enum ControlType {
         BUTTON,
         DPAD,

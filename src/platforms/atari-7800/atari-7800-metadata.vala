@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Atari7800.Metadata : Object, GameMetadata {
+public class Highscore.Atari7800.Metadata : Object, GameMetadata {
     public Hs.Atari7800Controller left_controller { get; set; }
     public Hs.Atari7800Controller right_controller { get; set; }
 

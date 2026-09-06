@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.FirmwareList : Object {
+public abstract class Highscore.FirmwareList : Object {
     public Hs.Platform platform { get; protected set; }
 
     private Firmware[] firmware;

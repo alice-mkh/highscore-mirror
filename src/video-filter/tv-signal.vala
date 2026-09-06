@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.TVSignal {
+public enum Highscore.TVSignal {
     RF,
     COMPOSITE,
     SVIDEO,

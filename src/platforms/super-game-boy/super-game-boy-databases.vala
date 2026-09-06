@@ -3,7 +3,7 @@
 namespace Highscore.SuperGameBoy.Databases {
     private static GameDatabase? multitap_db;
 
-    internal uint get_multitap_players (string title) {
+    public uint get_multitap_players (string title) {
         if (unlikely (multitap_db == null))
             multitap_db = new GameDatabase ("super-game-boy-multitap");
 

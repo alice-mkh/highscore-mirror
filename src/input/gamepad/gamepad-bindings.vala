@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadBindings : Object {
+public class Highscore.GamepadBindings : Object {
     private struct Action {
         string control;
         string layer;

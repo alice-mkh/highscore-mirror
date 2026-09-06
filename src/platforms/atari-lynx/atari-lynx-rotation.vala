@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.AtariLynx.Rotation {
+public enum Highscore.AtariLynx.Rotation {
     NONE,
     LEFT,  // clockwise
     RIGHT; // counterclockwise

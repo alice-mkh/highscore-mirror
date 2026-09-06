@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.MasterSystem.RunnerDelegate : Highscore.RunnerDelegate {
     private bool enable_fm_audio;
     private uint n_players;
 

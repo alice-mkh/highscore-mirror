@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.RumbleIndicator : Adw.Bin {
+public class Highscore.RumbleIndicator : Adw.Bin {
     private const double SMOOTHING = 0.5;
 
     private Runner _runner;

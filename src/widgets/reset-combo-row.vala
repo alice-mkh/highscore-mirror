@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
+public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
     public bool modified { get; set; }
 
     private Gtk.Button reset_btn;

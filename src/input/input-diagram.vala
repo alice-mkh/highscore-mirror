@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.InputDiagram : Gtk.Widget {
+public class Highscore.InputDiagram : Gtk.Widget {
     private const double PRESSED_BUTTON_SCALE = 0.9;
     private const float TILT_PERSPECTIVE_MULTIPLIER = 2;
     private const float DPAD_TILT_ANGLE = 15;

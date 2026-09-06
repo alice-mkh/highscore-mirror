@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Atari2600.Platform : Highscore.Platform {
+public class Highscore.Atari2600.Platform : Highscore.Platform {
     construct {
         platform = ATARI_2600;
         id = "atari-2600";

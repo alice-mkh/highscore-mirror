@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.PcEngine.Databases {
-    internal enum SuperGrafxSupport {
+    public enum SuperGrafxSupport {
         REQUIRED,
         OPTIONAL,
         NONE,
@@ -9,7 +9,7 @@ namespace Highscore.PcEngine.Databases {
 
     private static GameDatabase? sgx_db;
 
-    internal SuperGrafxSupport get_supergrafx_support (Game game) {
+    public SuperGrafxSupport get_supergrafx_support (Game game) {
         if (unlikely (sgx_db == null))
             sgx_db = new GameDatabase ("supergrafx-games");
 

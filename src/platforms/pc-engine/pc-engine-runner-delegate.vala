@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.PcEngine.RunnerDelegate : Highscore.RunnerDelegate {
     public bool six_button_controller { get; set; }
     public bool use_sgx { get; set; }
 

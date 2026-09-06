@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.GamepadType : Object {
+public abstract class Highscore.GamepadType : Object {
     public enum SystemPosition {
         TOP_LEFT,
         TOP_CENTER,

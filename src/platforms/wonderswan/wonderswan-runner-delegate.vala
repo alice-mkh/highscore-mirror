@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.WonderSwan.RunnerDelegate : Highscore.RunnerDelegate {
     public bool rotated { get; set; }
 
     private uint rotate_id;

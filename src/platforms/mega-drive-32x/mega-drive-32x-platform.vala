@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
+public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
     construct {
         platform = MEGA_DRIVE_32X;
         id = "mega-drive-32x";

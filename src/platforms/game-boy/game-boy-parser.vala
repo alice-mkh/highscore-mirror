@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://gbdev.io/pandocs/The_Cartridge_Header.html
-internal class Highscore.GameBoy.Parser : GameParser {
+public class Highscore.GameBoy.Parser : GameParser {
     private const size_t TITLE_OFFSET = 0x134;
     private const size_t TITLE_LENGTH = 0x10;
 

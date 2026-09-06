@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.DpadHandler : ControlHandler {
+public class Highscore.DpadHandler : ControlHandler {
     private const double TRIGGER_THRESHOLD = 0.8;
     private const double STICK_DEADZONE = 0.5;
     private const double DIAGONAL_AREA = Math.PI / 5;

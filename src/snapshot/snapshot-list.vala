@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/snapshot/snapshot-list.ui")]
-internal class Highscore.SnapshotList : Adw.Bin {
+public class Highscore.SnapshotList : Adw.Bin {
     public signal void close ();
     public signal void load (Snapshot snapshot);
     public signal void preview (Snapshot? snapshot);

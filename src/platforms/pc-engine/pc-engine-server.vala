@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-internal class Highscore.PcEngine.Server : PlatformServer {
+public class Highscore.PcEngine.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -19,7 +19,7 @@ internal class Highscore.PcEngine.Server : PlatformServer {
     }
 }
 #else
-internal interface Highscore.PcEngine.Proxy : Object {
+public interface Highscore.PcEngine.Proxy : Object {
     public abstract async uint get_players () throws Error;
     public abstract async void set_enable_supergrafx (bool enable_supergrafx) throws Error;
 }

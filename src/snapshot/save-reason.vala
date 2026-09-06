@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.SaveReason {
+public enum Highscore.SaveReason {
     MANUAL,
     QUICK_SAVE,
     AUTOSAVE,

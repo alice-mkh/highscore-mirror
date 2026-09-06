@@ -1,9 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.GamepadMappingUtils {
-    internal delegate void ParseMappingFunc (string id, string value);
+    public delegate void ParseMappingFunc (string id, string value);
 
-    internal bool parse_mapping (Gamepad gamepad, ParseMappingFunc func) {
+    public bool parse_mapping (Gamepad gamepad, ParseMappingFunc func) {
         var mapping = gamepad.device.get_mapping ();
         if (mapping == null)
             return false;
@@ -33,7 +33,7 @@ namespace Highscore.GamepadMappingUtils {
         return true;
     }
 
-    internal string[] get_missing_controls (string[] ids) {
+    public string[] get_missing_controls (string[] ids) {
         var id_set = new GenericSet<string> (str_hash, str_equal);
         foreach (var id in ids)
             id_set.add (id);

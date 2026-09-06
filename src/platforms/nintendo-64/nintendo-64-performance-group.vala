@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/platforms/nintendo-64/nintendo-64-performance-group.ui")]
-internal class Highscore.Nintendo64.PerformanceGroup : PlatformPerformanceGroup {
+public class Highscore.Nintendo64.PerformanceGroup : PlatformPerformanceGroup {
     [GtkChild]
     private unowned Adw.ComboRow emulation_mode_row;
     [GtkChild]

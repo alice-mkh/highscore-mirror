@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/keyboard/keyboard-hint-bar.ui")]
-internal class Highscore.KeyboardHintBar : Adw.Bin {
+public class Highscore.KeyboardHintBar : Adw.Bin {
     public signal void select ();
     public signal void cancel ();
 

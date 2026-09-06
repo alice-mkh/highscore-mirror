@@ -4,7 +4,7 @@
 namespace Highscore.AtariLynx.Overrides {
     private static GameDatabase? db;
 
-    internal Rotation? find_rotation_override (string md5) {
+    public Rotation? find_rotation_override (string md5) {
         if (unlikely (db == null))
             db = new GameDatabase ("atari-lynx-rotation");
 

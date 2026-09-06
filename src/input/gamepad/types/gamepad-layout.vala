@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.GamepadLayout {
+public enum Highscore.GamepadLayout {
     STANDARD,
     NINTENDO_64,
     SEGA;

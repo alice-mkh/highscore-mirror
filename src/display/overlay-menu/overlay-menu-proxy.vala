@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.OverlayMenuProxy : Adw.Bin {
+public class Highscore.OverlayMenuProxy : Adw.Bin {
     public unowned OverlayMenu menu { get; set; }
 
     private GamepadController controller;

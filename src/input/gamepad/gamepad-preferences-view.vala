@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-preferences-view.ui")]
-internal class Highscore.GamepadPreferencesView : Adw.Bin {
+public class Highscore.GamepadPreferencesView : Adw.Bin {
     public Gamepad? gamepad { get; set; }
     public GamepadType gamepad_type { get; set; }
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.AtariLynx.Metadata : Object, GameMetadata {
+public class Highscore.AtariLynx.Metadata : Object, GameMetadata {
     public Rotation rotation { get; set; }
 
     public Metadata (Rotation rotation) {

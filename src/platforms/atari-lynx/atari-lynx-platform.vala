@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.AtariLynx.Platform : Highscore.Platform {
+public class Highscore.AtariLynx.Platform : Highscore.Platform {
     construct {
         platform = ATARI_LYNX;
         id = "atari-lynx";

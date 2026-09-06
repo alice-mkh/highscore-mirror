@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GameBoyColor.Platform : GameBoy.Platform {
+public class Highscore.GameBoyColor.Platform : GameBoy.Platform {
     construct {
         platform = GAME_BOY_COLOR;
         id = "game-boy-color";

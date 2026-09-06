@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.VideoFilterUtils {
-    internal string? get_effective_filter (VideoFilterPlatform platform, string name) {
+    public string? get_effective_filter (VideoFilterPlatform platform, string name) {
         if (name == "antialiased")
             return "aann";
 
@@ -32,16 +32,16 @@ namespace Highscore.VideoFilterUtils {
         return desc.has_settings ();
     }
 
-    internal bool is_tv_filter (string name) {
+    public bool is_tv_filter (string name) {
         return name == "tv" || name == "tv-crt";
     }
 
-    internal bool is_crt_filter (string name) {
+    public bool is_crt_filter (string name) {
         // TODO make this more generic
         return name == "tv-crt" || name == "crt-cyclon";
     }
 
-    internal Variant create_tv_settings (
+    public Variant create_tv_settings (
         bool is_crt,
         TVSignal signal_type,
         double brightness,
@@ -66,7 +66,7 @@ namespace Highscore.VideoFilterUtils {
         return builder.end ();
     }
 
-    internal void warp_pointer_crt (
+    public void warp_pointer_crt (
         float width,
         float height,
         float aspect_ratio,

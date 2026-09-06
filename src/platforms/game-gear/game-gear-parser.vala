@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 // Documentation: https://www.smspower.org/Development/ROMHeader
-internal class Highscore.GameGear.Parser : GameParser {
+public class Highscore.GameGear.Parser : GameParser {
     private const size_t OFFSET1 = 0x1FF0;
     private const size_t OFFSET2 = 0x3FF0;
     private const size_t OFFSET3 = 0x7FF0;

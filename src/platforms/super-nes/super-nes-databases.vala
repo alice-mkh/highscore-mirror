@@ -4,7 +4,7 @@ namespace Highscore.SuperNes.Databases {
     private static GameDatabase? titles_db;
     private static GameDatabase? multitap_db;
 
-    internal string? get_title_override (string md5) {
+    public string? get_title_override (string md5) {
         if (unlikely (titles_db == null))
             titles_db = new GameDatabase ("super-nes-title-overrides");
 
@@ -14,7 +14,7 @@ namespace Highscore.SuperNes.Databases {
         return titles_db.get_string (md5);
     }
 
-    internal uint get_multitap_players (string title) {
+    public uint get_multitap_players (string title) {
         if (unlikely (multitap_db == null))
             multitap_db = new GameDatabase ("super-nes-multitap");
 

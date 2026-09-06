@@ -2,7 +2,7 @@
 
 // Documentation: https://wiki.osdev.org/ISO_9660
 
-internal errordomain Highscore.ISO9660.ParserError {
+public errordomain Highscore.ISO9660.ParserError {
     CANNOT_READ_SECTOR,
     NOT_ISO9660,
     UNSUPPORTED_VOLUME,
@@ -10,7 +10,7 @@ internal errordomain Highscore.ISO9660.ParserError {
     FILE_NOT_FOUND,
 }
 
-internal class Highscore.ISO9660.Parser : Object {
+public class Highscore.ISO9660.Parser : Object {
     private const uint32 SYSTEM_AREA_SIZE = 0x10;
     private const string MAGIC_STRING = "CD001";
 

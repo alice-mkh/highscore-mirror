@@ -2,7 +2,7 @@
 
 // Reference: https://www.nesdev.org/wiki/INES
 // Reference: https://www.nesdev.org/wiki/NES_2.0
-internal class Highscore.Nes.Parser : GameParser {
+public class Highscore.Nes.Parser : GameParser {
     private const string MAGIC_NUMBER = "NES\x1a";
 
     private const size_t HEADER_SIZE = 0x10;

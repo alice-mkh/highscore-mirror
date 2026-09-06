@@ -22,13 +22,13 @@ namespace Highscore.Fingerprint {
         return Checksum.compute_for_bytes (ChecksumType.MD5, bytes);
     }
 
-    internal string get_uid (File file, string prefix) throws Error {
+    public string get_uid (File file, string prefix) throws Error {
         var fingerprint = Fingerprint.get_for_file (file, 0, null);
 
         return @"$prefix-$fingerprint";
     }
 
-    internal string get_uid_for_chunk (File file, string prefix, size_t start, size_t? length = null) throws Error {
+    public string get_uid_for_chunk (File file, string prefix, size_t start, size_t? length = null) throws Error {
         var fingerprint = Fingerprint.get_for_file (file, start, length);
 
         return @"$prefix-$fingerprint";

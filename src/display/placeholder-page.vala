@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/placeholder-page.ui")]
-internal class Highscore.PlaceholderPage : Adw.Bin {
+public class Highscore.PlaceholderPage : Adw.Bin {
     public ScreenSet? screen_set { get; set; }
     public bool compact { get; set; }
 

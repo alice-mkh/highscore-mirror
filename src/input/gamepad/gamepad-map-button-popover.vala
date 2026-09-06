@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadMapButtonPopover : GamepadMapPopover {
+public class Highscore.GamepadMapButtonPopover : GamepadMapPopover {
     public Gamepad.Button button { get; construct; }
 
     private unowned GamepadMapButtonSection section;

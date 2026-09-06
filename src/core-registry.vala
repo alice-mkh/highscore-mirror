@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.CoreRegistry : Object {
+public class Highscore.CoreRegistry : Object {
     public struct SuggestedCore {
         string name;
         string id;

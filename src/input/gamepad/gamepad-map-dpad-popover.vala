@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
+public class Highscore.GamepadMapDpadPopover : GamepadMapPopover {
     public GamepadMapDpadPopover (GamepadMappingEditor editor, GamepadType gamepad_type) {
         Object (editor: editor, gamepad_type: gamepad_type);
     }

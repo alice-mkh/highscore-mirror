@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
+public class Highscore.SharedInputBuffer : Object, FileDescriptorBased {
     private int fd;
     private void* data;
     private size_t size;

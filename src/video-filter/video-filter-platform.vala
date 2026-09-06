@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [Flags]
-internal enum Highscore.VideoFilterCategory {
+public enum Highscore.VideoFilterCategory {
     CONSOLE,
     HANDHELD,
     ALL = CONSOLE | HANDHELD;
@@ -17,7 +17,7 @@ internal enum Highscore.VideoFilterCategory {
     }
 }
 
-internal enum Highscore.VideoFilterPlatform {
+public enum Highscore.VideoFilterPlatform {
     UNKNOWN = -1,
     ATARI_2600,
     ATARI_7800,

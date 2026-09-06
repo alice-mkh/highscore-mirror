@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.TimeUtils {
-    internal string format_time_span (TimeSpan time_span) {
+    public string format_time_span (TimeSpan time_span) {
         if (time_span == 0)
             return _("Never");
 

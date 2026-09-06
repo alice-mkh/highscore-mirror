@@ -2,7 +2,7 @@
 
 // Reference: https://retrocomputing.stackexchange.com/questions/27518/did-the-pc-engine-turbografx-super-cd-rom-have-a-standardized-file-system
 // https://docs.retroachievements.org/developer-docs/game-identification.html#nec
-internal class Highscore.PcEngineCd.Parser : GameParser {
+public class Highscore.PcEngineCd.Parser : GameParser {
     private const string MAGIC_STRING = "PC Engine CD-ROM SYSTEM";
     private const int MAGIC_OFFSET = 32;
 

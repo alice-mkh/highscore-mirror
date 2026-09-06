@@ -59,7 +59,7 @@ private class Highscore.VirtualBoy.Controller : Highscore.Controller {
     }
 }
 
-internal class Highscore.VirtualBoy.ControllerFactory : Highscore.ControllerFactory {
+public class Highscore.VirtualBoy.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

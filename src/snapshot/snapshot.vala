@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Snapshot : Object {
+public class Highscore.Snapshot : Object {
     [Flags]
     public enum IncompatibleFlags {
         CORE,

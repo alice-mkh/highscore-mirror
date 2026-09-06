@@ -2,7 +2,7 @@
 
 using GL;
 
-internal enum Highscore.GLWrapMode {
+public enum Highscore.GLWrapMode {
     BORDER,
     EDGE,
     REPEAT;
@@ -48,7 +48,7 @@ internal enum Highscore.GLWrapMode {
     }
 }
 
-internal enum Highscore.GLFilterMode {
+public enum Highscore.GLFilterMode {
     NEAREST,
     LINEAR;
 
@@ -86,7 +86,7 @@ internal enum Highscore.GLFilterMode {
     }
 }
 
-internal enum Highscore.GLInternalTextureFormat {
+public enum Highscore.GLInternalTextureFormat {
     RGBA8,
     RGBA16,
     RGBA16F,

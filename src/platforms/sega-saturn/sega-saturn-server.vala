@@ -2,7 +2,7 @@
 
 [DBus (name = "app.drey.Highscore.Runner")]
 #if RUNNER
-internal class Highscore.SegaSaturn.Server : PlatformServer {
+public class Highscore.SegaSaturn.Server : PlatformServer {
     public Server (Runner runner) {
         Object (runner: runner);
     }
@@ -18,7 +18,7 @@ internal class Highscore.SegaSaturn.Server : PlatformServer {
     }
 }
 #else
-internal interface Highscore.SegaSaturn.Proxy : Object {
+public interface Highscore.SegaSaturn.Proxy : Object {
     public abstract async uint get_players () throws Error;
     public abstract async void set_controller (uint player, Hs.SegaSaturnController controller) throws Error;
 }

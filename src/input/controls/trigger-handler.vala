@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.TriggerHandler : ControlHandler {
+public class Highscore.TriggerHandler : ControlHandler {
     private const double STICK_DEADZONE = 0.1;
     private const double DIAGONAL_AREA = Math.PI / 6;
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal errordomain Highscore.VideoFilterError {
+public errordomain Highscore.VideoFilterError {
     INVALID_FILTER,
     DUPLICATE_PASS_NAME,
     DUPLICATE_TEXTURE,
@@ -24,7 +24,7 @@ internal errordomain Highscore.VideoFilterError {
     COMPILE_FAILURE,
 }
 
-internal class Highscore.VideoFilterDescription : Object {
+public class Highscore.VideoFilterDescription : Object {
     private static Regex? dimension_regex = null;
     private static Regex? dimension_px_regex = null;
     private static Regex? vec2_regex = null;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.ColorCorrectionPreference : Object {
+public class Highscore.ColorCorrectionPreference : Object {
     public delegate string GetValueNameFunc (int value);
     public delegate void BindSettingsFunc (
         Settings settings,

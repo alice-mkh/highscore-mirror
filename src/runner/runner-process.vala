@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.RunnerProcess : Object {
+public class Highscore.RunnerProcess : Object {
     private static string runner_path_override;
 
     public signal void stopped (string? error);

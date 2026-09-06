@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadMapStickPopover : GamepadMapPopover {
+public class Highscore.GamepadMapStickPopover : GamepadMapPopover {
     public Gamepad.Stick stick { get; construct; }
 
     private unowned Adw.ViewStack stack;

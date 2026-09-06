@@ -2,7 +2,7 @@
 
 using GL;
 
-internal class Highscore.GLTexture : Object {
+public class Highscore.GLTexture : Object {
     public int width { get; private set; }
     public int height { get; private set; }
     public bool is_dmabuf { get; private set; }

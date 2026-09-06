@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.Controller : Object {
+public abstract class Highscore.Controller : Object {
     public signal void bindings_changed ();
 
     public Hs.Platform platform { get; construct; }

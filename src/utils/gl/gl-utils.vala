@@ -3,7 +3,7 @@
 using GL;
 
 namespace Highscore.GLUtils {
-    internal void set_active_texture (uint i) requires (i < 32) {
+    public void set_active_texture (uint i) requires (i < 32) {
         const GLenum[] CONSTANTS = {
             GL_TEXTURE0,  GL_TEXTURE1,  GL_TEXTURE2,  GL_TEXTURE3,
             GL_TEXTURE4,  GL_TEXTURE5,  GL_TEXTURE6,  GL_TEXTURE7,
@@ -77,7 +77,7 @@ namespace Highscore.GLUtils {
         }
     }
 
-    internal string preprocess_glsl (File file) throws Error {
+    public string preprocess_glsl (File file) throws Error {
         var result = new GenericArray<string> ();
 
         preprocess_glsl_file (file, result);
@@ -85,7 +85,7 @@ namespace Highscore.GLUtils {
         return string.joinv ("\n", result.data);
     }
 
-    internal bool get_is_nvidia () {
+    public bool get_is_nvidia () {
         if (is_nvidia == null)
             is_nvidia = get_vendor () == "NVIDIA";
 

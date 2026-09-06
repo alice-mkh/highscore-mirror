@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/binding-row.ui")]
-internal class Highscore.BindingRow : Gtk.ListBoxRow {
+public class Highscore.BindingRow : Gtk.ListBoxRow {
     private const double TRIGGER_THRESHOLD = 0.8;
     private const double STICK_DEADZONE = 0.5;
     private const double DIAGONAL_AREA = Math.PI / 6;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.OverlayMenuAddin : Object, ActionMap {
+public abstract class Highscore.OverlayMenuAddin : Object, ActionMap {
     public signal void resume ();
 
     public MenuModel menu_model { get; protected set; }

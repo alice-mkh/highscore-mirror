@@ -2,7 +2,7 @@
 
 using GL;
 
-internal class Highscore.GLVertexBuffer {
+public class Highscore.GLVertexBuffer {
     private GLuint vbo;
 
     public GLVertexBuffer () {

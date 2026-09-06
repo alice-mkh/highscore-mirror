@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/video/preferences-video-page.ui")]
-internal class Highscore.PreferencesVideoPage : Adw.NavigationPage {
+public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
     public string console_video_filter { get; set; }
     public bool crop_overscan { get; set; }
     public DeinterlacingMode deinterlacing { get; set; }

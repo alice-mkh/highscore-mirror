@@ -2,7 +2,7 @@
 
 using GL;
 
-internal class Highscore.GLElementBuffer {
+public class Highscore.GLElementBuffer {
     private GLuint ebo;
 
     private int length;

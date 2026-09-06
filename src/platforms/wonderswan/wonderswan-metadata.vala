@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.WonderSwan.Metadata : Object, GameMetadata {
+public class Highscore.WonderSwan.Metadata : Object, GameMetadata {
     public bool vertical { get; set; }
 
     public Metadata (bool vertical) {

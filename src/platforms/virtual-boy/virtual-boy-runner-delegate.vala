@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
+public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     public StereoMode stereo_mode { get; set; }
     public bool gray_colors { get; set; }
 

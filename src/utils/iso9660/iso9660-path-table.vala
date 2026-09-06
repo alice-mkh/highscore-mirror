@@ -3,7 +3,7 @@
 // Documentation: https://wiki.osdev.org/ISO_9660
 
 namespace Highscore.ISO9660 {
-    internal struct PathTableEntry {
+    public struct PathTableEntry {
         uint8 data[255];
 
         public uint8 directory_id_length {

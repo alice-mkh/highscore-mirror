@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PcEngine.Platform : Highscore.Platform {
+public class Highscore.PcEngine.Platform : Highscore.Platform {
     construct {
         platform = PC_ENGINE;
         id = "pc-engine";

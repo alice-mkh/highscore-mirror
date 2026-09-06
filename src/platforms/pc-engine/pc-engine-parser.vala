@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PcEngine.Parser : GameParser {
+public class Highscore.PcEngine.Parser : GameParser {
     private string fingerprint;
 
     public Parser (Highscore.Platform platform, File file) {

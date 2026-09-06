@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Game : Object {
+public class Highscore.Game : Object {
     public string title { get; construct set; }
     public string default_title { get; construct; }
     public string uid { get; construct; }

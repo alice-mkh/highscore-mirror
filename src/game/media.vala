@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Media : Object {
+public class Highscore.Media : Object {
     public string uid { get; construct; }
     public File file { get; construct; }
     public string[] extra_paths { get; construct; }

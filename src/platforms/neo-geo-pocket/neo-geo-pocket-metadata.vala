@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.NeoGeoPocket.Metadata : Object, GameMetadata {
+public class Highscore.NeoGeoPocket.Metadata : Object, GameMetadata {
     public Metadata () {}
 
     public Metadata.empty () {}

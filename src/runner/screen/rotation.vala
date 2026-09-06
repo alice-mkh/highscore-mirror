@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.Rotation {
+public enum Highscore.Rotation {
     0_DEG,
     90_DEG,
     180_DEG,

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.MasterSystem.Metadata : Object, GameMetadata {
+public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     public uint64 id { get; set; }
 
     public Metadata (uint64 id) {

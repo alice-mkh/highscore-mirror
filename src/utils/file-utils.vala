@@ -3,7 +3,7 @@
 namespace Highscore.FileUtils {
     private const string HOST_PATH_ATTR = "xattr::document-portal.host-path";
 
-    internal File get_directory_safely (File parent, string initial_name, bool allow_existing) {
+    public File get_directory_safely (File parent, string initial_name, bool allow_existing) {
         int i = 0;
 
         while (true) {
@@ -26,7 +26,7 @@ namespace Highscore.FileUtils {
         }
     }
 
-    internal File try_get_host_file (File file) throws Error {
+    public File try_get_host_file (File file) throws Error {
         var info = file.query_info (
             HOST_PATH_ATTR,
             NONE
@@ -44,7 +44,7 @@ namespace Highscore.FileUtils {
         return host_file;
     }
 
-    internal void split_filename (string name, out string basename, out string extension) {
+    public void split_filename (string name, out string basename, out string extension) {
         var pos = name.last_index_of_char ('.');
 
         if (pos < 0) {
@@ -57,7 +57,7 @@ namespace Highscore.FileUtils {
         extension = name.substring (pos + 1);
     }
 
-    internal File replace_extension (File file, string new_extension) {
+    public File replace_extension (File file, string new_extension) {
         string basename;
 
         split_filename (file.get_basename (), out basename, null);
@@ -67,7 +67,7 @@ namespace Highscore.FileUtils {
         return parent.get_child (@"$basename.$new_extension");
     }
 
-    internal File get_file_with_unique_name (File parent, string initial_name) {
+    public File get_file_with_unique_name (File parent, string initial_name) {
         string initial_basename = "", extension = "";
         int i = 0;
 
@@ -91,7 +91,7 @@ namespace Highscore.FileUtils {
         }
     }
 
-    internal async void copy_recursively (File src, File dest) throws Error {
+    public async void copy_recursively (File src, File dest) throws Error {
         var src_type = src.query_file_type (NONE);
 
         if (src_type == DIRECTORY) {
@@ -114,7 +114,7 @@ namespace Highscore.FileUtils {
         }
     }
 
-    internal async void delete_recursively (File file) throws Error {
+    public async void delete_recursively (File file) throws Error {
         var src_type = file.query_file_type (NONE);
 
         if (src_type == DIRECTORY) {
@@ -133,7 +133,7 @@ namespace Highscore.FileUtils {
         yield file.delete_async ();
     }
 
-    internal void delete_recursively_sync (File file) throws Error {
+    public void delete_recursively_sync (File file) throws Error {
         var src_type = file.query_file_type (NONE);
 
         if (src_type == DIRECTORY) {
@@ -152,7 +152,7 @@ namespace Highscore.FileUtils {
         file.delete ();
     }
 
-    internal async File? find_common_parent (File[] files, File limit) throws Error {
+    public async File? find_common_parent (File[] files, File limit) throws Error {
         File? candidate = null;
 
         foreach (var file in files) {

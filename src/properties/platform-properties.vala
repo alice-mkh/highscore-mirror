@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.PlatformProperties : Adw.Bin {
+public class Highscore.PlatformProperties : Adw.Bin {
     public Game game { get; construct; }
 
     private inline PropertiesDialog get_dialog () {

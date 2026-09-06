@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.VirtualBoy.Platform : Highscore.Platform {
+public class Highscore.VirtualBoy.Platform : Highscore.Platform {
     construct {
         platform = VIRTUAL_BOY;
         id = "virtual-boy";

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
+public class Highscore.GameBoyAdvance.Platform : Highscore.Platform {
     construct {
         platform = GAME_BOY_ADVANCE;
         id = "game-boy-advance";

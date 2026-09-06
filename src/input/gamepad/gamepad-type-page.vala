@@ -52,7 +52,7 @@ private class Highscore.GamepadTypeItem : Gtk.FlowBoxChild {
 }
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-type-page.ui")]
-internal class Highscore.GamepadTypePage : Adw.NavigationPage {
+public class Highscore.GamepadTypePage : Adw.NavigationPage {
     public Gamepad gamepad { get; construct; }
     public GamepadType gamepad_type { get; set; }
 

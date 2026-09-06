@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.GameBoyAdvance.ColorCorrectionMode {
+public enum Highscore.GameBoyAdvance.ColorCorrectionMode {
     AGS101,
     ORIGINAL,
     DARK;
@@ -85,7 +85,7 @@ internal enum Highscore.GameBoyAdvance.ColorCorrectionMode {
     }
 }
 
-internal class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
+public class Highscore.GameBoyAdvance.ScreenSet : Highscore.ScreenSet {
     private ColorCorrectionMode color_correction_mode;
     private GameSettings settings;
 

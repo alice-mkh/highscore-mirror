@@ -21,7 +21,7 @@ private class Highscore.WelcomeGamepadDialog : Adw.Dialog {
 }
 
 [GtkTemplate (ui = "/app/drey/Highscore/welcome/welcome-gamepads-page.ui")]
-internal class Highscore.WelcomeGamepadsPage : WelcomePage {
+public class Highscore.WelcomeGamepadsPage : WelcomePage {
     public unowned bool has_gamepads { get; set; }
 
     [GtkChild]

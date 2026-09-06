@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/welcome/welcome-dialog.ui")]
-internal class Highscore.WelcomeDialog : Adw.Dialog {
+public class Highscore.WelcomeDialog : Adw.Dialog {
     public bool block_prev { get; set; }
 
     [GtkChild]

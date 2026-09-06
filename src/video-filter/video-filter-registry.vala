@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.VideoFilterRegistry : Object {
+public class Highscore.VideoFilterRegistry : Object {
     private static VideoFilterRegistry instance;
     private HashTable<string, VideoFilterDescription> filters;
 

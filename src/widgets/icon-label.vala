@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.IconLabel : Adw.Bin {
+public class Highscore.IconLabel : Adw.Bin {
     private static Regex icon_regex;
 
     public string label { get; set; }

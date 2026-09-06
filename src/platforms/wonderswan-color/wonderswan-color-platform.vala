@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
+public class Highscore.WonderSwanColor.Platform : WonderSwan.Platform {
     construct {
         platform = WONDERSWAN_COLOR;
         id = "wonderswan-color";

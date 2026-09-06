@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.InputDeviceManager : Object {
+public class Highscore.InputDeviceManager : Object {
     public const uint N_PLAYERS = 5;
 
     public signal void device_changed (uint player);

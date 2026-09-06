@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
+public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
     public class Item : Object {
         public string id { get; set; }
         public string name { get; set; }

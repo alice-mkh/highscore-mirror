@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.Atari7800.SnapshotMetadata : SnapshotPlatformMetadata {
+public class Highscore.Atari7800.SnapshotMetadata : SnapshotPlatformMetadata {
     public Hs.Atari7800Difficulty left_difficulty { get; set; }
     public Hs.Atari7800Difficulty right_difficulty { get; set; }
 

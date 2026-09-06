@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.WonderSwan.OrientationButton : Adw.Bin {
+public class Highscore.WonderSwan.OrientationButton : Adw.Bin {
     public bool rotated { get; set; }
 
     private Gtk.Button button;

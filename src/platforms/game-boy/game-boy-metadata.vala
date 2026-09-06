@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GameBoy.Metadata : Object, GameMetadata {
+public class Highscore.GameBoy.Metadata : Object, GameMetadata {
     public string title { get; set; }
     public bool supports_sgb { get; set; }
     public bool supports_gbc { get; set; }

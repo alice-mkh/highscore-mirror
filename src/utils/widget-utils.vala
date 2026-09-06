@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 namespace Highscore.WidgetUtils {
-    internal async void change_stack_child (Gtk.Stack stack, Gtk.Widget child) {
+    public async void change_stack_child (Gtk.Stack stack, Gtk.Widget child) {
         if (stack.visible_child == child)
             return;
 
@@ -28,13 +28,13 @@ namespace Highscore.WidgetUtils {
         stack.disconnect (signal2);
     }
 
-    internal async void change_stack_child_by_name (Gtk.Stack stack, string name) {
+    public async void change_stack_child_by_name (Gtk.Stack stack, string name) {
         var child = stack.get_child_by_name (name);
 
         yield change_stack_child (stack, child);
     }
 
-    internal Adw.Dialog? get_visible_dialog (Gtk.Window window) {
+    public Adw.Dialog? get_visible_dialog (Gtk.Window window) {
         if (window is Adw.ApplicationWindow) {
             var w = window as Adw.ApplicationWindow;
 
@@ -50,7 +50,7 @@ namespace Highscore.WidgetUtils {
         return null;
     }
 
-    internal Gtk.ListItemFactory create_separator_header_factory () {
+    public Gtk.ListItemFactory create_separator_header_factory () {
         var factory = new Gtk.SignalListItemFactory ();
 
         factory.setup.connect (object => {
@@ -69,11 +69,11 @@ namespace Highscore.WidgetUtils {
         return factory;
     }
 
-    internal inline bool get_reduce_motion (Gtk.Widget widget) {
+    public inline bool get_reduce_motion (Gtk.Widget widget) {
         return widget.get_settings ().gtk_interface_reduced_motion == REDUCE;
     }
 
-    internal void show_toast (Gtk.Widget widget, Adw.Toast toast) {
+    public void show_toast (Gtk.Widget widget, Adw.Toast toast) {
         var overlay = widget.get_ancestor (typeof (Adw.ToastOverlay)) as Adw.ToastOverlay;
 
         assert (overlay != null);
@@ -96,7 +96,7 @@ namespace Highscore.WidgetUtils {
         }
     }
 
-    internal void push_page (Gtk.Widget widget, Adw.NavigationPage page) {
+    public void push_page (Gtk.Widget widget, Adw.NavigationPage page) {
         var view = find_navigation_view (widget);
 
         assert (view != null);
@@ -104,7 +104,7 @@ namespace Highscore.WidgetUtils {
         view.push (page);
     }
 
-    internal inline void toggle_css_class (Gtk.Widget widget, string css_class, bool enabled) {
+    public inline void toggle_css_class (Gtk.Widget widget, string css_class, bool enabled) {
         if (enabled)
             widget.add_css_class (css_class);
         else
@@ -114,7 +114,7 @@ namespace Highscore.WidgetUtils {
     // Same thing as what AdwActionRow and AdwButtonRow do
     // GtkListBoxRow doesn't know about its own activations, it's emitted on the
     // list it's in. So, listen to that and transfer it back.
-    internal void setup_row_activate_signal (Gtk.ListBoxRow row, string signal_name) {
+    public void setup_row_activate_signal (Gtk.ListBoxRow row, string signal_name) {
         row.notify["parent"].connect (() => {
             var prev_parent = row.get_data<Gtk.ListBox?> ("parent-listbox");
 
@@ -153,7 +153,7 @@ namespace Highscore.WidgetUtils {
     }
 
     // HACK: Don't try this at home. We could have this cleanly in AdwSidebar directly
-    internal void set_sidebar_compact (Adw.Sidebar sidebar, bool compact) {
+    public void set_sidebar_compact (Adw.Sidebar sidebar, bool compact) {
         if (sidebar.mode != SIDEBAR)
             return;
 
@@ -202,7 +202,7 @@ namespace Highscore.WidgetUtils {
         WidgetUtils.toggle_css_class (sidebar, "compact", compact);
     }
 
-    internal bool is_window_round (Gtk.Root root) {
+    public bool is_window_round (Gtk.Root root) {
         if (unlikely (!(root is Gtk.Window) || !root.get_realized ()))
             return false;
 
@@ -236,7 +236,7 @@ namespace Highscore.WidgetUtils {
     }
 
     // Replicate AdwDialog sizing so we can calculate the maximum available size for animations
-    internal void get_max_dialog_size (Adw.Dialog dialog, out int out_width, out int out_height) {
+    public void get_max_dialog_size (Adw.Dialog dialog, out int out_width, out int out_height) {
         if (dialog.parent != null && dialog.parent is Gtk.Window) {
             out_width = out_height = int.MAX;
             return;

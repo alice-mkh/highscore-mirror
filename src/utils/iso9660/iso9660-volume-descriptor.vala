@@ -3,11 +3,11 @@
 // Documentation: https://wiki.osdev.org/ISO_9660
 
 namespace Highscore.ISO9660 {
-    internal struct DecDateTime {
+    public struct DecDateTime {
         uint8 data[17];
     }
 
-    internal struct VolumeDescriptor {
+    public struct VolumeDescriptor {
         uint8 data[2048];
 
         public uint8 type_code {
@@ -23,7 +23,7 @@ namespace Highscore.ISO9660 {
         }
     }
 
-    internal struct PrimaryVolumeDescriptor : VolumeDescriptor {
+    public struct PrimaryVolumeDescriptor : VolumeDescriptor {
         public string system_id {
             owned get { return sanitize_string ((char[]) &data[8], 32); }
         }

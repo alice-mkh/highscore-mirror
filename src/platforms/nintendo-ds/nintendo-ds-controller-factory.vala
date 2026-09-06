@@ -93,7 +93,7 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
     }
 }
 
-internal class Highscore.NintendoDs.ControllerFactory : Highscore.ControllerFactory {
+public class Highscore.NintendoDs.ControllerFactory : Highscore.ControllerFactory {
     public ControllerFactory (Game? game) {
         Object (game: game);
     }

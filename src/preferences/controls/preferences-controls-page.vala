@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/controls/preferences-controls-page.ui")]
-internal class Highscore.PreferencesControlsPage : Adw.NavigationPage {
+public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     private const int N_BUILTIN_GROUPS = 1;
 
     public Game? game { get; construct; }

@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/widgets/progress-dialog.ui")]
-internal class Highscore.ProgressDialog : Adw.AlertDialog {
+public class Highscore.ProgressDialog : Adw.AlertDialog {
     public Cancellable cancellable { get; construct; }
     public double progress { get; set; }
 

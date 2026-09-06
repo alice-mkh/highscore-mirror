@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadController : Object {
+public class Highscore.GamepadController : Object {
     private const int REPEAT_DELAY = 200;
     private const int REPEAT_INTERVAL_SLOW = 250;
     private const int REPEAT_INTERVAL_FAST = 50;

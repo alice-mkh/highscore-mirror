@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.OverlayView : Adw.Bin {
+public class Highscore.OverlayView : Adw.Bin {
     public signal bool get_control_enabled (string control);
     public signal void button_pressed (string element);
     public signal void button_released (string element);

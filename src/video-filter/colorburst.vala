@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal struct Highscore.Colorburst {
+public struct Highscore.Colorburst {
     double cycle_length;
     double line_offset;
     double frame_offset;

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal enum Highscore.Region {
+public enum Highscore.Region {
     ASIA,
     NORTH_AMERICA,
     EUROPE,
@@ -74,7 +74,7 @@ internal enum Highscore.Region {
 namespace Highscore.RegionUtils {
     private Region? current;
 
-    internal Region? determine_current () {
+    public Region? determine_current () {
         var settings = new Settings ("app.drey.Highscore");
         var region_str = settings.get_string ("region");
 
@@ -89,7 +89,7 @@ namespace Highscore.RegionUtils {
         return region;
     }
 
-    internal Region get_auto () {
+    public Region get_auto () {
         /* Translators: this string determines which region will the Auto
            setting use. Regions determine platform names, for example,
            whether it's Mega Drive or Sega Genesis.
@@ -111,7 +111,7 @@ namespace Highscore.RegionUtils {
         return NORTH_AMERICA;
     }
 
-    internal Region get_current () {
+    public Region get_current () {
         if (unlikely (current == null)) {
             current = determine_current ();
 

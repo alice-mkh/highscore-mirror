@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/display-page.ui")]
-internal class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
+public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private const int AUTOSAVE_DELAY_MS = 5 * 60 * 1000;
 
     public signal void error ();

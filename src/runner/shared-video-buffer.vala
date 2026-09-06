@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
+public class Highscore.SharedVideoBuffer : Object, FileDescriptorBased {
     public const uint MAX_FRAME_NUMBER = 1000;
 
     private int fd;

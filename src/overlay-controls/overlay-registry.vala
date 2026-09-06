@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.OverlayRegistry : Object {
+public class Highscore.OverlayRegistry : Object {
     private static OverlayRegistry instance;
 
     private HashTable<string, OverlayDescription> overlays;

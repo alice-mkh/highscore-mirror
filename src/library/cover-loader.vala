@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.CoverLoader : Object {
+public class Highscore.CoverLoader : Object {
     private const float DIMMING = 0.2f;
     private const float SATURATION = 1.5f;
 

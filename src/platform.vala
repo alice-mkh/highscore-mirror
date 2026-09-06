@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.Platform : Object {
+public abstract class Highscore.Platform : Object {
     public Hs.Platform platform { get; protected set; }
     public string id { get; protected set; }
     public string name { get; protected set; }

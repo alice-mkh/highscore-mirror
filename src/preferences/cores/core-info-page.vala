@@ -1,7 +1,7 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 [GtkTemplate (ui = "/app/drey/Highscore/preferences/cores/core-info-page.ui")]
-internal class Highscore.CoreInfoPage : Adw.NavigationPage {
+public class Highscore.CoreInfoPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.ActionRow version_row;
     [GtkChild]

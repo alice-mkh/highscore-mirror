@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.GamepadManager : Object {
+public class Highscore.GamepadManager : Object {
     private static GamepadManager instance;
 
     private Manette.Monitor monitor;

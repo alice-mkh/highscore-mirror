@@ -1,15 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal errordomain Highscore.ScreenshotError {
+public errordomain Highscore.ScreenshotError {
     NOT_A_DIRECTORY,
 }
 
-internal enum Highscore.ScreenshotType {
+public enum Highscore.ScreenshotType {
     UNSCALED,
     FILTERED,
 }
 
-internal class Highscore.Screenshot : Object {
+public class Highscore.Screenshot : Object {
     public Game game { get; construct; }
     public ScreenshotType screenshot_type { get; construct; }
 

@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal abstract class Highscore.ControllerFactory : Object {
+public abstract class Highscore.ControllerFactory : Object {
     public Hs.Platform platform { get; protected set; }
     public Game? game { get; construct; }
     public uint n_players { get; protected set; default = 1; }

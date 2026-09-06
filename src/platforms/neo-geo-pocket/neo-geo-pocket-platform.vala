@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
+public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
     construct {
         platform = NEO_GEO_POCKET;
         id = "neo-geo-pocket";

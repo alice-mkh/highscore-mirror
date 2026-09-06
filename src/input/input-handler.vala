@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-internal class Highscore.InputHandler : Object {
+public class Highscore.InputHandler : Object {
     public signal void home_pressed ();
     public signal void pointer_input_changed ();
     public signal void controller_changed (uint player);
