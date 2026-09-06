@@ -138,7 +138,6 @@ highscore_vala_args = [
 runner_c_args = [
   '-DRUNNER',
   '-DG_LOG_DOMAIN="Highscore-Runner"',
-  '-Wno-unused-parameter',
 ]
 
 runner_vala_args = [
