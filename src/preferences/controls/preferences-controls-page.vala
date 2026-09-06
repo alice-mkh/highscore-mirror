@@ -65,7 +65,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
 
         if (likely (state_settings.get_user_value ("last-input-device") != null)) {
             var last_input_device = state_settings.get_string ("last-input-device");
-            var model = device_row.model as ControlsDevicesModel;
+            var model = device_row.model as InputDevicesModel;
             uint position = model.find (last_input_device);
 
             if (position != Gtk.INVALID_LIST_POSITION)
@@ -164,7 +164,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         if (config == null)
             return;
 
-        var item = device_row.selected_item as ControlsDevicesModel.Item;
+        var item = device_row.selected_item as InputDevicesModel.Item;
 
         if (item.gamepad != null) {
             if (gamepad != null) {

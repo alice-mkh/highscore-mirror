@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ControlsDevicesModel : Object, ListModel, Gtk.SectionModel {
+public class Highscore.InputDevicesModel : Object, ListModel, Gtk.SectionModel {
     public const uint N_BUILTIN = 1;
 
     public class Item : Object {
@@ -39,7 +39,7 @@ public class Highscore.ControlsDevicesModel : Object, ListModel, Gtk.SectionMode
         model_changed (0, 0, gamepads.get_n_items ());
     }
 
-    ~ControlsDevicesModel () {
+    ~InputDevicesModel () {
         gamepads.items_changed.disconnect (model_changed);
     }
 

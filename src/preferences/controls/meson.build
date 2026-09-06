@@ -1,7 +1,7 @@
 highscore_sources += files([
   'binding-row.vala',
   'controller-selector.vala',
-  'controls-devices-model.vala',
+  'input-devices-model.vala',
   'layer-row.vala',
   'preferences-controls-page.vala',
 ])

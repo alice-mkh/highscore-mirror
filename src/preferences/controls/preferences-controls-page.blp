@@ -346,10 +346,10 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
           Adw.ComboRow device_row {
             title: _("Input Device");
             use-subtitle: true;
-            expression: expr item as <$HighscoreControlsDevicesModelItem>.name;
+            expression: expr item as <$HighscoreInputDevicesModelItem>.name;
             notify::selected => $notify_device_cb();
 
-            model: $HighscoreControlsDevicesModel {};
+            model: $HighscoreInputDevicesModel {};
 
             header-factory: BuilderListItemFactory {
               template ListHeader {
