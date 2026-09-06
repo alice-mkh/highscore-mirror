@@ -436,9 +436,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
             if (is_active)
                 rgba.alpha *= info.dimmed ? 0.5f : 0.7f;
             else if (interactive && info == hovered_element)
-                rgba.alpha *= info.dimmed ? 0.4f : 0.85f;
+                rgba.alpha *= info.dimmed ? 0.65f : 0.85f;
             else if (info.dimmed)
-                rgba.alpha *= 0.3f;
+                rgba.alpha *= 0.4f;
 
             draw_element (snapshot, info.id, rgba, info.get_transform (this));
         }
