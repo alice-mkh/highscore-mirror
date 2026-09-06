@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-05 12:57+0000\n"
-"PO-Revision-Date: 2026-09-05 20:22+0300\n"
+"POT-Creation-Date: 2026-09-06 13:27+0000\n"
+"PO-Revision-Date: 2026-09-06 18:49+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -298,6 +298,7 @@ msgstr "Гравець %u"
 
 #: src/display/overlay-menu/controls/controls-preview.vala:117
 #: src/input/input-device-manager.vala:46
+#: src/preferences/controls/input-devices-model.vala:38
 #: src/preferences/input/input-device-row.vala:59
 msgid "Keyboard"
 msgstr "Клавіатура"
@@ -319,22 +320,22 @@ msgstr "Використовувати екранні засоби керува�
 msgid "No Controller"
 msgstr "Немає контролера"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:384
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:386
 msgid "Open Menu"
 msgstr "Відкрити меню"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:467
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:469
 msgid "Face Buttons"
 msgstr "Кнопки переднього боку"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:475
-#: src/input/controls-config.vala:225
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:477
+#: src/input/controls-config.vala:223
 #: src/platforms/nintendo-64/nintendo-64-controller-factory.vala:39
 msgid "C Buttons"
 msgstr "Кнопки C"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:585
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:594
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:587
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:596
 msgid "Pointer"
 msgstr "Вказівник"
 
@@ -391,11 +392,11 @@ msgstr "Знімки вікон"
 msgid "Not a firmware"
 msgstr "Не є мікропрограмою"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:226
 msgid "Control Pad and L"
 msgstr "Контрольний пульт і L"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:229
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -408,7 +409,7 @@ msgstr "Контрольний пульт і L"
 msgid "Right Stick"
 msgstr "Правий стік"
 
-#: src/input/controls-config.vala:234
+#: src/input/controls-config.vala:232
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -786,6 +787,7 @@ msgstr "Спробувати інші критерії пошуку"
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
 #: src/preferences/controls/binding-row.blp:22
+#: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
 msgstr "Немає"
@@ -885,6 +887,7 @@ msgid "Scanning…"
 msgstr "Сканування…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1013
+#: src/preferences/controls/layer-row.vala:152
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -2317,21 +2320,65 @@ msgstr "Показати у «Файлах»"
 msgid "Extracting Firmware Backup"
 msgstr "Видобування резервної копії мікропрограми"
 
-#: src/preferences/controls/binding-row.blp:36
-msgid "Press a Key"
-msgstr "Натисніть клавішу"
-
-#: src/preferences/controls/binding-row.blp:52
+#: src/preferences/controls/binding-row.blp:51
 msgid "_Clear"
 msgstr "_Очистити"
 
-#: src/preferences/controls/binding-row.blp:57
+#: src/preferences/controls/binding-row.blp:56
 msgid "_Add Key"
 msgstr "_Додати клавішу"
 
-#: src/preferences/controls/binding-row.blp:63
+#: src/preferences/controls/binding-row.blp:62
 msgid "_Add Control"
 msgstr "_Додати керування"
+
+#: src/preferences/controls/binding-row.vala:412
+#: src/preferences/controls/layer-row.blp:51
+#| msgid "Paddle Control"
+msgid "Press a control"
+msgstr "Натисніть засіб керування"
+
+#: src/preferences/controls/binding-row.vala:416
+#| msgid "Press a Key"
+msgid "Press a key"
+msgstr "Натисніть клавішу"
+
+#: src/preferences/controls/layer-row.vala:53
+#| msgid "Use Default"
+msgid "Default"
+msgstr "Типовий"
+
+#: src/preferences/controls/layer-row.vala:149
+#: src/snapshot/snapshot-row.vala:52
+msgid "Rename"
+msgstr "Перейменувати"
+
+#: src/preferences/controls/layer-row.vala:149
+#: src/snapshot/snapshot-row.vala:50
+#, c-format
+msgid "Enter new name for %s"
+msgstr "Введіть нову назву %s"
+
+#: src/preferences/controls/layer-row.vala:153
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
+#: src/snapshot/snapshot-row.vala:55
+msgid "_Rename"
+msgstr "Перей_менувати"
+
+#: src/preferences/controls/layer-row.vala:161
+#: src/properties/properties-main-page.vala:91
+#: src/snapshot/snapshot-row.vala:64
+msgid "Enter Name"
+msgstr "Введіть назву"
+
+#: src/preferences/controls/layer-row.blp:67
+#| msgid "Rename"
+msgid "Rename…"
+msgstr "Перейменувати…"
+
+#: src/preferences/controls/layer-row.blp:72
+msgid "_Remove"
+msgstr "В_илучити"
 
 #: src/preferences/controls/preferences-controls-page.blp:6
 #: src/preferences/preferences-dialog.blp:53
@@ -2353,7 +2400,38 @@ msgstr "Повернути типові значення"
 msgid "_Reset"
 msgstr "С_кинути"
 
-#: src/preferences/controls/preferences-controls-page.vala:329
+#: src/preferences/controls/preferences-controls-page.blp:347
+#| msgid "Input Devices"
+msgid "Input Device"
+msgstr "Пристрій введення"
+
+#: src/preferences/controls/preferences-controls-page.blp:365
+#| msgid "Layer 1"
+msgid "Layers"
+msgstr "Шари"
+
+#: src/preferences/controls/preferences-controls-page.vala:289
+msgid "New Layer…"
+msgstr "Створити шар…"
+
+#: src/preferences/controls/preferences-controls-page.vala:346
+#| msgid "Layer 1"
+msgid "New Layer"
+msgstr "Новий шар"
+
+#: src/preferences/controls/preferences-controls-page.vala:678
+#, c-format
+#| msgid "Connect the gamepad to remap controls"
+msgid "Connect %s to change controls"
+msgstr "З'єднайте %s для зміни засобів керування"
+
+#: src/preferences/controls/preferences-controls-page.vala:689
+#, c-format
+#| msgid "Press a key or Escape to cancel"
+msgid "Press a control or %s button to cancel"
+msgstr "Натисніть засіб керування або кнопку %s для скасування"
+
+#: src/preferences/controls/preferences-controls-page.vala:695
 msgid "Press a key or Escape to cancel"
 msgstr "Натисніть якусь клавішу або Escape, щоб скасувати"
 
@@ -2448,7 +2526,6 @@ msgid "Optional"
 msgstr "Необов'язкове"
 
 #: src/preferences/firmware/preferences-firmware-page.blp:47
-#| msgid "_Install Firmware"
 msgid "Install Firmware"
 msgstr "Встановити мікропрограму"
 
@@ -2728,16 +2805,6 @@ msgstr "Змінити заголовок"
 msgid "Enter a new title for this game"
 msgstr "Введіть нову назву для цієї гри"
 
-#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
-#: src/snapshot/snapshot-row.vala:55
-msgid "_Rename"
-msgstr "Перей_менувати"
-
-#: src/properties/properties-main-page.vala:91
-#: src/snapshot/snapshot-row.vala:64
-msgid "Enter Name"
-msgstr "Введіть назву"
-
 #: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr "Скинути заголовок"
@@ -2819,15 +2886,6 @@ msgstr "Більше"
 #: src/snapshot/snapshot-row.vala:48
 msgid "Enter a name for this snapshot"
 msgstr "Введіть назву для цього знімка"
-
-#: src/snapshot/snapshot-row.vala:50
-#, c-format
-msgid "Enter new name for %s"
-msgstr "Введіть нову назву %s"
-
-#: src/snapshot/snapshot-row.vala:52
-msgid "Rename"
-msgstr "Перейменувати"
 
 #: src/snapshot/snapshot-row.vala:110
 msgid "Quick Save"
@@ -3379,9 +3437,6 @@ msgstr "Додано гру"
 #~ msgid "Game Boy Pocket (MGB) boot ROM"
 #~ msgstr "Game Boy Pocket (MGB) завантажувальний ROM"
 
-#~ msgid "Use Default"
-#~ msgstr "Використати типові"
-
 #~ msgid "Show the current version of Highscore"
 #~ msgstr "Показати поточну версію «Highscore»"
 
@@ -3608,9 +3663,6 @@ msgstr "Додано гру"
 
 #~ msgid "Sprite Colors"
 #~ msgstr "Кольори спрайтів"
-
-#~ msgid "Layer 1"
-#~ msgstr "Шар 1"
 
 #~ msgid "Layer 2"
 #~ msgstr "Шар 2"
@@ -4649,9 +4701,6 @@ msgstr "Додано гру"
 
 #~ msgid "Add selected games to a collection"
 #~ msgstr "Додати позначені ігри до збірки"
-
-#~ msgid "_Remove"
-#~ msgstr "В_илучити"
 
 #~ msgid "Remove selected games from this collection"
 #~ msgstr "Вилучити позначені ігри з цієї збірки"
