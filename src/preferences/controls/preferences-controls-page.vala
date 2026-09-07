@@ -25,7 +25,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
     [GtkChild]
     private unowned Adw.PreferencesGroup layers_group;
     [GtkChild]
-    private unowned ControlsDiagram diagram;
+    private unowned ControllerDiagram diagram;
 
     private HashTable<string, Adw.PreferencesGroup> groups;
     private BindingRow[] rows;
