@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-01 09:39+0000\n"
-"PO-Revision-Date: 2026-09-02 06:34+0200\n"
+"POT-Creation-Date: 2026-09-06 13:27+0000\n"
+"PO-Revision-Date: 2026-09-07 07:17+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -67,7 +67,7 @@ msgstr "კონტროლის შეცვლა"
 
 #: src/display/display-page.blp:88 src/display/display-page.blp:152
 #: src/display/display-page.blp:284 src/library/library-page.blp:5
-#: src/preferences/general/preferences-general-page.blp:16
+#: src/preferences/general/preferences-general-page.blp:21
 msgid "Library"
 msgstr "ბიბლიოთეკა"
 
@@ -176,11 +176,11 @@ msgstr ""
 
 #: src/display/display-page.vala:645
 msgid "Install _Firmware"
-msgstr ""
+msgstr "მიკროკოდის და_ყენება"
 
 #: src/display/display-page.vala:652 src/application.vala:375
 msgid "Unable to run the game"
-msgstr ""
+msgstr "თამაშის გაშვება შეუძლებელია"
 
 #: src/display/display-page.vala:653
 #, c-format
@@ -202,7 +202,7 @@ msgstr ""
 
 #: src/display/display-page.vala:824
 msgid "Install _Extension"
-msgstr ""
+msgstr "გაფართოებ_ის დაყენება"
 
 #: src/display/display-page.vala:837
 #, c-format
@@ -225,7 +225,7 @@ msgstr "მონაცემების შენახვა და გაჩ
 
 #: src/display/display-page.vala:985
 msgid "Game Powered Off"
-msgstr ""
+msgstr "თამაში გამორთულია"
 
 #: src/display/display-page.vala:986
 msgid "Press Restart to continue"
@@ -295,6 +295,7 @@ msgstr "მოთამაშე %u"
 
 #: src/display/overlay-menu/controls/controls-preview.vala:117
 #: src/input/input-device-manager.vala:46
+#: src/preferences/controls/input-devices-model.vala:38
 #: src/preferences/input/input-device-row.vala:59
 msgid "Keyboard"
 msgstr "კლავიატურა"
@@ -316,22 +317,22 @@ msgstr ""
 msgid "No Controller"
 msgstr "კონტროლერის გარესე"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:382
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:386
 msgid "Open Menu"
 msgstr "მენიუს გახსნა"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:465
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:469
 msgid "Face Buttons"
 msgstr ""
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:473
-#: src/input/controls-config.vala:225
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:477
+#: src/input/controls-config.vala:223
 #: src/platforms/nintendo-64/nintendo-64-controller-factory.vala:39
 msgid "C Buttons"
 msgstr "C ღილაკები"
 
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:577
-#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:586
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:587
+#: src/display/overlay-menu/controls/controls-preview-gamepad.vala:596
 msgid "Pointer"
 msgstr "კურსორი"
 
@@ -388,11 +389,11 @@ msgstr "ეკრანის ანაბეჭდები"
 msgid "Not a firmware"
 msgstr "მიკროკოდი არაა"
 
-#: src/input/controls-config.vala:228
+#: src/input/controls-config.vala:226
 msgid "Control Pad and L"
 msgstr "Control Pad და ღილაკი L"
 
-#: src/input/controls-config.vala:231
+#: src/input/controls-config.vala:229
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:165
 #: src/input/gamepad/types/gamepad-type-sony.vala:54
 #: src/input/gamepad/types/gamepad-type-stadia.vala:36
@@ -405,7 +406,7 @@ msgstr "Control Pad და ღილაკი L"
 msgid "Right Stick"
 msgstr "მარჯვენა სტიკი"
 
-#: src/input/controls-config.vala:234
+#: src/input/controls-config.vala:232
 #: src/input/gamepad/types/gamepad-type-sony.vala:27
 #: src/input/gamepad/types/gamepad-type-steam-deck.vala:11
 #: src/input/gamepad/types/gamepad-type-xbox.vala:37
@@ -783,12 +784,13 @@ msgstr "სცადეთ სხვა ძებნა"
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
 #: src/preferences/controls/binding-row.blp:22
+#: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
 msgstr "არცერთი"
 
 #: src/input/input-device-manager.vala:58
-#: src/preferences/general/preferences-general-page.vala:97
+#: src/preferences/general/preferences-general-page.vala:99
 #, c-format
 msgid "Auto (%s)"
 msgstr "ავტო (%s)"
@@ -882,6 +884,7 @@ msgid "Scanning…"
 msgstr "სკანირება…"
 
 #: src/library/library-page.blp:65 src/library/library-page.vala:1013
+#: src/preferences/controls/layer-row.vala:152
 #: src/properties/properties-main-page.vala:80
 #: src/snapshot/snapshot-row.vala:54 src/welcome/welcome-library-page.blp:80
 #: src/widgets/progress-dialog.blp:23
@@ -1324,7 +1327,7 @@ msgstr "მოდელი"
 #: src/platforms/master-system/master-system-properties.blp:13
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:14
-#: src/preferences/general/preferences-general-page.blp:76
+#: src/preferences/general/preferences-general-page.blp:81
 msgid "Requires restart"
 msgstr "საჭიროებს გადატვირთვას"
 
@@ -1786,7 +1789,6 @@ msgstr "ღილაკიⅠ"
 
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:24
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:77
-#| msgid "Button 1"
 msgid "Button Ⅱ"
 msgstr "ღილაკი Ⅱ"
 
@@ -1800,22 +1802,18 @@ msgid "Arcade Pad 6"
 msgstr "Arcade Pad 6"
 
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:78
-#| msgid "Button 1"
 msgid "Button Ⅲ"
 msgstr "ღილაკი Ⅲ"
 
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:79
-#| msgid "Button 1"
 msgid "Button Ⅳ"
 msgstr "ღილაკი Ⅳ"
 
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:80
-#| msgid "Button 1"
 msgid "Button Ⅴ"
 msgstr "ღილაკი Ⅴ"
 
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:81
-#| msgid "Button 1"
 msgid "Button Ⅵ"
 msgstr "ღილაკი Ⅵ"
 
@@ -2298,21 +2296,61 @@ msgstr "ფაილებში ჩვენება"
 msgid "Extracting Firmware Backup"
 msgstr ""
 
-#: src/preferences/controls/binding-row.blp:36
-msgid "Press a Key"
-msgstr "დააჭირეთ ღილაკს"
-
-#: src/preferences/controls/binding-row.blp:52
+#: src/preferences/controls/binding-row.blp:51
 msgid "_Clear"
 msgstr "_გასუფთავება"
 
-#: src/preferences/controls/binding-row.blp:57
+#: src/preferences/controls/binding-row.blp:56
 msgid "_Add Key"
 msgstr "ღილ_აკის დამატება"
 
-#: src/preferences/controls/binding-row.blp:63
+#: src/preferences/controls/binding-row.blp:62
 msgid "_Add Control"
 msgstr "მმართველის დ_ამატება"
+
+#: src/preferences/controls/binding-row.vala:412
+#: src/preferences/controls/layer-row.blp:51
+msgid "Press a control"
+msgstr "დააჭირეთ ღილაკს Control"
+
+#: src/preferences/controls/binding-row.vala:416
+msgid "Press a key"
+msgstr "დააჭირეთ ღილაკს"
+
+#: src/preferences/controls/layer-row.vala:53
+msgid "Default"
+msgstr "ნაგულისხმევი"
+
+#: src/preferences/controls/layer-row.vala:149
+#: src/snapshot/snapshot-row.vala:52
+msgid "Rename"
+msgstr "სახელის გადარქმევა"
+
+#: src/preferences/controls/layer-row.vala:149
+#: src/snapshot/snapshot-row.vala:50
+#, c-format
+msgid "Enter new name for %s"
+msgstr ""
+
+#: src/preferences/controls/layer-row.vala:153
+#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
+#: src/snapshot/snapshot-row.vala:55
+msgid "_Rename"
+msgstr "_სახელის გადარქმევა"
+
+#: src/preferences/controls/layer-row.vala:161
+#: src/properties/properties-main-page.vala:91
+#: src/snapshot/snapshot-row.vala:64
+msgid "Enter Name"
+msgstr ""
+
+#: src/preferences/controls/layer-row.blp:67
+msgid "Rename…"
+msgstr "სახელის გადარქმევა…"
+
+#: src/preferences/controls/layer-row.blp:72
+msgid "_Remove"
+msgstr "_წაშლა"
 
 #: src/preferences/controls/preferences-controls-page.blp:6
 #: src/preferences/preferences-dialog.blp:53
@@ -2334,7 +2372,33 @@ msgstr "ნაგულისხმევზე ჩამოყრა"
 msgid "_Reset"
 msgstr "ჩამოყ_რა"
 
-#: src/preferences/controls/preferences-controls-page.vala:365
+#: src/preferences/controls/preferences-controls-page.blp:347
+msgid "Input Device"
+msgstr "შეყვანის მოწყობილობა"
+
+#: src/preferences/controls/preferences-controls-page.blp:365
+msgid "Layers"
+msgstr "ფენები"
+
+#: src/preferences/controls/preferences-controls-page.vala:289
+msgid "New Layer…"
+msgstr ""
+
+#: src/preferences/controls/preferences-controls-page.vala:346
+msgid "New Layer"
+msgstr "ახალი ფენა"
+
+#: src/preferences/controls/preferences-controls-page.vala:678
+#, c-format
+msgid "Connect %s to change controls"
+msgstr "კონტროლის ელემენტების შესაცვლელად დაუკავშირდით %s-ს"
+
+#: src/preferences/controls/preferences-controls-page.vala:689
+#, c-format
+msgid "Press a control or %s button to cancel"
+msgstr ""
+
+#: src/preferences/controls/preferences-controls-page.vala:695
 msgid "Press a key or Escape to cancel"
 msgstr ""
 
@@ -2416,31 +2480,31 @@ msgstr "აკლია"
 msgid "Auto"
 msgstr "ავტო"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:19
+#: src/preferences/firmware/preferences-firmware-page.blp:14
 msgid "Drop Firmware to Install"
 msgstr ""
 
-#: src/preferences/firmware/preferences-firmware-page.blp:24
+#: src/preferences/firmware/preferences-firmware-page.blp:31
 msgid "Required"
 msgstr "აუცილებელია"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:30
+#: src/preferences/firmware/preferences-firmware-page.blp:36
 msgid "Optional"
 msgstr "არასავალდებულო"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:44
-msgid "_Install Firmware"
-msgstr "მ_იკროკოდის დაყენება"
+#: src/preferences/firmware/preferences-firmware-page.blp:47
+msgid "Install Firmware"
+msgstr "მიკროკოდის დაყენება"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:69
+#: src/preferences/firmware/preferences-firmware-page.vala:95
 msgid "Select Firmware"
 msgstr "აირჩიეთ მიკროკოდი"
 
-#: src/preferences/firmware/preferences-firmware-page.vala:95
+#: src/preferences/firmware/preferences-firmware-page.vala:121
 msgid "Replaced existing firmware"
 msgstr ""
 
-#: src/preferences/firmware/preferences-firmware-page.vala:100
+#: src/preferences/firmware/preferences-firmware-page.vala:126
 #, c-format
 msgid "Error installing: %s"
 msgstr ""
@@ -2450,57 +2514,61 @@ msgstr ""
 msgid "General"
 msgstr "ზოგადი"
 
-#: src/preferences/general/preferences-general-page.blp:19
+#: src/preferences/general/preferences-general-page.blp:16
+msgid "Restart to apply changes"
+msgstr ""
+
+#: src/preferences/general/preferences-general-page.blp:24
 msgid "Library Folder"
 msgstr "ბიბლიოთეკის საქაღალდე"
 
-#: src/preferences/general/preferences-general-page.blp:20
+#: src/preferences/general/preferences-general-page.blp:25
 msgid "Browse…"
 msgstr "მოძიება…"
 
-#: src/preferences/general/preferences-general-page.blp:36
+#: src/preferences/general/preferences-general-page.blp:41
 msgid "Show Empty Platforms"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:41
+#: src/preferences/general/preferences-general-page.blp:46
 msgid "Always Use Dark Style"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:47
+#: src/preferences/general/preferences-general-page.blp:52
 msgid "Game"
 msgstr "თამაში"
 
-#: src/preferences/general/preferences-general-page.blp:55
+#: src/preferences/general/preferences-general-page.blp:60
 msgid "Pause When Inactive"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:60
+#: src/preferences/general/preferences-general-page.blp:65
 #: src/properties/properties-preferences-page.blp:54
 msgid "Load State on Startup"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:65
+#: src/preferences/general/preferences-general-page.blp:70
 msgid "Automatic Saving"
 msgstr "ავტომატური შენახვა"
 
-#: src/preferences/general/preferences-general-page.blp:66
+#: src/preferences/general/preferences-general-page.blp:71
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.blp:72
+#: src/preferences/general/preferences-general-page.blp:77
 msgid "Region"
 msgstr "რეგიონი"
 
-#: src/preferences/general/preferences-general-page.blp:75
+#: src/preferences/general/preferences-general-page.blp:80
 msgid "Branding"
 msgstr ""
 
-#: src/preferences/general/preferences-general-page.vala:58
+#: src/preferences/general/preferences-general-page.vala:60
 #: src/welcome/welcome-library-page.vala:41
 msgid "Select Library Folder"
 msgstr "აირჩიეთ ბიბლიოთეკის საქაღალდე"
 
-#: src/preferences/general/preferences-general-page.vala:70
+#: src/preferences/general/preferences-general-page.vala:72
 #, c-format
 msgid "Failed to select library folder: %s"
 msgstr ""
@@ -2615,7 +2683,7 @@ msgstr ""
 #: src/preferences/video/tv-settings-page.blp:29
 #: src/preferences/video/video-filter-settings-page.blp:29
 msgid "Use Defaults"
-msgstr "&ნაგულისხმები პარამეტრები"
+msgstr "&ნაგულისხმევი პარამეტრები"
 
 #: src/preferences/video/tv-settings-page.blp:38
 msgid "Signal"
@@ -2704,16 +2772,6 @@ msgstr "სათაურის ჩასწორება"
 msgid "Enter a new title for this game"
 msgstr ""
 
-#: src/properties/properties-main-page.vala:81 src/snapshot/snapshot-row.blp:98
-#: src/snapshot/snapshot-row.vala:55
-msgid "_Rename"
-msgstr "_სახელის გადარქმევა"
-
-#: src/properties/properties-main-page.vala:91
-#: src/snapshot/snapshot-row.vala:64
-msgid "Enter Name"
-msgstr ""
-
 #: src/properties/properties-main-page.vala:97
 msgid "Reset title"
 msgstr ""
@@ -2795,15 +2853,6 @@ msgstr "მეტი"
 #: src/snapshot/snapshot-row.vala:48
 msgid "Enter a name for this snapshot"
 msgstr ""
-
-#: src/snapshot/snapshot-row.vala:50
-#, c-format
-msgid "Enter new name for %s"
-msgstr ""
-
-#: src/snapshot/snapshot-row.vala:52
-msgid "Rename"
-msgstr "სახელის გადარქმევა"
 
 #: src/snapshot/snapshot-row.vala:110
 msgid "Quick Save"
@@ -3340,9 +3389,6 @@ msgstr "თამაში დაემატა"
 
 #~ msgid "Button VI"
 #~ msgstr "ღილაკი VI"
-
-#~ msgid "Use Default"
-#~ msgstr "ნაგულისხმების გამოყენება"
 
 #, c-format
 #~ msgid "%s"
