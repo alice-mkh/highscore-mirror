@@ -11,7 +11,7 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
 
     Adw.WrapBox {
       orientation: horizontal;
-      line-spacing: 6;
+      line-spacing: 9;
       child-spacing: 12;
       valign: center;
 
@@ -27,6 +27,7 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
 
         Label placeholder {
           label: _("None");
+          xalign: 1;
 
           styles [
             "dimmed",
@@ -38,6 +39,9 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
           line-spacing: 6;
           child-spacing: 6;
           line-homogeneous: true;
+          hexpand: true;
+          halign: end;
+          align: 1;
 
           styles [
             "bindings",
@@ -46,6 +50,7 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
 
         Label editing_placeholder {
           margin-end: 12;
+          xalign: 1;
 
           styles [
             "dimmed",
