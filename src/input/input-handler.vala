@@ -486,8 +486,8 @@ public class Highscore.InputHandler : Object {
             id, runner, player
         );
 
-        controller.bindings_changed.connect (() => {
-            refresh_player (controller.player, true);
+        controller.bindings_changed.connect (c => {
+            refresh_player (c.player, true);
         });
 
         player_data[player].controller = controller;
