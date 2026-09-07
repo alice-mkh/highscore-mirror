@@ -625,8 +625,26 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
     public Runner? runner { get; construct; }
     public uint player { get; construct; }
     public Gamepad gamepad { get; construct; }
-    public Controller? controller { get; set; }
     public GamepadType gamepad_type { get; set; }
+
+    private Controller? _controller;
+    public Controller? controller {
+        get { return _controller; }
+        set {
+            if (value == controller)
+                return;
+
+            if (controller != null)
+                controller.bindings_changed.disconnect (update);
+
+            _controller = value;
+
+            if (controller != null)
+                controller.bindings_changed.connect (update);
+
+            update ();
+        }
+    }
 
     [GtkChild]
     private unowned GamepadDiagram diagram;
@@ -716,15 +734,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
             );
         }
 
-        notify["controller"].connect (() => {
-            update_layers ();
-            update_ui ();
-        });
-
-        notify["gamepad-type"].connect (() => {
-            update_layers ();
-            update_ui ();
-        });
+        notify["gamepad-type"].connect (update);
 
         if (runner != null)
             runner.controls_enabled_changed.connect (update);
@@ -733,14 +743,7 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         gamepad.button_released.connect (button_released_cb);
         gamepad.trigger_moved.connect (trigger_moved_cb);
 
-        var watcher = ControlsWatcher.get_instance ();
-        watcher.controls_changed.connect (controls_changed_cb);
-
-        if (game != null)
-            watcher.game_controls_changed.connect (game_controls_changed_cb);
-
-        update_layers ();
-        update_ui ();
+        update ();
     }
 
     ~ControlsPreviewGamepad () {
@@ -751,25 +754,12 @@ public class Highscore.ControlsPreviewGamepad : Adw.Bin {
         gamepad.button_released.disconnect (button_released_cb);
         gamepad.trigger_moved.disconnect (trigger_moved_cb);
 
-        var watcher = ControlsWatcher.get_instance ();
-        watcher.controls_changed.disconnect (controls_changed_cb);
-
-        if (game != null)
-            watcher.game_controls_changed.disconnect (game_controls_changed_cb);
+        if (controller != null)
+            controller.bindings_changed.disconnect (update);
     }
 
     static construct {
         set_css_name ("controls-preview-gamepad");
-    }
-
-    private void controls_changed_cb (string id) {
-        if (id == controller?.id)
-            update ();
-    }
-
-    private void game_controls_changed_cb (Game game, string id) {
-        if (game == this.game)
-            controls_changed_cb (id);
     }
 
     private void update () {

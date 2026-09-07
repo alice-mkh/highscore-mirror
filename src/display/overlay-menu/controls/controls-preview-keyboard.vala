@@ -6,7 +6,25 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
     public Platform platform { get; construct; }
     public Runner? runner { get; construct; }
     public uint player { get; construct; }
-    public Controller? controller { get; set; }
+
+    private Controller? _controller;
+    public Controller? controller {
+        get { return _controller; }
+        set {
+            if (value == controller)
+                return;
+
+            if (controller != null)
+                controller.bindings_changed.disconnect (update_ui);
+
+            _controller = value;
+
+            if (controller != null)
+                controller.bindings_changed.connect (update_ui);
+
+            update_ui ();
+        }
+    }
 
     public bool compact { get; set; }
 
@@ -24,17 +42,10 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         sections = new HashTable<string, Gtk.Box> (str_hash, str_equal);
         size_groups = new HashTable<string, Gtk.SizeGroup> (str_hash, str_equal);
 
-        notify["controller"].connect (update_ui);
         notify["compact"].connect (update_flowbox);
 
         if (runner != null)
             runner.controls_enabled_changed.connect (update_ui);
-
-        var watcher = ControlsWatcher.get_instance ();
-        watcher.controls_changed.connect (controls_changed_cb);
-
-        if (game != null)
-            watcher.game_controls_changed.connect (game_controls_changed_cb);
 
         update_ui ();
     }
@@ -43,25 +54,12 @@ public class Highscore.ControlsPreviewKeyboard : Adw.Bin {
         if (runner != null)
             runner.controls_enabled_changed.disconnect (update_ui);
 
-        var watcher = ControlsWatcher.get_instance ();
-        watcher.controls_changed.disconnect (controls_changed_cb);
-
-        if (game != null)
-            watcher.game_controls_changed.disconnect (game_controls_changed_cb);
+        if (controller != null)
+            controller.bindings_changed.disconnect (update_ui);
     }
 
     static construct {
         set_css_name ("controls-preview-keyboard");
-    }
-
-    private void controls_changed_cb (string id) {
-        if (id == controller?.id)
-            update_ui ();
-    }
-
-    private void game_controls_changed_cb (Game game, string id) {
-        if (game == this.game)
-            controls_changed_cb (id);
     }
 
     private void update_ui () {
