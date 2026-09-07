@@ -192,6 +192,13 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
 
         if (gamepad != null && bindings.length > 0) {
             foreach (var binding in bindings) {
+                if (bindings_box.get_first_child () != null) {
+                    var label = new Gtk.Label ("/");
+                    label.add_css_class ("dimmed");
+
+                    bindings_box.append (label);
+                }
+
                 var icon_name = get_icon_name (binding);
                 var icon = new Gtk.Image () {
                     has_tooltip = true,
@@ -215,6 +222,13 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
 
         if (keys.length > 0) {
             foreach (var key in keys) {
+                if (bindings_box.get_first_child () != null) {
+                    var label = new Gtk.Label ("/");
+                    label.add_css_class ("dimmed");
+
+                    bindings_box.append (label);
+                }
+
                 var keycap = new KeycapDisplay (key);
 
                 bindings_box.append (keycap);
