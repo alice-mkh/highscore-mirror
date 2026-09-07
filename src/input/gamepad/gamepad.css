@@ -17,6 +17,10 @@
   margin-left: 2px;
 }
 
+.gamepad-hint .dimmed {
+  font-weight: normal;
+}
+
 .gamepad-type-grid input-diagram {
   margin-left: 6px;
   margin-right: 6px;
