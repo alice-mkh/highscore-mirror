@@ -73,6 +73,15 @@ row.binding > box:dir(rtl) {
   margin-left: 6px;
 }
 
+row.binding > box > wrap-box {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+row.binding menubutton {
+  margin-top: calc((50px - 34px) / 2);
+}
+
 preferencespage.controls > scrolledwindow > viewport > clamp > box {
   margin-top: 6px;
   margin-bottom: 12px;

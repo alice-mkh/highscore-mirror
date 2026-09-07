@@ -29,7 +29,7 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
     [GtkChild]
     private unowned Gtk.Label placeholder;
     [GtkChild]
-    private unowned Gtk.Box bindings_box;
+    private unowned Adw.WrapBox bindings_box;
     [GtkChild]
     private unowned Gtk.Label editing_placeholder;
     [GtkChild]
@@ -187,8 +187,7 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
             return;
         }
 
-        while (bindings_box.get_first_child () != null)
-            bindings_box.remove (bindings_box.get_first_child ());
+        bindings_box.remove_all ();
 
         if (gamepad != null && bindings.length > 0) {
             foreach (var binding in bindings) {
