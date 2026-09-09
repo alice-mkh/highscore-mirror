@@ -18,8 +18,8 @@ public class Highscore.GamepadHintIcon : Adw.Bin {
         }
     }
 
-    private GamepadController? _controller;
-    public GamepadController? controller {
+    private unowned GamepadController? _controller;
+    public unowned GamepadController? controller {
         get { return _controller; }
         set {
             if (controller == value)
@@ -47,6 +47,11 @@ public class Highscore.GamepadHintIcon : Adw.Bin {
         icon.add_css_class ("gamepad-icon");
 
         child = icon;
+    }
+
+    ~GamepadHintIcon () {
+        if (controller != null)
+            controller.buttons_changed.disconnect (update_ui);
     }
 
     private void update_ui () {

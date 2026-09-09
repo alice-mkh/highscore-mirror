@@ -14,24 +14,33 @@
   }
 }
 
-controls-preview-gamepad,
-controls-preview-keyboard {
+controls-view {
   font-weight: bold;
-  -gtk-icon-size: 24px;
 }
 
-controls-preview-gamepad icon-label,
-controls-preview-keyboard icon-label {
+controls-view .section > box {
+  border-spacing: 6px;
+  padding: 6px 0;
+}
+
+controls-view .section .row {
+  border-spacing: 0.5em;
+}
+
+controls-view .section .inputs {
+  border-spacing: 6px;
+}
+
+controls-view .section .inputs > .dimmed {
+  font-weight: normal;
+}
+
+
+controls-view icon-label,
+controls-view icon-label {
   -gtk-icon-weight: bold;
 }
 
-controls-preview-keyboard .pointer-icon {
-  min-height: 32px;
-}
-
-controls-preview-keyboard flowboxchild {
-  background: none;
-  color: inherit;
-  outline: none;
-  padding: 0;
+controls-view .pointer-icon {
+  -gtk-icon-size: 24px;
 }

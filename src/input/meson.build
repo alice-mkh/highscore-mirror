@@ -4,6 +4,7 @@ highscore_sources += files([
   'controller.vala',
   'controller-diagram.vala',
   'controller-factory.vala',
+  'controller-layout.vala',
   'controls-config.vala',
   'controls-watcher.vala',
   'dpad-behavior.vala',

@@ -8,6 +8,12 @@ private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
         pause.enabled = (player == 0);
         pause.color = RED;
         add_control ("system", pause);
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("system"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -38,6 +44,22 @@ private class Highscore.Sg1000.JoystickController : BaseController {
         add_controls ("buttons", left, right, null);
 
         add_pause ();
+
+        left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("buttons", { "left" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("joystick"),
+                new ControllerLayout.Spacing (),
+            }),
+        });
+
+        right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("buttons", { "right" }),
+                new ControllerLayout.Spacing (),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

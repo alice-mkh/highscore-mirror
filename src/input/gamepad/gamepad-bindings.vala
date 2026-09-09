@@ -230,7 +230,7 @@ public class Highscore.GamepadBindings : Object {
         return action?.control;
     }
 
-    public GamepadBinding[] get_bindings_for_control (string control, string? qualifier = null) {
+    public GamepadBinding[] get_bindings_for_control (string control, string? qualifier, bool qualifier_only) {
         var qualified_control = control;
 
         if (qualifier != null)
@@ -249,7 +249,7 @@ public class Highscore.GamepadBindings : Object {
             }
         }
 
-        if (qualifier != null && control in control_to_bindings) {
+        if (!qualifier_only && qualifier != null && control in control_to_bindings) {
             var values = control_to_bindings[control].get_values ();
 
             if (values != null) {

@@ -44,6 +44,24 @@ private class Highscore.SegaSaturn.PadController : Highscore.Controller {
             c.color = BLUE;
             l.color = r.color = start.color = MAGENTA;
         }
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r" }),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

@@ -398,7 +398,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
                 row.set_keyboard_bindings (keys);
             } else {
                 var effective_bindings = current_layer.bindings;
-                var bindings = effective_bindings.get_bindings_for_control (control.id, qualifier);
+                var bindings = effective_bindings.get_bindings_for_control (control.id, qualifier, false);
                 GamepadBinding[] filtered_bindings = {};
 
                 foreach (var binding in bindings) {

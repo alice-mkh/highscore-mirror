@@ -47,6 +47,37 @@ private class Highscore.NintendoDs.Controller : Highscore.Controller {
         shortcut = new ButtonControl ("toggle-mic", _("Toggle Mic"));
         shortcut.activate.connect (toggle_mic_cb);
         add_control ("shortcuts", shortcut);
+
+        left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("shoulder-buttons", { "l" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (2),
+            }),
+        });
+
+        right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("shoulder-buttons", { "r" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+                new ControllerLayout.Spacing (2),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shortcuts"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("touchscreen"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+            }),
+        });
+
     }
 
     protected override void write_state (Hs.InputState* state) {

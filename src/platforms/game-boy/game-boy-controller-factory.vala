@@ -24,6 +24,16 @@ private class Highscore.GameBoy.Controller : Highscore.Controller {
         select = new ButtonControl ("select", _("Select"));
         start  = new ButtonControl ("start",  _("Start"));
         add_controls ("menu", select, start, null);
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

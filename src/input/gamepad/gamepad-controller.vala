@@ -16,7 +16,11 @@ public class Highscore.GamepadController : Object {
     public signal void left_page ();
     public signal void right_page ();
 
-    public unowned Gtk.Widget widget { get; construct; }
+    private Gtk.Widget _widget;
+    public Gtk.Widget widget {
+        get { return _widget; }
+        construct { _widget = value; }
+    }
 
     public string select_label { get; set; default = ""; }
     public string cancel_label { get; set; default = ""; }
@@ -95,14 +99,23 @@ public class Highscore.GamepadController : Object {
             realize_cb ();
 
         check_input_enabled ();
+
+        widget.weak_ref (widget_weak_notify_cb);
+    }
+
+    private void widget_weak_notify_cb () {
+        _widget = null;
+        input_enabled = false;
     }
 
     ~GamepadController () {
-        widget.map.disconnect (check_input_enabled);
-        widget.unmap.disconnect (check_input_enabled);
+        if (widget != null) {
+            widget.map.disconnect (check_input_enabled);
+            widget.unmap.disconnect (check_input_enabled);
 
-        widget.realize.disconnect (realize_cb);
-        widget.unrealize.disconnect (unrealize_cb);
+            widget.realize.disconnect (realize_cb);
+            widget.unrealize.disconnect (unrealize_cb);
+        }
 
         manager.device_changed.disconnect (device_changed_cb);
     }
@@ -480,6 +493,11 @@ public class Highscore.GamepadController : Object {
     }
 
     private void check_input_enabled () {
+        if (widget == null) {
+            input_enabled = false;
+            return;
+        }
+
         bool mapped = widget.get_mapped ();
         bool active = false;
         Adw.Dialog visible_dialog = null;
@@ -583,9 +601,11 @@ public class Highscore.GamepadController : Object {
             main_gamepad_type = null;
         }
 
-        WidgetUtils.toggle_css_class (
-            widget, "gamepad-available", main_gamepad != null
-        );
+        if (widget != null) {
+            WidgetUtils.toggle_css_class (
+                widget, "gamepad-available", main_gamepad != null
+            );
+        }
     }
 
     public string[] get_select_icon_names () {

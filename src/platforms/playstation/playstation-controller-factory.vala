@@ -45,6 +45,75 @@ private class Highscore.PlayStation.PadController : Highscore.Controller {
         select = new ButtonControl ("select", _("Select Button"));
         start  = new ButtonControl ("start",  _("Start Button"));
         add_controls ("menu", select, start, null);
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l2", "l1" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r2", "r1" }),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+            }),
+        });
+
+        left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+            }),
+        });
+
+        right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        vertical_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        narrow_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+            }),
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+/*
+        left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l2", "l1" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu", { "select" }),
+            }),
+        });
+
+        right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "r2", "r1" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu", { "start" }),
+            }),
+        });
+*/
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -131,6 +200,84 @@ private class Highscore.PlayStation.DualShockController : Highscore.Controller {
         select = new ButtonControl ("select", _("Select Button"));
         start  = new ButtonControl ("start",  _("Start Button"));
         add_controls ("menu", select, start, null);
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l2", "l1" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r2", "r1" }),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+            }),
+        });
+
+        left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("left-stick"),
+            }),
+        });
+
+        right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("face-buttons"),
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("right-stick"),
+            }),
+        });
+
+        vertical_top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l2", "l1" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r2", "r1" }),
+            }),
+        });
+
+        vertical_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("left-stick"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("right-stick"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        narrow_top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+            }),
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l2", "l1" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r2", "r1" }),
+            }),
+        });
+
+        narrow_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("left-stick"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("right-stick"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

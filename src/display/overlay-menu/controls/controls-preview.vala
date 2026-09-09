@@ -86,38 +86,28 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
             subtitle.label = "";
     }
 
-    public void show_gamepad (Gamepad gamepad) {
-        if (this.gamepad == gamepad)
-            return;
-
+    public void show_gamepad (Gamepad? gamepad) {
         clear_gamepad ();
         this.gamepad = gamepad;
 
-        var preview = new ControlsPreviewGamepad (
-            runner.game, runner.platform, gamepad, runner, player
-        );
+        var preview = new ControlsView (runner, gamepad);
+
         bind_property ("controller", preview, "controller", SYNC_CREATE);
 
-        notify_gamepad_name_cb ();
+        if (gamepad != null) {
+            notify_gamepad_name_cb ();
 
-        if (gamepad != null)
             gamepad.notify["name"].connect (notify_gamepad_name_cb);
+        } else {
+            physical_name = _("Keyboard");
+            update_subtitle ();
+        }
 
         preview_bin.child = preview;
     }
 
     public void show_keyboard () {
-        clear_gamepad ();
-
-        var preview = new ControlsPreviewKeyboard (
-            runner.game, runner.platform, runner, player
-        );
-        bind_property ("controller", preview, "controller", SYNC_CREATE);
-
-        physical_name = _("Keyboard");
-        update_subtitle ();
-
-        preview_bin.child = preview;
+        show_gamepad (null);
     }
 
     public void show_touch () {
@@ -150,7 +140,7 @@ private class Highscore.ControlsPreviewPage : Adw.Bin {
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/overlay-menu/controls/controls-preview.ui")]
 public class Highscore.ControlsPreview : Adw.Bin {
-    public GamepadController controller { get; construct; }
+    public unowned GamepadController? controller { get; construct; }
     public Runner runner { get; construct; }
 
     [GtkChild]
@@ -165,7 +155,7 @@ public class Highscore.ControlsPreview : Adw.Bin {
     private uint n_players;
     private ControlsPreviewPage[] previews;
 
-    public ControlsPreview (GamepadController controller, Runner runner) {
+    public ControlsPreview (GamepadController? controller, Runner runner) {
         Object (controller: controller, runner: runner);
     }
 

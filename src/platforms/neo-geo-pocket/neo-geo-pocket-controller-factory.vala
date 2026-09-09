@@ -23,6 +23,21 @@ private class Highscore.NeoGeoPocket.Controller : Highscore.Controller {
 
         option = new ButtonControl ("option", _("Option Button"));
         add_control ("menu", option);
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("joystick"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

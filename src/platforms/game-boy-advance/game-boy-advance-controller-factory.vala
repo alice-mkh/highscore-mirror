@@ -30,6 +30,55 @@ private class Highscore.GameBoyAdvance.Controller : Highscore.Controller {
         select = new ButtonControl ("select", _("Select"));
         start  = new ButtonControl ("start",  _("Start"));
         add_controls ("menu", select, start, null);
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r" }),
+            }),
+        });
+
+        left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+            }),
+        });
+
+        right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+            }),
+        });
+
+        vertical_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (2),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        narrow_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

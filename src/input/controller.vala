@@ -13,6 +13,20 @@ public abstract class Highscore.Controller : Object {
     public string? touch_overlay_name { get; protected set; }
     public string? diagram_name { get; protected set; }
 
+    public ControllerLayout? top_layout { get; protected set; }
+    public ControllerLayout? bottom_layout { get; protected set; }
+    public ControllerLayout? left_layout { get; protected set; }
+    public ControllerLayout? right_layout { get; protected set; }
+
+    public ControllerLayout? vertical_top_layout { get; protected set; }
+    public ControllerLayout? vertical_bottom_layout { get; protected set; }
+
+    public ControllerLayout? narrow_top_layout { get; protected set; }
+    public ControllerLayout? narrow_bottom_layout { get; protected set; }
+
+    public ControllerLayout? wide_left_layout { get; protected set; }
+    public ControllerLayout? wide_right_layout { get; protected set; }
+
     private ControlSection[] sections;
     private HashTable<string, ControlSection> id_to_section;
     private HashTable<string, ControlSection> control_id_to_section;

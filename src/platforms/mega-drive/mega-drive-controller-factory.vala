@@ -32,6 +32,21 @@ private class Highscore.MegaDrive.PadController : Highscore.Controller {
             start.color = BLUE;
         else if (region != NORTH_AMERICA && region != BRAZIL)
             start.color = RED;
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -82,8 +97,10 @@ private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller 
         add_controls ("face-buttons", a, b, c, x, y, z, null);
 
         start = new ButtonControl ("start", _("Start Button"));
-        mode  = new ButtonControl ("mode",  _("Mode Button"));
-        add_controls ("menu", start, mode, null);
+        add_controls ("start", start);
+
+        mode = new ButtonControl ("mode", _("Mode Button"));
+        add_control ("mode", mode);
 
         var region = RegionUtils.get_current ();
 
@@ -94,6 +111,23 @@ private class Highscore.MegaDrive.SixButtonPadController : Highscore.Controller 
 
         if (region == ASIA)
             start.label_id = "start-jp";
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("mode"),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("start"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

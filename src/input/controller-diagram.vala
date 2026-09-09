@@ -14,6 +14,10 @@ public class Highscore.ControllerDiagram : Adw.Bin {
 
     public Controller? controller { get; set; }
 
+    public double scale {
+        get { return diagram.scale; }
+    }
+
     private InputDiagram diagram;
     private Adw.TimedAnimation highlight_animation;
 
@@ -36,6 +40,7 @@ public class Highscore.ControllerDiagram : Adw.Bin {
         bind_property ("interactive", diagram, "interactive", SYNC_CREATE);
 
         diagram.element_clicked.connect (element_clicked_cb);
+        diagram.notify["scale"].connect (notify_scale_cb);
 
         notify["controller"].connect (reload);
 
@@ -137,6 +142,10 @@ public class Highscore.ControllerDiagram : Adw.Bin {
                 }
             }
         }
+    }
+
+    private void notify_scale_cb () {
+        notify_property ("scale");
     }
 
     private void animation_cb (double value) {
@@ -320,5 +329,9 @@ public class Highscore.ControllerDiagram : Adw.Bin {
 
             highlight_animation.play ();
         }
+    }
+
+    public Graphene.Rect? get_bounds (string id) {
+        return diagram.get_bounds (id);
     }
 }

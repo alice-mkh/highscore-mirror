@@ -50,6 +50,55 @@ private class Highscore.SuperNes.PadController : Highscore.Controller {
         select = new ButtonControl ("select", _("Select"));
         start  = new ButtonControl ("start",  _("Start"));
         add_controls ("menu", select, start, null);
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("shoulder-buttons", { "r" }),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        narrow_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+            }),
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        wide_left_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "l" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu", { "select" }),
+            }),
+        });
+
+        wide_right_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("shoulder-buttons", { "r" }),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu", { "start" }),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

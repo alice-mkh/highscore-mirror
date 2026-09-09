@@ -21,8 +21,8 @@ public class Highscore.GamepadHintBar : Adw.Bin {
 
     private BindingGroup controller_bindings;
 
-    private GamepadController? _controller;
-    public GamepadController? controller {
+    private unowned GamepadController? _controller;
+    public unowned GamepadController? controller {
         get { return _controller; }
         set {
             if (controller == value)

@@ -1,0 +1,196 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreControlsView: Adw.Bin {
+  overflow: hidden;
+
+  child: Adw.BreakpointBin {
+    width-request: 300;
+    height-request: 150;
+
+    Adw.Breakpoint {
+      condition ("max-width: 1000sp")
+
+      setters {
+        multi_layout.layout-name: "vertical";
+        template.mode: vertical;
+      }
+    }
+
+    Adw.Breakpoint {
+      condition ("max-width: 500sp")
+
+      setters {
+        multi_layout.layout-name: "vertical";
+        template.mode: narrow;
+      }
+    }
+
+    Adw.Breakpoint {
+      condition ("max-height: 500sp")
+
+      setters {
+        multi_layout.layout-name: "wide";
+        template.mode: wide;
+      }
+    }
+
+    child: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Viewport {
+        child: Adw.MultiLayoutView multi_layout {
+          Adw.Layout {
+            name: "default";
+
+            content: CenterBox {
+              orientation: horizontal;
+              shrink-center-last: false;
+              halign: center;
+              valign: center;
+              hexpand: false;
+              vexpand: false;
+
+              start-widget: Adw.LayoutSlot {
+                id: "left";
+                hexpand: true;
+                halign: end;
+              };
+
+              center-widget: Box {
+                orientation: vertical;
+                spacing: 48;
+                valign: center;
+
+                Adw.LayoutSlot {
+                  id: "top";
+                }
+
+                Adw.Clamp {
+                  maximum-size: 648;
+                  tightening-threshold: 648;
+                  orientation: horizontal;
+                  margin-end: 24;
+                  margin-start: 24;
+
+                  child: Adw.LayoutSlot {
+                    id: "diagram";
+                  };
+                }
+
+                Adw.LayoutSlot {
+                  id: "bottom";
+                }
+              };
+
+              end-widget: Adw.LayoutSlot {
+                id: "right";
+                hexpand: true;
+                halign: start;
+              };
+            };
+          }
+
+          Adw.Layout {
+            name: "vertical";
+
+            content: Box {
+              orientation: vertical;
+              spacing: 48;
+              halign: center;
+              valign: center;
+
+              Adw.Clamp {
+                maximum-size: 696; // 648+24*2
+
+                child: Adw.LayoutSlot {
+                  id: "top";
+                };
+              }
+
+              Adw.Clamp {
+                maximum-size: 648;
+                tightening-threshold: 340;
+                orientation: horizontal;
+
+                child: Adw.LayoutSlot {
+                  id: "diagram";
+                };
+              }
+
+              Adw.Clamp {
+                maximum-size: 696; // 648+24*2
+
+                child: Adw.LayoutSlot {
+                  id: "bottom";
+                };
+              }
+            };
+          }
+
+          Adw.Layout {
+            name: "wide";
+
+            content: Box {
+              orientation: horizontal;
+              spacing: 48;
+              halign: center;
+              margin-top: 6;
+              margin-bottom: 6;
+
+              Adw.LayoutSlot {
+                id: "left";
+              }
+
+              Adw.Clamp {
+                maximum-size: 648;
+                orientation: vertical;
+
+                child: Adw.LayoutSlot {
+                  id: "diagram";
+                };
+              }
+
+              Adw.LayoutSlot {
+                id: "right";
+              }
+            };
+          }
+
+          [diagram]
+          $HighscoreControllerDiagram diagram {
+            can-shrink: true;
+            height-for-width: true;
+            natural-size: 648;
+            always-dark: true;
+            controller: bind template.controller;
+          }
+
+          [left]
+          Box left_box {
+            orientation: horizontal;
+            spacing: 6;
+          }
+
+          [right]
+          Box right_box {
+            orientation: horizontal;
+            spacing: 6;
+          }
+
+          [top]
+          Box top_box {
+            orientation: vertical;
+            spacing: 6;
+          }
+
+          [bottom]
+          Box bottom_box {
+            orientation: vertical;
+            spacing: 6;
+          }
+        };
+      };
+    };
+  };
+}

@@ -38,6 +38,33 @@ private class Highscore.Nes.PadController : Highscore.Controller {
             a.color = RED;
             b.color = RED;
         }
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("mic"),
+            }),
+        });
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("menu"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
+
+        narrow_bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("menu"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {

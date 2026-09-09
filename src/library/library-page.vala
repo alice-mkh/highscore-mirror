@@ -187,12 +187,14 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     private Cancellable? rescan_cancellable;
     private Adw.Toast? undo_toast;
 
+    private GamepadController controller;
+
     construct {
         settings = new Settings ("app.drey.Highscore");
 
         settings.bind ("show-empty-platforms", this, "show-empty-platforms", GET);
 
-        var controller = new GamepadController (this);
+        controller = new GamepadController (this);
         gamepad_hint_bar.controller = controller;
 
         controller.navigate.connect (dir => {

@@ -10,6 +10,12 @@ private abstract class Highscore.MasterSystem.BaseController : Highscore.Control
 
         if (RegionUtils.get_current () == ASIA)
             pause.color = YELLOW;
+
+        top_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("system"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -42,6 +48,14 @@ private class Highscore.MasterSystem.PadController : BaseController {
 
         if (RegionUtils.get_current () == ASIA)
             diagram_name = "sega-mark-iii";
+
+        bottom_layout = new ControllerLayout ({
+            new ControllerLayout.Line ({
+                new ControllerLayout.Section ("dpad"),
+                new ControllerLayout.Spacing (),
+                new ControllerLayout.Section ("face-buttons"),
+            }),
+        });
     }
 
     protected override void write_state (Hs.InputState* state) {
