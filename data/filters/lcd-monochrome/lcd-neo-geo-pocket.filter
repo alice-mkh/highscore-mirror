@@ -7,7 +7,7 @@ Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=15
-Passes=4
+Passes=6
 ColorCorrection=false
 
 Uniform ResponseTime=0.333
@@ -15,10 +15,15 @@ Uniform MinInputLuminance=0.066666667
 Uniform MaxInputLuminance=1.0
 Uniform Gamma=1.0
 Uniform GridStrength=0.25
-# #8b9a08, #294139
-Uniform BackgroundColor=vec3(0.16470588235294117, 0.16470588235294117, 0.14901960784313725)
-Uniform ForegroundColor=vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)
+# #294139, #8b9a08
+Uniform BackgroundColor=vec3(0.5333333333333333, 0.596078431372549, 0.5372549019607843)
+Uniform ForegroundColor=vec3(0.16470588235294117, 0.16470588235294117, 0.14901960784313725)
 Uniform OutputGamma=1.0
+Uniform MinimumOpacity=0.0
+Uniform Size=5.0
+Uniform Sigma=0.5
+Uniform ShadowStrength=0.4
+Uniform ShadowOffset=vec2(0.0, 1.0)
 
 [Pass 1]
 Width=100%
@@ -34,12 +39,24 @@ Filter=nearest
 Fragment=lcd-monochrome-decolor.fs
 
 [Pass 3]
+Height=100%
+Filter=nearest
+Wrap=edge
+Fragment=../shared/gaussian-blur/gaussian-horizontal.fs
+
+[Pass 4]
+Name=Shadow
+Filter=nearest
+Wrap=edge
+Fragment=../shared/gaussian-blur/gaussian-vertical.fs
+
+[Pass 5]
 Name=Grid
 Filter=nearest
 Vertex=lcd-monochrome-grid.vs
 Fragment=lcd-monochrome-grid.fs
 
-[Pass 4]
+[Pass 6]
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
 Fragment=lcd-monochrome-combine-inverted.fs

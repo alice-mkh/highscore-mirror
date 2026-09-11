@@ -11,18 +11,28 @@ in vec2 integerSize;
 uniform vec3 BackgroundColor;
 uniform vec3 ForegroundColor;
 uniform float OutputGamma;
+uniform float MinimumOpacity;
+uniform float ShadowStrength;
+uniform vec2 ShadowOffset;
 
 vec4 hs_main() {
   // Not a color, red and green channel are opacities
   vec4 inputData = texture(u_passOutputGrid, v_texCoord * u_outputSize.zw * integerSize);
 
-  float pixelLightness = min(inputData.r, 1.0);
+  vec2 shadowOffset = mat2(
+    cos(u_rotationAngle), -sin(u_rotationAngle),
+    sin(u_rotationAngle),  cos(u_rotationAngle)
+  ) * ShadowOffset;
+
+  float pixelOpacity = min(inputData.r, 1.0);
   float gridOpacity = inputData.g;
+  float shadowOpacity = texture(u_passOutputShadow, v_texCoord - shadowOffset * u_passOutputShadowSize.zw).r;
 
-  pixelLightness = 1.0 - pixelLightness;
-  pixelLightness = pow(pixelLightness, OutputGamma);
+  pixelOpacity = pow(pixelOpacity, OutputGamma);
+  pixelOpacity = mix(MinimumOpacity, 1.0, pixelOpacity);
 
-  vec3 color = mix(BackgroundColor, ForegroundColor, pixelLightness * (1.0 - gridOpacity));
+  vec3 color = mix(BackgroundColor, vec3(0.0), shadowOpacity * ShadowStrength);
+  color = mix(color, ForegroundColor, mix(gridOpacity, 1.0, pixelOpacity));
 
   return vec4(color, 1.0);
 }
