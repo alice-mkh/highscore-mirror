@@ -7,7 +7,7 @@ Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=15
-Passes=4
+Passes=6
 ColorCorrection=false
 
 Uniform ResponseTime=0.6
@@ -20,6 +20,11 @@ Uniform BackgroundColor=vec3(0.0, 0.8862745098039215, 0.9607843137254902)
 Uniform ForegroundColor=vec3(0.0, 0.5372549019607843, 0.48627450980392156)
 Uniform OutputGamma=1.0
 Uniform MinimumOpacity=0.1
+Uniform Size=5.0
+Uniform Sigma=0.5
+Uniform ShadowStrength=0.0
+Uniform ShadowOffset=vec2(0.0, 1.0)
+Uniform InvertedGrid=false
 
 [Pass 1]
 Width=100%
@@ -35,12 +40,24 @@ Filter=nearest
 Fragment=lcd-monochrome-decolor.fs
 
 [Pass 3]
+Height=100%
+Filter=nearest
+Wrap=edge
+Fragment=../shared/gaussian-blur/gaussian-horizontal.fs
+
+[Pass 4]
+Name=Shadow
+Filter=nearest
+Wrap=edge
+Fragment=../shared/gaussian-blur/gaussian-vertical.fs
+
+[Pass 5]
 Name=Grid
 Filter=nearest
 Vertex=lcd-monochrome-grid.vs
 Fragment=lcd-monochrome-grid.fs
 
-[Pass 4]
+[Pass 6]
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
 Fragment=lcd-monochrome-combine.fs

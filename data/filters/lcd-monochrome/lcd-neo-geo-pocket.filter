@@ -60,4 +60,4 @@ Fragment=lcd-monochrome-grid.fs
 [Pass 6]
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
-Fragment=lcd-monochrome-combine-shadow.fs
+Fragment=lcd-monochrome-combine.fs
