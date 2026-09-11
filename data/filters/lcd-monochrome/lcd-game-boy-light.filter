@@ -37,7 +37,7 @@ Width=100%
 Height=100%
 Name=Decolor
 Filter=nearest
-Fragment=lcd-monochrome-decolor.fs
+Fragment=monochromize.fs
 
 [Pass 3]
 Height=100%
@@ -54,10 +54,10 @@ Fragment=../shared/gaussian-blur/gaussian-vertical.fs
 [Pass 5]
 Name=Grid
 Filter=nearest
-Vertex=lcd-monochrome-grid.vs
-Fragment=lcd-monochrome-grid.fs
+Vertex=grid.vs
+Fragment=grid.fs
 
 [Pass 6]
 Wrap=edge
-Vertex=lcd-monochrome-combine.vs
-Fragment=lcd-monochrome-combine.fs
+Vertex=finalize.vs
+Fragment=finalize.fs
