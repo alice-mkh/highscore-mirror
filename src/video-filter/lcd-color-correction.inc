@@ -10,16 +10,6 @@
 
 // #define VBA_COLD
 
-// Based on GBC colors but with tweaked blue
-const mat4 ATARI_LYNX_PROFILE = mat4(
-  0.905, 0.10, 0.1575, 2.2,
-  0.195, 0.65, 0.1425, 2.2,
- -0.10,  0.15, 0.80,   0.0,
-  0.0,   0.0,  0.0,    0.91
-);
-
-const mat4 GAME_GEAR_PROFILE = ATARI_LYNX_PROFILE;
-
 const mat4 GAME_BOY_COLOR_PROFILE = mat4(
   0.905, 0.10, 0.1575, 2.2,
   0.195, 0.65, 0.1425, 2.2,
@@ -27,6 +17,8 @@ const mat4 GAME_BOY_COLOR_PROFILE = mat4(
   0.0,   0.0,  0.0,    0.91
 );
 
+const mat4 ATARI_LYNX_PROFILE = GAME_BOY_COLOR_PROFILE;
+const mat4 GAME_GEAR_PROFILE = GAME_BOY_COLOR_PROFILE;
 const mat4 NEO_GEO_POCKET_COLOR_PROFILE = GAME_BOY_COLOR_PROFILE;
 const mat4 WONDERSWAN_COLOR_PROFILE = GAME_BOY_COLOR_PROFILE;
 
