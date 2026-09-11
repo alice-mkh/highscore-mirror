@@ -24,6 +24,7 @@ Uniform Size=5.0
 Uniform Sigma=0.5
 Uniform ShadowStrength=0.4
 Uniform ShadowOffset=vec2(0.0, 1.0)
+Uniform InvertedGrid=false
 
 [Pass 1]
 Width=100%

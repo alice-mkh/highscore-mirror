@@ -14,6 +14,7 @@ uniform float OutputGamma;
 uniform float MinimumOpacity;
 uniform float ShadowStrength;
 uniform vec2 ShadowOffset;
+uniform bool InvertedGrid;
 
 vec4 hs_main() {
   // Not a color, red and green channel are opacities
@@ -32,7 +33,11 @@ vec4 hs_main() {
   pixelOpacity = mix(MinimumOpacity, 1.0, pixelOpacity);
 
   vec3 color = mix(BackgroundColor, vec3(0.0), shadowOpacity * ShadowStrength);
-  color = mix(color, ForegroundColor, pixelOpacity * (1.0 - gridOpacity));
+
+  if (InvertedGrid)
+    color = mix(color, ForegroundColor, mix(gridOpacity, 1.0, pixelOpacity));
+  else
+    color = mix(color, ForegroundColor, mix(0.0, 1.0 - gridOpacity, pixelOpacity));
 
   return vec4(color, 1.0);
 }

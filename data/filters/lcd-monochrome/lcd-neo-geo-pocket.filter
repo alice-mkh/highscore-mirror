@@ -24,6 +24,7 @@ Uniform Size=5.0
 Uniform Sigma=0.5
 Uniform ShadowStrength=0.4
 Uniform ShadowOffset=vec2(0.0, 1.0)
+Uniform InvertedGrid=true
 
 [Pass 1]
 Width=100%
@@ -59,4 +60,4 @@ Fragment=lcd-monochrome-grid.fs
 [Pass 6]
 Wrap=edge
 Vertex=lcd-monochrome-combine.vs
-Fragment=lcd-monochrome-combine-inverted.fs
+Fragment=lcd-monochrome-combine-shadow.fs
