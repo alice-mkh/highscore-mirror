@@ -107,7 +107,8 @@ public class Highscore.SnapshotManager : Object {
         new Thread<void> ("snapshots-scan-thread", () => {
             try {
                 var enumerator = save_dir.enumerate_children (
-                    FileAttribute.STANDARD_NAME, NONE
+                    FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE,
+                    NONE
                 );
 
                 var registry = CoreRegistry.get_instance ();
@@ -123,6 +124,9 @@ public class Highscore.SnapshotManager : Object {
                 debug ("Scanning snapshots");
 
                 for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
+                    if (info.get_file_type () != DIRECTORY)
+                        continue;
+
                     var name = info.get_name ();
                     var child = save_dir.get_child (name);
                     var snapshot = new Snapshot (this, child);
