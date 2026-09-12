@@ -502,9 +502,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             var self = widget as DisplayPage;
 
             var snapshot = self.snapshot_manager.quick_load_snapshot;
-            if (snapshot != null) {
-                self.load.begin (snapshot, null, () => self.close_menu ());
-            }
+            if (snapshot != null)
+                self.load.begin (snapshot, null, self.close_menu);
         });
 
         install_action ("game.snapshots", null, widget => {
