@@ -648,6 +648,11 @@ public class Highscore.Runner : Object {
 
         input_handler.stop_rumble ();
 
+        debug (
+           "Loaded snapshot %s (%s)",
+           snapshot.dir.get_basename (), snapshot.name
+        );
+
         return true;
     }
 

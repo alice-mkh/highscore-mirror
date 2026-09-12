@@ -120,13 +120,17 @@ public class Highscore.SnapshotManager : Object {
                     game.platform
                 );
 
+                debug ("Scanning snapshots");
+
                 for (var info = enumerator.next_file (); info != null; info = enumerator.next_file ()) {
                     var name = info.get_name ();
                     var child = save_dir.get_child (name);
                     var snapshot = new Snapshot (this, child);
 
-                    if (unlikely (snapshot.is_empty ()))
+                    if (unlikely (snapshot.is_empty ())) {
+                        debug ("Snapshot %s is empty, skipping", name);
                         continue;
+                    }
 
                     try {
                         snapshot.load_metadata ();
@@ -135,8 +139,12 @@ public class Highscore.SnapshotManager : Object {
                         continue;
                     }
 
-                    if (unlikely (!snapshot.is_valid ()))
+                    if (unlikely (!snapshot.is_valid ())) {
+                        debug ("Snapshot %s is invalid, skipping", name);
                         continue;
+                    }
+
+                    debug ("Found snapshot %s", name);
 
                     check_compatible (snapshot, cores, firmware);
                     scanned_snapshots += snapshot;
@@ -242,6 +250,11 @@ public class Highscore.SnapshotManager : Object {
             snapshot, (CompareDataFunc<Object>) Snapshot.compare
         );
 
+        debug (
+            "Saved snapshot %s (%s), reason: %s",
+            snapshot.dir.get_basename (), name, reason.to_string ()
+        );
+
         if (reason == MANUAL || reason == QUICK_SAVE || reason == RESTART)
             quick_load_snapshot = snapshot;
 
@@ -305,18 +318,23 @@ public class Highscore.SnapshotManager : Object {
     }
 
     public async void delete_snapshot (Snapshot snapshot) throws Error requires (!readonly) {
-         uint index;
-         if (unlikely (!snapshots.find (snapshot, out index))) {
-             critical ("Trying to delete a nonexistent snapshot");
-             return;
-         }
+        uint index;
+        if (unlikely (!snapshots.find (snapshot, out index))) {
+            critical ("Trying to delete a nonexistent snapshot");
+            return;
+        }
 
-         snapshots.remove (index);
+        snapshots.remove (index);
 
-         if (snapshot == quick_load_snapshot)
-            quick_load_snapshot = null;
+        if (snapshot == quick_load_snapshot)
+           quick_load_snapshot = null;
 
-         yield snapshot.delete_files ();
+        yield snapshot.delete_files ();
+
+        debug (
+           "Deleted snapshot %s (%s)",
+           snapshot.dir.get_basename (), snapshot.name
+        );
     }
 
     public bool is_valid_name (string name) {
