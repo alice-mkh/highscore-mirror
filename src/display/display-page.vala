@@ -435,7 +435,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             if (yield should_switch_core (snapshot))
                 yield switch_core (snapshot_core, snapshot.platform, snapshot);
 
-            yield runner.load_snapshot (snapshot, true);
+            if (unlikely (!yield runner.load_snapshot (snapshot, true)))
+                critical ("Trying to load invalid snapshot");
         } catch (Error e) {
             yield show_error_page (e);
             return;
