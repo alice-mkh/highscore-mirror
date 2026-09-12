@@ -183,6 +183,13 @@ public class Highscore.SnapshotManager : Object {
             }
 
             try {
+                // Since latest is a symlink, resolve it first
+                var info = yield latest.query_info_async (
+                    FileAttribute.STANDARD_SYMLINK_TARGET, NONE
+                );
+                var target = info.get_symlink_target ();
+                latest = save_dir.get_child (target);
+
                 var snapshot = new Snapshot (this, latest);
 
                 snapshot.load_metadata ();
