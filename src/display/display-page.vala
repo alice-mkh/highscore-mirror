@@ -693,6 +693,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         Hs.CoreDescriptor? core = null;
         var snapshot = yield snapshot_manager.get_latest ();
+        snapshot_manager.quick_load_snapshot = snapshot;
         Platform platform = game.platform;
 
         if (snapshot != null && snapshot.has_state () && snapshot.is_compatible ()) {
