@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-06 13:27+0000\n"
-"PO-Revision-Date: 2026-09-06 18:49+0300\n"
+"POT-Creation-Date: 2026-09-13 10:32+0000\n"
+"PO-Revision-Date: 2026-09-13 14:52+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -190,64 +190,64 @@ msgstr "Не вдалося запустити гру"
 msgid "Failed to start the game: %s"
 msgstr "Не вдалося запустити гру: %s"
 
-#: src/display/display-page.vala:787
+#: src/display/display-page.vala:788
 msgid "Unable to stop core"
 msgstr "Не вдалося зупинити ядро"
 
-#: src/display/display-page.vala:821 src/display/display-page.vala:836
+#: src/display/display-page.vala:822 src/display/display-page.vala:837
 msgid "Missing Core"
 msgstr "Немає ядра"
 
-#: src/display/display-page.vala:822
+#: src/display/display-page.vala:823
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Встановіть розширення %s, щоб почати гру"
 
-#: src/display/display-page.vala:824
+#: src/display/display-page.vala:825
 msgid "Install _Extension"
 msgstr "Встановити _розширення"
 
-#: src/display/display-page.vala:837
+#: src/display/display-page.vala:838
 #, c-format
 msgid "No %s core found"
 msgstr "Не знайдено ядра %s"
 
-#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
+#: src/display/display-page.vala:860 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "Гра завершила роботу аварійно"
 
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:929
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Не вдалося завантажити знімок: %s"
 
-#: src/display/display-page.vala:979
+#: src/display/display-page.vala:980
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Не вдалося зберегти дані і зупинити роботу: %s"
 
-#: src/display/display-page.vala:985
+#: src/display/display-page.vala:986
 msgid "Game Powered Off"
 msgstr "Гру вимкнено"
 
-#: src/display/display-page.vala:986
+#: src/display/display-page.vala:987
 msgid "Press Restart to continue"
 msgstr "Натисніть «Перезапустити», щоб продовжити"
 
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:989
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1055 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – призупинено"
 
-#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1059 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Призупинено"
 
-#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1070 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -255,34 +255,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1104
+#: src/display/display-page.vala:1105
 #, c-format
 msgid "Playing %s"
 msgstr "Граємо у гру %s"
 
-#: src/display/display-page.vala:1271
+#: src/display/display-page.vala:1272
 msgid "Click to view controls"
 msgstr "Натисніть, щоб переглянути засоби керування"
 
-#: src/display/display-page.vala:1297
+#: src/display/display-page.vala:1298
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Не вдалося відкрити знімок: %s"
 
-#: src/display/display-page.vala:1329
+#: src/display/display-page.vala:1330
 msgid "Saving Screenshot"
 msgstr "Збереження знімка вікна"
 
-#: src/display/display-page.vala:1343
+#: src/display/display-page.vala:1344
 msgid "Screenshot Saved"
 msgstr "Знімок вікна збережено"
 
-#: src/display/display-page.vala:1344
+#: src/display/display-page.vala:1345
 #: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "Натисніть, щоб відкрити"
 
-#: src/display/display-page.vala:1347
+#: src/display/display-page.vala:1348
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Не вдалося зберегти знімок: %s"
@@ -786,7 +786,7 @@ msgstr "Спробувати інші критерії пошуку"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/controls/binding-row.blp:22
+#: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
@@ -1761,13 +1761,13 @@ msgstr "Змінити екран"
 msgid "Close Lid"
 msgstr "Закрити кришку"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
 msgid "Bottom Screen"
 msgstr "Нижній екран"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
 msgid "Top Screen"
 msgstr "Верхній екран"
 
@@ -2320,31 +2320,28 @@ msgstr "Показати у «Файлах»"
 msgid "Extracting Firmware Backup"
 msgstr "Видобування резервної копії мікропрограми"
 
-#: src/preferences/controls/binding-row.blp:51
+#: src/preferences/controls/binding-row.blp:70
 msgid "_Clear"
 msgstr "_Очистити"
 
-#: src/preferences/controls/binding-row.blp:56
+#: src/preferences/controls/binding-row.blp:75
 msgid "_Add Key"
 msgstr "_Додати клавішу"
 
-#: src/preferences/controls/binding-row.blp:62
+#: src/preferences/controls/binding-row.blp:81
 msgid "_Add Control"
 msgstr "_Додати керування"
 
-#: src/preferences/controls/binding-row.vala:412
+#: src/preferences/controls/binding-row.vala:425
 #: src/preferences/controls/layer-row.blp:51
-#| msgid "Paddle Control"
 msgid "Press a control"
 msgstr "Натисніть засіб керування"
 
-#: src/preferences/controls/binding-row.vala:416
-#| msgid "Press a Key"
+#: src/preferences/controls/binding-row.vala:429
 msgid "Press a key"
 msgstr "Натисніть клавішу"
 
 #: src/preferences/controls/layer-row.vala:53
-#| msgid "Use Default"
 msgid "Default"
 msgstr "Типовий"
 
@@ -2372,7 +2369,6 @@ msgid "Enter Name"
 msgstr "Введіть назву"
 
 #: src/preferences/controls/layer-row.blp:67
-#| msgid "Rename"
 msgid "Rename…"
 msgstr "Перейменувати…"
 
@@ -2401,37 +2397,33 @@ msgid "_Reset"
 msgstr "С_кинути"
 
 #: src/preferences/controls/preferences-controls-page.blp:347
-#| msgid "Input Devices"
 msgid "Input Device"
 msgstr "Пристрій введення"
 
 #: src/preferences/controls/preferences-controls-page.blp:365
-#| msgid "Layer 1"
 msgid "Layers"
 msgstr "Шари"
 
-#: src/preferences/controls/preferences-controls-page.vala:289
-msgid "New Layer…"
-msgstr "Створити шар…"
+#: src/preferences/controls/preferences-controls-page.blp:369
+#| msgid "New Layer"
+msgid "Add Layer"
+msgstr "Додати шар"
 
-#: src/preferences/controls/preferences-controls-page.vala:346
-#| msgid "Layer 1"
+#: src/preferences/controls/preferences-controls-page.vala:338
 msgid "New Layer"
 msgstr "Новий шар"
 
-#: src/preferences/controls/preferences-controls-page.vala:678
+#: src/preferences/controls/preferences-controls-page.vala:670
 #, c-format
-#| msgid "Connect the gamepad to remap controls"
 msgid "Connect %s to change controls"
 msgstr "З'єднайте %s для зміни засобів керування"
 
-#: src/preferences/controls/preferences-controls-page.vala:689
+#: src/preferences/controls/preferences-controls-page.vala:681
 #, c-format
-#| msgid "Press a key or Escape to cancel"
 msgid "Press a control or %s button to cancel"
 msgstr "Натисніть засіб керування або кнопку %s для скасування"
 
-#: src/preferences/controls/preferences-controls-page.vala:695
+#: src/preferences/controls/preferences-controls-page.vala:687
 msgid "Press a key or Escape to cancel"
 msgstr "Натисніть якусь клавішу або Escape, щоб скасувати"
 
@@ -2869,12 +2861,12 @@ msgstr "_Новий знімок"
 msgid "_Load"
 msgstr "_Завантажити"
 
-#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:354 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "Автозбереження"
 
-#: src/snapshot/snapshot-manager.vala:343
-#: src/snapshot/snapshot-manager.vala:375
+#: src/snapshot/snapshot-manager.vala:372
+#: src/snapshot/snapshot-manager.vala:404
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Новий знімок %s"
@@ -3414,6 +3406,9 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:133
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "New Layer…"
+#~ msgstr "Створити шар…"
 
 #~ msgid "Button I"
 #~ msgstr "Кнопка I"
