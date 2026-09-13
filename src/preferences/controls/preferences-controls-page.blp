@@ -363,6 +363,16 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
 
         Adw.PreferencesGroup layers_group {
           title: _("Layers");
+
+          header-suffix: Button {
+            icon-name: "list-add-symbolic";
+            tooltip-text: _("Add Layer");
+            clicked => $new_layer_cb();
+
+            styles [
+              "flat",
+            ]
+          };
         }
       }
     };

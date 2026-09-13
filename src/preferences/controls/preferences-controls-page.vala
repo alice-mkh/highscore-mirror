@@ -285,15 +285,6 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
             layer_rows += row;
         }
 
-        var new_row = new Adw.ButtonRow () {
-            title = _("New Layer…"),
-            start_icon_name = "list-add-symbolic",
-        };
-
-        new_row.activated.connect (new_layer_cb);
-
-        layers_group.add (new_row);
-
         layers_group.visible = true;
     }
 
@@ -341,6 +332,7 @@ public class Highscore.PreferencesControlsPage : Adw.NavigationPage {
         reload_layers ();
     }
 
+    [GtkCallback]
     private void new_layer_cb () {
         var new_id = Uuid.string_random ();
         var new_name = _("New Layer");
