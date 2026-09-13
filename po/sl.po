@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-05 23:29+0000\n"
-"PO-Revision-Date: 2026-09-06 11:15+0200\n"
+"POT-Creation-Date: 2026-09-13 10:32+0000\n"
+"PO-Revision-Date: 2026-09-13 16:12+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -191,64 +191,64 @@ msgstr "Igre ni mogoče zagnati"
 msgid "Failed to start the game: %s"
 msgstr "Igre ni bilo mogoče začeti: %s"
 
-#: src/display/display-page.vala:787
+#: src/display/display-page.vala:788
 msgid "Unable to stop core"
 msgstr "Jedra ni mogoče ustaviti"
 
-#: src/display/display-page.vala:821 src/display/display-page.vala:836
+#: src/display/display-page.vala:822 src/display/display-page.vala:837
 msgid "Missing Core"
 msgstr "Manjkajoče jedro"
 
-#: src/display/display-page.vala:822
+#: src/display/display-page.vala:823
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "Namestite razširitev %s za zagon igre"
 
-#: src/display/display-page.vala:824
+#: src/display/display-page.vala:825
 msgid "Install _Extension"
 msgstr "Namesti _razširitev"
 
-#: src/display/display-page.vala:837
+#: src/display/display-page.vala:838
 #, c-format
 msgid "No %s core found"
 msgstr "Jedra %s ni možno najti"
 
-#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
+#: src/display/display-page.vala:860 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "Igra se je sesula"
 
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:929
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "Nalaganje posnetka stanja ni uspelo: %s"
 
-#: src/display/display-page.vala:979
+#: src/display/display-page.vala:980
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "Shranjevanje podatkov in ustavitev sta spodleteli: %s"
 
-#: src/display/display-page.vala:985
+#: src/display/display-page.vala:986
 msgid "Game Powered Off"
 msgstr "Igra je izklopljena"
 
-#: src/display/display-page.vala:986
+#: src/display/display-page.vala:987
 msgid "Press Restart to continue"
 msgstr "Pritisnite Ponovno zaženi za nadaljevanje"
 
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:989
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1055 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s - začasno ustavljeno"
 
-#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1059 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "Premor"
 
-#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1070 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -256,34 +256,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1104
+#: src/display/display-page.vala:1105
 #, c-format
 msgid "Playing %s"
 msgstr "Igranje %s"
 
-#: src/display/display-page.vala:1271
+#: src/display/display-page.vala:1272
 msgid "Click to view controls"
 msgstr "Kliknite za ogled kontrolnikov"
 
-#: src/display/display-page.vala:1297
+#: src/display/display-page.vala:1298
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče odpreti: %s"
 
-#: src/display/display-page.vala:1329
+#: src/display/display-page.vala:1330
 msgid "Saving Screenshot"
 msgstr "Shranjevanje posnetka zaslona"
 
-#: src/display/display-page.vala:1343
+#: src/display/display-page.vala:1344
 msgid "Screenshot Saved"
 msgstr "Posnetek zaslona je shranjen"
 
-#: src/display/display-page.vala:1344
+#: src/display/display-page.vala:1345
 #: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "Kliknite za odpiranje"
 
-#: src/display/display-page.vala:1347
+#: src/display/display-page.vala:1348
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "Posnetka zaslona ni bilo mogoče shraniti: %s"
@@ -299,7 +299,7 @@ msgstr "Igralec %u"
 
 #: src/display/overlay-menu/controls/controls-preview.vala:117
 #: src/input/input-device-manager.vala:46
-#: src/preferences/controls/controls-devices-model.vala:38
+#: src/preferences/controls/input-devices-model.vala:38
 #: src/preferences/input/input-device-row.vala:59
 msgid "Keyboard"
 msgstr "Tipkovnica"
@@ -787,7 +787,7 @@ msgstr "Poskusite drugačno iskanje"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/controls/binding-row.blp:22
+#: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
@@ -1757,13 +1757,13 @@ msgstr "Zamenjaj zaslon"
 msgid "Close Lid"
 msgstr "Zapri pokrov"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
 msgid "Bottom Screen"
 msgstr "Spodnji zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
 
@@ -2316,24 +2316,24 @@ msgstr "Pokaži v Datotekah"
 msgid "Extracting Firmware Backup"
 msgstr "Ekstrahiranje varnostne kopije vdelane programske opreme"
 
-#: src/preferences/controls/binding-row.blp:51
+#: src/preferences/controls/binding-row.blp:70
 msgid "_Clear"
 msgstr "Po_čisti"
 
-#: src/preferences/controls/binding-row.blp:56
+#: src/preferences/controls/binding-row.blp:75
 msgid "_Add Key"
 msgstr "_Dodaj tipko"
 
-#: src/preferences/controls/binding-row.blp:62
+#: src/preferences/controls/binding-row.blp:81
 msgid "_Add Control"
 msgstr "_Dodaj krmilnik"
 
-#: src/preferences/controls/binding-row.vala:412
+#: src/preferences/controls/binding-row.vala:425
 #: src/preferences/controls/layer-row.blp:51
 msgid "Press a control"
 msgstr "Pritisnite kontrolnik"
 
-#: src/preferences/controls/binding-row.vala:416
+#: src/preferences/controls/binding-row.vala:429
 msgid "Press a key"
 msgstr "Pritisnite tipko"
 
@@ -2400,25 +2400,25 @@ msgstr "Vhodna naprava"
 msgid "Layers"
 msgstr "Plasti"
 
-#: src/preferences/controls/preferences-controls-page.vala:289
-msgid "New Layer…"
-msgstr "Nova plast ..."
+#: src/preferences/controls/preferences-controls-page.blp:369
+msgid "Add Layer"
+msgstr "Dodaj plast"
 
-#: src/preferences/controls/preferences-controls-page.vala:346
+#: src/preferences/controls/preferences-controls-page.vala:338
 msgid "New Layer"
 msgstr "Nova plast"
 
-#: src/preferences/controls/preferences-controls-page.vala:678
+#: src/preferences/controls/preferences-controls-page.vala:670
 #, c-format
 msgid "Connect %s to change controls"
 msgstr "Priključite %s za spremembo kontrolnikov"
 
-#: src/preferences/controls/preferences-controls-page.vala:689
+#: src/preferences/controls/preferences-controls-page.vala:681
 #, c-format
 msgid "Press a control or %s button to cancel"
 msgstr "Pritisnite kontrolnik ali gumb %s za preklic"
 
-#: src/preferences/controls/preferences-controls-page.vala:695
+#: src/preferences/controls/preferences-controls-page.vala:687
 msgid "Press a key or Escape to cancel"
 msgstr "Pritisnite ubežnico (Esc) za preklic"
 
@@ -2858,12 +2858,12 @@ msgstr "_Nov posnetek stanja"
 msgid "_Load"
 msgstr "_Naloži"
 
-#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:354 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "Samodejno shranjevanje"
 
-#: src/snapshot/snapshot-manager.vala:343
-#: src/snapshot/snapshot-manager.vala:375
+#: src/snapshot/snapshot-manager.vala:372
+#: src/snapshot/snapshot-manager.vala:404
 #, c-format
 msgid "New Snapshot %s"
 msgstr "Nov posnetek stanja %s"
