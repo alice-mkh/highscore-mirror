@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-06 13:27+0000\n"
-"PO-Revision-Date: 2026-09-07 08:20+0800\n"
+"POT-Creation-Date: 2026-09-14 22:28+0000\n"
+"PO-Revision-Date: 2026-09-15 08:06+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -190,64 +190,64 @@ msgstr "无法运行游戏"
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:787
+#: src/display/display-page.vala:788
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:821 src/display/display-page.vala:836
+#: src/display/display-page.vala:822 src/display/display-page.vala:837
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:822
+#: src/display/display-page.vala:823
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:824
+#: src/display/display-page.vala:825
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:837
+#: src/display/display-page.vala:838
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:859 src/display/secondary-window.vala:192
+#: src/display/display-page.vala:860 src/display/secondary-window.vala:192
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:928
+#: src/display/display-page.vala:929
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:979
+#: src/display/display-page.vala:980
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:985
+#: src/display/display-page.vala:986
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:986
+#: src/display/display-page.vala:987
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:989
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:1054 src/display/secondary-window.vala:157
+#: src/display/display-page.vala:1055 src/display/secondary-window.vala:157
 #, c-format
 msgid "%s – Paused"
 msgstr "%s – 已暂停"
 
-#: src/display/display-page.vala:1058 src/display/secondary-window.vala:159
+#: src/display/display-page.vala:1059 src/display/secondary-window.vala:159
 msgid "Paused"
 msgstr "已暂停"
 
-#: src/display/display-page.vala:1069 src/display/secondary-window.vala:171
+#: src/display/display-page.vala:1070 src/display/secondary-window.vala:171
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -255,34 +255,34 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1104
+#: src/display/display-page.vala:1105
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1271
+#: src/display/display-page.vala:1272
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1297
+#: src/display/display-page.vala:1298
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1329
+#: src/display/display-page.vala:1330
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1343
+#: src/display/display-page.vala:1344
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1344
+#: src/display/display-page.vala:1345
 #: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1347
+#: src/display/display-page.vala:1348
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -786,7 +786,7 @@ msgstr "尝试不同的搜索"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/controls/binding-row.blp:22
+#: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
 msgid "None"
@@ -1742,13 +1742,13 @@ msgstr "更改屏幕"
 msgid "Close Lid"
 msgstr "关闭上盖"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
 msgid "Bottom Screen"
 msgstr "底部屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
 msgid "Top Screen"
 msgstr "顶部屏幕"
 
@@ -2295,24 +2295,24 @@ msgstr "在文件管理器中显示"
 msgid "Extracting Firmware Backup"
 msgstr "正在提取固件备份"
 
-#: src/preferences/controls/binding-row.blp:51
+#: src/preferences/controls/binding-row.blp:70
 msgid "_Clear"
 msgstr "清除(_C)"
 
-#: src/preferences/controls/binding-row.blp:56
+#: src/preferences/controls/binding-row.blp:75
 msgid "_Add Key"
 msgstr "添加按键(_A)"
 
-#: src/preferences/controls/binding-row.blp:62
+#: src/preferences/controls/binding-row.blp:81
 msgid "_Add Control"
 msgstr "添加控制(_A)"
 
-#: src/preferences/controls/binding-row.vala:412
+#: src/preferences/controls/binding-row.vala:425
 #: src/preferences/controls/layer-row.blp:51
 msgid "Press a control"
 msgstr "按下控制"
 
-#: src/preferences/controls/binding-row.vala:416
+#: src/preferences/controls/binding-row.vala:429
 msgid "Press a key"
 msgstr "按下按键"
 
@@ -2379,25 +2379,25 @@ msgstr "输入设备"
 msgid "Layers"
 msgstr "层"
 
-#: src/preferences/controls/preferences-controls-page.vala:289
-msgid "New Layer…"
-msgstr "新建层…"
+#: src/preferences/controls/preferences-controls-page.blp:369
+msgid "Add Layer"
+msgstr "添加层"
 
-#: src/preferences/controls/preferences-controls-page.vala:346
+#: src/preferences/controls/preferences-controls-page.vala:338
 msgid "New Layer"
 msgstr "新建层"
 
-#: src/preferences/controls/preferences-controls-page.vala:678
+#: src/preferences/controls/preferences-controls-page.vala:670
 #, c-format
 msgid "Connect %s to change controls"
 msgstr "连接 %s 以更改控制"
 
-#: src/preferences/controls/preferences-controls-page.vala:689
+#: src/preferences/controls/preferences-controls-page.vala:681
 #, c-format
 msgid "Press a control or %s button to cancel"
 msgstr "按下控制或 %s 按钮以取消"
 
-#: src/preferences/controls/preferences-controls-page.vala:695
+#: src/preferences/controls/preferences-controls-page.vala:687
 msgid "Press a key or Escape to cancel"
 msgstr "按任意按键或 Esc 以取消"
 
@@ -2835,12 +2835,12 @@ msgstr "新建快照(_N)"
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/snapshot/snapshot-manager.vala:325 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:354 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "自动保存"
 
-#: src/snapshot/snapshot-manager.vala:343
-#: src/snapshot/snapshot-manager.vala:375
+#: src/snapshot/snapshot-manager.vala:372
+#: src/snapshot/snapshot-manager.vala:404
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -3371,6 +3371,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:133
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "New Layer…"
+#~ msgstr "新建层…"
 
 #~ msgid "Button I"
 #~ msgstr "按钮 I"
