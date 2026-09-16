@@ -18,7 +18,7 @@ void hs_main() {
     letterboxingScale *= 1.0 - (u_overscan.xy + u_overscan.zw) * u_originalSize.zw;
 
   if (u_originalSize.y < 300.0) {
-    float lineHeight = u_outputSize.y * u_sourceSize.w;
+    float lineHeight = u_outputSize.y * u_passOutputRefSize.w;
     scanlineOpacity = clamp(REVERSE_LERP(lineHeight, LINE_MIN_HEIGHT, LINE_MAX_HEIGHT), 0.0, 1.0);
   } else {
     scanlineOpacity = 0.0;

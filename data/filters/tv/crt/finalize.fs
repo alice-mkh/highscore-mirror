@@ -52,27 +52,9 @@ const mat3 P22D93 = mat3(
 );
 
 vec3 Mask(vec2 pos, float CGWG) {
-  vec3 mask = vec3(CGWG);
+  vec4 mask = texture(u_passOutputMask, pos * u_passOutputMaskSize.zw);
 
-  if (u_scaleFactor > 1.5) {
-    float m = fract(pos.x*0.333333);
-
-    if (m<0.333333)
-      mask.r = 1.0;
-    else if (m<0.6666667)
-      mask.g = 1.0;
-    else
-      mask.b = 1.0;
-  } else {
-    float m = fract(pos.x*0.5);
-
-    if (m<0.5)
-      mask.rb = vec2(1.0);
-    else
-      mask.g = 1.0;
-  }
-
-  return mask;
+  return mix(vec3(CGWG), mask.xyz, step(0.0, mask.xyz)) * mask.w;
 }
 
 #define pwr vec3(1.0/((-1.0*SCANLINE_WEIGHT+1.0)*(-0.8*CGWG+1.0))-1.2)

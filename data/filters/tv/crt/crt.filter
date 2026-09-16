@@ -9,7 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cy
 Overscan=blank
 DeinterlacePass=Finalize
 DeinterlaceFrames=1
-Passes=2
+Passes=4
 
 [Setting Blending]
 Name=Field Blending
@@ -22,11 +22,25 @@ Maximum=1.0
 Step=0.1
 
 [Pass 1]
+Name=Ref
+Width=100%
+Height=100%
+
+[Pass 2]
+Name=Mask
+Width=6px
+Height=1px
+Format=rgba16f
+Vertex=mask.vs
+Fragment=mask.fs
+
+[Pass 3]
 Format=rgba16f
 Vertex=field.vs
 Fragment=field.fs
+Wrap=repeat
 
-[Pass 2]
+[Pass 4]
 Name=Finalize
 Vertex=finalize.vs
 Fragment=finalize.fs

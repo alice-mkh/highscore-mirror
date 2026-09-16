@@ -70,13 +70,13 @@ vec4 hs_main() {
   vec2 pos = warp(v_texCoord + fieldOffset);
 
   vec2 bpos = pos;
-  vec2 ps = u_originalSize.zw;
+  float ps = u_passOutputRefSize.w;
 
   // Quilez
-  vec2 ogl2 = pos*u_originalSize.xy;
-  vec2 i = floor(pos*u_originalSize.xy) + 0.5;
-  float f = ogl2.y - i.y;
-  float y = (i.y + 4.0*f*f*f)*ps.y; // smooth
+  float ogl2 = pos.y*u_passOutputRefSize.y;
+  float i = floor(pos.y*u_passOutputRefSize.y) + 0.5;
+  float f = ogl2 - i;
+  float y = (i + 4.0*f*f*f)*ps; // smooth
 
   pos.y = mix(pos.y, y, scanlineOpacity);
 
@@ -84,7 +84,7 @@ vec4 hs_main() {
   float x = v_texCoord.x-0.5;
   x = x*x;
 
-  vec3 res = texture(u_source, pos).rgb;
+  vec3 res = texture(u_passOutputRef, pos).rgb;
 
   // Assume all phosphors have the same relative brightness
   float l = dot(vec3(1.0 / 3.0), res);
@@ -92,7 +92,7 @@ vec4 hs_main() {
   // Color Spaces
   res *= res;
 
-  float s = fract(bpos.y*u_originalSize.y-0.5);
+  float s = fract(bpos.y*u_passOutputRefSize.y-0.5);
 
   vec3 orig = res;
 
