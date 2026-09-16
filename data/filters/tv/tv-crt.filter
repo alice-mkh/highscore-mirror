@@ -9,7 +9,7 @@ Overscan=keep
 Grayscale=false
 DeinterlacePass=Phosphor
 DeinterlaceFrames=1
-Passes=13
+Passes=12
 
 # Allow it to go slightly out of range for CRT
 Uniform ClampLimit=1.25
@@ -156,6 +156,7 @@ Vertex=ntsc/sharpen.vs
 Fragment=ntsc/sharpen.fs
 
 [Pass 9]
+Name=Ref
 Width=100%
 Height=100%
 Format=rgba16f
@@ -163,14 +164,6 @@ Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
 
 [Pass 10]
-Name=Ref
-Width=100%
-Height=100%
-Filter=nearest
-Format=rgba16f
-Fragment=crt/blank-overscan.fs
-
-[Pass 11]
 Name=Mask
 Width=24px
 Height=12px
@@ -178,13 +171,13 @@ Format=rgba16f
 Vertex=crt/mask.vs
 Fragment=crt/mask.fs
 
-[Pass 12]
+[Pass 11]
 Format=rgba16f
 Vertex=crt/field.vs
 Fragment=crt/field.fs
 Wrap=repeat
 
-[Pass 13]
+[Pass 12]
 Name=Phosphor
 Vertex=crt/finalize.vs
 Fragment=crt/finalize.fs
