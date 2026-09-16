@@ -1,21 +1,10 @@
 #include "defs.inc"
 
-out vec2 letterboxingScale;
 out float scanlineOpacity;
 out vec2 fieldOffset;
 
 void hs_main() {
   v_texCoord *= 1.0001;
-
-  letterboxingScale = vec2(1.0);
-
-  if (u_aspectRatio > TV_ASPECT_RATIO)
-    letterboxingScale.y = TV_ASPECT_RATIO / u_aspectRatio;
-  else
-    letterboxingScale.x = u_aspectRatio / TV_ASPECT_RATIO;
-
-  if (u_cropOverscan)
-    letterboxingScale *= 1.0 - (u_overscan.xy + u_overscan.zw) * u_originalSize.zw;
 
   if (u_originalSize.y < 300.0) {
     float lineHeight = u_outputSize.y * u_passOutputRefSize.w;

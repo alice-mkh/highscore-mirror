@@ -36,7 +36,6 @@ any later version.
 
 #include "defs.inc"
 
-in vec2 letterboxingScale;
 in float scanlineOpacity;
 in vec2 fieldOffset;
 
@@ -56,18 +55,8 @@ float scanlineWeights(float distance, vec3 color, float x) {
   return 0.4 * exp(-weights * weights ) / wid;
 }
 
-vec2 warp(vec2 pos) {
-  pos = pos*2.0-1.0;
-  pos *= letterboxingScale;
-  pos *= vec2(1.0+pos.y*pos.y*WARP.x, 1.0+pos.x*pos.x*WARP.y);
-  pos /= letterboxingScale;
-  pos = pos*0.5+0.5;
-
-  return pos;
-}
-
 vec4 hs_main() {
-  vec2 pos = warp(v_texCoord + fieldOffset);
+  vec2 pos = v_texCoord + fieldOffset;
 
   vec2 bpos = pos;
   float ps = u_passOutputRefSize.w;

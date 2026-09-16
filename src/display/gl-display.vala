@@ -265,14 +265,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         invalidate_and_queue_render ();
     }
 
-    private bool get_is_crt () {
-        var effective = get_effective_filter ();
-        if (unlikely (effective == null))
-            return false;
-
-        return VideoFilterUtils.is_crt_filter (effective);
-    }
-
     private string? get_effective_filter () {
         if (unlikely (screen_set == null))
             return null;
@@ -1371,22 +1363,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             point.y = normalized_overscan.top + point.y * (
                 1.0f - normalized_overscan.top - normalized_overscan.bottom
             );
-
-            if (get_is_crt ()) {
-                float warped_x, warped_y;
-
-                VideoFilterUtils.warp_pointer_crt (
-                    current_frame.texture.width * screens[i].area.size.width,
-                    current_frame.texture.height * screens[i].area.size.height,
-                    get_effective_aspect_ratio (current_frame),
-                    overscan,
-                    point.x, point.y,
-                    out warped_x, out warped_y
-                );
-
-                point.x = warped_x;
-                point.y = warped_y;
-            }
 
             if (screen_id == null &&
                 (point.x < normalized_overscan.left ||
