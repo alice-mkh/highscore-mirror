@@ -188,6 +188,7 @@ src/utils/license-utils.vala
 src/utils/region.vala
 src/utils/rotary-direction.vala
 src/utils/time-utils.vala
+src/video-filter/crt-mask.vala
 src/video-filter/deinterlacing-mode.vala
 src/video-filter/tv-signal.vala
 src/video-filter/video-filter-model.vala
