@@ -72,7 +72,7 @@ vec4 slotMask() {
       multiplier = 0.5;
   } else {
     if (floor(mod(pos.y + yOffset * 2.0, 4.0)) < 0.5)
-      multiplier = 0.5;
+      multiplier = 2.0 / 3.0;
   }
 
   if (x < 0.5)
