@@ -34,7 +34,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
       Adw.PreferencesGroup {
         sensitive: bind template.use-defaults inverted;
 
-        Adw.ComboRow signal_row {
+        Adw.ComboRow {
           title: _("Signal");
           selected: bind template.signal-type bidirectional;
           expression: expr $get_signal_name(item as <EnumListItem>.value) as <string>;
@@ -135,6 +135,16 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         visible: bind template.is-crt;
         sensitive: bind template.use-defaults inverted;
         title: _("CRT");
+
+        Adw.ComboRow {
+          title: _("Mask Type");
+          selected: bind template.crt-mask bidirectional;
+          expression: expr $get_mask_name(item as <EnumListItem>.value) as <string>;
+
+          model: EnumList {
+            enum-type: typeof<$HighscoreCRTMask>;
+          };
+        }
 
         $HighscoreSliderRow {
           title: _("Blend Fields");

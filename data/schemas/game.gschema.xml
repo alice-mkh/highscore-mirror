@@ -17,6 +17,13 @@
     <value nick="rgb" value="3"/>
   </enum>
 
+  <enum id="app.drey.Highscore.game.crt-mask">
+    <value nick="none" value="0"/>
+    <value nick="dot-mask" value="1"/>
+    <value nick="slot-mask" value="2"/>
+    <value nick="aperture-grille" value="3"/>
+  </enum>
+
   <schema id="app.drey.Highscore.game" path="/app/drey/Highscore/game/">
     <key name="load-state-on-startup" type="b">
       <default>true</default>
@@ -72,6 +79,9 @@
     </key>
     <key name="tv-noise" type="d">
       <default>1.0</default>
+    </key>
+    <key name="crt-mask" enum="app.drey.Highscore.game.crt-mask">
+      <default>'aperture-grille'</default>
     </key>
     <key name="crt-blending" type="d">
       <default>0.5</default>

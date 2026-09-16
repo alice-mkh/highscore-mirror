@@ -11,6 +11,13 @@ DeinterlacePass=Finalize
 DeinterlaceFrames=1
 Passes=4
 
+[Setting Mask]
+Name=Mask Type
+Type=enum
+Default=aperture-grille
+Values=none;dot-mask;slot-mask;aperture-grille;
+ValueNames=None;Dot Mask;Slot Mask;Aperture Grille;
+
 [Setting Blending]
 Name=Field Blending
 Description=Interlaced video only
@@ -28,8 +35,8 @@ Height=100%
 
 [Pass 2]
 Name=Mask
-Width=6px
-Height=1px
+Width=24px
+Height=12px
 Format=rgba16f
 Vertex=mask.vs
 Fragment=mask.fs

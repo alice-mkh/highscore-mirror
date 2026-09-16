@@ -72,6 +72,13 @@ Minimum=0.0
 Maximum=2.0
 Step=0.1
 
+[Setting Mask]
+Name=Mask Type
+Type=enum
+Default=aperture-grille
+Values=none;dot-mask;slot-mask;aperture-grille;
+ValueNames=None;Dot Mask;Slot Mask;Aperture Grille;
+
 [Setting Blending]
 Name=Field Blending
 Description=Interlaced video only
@@ -165,8 +172,8 @@ Fragment=crt/blank-overscan.fs
 
 [Pass 11]
 Name=Mask
-Width=6px
-Height=1px
+Width=24px
+Height=12px
 Format=rgba16f
 Vertex=crt/mask.vs
 Fragment=crt/mask.fs

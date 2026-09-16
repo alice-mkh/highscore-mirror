@@ -13,6 +13,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double saturation { get; set; }
     public double tint { get; set; }
     public double noise { get; set; }
+    public CRTMask crt_mask { get; set; }
     public double crt_blending { get; set; }
 
     public bool is_rf { get; private set; }
@@ -24,14 +25,14 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     }
 
     construct {
-        TVSignal.bind_settings (settings, "tv-signal", this, "signal-type", DEFAULT);
-
+        settings.bind ("tv-signal",     this, "signal-type",  DEFAULT);
         settings.bind ("tv-brightness", this, "brightness",   DEFAULT);
         settings.bind ("tv-contrast",   this, "contrast",     DEFAULT);
         settings.bind ("tv-sharpness",  this, "sharpness",    DEFAULT);
         settings.bind ("tv-saturation", this, "saturation",   DEFAULT);
         settings.bind ("tv-tint",       this, "tint",         DEFAULT);
         settings.bind ("tv-noise",      this, "noise",        DEFAULT);
+        settings.bind ("crt-mask",      this, "crt-mask",     DEFAULT);
         settings.bind ("crt-blending",  this, "crt-blending", DEFAULT);
 
         if (show_use_default)
@@ -44,6 +45,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
         notify["saturation"].connect (update);
         notify["tint"].connect (update);
         notify["noise"].connect (update);
+        notify["crt-mask"].connect (update);
         notify["crt-blending"].connect (update);
 
         update ();
@@ -60,6 +62,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             self.settings.reset ("tv-saturation");
             self.settings.reset ("tv-tint");
             self.settings.reset ("tv-noise");
+            self.settings.reset ("crt-mask");
             self.settings.reset ("crt-blending");
         });
     }
@@ -77,6 +80,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.get_user_value ("tv-saturation") != null ||
             settings.get_user_value ("tv-tint") != null ||
             settings.get_user_value ("tv-noise") != null ||
+            settings.get_user_value ("crt-mask") != null ||
             settings.get_user_value ("crt-blending") != null
         );
 
@@ -91,5 +95,10 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     [GtkCallback]
     private string get_signal_name (TVSignal s) {
         return s.get_display_name ();
+    }
+
+    [GtkCallback]
+    private string get_mask_name (CRTMask mask) {
+        return mask.get_display_name ();
     }
 }

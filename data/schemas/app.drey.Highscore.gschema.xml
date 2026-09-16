@@ -17,6 +17,13 @@
     <value nick="rgb" value="3"/>
   </enum>
 
+  <enum id="app.drey.Highscore.crt-mask">
+    <value nick="none" value="0"/>
+    <value nick="dot-mask" value="1"/>
+    <value nick="slot-mask" value="2"/>
+    <value nick="aperture-grille" value="3"/>
+  </enum>
+
   <enum id="app.drey.Highscore.region">
     <value nick="auto" value="0"/>
     <value nick="asia" value="1"/>
@@ -97,6 +104,9 @@
     </key>
     <key name="tv-noise" type="d">
       <default>1.0</default>
+    </key>
+    <key name="crt-mask" enum="app.drey.Highscore.crt-mask">
+      <default>'aperture-grille'</default>
     </key>
     <key name="crt-blending" type="d">
       <default>0.5</default>

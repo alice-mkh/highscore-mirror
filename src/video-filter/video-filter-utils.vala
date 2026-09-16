@@ -50,6 +50,7 @@ namespace Highscore.VideoFilterUtils {
         double sharpness,
         double tint,
         double noise,
+        CRTMask mask,
         double blending
     ) {
         var builder = new VariantBuilder (new VariantType ("a{sv}"));
@@ -61,6 +62,7 @@ namespace Highscore.VideoFilterUtils {
         builder.add ("{sv}", "Sharpness",  new Variant.double (sharpness));
         builder.add ("{sv}", "Tint",       new Variant.double (tint));
         builder.add ("{sv}", "Noise",      new Variant.double (noise));
+        builder.add ("{sv}", "Mask",       new Variant.string (mask.to_string ()));
         builder.add ("{sv}", "Blending",   new Variant.double (blending));
 
         return builder.end ();

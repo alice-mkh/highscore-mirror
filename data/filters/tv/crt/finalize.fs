@@ -37,6 +37,7 @@ any later version.
 #include "defs.inc"
 
 uniform float Blending;
+uniform int Mask;
 
 in float maskOpacity;
 
@@ -51,7 +52,7 @@ const mat3 P22D93 = mat3(
    0.00000, 0.08197,  1.07280
 );
 
-vec3 Mask(vec2 pos, float CGWG) {
+vec3 mask(vec2 pos, float CGWG) {
   vec4 mask = texture(u_passOutputMask, pos * u_passOutputMaskSize.zw);
 
   return mix(vec3(CGWG), mask.xyz, step(0.0, mask.xyz)) * mask.w;
@@ -80,14 +81,18 @@ vec4 hs_main() {
   vec3 res = image.rgb;
   float l = image.w;
 
-  vec3 orig = res;
-
-  // Masks
-  vec2 xy = v_texCoord*u_outputSize.xy;
   float CGWG = mix(MASK_BRIGHTNESS_DARK, MASK_BRIGHTNESS_BRIGHT, l);
-  res *= Mask(xy, CGWG);
 
-  res = mix(orig * 2.0 / 3.0, res, maskOpacity);
+  if (Mask != MASK_NONE) {
+    vec3 orig = res;
+
+    // Masks
+    vec2 xy = v_texCoord*u_outputSize.xy;
+    res *= mask(xy, CGWG);
+
+    res = mix(orig * 2.0 / 3.0, res, maskOpacity);
+  }
+
   res *= P22D93;
   res = clamp(res, 0.0, 1.0);
   res = inv_gamma(res,pwr);

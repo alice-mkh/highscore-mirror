@@ -1,5 +1,6 @@
 highscore_sources += files([
   'colorburst.vala',
+  'crt-mask.vala',
   'deinterlacing-mode.vala',
   'tv-signal.vala',
   'video-filter.vala',
