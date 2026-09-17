@@ -40,28 +40,32 @@ uniform int Mask;
 
 in vec2 pos;
 
-vec4 apertureGrilleRGB() {
+#define RED   (vec3(1.0, -1.0, -1.0))
+#define GREEN (vec3(-1.0, 1.0, -1.0))
+#define BLUE  (vec3(-1.0, -1.0, 1.0))
+
+vec3 apertureGrilleRGB() {
   float x = floor(mod(pos.x, 3.0));
 
   if (x < 0.5)
-    return vec4(1.0, -1.0, -1.0, 1.0);
+    return RED;
   else if (x < 1.5)
-    return vec4(-1.0, 1.0, -1.0, 1.0);
+    return GREEN;
   else
-    return vec4(-1.0, -1.0, 1.0, 1.0);
+    return BLUE;
 }
 
-vec4 apertureGrilleCGWG() {
+vec3 apertureGrilleCGWG() {
   // Green/magenta stripes
   float x = floor(mod(pos.x, 2.0));
 
   if (x < 0.5)
-    return vec4(1.0, -1.0, 1.0, 1.0);
+    return max(RED, BLUE);
   else
-    return vec4(-1.0, 1.0, -1.0, 1.0);
+    return GREEN;
 }
 
-vec4 slotMask() {
+vec3 slotMask() {
   float x = floor(mod(pos.x, 3.0));
   float yOffset = floor(mod(pos.x, 6.0) / 3.0);
   float multiplier = 1.0;
@@ -76,14 +80,14 @@ vec4 slotMask() {
   }
 
   if (x < 0.5)
-    return vec4(1.0, -1.0, -1.0, multiplier);
+    return RED * multiplier;
   else if (x < 1.5)
-    return vec4(-1.0, 1.0, -1.0, multiplier);
+    return GREEN * multiplier;
   else
-    return vec4(-1.0, -1.0, 1.0, multiplier);
+    return BLUE * multiplier;
 }
 
-vec4 dotMask() {
+vec3 dotMask() {
   // Modified Lottes-like mask:
   // rRgGbB
   // GbBrRg
@@ -104,24 +108,28 @@ vec4 dotMask() {
 
 
   if (x < 1.5)
-    return vec4(1.0, -1.0, -1.0, x < 0.5 ? m1 : m2);
+    return RED * (x < 0.5 ? m1 : m2);
   else if (x < 3.5)
-    return vec4(-1.0, 1.0, -1.0, x < 2.5 ? m1 : m2);
+    return GREEN * (x < 2.5 ? m1 : m2);
   else
-    return vec4(-1.0, -1.0, 1.0, x < 4.5 ? m1 : m2);
+    return BLUE * (x < 4.5 ? m1 : m2);
 }
 
 vec4 hs_main() {
+  vec3 mask;
+
   if (Mask == MASK_DOT) {
-    return dotMask();
+    mask = dotMask();
   } else if (Mask == MASK_SLOT) {
-    return slotMask();
+    mask = slotMask();
   } else if (Mask == MASK_APERTURE) {
     if (u_scaleFactor > 1.5)
-      return apertureGrilleRGB();
+      mask = apertureGrilleRGB();
     else
-      return apertureGrilleCGWG();
+      mask = apertureGrilleCGWG();
   } else {
-    return vec4(1.0);
+    mask = vec3(1.0);
   }
+
+  return vec4(mask, 1.0);
 }
