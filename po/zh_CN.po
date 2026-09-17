@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-14 22:28+0000\n"
-"PO-Revision-Date: 2026-09-15 08:06+0800\n"
+"POT-Creation-Date: 2026-09-16 22:45+0000\n"
+"PO-Revision-Date: 2026-09-17 09:35+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -789,6 +789,7 @@ msgstr "尝试不同的搜索"
 #: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
+#: src/video-filter/crt-mask.vala:43
 msgid "None"
 msgstr "无"
 
@@ -2717,10 +2718,14 @@ msgid "CRT"
 msgstr "CRT"
 
 #: src/preferences/video/tv-settings-page.blp:140
+msgid "Mask Type"
+msgstr "荫罩类型"
+
+#: src/preferences/video/tv-settings-page.blp:150
 msgid "Blend Fields"
 msgstr "混合域"
 
-#: src/preferences/video/tv-settings-page.blp:141
+#: src/preferences/video/tv-settings-page.blp:151
 msgid "Only applies to interlaced video"
 msgstr "仅应用于隔行扫描视频"
 
@@ -3105,6 +3110,18 @@ msgstr[0] "%lu 小时，%s"
 msgid "%lu hour"
 msgid_plural "%lu hours"
 msgstr[0] "%lu 小时"
+
+#: src/video-filter/crt-mask.vala:45
+msgid "Dot Mask"
+msgstr "点状荫罩"
+
+#: src/video-filter/crt-mask.vala:47
+msgid "Slot Mask"
+msgstr "槽状荫罩"
+
+#: src/video-filter/crt-mask.vala:49
+msgid "Aperture Grille"
+msgstr "栅格荫罩"
 
 #: src/video-filter/deinterlacing-mode.vala:58
 msgid "Weave"
