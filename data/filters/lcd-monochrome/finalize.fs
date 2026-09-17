@@ -29,6 +29,9 @@ vec4 hs_main() {
   float gridOpacity = inputData.g;
   float shadowOpacity = texture(u_passOutputShadow, v_texCoord - shadowOffset * u_passOutputShadowSize.zw).r;
 
+  if (u_blurred)
+    gridOpacity = 0.0;
+
   pixelOpacity = pow(pixelOpacity, OutputGamma);
   pixelOpacity = mix(MinimumOpacity, 1.0, pixelOpacity);
 

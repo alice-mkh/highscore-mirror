@@ -9,6 +9,7 @@ License=GPL-3.0-or-later
 HistoryFrames=15
 Passes=6
 ColorCorrection=false
+HandleBlur=true
 
 Uniform ResponseTime=0.7
 Uniform MinInputLuminance=0.0
