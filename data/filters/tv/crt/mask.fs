@@ -48,11 +48,11 @@ vec3 apertureGrilleRGB() {
   float x = floor(mod(pos.x, 3.0));
 
   if (x < 0.5)
-    return RED;
+    return BLUE;
   else if (x < 1.5)
     return GREEN;
   else
-    return BLUE;
+    return RED;
 }
 
 vec3 apertureGrilleCGWG() {
@@ -80,11 +80,11 @@ vec3 slotMask() {
   }
 
   if (x < 0.5)
-    return RED * multiplier;
+    return BLUE * multiplier;
   else if (x < 1.5)
     return GREEN * multiplier;
   else
-    return BLUE * multiplier;
+    return RED * multiplier;
 }
 
 vec3 dotMask() {
@@ -106,13 +106,12 @@ vec3 dotMask() {
 
   float x = floor(mod(pos.x + xOffset * 3.0, 6.0));
 
-
   if (x < 1.5)
-    return RED * (x < 0.5 ? m1 : m2);
+    return BLUE * (x < 0.5 ? m1 : m2);
   else if (x < 3.5)
     return GREEN * (x < 2.5 ? m1 : m2);
   else
-    return BLUE * (x < 4.5 ? m1 : m2);
+    return RED * (x < 4.5 ? m1 : m2);
 }
 
 vec4 hs_main() {
