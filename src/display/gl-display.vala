@@ -73,6 +73,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private Frame? snapshot_frame;
 
+    private bool blurred;
+
     private class FrameData {
         public Frame frame;
         public GLTexture texture;
@@ -704,7 +706,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (unlikely (current_frame == null))
             return Gdk.EVENT_STOP;
 
-        video_filter.start_frame (frames_elapsed);
+        video_filter.start_frame (frames_elapsed, blurred);
         draw_frame ();
 
         glFlush ();
@@ -1773,5 +1775,20 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private inline void invalidate_and_queue_render () {
         queue_render ();
         invalidated ();
+    }
+
+    public void set_blurred (bool blurred) {
+        this.blurred = blurred;
+
+        if (unlikely (video_filter == null))
+            return;
+
+        if (!video_filter.description.handle_blur)
+            return;
+
+        video_filter.invalidate_all ();
+
+        invalidate_all_frames ();
+        invalidate_and_queue_render ();
     }
 }

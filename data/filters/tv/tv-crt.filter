@@ -9,6 +9,7 @@ Overscan=keep
 Grayscale=false
 DeinterlacePass=Phosphor
 DeinterlaceFrames=1
+HandleBlur=true
 Passes=12
 
 # Allow it to go slightly out of range for CRT

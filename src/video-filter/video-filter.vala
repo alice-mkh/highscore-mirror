@@ -148,6 +148,8 @@ public class Highscore.VideoFilter : Object {
     private bool realized;
     private int bound_textures;
 
+    private bool blurred;
+
     public VideoFilter (
         VideoFilterDescription description,
         DeinterlacingMode deinterlacing,
@@ -283,6 +285,9 @@ public class Highscore.VideoFilter : Object {
             var pass_desc = description.get_passes ()[i];
             if (pass_desc.deinterlacing)
                 builder.append ("#define DEINTERLACING\n\n");
+
+            if (description.handle_blur)
+                builder.append ("#define HANDLE_BLUR\n\n");
 
             builder.append (shared);
 
@@ -744,6 +749,9 @@ public class Highscore.VideoFilter : Object {
 
         shader.set_uniform_float ("u_audioLevel", (float) frame_data.audio_level);
 
+        if (description.handle_blur)
+            shader.set_uniform_bool ("u_blurred", blurred);
+
         unowned var uniforms = description.get_uniforms ();
         if (uniforms != null) {
             foreach (unowned var uniform in uniforms)
@@ -795,9 +803,13 @@ public class Highscore.VideoFilter : Object {
         bound_textures = 0;
     }
 
-    public void start_frame (uint frames_elapsed) requires (realized) {
-        if (frames_elapsed == 0)
+    public void start_frame (uint frames_elapsed, bool blurred) requires (realized) {
+        blurred &= description.handle_blur;
+
+        if (frames_elapsed == 0 && blurred == this.blurred)
             return;
+
+        this.blurred = blurred;
 
         for (int i = 0; i < passes.length; i++) {
             unowned var data = passes[i];

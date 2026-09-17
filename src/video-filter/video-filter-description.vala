@@ -56,6 +56,7 @@ public class Highscore.VideoFilterDescription : Object {
     public int deinterlace_frames { get; private set; }
     public bool color_correction { get; private set; }
     public bool grayscale { get; private set; }
+    public bool handle_blur { get; private set; }
 
     private Pass[] passes;
     private Texture[] textures;
@@ -249,6 +250,11 @@ public class Highscore.VideoFilterDescription : Object {
                 grayscale = keyfile.get_boolean ("Metadata", "Grayscale");
             else
                 grayscale = true;
+
+            if (keyfile.has_key ("Metadata", "HandleBlur"))
+                handle_blur = keyfile.get_boolean ("Metadata", "HandleBlur");
+            else
+                handle_blur = false;
 
             uniforms = try_parse_uniforms (keyfile, "Metadata", -1);
 

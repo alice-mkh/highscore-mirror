@@ -46,6 +46,10 @@ uniform bool u_blendFrames;
 
 #endif
 
+#ifdef HANDLE_BLUR
+uniform bool u_blurred;
+#endif
+
 #define FIELD_ODD 0
 #define FIELD_EVEN 1
 

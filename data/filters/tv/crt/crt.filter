@@ -9,6 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cy
 Overscan=blank
 DeinterlacePass=Finalize
 DeinterlaceFrames=1
+HandleBlur=true
 Passes=4
 
 [Setting Mask]

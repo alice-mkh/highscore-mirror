@@ -673,4 +673,11 @@ public class Highscore.GameView : Adw.Bin {
         fps_label.visible = true;
         fps_label.label = "%02.02f / %02.02f".printf (info.fps, info.target_fps);
     }
+
+    [GtkCallback]
+    private void snapshot_blurred_cb (Gtk.Snapshot snapshot) {
+        display.set_blurred (true);
+        blur_bin.child.snapshot (snapshot);
+        display.set_blurred (false);
+    }
 }

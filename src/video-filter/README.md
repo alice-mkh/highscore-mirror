@@ -78,6 +78,11 @@ Sources=https://example.org;
 # and the filter is expected to apply it itself.
 # ColorCorrection=true
 
+# Whether the filter needs to be aware of the overlay menu blur. If set to true,
+# the u_blurred uniform can be used, and it will be set to true when the menu is
+# open. Use this if you get Moiré pattern in the menu, like with CRT filters.
+# HandleBlur=false
+
 # Whether to handle grayscale for console games when they don't have a
 # colorburst. If not, the filter is supposed to handle it itself, via the
 # u_colorburst uniform.
@@ -363,6 +368,9 @@ uniform int u_region;
 
 // Current audio level. Can be used to create audio visualization
 uniform float u_audioLevel;
+
+// Whether the overlay menu is open. Only available if HandleBlur=true is set.
+uniform bool u_blurred;
 ```
 
 # Deinterlace pass uniforms

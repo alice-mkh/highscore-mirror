@@ -16,6 +16,8 @@ public class Highscore.FastBlurBin : Adw.Bin {
 
     public bool blurred { get; set; }
 
+    public signal void snapshot_blurred (Gtk.Snapshot snapshot);
+
     construct {
         var target = new Adw.CallbackAnimationTarget (queue_draw);
         blur_animation = new Adw.TimedAnimation (this, 0, 1, BLUR_TRANSITION_MS, target) {
@@ -189,7 +191,7 @@ public class Highscore.FastBlurBin : Adw.Bin {
             var snapshot2 = new Gtk.Snapshot ();
             // downscale the image first, we'll blur that so we get better performance
             snapshot2.scale (1.0f / downscale, 1.0f / downscale);
-            base.snapshot (snapshot2);
+            snapshot_blurred (snapshot2);
             var node = snapshot2.free_to_node ();
 
             // This does mean we do offscreen twice, but it works
