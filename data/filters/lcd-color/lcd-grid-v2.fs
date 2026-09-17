@@ -18,17 +18,23 @@ vec4 hs_main()
 {
   vec2 tli = floor(v_texCoord * u_passOutputRefSize.xy - vec2(0.4999));
 
-  vec3 lcol = texture(u_passOutputHorizontal, vec2(v_texCoord.x, 0.25)).xyz;
-  vec3 rcol = texture(u_passOutputHorizontal, vec2(v_texCoord.x, 0.75)).xyz;
+  vec3 lcol, rcol, tcol, bcol;
 
-  if (bgr > 0.5) {
-      lcol.rgb = lcol.bgr;
-      rcol.rgb = rcol.bgr;
+  if (u_blurred) {
+    tcol = bcol = lcol = rcol = vec3(1.0);
+  } else {
+    lcol = texture(u_passOutputHorizontal, vec2(v_texCoord.x, 0.25)).xyz;
+    rcol = texture(u_passOutputHorizontal, vec2(v_texCoord.x, 0.75)).xyz;
+
+    if (bgr > 0.5) {
+        lcol.rgb = lcol.bgr;
+        rcol.rgb = rcol.bgr;
+    }
+
+    vec2 tbcol = texture(u_passOutputVertical, vec2(0.5, v_texCoord.y)).xy;
+    tcol = vec3(tbcol.x);
+    bcol = vec3(tbcol.y);
   }
-
-  vec2 tbcol = texture(u_passOutputVertical, vec2(0.5, v_texCoord.y)).xy;
-  vec3 tcol = vec3(tbcol.x);
-  vec3 bcol = vec3(tbcol.y);
 
   vec3 topLeftColor     = fetch_offset(tli + vec2(0,0)) * lcol * tcol;
   vec3 bottomRightColor = fetch_offset(tli + vec2(1,1)) * rcol * bcol;
@@ -36,6 +42,9 @@ vec4 hs_main()
   vec3 topRightColor    = fetch_offset(tli + vec2(1,0)) * rcol * tcol;
 
   vec3 averageColor = topLeftColor + bottomRightColor + bottomLeftColor + topRightColor;
+
+  if (u_blurred)
+    averageColor *= 0.125;
 
   averageColor *= colorMatrix;
 

@@ -9,6 +9,7 @@ Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/l
 HistoryFrames=15
 Passes=5
 ColorCorrection=false
+HandleBlur=true
 
 Uniform ResponseTime=0.333
 Uniform BlackLevel=0.0
