@@ -110,6 +110,15 @@ vec3 dotMask() {
 vec4 hs_main() {
   vec3 mask;
 
+  if (u_blurred) {
+    if (Mask == MASK_NONE)
+      mask = vec3(-1.0);
+    else
+      mask = vec3(-2.0 / 3.0);
+
+  return vec4(mask, 1.0);
+  }
+
   if (Mask == MASK_DOT) {
     mask = dotMask();
   } else if (Mask == MASK_SLOT) {
