@@ -50,7 +50,7 @@ float scanlineWeights(float distance, vec3 color) {
   // independent of its width. That is, for a narrower beam
   // "weights" should have a higher peak at the center of the
   // scanline than for a wider beam.
-  float wid = SCANLINE_WEIGHT + dot(color, vec3(0.1));
+  float wid = SCANLINE_WEIGHT + dot(color, vec3(0.15 * 0.25));
 
   float weights = distance / wid;
   return 0.4 * exp(-weights * weights ) / wid;
@@ -86,9 +86,6 @@ vec4 hs_main() {
   float weight  = scanlineWeights(s, res);
   float weight2 = scanlineWeights(1.0-s, res);
   res *= weight + weight2;
-
-  // Darken the image a bit, so that it's consistent with interlaced video
-  orig *= 2.0 / 3.0;
 
   res = mix(orig, res, scanlineOpacity);
 
