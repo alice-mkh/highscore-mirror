@@ -5,7 +5,7 @@ See https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon
 Heavily modified to:
 - Split into 2 passes
 - Support interlacing
-- Have more consistent warping across different aspect ratios
+- Remove curvature and vignette
 - Scale with sizing
 - Added the color matrix from zfast_crt_geo
 
@@ -39,7 +39,7 @@ any later version.
 in float scanlineOpacity;
 in vec2 fieldOffset;
 
-float scanlineWeights(float distance, vec3 color, float x) {
+float scanlineWeights(float distance, vec3 color) {
   // "wid" controls the width of the scanline beam, for each RGB
   // channel The "weights" lines basically specify the formula
   // that gives you the profile of the beam, i.e. the intensity as
@@ -50,7 +50,8 @@ float scanlineWeights(float distance, vec3 color, float x) {
   // independent of its width. That is, for a narrower beam
   // "weights" should have a higher peak at the center of the
   // scanline than for a wider beam.
-  float wid = SCANLINE_WEIGHT + 0.35 * dot(color, vec3(0.25-0.8*x));   //0.8 vignette strength
+  float wid = SCANLINE_WEIGHT + dot(color, vec3(0.1));
+
   float weights = distance / wid;
   return 0.4 * exp(-weights * weights ) / wid;
 }
@@ -69,10 +70,6 @@ vec4 hs_main() {
 
   pos.y = mix(pos.y, y, scanlineOpacity);
 
-  // Vignette
-  float x = v_texCoord.x-0.5;
-  x = x*x;
-
   vec3 res = texture(u_passOutputRef, pos).rgb;
 
   // Assume all phosphors have the same relative brightness
@@ -86,8 +83,8 @@ vec4 hs_main() {
   vec3 orig = res;
 
   // Calculate CRT-Geom scanlines weight and apply
-  float weight  = scanlineWeights(s, res, x);
-  float weight2 = scanlineWeights(1.0-s, res, x);
+  float weight  = scanlineWeights(s, res);
+  float weight2 = scanlineWeights(1.0-s, res);
   res *= weight + weight2;
 
   // Darken the image a bit, so that it's consistent with interlaced video

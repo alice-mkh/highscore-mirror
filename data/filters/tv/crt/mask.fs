@@ -5,7 +5,7 @@ See https://github.com/libretro/slang-shaders/blob/master/crt/shaders/crt-Cyclon
 Heavily modified to:
 - Split into 2 passes
 - Support interlacing
-- Have more consistent warping across different aspect ratios
+- Remove curvature and vignette
 - Scale with sizing
 - Added the color matrix from zfast_crt_geo
 
