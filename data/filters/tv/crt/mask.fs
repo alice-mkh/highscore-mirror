@@ -55,16 +55,6 @@ vec3 apertureGrilleRGB() {
     return RED;
 }
 
-vec3 apertureGrilleCGWG() {
-  // Green/magenta stripes
-  float x = floor(mod(pos.x, 2.0));
-
-  if (x < 0.5)
-    return max(RED, BLUE);
-  else
-    return GREEN;
-}
-
 vec3 slotMask() {
   float x = floor(mod(pos.x, 3.0));
   float yOffset = floor(mod(pos.x, 6.0) / 3.0);
@@ -119,18 +109,14 @@ vec4 hs_main() {
   return vec4(mask, 1.0);
   }
 
-  if (Mask == MASK_DOT) {
+  if (Mask == MASK_DOT)
     mask = dotMask();
-  } else if (Mask == MASK_SLOT) {
+  else if (Mask == MASK_SLOT)
     mask = slotMask();
-  } else if (Mask == MASK_APERTURE) {
-    if (u_scaleFactor > 1.5)
-      mask = apertureGrilleRGB();
-    else
-      mask = apertureGrilleCGWG();
-  } else {
+  else if (Mask == MASK_APERTURE)
+    mask = apertureGrilleRGB();
+  else
     mask = vec3(MASK_BRIGHTNESS_BRIGHT);
-  }
 
   return vec4(mask, 1.0);
 }
