@@ -49,5 +49,4 @@ Wrap=repeat
 
 [Pass 4]
 Name=Finalize
-Vertex=finalize.vs
 Fragment=finalize.fs

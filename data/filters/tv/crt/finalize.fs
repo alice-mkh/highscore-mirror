@@ -39,8 +39,6 @@ any later version.
 uniform float Blending;
 uniform int Mask;
 
-in float maskOpacity;
-
 // Copied from zfast_crt_geo
 // Copyright (C) 2023 Jose Linares (Dogway)
 // License: GPL-2.0-or-later
@@ -83,15 +81,8 @@ vec4 hs_main() {
 
   float CGWG = mix(MASK_BRIGHTNESS_DARK, MASK_BRIGHTNESS_BRIGHT, l);
 
-  if (Mask != MASK_NONE) {
-    vec3 orig = res;
-
-    // Masks
-    vec2 xy = v_texCoord*u_outputSize.xy;
-    res *= mask(xy, CGWG);
-
-    res = mix(orig * 2.0 / 3.0, res, maskOpacity);
-  }
+  if (Mask != MASK_NONE)
+    res *= mask(v_texCoord * u_outputSize.xy, CGWG);
 
   res *= P22D93;
   res = clamp(res, 0.0, 1.0);

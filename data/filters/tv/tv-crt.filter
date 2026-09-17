@@ -179,5 +179,4 @@ Wrap=repeat
 
 [Pass 12]
 Name=Phosphor
-Vertex=crt/finalize.vs
 Fragment=crt/finalize.fs
