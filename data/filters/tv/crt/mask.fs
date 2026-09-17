@@ -68,15 +68,20 @@ vec3 apertureGrilleCGWG() {
 vec3 slotMask() {
   float x = floor(mod(pos.x, 3.0));
   float yOffset = floor(mod(pos.x, 6.0) / 3.0);
+  float border = 1.0;
   float multiplier = 1.0;
 
   // Have 6px tall slots on hidpi, 4px otherwise (incl. 1px of spacing)
   if (u_scaleFactor > 1.5) {
     if (floor(mod(pos.y + yOffset * 3.0, 6.0)) < 0.5)
       multiplier = 0.5;
+
+    multiplier *= 6.0 / (5.0 + 0.5);
   } else {
     if (floor(mod(pos.y + yOffset * 2.0, 4.0)) < 0.5)
       multiplier = 2.0 / 3.0;
+
+    multiplier *= 4.0 / (3.0 + 2.0 / 3.0);
   }
 
   if (x < 0.5)
@@ -99,20 +104,21 @@ vec3 dotMask() {
   if (u_scaleFactor > 1.5) {
     xOffset = floor(mod(pos.y, 4.0) / 2.0);
 
-    m1 = m2 = 0.75;
+    m1 = m2 = 1.0;
   } else {
     xOffset = floor(mod(pos.y, 2.0));
   }
 
   float x = floor(mod(pos.x + xOffset * 3.0, 6.0));
 
+  float m = 2.0 / (m1 + m2);
 
   if (x < 1.5)
-    return RED * (x < 0.5 ? m1 : m2);
+    return RED * (x < 0.5 ? m1 : m2) * m;
   else if (x < 3.5)
-    return GREEN * (x < 2.5 ? m1 : m2);
+    return GREEN * (x < 2.5 ? m1 : m2) * m;
   else
-    return BLUE * (x < 4.5 ? m1 : m2);
+    return BLUE * (x < 4.5 ? m1 : m2) * m;
 }
 
 vec4 hs_main() {
@@ -126,7 +132,7 @@ vec4 hs_main() {
     if (u_scaleFactor > 1.5)
       mask = apertureGrilleRGB();
     else
-      mask = apertureGrilleCGWG();
+      mask = apertureGrilleRGB();
   } else {
     mask = vec3(MASK_BRIGHTNESS_BRIGHT);
   }
