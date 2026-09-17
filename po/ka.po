@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-13 10:32+0000\n"
-"PO-Revision-Date: 2026-09-13 18:07+0200\n"
+"POT-Creation-Date: 2026-09-16 22:45+0000\n"
+"PO-Revision-Date: 2026-09-17 05:55+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -786,6 +786,7 @@ msgstr "სცადეთ სხვა ძებნა"
 #: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
+#: src/video-filter/crt-mask.vala:43
 msgid "None"
 msgstr "არცერთი"
 
@@ -2718,10 +2719,14 @@ msgid "CRT"
 msgstr "CRT"
 
 #: src/preferences/video/tv-settings-page.blp:140
+msgid "Mask Type"
+msgstr "ნიღბის ტიპი"
+
+#: src/preferences/video/tv-settings-page.blp:150
 msgid "Blend Fields"
 msgstr ""
 
-#: src/preferences/video/tv-settings-page.blp:141
+#: src/preferences/video/tv-settings-page.blp:151
 msgid "Only applies to interlaced video"
 msgstr ""
 
@@ -3109,6 +3114,18 @@ msgid "%lu hour"
 msgid_plural "%lu hours"
 msgstr[0] "%lu საათი"
 msgstr[1] "%lu საათი"
+
+#: src/video-filter/crt-mask.vala:45
+msgid "Dot Mask"
+msgstr ""
+
+#: src/video-filter/crt-mask.vala:47
+msgid "Slot Mask"
+msgstr ""
+
+#: src/video-filter/crt-mask.vala:49
+msgid "Aperture Grille"
+msgstr ""
 
 #: src/video-filter/deinterlacing-mode.vala:58
 msgid "Weave"
