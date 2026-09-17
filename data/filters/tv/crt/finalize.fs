@@ -81,8 +81,7 @@ vec4 hs_main() {
 
   float CGWG = mix(MASK_BRIGHTNESS_DARK, MASK_BRIGHTNESS_BRIGHT, l);
 
-  if (Mask != MASK_NONE)
-    res *= mask(v_texCoord * u_outputSize.xy, CGWG);
+  res *= mask(v_texCoord * u_outputSize.xy, CGWG);
 
   res *= P22D93;
   res = clamp(res, 0.0, 1.0);

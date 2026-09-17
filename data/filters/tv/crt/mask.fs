@@ -128,7 +128,7 @@ vec4 hs_main() {
     else
       mask = apertureGrilleCGWG();
   } else {
-    mask = vec3(1.0);
+    mask = vec3(MASK_BRIGHTNESS_BRIGHT);
   }
 
   return vec4(mask, 1.0);
