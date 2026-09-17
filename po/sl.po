@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-13 10:32+0000\n"
-"PO-Revision-Date: 2026-09-13 16:12+0200\n"
+"POT-Creation-Date: 2026-09-16 22:45+0000\n"
+"PO-Revision-Date: 2026-09-17 11:43+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -790,6 +790,7 @@ msgstr "Poskusite drugačno iskanje"
 #: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
+#: src/video-filter/crt-mask.vala:43
 msgid "None"
 msgstr "Brez"
 
@@ -2740,10 +2741,14 @@ msgid "CRT"
 msgstr "Televizor (CRT)"
 
 #: src/preferences/video/tv-settings-page.blp:140
+msgid "Mask Type"
+msgstr "Vrsta maske"
+
+#: src/preferences/video/tv-settings-page.blp:150
 msgid "Blend Fields"
 msgstr "Zlivaj sličice"
 
-#: src/preferences/video/tv-settings-page.blp:141
+#: src/preferences/video/tv-settings-page.blp:151
 msgid "Only applies to interlaced video"
 msgstr "Velja samo za prepleteni video"
 
@@ -3142,6 +3147,18 @@ msgstr[0] "%lu ur"
 msgstr[1] "%lu ura"
 msgstr[2] "%lu uri"
 msgstr[3] "%lu ure"
+
+#: src/video-filter/crt-mask.vala:45
+msgid "Dot Mask"
+msgstr "Maska s pikami"
+
+#: src/video-filter/crt-mask.vala:47
+msgid "Slot Mask"
+msgstr "Maska z režami"
+
+#: src/video-filter/crt-mask.vala:49
+msgid "Aperture Grille"
+msgstr "Rešetka z odprtinami"
 
 #: src/video-filter/deinterlacing-mode.vala:58
 msgid "Weave"
