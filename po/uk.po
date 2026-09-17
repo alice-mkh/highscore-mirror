@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-09-13 10:32+0000\n"
-"PO-Revision-Date: 2026-09-13 14:52+0300\n"
+"POT-Creation-Date: 2026-09-16 22:45+0000\n"
+"PO-Revision-Date: 2026-09-17 15:48+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -789,6 +789,7 @@ msgstr "Спробувати інші критерії пошуку"
 #: src/preferences/controls/binding-row.blp:29
 #: src/preferences/controls/layer-row.blp:34
 #: src/preferences/input/input-device-row.vala:58
+#: src/video-filter/crt-mask.vala:43
 msgid "None"
 msgstr "Немає"
 
@@ -2405,7 +2406,6 @@ msgid "Layers"
 msgstr "Шари"
 
 #: src/preferences/controls/preferences-controls-page.blp:369
-#| msgid "New Layer"
 msgid "Add Layer"
 msgstr "Додати шар"
 
@@ -2743,10 +2743,15 @@ msgid "CRT"
 msgstr "ЕПТ"
 
 #: src/preferences/video/tv-settings-page.blp:140
+#| msgid "TV Type"
+msgid "Mask Type"
+msgstr "Тип маски"
+
+#: src/preferences/video/tv-settings-page.blp:150
 msgid "Blend Fields"
 msgstr "Змішати поля"
 
-#: src/preferences/video/tv-settings-page.blp:141
+#: src/preferences/video/tv-settings-page.blp:151
 msgid "Only applies to interlaced video"
 msgstr "Стосується лише черезрядкового відео"
 
@@ -3144,6 +3149,18 @@ msgstr[0] "%lu година"
 msgstr[1] "%lu години"
 msgstr[2] "%lu годин"
 msgstr[3] "%lu година"
+
+#: src/video-filter/crt-mask.vala:45
+msgid "Dot Mask"
+msgstr "Крапчаста маска"
+
+#: src/video-filter/crt-mask.vala:47
+msgid "Slot Mask"
+msgstr "Щілинна маска"
+
+#: src/video-filter/crt-mask.vala:49
+msgid "Aperture Grille"
+msgstr "Апертурна ґратка"
 
 #: src/video-filter/deinterlacing-mode.vala:58
 msgid "Weave"
