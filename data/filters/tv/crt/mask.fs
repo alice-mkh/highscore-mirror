@@ -70,14 +70,8 @@ vec3 slotMask() {
   float yOffset = floor(mod(pos.x, 6.0) / 3.0);
   float multiplier = 1.0;
 
-  // Have 6px tall slots on hidpi, 4px otherwise (incl. 1px of spacing)
-  if (u_scaleFactor > 1.5) {
-    if (floor(mod(pos.y + yOffset * 3.0, 6.0)) < 0.5)
-      multiplier = 0.5;
-  } else {
-    if (floor(mod(pos.y + yOffset * 2.0, 4.0)) < 0.5)
-      multiplier = 2.0 / 3.0;
-  }
+  if (floor(mod(pos.y + yOffset * 2.0, 4.0)) < 0.5)
+    multiplier = 0.5;
 
   if (x < 0.5)
     return BLUE * multiplier;
@@ -98,8 +92,7 @@ vec3 dotMask() {
 
   if (u_scaleFactor > 1.5) {
     xOffset = floor(mod(pos.y, 4.0) / 2.0);
-
-    m1 = m2 = 0.75;
+    m1 = m2 = 1.0;
   } else {
     xOffset = floor(mod(pos.y, 2.0));
   }
