@@ -43,9 +43,6 @@
 
 // Source: https://github.com/libretro/slang-shaders/blob/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass/xbrz-freescale-pass1.slang
 
-uniform int BlendNone; // 0, goes from 0 to 2
-
-#define BLEND_NONE float(BlendNone)
 #define LUMINANCE_WEIGHT 1.0
 #define EQUAL_COLOR_TOLERANCE 30.0/255.0
 
@@ -112,7 +109,7 @@ vec4 hs_main() {
   //                    -|E|F
   //                    -|H|-
 
-  if(blendResult.z > BLEND_NONE)
+  if(blendResult.z > float(BLEND_NONE))
   {
     vec2 origin = vec2(0.0, 1.0 / sqrt(2.0));
     vec2 direction = vec2(1.0, -1.0);
@@ -130,7 +127,7 @@ vec4 hs_main() {
   // Pixel Tap Mapping: -|-|-
   //                    D|E|-
   //                    -|H|-
-  if(blendResult.w > BLEND_NONE)
+  if(blendResult.w > float(BLEND_NONE))
   {
     vec2 origin = vec2(-1.0 / sqrt(2.0), 0.0);
     vec2 direction = vec2(1.0, 1.0);
@@ -148,7 +145,7 @@ vec4 hs_main() {
   // Pixel Tap Mapping: -|B|-
   //                    -|E|F
   //                    -|-|-
-   if(blendResult.y > BLEND_NONE)
+   if(blendResult.y > float(BLEND_NONE))
   {
     vec2 origin = vec2(1.0 / sqrt(2.0), 0.0);
     vec2 direction = vec2(-1.0, -1.0);
@@ -167,7 +164,7 @@ vec4 hs_main() {
   // Pixel Tap Mapping: -|B|-
   //                    D|E|-
   //                    -|-|-
-  if(blendResult.x > BLEND_NONE)
+  if(blendResult.x > float(BLEND_NONE))
   {
     vec2 origin = vec2(0.0, -1.0 / sqrt(2.0));
     vec2 direction = vec2(-1.0, 1.0);

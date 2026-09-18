@@ -46,13 +46,6 @@
 
 // Source: https://github.com/libretro/slang-shaders/blob/master/edge-smoothing/xbrz/shaders/xbrz-freescale-multipass/xbrz-freescale-pass0.slang
 
-uniform int BlendNone; // 0, goes from 0 to 2
-uniform int BlendNormal; // 1, goes from 0 to 2
-uniform int BlendDominant; // 2, goes from 0 to 2
-
-#define BLEND_NONE BlendNone
-#define BLEND_NORMAL BlendNormal
-#define BLEND_DOMINANT BlendDominant
 #define LUMINANCE_WEIGHT 1.0
 #define EQUAL_COLOR_TOLERANCE 30.0/255.0
 #define STEEP_DIRECTION_THRESHOLD 2.2

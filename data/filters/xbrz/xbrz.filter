@@ -8,9 +8,9 @@ Sources=https://github.com/libretro/slang-shaders/tree/master/edge-smoothing/xbr
 Overscan=keep
 Passes=2
 
-Uniform BlendNone=0
-Uniform BlendNormal=1
-Uniform BlendDominant=2
+Define BLEND_NONE=0
+Define BLEND_NORMAL=1
+Define BLEND_DOMINANT=2
 
 [Pass 1]
 Width=100%
