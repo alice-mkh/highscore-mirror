@@ -102,11 +102,11 @@ vec4 hs_main() {
 
   if (u_blurred) {
     if (Mask == MASK_NONE)
-      mask = vec3(-1.0);
+      mask = vec3(MASK_BRIGHTNESS_BRIGHT);
     else
       mask = vec3(-2.0 / 3.0);
 
-  return vec4(mask, 1.0);
+    return vec4(mask, 1.0);
   }
 
   if (Mask == MASK_DOT)

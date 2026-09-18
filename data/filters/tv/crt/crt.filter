@@ -36,8 +36,8 @@ Height=100%
 
 [Pass 2]
 Name=Mask
-Width=24px
-Height=12px
+Width=6px
+Height=4px
 Format=rgba16f
 Vertex=mask.vs
 Fragment=mask.fs

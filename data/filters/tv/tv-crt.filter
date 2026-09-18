@@ -166,8 +166,8 @@ Fragment=ntsc/finalize.fs
 
 [Pass 10]
 Name=Mask
-Width=24px
-Height=12px
+Width=6px
+Height=4px
 Format=rgba16f
 Vertex=crt/mask.vs
 Fragment=crt/mask.fs
