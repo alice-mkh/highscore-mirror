@@ -1,17 +1,12 @@
 #include "intsmear.inc"
 
+// integral of (1 - x^2 - x^4 + x^6)^2
+const float coeffs_x[7] = float[7](
+  1.0, -2.0/3.0, -1.0/5.0, 4.0/7.0, -1.0/9.0, -2.0/11.0, 1.0/13.0
+);
+
 vec4 hs_main()
 {
-  // integral of (1 - x^2 - x^4 + x^6)^2
-  float coeffs_x[7];
-  coeffs_x[0] = 1.0;
-  coeffs_x[1] = -2.0/3.0;
-  coeffs_x[2] = -1.0/5.0;
-  coeffs_x[3] = 4.0/7.0;
-  coeffs_x[4] = -1.0/9.0;
-  coeffs_x[5] = -2.0/11.0;
-  coeffs_x[6] = 1.0/13.0;
-
   float texelSize = u_passOutputRefSize.z;
   float range = u_outputSize.z;
 

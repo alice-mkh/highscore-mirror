@@ -13,7 +13,7 @@ vec3 get_rgb(vec2 uv) {
     rgb = clamp(rgb, 0.0, 7.0);
 
     // g << 6 | r << 3 | b
-    float index = rgb.g * 64.0 + rgb.r * 8.0 + rgb.b;
+    float index = dot(rgb, vec3(64.0, 8.0, 1.0));
     vec4 size = u_texturePCELutSize;
 
     vec2 lut_uv = vec2(mod(index, size.x), floor(index / size.x)) + vec2(0.5);
@@ -25,12 +25,7 @@ vec3 get_rgb(vec2 uv) {
   if (u_platform == PLATFORM_MASTER_SYSTEM && SignalType != SIGNAL_RGB) {
     // See https://docs.google.com/document/d/1MrPrSDpp6PmHPx45LzxTVJt2uCfl0MajA8GVtpWcois/edit?tab=t.0
     // SMS has non-linear blue - 0, 104, 170, 255 instead of 0, 85, 170, 255
-    float levels[4];
-
-    levels[0] = 0.0;
-    levels[1] = 0.407843137; // Instead of 0.333333333
-    levels[2] = 0.666666667;
-    levels[3] = 1.0;
+    const float levels[4] = float[4](0.0, 0.407843137, 0.666666667, 1.0);
 
     float index = floor(rgb.b * 255.0 / 85.0 + 0.5);
     index = clamp(index, 0.0, 3.0);
@@ -39,25 +34,14 @@ vec3 get_rgb(vec2 uv) {
   }
 
   if (u_platform == PLATFORM_MEGA_DRIVE && SignalType != SIGNAL_RGB) {
-    float levels[15];
+    const float levels[15] = float[15](
+      0.000000000, 0.105882353, 0.192156863, 0.278431373, 0.341176471,
+      0.403921569, 0.466666667, 0.509803922, 0.572549020, 0.615686275,
+      0.682352941, 0.745098039, 0.807843137, 0.894117647, 1.000000000
+    );
 
     // Values are from https://github.com/ekeeke/Genesis-Plus-GX/issues/345#issuecomment-731610968
     // divided by 255
-    levels[0]  = 0.0;
-    levels[1]  = 0.105882353;
-    levels[2]  = 0.192156863;
-    levels[3]  = 0.278431373;
-    levels[4]  = 0.341176471;
-    levels[5]  = 0.403921569;
-    levels[6]  = 0.466666667;
-    levels[7]  = 0.509803922;
-    levels[8]  = 0.572549020;
-    levels[9]  = 0.615686275;
-    levels[10] = 0.682352941;
-    levels[11] = 0.745098039;
-    levels[12] = 0.807843137;
-    levels[13] = 0.894117647;
-    levels[14] = 1.0;
 
     vec3 index = floor(rgb * 255.0 / 17.0 + vec3(0.5));
     // The brightest color we get is 238, not 255, so 238/17 = 14
