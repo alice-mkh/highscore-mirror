@@ -105,6 +105,8 @@ Sources=https://example.org;
 # Uniform Vec3Value = vec3(-1.0, 0.0, 1.0)
 # Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
 
+# Keys that start from "Define" define macros, as follows:
+# Define NAME=value
 
 # Data for the first pass
 [Pass 1]
@@ -165,6 +167,9 @@ Sources=https://example.org;
 # Uniform Vec2Value = vec2(1.0, 2.0)
 # Uniform Vec3Value = vec3(-1.0, 0.0, 1.0)
 # Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
+
+# Keys that start from "Define" define macros, as follows:
+# Define NAME=value
 
 
 # Data for a texture with the name Example

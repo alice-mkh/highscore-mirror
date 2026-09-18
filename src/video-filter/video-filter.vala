@@ -359,6 +359,20 @@ public class Highscore.VideoFilter : Object {
                 }
             }
 
+            if (description.get_macros () != null) {
+                foreach (var macro in description.get_macros ())
+                    builder.append_printf ("#define %s %s\n", macro.name, macro.value);
+
+                builder.append ("\n");
+            }
+
+            if (pass_desc.macros != null) {
+                foreach (var macro in pass_desc.macros)
+                    builder.append_printf ("#define %s %s\n", macro.name, macro.value);
+
+                builder.append ("\n");
+            }
+
             sources += builder.free_and_steal ();
             sources += "#ifdef VERTEX\n\n";
             sources += data.vertex;

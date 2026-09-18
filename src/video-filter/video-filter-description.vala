@@ -64,6 +64,7 @@ public class Highscore.VideoFilterDescription : Object {
     private VideoFilterSetting[] settings;
     private File dir;
     private VideoFilterUniform[]? uniforms;
+    private VideoFilterMacro[]? macros;
 
     public class Pass {
         public string? name;
@@ -82,6 +83,7 @@ public class Highscore.VideoFilterDescription : Object {
         public string? vertex;
         public string? fragment;
         public VideoFilterUniform[]? uniforms;
+        public VideoFilterMacro[]? macros;
         public bool deinterlacing;
     }
 
@@ -257,6 +259,7 @@ public class Highscore.VideoFilterDescription : Object {
                 handle_blur = false;
 
             uniforms = try_parse_uniforms (keyfile, "Metadata", -1);
+            macros = try_parse_macros (keyfile, "Metadata");
 
             passes = {};
             var pass_names = new GenericSet<string> (str_hash, str_equal);
@@ -572,6 +575,7 @@ public class Highscore.VideoFilterDescription : Object {
         }
 
         ret.uniforms = try_parse_uniforms (keyfile, group_name, i);
+        ret.macros = try_parse_macros (keyfile, group_name);
 
         return ret;
     }
@@ -650,6 +654,29 @@ public class Highscore.VideoFilterDescription : Object {
                     param_name, pass + 1, str_value
                 );
             }
+        }
+
+        if (ret.length == 0)
+            return null;
+
+        return ret;
+    }
+
+    private VideoFilterMacro[]? try_parse_macros (
+        KeyFile keyfile,
+        string group_name
+    ) throws KeyFileError, VideoFilterError {
+        var keys = keyfile.get_keys (group_name);
+        VideoFilterMacro[] ret = {};
+
+        foreach (var key in keys) {
+            if (!key.has_prefix ("Define "))
+                continue;
+
+            var param_name = key.substring (7).strip ();
+            var str_value = keyfile.get_string (group_name, key).strip ();
+
+            ret += new VideoFilterMacro (param_name, str_value);
         }
 
         if (ret.length == 0)
@@ -1255,6 +1282,10 @@ public class Highscore.VideoFilterDescription : Object {
 
     public unowned VideoFilterUniform[]? get_uniforms () {
         return uniforms;
+    }
+
+    public unowned VideoFilterMacro[]? get_macros () {
+        return macros;
     }
 
     public unowned VideoFilterSetting? get_setting (string uniform) {

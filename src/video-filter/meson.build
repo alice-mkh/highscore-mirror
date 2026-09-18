@@ -5,6 +5,7 @@ highscore_sources += files([
   'tv-signal.vala',
   'video-filter.vala',
   'video-filter-description.vala',
+  'video-filter-macro.vala',
   'video-filter-model.vala',
   'video-filter-platform.vala',
   'video-filter-registry.vala',
