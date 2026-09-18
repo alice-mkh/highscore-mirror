@@ -42,12 +42,7 @@ out mat3 colorMatrix;
 #define PROFILE WONDERSWAN_COLOR_PROFILE
 
 #else
-#define PROFILE mat4( \
-  0.75, 0.0,  0.0,  2.2, \
-  0.0,  0.75, 0.0,  2.2, \
-  0.0,  0.0,  0.75, 0.0, \
-  0.0,  0.0,  0.0,  1.5 \
-);
+#define PROFILE GAME_GEAR_PROFILE
 
 #endif
 
