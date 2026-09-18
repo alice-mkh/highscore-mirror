@@ -23,8 +23,8 @@ http://www.gnu.org/copyleft/gpl.html
 // Default to Mitchel-Netravali coefficients for best psychovisual result
 // bicubic-sharp is B = 0.1 and C = 0.5
 // bicubic-sharper is B = 0.0 and C = 0.75
-uniform float B; // 0.33
-uniform float C; // 0.33
+#define B 0.3333
+#define C 0.3333
 
 float weight(float x) {
   float ax = abs(x);
