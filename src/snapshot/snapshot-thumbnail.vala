@@ -174,7 +174,9 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         var shader_src = ResourceUtils.load_to_string (shader_path);
 
         try {
-            shader = new GLShader (get_context (), { shader_src });
+            shader = new GLShader (
+                get_context (), { shader_src }, { "thumbnail.glsl" }
+            );
         } catch (GLShaderError e) {
             error ("Error in thumbnail shader: %s", e.message);
         }
@@ -456,19 +458,24 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             "/app/drey/Highscore/display/prepare.glsl"
         );
 
+        var filenames = new GenericArray<string> ();
+        filenames.add ("prepare.glsl");
+
         string main;
 
         try {
             var path = screen_set.get_filter_path ();
             var file = File.new_for_uri (@"resource://$path");
 
-            main = GLUtils.preprocess_glsl (file);
+            main = GLUtils.preprocess_glsl (file, filenames);
         } catch (Error e) {
             error ("Failed to read platform shader: %s", e.message);
         }
 
         try {
-            platform_shader = new GLShader (context, { shared, "\n", main });
+            platform_shader = new GLShader (
+                context, { shared, "\n", main }, filenames.data
+            );
         } catch (GLShaderError e) {
             error ("Error in platform shader: %s", e.message);
         }

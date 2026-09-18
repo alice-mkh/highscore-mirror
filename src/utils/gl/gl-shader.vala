@@ -10,12 +10,22 @@ public errordomain Highscore.GLShaderError {
 
 public class Highscore.GLShader : Object {
     public string[] sources { get; construct; }
+    public string[] filenames { get; construct; }
 
     private GLuint program;
     private HashTable<string, int> uniform_locations;
 
-    public GLShader (Gdk.GLContext context, string[] sources) throws GLShaderError {
-        Object (sources: sources);
+    public GLShader (
+        Gdk.GLContext context,
+        string[] sources,
+        string[] filenames
+    ) throws GLShaderError {
+        string[] f = {};
+
+        foreach (var name in filenames)
+            f += name;
+
+        Object (sources: sources, filenames: f);
 
         bool es = context.get_use_es ();
         bool legacy = context.is_legacy ();
@@ -70,11 +80,31 @@ public class Highscore.GLShader : Object {
             var buffer = new GL.GLubyte[log_len + 1];
             glGetShaderInfoLog (shader, log_len, (GLsizei[]) null, buffer);
 
+            var lines = ((string) buffer).split ("\n");
+            var error_builder = new StringBuilder ();
+
+            foreach (var line in lines) {
+                int n_file, n_line, n_char;
+                string message;
+
+                bool parsed = GLUtils.parse_info_log (
+                    line.strip (), out n_file, out n_line, out n_char, out message
+                );
+
+                if (parsed && n_file < filenames.length) {
+                    error_builder.append_printf (
+                        "%s (%d:%d): %s\n",
+                        filenames[n_file], n_line, n_char, message
+                    );
+                } else {
+                    error_builder.append_printf ("%s\n", line.strip ());
+                }
+            }
+
             throw new GLShaderError.COMPILE_FAILURE (
-                "Compile failure in %s shader:\n%sSource:\n%s",
+                "Compile failure in %s shader:\n%s",
                  type == GL_VERTEX_SHADER ? "vertex" : "fragment",
-                 (string) buffer,
-                 string.joinv ("", src)
+                 error_builder.free_and_steal ()
              );
         }
 

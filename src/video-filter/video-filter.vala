@@ -120,6 +120,8 @@ public class Highscore.VideoFilter : Object {
         public string vertex;
         public string fragment;
 
+        public string[] filenames;
+
         public GLShader shader;
 
         public PassScreenData[] screens;
@@ -183,17 +185,25 @@ public class Highscore.VideoFilter : Object {
             if (desc.deinterlacing)
                 before_deinterlacing = false;
 
+            var filenames = new GenericArray<string> ();
+
+            filenames.add ("shared.glsl");
+
             if (desc.deinterlacing && description.deinterlace_frames == 0) {
                 data.vertex = DEFAULT_VERTEX_SHADER;
                 data.fragment = ResourceUtils.load_to_string (
                     "/app/drey/Highscore/video-filter/deinterlace.glsl"
                 );
+
+                filenames.add ("(default vertex)");
+                filenames.add ("deinterlace.glsl");
             } else {
+
                 if (desc.vertex != null) {
                     try {
                         var file = description.get_file (desc.vertex);
 
-                        data.vertex = GLUtils.preprocess_glsl (file);
+                        data.vertex = GLUtils.preprocess_glsl (file, filenames);
                     } catch (Error e) {
                         critical (
                             "Failed to read vertex shader %s: %s",
@@ -201,16 +211,18 @@ public class Highscore.VideoFilter : Object {
                         );
 
                         data.vertex = DEFAULT_VERTEX_SHADER;
+                        filenames.add ("(default vertex)");
                     }
                 } else {
                     data.vertex = DEFAULT_VERTEX_SHADER;
+                    filenames.add ("(default vertex)");
                 }
 
                 if (desc.fragment != null) {
                     try {
                         var file = description.get_file (desc.fragment);
 
-                        data.fragment = GLUtils.preprocess_glsl (file);
+                        data.fragment = GLUtils.preprocess_glsl (file, filenames);
                     } catch (Error e) {
                         critical (
                             "Failed to read fragment shader %s: %s",
@@ -218,11 +230,18 @@ public class Highscore.VideoFilter : Object {
                         );
 
                         data.fragment = DEFAULT_FRAGMENT_SHADER;
+                        filenames.add ("(default fragment)");
                     }
                 } else {
                     data.fragment = DEFAULT_FRAGMENT_SHADER;
+                    filenames.add ("(default fragment)");
                 }
             }
+
+            data.filenames = {};
+
+            foreach (var filename in filenames)
+                data.filenames += filename;
 
             data.history_frames = (before_deinterlacing || (pass == 0 && history_frames > 0)) ? blending_frames : 0;
             data.is_final = false;
@@ -296,6 +315,7 @@ public class Highscore.VideoFilter : Object {
                 );
             }
 
+            builder.append ("#line 1 0\n");
             builder.append (shared);
 
             builder.append ("\n\n");
@@ -347,7 +367,7 @@ public class Highscore.VideoFilter : Object {
             sources += "\n\n#endif // FRAGMENT";
 
             try {
-                data.shader = new GLShader (context, sources);
+                data.shader = new GLShader (context, sources, data.filenames);
             } catch (GLShaderError e) {
                 throw new VideoFilterError.COMPILE_FAILURE (
                     "Error in %s filter: %s", description.name, e.message

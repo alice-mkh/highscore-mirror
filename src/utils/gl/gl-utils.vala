@@ -3,6 +3,8 @@
 using GL;
 
 namespace Highscore.GLUtils {
+    private static Regex? info_log_regex;
+
     public void set_active_texture (uint i) requires (i < 32) {
         const GLenum[] CONSTANTS = {
             GL_TEXTURE0,  GL_TEXTURE1,  GL_TEXTURE2,  GL_TEXTURE3,
@@ -25,9 +27,21 @@ namespace Highscore.GLUtils {
         return (string) contents;
     }
 
-    private void preprocess_glsl_file (File file, GenericArray<string> result) throws Error {
+    private void preprocess_glsl_file (
+        File file,
+        GenericArray<string> result,
+        GenericArray<string> filenames
+    ) throws Error {
         var source = read_file (file);
         var lines = source.split ("\n");
+
+        string name = file.get_basename ();
+        int index = filenames.length;
+
+        filenames.add (name);
+
+        result.add (@"// Begin file: $name");
+        result.add (@"#line 1 $index");
 
         for (int i = 0; i < lines.length; i++) {
             var orig = lines[i];
@@ -66,23 +80,66 @@ namespace Highscore.GLUtils {
                     );
                 }
 
-                result.add (@"// Start include: $filename");
-                preprocess_glsl_file (included_file, result);
-                result.add (@"// End include: $filename");
+                preprocess_glsl_file (included_file, result, filenames);
+
+                // Lines start from 1, so the include line is i + 1,
+                // and the next one is i + 2
+                result.add (@"#line $(i+2) $index");
 
                 continue;
             }
 
             result.add (orig);
         }
+
+        result.add (@"// End file: $name");
     }
 
-    public string preprocess_glsl (File file) throws Error {
+    public string preprocess_glsl (
+        File file,
+        GenericArray<string> filenames
+    ) throws Error {
         var result = new GenericArray<string> ();
 
-        preprocess_glsl_file (file, result);
+        preprocess_glsl_file (file, result, filenames);
 
         return string.joinv ("\n", result.data);
+    }
+
+    public bool parse_info_log (
+        string log,
+        out int n_file,
+        out int n_line,
+        out int n_char,
+        out string message
+    ) {
+        if (unlikely (info_log_regex == null)) {
+            try {
+                info_log_regex = new Regex ("^(\\d+):(\\d+)\\((\\d+)\\):\\s(.*)$");
+            } catch (Error e) {
+                error (e.message);
+            }
+        }
+
+        MatchInfo info;
+        if (likely (info_log_regex.match (log, 0, out info))) {
+            string file_str = info.fetch (1);
+            string line_str = info.fetch (2);
+            string char_str = info.fetch (3);
+
+            message = info.fetch (4);
+
+            n_file = int.parse (file_str);
+            n_line = int.parse (line_str);
+            n_char = int.parse (char_str);
+
+            return true;
+        }
+
+        n_file = n_line = n_char = 0;
+        message = log;
+
+        return false;
     }
 
     public bool get_is_nvidia () {
