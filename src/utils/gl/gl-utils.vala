@@ -84,7 +84,7 @@ namespace Highscore.GLUtils {
 
                 // Lines start from 1, so the include line is i + 1,
                 // and the next one is i + 2
-                result.add (@"#line $(i+2) $index");
+                result.add (@"#line $(i + 2) $index");
 
                 continue;
             }
@@ -115,6 +115,7 @@ namespace Highscore.GLUtils {
     ) {
         if (unlikely (info_log_regex == null)) {
             try {
+                // TODO other drivers may have different output
                 info_log_regex = new Regex ("^(\\d+):(\\d+)\\((\\d+)\\):\\s(.*)$");
             } catch (Error e) {
                 error (e.message);
