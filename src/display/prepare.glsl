@@ -1,4 +1,4 @@
-#ifndef CORE
+#ifdef LEGACY
 #  define out varying
 
 #  ifdef VERTEX
@@ -8,9 +8,7 @@
 #  endif
 
 #  define texture texture2D
-#endif
-
-#ifndef LEGACY
+#else
 precision mediump float;
 #endif
 
@@ -45,10 +43,10 @@ void main() {
 
 in vec2 v_texCoord;
 
-#ifdef CORE
-out vec4 outputColor;
-#else
+#ifdef LEGACY
 #define outputColor gl_FragColor
+#else
+out vec4 outputColor;
 #endif
 
 uniform sampler2D u_source;

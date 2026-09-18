@@ -1,4 +1,4 @@
-#ifndef CORE
+#ifdef LEGACY
 #  define out varying
 
 #  ifdef VERTEX
@@ -8,10 +8,9 @@
 #  endif
 
 #  define texture texture2D
-#endif
-
-#ifndef LEGACY
+#else
 precision highp float;
+precision highp int;
 #endif
 
 uniform int u_overscanMode;
@@ -65,10 +64,10 @@ in vec2 v_texCoord;
 in vec2 cropStart;
 in vec2 cropEnd;
 
-#ifdef CORE
-out vec4 outputColor;
-#else
+#ifdef LEGACY
 #define outputColor gl_FragColor
+#else
+out vec4 outputColor;
 #endif
 
 void main() {
