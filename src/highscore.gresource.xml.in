@@ -178,6 +178,7 @@
 
     <file>video-filter/deinterlace.glsl</file>
     <file>video-filter/lcd-color-correction.inc</file>
+    <file>video-filter/lcd-monochrome-colors.inc</file>
     <file>video-filter/shared.glsl</file>
 
     <file preprocess="xml-stripblanks">display/overlay-menu/controls/controls-preview.ui</file>
