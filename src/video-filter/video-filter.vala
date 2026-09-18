@@ -42,6 +42,7 @@ public class Highscore.VideoFilter : Object {
     """;
 
     public VideoFilterDescription description { get; construct; }
+    public VideoFilterPlatform platform { get; construct; }
     public DeinterlacingMode deinterlacing { get; construct; }
     public bool interframe_blending { get; construct; }
 
@@ -96,7 +97,6 @@ public class Highscore.VideoFilter : Object {
         public Hs.InterlacingMode interlacing_mode;
         public Hs.Border overscan;
         public Colorburst colorburst;
-        public VideoFilterPlatform platform;
         public Hs.Region region;
         public double audio_level;
     }
@@ -152,11 +152,13 @@ public class Highscore.VideoFilter : Object {
 
     public VideoFilter (
         VideoFilterDescription description,
+        VideoFilterPlatform platform,
         DeinterlacingMode deinterlacing,
         bool interframe_blending
     ) {
         Object (
             description: description,
+            platform: platform,
             deinterlacing: deinterlacing,
             interframe_blending: interframe_blending
         );
@@ -288,6 +290,12 @@ public class Highscore.VideoFilter : Object {
 
             if (description.handle_blur)
                 builder.append ("#define HANDLE_BLUR\n\n");
+
+            if (description.handle_blur) {
+                builder.append_printf (
+                    "#define PLATFORM_IS_%s\n\n", platform.get_macro_name ()
+                );
+            }
 
             builder.append (shared);
 
@@ -744,7 +752,6 @@ public class Highscore.VideoFilter : Object {
                 assert_not_reached ();
         }
 
-        shader.set_uniform_int ("u_platform", frame_data.platform);
         shader.set_uniform_int ("u_region", frame_data.region);
 
         shader.set_uniform_float ("u_audioLevel", (float) frame_data.audio_level);
@@ -869,13 +876,11 @@ public class Highscore.VideoFilter : Object {
     public void set_frame_data (
         int frame,
         GLFramebuffer[] framebuffers,
-        VideoFilterPlatform platform,
         Frame metadata
     ) requires (realized) {
         unowned var data = frames[frame];
 
         data.screens = framebuffers;
-        data.platform = platform;
 
         data.interlacing_mode = metadata.interlacing;
         data.overscan = metadata.overscan;

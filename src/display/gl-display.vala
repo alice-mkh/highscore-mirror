@@ -297,7 +297,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return create_filter ("nearest");
         }
 
-        return new VideoFilter (desc, deinterlacing, interframe_blending);
+        return new VideoFilter (
+            desc, filter_platform, deinterlacing, interframe_blending
+        );
     }
 
     private inline void apply_filter_settings () {
@@ -351,7 +353,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (current_name == new_name &&
             video_filter != null &&
             deinterlacing == video_filter.deinterlacing &&
-            interframe_blending == video_filter.interframe_blending) {
+            interframe_blending == video_filter.interframe_blending &&
+            filter_platform == video_filter.platform) {
             if (filter_settings_changed) {
                 apply_filter_settings ();
                 filter_settings_changed = false;
@@ -1173,9 +1176,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         for (int j = 0; j < screens.length; j++)
             buffers += current_frame.framebuffers[j];
 
-        video_filter.set_frame_data (
-            0, buffers, filter_platform, current_frame.frame
-        );
+        video_filter.set_frame_data (0, buffers, current_frame.frame);
 
         for (int i = 0; i < video_filter.get_history_length (); i++) {
             var frame = frame_history[i];
@@ -1190,9 +1191,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             for (int j = 0; j < screens.length; j++)
                 buffers += frame.framebuffers[j];
 
-            video_filter.set_frame_data (
-                1 + i, buffers, filter_platform, frame.frame
-            );
+            video_filter.set_frame_data (1 + i, buffers, frame.frame);
         }
 
         for (int pass = 0; pass < video_filter.n_passes; pass++) {
