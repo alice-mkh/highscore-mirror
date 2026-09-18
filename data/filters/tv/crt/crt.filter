@@ -15,7 +15,7 @@ Passes=4
 [Setting Mask]
 Name=Mask Type
 Type=enum
-Default=aperture-grille
+Default=slot-mask
 Values=none;dot-mask;slot-mask;aperture-grille;
 ValueNames=None;Dot Mask;Slot Mask;Aperture Grille;
 

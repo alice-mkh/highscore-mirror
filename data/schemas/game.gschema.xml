@@ -81,7 +81,7 @@
       <default>1.0</default>
     </key>
     <key name="crt-mask" enum="app.drey.Highscore.game.crt-mask">
-      <default>'aperture-grille'</default>
+      <default>'slot-mask'</default>
     </key>
     <key name="crt-blending" type="d">
       <default>0.5</default>
