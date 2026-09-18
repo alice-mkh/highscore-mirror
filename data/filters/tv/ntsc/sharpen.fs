@@ -2,7 +2,7 @@
 
 #define TAPS 16
 
-in float filter[TAPS + 1];
+in float taps[TAPS + 1];
 
 vec4 hs_main() {
   vec3 ret = vec3(0.0);
@@ -15,21 +15,21 @@ vec4 hs_main() {
     vec3 tex2 = texture(u_source, v_texCoord + dx * float(i)).xyz;
 
     if (SignalType == SIGNAL_RGB)
-      ret += (tex1 + tex2) * filter[i];
+      ret += (tex1 + tex2) * taps[i];
     else
-      ret.x += (tex1.x + tex2.x) * filter[i];
+      ret.x += (tex1.x + tex2.x) * taps[i];
 
-    sum += filter[i] * 2.0;
+    sum += taps[i] * 2.0;
   }
 
   vec4 tex = texture(u_source, v_texCoord);
 
   if (SignalType == SIGNAL_RGB)
-    ret += tex.xyz * filter[0];
+    ret += tex.xyz * taps[0];
   else
-    ret.x += tex.x * filter[0];
+    ret.x += tex.x * taps[0];
 
-  sum += filter[0];
+  sum += taps[0];
 
   ret /= sum;
 

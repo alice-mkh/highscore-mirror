@@ -3,7 +3,7 @@
 #define TAPS 16
 #define LUMA_CUTOFF 0.2
 
-out float filter[TAPS + 1];
+out float taps[TAPS + 1];
 
 uniform float Sharpness;
 
@@ -65,10 +65,10 @@ void hs_main() {
 #endif
 
   for (int i = 0; i <= TAPS; i++) {
-    filter[i] = sharpen(TAPS - i, res, Sharpness * sharpnessMultiplier);
-    sum += filter[i];
+    taps[i] = sharpen(TAPS - i, res, Sharpness * sharpnessMultiplier);
+    sum += taps[i];
   }
 
   for (int i = 0; i <= TAPS; i++)
-    filter[i] /= sum;
+    taps[i] /= sum;
 }

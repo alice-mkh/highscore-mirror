@@ -3,7 +3,7 @@
 
 #define TAPS 4
 
-out float filter[TAPS + 1];
+out float taps[TAPS + 1];
 out vec2 tapDistance;
 
 float blackman(int n) {
@@ -31,10 +31,10 @@ void hs_main() {
   float sum = 0.0;
 
   for (int i = 0; i <= TAPS; i++) {
-    filter[i] = blackman(TAPS - i);
-    sum += filter[i];
+    taps[i] = blackman(TAPS - i);
+    sum += taps[i];
   }
 
   for (int i = 0; i <= TAPS; i++)
-    filter[i] /= sum;
+    taps[i] /= sum;
 }

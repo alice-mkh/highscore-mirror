@@ -3,7 +3,7 @@
 
 #define TAPS 4
 
-in float filter[TAPS + 1];
+in float taps[TAPS + 1];
 in vec2 tapDistance;
 
 vec4 hs_main() {
@@ -22,12 +22,12 @@ vec4 hs_main() {
       tex2.y = texture(u_source, v_texCoord + dx2 * float(i)).y;
     }
 
-    ret += (tex1 + tex2) * filter[i];
-    sum += filter[i] * 2.0;
+    ret += (tex1 + tex2) * taps[i];
+    sum += taps[i] * 2.0;
   }
 
-  ret += texture(u_source, v_texCoord) * filter[0];
-  sum += filter[0];
+  ret += texture(u_source, v_texCoord) * taps[0];
+  sum += taps[0];
 
   ret /= sum;
 
