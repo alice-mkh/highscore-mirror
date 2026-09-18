@@ -12,9 +12,6 @@ DeinterlaceFrames=1
 HandleBlur=true
 Passes=12
 
-# Allow it to go slightly out of range for CRT
-Uniform ClampLimit=1.25
-
 [Setting SignalType]
 Name=Signal Type
 Type=enum
@@ -163,6 +160,8 @@ Height=100%
 Format=rgba16f
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
+# Allow it to go slightly out of range for CRT
+Define CLAMP_LIMIT=1.25
 
 [Pass 10]
 Name=Mask

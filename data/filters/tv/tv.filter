@@ -10,8 +10,6 @@ Grayscale=false
 DeinterlaceAfter=Finalize
 Passes=10
 
-Uniform ClampLimit=1.0
-
 [Setting SignalType]
 Name=Signal Type
 Type=enum
@@ -141,6 +139,7 @@ Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
+Define CLAMP_LIMIT=1.0
 
 [Pass 10]
 Filter=nearest
