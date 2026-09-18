@@ -9,8 +9,6 @@ in vec2 integerSize;
 in vec2 pixelSize;
 in float scaleFactor;
 
-uniform float GridStrength;
-
 #define FULL_SIZE 4.0
 
 vec4 hs_main() {
@@ -23,9 +21,7 @@ vec4 hs_main() {
 
   if (floor(posWithinPixel.x) < 0.5 || floor(posWithinPixel.y) < 0.5) {
     // When the output is small the lines will get thicker; compensate for that
-    float gridMultiplier = min(scaleFactor / FULL_SIZE, 1.0);
-
-    gridOpacity = mix(0.0, GridStrength, gridMultiplier);
+    gridOpacity = min(scaleFactor / FULL_SIZE, 1.0);
   }
 
   return vec4(pixelOpacity, gridOpacity, 0.0, 0.0);

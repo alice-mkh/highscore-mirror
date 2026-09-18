@@ -10,20 +10,22 @@
 // maximum luminance that everything will get mapped into. This can be useful
 // when the input already has a palette applied to it that needs to be undone
 // first.
-uniform float MinInputLuminance;
-uniform float MaxInputLuminance;
-uniform float Gamma;
+
+#include "profile.inc"
 
 vec4 hs_main() {
+  const float gamma = PROFILE[0].w;
+  const float minLuminance = PROFILE[2].x;
+  const float maxLuminance = PROFILE[2].y;
+
   vec3 color = texture(u_source, v_texCoord).rgb;
 
-  float luminance = 0.299 * color.r + 0.587 * color.g + 0.114 * color.b;
-
-  luminance = clamp(luminance, MinInputLuminance, MaxInputLuminance);
-  luminance = (luminance - MinInputLuminance) / (MaxInputLuminance - MinInputLuminance);
+  float luminance = dot(color, vec3(0.299, 0.587, 0.114));
+  luminance = clamp(luminance, minLuminance, maxLuminance);
+  luminance = (luminance - minLuminance) / (maxLuminance - minLuminance);
 
   float opacity = 1.0 - luminance;
-  opacity = pow(opacity, 1.0 / Gamma);
+  opacity = pow(opacity, 1.0 / gamma);
 
   return vec4(opacity, opacity, opacity, 1.0);
 }

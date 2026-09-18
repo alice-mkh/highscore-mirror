@@ -11,20 +11,8 @@ Passes=6
 ColorCorrection=false
 HandleBlur=true
 
-Uniform MinInputLuminance=0.0
-Uniform MaxInputLuminance=1.0
-Uniform Gamma=1.6
-Uniform GridStrength=0.25
-# #00e2f5, #00897c
-Uniform BackgroundColor=vec3(0.0, 0.8862745098039215, 0.9607843137254902)
-Uniform ForegroundColor=vec3(0.0, 0.5372549019607843, 0.48627450980392156)
-Uniform OutputGamma=1.0
-Uniform MinimumOpacity=0.1
 Uniform Size=5.0
 Uniform Sigma=0.5
-Uniform ShadowStrength=0.0
-Uniform ShadowOffset=vec2(0.0, 1.0)
-Uniform InvertedGrid=false
 
 [Pass 1]
 Width=100%

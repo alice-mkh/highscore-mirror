@@ -8,39 +8,55 @@
 
 in vec2 integerSize;
 
-uniform vec3 BackgroundColor;
-uniform vec3 ForegroundColor;
-uniform float OutputGamma;
-uniform float MinimumOpacity;
-uniform float ShadowStrength;
-uniform vec2 ShadowOffset;
-uniform bool InvertedGrid;
+#include "profile.inc"
+
+#define SHADOW_OFFSET vec2(0.0, 1.0)
+#define SHADOW_STRENGTH 0.4
+
+#if defined(PLATFORM_IS_GAME_BOY) || defined(PLATFORM_IS_GAME_BOY_POCKET)
+#define OUTPUT_GAMMA 2.2
+#else
+#define OUTPUT_GAMMA 1.0
+#endif
 
 vec4 hs_main() {
+  vec3 bgColor = PROFILE[0].xyz;
+  vec3 fgColor = PROFILE[1].xyz;
+  float minOpacity = PROFILE[2].z;
+  float gridStrength = PROFILE[3].x;
+
   // Not a color, red and green channel are opacities
   vec4 inputData = texture(u_passOutputGrid, v_texCoord * u_outputSize.zw * integerSize);
 
   vec2 shadowOffset = mat2(
     cos(u_rotationAngle), -sin(u_rotationAngle),
     sin(u_rotationAngle),  cos(u_rotationAngle)
-  ) * ShadowOffset;
+  ) * SHADOW_OFFSET;
 
   float pixelOpacity = min(inputData.r, 1.0);
-  float gridOpacity = inputData.g;
-  float shadowOpacity = texture(u_passOutputShadow, v_texCoord - shadowOffset * u_passOutputShadowSize.zw).r;
+  float gridOpacity = inputData.g * gridStrength;
+
+#ifdef PLATFORM_IS_GAME_BOY_LIGHT
+  float shadowOpacity = 0.0;
+#else
+  float shadowOpacity = texture(
+    u_passOutputShadow, v_texCoord - shadowOffset * u_passOutputShadowSize.zw
+  ).r * SHADOW_STRENGTH;
+#endif
 
   if (u_blurred)
     gridOpacity = 0.0;
 
-  pixelOpacity = pow(pixelOpacity, OutputGamma);
-  pixelOpacity = mix(MinimumOpacity, 1.0, pixelOpacity);
+  pixelOpacity = pow(pixelOpacity, OUTPUT_GAMMA);
+  pixelOpacity = mix(minOpacity, 1.0, pixelOpacity);
 
-  vec3 color = mix(BackgroundColor, vec3(0.0), shadowOpacity * ShadowStrength);
+  vec3 color = mix(bgColor, vec3(0.0), shadowOpacity);
 
-  if (InvertedGrid)
-    color = mix(color, ForegroundColor, mix(gridOpacity, 1.0, pixelOpacity));
-  else
-    color = mix(color, ForegroundColor, mix(0.0, 1.0 - gridOpacity, pixelOpacity));
+#ifdef PLATFORM_IS_NEO_GEO_POCKET
+  color = mix(color, fgColor, mix(gridOpacity, 1.0, pixelOpacity));
+#else
+  color = mix(color, fgColor, mix(0.0, 1.0 - gridOpacity, pixelOpacity));
+#endif
 
   return vec4(color, 1.0);
 }
