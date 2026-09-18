@@ -8,7 +8,13 @@
     any later version.
 */
 
-uniform float ResponseTime; // 0.333, goes from 0.0 to 1.0
+#if defined(PLATFORM_IS_GAME_BOY)
+# define RESPONSE_TIME 0.7
+#elif defined(PLATFORM_GAME_BOY_POCKET) || defined(PLATFORM_GAME_BOY_LIGHT) || defined(PLATFORM_WONDERSWN)
+# define RESPONSE_TIME 0.6
+#else
+# define RESPONSE_TIME 0.333
+#endif
 
 // Frame sampling definitions
 #define curr_rgb  texture(u_source,   v_texCoord).rgb
@@ -33,21 +39,21 @@ vec4 hs_main()
     // Sample color from the current and previous frames, apply response time modifier
     // Response time effect implmented through an exponential dropoff algorithm
     vec3 input_rgb = curr_rgb;
-    input_rgb += (prev0_rgb - input_rgb) * ResponseTime;
-    input_rgb += (prev1_rgb - input_rgb) * pow(ResponseTime, 2.0);
-    input_rgb += (prev2_rgb - input_rgb) * pow(ResponseTime, 3.0);
-    input_rgb += (prev3_rgb - input_rgb) * pow(ResponseTime, 4.0);
-    input_rgb += (prev4_rgb - input_rgb) * pow(ResponseTime, 5.0);
-    input_rgb += (prev5_rgb - input_rgb) * pow(ResponseTime, 6.0);
-    input_rgb += (prev6_rgb - input_rgb) * pow(ResponseTime, 7.0);
-    input_rgb += (prev7_rgb - input_rgb) * pow(ResponseTime, 8.0);
-    input_rgb += (prev8_rgb - input_rgb) * pow(ResponseTime, 9.0);
-    input_rgb += (prev9_rgb - input_rgb) * pow(ResponseTime, 10.0);
-    input_rgb += (prev10_rgb - input_rgb) * pow(ResponseTime, 11.0);
-    input_rgb += (prev11_rgb - input_rgb) * pow(ResponseTime, 12.0);
-    input_rgb += (prev12_rgb - input_rgb) * pow(ResponseTime, 13.0);
-    input_rgb += (prev13_rgb - input_rgb) * pow(ResponseTime, 14.0);
-    input_rgb += (prev14_rgb - input_rgb) * pow(ResponseTime, 15.0);
+    input_rgb += (prev0_rgb - input_rgb) * RESPONSE_TIME;
+    input_rgb += (prev1_rgb - input_rgb) * pow(RESPONSE_TIME, 2.0);
+    input_rgb += (prev2_rgb - input_rgb) * pow(RESPONSE_TIME, 3.0);
+    input_rgb += (prev3_rgb - input_rgb) * pow(RESPONSE_TIME, 4.0);
+    input_rgb += (prev4_rgb - input_rgb) * pow(RESPONSE_TIME, 5.0);
+    input_rgb += (prev5_rgb - input_rgb) * pow(RESPONSE_TIME, 6.0);
+    input_rgb += (prev6_rgb - input_rgb) * pow(RESPONSE_TIME, 7.0);
+    input_rgb += (prev7_rgb - input_rgb) * pow(RESPONSE_TIME, 8.0);
+    input_rgb += (prev8_rgb - input_rgb) * pow(RESPONSE_TIME, 9.0);
+    input_rgb += (prev9_rgb - input_rgb) * pow(RESPONSE_TIME, 10.0);
+    input_rgb += (prev10_rgb - input_rgb) * pow(RESPONSE_TIME, 11.0);
+    input_rgb += (prev11_rgb - input_rgb) * pow(RESPONSE_TIME, 12.0);
+    input_rgb += (prev12_rgb - input_rgb) * pow(RESPONSE_TIME, 13.0);
+    input_rgb += (prev13_rgb - input_rgb) * pow(RESPONSE_TIME, 14.0);
+    input_rgb += (prev14_rgb - input_rgb) * pow(RESPONSE_TIME, 15.0);
 
     return vec4(input_rgb, 0.0);
 }

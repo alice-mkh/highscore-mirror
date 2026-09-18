@@ -11,7 +11,6 @@ Passes=6
 ColorCorrection=false
 HandleBlur=true
 
-Uniform ResponseTime=0.333
 Uniform MinInputLuminance=0.066666667
 Uniform MaxInputLuminance=1.0
 Uniform Gamma=1.0

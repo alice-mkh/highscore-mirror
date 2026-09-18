@@ -1,13 +1,10 @@
-uniform float BlackLevel;   // 0.05
-uniform float Ambient;      // 0.0
-
 in float gamma;
 in float outGamma;
 in float gain;
 in float bgr;
 in mat3 colorMatrix;
 
-#define fetch_offset(coord) (pow(vec3(gain) * get_texel(coord).rgb + vec3(BlackLevel), vec3(gamma)) + vec3(Ambient))
+#define fetch_offset(coord) (pow(vec3(gain) * get_texel(coord).rgb, vec3(gamma)))
 
 vec4 get_texel(vec2 coord)
 {

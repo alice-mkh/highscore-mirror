@@ -11,10 +11,6 @@ Passes=5
 ColorCorrection=false
 HandleBlur=true
 
-Uniform ResponseTime=0.333
-Uniform BlackLevel=0.0
-Uniform Ambient=0.0
-
 [Pass 1]
 Width=100%
 Height=100%
