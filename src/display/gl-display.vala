@@ -517,7 +517,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
 
             try {
-                blit_shader = new GLShader (context, blit_src);
+                blit_shader = new GLShader (context, { blit_src });
             } catch (GLShaderError e) {
                 error ("Error in the blit shader: %s", e.message);
             }
@@ -1232,7 +1232,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             );
 
             try {
-                finalize_shader = new GLShader (context, src);
+                finalize_shader = new GLShader (context, { src });
             } catch (GLShaderError e) {
                 error ("Error in the finalize shader: %s", e.message);
             }
@@ -1505,7 +1505,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         try {
-            prepare_shader = new GLShader (context, @"$shared\n\n$main");
+            prepare_shader = new GLShader (context, { shared, "\n", main });
         } catch (GLShaderError e) {
             error ("Error in platform shader: %s", e.message);
         }

@@ -174,7 +174,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         var shader_src = ResourceUtils.load_to_string (shader_path);
 
         try {
-            shader = new GLShader (get_context (), shader_src);
+            shader = new GLShader (get_context (), { shader_src });
         } catch (GLShaderError e) {
             error ("Error in thumbnail shader: %s", e.message);
         }
@@ -468,7 +468,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
         }
 
         try {
-            platform_shader = new GLShader (context, @"$shared\n\n$main");
+            platform_shader = new GLShader (context, { shared, "\n", main });
         } catch (GLShaderError e) {
             error ("Error in platform shader: %s", e.message);
         }

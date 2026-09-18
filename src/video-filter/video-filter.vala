@@ -31,10 +31,7 @@ public enum Highscore.VideoFilterOverscanMode {
 public class Highscore.VideoFilter : Object {
     private const int MAX_BLENDING_FRAMES = 1;
 
-    public const string DEFAULT_VERTEX_SHADER = """
-        void hs_main() {}
-    """;
-
+    public const string DEFAULT_VERTEX_SHADER = "void hs_main() {}";
     public const string DEFAULT_FRAGMENT_SHADER = """
         vec4 hs_main() {
             return texture(u_source, v_texCoord);
@@ -282,6 +279,8 @@ public class Highscore.VideoFilter : Object {
         for (int i = 0; i < passes.length; i++) {
             var data = passes[i];
 
+            string[] sources = {};
+
             var builder = new StringBuilder ();
 
             var pass_desc = description.get_passes ()[i];
@@ -340,22 +339,15 @@ public class Highscore.VideoFilter : Object {
                 }
             }
 
-            builder.append ("#ifdef VERTEX");
-            builder.append ("\n\n");
-
-            builder.append (data.vertex);
-
-            builder.append ("\n\n");
-            builder.append ("#else // FRAGMENT");
-            builder.append ("\n\n");
-
-            builder.append (data.fragment);
-
-            builder.append ("\n\n");
-            builder.append ("#endif");
+            sources += builder.free_and_steal ();
+            sources += "#ifdef VERTEX\n\n";
+            sources += data.vertex;
+            sources += "\n\n#else // FRAGMENT\n\n";
+            sources += data.fragment;
+            sources += "\n\n#endif // FRAGMENT";
 
             try {
-                data.shader = new GLShader (context, builder.free_and_steal ());
+                data.shader = new GLShader (context, sources);
             } catch (GLShaderError e) {
                 throw new VideoFilterError.COMPILE_FAILURE (
                     "Error in %s filter: %s", description.name, e.message

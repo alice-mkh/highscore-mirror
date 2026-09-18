@@ -9,13 +9,13 @@ public errordomain Highscore.GLShaderError {
 }
 
 public class Highscore.GLShader : Object {
-    public string source { get; construct; }
+    public string[] sources { get; construct; }
 
     private GLuint program;
     private HashTable<string, int> uniform_locations;
 
-    public GLShader (Gdk.GLContext context, string source) throws GLShaderError {
-        Object (source: source);
+    public GLShader (Gdk.GLContext context, string[] sources) throws GLShaderError {
+        Object (sources: sources);
 
         bool es = context.get_use_es ();
         bool legacy = context.is_legacy ();
@@ -32,34 +32,33 @@ public class Highscore.GLShader : Object {
     private GLuint create_shader (GLenum type, bool es, bool legacy) throws GLShaderError {
         GLuint shader;
         GLint status = GL_FALSE;
-        string[] sources = {};
+        string[] src = {};
 
-        if (legacy)
-            sources += "#version 130\n";
-        else if (es)
-            sources += "#version 300 es\n";
-        else
-            sources += "#version 330\n";
+        var preamble_builder = new StringBuilder ();
 
-        if (es)
-            sources += "#define GLES\n";
-        else if (legacy)
-            sources += "#define LEGACY\n";
-        else
-            sources += "#define CORE\n";
+        if (legacy) {
+            preamble_builder.append ("#version 130\n");
+            preamble_builder.append ("#define LEGACY\n");
+        } else if (es) {
+            preamble_builder.append ("#version 300 es\n");
+            preamble_builder.append ("#define GLES\n");
+        } else {
+            preamble_builder.append ("#version 330\n");
+            preamble_builder.append ("#define CORE\n");
+        }
 
         if (type == GL_VERTEX_SHADER)
-            sources += "#define VERTEX\n";
+            preamble_builder.append ("#define VERTEX\n");
         else
-            sources += "#define FRAGMENT\n";
+            preamble_builder.append ("#define FRAGMENT\n");
 
-        sources += "\n";
+        src += preamble_builder.free_and_steal ();
 
-        sources += source;
-        sources += "\n";
+        foreach (var s in sources)
+            src += s;
 
         shader = glCreateShader (type);
-        glShaderSource (shader, sources.length, sources, null);
+        glShaderSource (shader, src.length, src, null);
         glCompileShader (shader);
 
         glGetShaderiv (shader, GL_COMPILE_STATUS, (GLint[]) &status);
@@ -75,7 +74,7 @@ public class Highscore.GLShader : Object {
                 "Compile failure in %s shader:\n%sSource:\n%s",
                  type == GL_VERTEX_SHADER ? "vertex" : "fragment",
                  (string) buffer,
-                 string.joinv ("", sources)
+                 string.joinv ("", src)
              );
         }
 
