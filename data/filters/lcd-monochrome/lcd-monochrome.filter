@@ -1,7 +1,6 @@
 [Metadata]
-Name=LCD (WonderSwan)
+Name=LCD (Monochrome)
 Internal=true
-InternalName=Monochrome LCD
 Categories=handheld;
 Authors=Alice Mikhaylenko;
 Copyright=Copyright (C) 2024 Alice Mikhaylenko;

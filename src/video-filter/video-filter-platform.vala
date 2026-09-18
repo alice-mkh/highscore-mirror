@@ -93,16 +93,11 @@ public enum Highscore.VideoFilterPlatform {
     public string? get_lcd_filter () {
         switch (this) {
             case GAME_BOY:
-                return "lcd-game-boy-dmg";
             case GAME_BOY_POCKET:
-                return "lcd-game-boy-pocket";
             case GAME_BOY_LIGHT:
-                return "lcd-game-boy-light";
             case NEO_GEO_POCKET:
-                return "lcd-neo-geo-pocket";
             case WONDERSWAN:
-                return "lcd-wonderswan";
-
+                return "lcd-monochrome";
             case ATARI_LYNX:
             case GAME_BOY_COLOR:
             case GAME_BOY_ADVANCE:
