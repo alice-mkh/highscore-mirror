@@ -18,10 +18,7 @@
    Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 */
 
-uniform float Size; // 5.0
-uniform float Sigma; // 1.0
-
-#define invsqrsigma (1.0/(2.0*Sigma*Sigma))
+#define invsqrsigma (1.0/(2.0*SIGMA*SIGMA))
 
 float gaussian(float x) {
   return exp(-x*x*invsqrsigma);
@@ -37,7 +34,7 @@ vec4 hs_main() {
   float w;
   float wsum = 0.0;
   vec3 pixel;
-  float n = -Size;
+  float n = -SIZE;
 
   do {
     pixel  = texture(u_source, tex + n*dy).rgb;
@@ -45,7 +42,7 @@ vec4 hs_main() {
     color  = color + w * pixel;
     wsum   = wsum + w;
     n = n + 1.0;
-  } while (n <= Size);
+  } while (n <= SIZE);
 
   color = color / wsum;
 

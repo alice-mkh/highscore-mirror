@@ -10,8 +10,8 @@ Passes=6
 ColorCorrection=false
 HandleBlur=true
 
-Uniform Size=5.0
-Uniform Sigma=0.5
+Define SIZE=5.0
+Define SIGMA=0.5
 
 [Pass 1]
 Width=100%
