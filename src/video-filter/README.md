@@ -92,19 +92,6 @@ Sources=https://example.org;
 # below for an example. If not present, assume 1 pass
 # Passes=1
 
-# Keys that start from "Uniform" define uniforms, defined to all passes at once
-# Uniforms can be defined within the individual passes as well.
-# Supported types: bool, int, float, vec2, vec3, vec4
-# bool values can be: true, false
-# float values must have a point, otherwise it will be interpreted as int
-# vector types must have float components
-# Uniform BoolValue = true
-# Uniform IntValue = 10
-# Uniform FloatValue = 0.1
-# Uniform Vec2Value = vec2(1.0, 2.0)
-# Uniform Vec3Value = vec3(-1.0, 0.0, 1.0)
-# Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
-
 # Keys that start from "Define" define macros, as follows:
 # Define NAME=value
 
@@ -154,19 +141,6 @@ Sources=https://example.org;
 
 # Relative path to the fragment shader. If omitted, uses a minimal shader
 # Fragment=example.fs
-
-# Keys that start from "Uniform" define uniforms, like in the [Metadata] group.
-# If both a global and a per-pass uniform are defined, the latter has priority.
-# Supported types: bool, int, float, vec2, vec3, vec4
-# bool values can be: true, false
-# float values must have a point, otherwise it will be interpreted as int
-# vector types must have float components
-# Uniform BoolValue = true
-# Uniform IntValue = 10
-# Uniform FloatValue = 0.1
-# Uniform Vec2Value = vec2(1.0, 2.0)
-# Uniform Vec3Value = vec3(-1.0, 0.0, 1.0)
-# Uniform Vec4Value = vec4(1.0, 1.0, 1.0, 1.0)
 
 # Keys that start from "Define" define macros, as follows:
 # Define NAME=value
@@ -486,3 +460,4 @@ vec4 hs_main() {
 ```
 
 Fragment shader returns the resulting color directly from `hs_main()`.
+

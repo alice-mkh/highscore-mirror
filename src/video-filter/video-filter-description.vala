@@ -11,7 +11,6 @@ public errordomain Highscore.VideoFilterError {
     INVALID_HISTORY,
     INVALID_PASSES,
     INVALID_DIMENSION,
-    INVALID_VECTOR,
     INVALID_FILTER_MODE,
     INVALID_OVERSCAN_MODE,
     INVALID_DEINTERLACING,
@@ -19,7 +18,6 @@ public errordomain Highscore.VideoFilterError {
     INVALID_FORMAT,
     INVALID_MODULO,
     INVALID_FILE,
-    INVALID_UNIFORM,
     INVALID_SETTING,
     COMPILE_FAILURE,
 }
@@ -27,10 +25,6 @@ public errordomain Highscore.VideoFilterError {
 public class Highscore.VideoFilterDescription : Object {
     private static Regex? dimension_regex = null;
     private static Regex? dimension_px_regex = null;
-    private static Regex? vec2_regex = null;
-    private static Regex? vec3_regex = null;
-    private static Regex? vec4_regex = null;
-    private const string FLOAT_REGEX = "(-?[0-9]+\\.[0-9]+)";
 
     private const VideoFilterCategory DEFAULT_CATEGORIES = ALL;
     private const VideoFilterDimensionType DEFAULT_DIMENSION = FILL;
@@ -63,7 +57,6 @@ public class Highscore.VideoFilterDescription : Object {
     private HashTable<string, VideoFilterSetting> uniform_to_setting;
     private VideoFilterSetting[] settings;
     private File dir;
-    private VideoFilterUniform[]? uniforms;
     private VideoFilterMacro[]? macros;
 
     public class Pass {
@@ -82,7 +75,6 @@ public class Highscore.VideoFilterDescription : Object {
         public int modulo;
         public string? vertex;
         public string? fragment;
-        public VideoFilterUniform[]? uniforms;
         public VideoFilterMacro[]? macros;
         public bool deinterlacing;
     }
@@ -258,7 +250,6 @@ public class Highscore.VideoFilterDescription : Object {
             else
                 handle_blur = false;
 
-            uniforms = try_parse_uniforms (keyfile, "Metadata", -1);
             macros = try_parse_macros (keyfile, "Metadata");
 
             passes = {};
@@ -425,7 +416,6 @@ public class Highscore.VideoFilterDescription : Object {
         data.modulo = DEFAULT_MODULO;
         data.vertex = null;
         data.fragment = null;
-        data.uniforms = null;
 
         passes += data;
     }
@@ -574,90 +564,7 @@ public class Highscore.VideoFilterDescription : Object {
             ret.fragment = null;
         }
 
-        ret.uniforms = try_parse_uniforms (keyfile, group_name, i);
         ret.macros = try_parse_macros (keyfile, group_name);
-
-        return ret;
-    }
-
-    private VideoFilterUniform[]? try_parse_uniforms (
-        KeyFile keyfile,
-        string group_name,
-        int pass
-    ) throws KeyFileError, VideoFilterError {
-        var keys = keyfile.get_keys (group_name);
-        VideoFilterUniform[] ret = {};
-
-        foreach (var key in keys) {
-            if (!key.has_prefix ("Uniform "))
-                continue;
-
-            var param_name = key.substring (8).strip ();
-            var str_value = keyfile.get_string (group_name, key).strip ();
-
-            if (str_value == "true") {
-                ret += new VideoFilterUniform.bool (param_name, true);
-                continue;
-            }
-
-            if (str_value == "false") {
-                ret += new VideoFilterUniform.bool (param_name, false);
-                continue;
-            }
-
-            try {
-                int value = keyfile.get_integer (group_name, key);
-
-                ret += new VideoFilterUniform.int (param_name, value);
-                continue;
-            } catch (Error e) {
-                // Do nothing, we should try it as double as well
-            }
-
-            try {
-                float value = (float) keyfile.get_double (group_name, key);
-
-                ret += new VideoFilterUniform.float (param_name, value);
-                continue;
-            } catch (Error e) {
-            }
-
-            if (str_value.has_prefix ("vec2")) {
-                var vec = parse_vec2 (str_value);
-
-                ret += new VideoFilterUniform.vec2 (param_name, vec);
-                continue;
-            }
-
-            if (str_value.has_prefix ("vec3")) {
-                var vec = parse_vec3 (str_value);
-
-                ret += new VideoFilterUniform.vec3 (param_name, vec);
-                continue;
-            }
-
-            if (str_value.has_prefix ("vec4")) {
-                var vec = parse_vec4 (str_value);
-
-                ret += new VideoFilterUniform.vec4 (param_name, vec);
-                continue;
-            }
-
-            if (pass < 0) {
-                throw new VideoFilterError.INVALID_UNIFORM (
-                    "Global uniform %s has invalid value: %s",
-                    param_name, str_value
-                );
-            } else {
-                throw new VideoFilterError.INVALID_UNIFORM (
-                    "Uniform %s for pass %d has invalid value: %s",
-                    param_name, pass + 1, str_value
-                );
-            }
-        }
-
-        if (ret.length == 0)
-            return null;
 
         return ret;
     }
@@ -1129,120 +1036,6 @@ public class Highscore.VideoFilterDescription : Object {
         return value;
     }
 
-    private Graphene.Vec2 parse_vec2 (string str) throws VideoFilterError {
-        if (unlikely (vec2_regex == null)) {
-            try {
-                vec2_regex = new Regex (
-                    "^vec2\\(\\s*" +
-                        FLOAT_REGEX + "\\s*,\\s*" +
-                        FLOAT_REGEX +
-                    "\\s*\\)$"
-                );
-            } catch (Error e) {
-                error ("Invalid regex: %s", e.message);
-            }
-        }
-
-        float x, y;
-
-        MatchInfo info;
-        if (likely (vec2_regex.match (str, 0, out info))) {
-            string x_str = info.fetch (1);
-            string y_str = info.fetch (2);
-
-            x = float.parse (x_str);
-            y = float.parse (y_str);
-        } else {
-            throw new VideoFilterError.INVALID_VECTOR (
-                "Invalid vec2: %s", str
-            );
-        }
-
-        Graphene.Vec2 ret = {};
-        ret.init (x, y);
-
-        return ret;
-    }
-
-    private Graphene.Vec3 parse_vec3 (string str) throws VideoFilterError {
-        if (unlikely (vec3_regex == null)) {
-            try {
-                vec3_regex = new Regex (
-                    "^vec3\\(\\s*" +
-                        FLOAT_REGEX + "\\s*,\\s*" +
-                        FLOAT_REGEX + "\\s*,\\s*" +
-                        FLOAT_REGEX +
-                    "\\s*\\)$"
-                );
-            } catch (Error e) {
-                error ("Invalid regex: %s", e.message);
-            }
-        }
-
-        float x, y, z;
-
-        MatchInfo info;
-        if (likely (vec3_regex.match (str, 0, out info))) {
-            string x_str = info.fetch (1);
-            string y_str = info.fetch (2);
-            string z_str = info.fetch (3);
-
-            x = float.parse (x_str);
-            y = float.parse (y_str);
-            z = float.parse (z_str);
-        } else {
-            throw new VideoFilterError.INVALID_VECTOR (
-                "Invalid vec3: %s", str
-            );
-        }
-
-        Graphene.Vec3 ret = {};
-        ret.init (x, y, z);
-
-        return ret;
-    }
-
-    private Graphene.Vec4 parse_vec4 (string str) throws VideoFilterError {
-        if (unlikely (vec4_regex == null)) {
-            try {
-                vec4_regex = new Regex (
-                    "^vec4\\(\\s*" +
-                        FLOAT_REGEX + "\\s*,\\s*" +
-                        FLOAT_REGEX + "\\s*,\\s*" +
-                        FLOAT_REGEX + "\\s*,\\s*" +
-                        FLOAT_REGEX +
-                    "\\s*\\)$"
-                );
-            } catch (Error e) {
-                error ("Invalid regex: %s", e.message);
-            }
-        }
-
-        float x, y, z, w;
-
-        MatchInfo info;
-        if (likely (vec4_regex.match (str, 0, out info))) {
-            string x_str = info.fetch (1);
-            string y_str = info.fetch (2);
-            string z_str = info.fetch (3);
-            string w_str = info.fetch (4);
-
-            x = float.parse (x_str);
-            y = float.parse (y_str);
-            z = float.parse (z_str);
-            w = float.parse (w_str);
-        } else {
-            throw new VideoFilterError.INVALID_VECTOR (
-                "Invalid vec4: %s", str
-            );
-        }
-
-        Graphene.Vec4 ret = {};
-        ret.init (x, y, z, w);
-
-        return ret;
-    }
-
     public File get_file (string file_path) {
         return File.new_build_filename (dir.peek_path (), file_path);
     }
@@ -1278,10 +1071,6 @@ public class Highscore.VideoFilterDescription : Object {
 
     public unowned Texture[] get_textures () {
         return textures;
-    }
-
-    public unowned VideoFilterUniform[]? get_uniforms () {
-        return uniforms;
     }
 
     public unowned VideoFilterMacro[]? get_macros () {

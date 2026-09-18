@@ -785,12 +785,6 @@ public class Highscore.VideoFilter : Object {
         if (description.handle_blur)
             shader.set_uniform_bool ("u_blurred", blurred);
 
-        unowned var uniforms = description.get_uniforms ();
-        if (uniforms != null) {
-            foreach (unowned var uniform in uniforms)
-                uniform.apply (shader);
-        }
-
         unowned var settings = description.get_settings ();
         foreach (unowned var setting in settings) {
             if (setting_values != null && setting.uniform in setting_values) {
@@ -801,11 +795,6 @@ public class Highscore.VideoFilter : Object {
 
             var uniform = description.get_setting (setting.uniform).get_default ();
             uniform.apply (shader);
-        }
-
-        if (desc.uniforms != null) {
-            foreach (unowned var uniform in desc.uniforms)
-                uniform.apply (shader);
         }
 
         if (desc.deinterlacing) {
