@@ -52,19 +52,9 @@ out mat3 colorMatrix;
 #endif
 
 void hs_main() {
-  // transpose() requires a newer GLSL version
-  vec3 redSubpixel   = vec3(PROFILE[0].r, PROFILE[1].r, PROFILE[2].r);
-  vec3 greenSubpixel = vec3(PROFILE[0].g, PROFILE[1].g, PROFILE[2].g);
-  vec3 blueSubpixel  = vec3(PROFILE[0].b, PROFILE[1].b, PROFILE[2].b);
-
   gamma    = PROFILE[0].w;
   outGamma = PROFILE[1].w;
   bgr      = PROFILE[2].w;
   gain     = PROFILE[3].w;
-
-  vec3 cred   = pow(redSubpixel,   vec3(1.0));
-  vec3 cgreen = pow(greenSubpixel, vec3(1.0));
-  vec3 cblue  = pow(blueSubpixel,  vec3(1.0));
-
-  colorMatrix = mat3(cred, cgreen, cblue);
+  colorMatrix = transpose(mat3(PROFILE));
 }
