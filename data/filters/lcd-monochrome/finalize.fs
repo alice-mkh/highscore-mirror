@@ -20,37 +20,36 @@ in vec2 integerSize;
 #endif
 
 vec4 hs_main() {
-  vec3 bgColor = PROFILE[0].xyz;
-  vec3 fgColor = PROFILE[1].xyz;
-  float minOpacity = PROFILE[2].z;
-  float gridStrength = PROFILE[3].x;
+  const vec3 bgColor = PROFILE[0].xyz;
+  const vec3 fgColor = PROFILE[1].xyz;
+  const float minOpacity = PROFILE[2].z;
+  const float gridStrength = PROFILE[3].x;
 
   // Not a color, red and green channel are opacities
   vec4 inputData = texture(u_passOutputGrid, v_texCoord * u_outputSize.zw * integerSize);
 
+  float pixelOpacity = min(inputData.r, 1.0);
+  pixelOpacity = pow(pixelOpacity, OUTPUT_GAMMA);
+  pixelOpacity = mix(minOpacity, 1.0, pixelOpacity);
+
+  float gridOpacity;
+  if (u_blurred)
+    gridOpacity = 0.0;
+  else
+    gridOpacity = inputData.g * gridStrength;
+
+  vec3 color = bgColor;
+#ifndef PLATFORM_IS_GAME_BOY_LIGHT
   vec2 shadowOffset = mat2(
     cos(u_rotationAngle), -sin(u_rotationAngle),
     sin(u_rotationAngle),  cos(u_rotationAngle)
   ) * SHADOW_OFFSET;
 
-  float pixelOpacity = min(inputData.r, 1.0);
-  float gridOpacity = inputData.g * gridStrength;
-
-#ifdef PLATFORM_IS_GAME_BOY_LIGHT
-  float shadowOpacity = 0.0;
-#else
   float shadowOpacity = texture(
     u_passOutputShadow, v_texCoord - shadowOffset * u_passOutputShadowSize.zw
   ).r * SHADOW_STRENGTH;
+  color = mix(color, vec3(0.0), shadowOpacity);
 #endif
-
-  if (u_blurred)
-    gridOpacity = 0.0;
-
-  pixelOpacity = pow(pixelOpacity, OUTPUT_GAMMA);
-  pixelOpacity = mix(minOpacity, 1.0, pixelOpacity);
-
-  vec3 color = mix(bgColor, vec3(0.0), shadowOpacity);
 
 #ifdef PLATFORM_IS_NEO_GEO_POCKET
   color = mix(color, fgColor, mix(gridOpacity, 1.0, pixelOpacity));
