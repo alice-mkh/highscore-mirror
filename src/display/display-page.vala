@@ -91,6 +91,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         bind_property ("top-inset",    view, "top-inset",    SYNC_CREATE);
         bind_property ("bottom-inset", view, "bottom-inset", SYNC_CREATE);
+        bind_property ("loading",      view, "loading",    SYNC_CREATE);
 
         menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
 

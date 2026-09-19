@@ -13,6 +13,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public int left_inset { get; set; }
     public int right_inset { get; set; }
 
+    public bool loading { get; set; }
+
     private unowned Runner _runner;
     public unowned Runner runner {
         get { return _runner; }
@@ -212,6 +214,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["bottom-inset"].connect (invalidate_and_queue_render);
         notify["left-inset"].connect (invalidate_and_queue_render);
         notify["right-inset"].connect (invalidate_and_queue_render);
+        notify["loading"].connect (invalidate_and_queue_render);
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
@@ -1779,6 +1782,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private inline void invalidate_and_queue_render () {
+        if (loading)
+            return;
+
         queue_render ();
         invalidated ();
     }

@@ -14,6 +14,8 @@ public class Highscore.GameView : Adw.Bin {
     public int left_inset { get; set; }
     public int right_inset { get; set; }
 
+    public bool loading { get; set; }
+
     private Runner _runner;
     public Runner runner {
         get { return _runner; }
@@ -124,6 +126,9 @@ public class Highscore.GameView : Adw.Bin {
 
     construct {
         display = new GLDisplay (game, secondary);
+
+        bind_property ("loading", display, "loading", SYNC_CREATE);
+
         offload.child = display;
 
         display.invalidated.connect (blur_bin.invalidate);
