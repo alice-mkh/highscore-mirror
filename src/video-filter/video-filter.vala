@@ -309,7 +309,7 @@ public class Highscore.VideoFilter : Object {
             if (description.handle_blur)
                 builder.append ("#define HANDLE_BLUR\n\n");
 
-            if (description.handle_blur) {
+            if (platform != UNKNOWN) {
                 builder.append_printf (
                     "#define PLATFORM_IS_%s\n\n", platform.get_macro_name ()
                 );
