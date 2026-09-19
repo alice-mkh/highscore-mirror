@@ -53,7 +53,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
     return texture(u_passOutputYUV, uv + dx);
   }
-#elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATAFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
+#elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
   // and Saturn. Sources:
   // Mega Drive:
