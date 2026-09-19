@@ -440,11 +440,12 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
     protected override void map () {
         base.map ();
 
-        search_bar.key_capture_widget = get_root () as Gtk.Widget;
+//        search_bar.key_capture_widget = get_root () as Gtk.Widget;
+// TODO something in gtk is broken and it causes compose key to work even in game
     }
 
     protected override void unmap () {
-        search_bar.key_capture_widget = null;
+//        search_bar.key_capture_widget = null;
 
         base.unmap ();
     }
@@ -1048,3 +1049,4 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         game_activated (game, thumbnail);
     }
 }
+
