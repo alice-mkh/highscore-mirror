@@ -7,7 +7,7 @@ Copyright=Copyright (C) 2024 Alice Mikhaylenko;
 License=GPL-3.0-or-later
 HistoryFrames=15
 Passes=6
-ColorCorrection=false
+HandleColorCorrection=true
 HandleBlur=true
 
 Define SIZE=5.0

@@ -8,7 +8,7 @@ License=GPL-2.0-or-later
 Sources=https://github.com/libretro/slang-shaders/blob/master/handheld/shaders/lcd-cgwg/lcd-grid-v2.slang;
 HistoryFrames=15
 Passes=5
-ColorCorrection=false
+HandleColorCorrection=true
 HandleBlur=true
 
 [Pass 1]

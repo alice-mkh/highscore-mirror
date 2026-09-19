@@ -928,7 +928,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             prepare_shader.set_uniform_int ("u_overscanMode", (int) VideoFilterOverscanMode.CLAMP);
 
             prepare_shader.set_uniform_bool (
-                "u_correctColors", color_correction && video_filter.color_correction
+                "u_correctColors", color_correction && !video_filter.handle_color_correction
             );
 
             prepare_shader.set_uniform_bool ("u_grayscale", false);

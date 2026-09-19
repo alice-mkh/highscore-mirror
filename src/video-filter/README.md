@@ -73,19 +73,20 @@ Sources=https://example.org;
 # receive. Can only be specified together with DeinterlacePass.
 # DeinterlaceFrames=1
 
-# Whether to apply color correction to the output for handheld LCD games. If set
-# to false, the color correction preference will be inactive for this filter,
-# and the filter is expected to apply it itself.
-# ColorCorrection=true
+# Whether the filter needs to do color correction for LCD games. If set to true,
+# the color correction preference will be inactive for this filter, and the
+# filter is expected to apply it itself.
+# HandleColorCorrection=false
 
 # Whether the filter needs to be aware of the overlay menu blur. If set to true,
 # the u_blurred uniform can be used, and it will be set to true when the menu is
 # open. Use this if you get Moiré pattern in the menu, like with CRT filters.
 # HandleBlur=false
 
-# Whether to handle colorburst for console games. This will allow access to the
-# u_colorburst uniform and disable automatic grayscale handling.
-# HandleColorburst=true
+# Whether the filter wants to handle colorburst for console games. This will
+# allow access to the u_colorburst uniform and disable automatic grayscale
+# handling.
+# HandleColorburst=false
 
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1]
 # below for an example. If not present, assume 1 pass

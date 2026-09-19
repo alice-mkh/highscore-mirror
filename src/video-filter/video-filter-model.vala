@@ -60,7 +60,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
                         filter.name,
                         filter.display_name,
                         !filter.custom_deinterlacing,
-                        filter.color_correction
+                        !filter.handle_color_correction
                     ));
 
                     n_internal_filters++;
@@ -78,7 +78,7 @@ public class Highscore.VideoFilterModel : Object, ListModel, Gtk.SectionModel {
                         filter.name,
                         filter.display_name,
                         !filter.custom_deinterlacing,
-                        filter.color_correction
+                        !filter.handle_color_correction
                     ));
                 }
             }

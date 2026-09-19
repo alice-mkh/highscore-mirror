@@ -81,8 +81,8 @@ public class Highscore.VideoFilter : Object {
         }
     }
 
-    public bool color_correction {
-        get { return description.color_correction; }
+    public bool handle_color_correction {
+        get { return description.handle_color_correction; }
     }
 
     public bool handle_colorburst {

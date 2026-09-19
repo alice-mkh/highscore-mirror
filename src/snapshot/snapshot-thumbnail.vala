@@ -327,13 +327,13 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                 string filter_str = get_effective_filter (filter_platform) ?? "nearest";
                 var filter = VideoFilterRegistry.get_instance ().get_filter (filter_str);
 
-                bool filter_color_correction = filter == null || filter.color_correction;
+                bool filter_color_correction = filter != null && filter.handle_color_correction;
 
                 // We want to always color-correct thumbnails when using LCD filter,
                 // snce we don't have a filter here. For comparison, the actual game
                 // view skips color correction here instead as the filter will do it
                 platform_shader.set_uniform_bool (
-                    "u_correctColors", color_correction || !filter_color_correction
+                    "u_correctColors", color_correction || filter_color_correction
                 );
 
                 platform_shader.set_uniform_bool ("u_grayscale", false);
