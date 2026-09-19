@@ -28,7 +28,6 @@ uniform float u_scaleFactor;
 uniform int u_region;
 uniform vec4 u_overscan;
 uniform bool u_cropOverscan;
-uniform vec3 u_colorburst;
 uniform float u_audioLevel;
 
 uniform bool u_interlaced;
@@ -41,6 +40,10 @@ uniform bool u_blendFrames;
 #define u_source0 u_source
 #define u_source0Size u_sourceSize
 
+#endif
+
+#ifdef HANDLE_COLORBURST
+uniform vec3 u_colorburst;
 #endif
 
 #ifdef HANDLE_BLUR

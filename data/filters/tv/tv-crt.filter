@@ -6,10 +6,10 @@ Categories=console;
 Authors=Alice Mikhaylenko;
 LicensePath=tv.license
 Overscan=keep
-Grayscale=false
 DeinterlacePass=Phosphor
 DeinterlaceFrames=1
 HandleBlur=true
+HandleColorburst=true
 Passes=12
 
 [Setting SignalType]

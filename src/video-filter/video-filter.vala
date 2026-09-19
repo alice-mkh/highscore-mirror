@@ -85,8 +85,8 @@ public class Highscore.VideoFilter : Object {
         get { return description.color_correction; }
     }
 
-    public bool grayscale {
-        get { return description.grayscale; }
+    public bool handle_colorburst {
+        get { return description.handle_colorburst; }
     }
 
     private class FrameData {
@@ -304,10 +304,15 @@ public class Highscore.VideoFilter : Object {
 
             var pass_desc = description.get_passes ()[i];
             if (pass_desc.deinterlacing)
-                builder.append ("#define DEINTERLACING\n\n");
+                builder.append ("#define DEINTERLACING\n");
 
             if (description.handle_blur)
-                builder.append ("#define HANDLE_BLUR\n\n");
+                builder.append ("#define HANDLE_BLUR\n");
+
+            if (description.handle_colorburst)
+                builder.append ("#define HANDLE_COLORBURST\n");
+
+            builder.append ("\n");
 
             if (platform != UNKNOWN) {
                 builder.append_printf (

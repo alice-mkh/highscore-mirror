@@ -49,7 +49,7 @@ public class Highscore.VideoFilterDescription : Object {
     public bool custom_deinterlacing { get; private set; }
     public int deinterlace_frames { get; private set; }
     public bool color_correction { get; private set; }
-    public bool grayscale { get; private set; }
+    public bool handle_colorburst { get; private set; }
     public bool handle_blur { get; private set; }
 
     private Pass[] passes;
@@ -240,10 +240,10 @@ public class Highscore.VideoFilterDescription : Object {
             else
                 color_correction = true;
 
-            if (keyfile.has_key ("Metadata", "Grayscale"))
-                grayscale = keyfile.get_boolean ("Metadata", "Grayscale");
+            if (keyfile.has_key ("Metadata", "HandleColorburst"))
+                handle_colorburst = keyfile.get_boolean ("Metadata", "HandleColorburst");
             else
-                grayscale = true;
+                handle_colorburst = false;
 
             if (keyfile.has_key ("Metadata", "HandleBlur"))
                 handle_blur = keyfile.get_boolean ("Metadata", "HandleBlur");

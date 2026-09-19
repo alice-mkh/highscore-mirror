@@ -921,7 +921,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             prepare_shader.set_uniform_bool (
                 "u_grayscale",
-                video_filter.grayscale && frame.frame.colorburst.is_grayscale ()
+                !video_filter.handle_colorburst && frame.frame.colorburst.is_grayscale ()
             );
         } else /* HANDHELD */ {
             prepare_shader.set_uniform_vec4 ("u_overscan", Graphene.Vec4.zero ());

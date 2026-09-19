@@ -83,10 +83,9 @@ Sources=https://example.org;
 # open. Use this if you get Moiré pattern in the menu, like with CRT filters.
 # HandleBlur=false
 
-# Whether to handle grayscale for console games when they don't have a
-# colorburst. If not, the filter is supposed to handle it itself, via the
-# u_colorburst uniform.
-# Grayscale=true
+# Whether to handle colorburst for console games. This will allow access to the
+# u_colorburst uniform and disable automatic grayscale handling.
+# HandleColorburst=true
 
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1]
 # below for an example. If not present, assume 1 pass
@@ -322,7 +321,7 @@ uniform bool u_cropOverscan;
 // z: how much is colorburst phase shifted for the entire frame (frame offset)
 // Cycle length can be 0 for systems that don't produce TV signals, or negative
 // when the colorburst is disabled (so the output is in grayscale)
-// Filters that wish to handle colorburst will likely want to set Grayscale=false
+// This uniform is only available with HandleColorburst=true
 uniform vec3 u_colorburst;
 
 // Scale factor of the viewport - e.g. 1.0 on LoDPI systems and 2.0 on HiDPI
@@ -460,4 +459,5 @@ vec4 hs_main() {
 ```
 
 Fragment shader returns the resulting color directly from `hs_main()`.
+
 
