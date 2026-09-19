@@ -1049,4 +1049,3 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         game_activated (game, thumbnail);
     }
 }
-
