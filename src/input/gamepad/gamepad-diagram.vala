@@ -7,7 +7,8 @@ public class Highscore.GamepadDiagram : Adw.Bin {
     public signal void stick_clicked (Gamepad.Stick stick, Graphene.Rect bounds);
 
     public bool height_for_width { get; set; }
-    public bool can_shrink { get; set; }
+    public double minimum_scale { get; set; default = -1; }
+    public double natural_scale { get; set; default = -1; }
     public int natural_size { get; set; default = -1; }
     public bool interactive { get; set; }
 
@@ -53,8 +54,9 @@ public class Highscore.GamepadDiagram : Adw.Bin {
         child = diagram;
 
         bind_property ("height-for-width", diagram, "height-for-width", SYNC_CREATE);
+        bind_property ("minimum-scale", diagram, "minimum-scale", SYNC_CREATE);
+        bind_property ("natural-scale", diagram, "natural-scale", SYNC_CREATE);
         bind_property ("natural-size", diagram, "natural-size", SYNC_CREATE);
-        bind_property ("can-shrink", diagram, "can-shrink", SYNC_CREATE);
         bind_property ("interactive", diagram, "interactive", SYNC_CREATE);
         bind_property ("active-control", diagram, "active-element", SYNC_CREATE);
 

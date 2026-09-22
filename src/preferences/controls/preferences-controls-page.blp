@@ -24,7 +24,8 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
       setters {
         view.layout-name: "narrow";
         diagram.height-for-width: false;
-        diagram.height-request: 150;
+        diagram.natural-scale: 1.5;
+        diagram.natural-size: 162;
       }
     }
 
@@ -74,17 +75,8 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
                 };
               };
 
-              center-widget: Adw.Clamp {
-                maximum-size: 432;
-
-                child: Adw.Clamp {
-                  orientation: vertical;
-                  maximum-size: 432;
-
-                  child: Adw.LayoutSlot {
-                    id: "diagram";
-                  };
-                };
+              center-widget: Adw.LayoutSlot {
+                id: "diagram";
               };
 
               end-widget: Adw.LayoutSlot {
@@ -168,13 +160,9 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
               margin-bottom: 6;
               spacing: 6;
 
-              Adw.Clamp {
-                maximum-size: 432;
+              Adw.LayoutSlot {
+                id: "diagram";
                 vexpand: true;
-
-                child: Adw.LayoutSlot {
-                  id: "diagram";
-                };
               }
 
               Adw.LayoutSlot {
@@ -234,15 +222,11 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
           content: Box {
             orientation: vertical;
 
-            Adw.Clamp {
-              maximum-size: 348;
+            Adw.LayoutSlot {
+              id: "diagram";
               margin-start: 6;
               margin-end: 6;
               margin-top: 6;
-
-              child: Adw.LayoutSlot {
-                id: "diagram";
-              };
             }
 
             Adw.LayoutSlot {
@@ -324,8 +308,8 @@ template $HighscorePreferencesControlsPage: Adw.NavigationPage {
       [diagram]
       $HighscoreControllerDiagram diagram {
         height-for-width: true;
-        can-shrink: true;
         interactive: true;
+        natural-scale: 2;
         control-clicked => $control_clicked_cb();
       }
 

@@ -12,6 +12,8 @@ private class Highscore.GamepadTypeItem : Gtk.FlowBoxChild {
         var diagram = new GamepadDiagram () {
             gamepad_type = gamepad_type,
             height_for_width = true,
+            minimum_scale = 0.5,
+            natural_scale = 0.7,
             natural_size = 108,
             vexpand = true,
         };

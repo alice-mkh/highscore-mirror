@@ -268,7 +268,8 @@ public class Highscore.InputDiagram : Gtk.Widget {
     private ElementInfo? hovered_element;
 
     public bool height_for_width { get; set; }
-    public bool can_shrink { get; set; }
+    public double minimum_scale { get; set; default = -1; }
+    public double natural_scale { get; set; default = -1; }
     public int natural_size { get; set; default = -1; }
     public bool interactive { get; set; }
 
@@ -295,8 +296,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
         add_controller (gesture);
 
         notify["height-for-width"].connect (queue_resize);
+        notify["minimum-scale"].connect (queue_resize);
+        notify["natural-scale"].connect (queue_resize);
         notify["natural-size"].connect (queue_resize);
-        notify["can-shrink"].connect (queue_resize);
         notify["interactive"].connect (queue_draw);
         notify["active-element"].connect (queue_draw);
         notify["always-dark"].connect (queue_draw);
@@ -345,13 +347,24 @@ public class Highscore.InputDiagram : Gtk.Widget {
         Rsvg.Rectangle bounds = { 0, 0, image_width, image_height };
 
         if (orientation == main_orientation && for_size >= 0) {
-            if (height_for_width) {
-                bounds.height *= (double) for_size / bounds.width;
-                bounds.width = for_size;
-            } else {
-                bounds.width *= (double) for_size / bounds.height;
-                bounds.height = for_size;
-            }
+            double scale;
+
+            if (height_for_width)
+                scale = (double) for_size / bounds.width;
+            else
+                scale = (double) for_size / bounds.height;
+
+            if (natural_scale > 0)
+                scale = double.min (scale, natural_scale);
+
+            if (minimum_scale > 0)
+                scale = double.max (scale, minimum_scale);
+
+            bounds.height *= scale;
+            bounds.width *= scale;
+        } else if (natural_scale > 0) {
+            bounds.width *= natural_scale;
+            bounds.height *= natural_scale;
         }
 
         minimum = 0;
@@ -363,7 +376,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
         else
             natural = (int) Math.ceil (bounds.height);
 
-        if (!can_shrink && for_size > 0 && orientation == main_orientation)
+        if (minimum_scale > 0 && for_size > 0 && orientation == main_orientation)
             minimum = natural;
 
         minimum_baseline = natural_baseline = -1;
@@ -383,6 +396,9 @@ public class Highscore.InputDiagram : Gtk.Widget {
             (double) height / viewport.height,
             (double) width / viewport.width
         );
+
+        if (natural_scale > 0)
+            scale = double.min (scale, double.max (minimum_scale, natural_scale));
 
         viewport.width *= scale;
         viewport.height *= scale;

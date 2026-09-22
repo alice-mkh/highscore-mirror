@@ -7,8 +7,9 @@ public class Highscore.ControllerDiagram : Adw.Bin {
     public signal void control_clicked (Control control, Graphene.Rect bounds, double x, double y);
 
     public bool height_for_width { get; set; }
+    public double minimum_scale { get; set; default = -1; }
+    public double natural_scale { get; set; default = -1; }
     public int natural_size { get; set; default = -1; }
-    public bool can_shrink { get; set; }
     public bool always_dark { get; set; }
     public bool interactive { get; set; }
 
@@ -30,8 +31,9 @@ public class Highscore.ControllerDiagram : Adw.Bin {
         label_data = new HashTable<string, GenericSet<string>> (str_hash, str_equal);
 
         bind_property ("height-for-width", diagram, "height-for-width", SYNC_CREATE);
+        bind_property ("minimum-scale", diagram, "minimum-scale", SYNC_CREATE);
+        bind_property ("natural-scale", diagram, "natural-scale", SYNC_CREATE);
         bind_property ("natural-size", diagram, "natural-size", SYNC_CREATE);
-        bind_property ("can-shrink", diagram, "can-shrink", SYNC_CREATE);
         bind_property ("always-dark", diagram, "always-dark", SYNC_CREATE);
         bind_property ("interactive", diagram, "interactive", SYNC_CREATE);
 
