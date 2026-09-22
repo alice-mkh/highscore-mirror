@@ -94,9 +94,11 @@ private class Highscore.Atari2600.JoystickController : BaseController {
         name = _("Joystick Controller");
 
         joystick = new DpadControl ("joystick", _("Joystick"));
+        joystick.behavior = THUMBSTICK;
         add_control ("joystick", joystick);
 
         button = new ButtonControl ("button", _("Button"));
+        button.color = RED;
         add_control ("buttons", button);
 
         add_switches ();
