@@ -89,8 +89,5 @@ vec4 hs_main() {
 
   res = mix(orig, res, scanlineOpacity);
 
-  if (u_blurred)
-    res *= 2.0 / 3.0;
-
   return vec4(res, l);
 }
