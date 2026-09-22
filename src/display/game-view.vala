@@ -67,9 +67,6 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["loading"].connect (recreate_touch_overlay);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
 
-                if (SHOW_FPS in Debug.get_flags ())
-                    runner.notify["performance"].connect (fps_cb);
-
                 redraw_id = runner.redraw.connect (() => {
                     if (will_clear_snapshot) {
                         set_screen_set (runner.screen_set);
@@ -78,7 +75,11 @@ public class Highscore.GameView : Adw.Bin {
                 });
 
                 set_screen_set (runner.screen_set);
-                fps_cb ();
+
+                if (SHOW_FPS in Debug.get_flags ()) {
+                    runner.notify["performance"].connect (fps_cb);
+                    fps_cb ();
+                }
             }
 
             display.runner = runner;
