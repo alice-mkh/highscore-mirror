@@ -1,7 +1,7 @@
 {
     "app-id" : "app.drey.Highscore.Devel",
     "runtime" : "org.gnome.Platform",
-    "runtime-version" : "master",
+    "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
     "command" : "highscore",
     "finish-args" : [

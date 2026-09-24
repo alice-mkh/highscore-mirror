@@ -4,7 +4,7 @@ include:
 
 variables:
   MANIFEST_PATH: 'build-aux/flatpak/app.drey.Highscore.Devel.json'
-  RUNTIME_REPO: 'https://nightly.gnome.org/gnome-nightly.flatpakrepo'
+  RUNTIME_REPO: 'https://dl.flathub.org/repo/flathub.flatpakrepo'
   FLATPAK_MODULE: 'highscore'
   APP_ID: 'app.drey.Highscore.Devel'
   BUNDLE: 'app.drey.Highscore.Devel.flatpak'
@@ -14,10 +14,10 @@ variables:
   BUNDLE_PICODRIVE: 'app.drey.Highscore.Devel.Core.PicoDrive.flatpak'
 
 .flatpak-base:
-  image: 'quay.io/gnome_infrastructure/gnome-runtime-images:gnome-master'
+  image: 'quay.io/gnome_infrastructure/gnome-runtime-images:gnome-51'
   after_script:
-    - flatpak build-bundle repo "${BUNDLE_GENPLUSGX}" --runtime --runtime-repo="${RUNTIME_REPO:-$NIGHTLY_REPO}" "${APP_ID_GENPLUSGX}" ${BRANCH}
-    - flatpak build-bundle repo "${BUNDLE_PICODRIVE}" --runtime --runtime-repo="${RUNTIME_REPO:-$NIGHTLY_REPO}" "${APP_ID_PICODRIVE}" ${BRANCH}
+    - flatpak build-bundle repo "${BUNDLE_GENPLUSGX}" --runtime --runtime-repo="${RUNTIME_REPO}" "${APP_ID_GENPLUSGX}" ${BRANCH}
+    - flatpak build-bundle repo "${BUNDLE_PICODRIVE}" --runtime --runtime-repo="${RUNTIME_REPO}" "${APP_ID_PICODRIVE}" ${BRANCH}
   artifacts:
     name: 'Flatpak artifacts'
     when: 'always'
