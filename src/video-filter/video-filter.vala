@@ -101,8 +101,10 @@ public class Highscore.VideoFilter : Object {
     private class ScreenData {
         public int viewport_width;
         public int viewport_height;
+        public Graphene.Matrix mvp;
         public float angle;
         public float aspect_ratio;
+        public double opacity;
     }
 
     private class PassScreenData {
@@ -189,7 +191,16 @@ public class Highscore.VideoFilter : Object {
 
             filenames.add ("shared.glsl");
 
-            if (desc.deinterlacing && description.deinterlace_frames == 0) {
+            if (desc.finalize) {
+                var str = ResourceUtils.load_to_string (
+                    "/app/drey/Highscore/video-filter/finalize.glsl"
+                );
+                data.vertex = str;
+                data.fragment = str;
+
+                filenames.add ("finalize.glsl");
+                filenames.add ("finalize.glsl");
+            } else if (desc.deinterlacing && description.deinterlace_frames == 0) {
                 data.vertex = DEFAULT_VERTEX_SHADER;
                 data.fragment = ResourceUtils.load_to_string (
                     "/app/drey/Highscore/video-filter/deinterlace.glsl"
@@ -198,7 +209,6 @@ public class Highscore.VideoFilter : Object {
                 filenames.add ("(default vertex)");
                 filenames.add ("deinterlace.glsl");
             } else {
-
                 if (desc.vertex != null) {
                     try {
                         var file = description.get_file (desc.vertex);
@@ -463,7 +473,9 @@ public class Highscore.VideoFilter : Object {
         int viewport_width;
         int viewport_height;
         float aspect_ratio;
+        Graphene.Matrix mvp;
         float angle;
+        double opacity;
     }
 
     public void resize (
@@ -479,8 +491,10 @@ public class Highscore.VideoFilter : Object {
 
             screens[i].viewport_width = screen_sizes[i].viewport_width;
             screens[i].viewport_height = screen_sizes[i].viewport_height;
+            screens[i].mvp = screen_sizes[i].mvp;
             screens[i].angle = (float) (screen_sizes[i].angle * Math.PI / 180.0);
             screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
+            screens[i].opacity = screen_sizes[i].opacity;
 
             this.scale = scale;
 
@@ -716,14 +730,22 @@ public class Highscore.VideoFilter : Object {
             );
         }
 
-        get_pass_output (pass, frame, screen).bind (GL_DRAW_FRAMEBUFFER);
-
-        glViewport (0, 0, pass_screen_data.output_width, pass_screen_data.output_height);
-
         Graphene.Matrix mvp = {};
-        mvp.init_identity ();
-        mvp.scale (2, 2, 1);
-        mvp.translate ({ -1, -1, 0 });
+
+        if (desc.finalize) {
+            mvp = screen_data.mvp;
+
+            shader.set_uniform_float ("u_opacity", (float) screen_data.opacity);
+            shader.set_uniform_int ("u_overscanMode", description.overscan_mode);
+        } else {
+            get_pass_output (pass, frame, screen).bind (GL_DRAW_FRAMEBUFFER);
+            glViewport (0, 0, pass_screen_data.output_width, pass_screen_data.output_height);
+
+            mvp.init_identity ();
+            mvp.scale (2, 2, 1);
+            mvp.translate ({ -1, -1, 0 });
+        }
+
         shader.set_uniform_matrix ("u_mvp", mvp);
 
         Graphene.Vec4 size = {};
@@ -921,6 +943,10 @@ public class Highscore.VideoFilter : Object {
     }
 
     public bool get_frame_invalidated (int frame, int pass, int screen) {
+        var pass_desc = description.get_passes ()[pass];
+        if (pass_desc.finalize)
+            return true;
+
         unowned var pass_data = passes[pass];
         unowned var pass_screen_data = pass_data.screens[screen];
         GLFramebuffer fb;

@@ -77,6 +77,7 @@ public class Highscore.VideoFilterDescription : Object {
         public string? fragment;
         public VideoFilterMacro[]? macros;
         public bool deinterlacing;
+        public bool finalize;
     }
 
     public class Texture {
@@ -314,6 +315,8 @@ public class Highscore.VideoFilterDescription : Object {
                     insert_deinterlacing_pass ();
             }
 
+            insert_finalize_pass ();
+
             custom_deinterlacing = (deinterlace_pass != null);
 
             var groups = keyfile.get_groups ();
@@ -401,6 +404,7 @@ public class Highscore.VideoFilterDescription : Object {
         var data = new Pass ();
 
         data.deinterlacing = true;
+        data.finalize = false;
         data.name = null;
         data.width_type = PERCENTAGE;
         data.width = 1;
@@ -420,11 +424,36 @@ public class Highscore.VideoFilterDescription : Object {
         passes += data;
     }
 
+    private void insert_finalize_pass () {
+        var data = new Pass ();
+
+        data.deinterlacing = false;
+        data.finalize = true;
+        data.name = null;
+        data.width_type = FILL;
+        data.width = 0;
+        data.min_width = -1;
+        data.max_width = -1;
+        data.height_type = FILL;
+        data.height = 0;
+        data.min_height = -1;
+        data.max_height = -1;
+        data.filter_mode = DEFAULT_FILTER;
+        data.wrap_mode = DEFAULT_WRAP;
+        data.format = DEFAULT_FORMAT;
+        data.modulo = DEFAULT_MODULO;
+        data.vertex = null;
+        data.fragment = null;
+
+        passes += data;
+    }
+
     private Pass try_parse_pass (KeyFile keyfile, int i) throws KeyFileError, VideoFilterError {
         var group_name = @"Pass $(i + 1)";
         var ret = new Pass ();
 
         ret.deinterlacing = false;
+        ret.finalize = false;
 
         if (keyfile.has_key (group_name, "Name"))
             ret.name = keyfile.get_string (group_name, "Name").strip ();

@@ -133,7 +133,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private FrameData?[] next_history_frames;
 
     private GLShader? blit_shader;
-    private GLShader? finalize_shader;
 
     private ScreenLayout screen_layout;
     private ScreenLayout? prev_screen_layout;
@@ -634,7 +633,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         history_framebuffer = null;
 
         blit_shader = null;
-        finalize_shader = null;
 
         base.unrealize ();
     }
@@ -1049,8 +1047,13 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         VideoFilter.ScreenSize[] sizes = {};
 
+        var transforms = calculate_transforms (
+            widget_width, widget_height, layout_result
+        );
+
         for (int i = 0; i < screens.length; i++) {
             var result = layout_result[i];
+            var mvp = transforms[i].to_matrix ();
 
             int w = current_frame.framebuffers[i].width;
             int h = current_frame.framebuffers[i].height;
@@ -1067,7 +1070,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     get_effective_aspect_ratio (current_frame),
                     NormalizedOverscan.empty ()
                 ),
-                result.angle
+                mvp,
+                result.angle,
+                opacities[i],
             };
             sizes += size;
         }
@@ -1090,15 +1095,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         render_first_pass (layout_result);
 
-        var transforms = calculate_transforms (
-            widget_width, widget_height, layout_result, indices
-        );
-
         render_filter_passes (
             widget_width, widget_height, layout_result, indices, transforms
         );
-
-        render_final_pass (layout_result, opacities, indices, transforms);
     }
 
     private void render_first_pass (ScreenLayout.Result[] layout_result) {
@@ -1118,15 +1117,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private Gsk.Transform?[] calculate_transforms (
         int widget_width,
         int widget_height,
-        ScreenLayout.Result[] layout_result,
-        int[] indices
+        ScreenLayout.Result[] layout_result
     ) {
         Gsk.Transform?[] transforms = {};
 
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
 
         for (int i = 0; i < screens.length; i++) {
-            var result = layout_result[indices[i]];
+            var result = layout_result[i];
 
             if (!result.visible) {
                 transforms += null;
@@ -1200,17 +1198,24 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         for (int pass = 0; pass < video_filter.n_passes; pass++) {
+            bool is_final_pass = (pass == video_filter.n_passes - 1);
+
             video_filter.bind (pass);
 
             var frames = video_filter.get_pass_history_length (pass);
 
             for (int i = 0; i < screens.length; i++) {
-                if (transforms[i] == null)
+                if (transforms[indices[i]] == null)
                     continue;
 
                 for (int frame = frames; frame >= 0; frame--) {
                     if (!video_filter.get_frame_invalidated (frame, pass, indices[i]))
                         continue;
+
+                    if (is_final_pass) {
+                        attach_buffers ();
+                        glViewport (0, 0, widget_width, widget_height);
+                    }
 
                     video_filter.start_render (frame, pass, indices[i]);
                     element_buffer.draw ();
@@ -1223,78 +1228,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         attach_buffers ();
         glViewport (0, 0, widget_width, widget_height);
-    }
-
-    private void render_final_pass (
-        ScreenLayout.Result[] layout_result,
-        double[] opacities,
-        int[] indices,
-        Gsk.Transform?[] transforms
-    ) {
-        if (unlikely (finalize_shader == null)) {
-            var src = ResourceUtils.load_to_string (
-                "/app/drey/Highscore/display/finalize.glsl"
-            );
-
-            try {
-                finalize_shader = new GLShader (context, { src }, { "finalize.glsl" });
-            } catch (GLShaderError e) {
-                error ("Error in the finalize shader: %s", e.message);
-            }
-        }
-
-        finalize_shader.bind ();
-        finalize_shader.set_attribute_pointer ("position", 2, GL_FLOAT);
-        finalize_shader.set_attribute_pointer ("texCoord", 2, GL_FLOAT);
-
-        GLUtils.set_active_texture (0);
-
-        var overscan = get_effective_overscan (current_frame);
-        Graphene.Vec4 overscan_vec = {};
-        overscan_vec.init (
-            overscan.left, overscan.top,
-            overscan.right, overscan.bottom
-        );
-
-        for (int i = 0; i < screens.length; i++) {
-            if (transforms[i] == null)
-                continue;
-
-            var result = layout_result[indices[i]];
-            double opacity = opacities[indices[i]];
-            var mvp = transforms[i].to_matrix ();
-            var fb = video_filter.get_output (indices[i]);
-
-            fb.bind_texture ();
-
-            Graphene.Vec2 original_size = {}, source_size = {}, output_size = {};
-            original_size.init (
-                current_frame.framebuffers[indices[i]].width,
-                current_frame.framebuffers[indices[i]].height
-            );
-            source_size.init (
-                video_filter.get_viewport_width (indices[i]),
-                video_filter.get_viewport_height (indices[i])
-            );
-            output_size.init (result.width, result.height);
-
-            finalize_shader.set_uniform_int ("u_source", 0);
-            finalize_shader.set_uniform_matrix ("u_mvp", mvp);
-            finalize_shader.set_uniform_float ("u_opacity", (float) opacity);
-            finalize_shader.set_uniform_vec2 ("u_originalSize", original_size);
-            finalize_shader.set_uniform_vec2 ("u_sourceSize", source_size);
-            finalize_shader.set_uniform_vec2 ("u_outputSize", output_size);
-            finalize_shader.set_uniform_vec4 ("u_overscan", overscan_vec);
-            finalize_shader.set_uniform_int (
-                "u_overscanMode", (int) video_filter.overscan_mode
-            );
-
-            element_buffer.draw ();
-
-            GLTexture.unbind ();
-        }
-
-        GLShader.unbind ();
     }
 
     private void transform_coords_do (
