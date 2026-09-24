@@ -1045,7 +1045,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         attach_buffers ();
 
-        VideoFilter.ScreenSize[] sizes = {};
+        VideoFilter.ScreenSpec[] specs = {};
 
         var transforms = calculate_transforms (
             widget_width, widget_height, layout_result
@@ -1058,7 +1058,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             int w = current_frame.framebuffers[i].width;
             int h = current_frame.framebuffers[i].height;
 
-            VideoFilter.ScreenSize size = {
+            VideoFilter.ScreenSpec size = {
                 w, h,
                 (int) Math.floor (result.width * w / (double) (
                     w - effective_overscan.left - effective_overscan.right
@@ -1074,11 +1074,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 result.angle,
                 opacities[i],
             };
-            sizes += size;
+            specs += size;
         }
 
-        video_filter.resize (
-            sizes, current_frame.frame.interlacing, (float) scale
+        video_filter.set_screens (
+            specs, current_frame.frame.interlacing, (float) scale
         );
 
         int[] indices = new int[screens.length];

@@ -467,7 +467,7 @@ public class Highscore.VideoFilter : Object {
         }
     }
 
-    public struct ScreenSize {
+    public struct ScreenSpec {
         int width;
         int height;
         int viewport_width;
@@ -478,23 +478,23 @@ public class Highscore.VideoFilter : Object {
         double opacity;
     }
 
-    public void resize (
-        ScreenSize[] screen_sizes,
+    public void set_screens (
+        ScreenSpec[] screen_specs,
         Hs.InterlacingMode interlacing,
         float scale
     ) requires (realized) {
-        set_n_screens (screen_sizes.length);
+        set_n_screens (screen_specs.length);
 
         for (int i = 0; i < screens.length; i++) {
-            float width = screen_sizes[i].width;
-            float height = screen_sizes[i].height;
+            float width = screen_specs[i].width;
+            float height = screen_specs[i].height;
 
-            screens[i].viewport_width = screen_sizes[i].viewport_width;
-            screens[i].viewport_height = screen_sizes[i].viewport_height;
-            screens[i].mvp = screen_sizes[i].mvp;
-            screens[i].angle = (float) (screen_sizes[i].angle * Math.PI / 180.0);
-            screens[i].aspect_ratio = (float) screen_sizes[i].aspect_ratio;
-            screens[i].opacity = screen_sizes[i].opacity;
+            screens[i].viewport_width = screen_specs[i].viewport_width;
+            screens[i].viewport_height = screen_specs[i].viewport_height;
+            screens[i].mvp = screen_specs[i].mvp;
+            screens[i].angle = (float) (screen_specs[i].angle * Math.PI / 180.0);
+            screens[i].aspect_ratio = (float) screen_specs[i].aspect_ratio;
+            screens[i].opacity = screen_specs[i].opacity;
 
             this.scale = scale;
 
@@ -505,7 +505,7 @@ public class Highscore.VideoFilter : Object {
 
                 switch (desc.width_type) {
                     case FILL:
-                        width = screen_sizes[i].viewport_width;
+                        width = screen_specs[i].viewport_width;
                         break;
                     case PERCENTAGE:
                         width *= desc.width;
@@ -525,7 +525,7 @@ public class Highscore.VideoFilter : Object {
 
                 switch (desc.height_type) {
                     case FILL:
-                        height = screen_sizes[i].viewport_height;
+                        height = screen_specs[i].viewport_height;
                         break;
                     case PERCENTAGE:
                         height *= desc.height;
