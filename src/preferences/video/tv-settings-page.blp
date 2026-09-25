@@ -4,6 +4,10 @@ using Adw 1;
 template $HighscoreTVSettingsPage: Adw.NavigationPage {
   title: _("TV Settings");
 
+  layout-manager: $HighscoreOverflowBinLayout {
+    yalign: 0;
+  };
+
   child: Adw.ToolbarView {
     [top]
     Adw.HeaderBar {

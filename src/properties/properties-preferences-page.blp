@@ -5,6 +5,10 @@ template $HighscorePropertiesPreferencesPage: Adw.NavigationPage {
   title: _("Preferences");
   tag: "preferences";
 
+  layout-manager: $HighscoreOverflowBinLayout {
+    yalign: 0;
+  };
+
   child: Adw.ToolbarView {
     [top]
     Adw.HeaderBar {

@@ -16,6 +16,9 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     private int target_width;
     private int target_height;
 
+    private Adw.NavigationPage? page1;
+    private Adw.NavigationPage? page2;
+
     public PropertiesDialog (Game game) {
         Object (game: game);
     }
@@ -91,12 +94,19 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
     }
 
     private void popped_cb (Adw.NavigationPage page) {
-        setup_page_size (page);
+        page1 = page;
+        setup_page_size (page1);
+
+        page2 = nav_view.visible_page;
+        setup_page_size (page2);
+
         resize ();
     }
 
     private void pushed_cb () {
-        setup_page_size (nav_view.visible_page);
+        page1 = nav_view.visible_page;
+        setup_page_size (page1);
+
         resize ();
     }
 
@@ -127,27 +137,30 @@ public class Highscore.PropertiesDialog : Adw.Dialog {
         }
     }
 
+    private void reset_pages () {
+        if (page1 != null) {
+            var layout = page1.layout_manager as OverflowBinLayout;
+            layout.target_width = -1;
+        }
+
+        if (page2 != null) {
+            var layout = page2.layout_manager as OverflowBinLayout;
+            layout.target_width = -1;
+        }
+
+        page1 = null;
+        page2 = null;
+    }
+
     private void width_transition_done_cb () {
         content_width = target_width;
 
-        var page = nav_view.visible_page;
-
-        if (page.layout_manager is OverflowBinLayout) {
-            var layout = page.layout_manager as OverflowBinLayout;
-
-            layout.target_width = -1;
-        }
+        reset_pages ();
     }
 
     private void height_transition_done_cb () {
         content_height = target_height;
 
-        var page = nav_view.visible_page;
-
-        if (page.layout_manager is OverflowBinLayout) {
-            var layout = page.layout_manager as OverflowBinLayout;
-
-            layout.target_height = -1;
-        }
+        reset_pages ();
     }
 }
