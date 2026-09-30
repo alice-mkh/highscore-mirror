@@ -61,7 +61,7 @@ vec3 slotMask() {
   float multiplier = 1.0;
 
   if (floor(mod(pos.y + yOffset * 2.0, 4.0)) < 0.5)
-    multiplier = 0.5;
+    multiplier = 0.25;
 
   if (x < 0.5)
     return BLUE * multiplier;
@@ -77,12 +77,12 @@ vec3 dotMask() {
   // GbBrRg
 
   float xOffset;
-  float m1 = 0.5;
+  float m1 = 0.25;
   float m2 = 1.0;
 
   if (u_scaleFactor > 1.5) {
     xOffset = floor(mod(pos.y, 4.0) / 2.0);
-    m1 = m2 = 1.0;
+    m1 = m2 = 0.625;
   } else {
     xOffset = floor(mod(pos.y, 2.0));
   }
