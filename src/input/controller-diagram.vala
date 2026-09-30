@@ -279,8 +279,13 @@ public class Highscore.ControllerDiagram : Adw.Bin {
             diagram.reset_input ();
         }
 
-        highlighted_control = control;
-        highlighted_qualifier = qualifier;
+        if (control != null && diagram.has_visible_element (control.id)) {
+            highlighted_control = control;
+            highlighted_qualifier = qualifier;
+        } else {
+            highlighted_control = null;
+            highlighted_qualifier = null;
+        }
 
         update_dimmed ();
 
