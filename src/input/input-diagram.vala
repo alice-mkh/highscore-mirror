@@ -659,7 +659,7 @@ public class Highscore.InputDiagram : Gtk.Widget {
     }
 
     public bool has_visible_element (string id) {
-        return has_element(id) && handle.has_sub (@"#$id");
+        return has_element (id) && handle.has_sub (@"#$id");
     }
 
     public Graphene.Rect? get_bounds (string id) {
