@@ -1,6 +1,7 @@
 #include "defs.inc"
 
 #define TAPS 16
+#define RESOLUTION 0.7
 #define LUMA_CUTOFF 0.2
 
 out float taps[TAPS + 1];
@@ -45,27 +46,9 @@ float sharpen(int i, float resolution, float sharpness) {
 
 void hs_main() {
   float sum = 0.0;
-  float res, sharpnessMultiplier;
-
-  if (SignalType >= SIGNAL_SVIDEO) {
-    res = 0.7;
-  } else {
-#if YC_SEPARATION == YC_COMB
-    res = 0.7;
-#else
-    res = (u_region == REGION_PAL ? 0.35 : 0.2);
-#endif
-  }
-
-  sharpnessMultiplier = 1.0;
-
-#if YC_SEPARATION == YC_NOTCH
-  if (SignalType <= SIGNAL_COMPOSITE)
-    sharpnessMultiplier = 1.5;
-#endif
 
   for (int i = 0; i <= TAPS; i++) {
-    taps[i] = sharpen(TAPS - i, res, Sharpness * sharpnessMultiplier);
+    taps[i] = sharpen(TAPS - i, RESOLUTION, Sharpness);
     sum += taps[i];
   }
 
