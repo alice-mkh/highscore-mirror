@@ -8,6 +8,14 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
+vec4 getLinear(sampler2D tex, vec4 size, vec2 uv) {
+  vec4 ret = getTexel(tex, size, uv);
+
+  ret.x = texture(tex, uv).x;
+
+  return ret;
+}
+
 vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
   vec2 dx = vec2(size.z * 0.5, 0.0);
 
@@ -53,7 +61,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
     vec2 dx = vec2(u_passOutputYUVSize.z * -0.425, 0.0);
 
-    return texture(u_passOutputYUV, uv + dx);
+    return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv + dx);
   } else {
     return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
   }
@@ -63,13 +71,15 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_NES)
   return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+#elif defined(PLATFORM_IS_PC_ENGINE)
+  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   if (SignalType <= SIGNAL_COMPOSITE)
     return getBlend(u_passOutputYUV, u_passOutputYUVSize, uv);
   else
-    return texture(u_passOutputYUV, uv);
+    return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
 #else
-  return texture(u_passOutputYUV, uv);
+  return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
 #endif
 }
 
