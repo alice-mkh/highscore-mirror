@@ -11,13 +11,20 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
 vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
   vec2 dx = vec2(size.z * 0.5, 0.0);
 
-  // Leave a bit of rainbowing for MD and Saturn, remove it entirely for 32X
+  // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
+  // and Saturn
 
 #if defined(PLATFORM_IS_MEGA_DRIVE_32X)
+  // https://www.youtube.com/watch?v=akqTMnm1v54
   const float yStrength = 0.5;
 #elif defined(PLATFORM_IS_SEGA_SATURN)
+  // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
+  // Ideally also needs a comb filter
   const float yStrength = 0.65;
 #else
+  // https://www.youtube.com/watch?v=j-G02cjXpZ0
+  // https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
+  // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
   const float yStrength = 0.75;
 #endif
 
@@ -30,11 +37,6 @@ vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 #ifdef PLATFORM_IS_ATARI_7800
-  // Reduce artifacting when using composite for some platforms. Some of them
-  // likely do some preprocessing, but for the large part this is just a
-  // workaround for imprecise Y/C separation resulting in more artifacting
-  // than it would be otherwise + some effects require a comb filter
-
   // The first tower in Tower Toppler is blueish grey (blue + orange
   // artifacting), not yellow nor blue, the second tower is red/orange (pink +
   // orange artifacting), but the Broken Path is green even though the stripes
@@ -52,23 +54,23 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
     vec2 dx = vec2(u_passOutputYUVSize.z * -0.425, 0.0);
 
     return texture(u_passOutputYUV, uv + dx);
+  } else {
+    return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
   }
+#elif defined(PLATFORM_IS_ATARI_2600)
+  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+#elif defined(PLATFORM_IS_MASTER_SYSTEM) || defined(PLATFORM_IS_SG1000)
+  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+#elif defined(PLATFORM_IS_NES)
+  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
-  // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
-  // and Saturn. Sources:
-  // Mega Drive:
-  // https://www.youtube.com/watch?v=j-G02cjXpZ0
-  // https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
-  // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
-  // 32X (??? Maybe it alternates phase between frames, but I don't know):
-  // https://www.youtube.com/watch?v=akqTMnm1v54
-  // Saturn (fixed properly with a comb filter):
-  // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
   if (SignalType <= SIGNAL_COMPOSITE)
     return getBlend(u_passOutputYUV, u_passOutputYUVSize, uv);
+  else
+    return texture(u_passOutputYUV, uv);
+#else
+  return texture(u_passOutputYUV, uv);
 #endif
-
-  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
 }
 
 vec4 hs_main() {
