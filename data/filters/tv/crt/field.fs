@@ -39,6 +39,8 @@ any later version.
 in float scanlineOpacity;
 in vec2 fieldOffset;
 
+uniform float LineWeight;
+
 float scanlineWeights(float distance, vec3 color) {
   // "wid" controls the width of the scanline beam, for each RGB
   // channel The "weights" lines basically specify the formula

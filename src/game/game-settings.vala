@@ -103,6 +103,10 @@ public class Highscore.GameSettings : Object {
         get { return (CRTMask) get_tv_enum ("crt-mask"); }
     }
 
+    public double crt_line_weight {
+        get { return get_tv_double ("crt-line-weight"); }
+    }
+
     public double crt_blending {
         get { return get_tv_double ("crt-blending"); }
     }
@@ -164,6 +168,7 @@ public class Highscore.GameSettings : Object {
         register_double_setting ("tv-noise");
 
         register_enum_setting ("crt-mask");
+        register_double_setting ("crt-line-weight");
         register_double_setting ("crt-blending");
 
         setup_tv ();
@@ -268,6 +273,7 @@ public class Highscore.GameSettings : Object {
         update_setting ("tv-noise");
 
         update_setting ("crt-mask");
+        update_setting ("crt-line-weight");
         update_setting ("crt-blending");
     }
 

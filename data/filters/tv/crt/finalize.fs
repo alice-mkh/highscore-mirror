@@ -36,8 +36,9 @@ any later version.
 
 #include "defs.inc"
 
-uniform float Blending;
 uniform int Mask;
+uniform float LineWeight;
+uniform float Blending;
 
 // Copied from zfast_crt_geo
 // Copyright (C) 2023 Jose Linares (Dogway)

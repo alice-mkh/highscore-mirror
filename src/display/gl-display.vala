@@ -165,6 +165,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public double tv_tint { get; set; }
     public double tv_noise { get; set; }
     public CRTMask crt_mask { get; set; }
+    public double crt_line_weight { get; set; }
     public double crt_blending { get; set; }
 
     private GLTexture[]? dmabuf_textures;
@@ -191,8 +192,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("tv-saturation", this, "tv-saturation", SYNC_CREATE);
         settings.bind_property ("tv-tint", this, "tv-tint", SYNC_CREATE);
         settings.bind_property ("tv-noise", this, "tv-noise", SYNC_CREATE);
-        settings.bind_property ("crt-blending", this, "crt-blending", SYNC_CREATE);
         settings.bind_property ("crt-mask", this, "crt-mask", SYNC_CREATE);
+        settings.bind_property ("crt-line-weight", this, "crt-line-weight", SYNC_CREATE);
+        settings.bind_property ("crt-blending", this, "crt-blending", SYNC_CREATE);
 
         notify["console-video-filter-name"].connect (update_filter_name);
         notify["handheld-video-filter-name"].connect (update_filter_name);
@@ -208,6 +210,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["tv-tint"].connect (update_tv_filter);
         notify["tv-noise"].connect (update_tv_filter);
         notify["crt-mask"].connect (update_tv_filter);
+        notify["crt-line-weight"].connect (update_tv_filter);
         notify["crt-blending"].connect (update_tv_filter);
         notify["top-inset"].connect (invalidate_and_queue_render);
         notify["bottom-inset"].connect (invalidate_and_queue_render);
@@ -317,7 +320,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             values = VideoFilterUtils.create_tv_settings (
                 is_crt, tv_signal, tv_brightness, tv_contrast, tv_saturation,
-                tv_sharpness, tv_tint, tv_noise, crt_mask, crt_blending
+                tv_sharpness, tv_tint, tv_noise,
+                crt_mask, crt_line_weight, crt_blending
             );
         } else {
             values = settings.get_filter_settings_values (filter_name);

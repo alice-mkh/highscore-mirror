@@ -14,6 +14,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double tint { get; set; }
     public double noise { get; set; }
     public CRTMask crt_mask { get; set; }
+    public double crt_line_weight { get; set; }
     public double crt_blending { get; set; }
 
     public bool is_rf { get; private set; }
@@ -25,15 +26,16 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     }
 
     construct {
-        settings.bind ("tv-signal",     this, "signal-type",  DEFAULT);
-        settings.bind ("tv-brightness", this, "brightness",   DEFAULT);
-        settings.bind ("tv-contrast",   this, "contrast",     DEFAULT);
-        settings.bind ("tv-sharpness",  this, "sharpness",    DEFAULT);
-        settings.bind ("tv-saturation", this, "saturation",   DEFAULT);
-        settings.bind ("tv-tint",       this, "tint",         DEFAULT);
-        settings.bind ("tv-noise",      this, "noise",        DEFAULT);
-        settings.bind ("crt-mask",      this, "crt-mask",     DEFAULT);
-        settings.bind ("crt-blending",  this, "crt-blending", DEFAULT);
+        settings.bind ("tv-signal",       this, "signal-type",     DEFAULT);
+        settings.bind ("tv-brightness",   this, "brightness",      DEFAULT);
+        settings.bind ("tv-contrast",     this, "contrast",        DEFAULT);
+        settings.bind ("tv-sharpness",    this, "sharpness",       DEFAULT);
+        settings.bind ("tv-saturation",   this, "saturation",      DEFAULT);
+        settings.bind ("tv-tint",         this, "tint",            DEFAULT);
+        settings.bind ("tv-noise",        this, "noise",           DEFAULT);
+        settings.bind ("crt-mask",        this, "crt-mask",        DEFAULT);
+        settings.bind ("crt-line-weight", this, "crt-line-weight", DEFAULT);
+        settings.bind ("crt-blending",    this, "crt-blending",    DEFAULT);
 
         if (show_use_default)
             settings.bind ("tv-defaults", this, "use-defaults", DEFAULT);
@@ -46,6 +48,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
         notify["tint"].connect (update);
         notify["noise"].connect (update);
         notify["crt-mask"].connect (update);
+        notify["crt-line-weight"].connect (update);
         notify["crt-blending"].connect (update);
 
         update ();
@@ -63,6 +66,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             self.settings.reset ("tv-tint");
             self.settings.reset ("tv-noise");
             self.settings.reset ("crt-mask");
+            self.settings.reset ("crt-line-weight");
             self.settings.reset ("crt-blending");
         });
     }
@@ -81,6 +85,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.get_user_value ("tv-tint") != null ||
             settings.get_user_value ("tv-noise") != null ||
             settings.get_user_value ("crt-mask") != null ||
+            settings.get_user_value ("crt-line-weight") != null ||
             settings.get_user_value ("crt-blending") != null
         );
 

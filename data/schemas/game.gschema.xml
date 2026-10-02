@@ -83,6 +83,9 @@
     <key name="crt-mask" enum="app.drey.Highscore.game.crt-mask">
       <default>'slot-mask'</default>
     </key>
+    <key name="crt-line-weight" type="d">
+      <default>0.5</default>
+    </key>
     <key name="crt-blending" type="d">
       <default>0.5</default>
     </key>

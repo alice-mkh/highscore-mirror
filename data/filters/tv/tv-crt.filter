@@ -72,16 +72,24 @@ Step=0.1
 
 [Setting Mask]
 Name=Mask Type
+StartsSection=true
+SectionTitle=CRT
 Type=enum
 Default=slot-mask
 Values=none;dot-mask;slot-mask;aperture-grille;
 ValueNames=None;Dot Mask;Slot Mask;Aperture Grille;
 
+[Setting LineWeight]
+Name=Line Weight
+Type=float
+Default=0.5
+Minimum=0.0
+Maximum=1.0
+Step=0.1
+
 [Setting Blending]
 Name=Field Blending
 Description=Interlaced video only
-StartsSection=true
-SectionTitle=CRT
 Type=float
 Default=0.5
 Minimum=0.0
@@ -134,7 +142,6 @@ Fragment=ntsc/separate.fs
 [Pass 6]
 Width=100%
 Height=100%
-Filter=nearest
 Format=rgba16f
 Vertex=ntsc/chroma-lowpass.vs
 Fragment=ntsc/chroma-lowpass.fs
@@ -142,7 +149,6 @@ Fragment=ntsc/chroma-lowpass.fs
 [Pass 7]
 Width=100%
 Height=100%
-Filter=nearest
 Format=rgba16f
 Fragment=ntsc/filter.fs
 

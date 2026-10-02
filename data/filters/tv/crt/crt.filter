@@ -19,10 +19,17 @@ Default=slot-mask
 Values=none;dot-mask;slot-mask;aperture-grille;
 ValueNames=None;Dot Mask;Slot Mask;Aperture Grille;
 
+[Setting LineWeight]
+Name=Line Weight
+Type=float
+Default=0.5
+Minimum=0.0
+Maximum=1.0
+Step=0.1
+
 [Setting Blending]
 Name=Field Blending
 Description=Interlaced video only
-StartsSection=true
 Type=float
 Default=0.5
 Minimum=0.0

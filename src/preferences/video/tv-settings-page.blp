@@ -151,6 +151,19 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
+          title: _("Line Weight");
+          show-mark: true;
+          mark: 0.5;
+
+          adjustment: Adjustment {
+            lower: 0;
+            upper: 1;
+            step-increment: 0.1;
+            value: bind template.crt-line-weight bidirectional;
+          };
+        }
+
+        $HighscoreSliderRow {
           title: _("Blend Fields");
           subtitle: _("Only applies to interlaced video");
           show-mark: true;

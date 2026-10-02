@@ -108,14 +108,12 @@ Fragment=ntsc/bandwidth.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Filter=linear
 Vertex=ntsc/separate.vs
 Fragment=ntsc/separate.fs
 
 [Pass 6]
 Width=100%
 Height=100%
-Filter=nearest
 Format=rgba16f
 Vertex=ntsc/chroma-lowpass.vs
 Fragment=ntsc/chroma-lowpass.fs
@@ -123,7 +121,6 @@ Fragment=ntsc/chroma-lowpass.fs
 [Pass 7]
 Width=100%
 Height=100%
-Filter=nearest
 Format=rgba16f
 Fragment=ntsc/filter.fs
 
