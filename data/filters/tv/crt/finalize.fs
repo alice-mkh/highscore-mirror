@@ -57,7 +57,7 @@ vec3 mask(vec2 pos, float CGWG) {
   return mix(CGWG * -mask.xyz, mask.xyz, step(0.0, mask.xyz));
 }
 
-#define pwr vec3(1.0/((-1.0*SCANLINE_WEIGHT+1.0)*(-0.8*CGWG+1.0))-1.2)
+#define pwr vec3(1.0/((-0.25 * (1.3 - SCANLINE_WEIGHT) + 1.0)*(-0.8*CGWG+1.0))-1.2)
 
 // Returns gamma corrected output, compensated for scanline+mask embedded gamma
 vec3 inv_gamma(vec3 col, vec3 power) {
