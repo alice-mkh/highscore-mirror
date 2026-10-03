@@ -36,9 +36,6 @@ any later version.
 
 #include "defs.inc"
 
-in float scanlineOpacity;
-in vec2 fieldOffset;
-
 uniform float LineWeight;
 
 float scanlineWeights(float distance, vec3 color) {
@@ -59,18 +56,15 @@ float scanlineWeights(float distance, vec3 color) {
 }
 
 vec4 hs_main() {
-  vec2 pos = v_texCoord + fieldOffset;
+  vec2 pos = v_texCoord;
 
-  vec2 bpos = pos;
-  float ps = u_passOutputRefSize.w;
-
-  // Quilez
-  float ogl2 = pos.y*u_passOutputRefSize.y;
-  float i = floor(pos.y*u_passOutputRefSize.y) + 0.5;
-  float f = ogl2 - i;
-  float y = (i + 4.0*f*f*f)*ps; // smooth
-
-  pos.y = mix(pos.y, y, scanlineOpacity);
+  if (!u_blurred) {
+    // Quilez
+    float ogl2 = pos.y*u_passOutputRefSize.y;
+    float i = floor(pos.y*u_passOutputRefSize.y) + 0.5;
+    float f = ogl2 - i;
+    pos.y = (i + 4.0*f*f*f)*u_passOutputRefSize.w; // smooth
+  }
 
   vec3 res = texture(u_passOutputRef, pos).rgb;
 
@@ -80,16 +74,14 @@ vec4 hs_main() {
   // Color Spaces
   res *= res;
 
-  float s = fract(bpos.y*u_passOutputRefSize.y-0.5);
+  if (!u_blurred) {
+    float s = fract(v_texCoord.y*u_passOutputRefSize.y-0.5);
 
-  vec3 orig = res;
-
-  // Calculate CRT-Geom scanlines weight and apply
-  float weight  = scanlineWeights(s, res);
-  float weight2 = scanlineWeights(1.0-s, res);
-  res *= weight + weight2;
-
-  res = mix(orig, res, scanlineOpacity);
+    // Calculate CRT-Geom scanlines weight and apply
+    float weight  = scanlineWeights(s, res);
+    float weight2 = scanlineWeights(1.0-s, res);
+    res *= weight + weight2;
+  }
 
   return vec4(res, l);
 }
