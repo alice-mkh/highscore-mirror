@@ -136,7 +136,7 @@ Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
-Define CLAMP_LIMIT=1.0
+Define CLAMP=1
 
 [Pass 10]
 Filter=nearest

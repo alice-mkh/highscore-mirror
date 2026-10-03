@@ -80,7 +80,7 @@ vec4 hs_main() {
   vec3 res = image.rgb;
   float l = image.w;
 
-  float CGWG = mix(MASK_BRIGHTNESS_DARK, MASK_BRIGHTNESS_BRIGHT, l);
+  float CGWG = clamp(mix(MASK_BRIGHTNESS_DARK, MASK_BRIGHTNESS_BRIGHT, l), 0.0, 1.0);
 
   res *= mask(v_texCoord * u_outputSize.xy, CGWG);
 

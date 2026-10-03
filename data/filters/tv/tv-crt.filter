@@ -167,7 +167,7 @@ Format=rgba16f
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
 # Allow it to go slightly out of range for CRT
-Define CLAMP_LIMIT=1.25
+Define CLAMP=0
 
 [Pass 10]
 Name=Mask

@@ -25,7 +25,11 @@ vec4 hs_main() {
     rgb = yuv2rgb(yuv);
   }
 
-  rgb = clamp(rgb, 0.0, CLAMP_LIMIT);
+#if CLAMP
+  rgb = clamp(rgb, 0.0, 1.0);
+#else
+  rgb = max(rgb, 0.0);
+#endif
 
   return vec4(rgb, 0.0);
 }
