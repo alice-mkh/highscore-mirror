@@ -674,7 +674,8 @@ public class Highscore.VideoFilter : Object {
 
         if (description.get_passes ()[0].deinterlacing &&
             description.deinterlace_frames == 0 &&
-            pass > 0) {
+            pass > 0 &&
+            !desc.finalize) {
             // Special case for when deinterlacing is done as the first pass:
             // treat output of the implicit pass as the original value
             original_pass = 0;
