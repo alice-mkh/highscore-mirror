@@ -548,7 +548,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             0, 0, history_framebuffer.width, history_framebuffer.height
         );
 
-        glClearColor (0.0f, 0.0f, 0.0f, 1.0f);
+        glClearColor (1.0f, 0.0f, 0.0f, 1.0f);
         glClear (GL_COLOR_BUFFER_BIT);
 
         element_buffer.draw ();
@@ -1222,6 +1222,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                     }
 
                     video_filter.start_render (frame, pass, indices[i]);
+
                     element_buffer.draw ();
                     video_filter.end_render (frame, pass, indices[i]);
                 }
@@ -1690,6 +1691,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (unlikely (bounds == null))
             return null;
 
+        assert (parent != null);
+
         var snapshot = new Gtk.Snapshot ();
         int scale = (int) Math.ceil (get_native ().get_surface ().scale);
 
@@ -1701,7 +1704,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         bounds = bounds.round_extents ();
         snapshot.push_clip (bounds);
         snapshot.scale (scale, scale);
-        this.snapshot (snapshot);
+
+        // Doing it on our widget leads to flicker
+        // I don't know why, but it works fine with the parent
+        parent.snapshot (snapshot);
         snapshot.pop ();
 
         return snapshot.free_to_node ();
