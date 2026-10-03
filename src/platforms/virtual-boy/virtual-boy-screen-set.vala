@@ -22,10 +22,7 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
         var platform = PlatformRegistry.get_instance ().get_platform (VIRTUAL_BOY);
         settings = platform.get_settings ();
 
-        StereoMode.bind_settings (
-            settings, "stereo-mode", this, "stereo-mode", GET
-        );
-
+        settings.bind ("stereo-mode", this, "stereo-mode", GET);
         settings.bind ("gray-colors", this, "gray-colors", GET);
     }
 

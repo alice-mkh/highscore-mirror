@@ -17,10 +17,7 @@ public class Highscore.Nintendo64.PerformanceGroup : PlatformPerformanceGroup {
 
     construct {
         settings = platform.get_settings ();
-
-        EmulationMode.bind_settings (
-            settings, "emulation-mode", this, "emulation-mode", DEFAULT
-        );
+        settings.bind ("emulation-mode", this, "emulation-mode", DEFAULT);
 
         var lle_support = Vulkan.get_lle_support ();
         bool first_time = settings.get_user_value ("emulation-mode") == null;

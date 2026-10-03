@@ -67,12 +67,10 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
                 game_settings.set_string (name, Pak.to_string (pak));
             }
 
-            Pak.bind_settings (game_settings, name, this, name, GET);
+            game_settings.bind (name, this, name, GET);
         }
 
-        EmulationMode.bind_settings (
-            settings, "emulation-mode", this, "emulation-mode", GET
-        );
+        settings.bind ("emulation-mode", this, "emulation-mode", GET);
 
         if (!(PERFORMANCE_PROMPTS in Debug.get_flags ())) {
             settings.bind (

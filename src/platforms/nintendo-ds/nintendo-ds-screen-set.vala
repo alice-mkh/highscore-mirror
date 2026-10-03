@@ -125,10 +125,7 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
         game_settings = game.get_settings ();
         settings = game_settings.get_platform (NINTENDO_DS);
 
-        LayoutMode.bind_settings (
-            settings, "layout-mode", this, "layout-mode", GET
-        );
-
+        settings.bind ("layout-mode",        this, "layout-mode",        GET);
         settings.bind ("screen-gap",         this, "screen-gap",         GET);
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", GET);
         settings.bind ("show-bottom-screen", this, "show-bottom-screen", GET);

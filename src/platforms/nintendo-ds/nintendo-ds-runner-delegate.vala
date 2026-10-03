@@ -46,10 +46,7 @@ public class Highscore.NintendoDs.RunnerDelegate : Highscore.RunnerDelegate {
 
         settings = runner.game.get_settings ().get_platform (NINTENDO_DS);
 
-        LayoutMode.bind_settings (
-            settings, "layout-mode", this, "layout-mode", DEFAULT
-        );
-
+        settings.bind ("layout-mode",        this, "layout-mode",        DEFAULT);
         settings.bind ("screen-gap",         this, "screen-gap",         DEFAULT);
         settings.bind ("flipped",            this, "flipped",            DEFAULT);
         settings.bind ("bottom-screen-left", this, "bottom-screen-left", DEFAULT);

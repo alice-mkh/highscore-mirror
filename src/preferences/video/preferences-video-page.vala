@@ -46,8 +46,7 @@ public class Highscore.PreferencesVideoPage : Adw.NavigationPage {
         settings.bind ("color-correction", this, "color-correction", DEFAULT);
 
         settings.bind ("interframe-blending", this, "interframe-blending", DEFAULT);
-
-        DeinterlacingMode.bind_settings (settings, "deinterlacing", this, "deinterlacing", DEFAULT);
+        settings.bind ("deinterlacing", this, "deinterlacing", DEFAULT);
 
         notify["console-video-filter"].connect (update);
         notify["handheld-video-filter"].connect (update);

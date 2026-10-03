@@ -33,7 +33,7 @@ public class Highscore.PlayStation.RunnerDelegate : Highscore.RunnerDelegate {
             try_update_controllers.begin ();
         });
 
-        AnalogMode.bind_settings (settings, "analog-mode", this, "analog-mode", DEFAULT);
+        settings.bind ("analog-mode", this, "analog-mode", DEFAULT);
     }
 
     ~RunnerDelegate () {

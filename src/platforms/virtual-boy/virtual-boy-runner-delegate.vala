@@ -13,10 +13,7 @@ public class Highscore.VirtualBoy.RunnerDelegate : Highscore.RunnerDelegate {
     construct {
         settings = runner.platform.get_settings ();
 
-        StereoMode.bind_settings (
-            settings, "stereo-mode", this, "stereo-mode", DEFAULT
-        );
-
+        settings.bind ("stereo-mode", this, "stereo-mode", DEFAULT);
         settings.bind ("gray-colors", this, "gray-colors", DEFAULT);
     }
 

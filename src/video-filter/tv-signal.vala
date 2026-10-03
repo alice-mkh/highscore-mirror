@@ -51,44 +51,4 @@ public enum Highscore.TVSignal {
                 assert_not_reached ();
         }
     }
-
-    public static void bind_settings (
-        Settings settings,
-        string key,
-        Object obj,
-        string prop,
-        SettingsBindFlags flags
-    ) {
-        settings.bind_with_mapping (
-            key, obj, prop, flags,
-            (value, variant, user_data) => {
-                var str = variant.get_string ();
-                var mode = from_string (str);
-
-                if (mode == null) {
-                    critical ("Unknown TV signal: %s", str);
-                    value = COMPOSITE;
-                } else {
-                    value = (TVSignal) mode;
-                }
-
-                return true;
-            },
-            (value, variant_type, user_data) => {
-                TVSignal mode;
-
-                if (value.holds (Type.ENUM))
-                    mode = (TVSignal) value.get_enum ();
-                else if (value.holds (Type.UINT))
-                    mode = (TVSignal) value.get_uint ();
-                else if (value.holds (Type.INT))
-                    mode = (TVSignal) value.get_int ();
-                else
-                    return "";
-
-                return mode.to_string ();
-            },
-            null, null
-        );
-    }
 }

@@ -29,7 +29,7 @@ public class Highscore.Nintendo64.Properties : PlatformProperties {
                 settings.set_string (name, Pak.to_string (pak));
             }
 
-            Pak.bind_settings (settings, name, this, name, DEFAULT);
+            settings.bind (name, this, name, DEFAULT);
 
             var supported = metadata.get_paks (p);
 

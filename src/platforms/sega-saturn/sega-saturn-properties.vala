@@ -26,7 +26,7 @@ public class Highscore.SegaSaturn.Properties : PlatformProperties {
         if (supports_3d_pad) {
             visible = true;
 
-            AnalogMode.bind_settings (settings, "analog-mode", this, "analog-mode", DEFAULT);
+            settings.bind ("analog-mode", this, "analog-mode", DEFAULT);
             notify["analog-mode"].connect (update);
             update ();
         }
