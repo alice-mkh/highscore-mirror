@@ -45,4 +45,20 @@ public enum Highscore.DeinterlacingMode {
                 assert_not_reached ();
         }
     }
+
+    public int get_frames () {
+        switch (this) {
+            case BOB:
+            case LINEAR:
+                return 0;
+            case WEAVE:
+            case MEAN:
+            case BLEND:
+            case ODD_ONLY:
+            case EVEN_ONLY:
+                return 1;
+            default:
+                assert_not_reached ();
+        }
+    }
 }

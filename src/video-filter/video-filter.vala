@@ -65,13 +65,23 @@ public class Highscore.VideoFilter : Object {
 
     public int blending_frames {
         get {
-            int frames = description.deinterlace_frames;
+            int f;
 
-            int blend_frames = 1;
-            if (history_frames + blend_frames > frames)
-                frames = history_frames + blend_frames;
+            if (description.custom_deinterlacing)
+                f = description.deinterlace_frames;
+            else
+                f = deinterlacing.get_frames ();
 
-            return frames;
+            for (int i = 0; i < f; i++) {
+                if (i >= frames.length || frames[i].interlacing_mode == NONE) {
+                    f = int.min (i - 1, 0);
+                    break;
+                }
+            }
+
+            int blend_frames = interframe_blending ? 1 : 0;
+
+            return int.max (f, history_frames + blend_frames);
         }
     }
 
