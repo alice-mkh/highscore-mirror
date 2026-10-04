@@ -8,5 +8,3 @@
 #define MASK_DOT 1
 #define MASK_SLOT 2
 #define MASK_APERTURE 3
-
-#define SCANLINE_WEIGHT (mix(SCANLINE_WEIGHT_MIN, SCANLINE_WEIGHT_MAX, LineWeight))

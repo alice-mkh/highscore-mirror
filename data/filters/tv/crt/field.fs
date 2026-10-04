@@ -38,6 +38,8 @@ any later version.
 
 uniform float LineWeight;
 
+#define SCANLINE_WEIGHT (mix(SCANLINE_WEIGHT_MIN, SCANLINE_WEIGHT_MAX, LineWeight))
+
 float scanlineWeights(float distance, vec3 color) {
   // "wid" controls the width of the scanline beam, for each RGB
   // channel The "weights" lines basically specify the formula
