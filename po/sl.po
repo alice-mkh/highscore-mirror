@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-02 20:26+0000\n"
-"PO-Revision-Date: 2026-10-03 12:35+0200\n"
+"POT-Creation-Date: 2026-10-04 14:08+0000\n"
+"PO-Revision-Date: 2026-10-04 16:56+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1644,13 +1644,13 @@ msgstr "Gumb C (→)"
 msgid "Z Button"
 msgstr "Gumb Z"
 
-#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:7
 #: src/preferences/performance/preferences-performance-page.blp:5
 #: src/preferences/preferences-dialog.blp:86
 msgid "Performance"
 msgstr "Hitrost delovanja"
 
-#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:9
 msgid "Accuracy"
 msgstr "Natančnost"
 
@@ -1666,7 +1666,7 @@ msgstr "Rumble Pak"
 msgid "Emulation Mode"
 msgstr "Način posnemanja naprave"
 
-#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:34
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:31
 msgid "Accurate mode is unavailable on this device"
 msgstr "Natančni način v tej napravi ni na voljo"
 
@@ -1678,11 +1678,11 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "Pripomočki"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:162
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "Igra se upočasnjuje, razmislite o prehodu na način hitrega delovanja"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -1758,13 +1758,13 @@ msgstr "Zamenjaj zaslon"
 msgid "Close Lid"
 msgstr "Zapri pokrov"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "Spodnji zaslon"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "Zgornji zaslon"
 
@@ -1772,15 +1772,15 @@ msgstr "Zgornji zaslon"
 msgid "DS Lite"
 msgstr "DS Lite"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:144
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:141
 msgid "Lid Closed"
 msgstr "Pokrov zaprt"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:145
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:142
 msgid "Open the lid to resume the game"
 msgstr "Odprite pokrov, da nadaljujete z igro"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:146
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:143
 msgid "Open Lid"
 msgstr "Odpri pokrov"
 
@@ -1865,18 +1865,18 @@ msgstr "PC Engine CD-ROM²"
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/playstation/playstation-analog-mode.vala:34
-#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+#: src/platforms/playstation/playstation-analog-mode.vala:11
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:11
 msgid "Automatic"
 msgstr "Samodejno"
 
-#: src/platforms/playstation/playstation-analog-mode.vala:36
-#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+#: src/platforms/playstation/playstation-analog-mode.vala:13
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:13
 msgid "Digital"
 msgstr "Digitalno"
 
-#: src/platforms/playstation/playstation-analog-mode.vala:38
-#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+#: src/platforms/playstation/playstation-analog-mode.vala:15
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:15
 msgid "Analog"
 msgstr "Analogno"
 
@@ -2748,13 +2748,13 @@ msgstr "Vrsta maske"
 msgid "Line Weight"
 msgstr "Debelina črte"
 
-#: src/preferences/video/tv-settings-page.blp:167
+#: src/preferences/video/tv-settings-page.blp:170
+msgid "Interlacing"
+msgstr "Prepletanje"
+
+#: src/preferences/video/tv-settings-page.blp:173
 msgid "Blend Fields"
 msgstr "Zlivaj sličice"
-
-#: src/preferences/video/tv-settings-page.blp:168
-msgid "Only applies to interlaced video"
-msgstr "Velja samo za prepleteni video"
 
 #: src/preferences/video/video-filter-settings-page.blp:5
 msgid "Filter Settings"
@@ -3164,31 +3164,31 @@ msgstr "Maska z režami"
 msgid "Aperture Grille"
 msgstr "Rešetka z odprtinami"
 
-#: src/video-filter/deinterlacing-mode.vala:58
+#: src/video-filter/deinterlacing-mode.vala:15
 msgid "Weave"
 msgstr "Tkanje"
 
-#: src/video-filter/deinterlacing-mode.vala:60
+#: src/video-filter/deinterlacing-mode.vala:17
 msgid "Bob"
 msgstr "Bob"
 
-#: src/video-filter/deinterlacing-mode.vala:62
+#: src/video-filter/deinterlacing-mode.vala:19
 msgid "Linear"
 msgstr "Linearno"
 
-#: src/video-filter/deinterlacing-mode.vala:64
+#: src/video-filter/deinterlacing-mode.vala:21
 msgid "Mean"
 msgstr "Srednja vrednost"
 
-#: src/video-filter/deinterlacing-mode.vala:66
+#: src/video-filter/deinterlacing-mode.vala:23
 msgid "Blend"
 msgstr "Zmešaj"
 
-#: src/video-filter/deinterlacing-mode.vala:68
+#: src/video-filter/deinterlacing-mode.vala:25
 msgid "Top Only"
 msgstr "Samo zgornje"
 
-#: src/video-filter/deinterlacing-mode.vala:70
+#: src/video-filter/deinterlacing-mode.vala:27
 msgid "Bottom Only"
 msgstr "Samo spodnje"
 
