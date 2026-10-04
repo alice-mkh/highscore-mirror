@@ -162,10 +162,15 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
             value: bind template.crt-line-weight bidirectional;
           };
         }
+      }
+
+      Adw.PreferencesGroup {
+        visible: bind template.is-crt;
+        sensitive: bind template.use-defaults inverted;
+        title: _("Interlacing");
 
         $HighscoreSliderRow {
           title: _("Blend Fields");
-          subtitle: _("Only applies to interlaced video");
           show-mark: true;
           mark: 0.5;
 

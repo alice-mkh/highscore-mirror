@@ -89,7 +89,8 @@ Step=0.1
 
 [Setting Blending]
 Name=Field Blending
-Description=Interlaced video only
+StartsSection=true
+SectionTitle=Interlacing
 Type=float
 Default=0.5
 Minimum=0.0
