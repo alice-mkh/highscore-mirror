@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-02 20:26+0000\n"
-"PO-Revision-Date: 2026-10-03 08:14+0800\n"
+"POT-Creation-Date: 2026-10-04 14:08+0000\n"
+"PO-Revision-Date: 2026-10-05 08:11+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1629,13 +1629,13 @@ msgstr "C（→）按钮"
 msgid "Z Button"
 msgstr "Z 按钮"
 
-#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:28
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:7
 #: src/preferences/performance/preferences-performance-page.blp:5
 #: src/preferences/preferences-dialog.blp:86
 msgid "Performance"
 msgstr "性能"
 
-#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:30
+#: src/platforms/nintendo-64/nintendo-64-emulation-mode.vala:9
 msgid "Accuracy"
 msgstr "准确"
 
@@ -1651,7 +1651,7 @@ msgstr "震动包"
 msgid "Emulation Mode"
 msgstr "仿真模式"
 
-#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:34
+#: src/platforms/nintendo-64/nintendo-64-performance-group.vala:31
 msgid "Accurate mode is unavailable on this device"
 msgstr "准确模式在此设备上不可用"
 
@@ -1663,11 +1663,11 @@ msgstr "任天堂 64"
 msgid "Accessories"
 msgstr "附件"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:162
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "该游戏性能低下，请考虑切换至性能模式"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:166
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -1743,13 +1743,13 @@ msgstr "更改屏幕"
 msgid "Close Lid"
 msgstr "关闭上盖"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Bottom Screen"
 msgstr "底部屏幕"
 
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:70
-#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:71
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:67
+#: src/platforms/nintendo-ds/nintendo-ds-runner-delegate.vala:68
 msgid "Top Screen"
 msgstr "顶部屏幕"
 
@@ -1757,15 +1757,15 @@ msgstr "顶部屏幕"
 msgid "DS Lite"
 msgstr "DS Lite"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:144
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:141
 msgid "Lid Closed"
 msgstr "上盖已关闭"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:145
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:142
 msgid "Open the lid to resume the game"
 msgstr "打开上盖以恢复游戏"
 
-#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:146
+#: src/platforms/nintendo-ds/nintendo-ds-screen-set.vala:143
 msgid "Open Lid"
 msgstr "打开上盖"
 
@@ -1850,18 +1850,18 @@ msgstr "PC Engine CD-ROM²"
 msgid "TurboGrafx-CD"
 msgstr "TurboGrafx-CD"
 
-#: src/platforms/playstation/playstation-analog-mode.vala:34
-#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:34
+#: src/platforms/playstation/playstation-analog-mode.vala:11
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:11
 msgid "Automatic"
 msgstr "自动"
 
-#: src/platforms/playstation/playstation-analog-mode.vala:36
-#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:36
+#: src/platforms/playstation/playstation-analog-mode.vala:13
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:13
 msgid "Digital"
 msgstr "数字"
 
-#: src/platforms/playstation/playstation-analog-mode.vala:38
-#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:38
+#: src/platforms/playstation/playstation-analog-mode.vala:15
+#: src/platforms/sega-saturn/sega-saturn-analog-mode.vala:15
 msgid "Analog"
 msgstr "模拟"
 
@@ -2725,13 +2725,13 @@ msgstr "荫罩类型"
 msgid "Line Weight"
 msgstr "线条权重"
 
-#: src/preferences/video/tv-settings-page.blp:167
+#: src/preferences/video/tv-settings-page.blp:170
+msgid "Interlacing"
+msgstr "交错"
+
+#: src/preferences/video/tv-settings-page.blp:173
 msgid "Blend Fields"
 msgstr "混合域"
-
-#: src/preferences/video/tv-settings-page.blp:168
-msgid "Only applies to interlaced video"
-msgstr "仅应用于隔行扫描视频"
 
 #: src/preferences/video/video-filter-settings-page.blp:5
 msgid "Filter Settings"
@@ -3127,31 +3127,31 @@ msgstr "槽状荫罩"
 msgid "Aperture Grille"
 msgstr "栅格荫罩"
 
-#: src/video-filter/deinterlacing-mode.vala:58
+#: src/video-filter/deinterlacing-mode.vala:15
 msgid "Weave"
 msgstr "交织"
 
-#: src/video-filter/deinterlacing-mode.vala:60
+#: src/video-filter/deinterlacing-mode.vala:17
 msgid "Bob"
 msgstr "抖动"
 
-#: src/video-filter/deinterlacing-mode.vala:62
+#: src/video-filter/deinterlacing-mode.vala:19
 msgid "Linear"
 msgstr "线性"
 
-#: src/video-filter/deinterlacing-mode.vala:64
+#: src/video-filter/deinterlacing-mode.vala:21
 msgid "Mean"
 msgstr "平均"
 
-#: src/video-filter/deinterlacing-mode.vala:66
+#: src/video-filter/deinterlacing-mode.vala:23
 msgid "Blend"
 msgstr "混合"
 
-#: src/video-filter/deinterlacing-mode.vala:68
+#: src/video-filter/deinterlacing-mode.vala:25
 msgid "Top Only"
 msgstr "仅顶部"
 
-#: src/video-filter/deinterlacing-mode.vala:70
+#: src/video-filter/deinterlacing-mode.vala:27
 msgid "Bottom Only"
 msgstr "仅底部"
 
@@ -3392,6 +3392,9 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:133
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Only applies to interlaced video"
+#~ msgstr "仅应用于隔行扫描视频"
 
 #~ msgid "New Layer…"
 #~ msgstr "新建层…"
