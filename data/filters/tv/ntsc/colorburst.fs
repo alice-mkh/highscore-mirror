@@ -18,7 +18,7 @@ float getColorburstPhase() {
   float lineOffset = u_colorburst.y;
   float frameOffset = u_colorburst.z;
 
-  return (pos.x / cycleLength + lineOffset * line + frameOffset) * 2.0 * PI;
+  return (pos.x / cycleLength - lineOffset * line + frameOffset) * 2.0 * PI;
 }
 
 float getVPhase() {
