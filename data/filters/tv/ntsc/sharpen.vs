@@ -17,7 +17,7 @@ float blackman(int n) {
 // Sinc with rolloff (dsf)
 // Based on Blargg's NTSC filter, licensed as LGPL-2.1-or-later
 float sharpen(int i, float resolution, float sharpness) {
-  float rolloff = 1.0 + (sharpness - 1.0) * 0.048;
+  float rolloff = 1.0 + (sharpness - 1.0) * 0.064;
   float maxh = float(TAPS * 2);
   float pow_a_n = pow(rolloff, maxh);
   /* quadratic mapping to reduce negative (blurring) range */
