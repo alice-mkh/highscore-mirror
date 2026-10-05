@@ -4,18 +4,18 @@
 
 out float taps[TAPS + 1];
 
-// Based on Blargg's NTSC filter, licensed as LGPL-2.1-or-later
-float gaussian(int i) {
-  float x = float(i);
+#define SIGMA 4.0
+#define invsqrsigma (1.0/(2.0*SIGMA*SIGMA))
 
-  return exp(-0.03125 * x * x);
+float gaussian(float x) {
+  return exp(-x*x*invsqrsigma);
 }
 
 void hs_main() {
   float sum = 0.0;
 
   for (int i = 0; i <= TAPS; i++) {
-    taps[i] = gaussian(i);
+    taps[i] = gaussian(float(i));
     sum += taps[i];
   }
 
