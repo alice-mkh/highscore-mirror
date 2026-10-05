@@ -162,7 +162,6 @@ Fragment=ntsc/sharpen.fs
 
 [Pass 9]
 Name=Ref
-Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/finalize.vs
