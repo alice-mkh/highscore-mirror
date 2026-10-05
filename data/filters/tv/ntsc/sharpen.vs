@@ -1,7 +1,7 @@
 #include "defs.inc"
 
 #define TAPS 16
-#define RESOLUTION 0.7
+#define RESOLUTION 0.5
 #define LUMA_CUTOFF 0.2
 
 out float taps[TAPS + 1];
@@ -46,9 +46,13 @@ float sharpen(int i, float resolution, float sharpness) {
 
 void hs_main() {
   float sum = 0.0;
+  float res = RESOLUTION;
+
+  if (SignalType == SIGNAL_RGB)
+    res = 1.0;
 
   for (int i = 0; i <= TAPS; i++) {
-    taps[i] = sharpen(TAPS - i, RESOLUTION, Sharpness);
+    taps[i] = sharpen(TAPS - i, res, Sharpness);
     sum += taps[i];
   }
 
