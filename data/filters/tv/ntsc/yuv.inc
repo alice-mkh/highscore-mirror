@@ -26,10 +26,12 @@ mat3 yuv_to_rgb = mat3(
   1.0,  2.03211,  0.0
 );
 
+#define USE_YUV (u_region == REGION_PAL || SignalType == SIGNAL_RGB)
+
 vec3 rgb2yuv(vec3 rgb) {
-  return rgb * (u_region == REGION_PAL ? rgb_to_yuv : rgb_to_yiq);
+  return rgb * (USE_YUV ? rgb_to_yuv : rgb_to_yiq);
 }
 
 vec3 yuv2rgb(vec3 yuv) {
-  return yuv * (u_region == REGION_PAL ? yuv_to_rgb : yiq_to_rgb);
+  return yuv * (USE_YUV ? yuv_to_rgb : yiq_to_rgb);
 }

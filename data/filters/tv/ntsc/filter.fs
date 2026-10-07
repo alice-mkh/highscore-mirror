@@ -1,8 +1,13 @@
 #include "defs.inc"
+#include "yuv.inc"
 
 vec4 hs_main() {
-  if (SignalType == SIGNAL_RGB)
-    return texture(u_source, v_texCoord);
+  if (SignalType == SIGNAL_RGB) {
+    // Next passes will apply some conversions in YUV
+    vec3 rgb = texture(u_source, v_texCoord).rgb;
+
+    return vec4(rgb2yuv(rgb), 0.0);
+  }
 
   vec3 yiq = texture(u_source, v_texCoord).xyz;
 
