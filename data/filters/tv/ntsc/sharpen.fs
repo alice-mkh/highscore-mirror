@@ -2,6 +2,8 @@
 
 #define TAPS 8
 
+uniform float Sharpness;
+
 in float taps[TAPS + 1];
 
 vec4 hs_main() {
@@ -14,16 +16,27 @@ vec4 hs_main() {
     vec3 tex1 = texture(u_source, v_texCoord - dx * float(i)).xyz;
     vec3 tex2 = texture(u_source, v_texCoord + dx * float(i)).xyz;
 
-    ret.x += (tex1.x + tex2.x) * taps[i];
+    if (SignalType == SIGNAL_RGB && Sharpness < 1.0)
+      ret += (tex1 + tex2) * taps[i];
+    else
+      ret.x += (tex1.x + tex2.x) * taps[i];
+
     sum += taps[i] * 2.0;
   }
 
   vec4 tex = texture(u_source, v_texCoord);
 
-  ret.x += tex.x * taps[0];
+  if (SignalType == SIGNAL_RGB && Sharpness < 1.0)
+    ret += tex.xyz * taps[0];
+  else
+    ret.x += tex.x * taps[0];
+
   sum += taps[0];
 
   ret /= sum;
 
-  return vec4(ret.x, tex.yzw);
+  if (SignalType == SIGNAL_RGB && Sharpness < 1.0)
+    return vec4(ret, tex.w);
+  else
+    return vec4(ret.x, tex.yzw);
 }

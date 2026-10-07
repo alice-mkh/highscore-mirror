@@ -6,7 +6,7 @@ out float taps[TAPS + 1];
 
 uniform float Sharpness;
 
-#define SIGMA 1.0
+#define SIGMA 2.0
 #define invsqrsigma (1.0/(2.0*SIGMA*SIGMA))
 
 float gaussian(float x) {
@@ -32,9 +32,9 @@ void hs_main() {
 
   for (int i = 0; i <= TAPS; i++) {
     if (Sharpness >= 1.0)
-      taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 1.1);
+      taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 0.7);
     else
-      taps[i] = mix(identity(i), taps[i], 1.0 - Sharpness);
+      taps[i] = mix(identity(i), taps[i], (1.0 - Sharpness) * 0.5);
 
     sum += taps[i];
   }
