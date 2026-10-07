@@ -1,6 +1,6 @@
 #include "defs.inc"
 
-#define TAPS 16
+#define TAPS 8
 
 in float taps[TAPS + 1];
 

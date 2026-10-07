@@ -89,7 +89,6 @@ The following shaders have been adapted for use as video filters in Highscore:
   by Hyllian
 - TV: originally based on [Themaister's NTSC shader](https://github.com/libretro/slang-shaders/tree/master/ntsc/shaders/maister),
   completely rewritten over time
-  - Luma and chroma filtering functions are adapted from [Blargg's NTSC filter](https://slack.net/~ant/libs/ntsc.html)
   - [Mega Drive/Genesis palette](https://github.com/ekeeke/Genesis-Plus-GX/issues/345#issuecomment-731610968)
     from BlastEm
   - [Sega Master System palette](https://docs.google.com/document/d/1MrPrSDpp6PmHPx45LzxTVJt2uCfl0MajA8GVtpWcois)
@@ -133,3 +132,4 @@ Matrix room: [#highscore:gnome.org](https://matrix.to/#/#highscore:gnome.org)
 
 When interacting with the project, the
 [GNOME Code of Conduct](https://conduct.gnome.org/) applies.
+

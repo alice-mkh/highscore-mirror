@@ -1,58 +1,41 @@
 #include "defs.inc"
 
-#define TAPS 16
-#define RESOLUTION 0.5
-#define LUMA_CUTOFF 0.2
+#define TAPS 8
 
 out float taps[TAPS + 1];
 
 uniform float Sharpness;
 
-float blackman(int n) {
-  float x = 2.0 * PI * float(n) / float(TAPS * 2);
+#define SIGMA 1.0
+#define invsqrsigma (1.0/(2.0*SIGMA*SIGMA))
 
-  return 0.42 - 0.5 * cos(x) + 0.08 * cos(2.0 * x);
+float gaussian(float x) {
+  return exp(-x*x*invsqrsigma);
 }
 
-// Sinc with rolloff (dsf)
-// Based on Blargg's NTSC filter, licensed as LGPL-2.1-or-later
-float sharpen(int i, float resolution, float sharpness) {
-  float rolloff = 1.0 + (sharpness - 1.0) * 0.064;
-  float maxh = float(TAPS * 2);
-  float pow_a_n = pow(rolloff, maxh);
-  /* quadratic mapping to reduce negative (blurring) range */
-  float to_angle = resolution + 1.0;
-  to_angle = PI / maxh * LUMA_CUTOFF * (to_angle * to_angle + 1.0);
-
-  int x = i - TAPS;
-  float angle = float(x) * to_angle;
-  float kernel;
-
-  // instability occurs at center point with rolloff very close to 1.0
-  if (x != 0 || pow_a_n > 1.056 || pow_a_n < 0.981) {
-    float rolloff_cos_a = rolloff * cos(angle);
-    float num = 1.0 - rolloff_cos_a -
-                pow_a_n * cos(maxh * angle) +
-                pow_a_n * rolloff * cos((maxh - 1.0) * angle);
-    float den = 1.0 - rolloff_cos_a - rolloff_cos_a + rolloff * rolloff;
-    float dsf = num / den;
-    kernel = dsf - 0.5;
-  } else {
-    kernel = maxh;
-  }
-
-  return kernel * blackman(i);
+float identity(int i) {
+  return (i == 0) ? 1.0 : 0.0;
 }
 
 void hs_main() {
   float sum = 0.0;
-  float res = RESOLUTION;
-
-  if (SignalType == SIGNAL_RGB)
-    res = 1.0;
 
   for (int i = 0; i <= TAPS; i++) {
-    taps[i] = sharpen(TAPS - i, res, Sharpness);
+    taps[i] = gaussian(float(i));
+    sum += taps[i];
+  }
+
+  for (int i = 0; i <= TAPS; i++)
+    taps[i] /= sum;
+
+  sum = 0.0;
+
+  for (int i = 0; i <= TAPS; i++) {
+    if (Sharpness >= 1.0)
+      taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 1.1);
+    else
+      taps[i] = mix(identity(i), taps[i], 1.0 - Sharpness);
+
     sum += taps[i];
   }
 
