@@ -32,7 +32,13 @@ drop-overlay .overlay-status label {
 }
 
 row.slider {
-  padding: 10px 2px;
+  padding: 10px 14px;
+}
+
+/* Ensure scales are aligned for both libadwaita 1.10.x and 1.11.x */
+row.slider scale {
+  padding-left: 0;
+  padding-right: 0;
 }
 
 row.slider.has-title {
@@ -44,22 +50,27 @@ row.slider .title-box {
   min-height: 20px;
 }
 
-row.slider .title,
-row.slider .subtitle {
-  margin-left: 12px;
-  margin-right: 12px;
-}
-
-row.slider scale {
-  margin: 0 1px;
-}
-
 row.slider .slider-box > :first-child:not(scale):dir(ltr),
+row.slider .slider-box > :last-child:not(scale):dir(rtl) {
+  margin-left: -6px;
+  margin-right: 6px;
+}
+
+row.slider .slider-box > :last-child:not(scale):dir(ltr),
+row.slider .slider-box > :first-child:not(scale):dir(rtl) {
+  margin-left: 6px;
+  margin-right: -6px;
+}
+
+row.slider.reset > box > box > button:last-child {
+  margin-right: -12px;
+  margin-left: 6px;
+}
+
 row.combo.reset listview + box + button:dir(ltr) {
   margin-left: 6px;
 }
 
-row.slider .slider-box:last-child > :last-child:not(scale):dir(ltr),
 row.combo.reset listview + box + button:dir(rtl) {
   margin-right: 6px;
 }
