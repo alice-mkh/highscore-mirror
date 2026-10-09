@@ -316,10 +316,10 @@ uniform vec4 u_overscan;
 // Whether the "Crop Overscan" preference is on
 uniform bool u_cropOverscan;
 
-// Colorburst for the current frame, as a vector with the following values:
+// Colorburst for the current field, as a vector with the following values:
 // x: how many pixels fit into a single chroma cycle (cycle length)
 // y: how much the colorburst phase shifts between each line (line offset)
-// z: how much is colorburst phase shifted for the entire frame (frame offset)
+// z: how much is colorburst phase shifted for the entire field (field offset)
 // Cycle length can be 0 for systems that don't produce TV signals, or negative
 // when the colorburst is disabled (so the output is in grayscale)
 // This uniform is only available with HandleColorburst=true

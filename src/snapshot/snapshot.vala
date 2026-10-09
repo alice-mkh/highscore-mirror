@@ -368,7 +368,7 @@ public class Highscore.Snapshot : Object {
         if (likely (keyfile.has_group (colorburst_group))) {
             colorburst.cycle_length = keyfile.get_double (colorburst_group, "Cycle Length");
             colorburst.line_offset  = keyfile.get_double (colorburst_group, "Line Offset");
-            colorburst.frame_offset = keyfile.get_double (colorburst_group, "Frame Offset");
+            colorburst.field_offset = keyfile.get_double (colorburst_group, "Frame Offset");
         } else {
             if (!get_screenshot_file ().query_exists ()) {
                 colorburst = { 0, 0, 0 };
@@ -533,7 +533,7 @@ public class Highscore.Snapshot : Object {
 
         keyfile.set_double (colorburst_group, "Cycle Length", frame.colorburst.cycle_length);
         keyfile.set_double (colorburst_group, "Line Offset",  frame.colorburst.line_offset);
-        keyfile.set_double (colorburst_group, "Frame Offset", frame.colorburst.frame_offset);
+        keyfile.set_double (colorburst_group, "Frame Offset", frame.colorburst.field_offset);
 
         keyfile.set_integer (overscan_group, "Top",    frame.overscan.top);
         keyfile.set_integer (overscan_group, "Bottom", frame.overscan.bottom);

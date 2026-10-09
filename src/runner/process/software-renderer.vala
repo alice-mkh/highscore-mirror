@@ -56,11 +56,11 @@ public class Highscore.SoftwareRenderer : Object, Hs.SoftwareContext, Renderer {
         this.overscan = overscan;
     }
 
-    public void set_colorburst (float cycle_length, float line_offset, float frame_offset) {
+    public void set_colorburst (float cycle_length, float line_offset, float field_offset) {
         colorburst = {
             cycle_length,
             line_offset,
-            frame_offset,
+            field_offset,
         };
     }
 

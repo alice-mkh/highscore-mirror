@@ -3,7 +3,7 @@
 public struct Highscore.Colorburst {
     double cycle_length;
     double line_offset;
-    double frame_offset;
+    double field_offset;
 
     public bool is_grayscale () {
         return cycle_length < -0.25;

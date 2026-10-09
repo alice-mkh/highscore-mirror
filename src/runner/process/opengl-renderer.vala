@@ -273,14 +273,14 @@ public class Highscore.OpenGLRenderer : Object, Hs.GLContext, Renderer {
         buffer.unlock ();
     }
 
-    public void set_colorburst (float cycle_length, float line_offset, float frame_offset) {
+    public void set_colorburst (float cycle_length, float line_offset, float field_offset) {
         var buffer = buffer_data[current_buffer].buffer;
 
         buffer.lock ();
         colorburst = {
             cycle_length,
             line_offset,
-            frame_offset,
+            field_offset,
         };
         buffer.unlock ();
     }

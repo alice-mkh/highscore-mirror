@@ -795,7 +795,7 @@ public class Highscore.VideoFilter : Object {
         colorburst_vec.init (
             (float) frame_data.colorburst.cycle_length,
             (float) frame_data.colorburst.line_offset,
-            (float) frame_data.colorburst.frame_offset
+            (float) frame_data.colorburst.field_offset
         );
         shader.set_uniform_vec3 ("u_colorburst", colorburst_vec);
 
@@ -1092,3 +1092,4 @@ public class Highscore.VideoFilter : Object {
         }
     }
 }
+

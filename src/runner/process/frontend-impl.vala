@@ -46,12 +46,12 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
 
     public float get_colorburst_offset () {
         if (runner.state_colorburst != null)
-            return (float) runner.state_colorburst.frame_offset;
+            return (float) runner.state_colorburst.field_offset;
 
         var renderer = runner.get_renderer ();
 
         if (likely (renderer != null))
-            return (float) renderer.get_colorburst ().frame_offset;
+            return (float) renderer.get_colorburst ().field_offset;
 
         return 0;
     }
