@@ -8,6 +8,31 @@ vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
+// Source: iquilezles.org/articles/texture/
+vec4 getQuilez(sampler2D tex, vec4 size, vec2 uv) {
+  vec4 ret = getTexel(tex, size, uv);
+
+  uv.x = uv.x * size.x + 0.5;
+  float i = floor(uv.x);
+  float f = uv.x - i;
+  uv.x = i + f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  uv.x = (uv.x - 0.5) * size.z;
+
+  ret.x = texture(tex, uv).x;
+
+  return ret;
+}
+
+vec4 getQuilezRGB(sampler2D tex, vec4 size, vec2 uv) {
+  uv.x = uv.x * size.x + 0.5;
+  float i = floor(uv.x);
+  float f = uv.x - i;
+  uv.x = i + f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  uv.x = (uv.x - 0.5) * size.z;
+
+  return texture(tex, uv);
+}
+
 vec4 getLinear(sampler2D tex, vec4 size, vec2 uv) {
   vec4 ret = getTexel(tex, size, uv);
 
@@ -63,16 +88,16 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
     return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv + dx);
   } else {
-    return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+    return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
   }
 #elif defined(PLATFORM_IS_ATARI_2600)
-  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_MASTER_SYSTEM) || defined(PLATFORM_IS_SG1000)
-  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_NES)
-  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_PC_ENGINE)
-  return getTexel(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   if (SignalType <= SIGNAL_COMPOSITE)
     return getBlend(u_passOutputYUV, u_passOutputYUVSize, uv);
@@ -85,7 +110,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
 vec4 hs_main() {
   if (SignalType == SIGNAL_RGB)
-    return getTexel(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
+    return getQuilezRGB(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
 
   vec3 yuv = getYUV(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
   vec2 colorburst = texture(u_passOutputColorburst, originalTexCoord).xy;
