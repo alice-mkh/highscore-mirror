@@ -22,7 +22,7 @@ float getColorburstPhase() {
 }
 
 float getVPhase() {
-  float line = v_texCoord.y * u_originalSize.y;
+  float line = v_texCoord.y * u_originalSize.y + floor(u_colorburst.z);
 
   line = floor(line + 0.25);
 
