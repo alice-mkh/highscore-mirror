@@ -50,15 +50,9 @@ row.slider .title-box {
   min-height: 20px;
 }
 
-row.slider .slider-box > :first-child:not(scale):dir(ltr),
-row.slider .slider-box > :last-child:not(scale):dir(rtl) {
+row.slider .slider-box {
+  border-spacing: 12px;
   margin-left: -6px;
-  margin-right: 6px;
-}
-
-row.slider .slider-box > :last-child:not(scale):dir(ltr),
-row.slider .slider-box > :first-child:not(scale):dir(rtl) {
-  margin-left: 6px;
   margin-right: -6px;
 }
 
