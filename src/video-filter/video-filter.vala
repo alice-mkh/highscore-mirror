@@ -1092,4 +1092,3 @@ public class Highscore.VideoFilter : Object {
         }
     }
 }
-
