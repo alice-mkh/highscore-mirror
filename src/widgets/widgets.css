@@ -52,7 +52,15 @@ row.slider .title-box {
 
 row.slider .slider-box {
   border-spacing: 12px;
+}
+
+row.slider .slider-box > :first-child:not(scale):dir(ltr),
+row.slider .slider-box > :last-child:not(scale):dir(rtl) {
   margin-left: -6px;
+}
+
+row.slider .slider-box > :last-child:not(scale):dir(ltr),
+row.slider .slider-box > :first-child:not(scale):dir(rtl) {
   margin-right: -6px;
 }
 
