@@ -101,10 +101,15 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   if (SignalType <= SIGNAL_COMPOSITE)
     return getBlend(u_passOutputYUV, u_passOutputYUVSize, uv);
+  else if (u_region == REGION_PAL)
+    return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
   else
     return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
 #else
-  return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
+  if (u_region == REGION_PAL)
+    return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+  else
+    return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
 #endif
 }
 
