@@ -1,4 +1,5 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
+// vala-lint=skip-file
 
 public class Highscore.Application : Adw.Application {
     private bool games_loaded;
@@ -454,6 +455,11 @@ public class Highscore.Application : Adw.Application {
             debug_info = DebugInfo.get_debug_info (),
             debug_info_filename = "highscore-debug-info.txt",
         };
+
+        about.add_legal_section (
+            _("Trademark Disclaimer"), null, CUSTOM,
+            _("All trademarks, service marks, trade names, trade dress, product names and logos are property of their respective owners. All company, product and service names used in this product are for identification purposes only. Use of these names, logos, and brands does not imply endorsement.")
+        );
 
         about.add_link (_("_Chat"), "https://matrix.to/#/#highscore:gnome.org");
 

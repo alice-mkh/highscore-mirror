@@ -124,6 +124,11 @@ The following shaders are used as part of other filters:
 
 Highscore is licensed under the GNU General Public License, version 3 or later
 
+All trademarks, service marks, trade names, trade dress, product names and logos
+are property of their respective owners. All company, product and service names
+used in this product are for identification purposes only. Use of these names,
+logos, and brands does not imply endorsement.
+
 ## Getting in touch
 
 Matrix room: [#highscore:gnome.org](https://matrix.to/#/#highscore:gnome.org)
@@ -132,4 +137,3 @@ Matrix room: [#highscore:gnome.org](https://matrix.to/#/#highscore:gnome.org)
 
 When interacting with the project, the
 [GNOME Code of Conduct](https://conduct.gnome.org/) applies.
-
