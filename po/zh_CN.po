@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-04 14:08+0000\n"
-"PO-Revision-Date: 2026-10-05 08:11+0800\n"
+"POT-Creation-Date: 2026-10-10 11:03+0000\n"
+"PO-Revision-Date: 2026-10-11 07:56+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -181,7 +181,7 @@ msgstr "缺少固件"
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:653 src/application.vala:375
+#: src/display/display-page.vala:653 src/application.vala:376
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
@@ -921,7 +921,7 @@ msgid "_Rescan Library"
 msgstr "重新扫描游戏库(_R)"
 
 #: src/library/library-page.vala:25 src/library/library-page.vala:654
-#: src/application.vala:207
+#: src/application.vala:208
 msgid "All Games"
 msgstr "所有游戏"
 
@@ -1118,7 +1118,7 @@ msgid "Switches"
 msgstr "开关"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:110
+#: src/preferences/video/tv-settings-page.blp:109
 msgid "Color"
 msgstr "彩色"
 
@@ -2705,31 +2705,31 @@ msgstr "对比度"
 msgid "Sharpness"
 msgstr "锐度"
 
-#: src/preferences/video/tv-settings-page.blp:124
+#: src/preferences/video/tv-settings-page.blp:123
 msgid "Tint"
 msgstr "色调"
 
-#: src/preferences/video/tv-settings-page.blp:125
+#: src/preferences/video/tv-settings-page.blp:124
 msgid "Only applies to NTSC games"
 msgstr "仅应用于 NTSC 游戏"
 
-#: src/preferences/video/tv-settings-page.blp:141
+#: src/preferences/video/tv-settings-page.blp:140
 msgid "CRT"
 msgstr "CRT"
 
-#: src/preferences/video/tv-settings-page.blp:144
+#: src/preferences/video/tv-settings-page.blp:143
 msgid "Mask Type"
 msgstr "荫罩类型"
 
-#: src/preferences/video/tv-settings-page.blp:154
+#: src/preferences/video/tv-settings-page.blp:153
 msgid "Line Weight"
 msgstr "线条权重"
 
-#: src/preferences/video/tv-settings-page.blp:170
+#: src/preferences/video/tv-settings-page.blp:169
 msgid "Interlacing"
 msgstr "交错"
 
-#: src/preferences/video/tv-settings-page.blp:173
+#: src/preferences/video/tv-settings-page.blp:172
 msgid "Blend Fields"
 msgstr "混合域"
 
@@ -3274,47 +3274,47 @@ msgstr "X"
 msgid "%.01lf%% complete"
 msgstr "完成 %.01lf%%"
 
-#: src/application.vala:31
+#: src/application.vala:32
 msgid "Launch the game with specified uid"
 msgstr "使用指定 uid 启动游戏"
 
-#: src/application.vala:32
+#: src/application.vala:33
 msgid "Show games with the given filter"
 msgstr "显示具有指定筛选条件的游戏"
 
-#: src/application.vala:33
+#: src/application.vala:34
 msgid "[FILE…]"
 msgstr "[文件…]"
 
-#: src/application.vala:181 src/application.vala:288
+#: src/application.vala:182 src/application.vala:289
 msgid "Failed to open game"
 msgstr "打开游戏失败"
 
-#: src/application.vala:229
+#: src/application.vala:230
 msgid "Open Game"
 msgstr "打开游戏"
 
-#: src/application.vala:330
+#: src/application.vala:331
 msgid "Missing Media"
 msgstr "缺失媒体"
 
-#: src/application.vala:333
+#: src/application.vala:334
 msgid "Add Files"
 msgstr "添加文件"
 
-#: src/application.vala:335
+#: src/application.vala:336
 msgid "Drop Media to Open"
 msgstr "拖放媒体以打开"
 
-#: src/application.vala:445
+#: src/application.vala:446
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Alice Mikhaylenko https://nyaa.place/"
 
-#: src/application.vala:446
+#: src/application.vala:447
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:453
+#: src/application.vala:454
 msgid "translator-credits"
 msgstr ""
 "Yating Kuang <yatingkuang@ubuntukylin.com>, 2016.\n"
@@ -3322,21 +3322,36 @@ msgstr ""
 "Dingzhong Chen <wsxy162@gmail.com>, 2020.\n"
 "lumingzh <lumingzh@qq.com>, 2022-2026."
 
-#: src/application.vala:458
+#: src/application.vala:460
+msgid "Trademark Disclaimer"
+msgstr "商标免责声明"
+
+#: src/application.vala:461
+msgid ""
+"All trademarks, service marks, trade names, trade dress, product names and "
+"logos are property of their respective owners. All company, product and "
+"service names used in this product are for identification purposes only. Use "
+"of these names, logos, and brands does not imply endorsement."
+msgstr ""
+"所有商标、服务商标、商号、商业外观、产品名称和标志都是其各自所有者的财产。此"
+"产品中使用的所有公司、产品和服务名称都仅用于识别目的。对这些名称、标志和商标"
+"的使用并不包含认可的意思。"
+
+#: src/application.vala:464
 msgid "_Chat"
 msgstr "聊天(_C)"
 
-#: src/application.vala:463
+#: src/application.vala:469
 #, c-format
 msgid "%s Shader"
 msgstr "%s 着色器"
 
-#: src/application.vala:478
+#: src/application.vala:484
 #, c-format
 msgid "By %s"
 msgstr "作者 %s"
 
-#: src/application.vala:484
+#: src/application.vala:490
 msgid "LCD Color Correction Shaders"
 msgstr "LCD 色彩校正着色器"
 
