@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-04 14:08+0000\n"
-"PO-Revision-Date: 2026-10-05 22:17+0300\n"
+"POT-Creation-Date: 2026-10-10 11:03+0000\n"
+"PO-Revision-Date: 2026-10-10 20:18+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -24,7 +24,7 @@ msgstr ""
 #: src/library/library-page.blp:114 src/runner/process/main.vala:14
 #: src/main-window.blp:5 src/main-window.vala:83 src/standalone-window.blp:5
 msgid "Highscore"
-msgstr "Highscore"
+msgstr " Highscore"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 msgid "Retro game player"
@@ -181,7 +181,7 @@ msgstr "Немає мікропрограми"
 msgid "Install _Firmware"
 msgstr "Встановити _мікропрограму"
 
-#: src/display/display-page.vala:653 src/application.vala:375
+#: src/display/display-page.vala:653 src/application.vala:376
 msgid "Unable to run the game"
 msgstr "Не вдалося запустити гру"
 
@@ -921,7 +921,7 @@ msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
 #: src/library/library-page.vala:25 src/library/library-page.vala:654
-#: src/application.vala:207
+#: src/application.vala:208
 msgid "All Games"
 msgstr "Усі ігри"
 
@@ -1137,7 +1137,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:110
+#: src/preferences/video/tv-settings-page.blp:109
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -2730,32 +2730,31 @@ msgstr "Контрастність"
 msgid "Sharpness"
 msgstr "Різкість"
 
-#: src/preferences/video/tv-settings-page.blp:124
+#: src/preferences/video/tv-settings-page.blp:123
 msgid "Tint"
 msgstr "Зміна відтінку"
 
-#: src/preferences/video/tv-settings-page.blp:125
+#: src/preferences/video/tv-settings-page.blp:124
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
-#: src/preferences/video/tv-settings-page.blp:141
+#: src/preferences/video/tv-settings-page.blp:140
 msgid "CRT"
 msgstr "ЕПТ"
 
-#: src/preferences/video/tv-settings-page.blp:144
+#: src/preferences/video/tv-settings-page.blp:143
 msgid "Mask Type"
 msgstr "Тип маски"
 
-#: src/preferences/video/tv-settings-page.blp:154
+#: src/preferences/video/tv-settings-page.blp:153
 msgid "Line Weight"
 msgstr "Товщина ліній"
 
-#: src/preferences/video/tv-settings-page.blp:170
-#| msgid "Deinterlacing"
+#: src/preferences/video/tv-settings-page.blp:169
 msgid "Interlacing"
 msgstr "Черезрядковість"
 
-#: src/preferences/video/tv-settings-page.blp:173
+#: src/preferences/video/tv-settings-page.blp:172
 msgid "Blend Fields"
 msgstr "Змішати поля"
 
@@ -3313,65 +3312,82 @@ msgstr "X"
 msgid "%.01lf%% complete"
 msgstr "Виконано на %.01lf%%"
 
-#: src/application.vala:31
+#: src/application.vala:32
 msgid "Launch the game with specified uid"
 msgstr "Запустити гру з вказаним UID"
 
-#: src/application.vala:32
+#: src/application.vala:33
 msgid "Show games with the given filter"
 msgstr "Показати ігри за вказаним фільтром"
 
-#: src/application.vala:33
+#: src/application.vala:34
 msgid "[FILE…]"
 msgstr "[ФАЙЛ…]"
 
-#: src/application.vala:181 src/application.vala:288
+#: src/application.vala:182 src/application.vala:289
 msgid "Failed to open game"
 msgstr "Не вдалося відкрити гру"
 
-#: src/application.vala:229
+#: src/application.vala:230
 msgid "Open Game"
 msgstr "Відкрити гру"
 
-#: src/application.vala:330
+#: src/application.vala:331
 msgid "Missing Media"
 msgstr "Немає мультимедіа"
 
-#: src/application.vala:333
+#: src/application.vala:334
 msgid "Add Files"
 msgstr "Додати файли"
 
-#: src/application.vala:335
+#: src/application.vala:336
 msgid "Drop Media to Open"
 msgstr "Скиньте мультимедіа для відкриття"
 
-#: src/application.vala:445
+#: src/application.vala:446
 msgid "Alice Mikhaylenko https://nyaa.place/"
 msgstr "Еліс Михайленко https://nyaa.place/"
 
-#: src/application.vala:446
+#: src/application.vala:447
 msgid "Victoria Lacroix https://www.vtrlx.ca/about/"
 msgstr "Victoria Lacroix https://www.vtrlx.ca/about/"
 
-#: src/application.vala:453
+#: src/application.vala:454
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>"
 
-#: src/application.vala:458
+#: src/application.vala:460
+msgid "Trademark Disclaimer"
+msgstr "Застереження щодо торговельної марки"
+
+#: src/application.vala:461
+msgid ""
+"All trademarks, service marks, trade names, trade dress, product names and "
+"logos are property of their respective owners. All company, product and "
+"service names used in this product are for identification purposes only. Use "
+"of these names, logos, and brands does not imply endorsement."
+msgstr ""
+"Усі торговельні марки, знаки служб, торговельні найменування, елементи фірмов"
+"ого стилю, назви продуктів і логотипи є власністю їхніх відповідних власників"
+". Усі назви компаній, продуктів і послуг, що використовуються в цьому продукт"
+"і, наведено виключно з метою ідентифікації. Використання цих назв, логотипів "
+"і брендів не означає їх схвалення чи підтримки."
+
+#: src/application.vala:464
 msgid "_Chat"
 msgstr "_Обговорення"
 
-#: src/application.vala:463
+#: src/application.vala:469
 #, c-format
 msgid "%s Shader"
 msgstr "Шейдер %s"
 
-#: src/application.vala:478
+#: src/application.vala:484
 #, c-format
 msgid "By %s"
 msgstr "Автор: %s"
 
-#: src/application.vala:484
+#: src/application.vala:490
 msgid "LCD Color Correction Shaders"
 msgstr "Шейдери виправлення кольорів рідкокристалічного дисплея"
 
