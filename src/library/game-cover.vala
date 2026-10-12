@@ -87,7 +87,6 @@ private class Highscore.GameCover : Gtk.Widget {
 
     static construct {
         set_css_name ("game-cover");
-
         typeof (StarredIndicator).ensure ();
     }
 

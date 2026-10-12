@@ -10,6 +10,7 @@ public class Highscore.StarredIndicator : Gtk.Widget {
 
     construct {
         icon = new Gtk.Image.from_icon_name ("starred-symbolic");
+        icon.update_property (Gtk.AccessibleProperty.LABEL, _("Starred"), -1);
         icon.set_child_visible (false);
 
         icon.set_parent (this);

@@ -21,12 +21,17 @@ template $HighscoreGameCover: Widget {
         child: Image empty {
           halign: center;
           valign: center;
+          accessible-role: presentation;
         };
       }
 
-      $HighscoreScalableImage cover1 {}
+      $HighscoreScalableImage cover1 {
+        accessible-role: presentation;
+      }
 
-      $HighscoreScalableImage cover2 {}
+      $HighscoreScalableImage cover2 {
+        accessible-role: presentation;
+      }
 
       Adw.Bin drop_indicator {
         styles [

@@ -264,8 +264,6 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
 
                     factory: BuilderListItemFactory {
                       template ListItem {
-                        accessible-label: bind template.item as <$HighscoreGame>.title;
-
                         child: $HighscoreLibraryGridItem {
                           game: bind template.item;
                           position: bind template.position;

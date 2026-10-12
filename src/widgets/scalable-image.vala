@@ -9,6 +9,7 @@ private class Highscore.ScalableImage : Gtk.Widget {
 
     static construct {
         set_css_name ("scalable-image");
+        set_accessible_role (IMG);
     }
 
     protected override void snapshot (Gtk.Snapshot snapshot) {
