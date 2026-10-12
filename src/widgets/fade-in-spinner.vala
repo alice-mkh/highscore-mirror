@@ -4,7 +4,7 @@ public class Highscore.FadeInSpinner : Adw.Bin {
     private const int DELAY_MS = 500;
     private const int DURATION_MS = 1000;
 
-    private Gtk.Revealer revealer;
+    private Revealer revealer;
     private Adw.Animation timeout_animation;
 
     public bool dim_background { get; set; }
@@ -14,7 +14,7 @@ public class Highscore.FadeInSpinner : Adw.Bin {
 
         var spinner = new Adw.Spinner ();
 
-        revealer = new Gtk.Revealer () {
+        revealer = new Revealer () {
             transition_type = CROSSFADE,
             transition_duration = DURATION_MS,
             child = spinner,

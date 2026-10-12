@@ -11,9 +11,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     [GtkChild]
     private unowned Gtk.Stack header_stack;
     [GtkChild]
-    private unowned Gtk.Revealer loading_revealer;
+    private unowned Revealer loading_revealer;
     [GtkChild]
-    private unowned Gtk.Revealer menu_revealer;
+    private unowned Revealer menu_revealer;
     [GtkChild]
     private unowned OverlayMenu overlay_menu;
     [GtkChild]

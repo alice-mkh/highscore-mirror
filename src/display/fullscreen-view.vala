@@ -6,7 +6,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
 
     private Adw.ToolbarView toolbar_view;
     private Gtk.Overlay overlay;
-    private Gtk.Revealer revealer;
+    private Revealer revealer;
 
     private uint timeout_id;
 
@@ -78,7 +78,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         var scrim = new Adw.Bin ();
         scrim.add_css_class ("scrim");
 
-        revealer = new Gtk.Revealer () {
+        revealer = new Revealer () {
             transition_type = CROSSFADE,
             valign = START,
             can_target = false,

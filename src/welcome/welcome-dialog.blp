@@ -7,7 +7,7 @@ template $HighscoreWelcomeDialog: Adw.Dialog {
 
   child: Overlay {
     [overlay]
-    Revealer prev_revealer {
+    $HighscoreRevealer prev_revealer {
       reveal-child: bind prev_button.sensitive;
       transition-type: crossfade;
       halign: start;

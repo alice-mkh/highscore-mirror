@@ -11,9 +11,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     [GtkChild]
     private unowned Adw.ToolbarView error_view;
     [GtkChild]
-    private unowned Gtk.Revealer loading_revealer;
+    private unowned Revealer loading_revealer;
     [GtkChild]
-    private unowned Gtk.Revealer menu_revealer;
+    private unowned Revealer menu_revealer;
     [GtkChild]
     private unowned OverlayMenuProxy menu_proxy;
     [GtkChild]

@@ -158,9 +158,9 @@ public class Highscore.ControlsPreview : Adw.Bin {
     [GtkChild]
     private unowned Adw.ViewStack stack;
     [GtkChild]
-    private unowned Gtk.Revealer prev_revealer;
+    private unowned Revealer prev_revealer;
     [GtkChild]
-    private unowned Gtk.Revealer next_revealer;
+    private unowned Revealer next_revealer;
 
     private uint n_players;
     private ControlsPreviewPage[] previews;

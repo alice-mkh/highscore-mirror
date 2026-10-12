@@ -3,7 +3,7 @@
 [GtkTemplate (ui = "/app/drey/Highscore/properties/properties-main-page.ui")]
 public class Highscore.PropertiesMainPage : Adw.NavigationPage {
     [GtkChild]
-    private unowned Gtk.Revealer title_revealer;
+    private unowned Revealer title_revealer;
     [GtkChild]
     private unowned Gtk.ScrolledWindow scrolled_window;
     [GtkChild]

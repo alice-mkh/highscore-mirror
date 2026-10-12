@@ -15,7 +15,7 @@ public class Highscore.NotificationArea : Adw.Bin {
     }
 
     public void add (NotificationPopup popup) {
-        var inner_revealer = new Gtk.Revealer () {
+        var inner_revealer = new Revealer () {
             child = popup,
             transition_type = SLIDE_LEFT,
             transition_duration = 200,
@@ -24,7 +24,7 @@ public class Highscore.NotificationArea : Adw.Bin {
 
         bool first = n_popups == 0;
 
-        var outer_revealer = new Gtk.Revealer () {
+        var outer_revealer = new Revealer () {
             child = inner_revealer,
             transition_type = SLIDE_UP,
             // First popup should appear immediately, but disappear with animation
@@ -70,7 +70,7 @@ public class Highscore.NotificationArea : Adw.Bin {
         can_target = n_popups > 0;
     }
 
-    private void update_transition (Gtk.Revealer revealer) {
+    private void update_transition (Revealer revealer) {
         if (WidgetUtils.get_reduce_motion (revealer))
             revealer.transition_type = CROSSFADE;
         else

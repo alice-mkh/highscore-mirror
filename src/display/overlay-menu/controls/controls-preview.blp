@@ -17,7 +17,7 @@ template $HighscoreControlsPreview: Adw.Bin {
       child: Box {
         orientation: horizontal;
 
-        Revealer prev_revealer {
+        $HighscoreRevealer prev_revealer {
           transition-type: crossfade;
           transition-duration: 150;
           overflow: visible;
@@ -60,7 +60,7 @@ template $HighscoreControlsPreview: Adw.Bin {
           ]
         }
 
-        Revealer next_revealer {
+        $HighscoreRevealer next_revealer {
           transition-type: crossfade;
           transition-duration: 150;
           overflow: visible;

@@ -4,7 +4,7 @@ public class Highscore.DropOverlay : Gtk.Widget {
     public signal bool drop (Gdk.FileList list);
 
     private Gtk.Overlay overlay;
-    private Gtk.Revealer revealer;
+    private Revealer revealer;
 
     public Gtk.Widget? child {
         get { return overlay.child; }
@@ -26,7 +26,7 @@ public class Highscore.DropOverlay : Gtk.Widget {
         };
         scrim.add_css_class ("background");
 
-        revealer = new Gtk.Revealer () {
+        revealer = new Revealer () {
             transition_type = CROSSFADE,
             can_target = false,
             child = scrim,

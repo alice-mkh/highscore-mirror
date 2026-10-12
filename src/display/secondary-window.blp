@@ -86,7 +86,7 @@ template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
 
         content: Overlay main_overlay {
           [overlay]
-          Revealer loading_revealer {
+          $HighscoreRevealer loading_revealer {
             can-target: false;
             transition-type: crossfade;
             transition-duration: 200;
@@ -102,7 +102,7 @@ template $HighscoreSecondaryWindow: Adw.ApplicationWindow {
           }
 
           [overlay]
-          Revealer menu_revealer {
+          $HighscoreRevealer menu_revealer {
             can-focus: bind menu_revealer.reveal-child;
             can-target: bind menu_revealer.reveal-child;
             transition-type: crossfade;

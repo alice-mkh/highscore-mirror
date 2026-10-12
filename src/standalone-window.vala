@@ -9,7 +9,7 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     [GtkChild]
     private unowned Gtk.Stack loading_stack;
     [GtkChild]
-    private unowned Gtk.Revealer loading_revealer;
+    private unowned Revealer loading_revealer;
     [GtkChild]
     private unowned Adw.ToolbarView error_view;
 
