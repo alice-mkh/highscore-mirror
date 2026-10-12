@@ -152,6 +152,7 @@ src/preferences/controls/preferences-controls-page.blp
 src/preferences/controls/preferences-controls-page.vala
 src/preferences/cores/core-info-page.blp
 src/preferences/cores/core-info-page.vala
+src/preferences/cores/core-license-dialog.blp
 src/preferences/cores/core-license-dialog.vala
 src/preferences/cores/preferences-cores-page.blp
 src/preferences/cores/preferences-cores-page.vala
@@ -204,6 +205,7 @@ src/widgets/progress-dialog.vala
 src/widgets/reset-combo-row.vala
 src/widgets/reset-switch-row.vala
 src/widgets/slider-row.blp
+src/widgets/starred-indicator.vala
 src/application.vala
 src/main-window.blp
 src/main-window.vala
