@@ -254,6 +254,10 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
                     tab-behavior: item;
                     activate => $grid_activate_cb();
 
+                    accessibility {
+                      label: _("Games");
+                    }
+
                     styles [
                       "library-grid",
                     ]
