@@ -32,10 +32,10 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/preferences-video-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/video-filter-settings-symbolic.svg</file>
 
-    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-triangle-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-square-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-circle-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-x-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-triangle.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-square.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-circle.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-x.svg</file>
 
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-a-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-button-b-symbolic.svg</file>
