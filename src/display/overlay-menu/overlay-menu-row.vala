@@ -54,11 +54,15 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
             case GENERIC:
                 break;
             case HEADER:
-                box.prepend (new Gtk.Image.from_icon_name ("go-previous-symbolic"));
+                box.prepend (new Gtk.Image.from_icon_name ("go-previous-symbolic") {
+                    accessible_role = PRESENTATION,
+                });
                 add_css_class ("header");
                 break;
             case SUBMENU:
-                box.append (new Gtk.Image.from_icon_name ("go-next-symbolic"));
+                box.append (new Gtk.Image.from_icon_name ("go-next-symbolic") {
+                    accessible_role = PRESENTATION,
+                });
                 add_css_class ("submenu");
                 break;
             case SWITCH:
