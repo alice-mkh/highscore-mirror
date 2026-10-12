@@ -20,6 +20,10 @@ template $HighscoreCoreLicenseDialog: Adw.Dialog {
         bottom-margin: 12;
         editable: false;
 
+        accessibility {
+          label: _("License Text");
+        }
+
         buffer: TextBuffer text_buffer {
           enable-undo: false;
         };

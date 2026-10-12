@@ -30,5 +30,9 @@ public class Highscore.CoreLicenseDialog : Adw.Dialog {
         }
 
         text_buffer.text = legal_builder.free_and_steal ();
+
+        Gtk.TextIter iter;
+        text_buffer.get_iter_at_offset (out iter, 0);
+        text_buffer.place_cursor (iter);
     }
 }

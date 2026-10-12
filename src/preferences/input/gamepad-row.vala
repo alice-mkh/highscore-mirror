@@ -20,6 +20,7 @@ private class Highscore.GamepadRow : Adw.ActionRow {
 
         var image = new Gtk.Image () {
             icon_name = "go-next-symbolic",
+            accessible_role = PRESENTATION,
         };
 
         add_suffix (image);

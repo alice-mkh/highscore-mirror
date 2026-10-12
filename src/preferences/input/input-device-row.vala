@@ -24,7 +24,9 @@ public class Highscore.InputDeviceRow : Adw.ActionRow {
         title = _("Player %u").printf (player + 1);
         activatable = true;
 
-        var dropdown = new Gtk.Image.from_icon_name ("pan-down-symbolic");
+        var dropdown = new Gtk.Image.from_icon_name ("pan-down-symbolic") {
+            accessible_role = PRESENTATION,
+        };
 
         dropdown_bin = new Adw.Bin () {
             child = dropdown,
@@ -102,6 +104,10 @@ public class Highscore.InputDeviceRow : Adw.ActionRow {
         });
 
         update_checkmarks ();
+    }
+
+    static construct {
+        set_accessible_role (COMBO_BOX);
     }
 
     ~InputDeviceRow () {
@@ -216,7 +222,9 @@ public class Highscore.InputDeviceRow : Adw.ActionRow {
             max_width_chars = 20,
         };
 
-        var checkmark = new Gtk.Image.from_icon_name ("object-select-symbolic");
+        var checkmark = new Gtk.Image.from_icon_name ("object-select-symbolic") {
+            accessible_role = PRESENTATION,
+        };
 
         var box = new Gtk.Box (HORIZONTAL, 0);
         box.append (label);

@@ -26,6 +26,10 @@ template $HighscorePreferencesFirmwarePage: Adw.NavigationPage {
               halign: center;
               width-request: 240;
 
+              accessibility {
+                label: _("Pages");
+              }
+
               Adw.Toggle {
                 name: "required";
                 label: _("Required");

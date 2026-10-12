@@ -71,6 +71,11 @@ template $HighscoreSliderRow: Adw.PreferencesRow {
           hexpand: true;
           adjustment: bind template.adjustment;
           digits: bind template.digits;
+
+          accessibility {
+            labelled-by: title;
+            described-by: subtitle;
+          }
         }
       }
 

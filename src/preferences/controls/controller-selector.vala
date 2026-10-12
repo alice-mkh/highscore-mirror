@@ -120,7 +120,9 @@ public class Highscore.ControllerSelector : Adw.Bin {
         var item = object as Gtk.ListItem;
         var box = new Gtk.Box (HORIZONTAL, 6);
 
-        var icon = new Gtk.Image ();
+        var icon = new Gtk.Image () {
+            accessible_role = PRESENTATION,
+        };
         icon.add_css_class ("controller-icon");
         box.append (icon);
 

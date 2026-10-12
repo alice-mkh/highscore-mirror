@@ -138,6 +138,7 @@ public class Highscore.CoreInfoPage : Adw.NavigationPage {
 
             var icon = new Gtk.Image.from_icon_name (platform.icon_name) {
                 pixel_size = 24,
+                accessible_role = PRESENTATION,
             };
             row.add_prefix (icon);
 

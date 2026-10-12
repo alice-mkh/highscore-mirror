@@ -21,6 +21,7 @@ public class Highscore.PreferencesCoresPage : Adw.NavigationPage {
 
             var image = new Gtk.Image () {
                 icon_name = "go-next-symbolic",
+                accessible_role = PRESENTATION,
             };
 
             row.add_suffix (image);

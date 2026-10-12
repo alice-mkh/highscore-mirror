@@ -6,6 +6,10 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
     "binding",
   ]
 
+  accessibility {
+    labelled-by: label;
+  }
+
   child: Box {
     orientation: horizontal;
 
@@ -62,6 +66,7 @@ template $HighscoreBindingRow: Gtk.ListBoxRow {
     MenuButton menu_button {
       visible: bind template.editing inverted;
       icon-name: "view-more-symbolic";
+      tooltip-text: _("Menu");
       valign: start;
 
       menu-model: menu {

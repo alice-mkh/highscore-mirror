@@ -15,6 +15,7 @@ public class Highscore.IconLabel : Adw.Bin {
 
     static construct {
         set_css_name ("icon-label");
+        set_accessible_role (LABEL);
     }
 
     private void rebuild_label () {
@@ -70,6 +71,7 @@ public class Highscore.IconLabel : Adw.Bin {
 
                 var icon = new Gtk.Image.from_icon_name (icon_name) {
                     valign = BASELINE_CENTER,
+                    accessible_role = PRESENTATION,
                 };
                 icon.add_css_class ("inline-icon");
 

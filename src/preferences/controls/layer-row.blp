@@ -6,6 +6,10 @@ template $HighscoreLayerRow: ListBoxRow {
     "layer",
   ]
 
+  accessibility {
+    labelled-by: label;
+  }
+
   child: Box {
     orientation: horizontal;
 
@@ -59,6 +63,7 @@ template $HighscoreLayerRow: ListBoxRow {
 
     MenuButton menu_button {
       icon-name: "view-more-symbolic";
+      tooltip-text: _("Menu");
       valign: start;
 
       menu-model: menu {
