@@ -118,12 +118,14 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
                   MenuButton {
                     visible: bind template.standalone;
                     icon-name: "open-menu-symbolic";
+                    tooltip-text: _("Menu");
                   }
 
                   [end]
                   MenuButton {
                     visible: bind template.standalone inverted;
                     icon-name: "view-more-symbolic";
+                    tooltip-text: _("Menu");
                   }
 
                   [end]
@@ -187,6 +189,7 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
                   MenuButton primary_menu_button {
                     visible: bind template.standalone;
                     icon-name: "open-menu-symbolic";
+                    tooltip-text: _("Menu");
                     menu-model: primary_menu;
                   }
 
@@ -194,6 +197,7 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
                   MenuButton secondary_menu_button {
                     visible: bind template.standalone inverted;
                     icon-name: "view-more-symbolic";
+                    tooltip-text: _("Menu");
                     menu-model: secondary_menu;
                   }
 
@@ -293,6 +297,7 @@ template $HighscoreDisplayPage: Adw.NavigationPage {
             MenuButton {
               visible: bind template.standalone;
               icon-name: "open-menu-symbolic";
+              tooltip-text: _("Menu");
               menu-model: primary_menu;
             }
           }
