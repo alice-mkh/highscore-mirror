@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-10 11:03+0000\n"
-"PO-Revision-Date: 2026-10-10 20:18+0300\n"
+"POT-Creation-Date: 2026-10-12 12:04+0000\n"
+"PO-Revision-Date: 2026-10-12 17:52+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -68,77 +68,90 @@ msgstr "Меню-накладка"
 msgid "Changing controls"
 msgstr "Зміна керування"
 
-#: src/display/display-page.blp:88 src/display/display-page.blp:152
-#: src/display/display-page.blp:284 src/library/library-page.blp:5
+#: src/display/display-page.blp:88 src/display/display-page.blp:154
+#: src/display/display-page.blp:288 src/library/library-page.blp:5
 #: src/preferences/general/preferences-general-page.blp:21
 msgid "Library"
 msgstr "Бібліотека"
 
-#: src/display/display-page.blp:92 src/display/display-page.blp:156
-#: src/display/display-page.blp:288
+#: src/display/display-page.blp:92 src/display/display-page.blp:158
+#: src/display/display-page.blp:292
 #: src/display/overlay-menu/overlay-menu-page.vala:9
 #: src/input/gamepad/types/gamepad-type-xbox.vala:45
 #: src/library/library-page.vala:819 src/library/library-page.vala:822
 msgid "Back"
 msgstr "Назад"
 
-#: src/display/display-page.blp:103 src/display/display-page.blp:167
+#: src/display/display-page.blp:103 src/display/display-page.blp:169
 msgid "_Add to Library"
 msgstr "Д_одати до бібліотеки"
 
-#: src/display/display-page.blp:113 src/display/display-page.blp:182
+#: src/display/display-page.blp:113 src/display/display-page.blp:184
 #: src/display/secondary-window.blp:41 src/display/secondary-window.blp:72
 msgid "Restore"
 msgstr "Відновити"
 
-#: src/display/display-page.blp:133 src/display/display-page.blp:204
+#: src/display/display-page.blp:121 src/display/display-page.blp:128
+#: src/display/display-page.blp:192 src/display/display-page.blp:200
+#: src/display/display-page.blp:300
+#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
+#: src/input/gamepad/types/gamepad-type-stadia.vala:19
+#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
+#: src/input/gamepad/types/gamepad-type-xbox.vala:49
+#: src/library/library-page.blp:121 src/library/library-page.blp:165
+#: src/preferences/controls/binding-row.blp:69
+#: src/preferences/controls/layer-row.blp:66
+msgid "Menu"
+msgstr "Меню"
+
+#: src/display/display-page.blp:135 src/display/display-page.blp:208
 #: src/display/secondary-window.blp:49 src/display/secondary-window.blp:80
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/display/display-page.blp:308 src/display/display-page.blp:355
+#: src/display/display-page.blp:313 src/display/display-page.blp:360
 msgid "_Restart"
 msgstr "_Перезапустити"
 
-#: src/display/display-page.blp:314 src/display/display-page.blp:361
+#: src/display/display-page.blp:319 src/display/display-page.blp:366
 msgid "_Snapshots"
 msgstr "З_німки вікон"
 
-#: src/display/display-page.blp:322 src/display/display-page.blp:369
+#: src/display/display-page.blp:327 src/display/display-page.blp:374
 #: src/display/overlay-menu/overlay-menu.blp:82
 msgid "Show Con_trols"
 msgstr "Показати засоби _керування"
 
-#: src/display/display-page.blp:330 src/display/display-page.blp:377
+#: src/display/display-page.blp:335 src/display/display-page.blp:382
 msgid "_Screenshot"
 msgstr "З_німок вікна"
 
-#: src/display/display-page.blp:338 src/display/display-page.blp:385
+#: src/display/display-page.blp:343 src/display/display-page.blp:390
 #: src/library/library-grid-item.blp:71
 msgid "_Properties"
 msgstr "В_ластивості"
 
-#: src/display/display-page.blp:346 src/display/display-page.blp:400
-#: src/library/library-page.blp:297 src/properties/properties-main-page.blp:179
+#: src/display/display-page.blp:351 src/display/display-page.blp:405
+#: src/library/library-page.blp:301 src/properties/properties-main-page.blp:179
 #: src/standalone-window.blp:96
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/display/display-page.blp:393 src/library/library-page.blp:283
+#: src/display/display-page.blp:398 src/library/library-page.blp:287
 msgid "_Open Game…"
 msgstr "_Відкрити гру…"
 
-#: src/display/display-page.blp:405 src/library/library-page.blp:302
+#: src/display/display-page.blp:410 src/library/library-page.blp:306
 #: src/standalone-window.blp:101
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/display/display-page.blp:410 src/library/library-page.blp:307
+#: src/display/display-page.blp:415 src/library/library-page.blp:311
 #: src/standalone-window.blp:106
 msgid "_Help"
 msgstr "_Довідка"
 
-#: src/display/display-page.blp:415 src/library/library-page.blp:312
+#: src/display/display-page.blp:420 src/library/library-page.blp:316
 #: src/standalone-window.blp:111
 msgid "_About Highscore"
 msgstr "_Про «Highscore»"
@@ -154,7 +167,7 @@ msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
 #: src/display/display-page.vala:574
-#: src/preferences/cores/preferences-cores-page.vala:158
+#: src/preferences/cores/preferences-cores-page.vala:159
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
@@ -299,7 +312,7 @@ msgstr "Гравець %u"
 #: src/display/overlay-menu/controls/controls-preview.vala:117
 #: src/input/input-device-manager.vala:46
 #: src/preferences/controls/input-devices-model.vala:38
-#: src/preferences/input/input-device-row.vala:59
+#: src/preferences/input/input-device-row.vala:61
 msgid "Keyboard"
 msgstr "Клавіатура"
 
@@ -307,7 +320,7 @@ msgstr "Клавіатура"
 #: src/display/overlay-menu/controls/controls-preview.vala:132
 #: src/input/input-device-manager.vala:48
 #: src/platforms/nintendo-ds/nintendo-ds-controller-factory.vala:39
-#: src/preferences/input/input-device-row.vala:60
+#: src/preferences/input/input-device-row.vala:62
 #: src/preferences/input/preferences-input-page.blp:39
 msgid "Touchscreen"
 msgstr "Сенсорний екран"
@@ -495,13 +508,6 @@ msgstr "Start"
 #: src/input/gamepad/types/gamepad-type-xbox.vala:48
 msgid "View"
 msgstr "Перегляд"
-
-#: src/input/gamepad/types/gamepad-type-8bitdo.vala:108
-#: src/input/gamepad/types/gamepad-type-stadia.vala:19
-#: src/input/gamepad/types/gamepad-type-steam-deck.vala:19
-#: src/input/gamepad/types/gamepad-type-xbox.vala:49
-msgid "Menu"
-msgstr "Меню"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:131
 msgid "Z (Left)"
@@ -780,15 +786,15 @@ msgstr "Пошук типів ігрових пультів"
 msgid "No Types Found"
 msgstr "Типів не знайдено"
 
-#: src/input/gamepad/gamepad-type-page.blp:74 src/library/library-page.blp:238
+#: src/input/gamepad/gamepad-type-page.blp:74 src/library/library-page.blp:240
 msgid "Try a different search"
 msgstr "Спробувати інші критерії пошуку"
 
 #: src/input/input-device-manager.vala:44
 #: src/platforms/nintendo-64/nintendo-64-pak.vala:32
-#: src/preferences/controls/binding-row.blp:29
-#: src/preferences/controls/layer-row.blp:34
-#: src/preferences/input/input-device-row.vala:58
+#: src/preferences/controls/binding-row.blp:33
+#: src/preferences/controls/layer-row.blp:38
+#: src/preferences/input/input-device-row.vala:60
 #: src/video-filter/crt-mask.vala:43
 msgid "None"
 msgstr "Немає"
@@ -895,28 +901,32 @@ msgstr "Сканування…"
 msgid "_Cancel"
 msgstr "_Скасувати"
 
-#: src/library/library-page.blp:153
+#: src/library/library-page.blp:154
 msgid "Show Sidebar"
 msgstr "Показати бічну панель"
 
-#: src/library/library-page.blp:170
+#: src/library/library-page.blp:172
 msgid "Search"
 msgstr "Пошук"
 
-#: src/library/library-page.blp:184
+#: src/library/library-page.blp:186
 msgid "Search games"
 msgstr "Пошук ігор"
 
-#: src/library/library-page.blp:214
+#: src/library/library-page.blp:216
 msgid "Open Library Folder"
 msgstr "Відкрити теку бібліотеки"
 
-#: src/library/library-page.blp:237 src/library/library-page.vala:656
+#: src/library/library-page.blp:239 src/library/library-page.vala:656
 #: src/library/library-page.vala:686
 msgid "No Games Found"
 msgstr "Не знайдено жодної гри"
 
-#: src/library/library-page.blp:290
+#: src/library/library-page.blp:258
+msgid "Games"
+msgstr "Ігри"
+
+#: src/library/library-page.blp:294
 msgid "_Rescan Library"
 msgstr "П_овторний пошук у бібліотеці"
 
@@ -930,6 +940,7 @@ msgid "Recently Played"
 msgstr "Нещодавно зіграні"
 
 #: src/library/library-page.vala:33 src/library/library-page.vala:674
+#: src/widgets/starred-indicator.vala:13
 msgid "Starred"
 msgstr "З зірочками"
 
@@ -1207,7 +1218,7 @@ msgstr "Пауза"
 
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:66
 #: src/widgets/reset-combo-row.vala:13 src/widgets/reset-switch-row.vala:21
-#: src/widgets/slider-row.blp:79
+#: src/widgets/slider-row.blp:84
 msgid "Reset"
 msgstr "Скинути"
 
@@ -1346,7 +1357,7 @@ msgstr "Модель"
 #: src/platforms/master-system/master-system-properties.blp:13
 #: src/platforms/nintendo-64/nintendo-64-performance-group.blp:16
 #: src/platforms/pc-engine/pc-engine-properties.blp:14
-#: src/preferences/general/preferences-general-page.blp:81
+#: src/preferences/general/preferences-general-page.blp:82
 msgid "Requires restart"
 msgstr "Потребує перезапуску"
 
@@ -2321,20 +2332,20 @@ msgstr "Показати у «Файлах»"
 msgid "Extracting Firmware Backup"
 msgstr "Видобування резервної копії мікропрограми"
 
-#: src/preferences/controls/binding-row.blp:70
+#: src/preferences/controls/binding-row.blp:75
 msgid "_Clear"
 msgstr "_Очистити"
 
-#: src/preferences/controls/binding-row.blp:75
+#: src/preferences/controls/binding-row.blp:80
 msgid "_Add Key"
 msgstr "_Додати клавішу"
 
-#: src/preferences/controls/binding-row.blp:81
+#: src/preferences/controls/binding-row.blp:86
 msgid "_Add Control"
 msgstr "_Додати керування"
 
 #: src/preferences/controls/binding-row.vala:425
-#: src/preferences/controls/layer-row.blp:51
+#: src/preferences/controls/layer-row.blp:55
 msgid "Press a control"
 msgstr "Натисніть засіб керування"
 
@@ -2369,11 +2380,11 @@ msgstr "Перей_менувати"
 msgid "Enter Name"
 msgstr "Введіть назву"
 
-#: src/preferences/controls/layer-row.blp:67
+#: src/preferences/controls/layer-row.blp:72
 msgid "Rename…"
 msgstr "Перейменувати…"
 
-#: src/preferences/controls/layer-row.blp:72
+#: src/preferences/controls/layer-row.blp:77
 msgid "_Remove"
 msgstr "В_илучити"
 
@@ -2472,9 +2483,14 @@ msgstr "Дані щодо ліцензування"
 msgid "Failed to open URI: %s"
 msgstr "Не вдалося відкрити адресу: %s"
 
-#: src/preferences/cores/core-info-page.vala:152
+#: src/preferences/cores/core-info-page.vala:153
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
+
+#: src/preferences/cores/core-license-dialog.blp:24
+#| msgid "%s License"
+msgid "License Text"
+msgstr "Текст ліцензійної угоди"
 
 #: src/preferences/cores/core-license-dialog.vala:15
 #, c-format
@@ -2495,13 +2511,13 @@ msgstr "Розширення"
 msgid "Installed"
 msgstr "Встановлено"
 
-#: src/preferences/cores/preferences-cores-page.vala:85
+#: src/preferences/cores/preferences-cores-page.vala:86
 #: src/preferences/firmware/firmware-row.vala:42
 msgid "Missing"
 msgstr "Немає"
 
-#: src/preferences/cores/preferences-cores-page.vala:136
-#: src/preferences/input/input-device-row.vala:57
+#: src/preferences/cores/preferences-cores-page.vala:137
+#: src/preferences/input/input-device-row.vala:59
 msgid "Auto"
 msgstr "Авто"
 
@@ -2509,15 +2525,21 @@ msgstr "Авто"
 msgid "Drop Firmware to Install"
 msgstr "Скиньте мікропрограму для встановлення"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:31
+#: src/preferences/firmware/preferences-firmware-page.blp:30
+#| msgctxt "keyboard label"
+#| msgid "Page Up"
+msgid "Pages"
+msgstr "Сторінки"
+
+#: src/preferences/firmware/preferences-firmware-page.blp:35
 msgid "Required"
 msgstr "Обов'язкове"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:36
+#: src/preferences/firmware/preferences-firmware-page.blp:40
 msgid "Optional"
 msgstr "Необов'язкове"
 
-#: src/preferences/firmware/preferences-firmware-page.blp:47
+#: src/preferences/firmware/preferences-firmware-page.blp:51
 msgid "Install Firmware"
 msgstr "Встановити мікропрограму"
 
@@ -2551,40 +2573,40 @@ msgstr "Тека бібліотеки"
 msgid "Browse…"
 msgstr "Вибрати…"
 
-#: src/preferences/general/preferences-general-page.blp:41
+#: src/preferences/general/preferences-general-page.blp:42
 msgid "Show Empty Platforms"
 msgstr "Показувати порожні платформи"
 
-#: src/preferences/general/preferences-general-page.blp:46
+#: src/preferences/general/preferences-general-page.blp:47
 msgid "Always Use Dark Style"
 msgstr "Завжди використовувати темний стиль"
 
-#: src/preferences/general/preferences-general-page.blp:52
+#: src/preferences/general/preferences-general-page.blp:53
 msgid "Game"
 msgstr "Гра"
 
-#: src/preferences/general/preferences-general-page.blp:60
+#: src/preferences/general/preferences-general-page.blp:61
 msgid "Pause When Inactive"
 msgstr "Призупиняти при бездіяльності"
 
-#: src/preferences/general/preferences-general-page.blp:65
+#: src/preferences/general/preferences-general-page.blp:66
 #: src/properties/properties-preferences-page.blp:58
 msgid "Load State on Startup"
 msgstr "Завантажувати стан при запуску"
 
-#: src/preferences/general/preferences-general-page.blp:70
+#: src/preferences/general/preferences-general-page.blp:71
 msgid "Automatic Saving"
 msgstr "Автоматичне збереження"
 
-#: src/preferences/general/preferences-general-page.blp:71
+#: src/preferences/general/preferences-general-page.blp:72
 msgid "Take a snapshot every 5 minutes while the game is running"
 msgstr "Робити знімки кожні 5 хвилин, доки відбувається гра"
 
-#: src/preferences/general/preferences-general-page.blp:77
+#: src/preferences/general/preferences-general-page.blp:78
 msgid "Region"
 msgstr "Регіон"
 
-#: src/preferences/general/preferences-general-page.blp:80
+#: src/preferences/general/preferences-general-page.blp:81
 msgid "Branding"
 msgstr "Брендінґ"
 
@@ -2606,7 +2628,7 @@ msgstr "Гучність"
 msgid "Toggle Mute"
 msgstr "Увімкнути або вимкнути звук"
 
-#: src/preferences/input/gamepad-row.vala:34
+#: src/preferences/input/gamepad-row.vala:35
 msgid "Connected"
 msgstr "З'єднано"
 
@@ -3292,19 +3314,19 @@ msgstr "Знайдено %u ігор"
 msgid "Welcome to Highscore"
 msgstr "Вітаємо у «Highscore»"
 
-#: src/widgets/icon-label.vala:57
+#: src/widgets/icon-label.vala:58
 msgid "Triangle"
 msgstr "Трикутник"
 
-#: src/widgets/icon-label.vala:60
+#: src/widgets/icon-label.vala:61
 msgid "Square"
 msgstr "Квадрат"
 
-#: src/widgets/icon-label.vala:63
+#: src/widgets/icon-label.vala:64
 msgid "Circle"
 msgstr "Коло"
 
-#: src/widgets/icon-label.vala:66
+#: src/widgets/icon-label.vala:67
 msgid "X"
 msgstr "X"
 
@@ -3367,11 +3389,11 @@ msgid ""
 "service names used in this product are for identification purposes only. Use "
 "of these names, logos, and brands does not imply endorsement."
 msgstr ""
-"Усі торговельні марки, знаки служб, торговельні найменування, елементи фірмов"
-"ого стилю, назви продуктів і логотипи є власністю їхніх відповідних власників"
-". Усі назви компаній, продуктів і послуг, що використовуються в цьому продукт"
-"і, наведено виключно з метою ідентифікації. Використання цих назв, логотипів "
-"і брендів не означає їх схвалення чи підтримки."
+"Усі торговельні марки, знаки служб, торговельні найменування, елементи "
+"фірмового стилю, назви продуктів і логотипи є власністю їхніх відповідних "
+"власників. Усі назви компаній, продуктів і послуг, що використовуються в "
+"цьому продукті, наведено виключно з метою ідентифікації. Використання цих "
+"назв, логотипів і брендів не означає їх схвалення чи підтримки."
 
 #: src/application.vala:464
 msgid "_Chat"
@@ -4258,9 +4280,6 @@ msgstr "Додано гру"
 
 #~ msgid "Failed to load save state"
 #~ msgstr "Не вдалося завантажити збережений стан"
-
-#~ msgid "Games"
-#~ msgstr "Ігри"
 
 #~ msgid "Allow Rotation"
 #~ msgstr "Дозволяти обертання"
