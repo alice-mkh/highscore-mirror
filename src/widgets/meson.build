@@ -11,6 +11,7 @@ highscore_sources += files([
   'reset-row.vala',
   'reset-combo-row.vala',
   'reset-switch-row.vala',
+  'revealer.vala',
   'scalable-image.vala',
   'scaling-nav-view.vala',
   'slider-row.vala',
