@@ -216,7 +216,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["bottom-inset"].connect (invalidate_and_queue_render);
         notify["left-inset"].connect (invalidate_and_queue_render);
         notify["right-inset"].connect (invalidate_and_queue_render);
-        notify["loading"].connect (invalidate_and_queue_render);
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
