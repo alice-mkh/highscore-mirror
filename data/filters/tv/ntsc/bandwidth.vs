@@ -28,13 +28,6 @@ void hs_main() {
 
   tapDistance = u_sourceSize.z * getScale() * u_colorburst.x * chroma_freq / bandwidth / float(TAPS * 2);
 
-  float sum = 0.0;
-
-  for (int i = 0; i <= TAPS; i++) {
-    taps[i] = blackman(TAPS - i);
-    sum += taps[i];
-  }
-
   for (int i = 0; i <= TAPS; i++)
-    taps[i] /= sum;
+    taps[i] = blackman(TAPS - i);
 }

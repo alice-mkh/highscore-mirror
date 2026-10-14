@@ -28,17 +28,10 @@ void hs_main() {
   for (int i = 0; i <= TAPS; i++)
     taps[i] /= sum;
 
-  sum = 0.0;
-
   for (int i = 0; i <= TAPS; i++) {
     if (Sharpness >= 1.0)
       taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 0.5);
     else
       taps[i] = mix(identity(i), taps[i], (1.0 - Sharpness) * 0.5);
-
-    sum += taps[i];
   }
-
-  for (int i = 0; i <= TAPS; i++)
-    taps[i] /= sum;
 }

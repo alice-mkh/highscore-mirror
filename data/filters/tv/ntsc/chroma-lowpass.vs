@@ -12,13 +12,6 @@ float gaussian(float x) {
 }
 
 void hs_main() {
-  float sum = 0.0;
-
-  for (int i = 0; i <= TAPS; i++) {
-    taps[i] = gaussian(float(i));
-    sum += taps[i];
-  }
-
   for (int i = 0; i <= TAPS; i++)
-    taps[i] /= sum;
+    taps[i] = gaussian(float(i));
 }
