@@ -4,7 +4,7 @@
 
 out float taps[TAPS + 1];
 
-#define SIGMA 4.0
+#define SIGMA 3.0
 #define invsqrsigma (1.0/(2.0*SIGMA*SIGMA))
 
 float gaussian(float x) {
