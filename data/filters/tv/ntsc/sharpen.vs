@@ -30,7 +30,7 @@ void hs_main() {
 
   for (int i = 0; i <= TAPS; i++) {
     if (Sharpness >= 1.0)
-      taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 0.5);
+      taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 2.0 / 3.0);
     else
       taps[i] = mix(identity(i), taps[i], (1.0 - Sharpness) * 0.5);
   }
