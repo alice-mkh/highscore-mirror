@@ -3,8 +3,6 @@
 
 uniform float Tint;
 
-in vec2 originalTexCoord;
-
 float getColorburstPhase() {
   vec2 pos = v_texCoord * u_originalSize.xy;
   float line = pos.y;

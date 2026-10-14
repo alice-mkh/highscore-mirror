@@ -115,14 +115,14 @@ Width=860px
 Height=100%
 Format=rgba16f
 Modulo=100
-Vertex=ntsc/colorburst-encode.vs
+Vertex=ntsc/colorburst.vs
 Fragment=ntsc/colorburst.fs
 
 [Pass 3]
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=ntsc/colorburst-encode.vs
+Vertex=ntsc/encode.vs
 Fragment=ntsc/encode.fs
 
 [Pass 4]

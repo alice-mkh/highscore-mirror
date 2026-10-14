@@ -2,6 +2,10 @@
 
 in vec2 originalTexCoord;
 
+#define TAPS 2
+
+in float taps[TAPS + 1];
+
 vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   uv.x = (floor(uv.x * size.x) + 0.5) * size.z;
 
@@ -41,31 +45,26 @@ vec4 getLinear(sampler2D tex, vec4 size, vec2 uv) {
   return ret;
 }
 
-vec4 getBlend(sampler2D tex, vec4 size, vec2 uv) {
-  vec2 dx = vec2(size.z * 0.5, 0.0);
+vec4 getGaussian(sampler2D tex, vec4 size, vec2 uv) {
+  vec4 ret = vec4(0.0);
+  float sum = 0.0;
 
-  // Make sure rainbowing is subtle on MD, and cancelled out entirely on 32X
-  // and Saturn
+  vec2 dx = vec2(size.z, 0.0);
 
-#if defined(PLATFORM_IS_MEGA_DRIVE_32X)
-  // https://www.youtube.com/watch?v=akqTMnm1v54
-  const float yStrength = 0.5;
-#elif defined(PLATFORM_IS_SEGA_SATURN)
-  // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
-  // Ideally also needs a comb filter
-  const float yStrength = 0.65;
-#else
-  // https://www.youtube.com/watch?v=j-G02cjXpZ0
-  // https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
-  // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
-  const float yStrength = 0.75;
-#endif
+  for (int i = 1; i <= 2; i++) {
+    vec4 tex1 = texture(tex, uv - dx * float(i));
+    vec4 tex2 = texture(tex, uv + dx * float(i));
 
-  return mix(
-    getTexel(tex, size, uv - dx),
-    getTexel(tex, size, uv + dx),
-    vec4(yStrength, 0.5, 0.5, 0.5)
-  );
+    ret += (tex1 + tex2) * taps[i];
+    sum += taps[i] * 2.0;
+  }
+
+  vec4 t = texture(tex, uv);
+
+  ret += t * taps[0];
+  sum += taps[0];
+
+  return vec4(ret.x / sum, t.yzw);
 }
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
@@ -100,7 +99,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   if (SignalType <= SIGNAL_COMPOSITE)
-    return getBlend(u_passOutputYUV, u_passOutputYUVSize, uv);
+    return getGaussian(u_passOutputYUV, u_passOutputYUVSize, uv);
   else if (u_region == REGION_PAL)
     return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
   else
