@@ -54,12 +54,10 @@ vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
     sum += taps[i] * 2.0;
   }
 
-  vec4 t = texture(tex, uv);
-
-  ret += t * taps[0];
+  ret += texture(tex, uv) * taps[0];
   sum += taps[0];
 
-  return vec4(ret.x / sum, t.yzw);
+  return ret / sum;
 }
 #endif
 
@@ -104,6 +102,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
   // 32X:
   // https://www.youtube.com/watch?v=akqTMnm1v54
+  // https://www.youtube.com/watch?v=RH_TcjpKdqo
   // Saturn:
   // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
   // Ideally also needs a comb filter
