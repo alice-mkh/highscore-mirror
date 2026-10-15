@@ -17,9 +17,11 @@
 
 #define TAPS 2
 #ifdef PLATFORM_IS_MEGA_DRIVE_32X
-#define CUTOFF vec2(0.25)
+#define CUTOFF_NTSC vec2(0.25)
+#define CUTOFF_PAL vec2(0.125)
 #else
-#define CUTOFF vec2(-1.0, 0.25)
+#define CUTOFF_NTSC vec2(-1.0, 0.25)
+#define CUTOFF_PAL vec2(0.125)
 #endif
 
 out vec2 taps[TAPS + 1];
@@ -42,10 +44,11 @@ void hs_main() {
   v_texCoord.x *= 1.0001;
 
 #if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
+  vec2 cutoff = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
   for (int i = 0; i <= TAPS; i++) {
     taps[i] = vec2(
-      CUTOFF.x < 0.0 ? identity(i) : lowpassHamming(i, TAPS, CUTOFF.x),
-      CUTOFF.y < 0.0 ? identity(i) : lowpassBlackman(i, TAPS, CUTOFF.y)
+      cutoff.x < 0.0 ? identity(i) : lowpassHamming(i, TAPS, cutoff.x),
+      cutoff.y < 0.0 ? identity(i) : lowpassBlackman(i, TAPS, cutoff.y)
     );
   }
 #endif
