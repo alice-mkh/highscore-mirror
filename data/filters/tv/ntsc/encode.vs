@@ -1,10 +1,15 @@
 #include "defs.inc"
-#include "funcs.inc"
 #include "scale.inc"
 
+#ifdef PLATFORM_IS_MEGA_DRIVE_32X
+#include "funcs.inc"
+
 #define TAPS 2
+#define CUTOFF 0.25
 
 out float taps[TAPS + 1];
+#endif
+
 out vec2 originalTexCoord;
 
 void hs_main() {
@@ -21,23 +26,8 @@ void hs_main() {
 
   v_texCoord.x *= 1.0001;
 
-  float cutoff;
-
-// Mega Drive:
-// https://www.youtube.com/watch?v=j-G02cjXpZ0
-// https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
-// https://www.chrismcovell.com/gotRGB/rgb_compare2.html
-// 32X:
-// https://www.youtube.com/watch?v=akqTMnm1v54
-// Saturn:
-// https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
-// Ideally also needs a comb filter
-#if defined(PLATFORM_IS_MEGA_DRIVE_32X)
-  cutoff = 0.25;
-#else
-  cutoff = (u_region == REGION_PAL) ? 0.75 : 0.5;
-#endif
-
+#ifdef PLATFORM_IS_MEGA_DRIVE_32X
   for (int i = 0; i <= TAPS; i++)
-    taps[i] = lowpassHamming(i, TAPS, cutoff);
+    taps[i] = lowpassHamming(i, TAPS, CUTOFF);
+#endif
 }

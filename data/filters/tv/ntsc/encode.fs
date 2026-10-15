@@ -2,9 +2,11 @@
 
 in vec2 originalTexCoord;
 
+#ifdef PLATFORM_IS_MEGA_DRIVE_32X
 #define TAPS 2
 
 in float taps[TAPS + 1];
+#endif
 
 vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   uv.x = (floor(uv.x * size.x) + 0.5) * size.z;
@@ -37,6 +39,7 @@ vec4 getQuilezRGB(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
+#ifdef PLATFORM_IS_MEGA_DRIVE_32X
 vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
   vec4 ret = vec4(0.0);
   float sum = 0.0;
@@ -58,6 +61,7 @@ vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
 
   return vec4(ret.x / sum, t.yzw);
 }
+#endif
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // Emulate a luma trap for platforms that have one, or use quilez filtering
@@ -79,7 +83,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
     vec2 dx = vec2(u_passOutputYUVSize.z * -0.425, 0.0);
 
-    return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv + dx);
+    return texture(u_passOutputYUV, uv + dx);
   } else {
     return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
   }
@@ -91,8 +95,19 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_PC_ENGINE)
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
-#else
+#elif defined(PLATFORM_IS_MEGA_DRIVE_32X)
   return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
+#else
+  // Mega Drive:
+  // https://www.youtube.com/watch?v=j-G02cjXpZ0
+  // https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
+  // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
+  // 32X:
+  // https://www.youtube.com/watch?v=akqTMnm1v54
+  // Saturn:
+  // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
+  // Ideally also needs a comb filter
+  return texture(u_passOutputYUV, uv);
 #endif
 }
 
