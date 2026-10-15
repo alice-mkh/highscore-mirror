@@ -2,10 +2,10 @@
 
 in vec2 originalTexCoord;
 
-#ifdef PLATFORM_IS_MEGA_DRIVE_32X
+#if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
 #define TAPS 2
 
-in float taps[TAPS + 1];
+in vec2 taps[TAPS + 1];
 #endif
 
 vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
@@ -39,25 +39,27 @@ vec4 getQuilezRGB(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
-#ifdef PLATFORM_IS_MEGA_DRIVE_32X
+#if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
 vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
-  vec4 ret = vec4(0.0);
-  float sum = 0.0;
+  vec3 ret = vec3(0.0);
+  vec2 sum = vec2(0.0);
 
   vec2 dx = vec2(size.z, 0.0);
 
   for (int i = 1; i <= TAPS; i++) {
-    vec4 tex1 = texture(tex, uv - dx * float(i));
-    vec4 tex2 = texture(tex, uv + dx * float(i));
+    vec3 tex1 = texture(tex, uv - dx * float(i)).xyz;
+    vec3 tex2 = texture(tex, uv + dx * float(i)).xyz;
 
-    ret += (tex1 + tex2) * taps[i];
+    ret += (tex1 + tex2) * taps[i].xyy;
     sum += taps[i] * 2.0;
   }
 
-  ret += texture(tex, uv) * taps[0];
+  vec4 t = texture(tex, uv);
+
+  ret += t.xyz * taps[0].xyy;
   sum += taps[0];
 
-  return ret / sum;
+  return vec4(ret / sum.xyy, t.w);
 }
 #endif
 
@@ -93,19 +95,9 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_PC_ENGINE)
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
-#elif defined(PLATFORM_IS_MEGA_DRIVE_32X)
+#elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
 #else
-  // Mega Drive:
-  // https://www.youtube.com/watch?v=j-G02cjXpZ0
-  // https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
-  // https://www.chrismcovell.com/gotRGB/rgb_compare2.html
-  // 32X:
-  // https://www.youtube.com/watch?v=akqTMnm1v54
-  // https://www.youtube.com/watch?v=RH_TcjpKdqo
-  // Saturn:
-  // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
-  // Ideally also needs a comb filter
   return texture(u_passOutputYUV, uv);
 #endif
 }
