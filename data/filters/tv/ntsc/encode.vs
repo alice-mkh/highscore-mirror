@@ -6,8 +6,21 @@
 out float taps[TAPS + 1];
 out vec2 originalTexCoord;
 
-float gaussian(float x, float sigma) {
-  return exp(-x*x/(2.0*sigma*sigma));
+float hamming(int n) {
+  float x = 2.0 * PI * float(n) / float(TAPS * 2);
+
+  return 0.54 - 0.46 * cos(x);
+}
+
+float sinc(float x) {
+  if (x == 0.0)
+    return 1.0;
+
+  return sin(x) / x;
+}
+
+float lowpassLuma(int i, float cutoff) {
+  return sinc(2.0 * PI * cutoff * float(i)) * hamming(i + TAPS);
 }
 
 void hs_main() {
@@ -24,7 +37,7 @@ void hs_main() {
 
   v_texCoord.x *= 1.0001;
 
-  float sigma;
+  float cutoff;
 
 // Mega Drive:
 // https://www.youtube.com/watch?v=j-G02cjXpZ0
@@ -36,11 +49,11 @@ void hs_main() {
 // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
 // Ideally also needs a comb filter
 #if defined(PLATFORM_IS_MEGA_DRIVE_32X)
-  sigma = 0.75;
+  cutoff = 0.25;
 #else
-  sigma = 0.5;
+  cutoff = (u_region == REGION_PAL) ? 0.75 : 0.5;
 #endif
 
   for (int i = 0; i <= TAPS; i++)
-    taps[i] = gaussian(float(i), sigma);
+    taps[i] = lowpassLuma(i, cutoff);
 }

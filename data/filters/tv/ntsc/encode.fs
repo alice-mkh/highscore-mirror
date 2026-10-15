@@ -37,21 +37,13 @@ vec4 getQuilezRGB(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
-vec4 getLinear(sampler2D tex, vec4 size, vec2 uv) {
-  vec4 ret = getTexel(tex, size, uv);
-
-  ret.x = texture(tex, uv).x;
-
-  return ret;
-}
-
-vec4 getGaussian(sampler2D tex, vec4 size, vec2 uv) {
+vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
   vec4 ret = vec4(0.0);
   float sum = 0.0;
 
   vec2 dx = vec2(size.z, 0.0);
 
-  for (int i = 1; i <= 2; i++) {
+  for (int i = 1; i <= TAPS; i++) {
     vec4 tex1 = texture(tex, uv - dx * float(i));
     vec4 tex2 = texture(tex, uv + dx * float(i));
 
@@ -68,6 +60,8 @@ vec4 getGaussian(sampler2D tex, vec4 size, vec2 uv) {
 }
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
+  // Emulate a luma trap for platforms that have one, or use quilez filtering
+  // otherwise. Not doing any filtering results in way too sharp edges.
 #ifdef PLATFORM_IS_ATARI_7800
   // The first tower in Tower Toppler is blueish grey (blue + orange
   // artifacting), not yellow nor blue, the second tower is red/orange (pink +
@@ -85,7 +79,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
     vec2 dx = vec2(u_passOutputYUVSize.z * -0.425, 0.0);
 
-    return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv + dx);
+    return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv + dx);
   } else {
     return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
   }
@@ -97,18 +91,8 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_PC_ENGINE)
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
-#elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
-  if (SignalType <= SIGNAL_COMPOSITE)
-    return getGaussian(u_passOutputYUV, u_passOutputYUVSize, uv);
-  else if (u_region == REGION_PAL)
-    return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
-  else
-    return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
 #else
-  if (u_region == REGION_PAL)
-    return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
-  else
-    return getLinear(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
 #endif
 }
 
