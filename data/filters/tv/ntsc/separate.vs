@@ -1,4 +1,5 @@
 #include "defs.inc"
+#include "funcs.inc"
 #include "scale.inc"
 
 #define TAPS 8
@@ -16,46 +17,20 @@ out vec2 filters[TAPS + 1];
 // Reference for the lowpass and bandpass filters
 // https://www.analog.com/media/en/technical-documentation/dsp-book/dsp_book_Ch16.pdf
 
-float blackman(int n) {
-  float x = 2.0 * PI * float(n) / float(TAPS * 2);
-
-  return 0.42 - 0.5 * cos(x) + 0.08 * cos(2.0 * x);
-}
-
-float hamming(int n) {
-  float x = 2.0 * PI * float(n) / float(TAPS * 2);
-
-  return 0.54 - 0.46 * cos(x);
-}
-
-float sinc(float x) {
-  if (x == 0.0)
-    return 1.0;
-
-  return sin(x) / x;
-}
-
 float lowpassLuma(int i, float cutoff) {
 #if YC_SEPARATION != YC_NOTCH
-  return (i == 0) ? 1.0 : 0.0;
+  return identity(i);
+#else
+  return lowpassHamming(i, TAPS, cutoff);
 #endif
-
-  return sinc(2.0 * PI * cutoff * float(i)) * hamming(i + TAPS);
 }
 
 float lowpassChroma(int i, float cutoff) {
 #if YC_SEPARATION == YC_COMB
-  return (i == 0) ? 1.0 : 0.0;
+  return identity(i);
+#else
+  return lowpassBlackman(i, TAPS, cutoff);
 #endif
-
-  return sinc(2.0 * PI * cutoff * float(i)) * blackman(i + TAPS);
-}
-
-float invert(float f, int i) {
-  if (i == 0)
-    return -f + 1.0;
-
-  return -f;
 }
 
 void hs_main() {

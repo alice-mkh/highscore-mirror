@@ -1,27 +1,18 @@
 #include "defs.inc"
+#include "funcs.inc"
 
 #define TAPS 8
+#define SIGMA 2.0
 
 out float taps[TAPS + 1];
 
 uniform float Sharpness;
 
-#define SIGMA 2.0
-#define invsqrsigma (1.0/(2.0*SIGMA*SIGMA))
-
-float gaussian(float x) {
-  return exp(-x*x*invsqrsigma);
-}
-
-float identity(int i) {
-  return (i == 0) ? 1.0 : 0.0;
-}
-
 void hs_main() {
   float sum = 0.0;
 
   for (int i = 0; i <= TAPS; i++) {
-    taps[i] = gaussian(float(i));
+    taps[i] = gaussian(float(i), SIGMA);
     sum += taps[i];
   }
 

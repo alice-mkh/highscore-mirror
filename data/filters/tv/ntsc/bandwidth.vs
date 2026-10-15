@@ -1,16 +1,11 @@
 #include "defs.inc"
+#include "funcs.inc"
 #include "scale.inc"
 
 #define TAPS 4
 
 out float taps[TAPS + 1];
 out vec2 tapDistance;
-
-float blackman(int n) {
-  float x = 2.0 * PI * float(n) / float(TAPS * 2);
-
-  return 0.42 - 0.5 * cos(x) + 0.08 * cos(2.0 * x);
-}
 
 void hs_main() {
   float chroma_freq = (u_region == REGION_PAL) ? 4.43361875 : 3.5795454545;
@@ -29,5 +24,5 @@ void hs_main() {
   tapDistance = u_sourceSize.z * getScale() * u_colorburst.x * chroma_freq / bandwidth / float(TAPS * 2);
 
   for (int i = 0; i <= TAPS; i++)
-    taps[i] = blackman(TAPS - i);
+    taps[i] = blackman(TAPS - i, TAPS);
 }
