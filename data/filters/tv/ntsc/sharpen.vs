@@ -2,7 +2,7 @@
 #include "funcs.inc"
 
 #define TAPS 8
-#define SIGMA 2.0
+#define SIGMA 1.75
 
 out float taps[TAPS + 1];
 
@@ -23,6 +23,6 @@ void hs_main() {
     if (Sharpness >= 1.0)
       taps[i] = 2.0 * identity(i) - taps[i] * sqrt((Sharpness - 1.0) * 2.0 / 3.0);
     else
-      taps[i] = mix(identity(i), taps[i], (1.0 - Sharpness) * 0.5);
+      taps[i] = mix(identity(i), taps[i], 1.0 - Sharpness);
   }
 }
