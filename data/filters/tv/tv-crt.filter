@@ -144,8 +144,8 @@ Fragment=ntsc/separate.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=ntsc/chroma-lowpass.vs
-Fragment=ntsc/chroma-lowpass.fs
+Vertex=ntsc/lowpass.vs
+Fragment=ntsc/lowpass.fs
 
 [Pass 7]
 Width=100%
