@@ -9,7 +9,7 @@ vec4 hs_main() {
     return texture(u_source, v_texCoord);
 
   vec2 ret = vec2(0.0);
-  vec2 sum = vec2(0.0);
+  float sum = 0.0;
 
   vec2 dx = vec2(u_sourceSize.z, 0.0);
 
