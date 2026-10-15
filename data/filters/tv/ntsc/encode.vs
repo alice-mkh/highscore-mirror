@@ -19,7 +19,7 @@
 #ifdef PLATFORM_IS_MEGA_DRIVE_32X
 #define CUTOFF vec2(0.25)
 #else
-#define CUTOFF vec2(0.0, 0.25)
+#define CUTOFF vec2(-1.0, 0.25)
 #endif
 
 out vec2 taps[TAPS + 1];
@@ -44,8 +44,8 @@ void hs_main() {
 #if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   for (int i = 0; i <= TAPS; i++) {
     taps[i] = vec2(
-      CUTOFF.x == 0.0 ? identity(i) : lowpassHamming(i, TAPS, CUTOFF.x),
-      CUTOFF.y == 0.0 ? identity(i) : lowpassBlackman(i, TAPS, CUTOFF.y)
+      CUTOFF.x < 0.0 ? identity(i) : lowpassHamming(i, TAPS, CUTOFF.x),
+      CUTOFF.y < 0.0 ? identity(i) : lowpassBlackman(i, TAPS, CUTOFF.y)
     );
   }
 #endif
