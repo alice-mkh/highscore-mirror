@@ -72,31 +72,31 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // - https://www.youtube.com/watch?v=VhROjEIFWd0
   // - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
   if (SignalType <= SIGNAL_COMPOSITE && u_region == REGION_NTSC) {
-    vec4 test = texture(u_passOutputYUV, uv);
+    vec4 test = texture(tex, uv);
 
     if (abs(test.y) < 0.01 && abs(test.z) < 0.01)
-      return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+      return getQuilez(tex, size, uv);
 
-    vec2 dx = vec2(u_passOutputYUVSize.z * -0.425, 0.0);
+    vec2 dx = vec2(size.z * -0.425, 0.0);
 
-    return texture(u_passOutputYUV, uv + dx);
+    return texture(tex, uv + dx);
   } else {
-    return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+    return getQuilez(tex, size, uv);
   }
 #elif defined(PLATFORM_IS_ATARI_2600)
-  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(tex, size, uv);
 #elif defined(PLATFORM_IS_MASTER_SYSTEM) || defined(PLATFORM_IS_SG1000)
-  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(tex, size, uv);
 #elif defined(PLATFORM_IS_NES)
-  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(tex, size, uv);
 #elif defined(PLATFORM_IS_PC_ENGINE)
-  return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getQuilez(tex, size, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
-  return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getLowpass(tex, size, uv);
 #elif defined(PLATFORM_IS_SUPER_NES)
-  return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
+  return getLowpass(tex, size, uv);
 #else
-  return texture(u_passOutputYUV, uv);
+  return texture(tex, uv);
 #endif
 }
 
