@@ -140,10 +140,12 @@ public class Highscore.SpringRevealer : Gtk.Widget {
             queue_allocate ();
         }
 
-        if (transition == CROSSFADE)
+        if (transition == CROSSFADE) {
+            child.opacity = animation.value.clamp (0, 1);
             queue_draw ();
-        else
+        } else {
             queue_resize ();
+        }
     }
 
     private void animation_done_cb () {
@@ -360,19 +362,4 @@ public class Highscore.SpringRevealer : Gtk.Widget {
 
         child.allocate (child_width, child_height, -1, transform);
    }
-
-    protected override void snapshot (Gtk.Snapshot snapshot) {
-        if (child == null || !child.should_layout () || !child.get_child_visible ())
-            return;
-
-        bool is_fade = animation.state == PLAYING && transition_type.is_fading ();
-
-        if (is_fade)
-            snapshot.push_opacity (animation.value.clamp (0, 1));
-
-        snapshot_child (child, snapshot);
-
-        if (is_fade)
-            snapshot.pop ();
-    }
 }

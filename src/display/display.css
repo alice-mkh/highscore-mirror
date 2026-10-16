@@ -104,19 +104,27 @@ notification-area {
   margin-bottom: 6px;
 }
 
+notification-popup {
+  margin: 6px 12px;
+  backdrop-filter: contrast(85%) saturate(130%) blur(15px);
+  border-radius: 12px;
+}
+
 notification-popup > .card {
   background-color: rgb(from var(--popover-bg-color) r g b / 55%);
   color: var(--popover-fg-color);
-  backdrop-filter: contrast(85%) saturate(130%) blur(15px);
-  margin: 6px 12px;
   padding: 12px;
   min-width: 300px;
+  border-radius: 12px;
 }
 
 @media (prefers-contrast: more) {
   notification-popup > .card {
-    background-color: var(--popover-bg-color);
     backdrop-filter: none;
+  }
+
+  notification-popup > .card {
+    background-color: var(--popover-bg-color);
   }
 }
 
