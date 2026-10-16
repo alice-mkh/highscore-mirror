@@ -144,7 +144,8 @@ public class Highscore.OverlayMenu : Adw.Bin {
             platform_prefix = null;
             platform_group = null;
 
-            root_page.set_platform_addin (null);
+            if (root_page != null)
+                root_page.set_platform_addin (null);
         }
 
         base.unmap ();
