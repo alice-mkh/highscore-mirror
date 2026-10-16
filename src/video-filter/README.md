@@ -88,6 +88,10 @@ Sources=https://example.org;
 # handling.
 # HandleColorburst=false
 
+# Whether the filter wants to handle pointer input. This will
+# allow access to the u_pointer uniform.
+# HandlePointer=false
+
 # Number of shader passes. Add a [Pass N] group for each of them, see [Pass 1]
 # below for an example. If not present, assume 1 pass
 # Passes=1
@@ -336,6 +340,9 @@ uniform float u_audioLevel;
 
 // Whether the overlay menu is open. Only available if HandleBlur=true is set.
 uniform bool u_blurred;
+
+// Pointer position. Only available if HandlePointer=true is set.
+uniform vec2 u_pointerPosition;
 ```
 
 # Macros

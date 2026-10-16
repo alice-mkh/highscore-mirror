@@ -172,6 +172,9 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private int last_frame_number;
 
+    private double pointer_x;
+    private double pointer_y;
+
     public GLDisplay (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
     }
@@ -240,6 +243,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         }
 
         auto_render = false;
+
+        pointer_x = pointer_y = -1;
     }
 
     ~GLDisplay () {
@@ -1061,6 +1066,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             int w = current_frame.framebuffers[i].width;
             int h = current_frame.framebuffers[i].height;
 
+            double screen_pointer_x, screen_pointer_y;
+
+            if (video_filter.handle_pointer) {
+                transform_coords_do (
+                    i, pointer_x, pointer_y,
+                    null, out screen_pointer_x, out screen_pointer_y
+                );
+            } else {
+                screen_pointer_x = screen_pointer_y = 0;
+            }
+
             VideoFilter.ScreenSpec size = {
                 w, h,
                 (int) Math.floor (result.width * w / (double) (
@@ -1076,6 +1092,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 mvp,
                 result.angle,
                 opacities[i],
+                screen_pointer_x, screen_pointer_y
             };
             specs += size;
         }
@@ -1741,8 +1758,26 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
 
         video_filter.invalidate_all ();
-
         invalidate_all_frames ();
         invalidate_and_queue_render ();
+    }
+
+    public void motion (double x, double y) {
+        pointer_x = x;
+        pointer_y = y;
+
+        if (video_filter == null && video_filter.handle_pointer) {
+            video_filter.invalidate_all ();
+            invalidate_all_frames ();
+            invalidate_and_queue_render ();
+        }
+    }
+
+    public void motion_leave () {
+        if (video_filter == null && video_filter.handle_pointer) {
+            video_filter.invalidate_all ();
+            invalidate_all_frames ();
+            invalidate_and_queue_render ();
+        }
     }
 }

@@ -51,6 +51,7 @@ public class Highscore.VideoFilterDescription : Object {
     public bool handle_color_correction { get; private set; }
     public bool handle_colorburst { get; private set; }
     public bool handle_blur { get; private set; }
+    public bool handle_pointer { get; private set; }
 
     private Pass[] passes;
     private Texture[] textures;
@@ -250,6 +251,11 @@ public class Highscore.VideoFilterDescription : Object {
                 handle_blur = keyfile.get_boolean ("Metadata", "HandleBlur");
             else
                 handle_blur = false;
+
+            if (keyfile.has_key ("Metadata", "HandlePointer"))
+                handle_pointer = keyfile.get_boolean ("Metadata", "HandlePointer");
+            else
+                handle_pointer = false;
 
             macros = try_parse_macros (keyfile, "Metadata");
 

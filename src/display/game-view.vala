@@ -196,6 +196,8 @@ public class Highscore.GameView : Adw.Bin {
 
     [GtkCallback]
     private void motion_cb (double x, double y) {
+        display.motion (x, y);
+
         if (uses_pointer && active_screen_id == null) {
             var screen = display.find_screen (x, y);
             if (screen != null)
@@ -210,6 +212,8 @@ public class Highscore.GameView : Adw.Bin {
 
     [GtkCallback]
     private void motion_leave_cb () {
+        display.motion_leave ();
+
         if (uses_pointer && active_screen_id == null)
             update_cursor (DEFAULT);
 

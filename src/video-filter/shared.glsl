@@ -50,6 +50,10 @@ uniform vec3 u_colorburst;
 uniform bool u_blurred;
 #endif
 
+#ifdef HANDLE_POINTER
+uniform vec2 u_pointerPosition;
+#endif
+
 #define FIELD_ODD 0
 #define FIELD_EVEN 1
 

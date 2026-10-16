@@ -99,6 +99,10 @@ public class Highscore.VideoFilter : Object {
         get { return description.handle_colorburst; }
     }
 
+    public bool handle_pointer {
+        get { return description.handle_pointer; }
+    }
+
     private class FrameData {
         public GLFramebuffer?[] screens;
         public Hs.InterlacingMode interlacing_mode;
@@ -115,6 +119,8 @@ public class Highscore.VideoFilter : Object {
         public float angle;
         public float aspect_ratio;
         public double opacity;
+        public double pointer_x;
+        public double pointer_y;
     }
 
     private class PassScreenData {
@@ -332,6 +338,9 @@ public class Highscore.VideoFilter : Object {
             if (description.handle_colorburst)
                 builder.append ("#define HANDLE_COLORBURST\n");
 
+            if (description.handle_pointer)
+                builder.append ("#define HANDLE_POINTER\n");
+
             builder.append ("\n");
 
             if (platform != UNKNOWN) {
@@ -486,6 +495,8 @@ public class Highscore.VideoFilter : Object {
         Graphene.Matrix mvp;
         float angle;
         double opacity;
+        double pointer_x;
+        double pointer_y;
     }
 
     public void set_screens (
@@ -505,6 +516,8 @@ public class Highscore.VideoFilter : Object {
             screens[i].angle = (float) (screen_specs[i].angle * Math.PI / 180.0);
             screens[i].aspect_ratio = (float) screen_specs[i].aspect_ratio;
             screens[i].opacity = screen_specs[i].opacity;
+            screens[i].pointer_x = screen_specs[i].pointer_x;
+            screens[i].pointer_y = screen_specs[i].pointer_y;
 
             this.scale = scale;
 
@@ -822,6 +835,15 @@ public class Highscore.VideoFilter : Object {
 
         if (description.handle_blur)
             shader.set_uniform_bool ("u_blurred", blurred);
+
+        if (description.handle_pointer) {
+            Graphene.Vec2 pointer_vec = {};
+            pointer_vec.init (
+                (float)screen_data.pointer_x, (float) screen_data.pointer_y
+            );
+
+            shader.set_uniform_vec2 ("u_pointerPosition", pointer_vec);
+        }
 
         unowned var settings = description.get_settings ();
         foreach (unowned var setting in settings) {
