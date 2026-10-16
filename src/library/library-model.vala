@@ -41,6 +41,10 @@ public class Highscore.LibraryModel : Object, ListModel {
     }
 
     public uint insert_sorted (Object item, CompareDataFunc<Object> compare_func) {
-        return games.insert_sorted (item, compare_func);
+        uint ret = games.insert_sorted (item, compare_func);
+
+        items_changed (ret, 0, 1);
+
+        return ret;
     }
 }
