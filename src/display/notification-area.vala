@@ -15,10 +15,11 @@ public class Highscore.NotificationArea : Adw.Bin {
     }
 
     public void add (NotificationPopup popup) {
-        var inner_revealer = new Revealer () {
+        var inner_revealer = new SpringRevealer () {
             child = popup,
             transition_type = SLIDE_LEFT,
-            transition_duration = 200,
+            transition_damping = 0.75,
+            transition_stiffness = 500,
             halign = END,
         };
 
@@ -46,13 +47,13 @@ public class Highscore.NotificationArea : Adw.Bin {
                 if (first)
                     outer_revealer.transition_duration = 200;
 
-                update_transition (inner_revealer);
+                update_transition (inner_revealer, false);
                 inner_revealer.reveal_child = true;
             }
         });
 
         popup.dismissed.connect (() => {
-            update_transition (inner_revealer);
+            update_transition (inner_revealer, true);
             inner_revealer.reveal_child = false;
         });
 
@@ -70,10 +71,15 @@ public class Highscore.NotificationArea : Adw.Bin {
         can_target = n_popups > 0;
     }
 
-    private void update_transition (Revealer revealer) {
-        if (WidgetUtils.get_reduce_motion (revealer))
+    private void update_transition (SpringRevealer revealer, bool hiding) {
+        if (WidgetUtils.get_reduce_motion (revealer)) {
             revealer.transition_type = CROSSFADE;
-        else
+            revealer.transition_damping = 1;
+        } else {
             revealer.transition_type = SLIDE_LEFT;
+            revealer.transition_damping = 0.75;
+        }
+
+        revealer.transition_clamp = hiding;
     }
 }

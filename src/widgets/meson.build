@@ -15,6 +15,7 @@ highscore_sources += files([
   'scalable-image.vala',
   'scaling-nav-view.vala',
   'slider-row.vala',
+  'spring-revealer.vala',
   'starred-indicator.vala',
   'switch-icon.vala',
 ])
