@@ -1,7 +1,6 @@
 #include "defs.inc"
 #include "scale.inc"
 
-#if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
 #include "funcs.inc"
 
 // Mega Drive:
@@ -16,16 +15,18 @@
 // Ideally also needs a comb filter
 
 #define TAPS 2
-#ifdef PLATFORM_IS_MEGA_DRIVE_32X
+#if defined(PLATFORM_IS_MEGA_DRIVE_32X)
 #define CUTOFF_NTSC vec2(0.25)
 #define CUTOFF_PAL vec2(0.125)
+#elif defined(PLATFORM_IS_SUPER_NES)
+#define CUTOFF_NTSC vec2(-1.0, 0.25)
+#define CUTOFF_PAL vec2(-1.0, 0.25)
 #else
 #define CUTOFF_NTSC vec2(-1.0, 0.25)
 #define CUTOFF_PAL vec2(0.125)
 #endif
 
 out vec2 taps[TAPS + 1];
-#endif
 
 out vec2 originalTexCoord;
 
@@ -43,7 +44,6 @@ void hs_main() {
 
   v_texCoord.x *= 1.0001;
 
-#if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   vec2 cutoff = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
   for (int i = 0; i <= TAPS; i++) {
     taps[i] = vec2(
@@ -51,5 +51,4 @@ void hs_main() {
       cutoff.y < 0.0 ? identity(i) : lowpassBlackman(i, TAPS, cutoff.y)
     );
   }
-#endif
 }

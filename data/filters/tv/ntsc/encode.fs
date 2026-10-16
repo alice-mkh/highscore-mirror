@@ -2,11 +2,9 @@
 
 in vec2 originalTexCoord;
 
-#if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
 #define TAPS 2
 
 in vec2 taps[TAPS + 1];
-#endif
 
 vec4 getTexel(sampler2D tex, vec4 size, vec2 uv) {
   uv.x = (floor(uv.x * size.x) + 0.5) * size.z;
@@ -39,7 +37,6 @@ vec4 getQuilezRGB(sampler2D tex, vec4 size, vec2 uv) {
   return texture(tex, uv);
 }
 
-#if defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
 vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
   vec3 ret = vec3(0.0);
   vec2 sum = vec2(0.0);
@@ -61,7 +58,6 @@ vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
 
   return vec4(ret / sum.xyy, t.w);
 }
-#endif
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // Emulate a luma trap for platforms that have one, or use quilez filtering
@@ -96,6 +92,8 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 #elif defined(PLATFORM_IS_PC_ENGINE)
   return getQuilez(u_passOutputYUV, u_passOutputYUVSize, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
+  return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
+#elif defined(PLATFORM_IS_SUPER_NES)
   return getLowpass(u_passOutputYUV, u_passOutputYUVSize, uv);
 #else
   return texture(u_passOutputYUV, uv);
