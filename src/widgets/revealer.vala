@@ -119,6 +119,9 @@ public class Highscore.Revealer : Gtk.Widget {
     }
 
     private void animation_cb (double value) {
+        if (child == null)
+            return;
+
         var transition = get_effective_transition ();
 
         if (value > 0.0 && !child.get_child_visible ()) {
