@@ -207,7 +207,9 @@ private class Highscore.GameCover : Gtk.Widget {
         if ((orientation == HORIZONTAL) == width_for_height)
             natural = for_size >= 0 ? for_size : 64;
         else
-            natural = int.min (minimum, 64);
+            natural = 64;
+
+        natural = int.max (minimum, natural);
 
         minimum_baseline = natural_baseline = -1;
     }
