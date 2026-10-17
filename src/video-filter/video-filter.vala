@@ -343,11 +343,18 @@ public class Highscore.VideoFilter : Object {
 
             builder.append ("\n");
 
-            if (platform != UNKNOWN) {
+            for (int p = VideoFilterPlatform.UNKNOWN; p < VideoFilterPlatform.N_PLATFORMS; p++) {
+                var platform = (VideoFilterPlatform) p;
                 builder.append_printf (
-                    "#define PLATFORM_IS_%s\n\n", platform.get_macro_name ()
+                    "#define PLATFORM_%s %d\n", platform.get_macro_name (), p
                 );
             }
+
+            builder.append ("\n");
+
+            builder.append_printf (
+                "#define PLATFORM PLATFORM_%s\n\n", platform.get_macro_name ()
+            );
 
             builder.append ("#line 1 0\n");
             builder.append (shared);
@@ -408,6 +415,7 @@ public class Highscore.VideoFilter : Object {
             }
 
             sources += builder.free_and_steal ();
+
             sources += "#ifdef VERTEX\n\n";
             sources += data.vertex;
             sources += "\n\n#else // FRAGMENT\n\n";

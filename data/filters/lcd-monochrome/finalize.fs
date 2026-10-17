@@ -13,7 +13,7 @@ in vec2 integerSize;
 #define SHADOW_OFFSET vec2(0.0, 1.0)
 #define SHADOW_STRENGTH 0.4
 
-#if defined(PLATFORM_IS_GAME_BOY) || defined(PLATFORM_IS_GAME_BOY_POCKET)
+#if PLATFORM == PLATFORM_GAME_BOY || PLATFORM ==  PLATFORM_GAME_BOY_POCKET
 #define OUTPUT_GAMMA 2.2
 #else
 #define OUTPUT_GAMMA 1.0
@@ -39,7 +39,7 @@ vec4 hs_main() {
     gridOpacity = inputData.g * gridStrength;
 
   vec3 color = bgColor;
-#ifndef PLATFORM_IS_GAME_BOY_LIGHT
+#if PLATFORM != PLATFORM_GAME_BOY_LIGHT
   vec2 shadowOffset = mat2(
     cos(u_rotationAngle), -sin(u_rotationAngle),
     sin(u_rotationAngle),  cos(u_rotationAngle)
@@ -51,7 +51,7 @@ vec4 hs_main() {
   color = mix(color, vec3(0.0), shadowOpacity);
 #endif
 
-#ifdef PLATFORM_IS_NEO_GEO_POCKET
+#if PLATFORM == PLATFORM_NEO_GEO_POCKET
   color = mix(color, fgColor, mix(gridOpacity, 1.0, pixelOpacity));
 #else
   color = mix(color, fgColor, mix(0.0, 1.0 - gridOpacity, pixelOpacity));

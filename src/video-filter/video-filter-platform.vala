@@ -48,6 +48,8 @@ public enum Highscore.VideoFilterPlatform {
     WONDERSWAN,
     WONDERSWAN_COLOR;
 
+    public const int N_PLATFORMS = (WONDERSWAN_COLOR + 1);
+
     public VideoFilterCategory get_category () {
         switch (this) {
             case ATARI_2600:
@@ -175,7 +177,7 @@ public enum Highscore.VideoFilterPlatform {
             case WONDERSWAN_COLOR:
                 return "WONDERSWAN_COLOR";
             case UNKNOWN:
-                return "";
+                return "UNKNOWN";
             default:
                 assert_not_reached ();
         }

@@ -62,7 +62,7 @@ vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // Emulate a luma trap for platforms that have one, or use quilez filtering
   // otherwise. Not doing any filtering results in way too sharp edges.
-#ifdef PLATFORM_IS_ATARI_7800
+#if PLATFORM == PLATFORM_ATARI_7800
   // The first tower in Tower Toppler is blueish grey (blue + orange
   // artifacting), not yellow nor blue, the second tower is red/orange (pink +
   // orange artifacting), but the Broken Path is green even though the stripes
@@ -83,19 +83,19 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   } else {
     return getQuilez(tex, size, uv);
   }
-#elif defined(PLATFORM_IS_ATARI_2600)
+#elif PLATFORM == PLATFORM_ATARI_2600
   return getQuilez(tex, size, uv);
-#elif defined(PLATFORM_IS_MASTER_SYSTEM) || defined(PLATFORM_IS_SG1000)
+#elif PLATFORM == PLATFORM_MASTER_SYSTEM || PLATFORM == PLATFORM_SG1000
   return getQuilez(tex, size, uv);
-#elif defined(PLATFORM_IS_NES)
+#elif PLATFORM == PLATFORM_NES
   return getQuilez(tex, size, uv);
-#elif defined(PLATFORM_IS_PC_ENGINE)
+#elif PLATFORM == PLATFORM_PC_ENGINE
   return getQuilez(tex, size, uv);
-#elif defined(PLATFORM_IS_MEGA_DRIVE) && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD
+#elif PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD
   return getQuilez(tex, size, uv);
-#elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
+#elif PLATFORM == PLATFORM_MEGA_DRIVE || PLATFORM == PLATFORM_MEGA_DRIVE_32X || PLATFORM == PLATFORM_SEGA_SATURN
   return getLowpass(tex, size, uv);
-#elif defined(PLATFORM_IS_SUPER_NES)
+#elif PLATFORM == PLATFORM_SUPER_NES
   return getLowpass(tex, size, uv);
 #else
   return texture(tex, uv);
