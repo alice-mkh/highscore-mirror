@@ -22,8 +22,8 @@
 #define CUTOFF_NTSC vec2(-1.0, 0.4)
 #define CUTOFF_PAL vec2(-1.0, 0.4)
 #elif defined(PLATFORM_IS_MEGA_DRIVE) && MEGA_DRIVE_MODEL == MD_MODEL_2
-#define CUTOFF_NTSC vec2(0.45, 0.3)
-#define CUTOFF_PAL vec2(0.45, 0.3)
+#define CUTOFF_NTSC vec2(0.4, 0.3)
+#define CUTOFF_PAL vec2(0.4, 0.3)
 #else
 #define CUTOFF_NTSC vec2(-1.0, 0.3)
 #define CUTOFF_PAL vec2(0.5, 0.3)
