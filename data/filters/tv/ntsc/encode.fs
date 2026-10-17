@@ -2,7 +2,7 @@
 
 in vec2 originalTexCoord;
 
-#define TAPS 2
+#define TAPS 4
 
 in vec2 taps[TAPS + 1];
 

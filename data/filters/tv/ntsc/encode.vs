@@ -14,16 +14,16 @@
 // https://youtu.be/f_OchOV_WDg?si=HYe6NeWTB96GkkGk&t=1150
 // Ideally also needs a comb filter
 
-#define TAPS 2
+#define TAPS 4
 #if defined(PLATFORM_IS_MEGA_DRIVE_32X)
-#define CUTOFF_NTSC vec2(0.25)
-#define CUTOFF_PAL vec2(0.125)
+#define CUTOFF_NTSC vec2(0.3)
+#define CUTOFF_PAL vec2(0.3)
 #elif defined(PLATFORM_IS_SUPER_NES)
-#define CUTOFF_NTSC vec2(-1.0, 0.25)
-#define CUTOFF_PAL vec2(-1.0, 0.25)
+#define CUTOFF_NTSC vec2(-1.0, 0.4)
+#define CUTOFF_PAL vec2(-1.0, 0.4)
 #else
-#define CUTOFF_NTSC vec2(-1.0, 0.25)
-#define CUTOFF_PAL vec2(0.125)
+#define CUTOFF_NTSC vec2(-1.0, 0.15)
+#define CUTOFF_PAL vec2(0.5, 0.15)
 #endif
 
 out vec2 taps[TAPS + 1];
