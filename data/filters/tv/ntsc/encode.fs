@@ -79,7 +79,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
 
     vec2 dx = vec2(size.z * -0.425, 0.0);
 
-    return texture(tex, uv + dx);
+    return getLowpass(tex, size, uv + dx);
   } else {
     return getQuilez(tex, size, uv);
   }
@@ -91,8 +91,8 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getQuilez(tex, size, uv);
 #elif defined(PLATFORM_IS_PC_ENGINE)
   return getQuilez(tex, size, uv);
-#elif defined(PLATFORM_IS_MEGA_DRIVE) && MEGA_DRIVE_MODEL == MD_MODEL_1
-  return getTexel(tex, size, uv);
+#elif defined(PLATFORM_IS_MEGA_DRIVE) && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD
+  return getQuilez(tex, size, uv);
 #elif defined(PLATFORM_IS_MEGA_DRIVE) || defined(PLATFORM_IS_MEGA_DRIVE_32X) || defined(PLATFORM_IS_SEGA_SATURN)
   return getLowpass(tex, size, uv);
 #elif defined(PLATFORM_IS_SUPER_NES)
