@@ -10,5 +10,10 @@ uniform int SignalType;
 #define YC_SUBTRACT 1
 #define YC_NOTCH 2
 #define YC_COMB 3
-
 #define YC_SEPARATION YC_SUBTRACT
+
+#define MD_MODEL_1 1
+#define MD_MODEL_2 2
+#define MD_32X 3
+#define MD_GENERIC 4
+#define MEGA_DRIVE_MODEL MD_GENERIC
