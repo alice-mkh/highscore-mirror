@@ -93,12 +93,8 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   return getQuilez(tex, size, uv);
 #elif PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD
   return getQuilez(tex, size, uv);
-#elif PLATFORM == PLATFORM_MEGA_DRIVE || PLATFORM == PLATFORM_MEGA_DRIVE_32X || PLATFORM == PLATFORM_SEGA_SATURN
-  return getLowpass(tex, size, uv);
-#elif PLATFORM == PLATFORM_SUPER_NES
-  return getLowpass(tex, size, uv);
 #else
-  return texture(tex, uv);
+  return getLowpass(tex, size, uv);
 #endif
 }
 
