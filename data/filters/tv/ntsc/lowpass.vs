@@ -1,30 +1,20 @@
 #include "defs.inc"
 #include "funcs.inc"
+#include "scale.inc"
 
 #define TAPS 8
-#define LUMA_CUTOFF 0.4
-#define CHROMA_CUTOFF 0.035
 
-out vec2 taps[TAPS + 1];
+#define NTSC_LOWER 0.5
+#define PAL_LOWER 0.5
+
+out float taps[TAPS + 1];
 
 void hs_main() {
-  for (int i = 0; i <= TAPS; i++) {
-    float luma, chroma;
+  if (SignalType == SIGNAL_RGB)
+    return;
 
-#if YC_SEPARATION == YC_SUBTRACT
-    if (SignalType > SIGNAL_COMPOSITE)
-      luma = identity(i);
-    else
-      luma = lowpassHamming(i, TAPS, LUMA_CUTOFF);
-#else
-    luma = identity(i);
-#endif
+  float cutoff = (u_region == REGION_PAL ? PAL_LOWER : NTSC_LOWER) / u_colorburst.x / getScale();
 
-    if (SignalType == SIGNAL_RGB)
-      chroma = identity(i);
-    else
-      chroma = lowpassBlackman(i, TAPS, CHROMA_CUTOFF);
-
-    taps[i] = vec2(luma, chroma);
-  }
+  for (int i = 0; i <= TAPS; i++)
+    taps[i] = lowpassBlackman(i, TAPS, cutoff);
 }

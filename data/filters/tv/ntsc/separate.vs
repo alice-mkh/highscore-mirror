@@ -6,32 +6,16 @@
 
 out vec2 filters[TAPS + 1];
 
-#define NTSC_LOWER 0.64
-#define NTSC_UPPER 1.2
-#define NTSC_UPPER_RF 1.0
+#define NTSC_LOWER 0.56
+#define NTSC_UPPER 1.65
+#define NTSC_UPPER_RF 1.2
 
-#define PAL_LOWER 0.8
-#define PAL_UPPER 1.0
-#define PAL_UPPER_RF 0.9
+#define PAL_LOWER 0.65
+#define PAL_UPPER 1.1
+#define PAL_UPPER_RF 1.0
 
 // Reference for the lowpass and bandpass filters
 // https://www.analog.com/media/en/technical-documentation/dsp-book/dsp_book_Ch16.pdf
-
-float lowpassLuma(int i, float cutoff) {
-#if YC_SEPARATION != YC_NOTCH
-  return identity(i);
-#else
-  return lowpassHamming(i, TAPS, cutoff);
-#endif
-}
-
-float lowpassChroma(int i, float cutoff) {
-#if YC_SEPARATION == YC_COMB
-  return identity(i);
-#else
-  return lowpassBlackman(i, TAPS, cutoff);
-#endif
-}
 
 void hs_main() {
   if (SignalType > SIGNAL_SVIDEO)
@@ -56,9 +40,9 @@ void hs_main() {
   for (int i = 0; i <= TAPS; i++) {
     // We create a bandpass filter from 2 lowpass filters
     tmp[i] = vec3(
-      lowpassLuma(i, lower),
-      lowpassChroma(i, lower),
-      lowpassChroma(i, upper)
+      lowpassHamming(i, TAPS, lower),
+      lowpassBlackman(i, TAPS, lower),
+      lowpassBlackman(i, TAPS, upper)
     );
     sum += tmp[i];
   }

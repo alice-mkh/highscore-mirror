@@ -25,19 +25,12 @@ vec4 separateNotch(vec2 colorburst) {
 
   yc /= sum;
 
-  float multiplier;
-
-  if (SignalType == SIGNAL_RF)
-    multiplier = 1.2;
-  else if (u_region == REGION_PAL)
-    multiplier = 0.9;
-  else
-    multiplier = 0.7;
+  float multiplier = (SignalType == SIGNAL_RF) ? 1.25 : 1.0;
 
   return vec4(yc.x, -yc.y * colorburst * multiplier, 0.0);
 }
 
-#if YC_SEPARATION == YC_COMB
+#ifdef YC_COMB
 vec4 comb(float signal1, float signal2, vec2 colorburst) {
   float luma = (signal1 + signal2) / 2.0;
   float chroma = (signal1 - signal2);
@@ -74,7 +67,7 @@ vec4 hs_main() {
     return vec4(signal.x, signal.y * colorburst * (u_region == REGION_PAL ? 4.5 : 3.0), 0.0);
   }
 
-#if YC_SEPARATION == YC_COMB
+#ifdef YC_COMB
   return separateComb(colorburst);
 #else
   return separateNotch(colorburst);
