@@ -59,6 +59,13 @@ vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
   return vec4(ret / sum.xyy, t.w);
 }
 
+#define NO_LUMA_TRAP PLATFORM == PLATFORM_ATARI_2600 || \
+                     PLATFORM == PLATFORM_MASTER_SYSTEM || \
+                     PLATFORM == PLATFORM_NES || \
+                     PLATFORM == PLATFORM_PC_ENGINE || \
+                     PLATFORM == PLATFORM_SG1000 || \
+                    (PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD)
+
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // Emulate a luma trap for platforms that have one, or use quilez filtering
   // otherwise. Not doing any filtering results in way too sharp edges.
@@ -83,15 +90,7 @@ vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   } else {
     return getQuilez(tex, size, uv);
   }
-#elif PLATFORM == PLATFORM_ATARI_2600
-  return getQuilez(tex, size, uv);
-#elif PLATFORM == PLATFORM_MASTER_SYSTEM || PLATFORM == PLATFORM_SG1000
-  return getQuilez(tex, size, uv);
-#elif PLATFORM == PLATFORM_NES
-  return getQuilez(tex, size, uv);
-#elif PLATFORM == PLATFORM_PC_ENGINE
-  return getQuilez(tex, size, uv);
-#elif PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD
+#elif NO_LUMA_TRAP
   return getQuilez(tex, size, uv);
 #else
   return getLowpass(tex, size, uv);
