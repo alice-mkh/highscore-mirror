@@ -39,23 +39,22 @@ Color correction:
 
 ## Porting
 
-If you're porting this filter to RetroArch or other shader APIs, there are a few
-caveats.
+This filter relies **heavily** on Highscore features that AFAIA aren't available
+anywhere else. As such, there are some caveats when porting it to RetroArch or
+any other shader API.
 
 ### Platform and region
 
-This filter relies on the frontend reporting the current platform (e.g. NES,
-Mega Drive etc) and region (NTSC/PAL). These will need to be converted into
-settings. This is used to apply platform-specific color correction (Mega Drive,
-SMS, PC Engine) and luma/chroma preprocessing (determines the amount of
-artifacting).
+Platform-specific color correction and luma/chroma lowpass filtering relies on
+the filter knowing the current game's platform, so it will need to be
+converted into a setting or split into multiple filters.
 
 ### Colorburst
 
 In Highscore the cores provide the colorburst information for every field:
 chroma cycle length in pixels, per-line and per-frame offsets, as well as whether
 the V phase changes from field to field in PAL (encoded as the integer part of
-the field offset). I suggest to handle this together with platform/region
+the field offset). I recommend to handle this as part of the platform/region
 settings.
 
 Here are typical colorburst sequences for currently supported platforms:
