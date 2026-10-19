@@ -50,11 +50,13 @@ void hs_main() {
 
   v_texCoord.x *= 1.0001;
 
-  vec2 cutoff = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
-  for (int i = 0; i <= TAPS; i++) {
-    taps[i] = vec2(
-      cutoff.x < 0.0 ? identity(i) : lowpassHamming(i, TAPS, cutoff.x),
-      cutoff.y < 0.0 ? identity(i) : lowpassBlackman(i, TAPS, cutoff.y)
-    );
+  if (SignalType <= SIGNAL_COMPOSITE) {
+    vec2 cutoff = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
+    for (int i = 0; i <= TAPS; i++) {
+      taps[i] = vec2(
+        cutoff.x < 0.0 ? identity(i) : lowpassHamming(i, TAPS, cutoff.x),
+        cutoff.y < 0.0 ? identity(i) : lowpassBlackman(i, TAPS, cutoff.y)
+      );
+    }
   }
 }
