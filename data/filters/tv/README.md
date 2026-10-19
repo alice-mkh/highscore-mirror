@@ -260,6 +260,17 @@ Highscore allows filters to read the current audio levels, and RF noise
 alternates between random noise and rolling diagonal bars depending on it. This
 feature will likely have to be removed entirely.
 
+### Nintendo 64
+
+The filter expects the native 640x240 resolution for N64 (640x288 for PAL),
+which is rarely available for some reason. ParaLLEl-RDP outputs a 640x480 image,
+stretching it vertically, and GLideN64 upscales the game to 640x480 by default;
+neither of these options will look right.
+
+GLideN64 in 320x240 will look passable (provided the color cycle length is
+divided by 2), but it will break whenever the game switches to interlaced
+output, such as in Bomber's Notebook in Majora's Mask.
+
 ## Reference footage
 
 ### Atari 2600
