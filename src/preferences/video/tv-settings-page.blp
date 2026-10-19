@@ -37,6 +37,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
 
       Adw.PreferencesGroup {
         sensitive: bind template.use-defaults inverted;
+        title: _("Connection");
 
         Adw.ComboRow {
           title: _("Signal");
@@ -65,6 +66,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
 
       Adw.PreferencesGroup {
         sensitive: bind template.use-defaults inverted;
+        title: _("Picture");
 
         $HighscoreSliderRow {
           title: _("Brightness");
@@ -119,7 +121,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
-          visible: bind template.is-rgb inverted;
+          sensitive: bind template.is-rgb inverted;
           title: _("Tint");
           subtitle: _("Only applies to NTSC games");
           show-mark: true;
@@ -140,7 +142,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         title: _("CRT");
 
         Adw.ComboRow {
-          title: _("Mask Type");
+          title: _("Mask");
           selected: bind template.crt-mask bidirectional;
           expression: expr $get_mask_name(item as <EnumListItem>.value) as <string>;
 
@@ -150,7 +152,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
-          title: _("Line Weight");
+          title: _("Line Thickness");
           show-mark: true;
           mark: 0.5;
 
