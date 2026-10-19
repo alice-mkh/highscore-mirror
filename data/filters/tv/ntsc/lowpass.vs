@@ -4,8 +4,8 @@
 
 #define TAPS 8
 
-#define NTSC_LOWER 0.4
-#define PAL_LOWER 0.5
+#define NTSC_LOWER 0.2
+#define PAL_LOWER 0.2
 
 out float taps[TAPS + 1];
 
