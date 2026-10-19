@@ -267,9 +267,9 @@ which is rarely available for some reason. ParaLLEl-RDP outputs a 640x480 image,
 stretching it vertically, and GLideN64 upscales the game to 640x480 by default;
 neither of these options will look right.
 
-GLideN64 in 320x240 will look passable (provided the color cycle length is
+GLideN64 in 320x240 will look passable (provided the chroma cycle length is
 divided by 2), but it will break whenever the game switches to interlaced
-output, such as in Bomber's Notebook in Majora's Mask.
+output, such as in Bombers' Notebook in Majora's Mask.
 
 ## Reference footage
 
