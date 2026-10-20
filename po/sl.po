@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-12 12:04+0000\n"
-"PO-Revision-Date: 2026-10-12 22:44+0200\n"
+"POT-Creation-Date: 2026-10-19 23:07+0000\n"
+"PO-Revision-Date: 2026-10-20 10:43+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1144,7 +1144,7 @@ msgid "Switches"
 msgstr "Stikala"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:109
+#: src/preferences/video/tv-settings-page.blp:111
 msgid "Color"
 msgstr "Barva"
 
@@ -2727,51 +2727,59 @@ msgstr "Nastavitve televizorja"
 msgid "Use Defaults"
 msgstr "Uporabi privzete nastavitve"
 
-#: src/preferences/video/tv-settings-page.blp:42
+#: src/preferences/video/tv-settings-page.blp:40
+msgid "Connection"
+msgstr "Povezava"
+
+#: src/preferences/video/tv-settings-page.blp:43
 msgid "Signal"
 msgstr "Signal"
 
-#: src/preferences/video/tv-settings-page.blp:53
+#: src/preferences/video/tv-settings-page.blp:54
 msgid "Noise"
 msgstr "Šum"
 
-#: src/preferences/video/tv-settings-page.blp:70
+#: src/preferences/video/tv-settings-page.blp:69
+msgid "Picture"
+msgstr "Slika"
+
+#: src/preferences/video/tv-settings-page.blp:72
 msgid "Brightness"
 msgstr "Svetlost"
 
-#: src/preferences/video/tv-settings-page.blp:83
+#: src/preferences/video/tv-settings-page.blp:85
 msgid "Contrast"
 msgstr "Kontrast"
 
-#: src/preferences/video/tv-settings-page.blp:96
+#: src/preferences/video/tv-settings-page.blp:98
 msgid "Sharpness"
 msgstr "Ostrina"
 
-#: src/preferences/video/tv-settings-page.blp:123
+#: src/preferences/video/tv-settings-page.blp:125
 msgid "Tint"
 msgstr "Obarvanost"
 
-#: src/preferences/video/tv-settings-page.blp:124
+#: src/preferences/video/tv-settings-page.blp:126
 msgid "Only applies to NTSC games"
 msgstr "Velja samo za igre NTSC"
 
-#: src/preferences/video/tv-settings-page.blp:140
+#: src/preferences/video/tv-settings-page.blp:142
 msgid "CRT"
 msgstr "Televizor (CRT)"
 
-#: src/preferences/video/tv-settings-page.blp:143
-msgid "Mask Type"
-msgstr "Vrsta maske"
+#: src/preferences/video/tv-settings-page.blp:145
+msgid "Mask"
+msgstr "Maska"
 
-#: src/preferences/video/tv-settings-page.blp:153
-msgid "Line Weight"
+#: src/preferences/video/tv-settings-page.blp:155
+msgid "Line Thickness"
 msgstr "Debelina črte"
 
-#: src/preferences/video/tv-settings-page.blp:169
+#: src/preferences/video/tv-settings-page.blp:171
 msgid "Interlacing"
 msgstr "Prepletanje"
 
-#: src/preferences/video/tv-settings-page.blp:172
+#: src/preferences/video/tv-settings-page.blp:174
 msgid "Blend Fields"
 msgstr "Zlivaj sličice"
 
