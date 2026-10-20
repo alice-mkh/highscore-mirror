@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-12 12:04+0000\n"
-"PO-Revision-Date: 2026-10-12 17:52+0300\n"
+"POT-Creation-Date: 2026-10-19 23:07+0000\n"
+"PO-Revision-Date: 2026-10-20 13:18+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -24,7 +24,7 @@ msgstr ""
 #: src/library/library-page.blp:114 src/runner/process/main.vala:14
 #: src/main-window.blp:5 src/main-window.vala:83 src/standalone-window.blp:5
 msgid "Highscore"
-msgstr " Highscore"
+msgstr "Highscore"
 
 #: data/app.drey.Highscore.desktop.in.in:3
 msgid "Retro game player"
@@ -1148,7 +1148,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:109
+#: src/preferences/video/tv-settings-page.blp:111
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -2488,7 +2488,6 @@ msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
 
 #: src/preferences/cores/core-license-dialog.blp:24
-#| msgid "%s License"
 msgid "License Text"
 msgstr "Текст ліцензійної угоди"
 
@@ -2526,8 +2525,6 @@ msgid "Drop Firmware to Install"
 msgstr "Скиньте мікропрограму для встановлення"
 
 #: src/preferences/firmware/preferences-firmware-page.blp:30
-#| msgctxt "keyboard label"
-#| msgid "Page Up"
 msgid "Pages"
 msgstr "Сторінки"
 
@@ -2732,51 +2729,61 @@ msgstr "Параметри ТБ"
 msgid "Use Defaults"
 msgstr "Типові значення"
 
-#: src/preferences/video/tv-settings-page.blp:42
+#: src/preferences/video/tv-settings-page.blp:40
+#| msgid "Collections"
+msgid "Connection"
+msgstr "З'єднання"
+
+#: src/preferences/video/tv-settings-page.blp:43
 msgid "Signal"
 msgstr "Сигнал"
 
-#: src/preferences/video/tv-settings-page.blp:53
+#: src/preferences/video/tv-settings-page.blp:54
 msgid "Noise"
 msgstr "Шум"
 
-#: src/preferences/video/tv-settings-page.blp:70
+#: src/preferences/video/tv-settings-page.blp:69
+msgid "Picture"
+msgstr "Зображення"
+
+#: src/preferences/video/tv-settings-page.blp:72
 msgid "Brightness"
 msgstr "Яскравість"
 
-#: src/preferences/video/tv-settings-page.blp:83
+#: src/preferences/video/tv-settings-page.blp:85
 msgid "Contrast"
 msgstr "Контрастність"
 
-#: src/preferences/video/tv-settings-page.blp:96
+#: src/preferences/video/tv-settings-page.blp:98
 msgid "Sharpness"
 msgstr "Різкість"
 
-#: src/preferences/video/tv-settings-page.blp:123
+#: src/preferences/video/tv-settings-page.blp:125
 msgid "Tint"
 msgstr "Зміна відтінку"
 
-#: src/preferences/video/tv-settings-page.blp:124
+#: src/preferences/video/tv-settings-page.blp:126
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
-#: src/preferences/video/tv-settings-page.blp:140
+#: src/preferences/video/tv-settings-page.blp:142
 msgid "CRT"
 msgstr "ЕПТ"
 
-#: src/preferences/video/tv-settings-page.blp:143
-msgid "Mask Type"
-msgstr "Тип маски"
+#: src/preferences/video/tv-settings-page.blp:145
+#| msgid "Dot Mask"
+msgid "Mask"
+msgstr "Маска"
 
-#: src/preferences/video/tv-settings-page.blp:153
-msgid "Line Weight"
+#: src/preferences/video/tv-settings-page.blp:155
+msgid "Line Thickness"
 msgstr "Товщина ліній"
 
-#: src/preferences/video/tv-settings-page.blp:169
+#: src/preferences/video/tv-settings-page.blp:171
 msgid "Interlacing"
 msgstr "Черезрядковість"
 
-#: src/preferences/video/tv-settings-page.blp:172
+#: src/preferences/video/tv-settings-page.blp:174
 msgid "Blend Fields"
 msgstr "Змішати поля"
 
@@ -3465,6 +3472,12 @@ msgstr "Не вдалося додати гру: %s"
 #: src/standalone-window.vala:133
 msgid "Game Added"
 msgstr "Додано гру"
+
+#~ msgid "Mask Type"
+#~ msgstr "Тип маски"
+
+#~ msgid "Line Weight"
+#~ msgstr "Товщина ліній"
 
 #~ msgid "Only applies to interlaced video"
 #~ msgstr "Стосується лише черезрядкового відео"
@@ -4610,9 +4623,6 @@ msgstr "Додано гру"
 #~ msgstr ""
 #~ "Встановіть ігри або додайте каталоги, у яких зберігаються ігри, до ваших "
 #~ "джерел пошуку."
-
-#~ msgid "Collections"
-#~ msgstr "Збірки"
 
 #~ msgid "Rename Collection"
 #~ msgstr "Перейменувати збірку"
