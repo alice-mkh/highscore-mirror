@@ -18,7 +18,7 @@ out vec2 filters[TAPS + 1];
 // https://www.analog.com/media/en/technical-documentation/dsp-book/dsp_book_Ch16.pdf
 
 void hs_main() {
-  if (SignalType > SIGNAL_SVIDEO)
+  if (SignalType > SIGNAL_SVIDEO || u_colorburst.x <= 0.0)
     return;
 
   float lowerBase, upperBase;

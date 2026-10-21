@@ -67,6 +67,9 @@ vec4 hs_main() {
     return vec4(signal.x, signal.y * colorburst * (u_region == REGION_PAL ? 4.5 : 3.0), 0.0);
   }
 
+  if (u_colorburst.x <= 0.0)
+    return vec4(texture(u_source, v_texCoord).x, 0.0, 0.0, 0.0);
+
 #ifdef YC_COMB
   return separateComb(colorburst);
 #else
