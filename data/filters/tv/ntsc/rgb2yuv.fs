@@ -51,15 +51,8 @@ vec3 get_rgb(vec2 uv) {
 
 
 vec4 hs_main() {
-  if (SignalType == SIGNAL_RGB) {
-    vec3 rgb = texture(u_source, v_texCoord).rgb;
-
-    // Simulate grayscale when the colorburst is off
-    if (u_colorburst.x < -0.25)
-      rgb = vec3(rgb2yuv(rgb).x);
-
-    return vec4(rgb, 0.0);
-  }
+  if (SignalType == SIGNAL_RGB)
+    return texture(u_source, v_texCoord);
 
   vec3 col = rgb2yuv(get_rgb(v_texCoord));
 
