@@ -96,7 +96,7 @@ Here are typical colorburst sequences for currently supported platforms:
   <tr>
     <td>PAL, 320px</td>
     <td>(3/2, 0, 0)<br>(3/2, 0, 1)</td>
-    <td rowspan="2">V phase changes only after even fields whn interlaced.</td>
+    <td rowspan="2">V phase changes only after odd fields whn interlaced.</td>
   </tr>
   <tr>
     <td>PAL, 256px</td>
@@ -117,7 +117,7 @@ Here are typical colorburst sequences for currently supported platforms:
     <td rowspan="4">Super NES</td>
     <td>NTSC, 256px</td>
     <td>(3/2, -1/3, 0/3)<br/>(3/2, -1/3, 1/3)</td>
-    <td rowspan="4">When interlaced, phase only rotates after even fields.</td>
+    <td rowspan="4">When interlaced, phase only rotates after odd fields.</td>
   </tr>
   <tr>
     <td>NTSC, 512px</td>
@@ -132,14 +132,10 @@ Here are typical colorburst sequences for currently supported platforms:
     <td>(12/5, -1/6, 0)</td>
   </tr>
   <tr>
-    <td rowspan="3">Nintendo 64</td>
+    <td rowspan="2">Nintendo 64</td>
     <td>NTSC</td>
     <td>(17/5, 1/2, 0/2)<br/>(17/5, 1/2, 1/2)</td>
-    <td rowspan="2">Assumes 640px width output.</td>
-  </tr>
-  <tr>
-    <td>NTSC (interlaced)</td>
-    <td>(17/5, 1/2, 0/4)<br/>(17/5, 1/2, 3/4)<br/>(17/5, 1/2, 2/4)<br/>(17/5, 1/2, 1/4)</td>
+    <td rowspan="2">Assumes 640px width output. When interlaced, phase only rotates after odd fields. Heavily varies per game for PAL, see <a href="https://n64brew.dev/wiki/Video_Interface">VI documentation</a> for how exactly it's calculated. The sequence here is an example with default leap values listed there.</td>
   </tr>
   <tr>
     <td>PAL</td>
@@ -164,7 +160,6 @@ Here are typical colorburst sequences for currently supported platforms:
         (14/5, 3/4, 1.517858)<br/>
         (14/5, 3/4, 0.714286)
     </td>
-    <td>Heavily varies per game, see <a href="https://n64brew.dev/wiki/Video_Interface">VI documentation</a> for how exactly it's calculated. The sequence here is an example with default leap values listed there.</td>
   </tr>
   <tr>
     <td rowspan="3">PC Engine</td>
@@ -181,22 +176,14 @@ Here are typical colorburst sequences for currently supported platforms:
     <td>(3, 1/2, 1/4)<br/>(3, 1/2, 3/4)</td>
   </tr>
   <tr>
-    <td rowspan="4">PlayStation</td>
+    <td rowspan="2">PlayStation</td>
     <td>NTSC</td>
     <td>(w*3/512, 1/2, 0/2)<br/>(w*3/512, 1/2, 1/2)</td>
-    <td rowspan="4">Cycle length is calculated from the current width (w). Possible values: 256px, 320px, 384px, 512px, 640px. Unverified.</td>
-  </tr>
-  <tr>
-    <td>NTSC (interlaced)</td>
-    <td>(w*3/512, 1/2, 0/4)<br/>(w*3/512, 1/2, 1/4)<br/>(w*3/512, 1/2, 2/4)<br/>(w*3/512, 1/2, 3/4)</td>
+    <td rowspan="2">Cycle length is calculated from the current width (w). Possible values: 256px, 320px, 384px, 512px, 640px. When interlaced, phase only rotates after odd fields. Unverified.</td>
   </tr>
   <tr>
     <td>PAL</td>
     <td>(w*3/640, 1/4, 0/4)<br/>(w*3/640, 1/4, 1/4)<br/>(w*3/640, 1/4, 2/4)<br/>(w*3/640, 1/4, 3/4)</td>
-  </tr>
-  <tr>
-    <td>PAL (interlaced)</td>
-    <td>(w*3/640, 1/4, 0/8)<br/>(w*3/640, 1/4, 1/8)<br/>(w*3/640, 1/4, 2/8)<br/>(w*3/640, 1/4, 3/8)<br/>(w*3/640, 1/4, 4/8)<br/>(w*3/640, 1/4, 5/8)<br/>(w*3/640, 1/4, 6/8)<br/>(w*3/640, 1/4, 7/8)</td>
   </tr>
   <tr>
     <td rowspan="2">Sega Master System</td>
@@ -221,22 +208,14 @@ Here are typical colorburst sequences for currently supported platforms:
     <td>I don't know how its PAL output looks like, but <a href="https://segaretro.org/SG-1000#Technical_specifications">the specs</a> look identical to SMS.</td>
   </tr>
   <tr>
-    <td rowspan="4">Sega Saturn</td>
+    <td rowspan="2">Sega Saturn</td>
     <td>NTSC</td>
     <td>(w*3/512, 1/2, 0/2)<br/>(w*3/512, 1/2, 1/2)</td>
-    <td rowspan="4">Cycle length is calculated from the current width (w). Possible values: 320px, 341px, 640px, 704px. Unverified.</td>
-  </tr>
-  <tr>
-    <td>NTSC (interlaced)</td>
-    <td>(w*3/512, 1/2, 0/4)<br/>(w*3/512, 1/2, 1/4)<br/>(w*3/512, 1/2, 2/4)<br/>(w*3/512, 1/2, 3/4)</td>
+    <td rowspan="2">Cycle length is calculated from the current width (w). Possible values: 320px, 341px, 640px, 704px. When interlaced, phase only rotates after odd fields. Unverified.</td>
   </tr>
   <tr>
     <td>PAL</td>
     <td>(w*3/640, 1/4, 0/4)<br/>(w*3/640, 1/4, 1/4)<br/>(w*3/640, 1/4, 2/4)<br/>(w*3/640, 1/4, 3/4)</td>
-  </tr>
-  <tr>
-    <td>PAL (interlaced)</td>
-    <td>(w*3/640, 1/4, 0/8)<br/>(w*3/640, 1/4, 1/8)<br/>(w*3/640, 1/4, 2/8)<br/>(w*3/640, 1/4, 3/8)<br/>(w*3/640, 1/4, 4/8)<br/>(w*3/640, 1/4, 5/8)<br/>(w*3/640, 1/4, 6/8)<br/>(w*3/640, 1/4, 7/8)</td>
   </tr>
 </table>
 
