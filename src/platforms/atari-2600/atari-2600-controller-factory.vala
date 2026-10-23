@@ -105,7 +105,7 @@ private class Highscore.Atari2600.JoystickController : BaseController {
     }
 
     protected override void write_state (Hs.InputState* state) {
-        if (player >= Hs.ATARI_2600_MAX_PLAYERS)
+        if (player >= Hs.ATARI_2600_MAX_PLAYERS * 2)
             return;
 
         uint32 buttons = 0;
@@ -138,7 +138,7 @@ private class Highscore.Atari2600.TwoButtonController : JoystickController {
     }
 
     protected override void write_state (Hs.InputState* state) {
-        if (player >= Hs.ATARI_2600_MAX_PLAYERS)
+        if (player >= Hs.ATARI_2600_MAX_PLAYERS * 2)
             return;
 
         base.write_state (state);
@@ -167,7 +167,7 @@ private class Highscore.Atari2600.ThreeButtonController : TwoButtonController {
     }
 
     protected override void write_state (Hs.InputState* state) {
-        if (player >= Hs.ATARI_2600_MAX_PLAYERS)
+        if (player >= Hs.ATARI_2600_MAX_PLAYERS * 2)
             return;
 
         base.write_state (state);
@@ -234,7 +234,7 @@ private class Highscore.Atari2600.DrivingController : BaseController {
     }
 
     protected override void write_state (Hs.InputState* state) {
-        if (player >= Hs.ATARI_2600_MAX_PLAYERS)
+        if (player >= Hs.ATARI_2600_MAX_PLAYERS * 2)
             return;
 
         state->atari_2600.driving_axis[player] = knob.get_delta ();
