@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-12 22:32+0000\n"
-"PO-Revision-Date: 2026-10-13 08:16+0800\n"
+"POT-Creation-Date: 2026-10-19 23:07+0000\n"
+"PO-Revision-Date: 2026-10-23 09:26+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1129,7 +1129,7 @@ msgid "Switches"
 msgstr "开关"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:109
+#: src/preferences/video/tv-settings-page.blp:111
 msgid "Color"
 msgstr "彩色"
 
@@ -2704,51 +2704,59 @@ msgstr "TV 设置"
 msgid "Use Defaults"
 msgstr "使用默认值"
 
-#: src/preferences/video/tv-settings-page.blp:42
+#: src/preferences/video/tv-settings-page.blp:40
+msgid "Connection"
+msgstr "连接"
+
+#: src/preferences/video/tv-settings-page.blp:43
 msgid "Signal"
 msgstr "信号"
 
-#: src/preferences/video/tv-settings-page.blp:53
+#: src/preferences/video/tv-settings-page.blp:54
 msgid "Noise"
 msgstr "噪点"
 
-#: src/preferences/video/tv-settings-page.blp:70
+#: src/preferences/video/tv-settings-page.blp:69
+msgid "Picture"
+msgstr "画面"
+
+#: src/preferences/video/tv-settings-page.blp:72
 msgid "Brightness"
 msgstr "亮度"
 
-#: src/preferences/video/tv-settings-page.blp:83
+#: src/preferences/video/tv-settings-page.blp:85
 msgid "Contrast"
 msgstr "对比度"
 
-#: src/preferences/video/tv-settings-page.blp:96
+#: src/preferences/video/tv-settings-page.blp:98
 msgid "Sharpness"
 msgstr "锐度"
 
-#: src/preferences/video/tv-settings-page.blp:123
+#: src/preferences/video/tv-settings-page.blp:125
 msgid "Tint"
 msgstr "色调"
 
-#: src/preferences/video/tv-settings-page.blp:124
+#: src/preferences/video/tv-settings-page.blp:126
 msgid "Only applies to NTSC games"
 msgstr "仅应用于 NTSC 游戏"
 
-#: src/preferences/video/tv-settings-page.blp:140
+#: src/preferences/video/tv-settings-page.blp:142
 msgid "CRT"
 msgstr "CRT"
 
-#: src/preferences/video/tv-settings-page.blp:143
-msgid "Mask Type"
-msgstr "荫罩类型"
+#: src/preferences/video/tv-settings-page.blp:145
+msgid "Mask"
+msgstr "荫罩"
 
-#: src/preferences/video/tv-settings-page.blp:153
-msgid "Line Weight"
-msgstr "线条权重"
+#: src/preferences/video/tv-settings-page.blp:155
+msgid "Line Thickness"
+msgstr "线宽"
 
-#: src/preferences/video/tv-settings-page.blp:169
+#: src/preferences/video/tv-settings-page.blp:171
 msgid "Interlacing"
 msgstr "交错"
 
-#: src/preferences/video/tv-settings-page.blp:172
+#: src/preferences/video/tv-settings-page.blp:174
 msgid "Blend Fields"
 msgstr "混合域"
 
@@ -3426,6 +3434,12 @@ msgstr "添加游戏失败：%s"
 #: src/standalone-window.vala:133
 msgid "Game Added"
 msgstr "游戏已添加"
+
+#~ msgid "Mask Type"
+#~ msgstr "荫罩类型"
+
+#~ msgid "Line Weight"
+#~ msgstr "线条权重"
 
 #~ msgid "Only applies to interlaced video"
 #~ msgstr "仅应用于隔行扫描视频"
@@ -4441,9 +4455,6 @@ msgstr "游戏已添加"
 #~ msgid ""
 #~ "Install games or add directories containing games to your search sources."
 #~ msgstr "安装游戏或将包含游戏的目录添加到您的搜索源。"
-
-#~ msgid "Collections"
-#~ msgstr "游戏集"
 
 #~ msgid "_Import Save Data…"
 #~ msgstr "导入存档数据(_I)…"
