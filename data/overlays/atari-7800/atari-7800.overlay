@@ -2,11 +2,11 @@
 Name=Atari 7800
 Layouts=landscape;landscape-notch;portrait;portrait-tall;portrait-large;portrait-large-short;landscape-large;
 
-[Control one]
+[Control left]
 Hitbox=round
 ID=left
 
-[Control two]
+[Control right]
 Hitbox=round
 ID=right
 
@@ -28,7 +28,7 @@ Controls=joystick;pause;
 [Plane right]
 XAlign=1.0
 YAlign=0.8
-Controls=one;two;select;reset;left-difficulty;right-difficulty;
+Controls=left;right;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
 
 
@@ -47,7 +47,7 @@ Controls=joystick;pause;
 [Plane right-notch]
 XAlign=1.0
 YAlign=0.8
-Controls=one;two;select;reset;left-difficulty;right-difficulty;
+Controls=left;right;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
 
 
@@ -62,7 +62,7 @@ Suffix=-portrait
 
 [Plane portrait:bottom]
 YAlign=1.0
-Controls=joystick;one;two;pause;select;reset;left-difficulty;right-difficulty;
+Controls=joystick;left;right;pause;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
 
 
@@ -77,7 +77,7 @@ Suffix=-portrait
 
 [Plane bottom-tall]
 YAlign=1.0
-Controls=joystick;one;two;pause;select;reset;left-difficulty;right-difficulty;
+Controls=joystick;left;right;pause;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
 
 
@@ -93,7 +93,7 @@ Suffix=-wide
 [Plane portrait-large:bottom]
 YAlign=1.0
 MinScale=0.5
-Controls=joystick;one;two;pause;select;reset;left-difficulty;right-difficulty;
+Controls=joystick;left;right;pause;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
 
 
@@ -109,7 +109,7 @@ Suffix=-wide
 [Plane bottom-short]
 YAlign=1.0
 MinScale=0.5
-Controls=joystick;one;two;pause;select;reset;left-difficulty;right-difficulty;
+Controls=joystick;left;right;pause;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
 
 
@@ -130,5 +130,5 @@ Controls=joystick;pause;
 XAlign=1.0
 YAlign=1.0
 MaxScale=1.6
-Controls=one;two;select;reset;left-difficulty;right-difficulty;
+Controls=left;right;select;reset;left-difficulty;right-difficulty;
 Decorations=difficulty-label;
