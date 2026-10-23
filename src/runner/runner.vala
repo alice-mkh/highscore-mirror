@@ -31,7 +31,7 @@ public class Highscore.Runner : Object {
     public bool uses_pointer { get; private set; }
     public bool running { get; private set; }
     public bool paused { get; private set; }
-    public bool loading { get; private set; }
+    public bool loading { get; private set; default = true; }
     public ScreenSet screen_set { get; private set; }
 
     public PerformanceInfo? performance { get; private set; }
@@ -60,7 +60,7 @@ public class Highscore.Runner : Object {
     private bool changing_render_mode;
 
     private File save_location;
-    private bool loading_state;
+    private Snapshot? loading_state;
 
     private Screen[] screens;
     private CursorType[] screen_cursors;
@@ -160,6 +160,8 @@ public class Highscore.Runner : Object {
         update_pointer_input ();
 
         if (will_show_snapshot) {
+            loading_state = initial_snapshot;
+
             uint active_length = 0;
 
             for (uint i = 0; i < initial_snapshot.get_n_controllers (); i++) {
@@ -170,11 +172,6 @@ public class Highscore.Runner : Object {
                 } else {
                     input_handler.reset_controller (i);
                 }
-
-                var disabled_controls = initial_snapshot.get_disabled_controls (i);
-
-                foreach (var control in disabled_controls)
-                    input_handler.set_control_enabled (i, control, false);
 
                 controls_enabled_changed (i);
             }
@@ -341,7 +338,9 @@ public class Highscore.Runner : Object {
     private void handle_redraw (int which) {
         redraw_idle_ids[which] = 0;
 
-        if (loading_state || changing_render_mode)
+        // We don't want to redraw the game while loading the state, except the
+        // initial load where we want to get a frame asap
+        if ((loading_state != null && !loading) || changing_render_mode)
             return;
 
         var video_buffer = video_buffers[which];
@@ -495,6 +494,12 @@ public class Highscore.Runner : Object {
 
         input_handler.start ();
 
+        loading_state = null;
+        loading = false;
+
+        for (uint i = 0; i < get_n_players (); i++)
+            controls_enabled_changed (i);
+
         game.start_playing ();
     }
 
@@ -592,7 +597,7 @@ public class Highscore.Runner : Object {
             return false;
 
         try {
-            loading_state = true;
+            loading_state = snapshot;
 
             loading_snapshot (snapshot);
 
@@ -643,7 +648,10 @@ public class Highscore.Runner : Object {
                 }
             }
         } finally {
-            loading_state = false;
+            loading_state = null;
+
+            for (uint i = 0; i < get_n_players (); i++)
+                controls_enabled_changed (i);
         }
 
         input_handler.stop_rumble ();
@@ -753,6 +761,15 @@ public class Highscore.Runner : Object {
     }
 
     public bool get_control_enabled (uint player, string control) {
+        if (loading_state != null) {
+            if (get_controller (player).get_control (control) == null)
+                return false;
+
+            var disabled_controls = loading_state.get_disabled_controls (player);
+
+            return !(control in disabled_controls);
+        }
+
         return input_handler.get_control_enabled (player, control);
     }
 

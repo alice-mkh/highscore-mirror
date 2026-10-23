@@ -499,13 +499,9 @@ public class Highscore.GameView : Adw.Bin {
             if (player < 0)
                 return false;
 
-            if (previewed_snapshot != null) {
-                var disabled_controls = previewed_snapshot.get_disabled_controls (player);
+            var parts = control.split (":", 2);
 
-                return !(control in disabled_controls);
-            }
-
-            return runner.get_control_enabled (player, control);
+            return runner.get_control_enabled (player, parts[0]);
         });
 
         touch_overlay.clear_touch_controls.connect (() => {
