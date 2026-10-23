@@ -495,6 +495,9 @@ public class Highscore.GameView : Adw.Bin {
         });
 
         touch_overlay.get_control_enabled.connect (control => {
+            if (unlikely (runner == null))
+                return false;
+
             int player = get_touch_player ();
             if (player < 0)
                 return false;
