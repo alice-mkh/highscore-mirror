@@ -14,6 +14,7 @@ public class Highscore.SnapshotManager : Object {
     public bool readonly { get; construct; }
 
     public Snapshot? quick_load_snapshot { get; set; }
+    public Snapshot? undo_snapshot { get; set; }
 
     private ListStore snapshots;
 
@@ -266,7 +267,9 @@ public class Highscore.SnapshotManager : Object {
             snapshot.dir.get_basename (), name, reason.to_string ()
         );
 
-        if (reason == MANUAL || reason == QUICK_SAVE || reason == RESTART)
+        if (reason == LOAD || reason == RESTART)
+            undo_snapshot = snapshot;
+        else if (reason == MANUAL || reason == QUICK_SAVE)
             quick_load_snapshot = snapshot;
 
         var latest_dir = get_save_dir ().get_child ("latest");
@@ -339,6 +342,9 @@ public class Highscore.SnapshotManager : Object {
 
         if (snapshot == quick_load_snapshot)
            quick_load_snapshot = null;
+
+        if (snapshot == undo_snapshot)
+           undo_snapshot = null;
 
         yield snapshot.delete_files ();
 

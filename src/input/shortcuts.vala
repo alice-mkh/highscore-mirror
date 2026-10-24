@@ -10,6 +10,10 @@ namespace Highscore.Shortcuts {
         shortcut.activate.connect (load_cb);
         controller.add_control ("shortcuts", shortcut);
 
+        shortcut = new ButtonControl ("undo", _("Undo Load / Restart"));
+        shortcut.activate.connect (undo_cb);
+        controller.add_control ("shortcuts", shortcut);
+
         shortcut = new ButtonControl ("fast-forward", _("Fast Forward"));
         shortcut.activate.connect (fast_forward_cb);
         controller.add_control ("shortcuts", shortcut);
@@ -35,6 +39,13 @@ namespace Highscore.Shortcuts {
 
         if (pressed && runner != null && runner.running && !runner.paused)
             runner.quick_load ();
+    }
+
+    private void undo_cb (Control control, bool pressed) {
+        var runner = control.section.controller.runner;
+
+        if (pressed && runner != null && runner.running && !runner.paused)
+            runner.undo ();
     }
 
     private void fast_forward_cb (Control control, bool pressed) {

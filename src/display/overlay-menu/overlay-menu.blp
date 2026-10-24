@@ -59,6 +59,12 @@ menu menu {
       label: _("R_estart");
       action: "game.restart";
     }
+
+    item {
+      label: _("_Undo Restart");
+      action: "game.undo-restart";
+      hidden-when: "action-disabled";
+    }
   }
 
   section {
@@ -70,6 +76,12 @@ menu menu {
     item {
       label: _("Quick _Load");
       action: "game.quick-load";
+    }
+
+    item {
+      label: _("_Undo Load");
+      action: "game.undo-load";
+      hidden-when: "action-disabled";
     }
   }
 

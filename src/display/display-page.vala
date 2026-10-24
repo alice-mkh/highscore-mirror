@@ -245,13 +245,20 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private void update_actions () {
         bool error = stack.visible_child_name == "error";
         bool has_quick_load = snapshot_manager != null && snapshot_manager.quick_load_snapshot != null;
+        bool has_undo = snapshot_manager != null && snapshot_manager.undo_snapshot != null;
+        bool undo_is_restart = false;
 
-        action_set_enabled ("game.restart",    !loading && !error);
-        action_set_enabled ("game.quick-save", !loading && !error);
-        action_set_enabled ("game.quick-load", !loading && !error && has_quick_load);
-        action_set_enabled ("game.snapshots",  !loading && !error);
-        action_set_enabled ("game.screenshot", !loading && !error);
-        action_set_enabled ("game.properties", !loading && !error);
+        if (has_undo)
+            undo_is_restart = (snapshot_manager.undo_snapshot.reason == RESTART);
+
+        action_set_enabled ("game.restart",           !loading && !error);
+        action_set_enabled ("game.quick-save",        !loading && !error);
+        action_set_enabled ("game.quick-load",        !loading && !error && has_quick_load);
+        action_set_enabled ("game.undo-load",         !loading && !error && has_undo && !undo_is_restart);
+        action_set_enabled ("game.undo-restart",      !loading && !error && has_undo && undo_is_restart);
+        action_set_enabled ("game.snapshots",         !loading && !error);
+        action_set_enabled ("game.screenshot",        !loading && !error);
+        action_set_enabled ("game.properties",        !loading && !error);
         action_set_enabled ("game.toggle-fullscreen", !loading && !error);
     }
 
@@ -401,10 +408,20 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
     }
 
-    private async void load (Snapshot snapshot, SnapshotList? snapshot_list) {
+    private async void undo () {
+        var snapshot = snapshot_manager.undo_snapshot;
+        if (snapshot == null)
+            return;
+
+        yield load (snapshot, null, false);
+
+        snapshot_manager.undo_snapshot = null;
+    }
+
+    private async void load (Snapshot snapshot, SnapshotList? snapshot_list, bool save_first) {
         bool saved_undo = false;
 
-        if (snapshot_list == null || !snapshot_list.has_just_saved ()) {
+        if (save_first && (snapshot_list == null || !snapshot_list.has_just_saved ())) {
             try {
                 yield snapshot_manager.save_snapshot (runner, this, LOAD);
                 saved_undo = true;
@@ -505,7 +522,19 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             var snapshot = self.snapshot_manager.quick_load_snapshot;
             if (snapshot != null)
-                self.load.begin (snapshot, null, self.close_menu);
+                self.load.begin (snapshot, null, true, self.close_menu);
+        });
+
+        install_action ("game.undo-load", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.undo.begin (self.close_menu);
+        });
+
+        install_action ("game.undo-restart", null, widget => {
+            var self = widget as DisplayPage;
+
+            self.undo.begin (self.close_menu);
         });
 
         install_action ("game.snapshots", null, widget => {
@@ -690,6 +719,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (snapshot_manager == null) {
             snapshot_manager = new SnapshotManager (game);
             snapshot_manager.notify["quick-load-snapshot"].connect (update_actions);
+            snapshot_manager.notify["undo-snapshot"].connect (update_actions);
         }
 
         Hs.CoreDescriptor? core = null;
@@ -880,6 +910,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         runner.quick_load.connect (() => {
             activate_action ("game.quick-load", null);
+        });
+
+        runner.undo.connect (() => {
+            undo.begin (close_menu);
         });
 
         runner.screenshot.connect (() => {
@@ -1147,7 +1181,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             }
         });
         snapshot_list.load.connect (snapshot => {
-            load.begin (snapshot, snapshot_list);
+            load.begin (snapshot, snapshot_list, true);
             snapshot_manager.quick_load_snapshot = snapshot;
         });
 
