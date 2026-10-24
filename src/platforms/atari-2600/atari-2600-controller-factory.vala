@@ -27,6 +27,8 @@ private class Highscore.Atari2600.BaseController : Highscore.Controller {
         reset.activate.connect (reset_cb);
 
         add_controls ("system", tv_type, left_difficulty, right_difficulty, select, reset, null);
+
+        base.add_global_controls ();
     }
 
     protected override void write_state_global (Hs.InputState* state) {
@@ -236,8 +238,6 @@ public class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory
         // There are two paddles for each slot, so there are twice as many players
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 
-        global_controller = "atari-2600-base";
-
         add_controller_id ("atari-2600");
         add_controller_id ("atari-2600-2button");
         add_controller_id ("atari-2600-3button");
@@ -245,10 +245,13 @@ public class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory
         add_controller_id ("atari-2600-driving");
     }
 
-    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
-        if (id == "atari-2600-base")
-            return new BaseController (platform, game, runner, player, id);
+    protected override Highscore.Controller create_global_controller (Runner? runner) {
+        return new BaseController (
+            platform, game, runner, Highscore.Controller.GLOBAL_PLAYER, "global"
+        );
+    }
 
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "atari-2600")
             return new JoystickController (platform, game, runner, player, id);
 

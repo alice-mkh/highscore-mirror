@@ -26,6 +26,8 @@ private class Highscore.Atari7800.BaseController : Highscore.Controller {
         add_controls (
             "system", left_difficulty, right_difficulty, pause, select, reset, null
         );
+
+        base.add_global_controls ();
     }
 
     protected override void write_state_global (Hs.InputState* state) {
@@ -132,16 +134,17 @@ public class Highscore.Atari7800.ControllerFactory : Highscore.ControllerFactory
         platform = ATARI_7800;
         n_players = Hs.ATARI_7800_MAX_PLAYERS;
 
-        global_controller = "atari-7800-base";
-
         add_controller_id ("atari-7800");
         add_controller_id ("atari-7800-lightgun");
     }
 
-    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
-        if (id == "atari-7800-base")
-            return new BaseController (platform, game, runner, player, id);
+    protected override Highscore.Controller create_global_controller (Runner? runner) {
+        return new BaseController (
+            platform, game, runner, Highscore.Controller.GLOBAL_PLAYER, "global"
+        );
+    }
 
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "atari-7800")
             return new JoystickController (platform, game, runner, player, id);
 

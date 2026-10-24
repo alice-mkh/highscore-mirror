@@ -26,7 +26,7 @@ public class Highscore.InputHandler : Object {
         public bool rumble_enabled;
     }
 
-    private Controller? global_controller;
+    private Controller global_controller;
 
     private PlayerData player_data[InputDeviceManager.N_PLAYERS];
 
@@ -54,9 +54,7 @@ public class Highscore.InputHandler : Object {
 
         controller_factory = runner.platform.create_controller_factory (runner.game);
 
-        global_controller = controller_factory.create_controller (
-            controller_factory.global_controller, runner, Controller.GLOBAL_PLAYER
-        );
+        global_controller = controller_factory.create_global_controller (runner);
 
         // We don't refresh controller set when region changes, just assume that
         // the actual controls will stay the same
@@ -567,9 +565,6 @@ public class Highscore.InputHandler : Object {
     }
 
     private void global_invalidated_cb (string control_id) {
-        if (global_controller == null)
-            return;
-
         var global_control = global_controller.get_control (control_id);
 
         assert (global_control != null);

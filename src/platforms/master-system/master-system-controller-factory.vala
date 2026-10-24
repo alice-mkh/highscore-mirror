@@ -13,6 +13,8 @@ private class Highscore.MasterSystem.BaseController : Highscore.Controller {
 
         if (RegionUtils.get_current () == ASIA)
             pause.color = YELLOW;
+
+        base.add_global_controls ();
     }
 
     protected override void write_state_global (Hs.InputState* state) {
@@ -121,17 +123,18 @@ public class Highscore.MasterSystem.ControllerFactory : Highscore.ControllerFact
         platform = MASTER_SYSTEM;
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
-        global_controller = "master-system-base";
-
         add_controller_id ("master-system");
         add_controller_id ("master-system-light-phaser");
         add_controller_id ("master-system-paddle");
     }
 
-    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
-        if (id == "master-system-base")
-            return new BaseController (platform, game, runner, player, id);
+    protected override Highscore.Controller create_global_controller (Runner? runner) {
+        return new BaseController (
+            platform, game, runner, Highscore.Controller.GLOBAL_PLAYER, "global"
+        );
+    }
 
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "master-system")
             return new PadController (platform, game, runner, player, id);
 

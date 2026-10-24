@@ -11,6 +11,8 @@ private class Highscore.Sg1000.BaseController : Highscore.Controller {
         pause = new ButtonControl ("pause", _("Pause Button"));
         pause.color = RED;
         add_control ("system", pause);
+
+        base.add_global_controls ();
     }
 
     protected override void write_state_global (Hs.InputState* state) {
@@ -63,15 +65,14 @@ public class Highscore.Sg1000.ControllerFactory : Highscore.ControllerFactory {
         platform = SG1000;
         n_players = Hs.SG1000_MAX_PLAYERS;
 
-        global_controller = "sg-1000-base";
-
         add_controller_id ("sg-1000");
     }
 
-    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
-        if (id == "sg-1000-base")
-            return new BaseController (platform, game, runner, player, id);
+    protected override Highscore.Controller create_global_controller (Runner? runner) {
+        return new BaseController (platform, game, runner, Controller.GLOBAL_PLAYER, "global");
+    }
 
+    protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
         if (id == "sg-1000")
             return new JoystickController (platform, game, runner, player, id);
 

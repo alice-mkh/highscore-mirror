@@ -6,7 +6,6 @@ public abstract class Highscore.ControllerFactory : Object {
     public uint n_players { get; protected set; default = 1; }
 
     public string default_controller { get; protected set; }
-    public string global_controller { get; protected set; }
 
     private GenericSet<string> controller_ids;
 
@@ -19,6 +18,10 @@ public abstract class Highscore.ControllerFactory : Object {
 
         if (default_controller == null)
             default_controller = id;
+    }
+
+    public virtual Controller create_global_controller (Runner? runner) {
+        return new Controller (platform, game, runner, Controller.GLOBAL_PLAYER, "global");
     }
 
     public abstract Controller? create_controller (string id, Runner? runner, uint player);

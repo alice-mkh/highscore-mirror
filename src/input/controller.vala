@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public abstract class Highscore.Controller : Object {
+public class Highscore.Controller : Object {
     public const uint GLOBAL_PLAYER = uint.MAX;
 
     public signal void global_invalidated (string control_id);
@@ -24,6 +24,10 @@ public abstract class Highscore.Controller : Object {
     private ControlsConfig config;
 
     private bool adding_global_controls;
+
+    public Controller (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
+    }
 
     construct {
         var registry = PlatformRegistry.get_instance ();
