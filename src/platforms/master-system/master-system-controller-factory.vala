@@ -1,20 +1,22 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private abstract class Highscore.MasterSystem.BaseController : Highscore.Controller {
+private class Highscore.MasterSystem.BaseController : Highscore.Controller {
     private ButtonControl pause;
 
-    protected void add_pause () {
+    public BaseController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
+    }
+
+    protected override void add_global_controls () {
         pause = new ButtonControl ("pause", _("Pause Button"));
-        pause.enabled = (player == 0);
         add_control ("system", pause);
 
         if (RegionUtils.get_current () == ASIA)
             pause.color = YELLOW;
     }
 
-    protected override void write_state (Hs.InputState* state) {
-        if (player == 0)
-            state->master_system.pause_button = pause.get_pressed ();
+    protected override void write_state_global (Hs.InputState* state) {
+        state->master_system.pause_button = pause.get_pressed ();
     }
 }
 
@@ -38,8 +40,6 @@ private class Highscore.MasterSystem.PadController : BaseController {
         two = new ButtonControl ("two", _("Button 2"));
         add_controls ("face-buttons", one, two, null);
 
-        add_pause ();
-
         if (RegionUtils.get_current () == ASIA)
             diagram_name = "sega-mark-iii";
     }
@@ -55,8 +55,6 @@ private class Highscore.MasterSystem.PadController : BaseController {
         set_bit (ref buttons, Hs.MasterSystemButton.TWO,   two.get_pressed ());
 
         state->master_system.pad_buttons[player] = buttons;
-
-        base.write_state (state);
     }
 }
 
@@ -74,8 +72,6 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
         phaser = new PointerControl ("phaser", _("Light Phaser"));
         add_control ("phaser", phaser);
         set_for_screen (Highscore.ScreenSet.DEFAULT_SCREEN, phaser);
-
-        add_pause ();
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -85,8 +81,6 @@ private class Highscore.MasterSystem.LightPhaserController : BaseController {
             state->master_system.light_phaser_x = phaser.get_x ();
             state->master_system.light_phaser_y = phaser.get_y ();
         }
-
-        base.write_state (state);
     }
 }
 
@@ -109,16 +103,12 @@ private class Highscore.MasterSystem.PaddleController : BaseController {
 
         button = new ButtonControl ("button", _("Fire Button"));
         add_control ("button", button);
-
-        add_pause ();
     }
 
     protected override void write_state (Hs.InputState* state) {
         state->master_system.paddle_speed = paddle.get_delta () * PADDLE_SPEED;
         state->master_system.paddle_position = double.NAN;
         state->master_system.paddle_button = button.get_pressed ();
-
-        base.write_state (state);
     }
 }
 
@@ -131,12 +121,17 @@ public class Highscore.MasterSystem.ControllerFactory : Highscore.ControllerFact
         platform = MASTER_SYSTEM;
         n_players = Hs.MASTER_SYSTEM_MAX_PLAYERS;
 
+        global_controller = "master-system-base";
+
         add_controller_id ("master-system");
         add_controller_id ("master-system-light-phaser");
         add_controller_id ("master-system-paddle");
     }
 
     protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
+        if (id == "master-system-base")
+            return new BaseController (platform, game, runner, player, id);
+
         if (id == "master-system")
             return new PadController (platform, game, runner, player, id);
 
