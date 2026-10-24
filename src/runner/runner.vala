@@ -6,7 +6,7 @@ public class Highscore.Runner : Object {
         CROSSHAIR,
     }
 
-    private const double FAST_FORWARD_SPEED = 2.0;
+    private const double FAST_FORWARD_SPEED = 4.0;
 
     public signal void stopped (string? error);
     public signal void redraw ();
@@ -18,6 +18,7 @@ public class Highscore.Runner : Object {
     public signal void power_off ();
     public signal void show_notification (NotificationPopup popup);
 
+    public signal void restart ();
     public signal void quick_save ();
     public signal void quick_load ();
     public signal void undo ();

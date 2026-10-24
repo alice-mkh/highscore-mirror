@@ -904,6 +904,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             show_overlay_menu ();
         });
 
+        runner.restart.connect (() => {
+            activate_action ("game.restart", null);
+        });
+
         runner.quick_save.connect (() => {
             activate_action ("game.quick-save", null);
         });

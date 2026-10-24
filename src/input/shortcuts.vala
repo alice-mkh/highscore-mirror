@@ -2,7 +2,11 @@
 
 namespace Highscore.Shortcuts {
     public void add_shortcuts (Controller controller) {
-        var shortcut = new ButtonControl ("save", _("Quick Save"));
+        var shortcut = new ButtonControl ("restart", _("Restart"));
+        shortcut.activate.connect (restart_cb);
+        controller.add_control ("shortcuts", shortcut);
+
+        shortcut = new ButtonControl ("save", _("Quick Save"));
         shortcut.activate.connect (save_cb);
         controller.add_control ("shortcuts", shortcut);
 
@@ -25,6 +29,13 @@ namespace Highscore.Shortcuts {
         var section = controller.get_section ("shortcuts");
 
         section.title = _("Shortcuts");
+    }
+
+    private void restart_cb (Control control, bool pressed) {
+        var runner = control.section.controller.runner;
+
+        if (pressed && runner != null && runner.running && !runner.paused)
+            runner.restart ();
     }
 
     private void save_cb (Control control, bool pressed) {
