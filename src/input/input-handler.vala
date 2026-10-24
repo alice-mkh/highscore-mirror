@@ -81,17 +81,25 @@ public class Highscore.InputHandler : Object {
 
         switch (manager.get_device_type (player)) {
             case NONE:
-                setup_player (player, null, false, pointer, false, null, force);
+                setup_player (
+                    player, null, false, pointer, false, null, force
+                );
                 break;
             case KEYBOARD:
-                setup_player (player, controller, true, pointer, false, null, force);
+                setup_player (
+                    player, controller, true, pointer, false, null, force
+                );
                 break;
             case TOUCHSCREEN:
-                setup_player (player, controller, false, pointer, true, null, force);
+                setup_player (
+                    player, controller, false, pointer, true, null, force
+                );
                 break;
             case GAMEPAD:
                 var gamepad = manager.get_gamepad (player);
-                setup_player (player, controller, false, pointer, false, gamepad, force);
+                setup_player (
+                    player, controller, false, pointer, false, gamepad, force
+                );
                 break;
             default:
                 assert_not_reached ();
@@ -495,22 +503,24 @@ public class Highscore.InputHandler : Object {
         maybe_refresh_player (player);
     }
 
+    private Control? get_control (uint player, string control_id) {
+        if (player_data[player] == null || player_data[player].controller == null)
+            return null;
+
+        return player_data[player].controller.get_control (control_id);
+    }
+
     public bool get_control_enabled (uint player, string control_id) {
         if (player_data[player].controller == null)
             return true;
 
-        var controller = player_data[player].controller;
-        var control = controller.get_control (control_id);
+        var control = get_control (player, control_id);
 
         return control != null && control.enabled;
     }
 
     public void set_control_enabled (uint player, string control_id, bool enabled) {
-        if (player_data[player] == null)
-            return;
-
-        var controller = player_data[player].controller;
-        var control = controller.get_control (control_id);
+        var control = get_control (player, control_id);
 
         control.enabled = enabled;
     }
@@ -523,14 +533,7 @@ public class Highscore.InputHandler : Object {
             return;
         }
 
-        if (id == player_data[player].controller?.id)
-            return;
-
-        player_data[player].controller = controller_factory.create_controller (
-            id, runner, player
-        );
-
-        maybe_refresh_player (player);
+        set_controller (player, id);
     }
 
     public void freeze_controller_notify () {
@@ -545,13 +548,8 @@ public class Highscore.InputHandler : Object {
                 var data = player_data[p];
                 var id = data.pending_controller_id;
 
-                if (id != null && id != data.controller?.id) {
-                    data.controller = controller_factory.create_controller (
-                        id, runner, p
-                    );
-
-                    maybe_refresh_player (p);
-                }
+                if (id != null)
+                    set_controller (p, id);
 
                 data.pending_controller_id = null;
             }
