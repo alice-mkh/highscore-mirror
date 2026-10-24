@@ -6,6 +6,8 @@ public class Highscore.Runner : Object {
         CROSSHAIR,
     }
 
+    private const double FAST_FORWARD_SPEED = 2.0;
+
     public signal void stopped (string? error);
     public signal void redraw ();
     public signal void dmabuf_changed ();
@@ -874,6 +876,10 @@ public class Highscore.Runner : Object {
 
     public uint get_max_players () {
         return input_handler.get_max_players ();
+    }
+
+    public void set_fast_forward (bool fast_forward) {
+        proxy.set_speed_factor.begin (fast_forward ? FAST_FORWARD_SPEED : 1);
     }
 
     public Frame?[] get_frames () {
