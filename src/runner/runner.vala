@@ -24,6 +24,8 @@ public class Highscore.Runner : Object {
 
     public signal void home_pressed ();
 
+    public bool fast_forward { get; set; }
+
     private uint last_current_media;
     public uint current_media { get; set; }
     public uint media_length { get; private set; }
@@ -112,6 +114,8 @@ public class Highscore.Runner : Object {
 
         notify["audio-volume"].connect (settings_changed_cb);
         notify["audio-mute"].connect (settings_changed_cb);
+
+        notify["fast-forward"].connect (fast_forward_cb);
 
         process = new RunnerProcess (
             game.title, core.file.peek_path (), platform.platform
@@ -878,7 +882,7 @@ public class Highscore.Runner : Object {
         return input_handler.get_max_players ();
     }
 
-    public void set_fast_forward (bool fast_forward) {
+    private void fast_forward_cb () {
         proxy.set_speed_factor.begin (fast_forward ? FAST_FORWARD_SPEED : 1);
     }
 

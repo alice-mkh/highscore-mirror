@@ -41,7 +41,7 @@ namespace Highscore.Shortcuts {
         var runner = control.section.controller.runner;
 
         if (runner != null && runner.running && !runner.paused)
-            runner.set_fast_forward (pressed);
+            runner.fast_forward = pressed;
     }
 
     private void screenshot_cb (Control control, bool pressed) {
