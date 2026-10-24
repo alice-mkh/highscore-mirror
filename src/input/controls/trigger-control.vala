@@ -25,6 +25,20 @@ public class Highscore.TriggerControl : Control {
         return short_name ?? name;
     }
 
+    public override void sync_global_state (Control[] controls) {
+        double pressure = 0;
+
+        foreach (var control in controls) {
+            var trigger = control as TriggerControl;
+
+            pressure += trigger.pressure;
+        }
+
+        pressure /= controls.length;
+
+        set_pressure (pressure);
+    }
+
     public double get_pressure () {
         return pressure;
     }

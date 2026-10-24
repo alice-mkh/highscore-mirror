@@ -43,6 +43,22 @@ public class Highscore.DpadControl : Control {
         return name;
     }
 
+    public override void sync_global_state (Control[] controls) {
+        int x = 0, y = 0;
+
+        foreach (var control in controls) {
+            var dpad = control as DpadControl;
+
+            x += dpad.x;
+            y += dpad.y;
+        }
+
+        x = x.clamp (-1, 1);
+        y = y.clamp (-1, 1);
+
+        set_pressed (x, y);
+    }
+
     public bool get_pressed (InputDirection dir) {
         if (dir == UP || dir == DOWN)
             return y == dir.get_y ();

@@ -25,6 +25,10 @@ public class Highscore.PointerControl : Control {
         return name;
     }
 
+    public override void sync_global_state (Control[] controls) {
+        error ("Pointer control cannot be global");
+    }
+
     public void set_pressed (double x, double y) {
         this.x = x;
         this.y = y;

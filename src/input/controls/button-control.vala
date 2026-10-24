@@ -28,6 +28,18 @@ public class Highscore.ButtonControl : Control {
         return short_name ?? name;
     }
 
+    public override void sync_global_state (Control[] controls) {
+        bool pressed = false;
+
+        foreach (var control in controls) {
+            var button = control as ButtonControl;
+
+            pressed |= button.pressed;
+        }
+
+        set_pressed (pressed);
+    }
+
     public bool get_pressed () {
         return pressed;
     }

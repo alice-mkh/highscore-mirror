@@ -6,6 +6,7 @@ public abstract class Highscore.ControllerFactory : Object {
     public uint n_players { get; protected set; default = 1; }
 
     public string default_controller { get; protected set; }
+    public string global_controller { get; protected set; }
 
     private GenericSet<string> controller_ids;
 

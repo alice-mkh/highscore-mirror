@@ -4,6 +4,7 @@ public class Highscore.ControlSection : Object {
     public unowned Controller controller { get; construct; }
     public string id { get; construct; }
     public string? title { get; set; }
+    public bool global { get; set; }
 
     private Control[] controls;
     private HashTable<string, Control> id_to_control;

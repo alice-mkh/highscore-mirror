@@ -43,11 +43,13 @@ public abstract class Highscore.Control : Object {
     public abstract string get_name_for_qualifier (string? qualifier);
     public abstract string get_short_name_for_qualifier (string? qualifier);
 
+    public abstract void sync_global_state (Control[] controls);
+
     construct {
         label_id = id;
     }
 
     protected void invalidate () {
-        section.controller.invalidate ();
+        section.controller.invalidate (id);
     }
 }

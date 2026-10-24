@@ -40,6 +40,18 @@ public class Highscore.RotaryControl : Control {
         return name;
     }
 
+    public override void sync_global_state (Control[] controls) {
+        double delta = 0;
+
+        foreach (var control in controls) {
+            var rotary = control as RotaryControl;
+
+            delta += rotary.delta;
+        }
+
+        rotate_by (delta);
+    }
+
     public void rotate_by (double delta) {
         this.delta = delta;
 

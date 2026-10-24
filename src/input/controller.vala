@@ -1,6 +1,9 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public abstract class Highscore.Controller : Object {
+    public const uint GLOBAL_PLAYER = uint.MAX;
+
+    public signal void global_invalidated (string control_id);
     public signal void bindings_changed ();
 
     public Hs.Platform platform { get; construct; }
@@ -19,6 +22,8 @@ public abstract class Highscore.Controller : Object {
     private HashTable<int, Control> pointer_controls;
 
     private ControlsConfig config;
+
+    private bool adding_global_controls;
 
     construct {
         var registry = PlatformRegistry.get_instance ();
@@ -41,6 +46,17 @@ public abstract class Highscore.Controller : Object {
         var watcher = ControlsWatcher.get_instance ();
         watcher.controls_changed.disconnect (controls_changed_cb);
         watcher.game_controls_changed.disconnect (game_controls_changed_cb);
+    }
+
+    protected override void constructed () {
+        adding_global_controls = true;
+        add_global_controls ();
+        adding_global_controls = false;
+
+        base.constructed ();
+    }
+
+    protected virtual void add_global_controls () {
     }
 
     private void controls_changed_cb (string id) {
@@ -93,6 +109,10 @@ public abstract class Highscore.Controller : Object {
 
         if (section == null) {
             section = new ControlSection (this, section_id);
+
+            if (adding_global_controls)
+                section.global = true;
+
             sections += section;
             id_to_section[section_id] = section;
         }
@@ -123,12 +143,25 @@ public abstract class Highscore.Controller : Object {
         pointer_controls[screen_id] = control;
     }
 
-    public void invalidate () {
-        if (runner != null)
-            runner.input_buffer.modify_input_state (write_state);
+    public void invalidate (string control_id) {
+        var section = control_id_to_section[control_id];
+
+        if (section.global)
+            global_invalidated (control_id);
+
+        if (runner != null) {
+            if (player == GLOBAL_PLAYER)
+                runner.input_buffer.modify_input_state (write_state_global);
+            else
+                runner.input_buffer.modify_input_state (write_state);
+        }
     }
 
-    protected abstract void write_state (Hs.InputState* state);
+    protected virtual void write_state (Hs.InputState* state) {
+    }
+
+    protected virtual void write_state_global (Hs.InputState* state) {
+    }
 
     public GamepadBindings get_gamepad_bindings (Gamepad gamepad) {
         ensure_config ();

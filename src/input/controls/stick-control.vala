@@ -43,6 +43,22 @@ public class Highscore.StickControl : Control {
         return name;
     }
 
+    public override void sync_global_state (Control[] controls) {
+        double x = 0, y = 0;
+
+        foreach (var control in controls) {
+            var stick = control as StickControl;
+
+            x += stick.x;
+            y += stick.y;
+        }
+
+        x /= controls.length;
+        y /= controls.length;
+
+        set_position (x, y);
+    }
+
     public double get_x () {
         return x;
     }
