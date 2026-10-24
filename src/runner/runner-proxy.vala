@@ -39,4 +39,6 @@ public interface Highscore.RunnerProxy : Object {
     public abstract async UnixInputStream get_dmabuf (int i, out Variant metadata) throws Error;
 
     public abstract async void set_settings (double volume, bool mute) throws Error;
+
+    public abstract async void set_speed_factor (double speed_factor) throws Error;
 }

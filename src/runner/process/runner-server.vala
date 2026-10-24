@@ -189,4 +189,8 @@ public class Highscore.RunnerServer : Object {
     public async void set_settings (double volume, bool mute) throws Error {
         runner.set_settings (volume, mute);
     }
+
+    public async void set_speed_factor (double speed_factor) throws Error {
+        runner.set_speed_factor (speed_factor);
+    }
 }

@@ -3,12 +3,17 @@
 [Compact (opaque = true)]
 public class Highscore.FrameSource : Source {
     private bool skip_frame_clock;
+    private double frame_rate;
+    private double speed_factor;
+
     private double delay;
     private int64 next_time;
     private double rounding_error;
 
-    public FrameSource (bool skip_frame_clock, double frame_rate) {
+    public FrameSource (bool skip_frame_clock, double frame_rate, double speed_factor) {
         this.skip_frame_clock = skip_frame_clock;
+        this.frame_rate = frame_rate;
+        this.speed_factor = speed_factor;
 
         set_frame_rate (frame_rate);
 
@@ -18,11 +23,17 @@ public class Highscore.FrameSource : Source {
     }
 
     public void set_frame_rate (double frame_rate) {
-        delay = 1000000.0 / frame_rate;
+        delay = 1000000.0 / frame_rate / speed_factor;
+    }
+
+    public void set_speed_factor (double speed_factor) {
+        this.speed_factor = speed_factor;
+
+        set_frame_rate (frame_rate);
     }
 
     protected override bool prepare (out int timeout) {
-        if (skip_frame_clock) {
+        if (skip_frame_clock || delay < 0) {
             timeout = 0;
             return true;
         }
@@ -35,14 +46,14 @@ public class Highscore.FrameSource : Source {
     }
 
     protected override bool dispatch (SourceFunc? callback) {
-        int64 time = skip_frame_clock ? 0 : get_time ();
+        int64 time = (skip_frame_clock || delay < 0) ? 0 : get_time ();
 
         if (unlikely (callback == null))
             return Source.REMOVE;
 
         bool ret = callback ();
 
-        if (skip_frame_clock)
+        if (skip_frame_clock || delay < 0)
             return ret;
 
         double delay = Math.round (this.delay);

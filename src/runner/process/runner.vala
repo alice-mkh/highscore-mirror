@@ -46,6 +46,8 @@ public class Highscore.Runner : Object {
     private int64[] frame_time_deltas;
     private int frame_time_index;
 
+    private double speed_factor;
+
     public Runner (
         Hs.Core core,
         SharedVideoBuffer[] video_buffers,
@@ -71,6 +73,8 @@ public class Highscore.Runner : Object {
 
         scheduled_adjusts = new List<void*> ();
         frame_time_deltas = new int64[FRAME_TIME_LENGTH];
+
+        speed_factor = 1;
     }
 
     ~Runner () {
@@ -99,7 +103,7 @@ public class Highscore.Runner : Object {
         player.setup (channels, sample_rate, frame_rate);
 
         frame_source = new FrameSource (
-            core.has_internal_frame_clock (), frame_rate
+            core.has_internal_frame_clock (), frame_rate, speed_factor
         );
         frame_source.set_callback (run_frame);
         main_loop = frame_source.attach ();
@@ -249,7 +253,7 @@ public class Highscore.Runner : Object {
             return;
 
         frame_source = new FrameSource (
-            core.has_internal_frame_clock (), core.get_frame_rate ()
+            core.has_internal_frame_clock (), core.get_frame_rate (), speed_factor
         );
         frame_source.set_callback (run_frame);
         main_loop = frame_source.attach ();
@@ -307,6 +311,15 @@ public class Highscore.Runner : Object {
 
     public uint get_media_length () {
         return core.get_media_length ();
+    }
+
+    public void set_speed_factor (double speed_factor) {
+        this.speed_factor = speed_factor;
+
+        if (frame_source != null)
+            frame_source.set_speed_factor (speed_factor);
+
+        core.set_speed_factor (speed_factor);
     }
 
     public SharedVideoBuffer[] get_video_buffers () {
