@@ -1,18 +1,20 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private abstract class Highscore.Sg1000.BaseController : Highscore.Controller {
+private class Highscore.Sg1000.BaseController : Highscore.Controller {
     private ButtonControl pause;
 
-    protected void add_pause () {
+    public BaseController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
+    }
+
+    protected override void add_global_controls () {
         pause = new ButtonControl ("pause", _("Pause Button"));
-        pause.enabled = (player == 0);
         pause.color = RED;
         add_control ("system", pause);
     }
 
-    protected override void write_state (Hs.InputState* state) {
-        if (player == 0)
-            state->sg1000.pause_button = pause.get_pressed ();
+    protected override void write_state_global (Hs.InputState* state) {
+        state->sg1000.pause_button = pause.get_pressed ();
     }
 }
 
@@ -36,8 +38,6 @@ private class Highscore.Sg1000.JoystickController : BaseController {
         right = new ButtonControl ("right", _("Right Button"));
         left.color = right.color = RED;
         add_controls ("buttons", left, right, null);
-
-        add_pause ();
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -51,8 +51,6 @@ private class Highscore.Sg1000.JoystickController : BaseController {
         set_bit (ref buttons, Hs.Sg1000Button.TWO,   right.get_pressed ());
 
         state->sg1000.pad_buttons[player] = buttons;
-
-        base.write_state (state);
     }
 }
 
@@ -65,10 +63,15 @@ public class Highscore.Sg1000.ControllerFactory : Highscore.ControllerFactory {
         platform = SG1000;
         n_players = Hs.SG1000_MAX_PLAYERS;
 
+        global_controller = "sg-1000-base";
+
         add_controller_id ("sg-1000");
     }
 
     protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
+        if (id == "sg-1000-base")
+            return new BaseController (platform, game, runner, player, id);
+
         if (id == "sg-1000")
             return new JoystickController (platform, game, runner, player, id);
 
