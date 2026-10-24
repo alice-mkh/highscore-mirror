@@ -2,7 +2,7 @@
 
 namespace Highscore.Shortcuts {
     public void add_shortcuts (Controller controller) {
-        var shortcut = new ButtonControl ("ssave", _("Quick Save"));
+        var shortcut = new ButtonControl ("save", _("Quick Save"));
         shortcut.activate.connect (save_cb);
         controller.add_control ("shortcuts", shortcut);
 
