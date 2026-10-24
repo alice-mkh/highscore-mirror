@@ -1,13 +1,17 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-private abstract class Highscore.Atari2600.BaseController : Highscore.Controller {
+private class Highscore.Atari2600.BaseController : Highscore.Controller {
     private ButtonControl tv_type;
     private ButtonControl left_difficulty;
     private ButtonControl right_difficulty;
     private ButtonControl select;
     private ButtonControl reset;
 
-    protected void add_switches () {
+    public BaseController (Hs.Platform platform, Game? game, Runner? runner, uint player, string id) {
+        Object (platform: platform, game: game, runner: runner, player: player, id: id);
+    }
+
+    protected override void add_global_controls () {
         tv_type = new ButtonControl ("tv-type", _("TV Type"));
         tv_type.activate.connect (tv_type_cb);
 
@@ -23,20 +27,9 @@ private abstract class Highscore.Atari2600.BaseController : Highscore.Controller
         reset.activate.connect (reset_cb);
 
         add_controls ("system", tv_type, left_difficulty, right_difficulty, select, reset, null);
-
-        if (player != 0) {
-            tv_type.enabled = false;
-            left_difficulty.enabled = false;
-            right_difficulty.enabled = false;
-            select.enabled = false;
-            reset.enabled = false;
-        }
     }
 
-    protected override void write_state (Hs.InputState* state) {
-        if (player != 0)
-            return;
-
+    protected override void write_state_global (Hs.InputState* state) {
         state->atari_2600.select_switch = select.get_pressed ();
     }
 
@@ -100,8 +93,6 @@ private class Highscore.Atari2600.JoystickController : BaseController {
         button = new ButtonControl ("button", _("Button"));
         button.color = RED;
         add_control ("buttons", button);
-
-        add_switches ();
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -117,8 +108,6 @@ private class Highscore.Atari2600.JoystickController : BaseController {
         set_bit (ref buttons, Hs.Atari2600JoystickButton.FIRE,  button.get_pressed ());
 
         state->atari_2600.joystick[player] = buttons;
-
-        base.write_state (state);
     }
 }
 
@@ -199,16 +188,12 @@ private class Highscore.Atari2600.PaddleController : BaseController {
 
         button = new ButtonControl ("button", _("Button"));
         add_control ("buttons", button);
-
-        add_switches ();
     }
 
     protected override void write_state (Hs.InputState* state) {
         state->atari_2600.paddle_speed[player] = knob.get_delta () * PADDLE_SPEED;
         state->atari_2600.paddle_axis[player] = double.NAN;
         state->atari_2600.paddle_fire[player] = button.get_pressed ();
-
-        base.write_state (state);
     }
 }
 
@@ -229,8 +214,6 @@ private class Highscore.Atari2600.DrivingController : BaseController {
 
         button = new ButtonControl ("button", _("Button"));
         add_control ("buttons", button);
-
-        add_switches ();
     }
 
     protected override void write_state (Hs.InputState* state) {
@@ -239,8 +222,6 @@ private class Highscore.Atari2600.DrivingController : BaseController {
 
         state->atari_2600.driving_axis[player] = knob.get_delta ();
         state->atari_2600.driving_fire[player] = button.get_pressed ();
-
-        base.write_state (state);
     }
 }
 
@@ -255,6 +236,8 @@ public class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory
         // There are two paddles for each slot, so there are twice as many players
         n_players = Hs.ATARI_2600_MAX_PLAYERS * 2;
 
+        global_controller = "atari-2600-base";
+
         add_controller_id ("atari-2600");
         add_controller_id ("atari-2600-2button");
         add_controller_id ("atari-2600-3button");
@@ -263,6 +246,9 @@ public class Highscore.Atari2600.ControllerFactory : Highscore.ControllerFactory
     }
 
     protected override Highscore.Controller? create_controller (string id, Runner? runner, uint player) {
+        if (id == "atari-2600-base")
+            return new BaseController (platform, game, runner, player, id);
+
         if (id == "atari-2600")
             return new JoystickController (platform, game, runner, player, id);
 
