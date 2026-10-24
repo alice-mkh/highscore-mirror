@@ -18,6 +18,7 @@ public class Highscore.Runner : Object {
 
     public signal void quick_save ();
     public signal void quick_load ();
+    public signal void screenshot ();
 
     public signal void home_pressed ();
 

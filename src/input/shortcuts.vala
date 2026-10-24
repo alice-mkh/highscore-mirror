@@ -10,6 +10,10 @@ namespace Highscore.Shortcuts {
         shortcut.activate.connect (load_cb);
         controller.add_control ("shortcuts", shortcut);
 
+        shortcut = new ButtonControl ("screenshot", _("Screenshot"));
+        shortcut.activate.connect (screenshot_cb);
+        controller.add_control ("shortcuts", shortcut);
+
         var section = controller.get_section ("shortcuts");
 
         section.title = _("Shortcuts");
@@ -27,5 +31,12 @@ namespace Highscore.Shortcuts {
 
         if (pressed && runner != null && runner.running && !runner.paused)
             runner.quick_load ();
+    }
+
+    private void screenshot_cb (Control control, bool pressed) {
+        var runner = control.section.controller.runner;
+
+        if (pressed && runner != null && runner.running && !runner.paused)
+            runner.screenshot ();
     }
 }
