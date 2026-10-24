@@ -874,6 +874,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             show_overlay_menu ();
         });
 
+        runner.quick_save.connect (() => {
+            activate_action ("game.quick-save", null);
+        });
+
+        runner.quick_load.connect (() => {
+            activate_action ("game.quick-load", null);
+        });
+
         runner.show_toast.connect (toast => {
             WidgetUtils.show_toast (this, toast);
         });

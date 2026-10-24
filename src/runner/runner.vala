@@ -16,6 +16,9 @@ public class Highscore.Runner : Object {
     public signal void power_off ();
     public signal void show_notification (NotificationPopup popup);
 
+    public signal void quick_save ();
+    public signal void quick_load ();
+
     public signal void home_pressed ();
 
     private uint last_current_media;

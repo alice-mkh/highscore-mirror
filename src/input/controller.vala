@@ -61,6 +61,7 @@ public class Highscore.Controller : Object {
     }
 
     protected virtual void add_global_controls () {
+        Shortcuts.add_shortcuts (this);
     }
 
     private void controls_changed_cb (string id) {

@@ -12,6 +12,7 @@ highscore_sources += files([
   'input-diagram.vala',
   'input-handler.vala',
   'player-input-handler.vala',
+  'shortcuts.vala',
   'touch-detector.vala',
 ])
 

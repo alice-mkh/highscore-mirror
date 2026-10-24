@@ -1,0 +1,31 @@
+// This file is part of Highscore. License: GPL-3.0-or-later
+
+namespace Highscore.Shortcuts {
+    public void add_shortcuts (Controller controller) {
+        var shortcut = new ButtonControl ("ssave", _("Quick Save"));
+        shortcut.activate.connect (save_cb);
+        controller.add_control ("shortcuts", shortcut);
+
+        shortcut = new ButtonControl ("load", _("Quick Load"));
+        shortcut.activate.connect (load_cb);
+        controller.add_control ("shortcuts", shortcut);
+
+        var section = controller.get_section ("shortcuts");
+
+        section.title = _("Shortcuts");
+    }
+
+    private void save_cb (Control control, bool pressed) {
+        var runner = control.section.controller.runner;
+
+        if (pressed && runner != null && runner.running && !runner.paused)
+            runner.quick_save ();
+    }
+
+    private void load_cb (Control control, bool pressed) {
+        var runner = control.section.controller.runner;
+
+        if (pressed && runner != null && runner.running && !runner.paused)
+            runner.quick_load ();
+    }
+}
