@@ -195,7 +195,7 @@ public class Highscore.Runner : Object {
         if (unlikely (frame_time_index == 1)) {
             double actual_fps = 1000000.0 / average_frame_time;
 
-            performance_report (actual_fps, frame_rate);
+            performance_report (actual_fps, frame_rate * speed_factor);
         }
 
         return true;
@@ -320,6 +320,8 @@ public class Highscore.Runner : Object {
             frame_source.set_speed_factor (speed_factor);
 
         core.set_speed_factor (speed_factor);
+
+        clear_frame_time_history ();
     }
 
     public SharedVideoBuffer[] get_video_buffers () {

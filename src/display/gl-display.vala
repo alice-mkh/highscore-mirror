@@ -22,6 +22,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.dmabuf_changed.disconnect (update_dmabuf);
                 runner.loading_snapshot.disconnect (show_snapshot);
+                runner.notify["fast-forward"].disconnect (update_history);
 
                 runner.disconnect (redraw_id);
                 redraw_id = 0;
@@ -32,6 +33,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.dmabuf_changed.connect (update_dmabuf);
                 runner.loading_snapshot.connect (show_snapshot);
+                runner.notify["fast-forward"].connect (update_history);
 
                 redraw_id = runner.redraw.connect (() => {
                     if (will_clear_snapshot)
@@ -432,7 +434,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             length = video_filter.get_history_length ();
 
         // These frames we get for free, so keep them around
-        if (likely (runner != null))
+        if (likely (runner != null) && !runner.fast_forward)
             length = int.max (length, runner.get_frames ().length - 1);
 
         set_history_length (length);
