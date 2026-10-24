@@ -133,7 +133,7 @@ public class Highscore.PlayerInputHandler {
         var keyboard_bindings = controller.get_keyboard_bindings ();
         if (keyboard_bindings != null) {
             try {
-                load_keyboard_bindings (controller, keyboard_bindings);
+                load_keyboard_bindings (keyboard_bindings);
             } catch (BindingError e) {
                 warning ("Failed to load keyboard bindings: %s", e.message);
             }
@@ -143,7 +143,7 @@ public class Highscore.PlayerInputHandler {
             var gamepad_bindings = controller.get_gamepad_bindings (gamepad);
             if (gamepad_bindings != null) {
                 try {
-                    load_gamepad_bindings (controller, gamepad_bindings, layers[0]);
+                    load_gamepad_bindings (gamepad_bindings, layers[0]);
                 } catch (BindingError e) {
                     warning ("Failed to load gamepad bindings: %s", e.message);
                 }
@@ -159,7 +159,7 @@ public class Highscore.PlayerInputHandler {
         var overlay_name = controller.touch_overlay_name;
         if (overlay_name != null) {
             try {
-                load_touch_controls (controller, overlay_name);
+                load_touch_controls (overlay_name);
             } catch (BindingError e) {
                 warning ("Failed to load touch overlay: %s", e.message);
             }
@@ -176,10 +176,7 @@ public class Highscore.PlayerInputHandler {
         return control_handlers[control];
     }
 
-    private void load_keyboard_bindings (
-        Controller controller,
-        KeyboardBindings bindings
-    ) throws BindingError {
+    private void load_keyboard_bindings (KeyboardBindings bindings) throws BindingError {
         if (!enable_keyboard)
             return;
 
@@ -223,11 +220,7 @@ public class Highscore.PlayerInputHandler {
         }
     }
 
-    private void load_gamepad_bindings (
-        Controller controller,
-        GamepadBindings bindings,
-        LayerData layer
-    ) throws BindingError {
+    private void load_gamepad_bindings (GamepadBindings bindings, LayerData layer) throws BindingError {
         if (gamepad == null)
             return;
 
@@ -243,12 +236,12 @@ public class Highscore.PlayerInputHandler {
                     var button = Gamepad.Button.from_direction (dir);
                     var qualified_control = @"$control:$dir_str";
 
-                    load_button_binding (controller, layer, button, qualified_control);
+                    load_button_binding (layer, button, qualified_control);
                 }
             } else if (binding.type == BUTTON) {
-                load_button_binding (controller, layer, binding.button, control);
+                load_button_binding (layer, binding.button, control);
             } else if (binding.type == TRIGGER) {
-                load_trigger_binding (controller, layer, binding.trigger, control);
+                load_trigger_binding (layer, binding.trigger, control);
             } else if (binding.type == STICK) {
                 if (binding.stick in layer.stick_data) {
                     var data = layer.stick_data[binding.stick];
@@ -267,9 +260,7 @@ public class Highscore.PlayerInputHandler {
                     }
                 }
 
-                load_stick_binding (
-                    controller, layer, binding.stick, binding.direction, control
-                );
+                load_stick_binding (layer, binding.stick, binding.direction, control);
             } else {
                 assert_not_reached ();
             }
@@ -292,13 +283,12 @@ public class Highscore.PlayerInputHandler {
             var layer_data = new LayerData (
                 layers.length, binding.button, binding.trigger
             );
-            load_gamepad_bindings (controller, l.bindings, layer_data);
+            load_gamepad_bindings (l.bindings, layer_data);
             layers += layer_data;
         }
     }
 
     private void load_button_binding (
-        Controller controller,
         LayerData layer,
         Gamepad.Button button,
         string dest
@@ -342,7 +332,6 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_trigger_binding (
-        Controller controller,
         LayerData layer,
         Gamepad.Trigger trigger,
         string dest
@@ -386,7 +375,6 @@ public class Highscore.PlayerInputHandler {
     }
 
     private void load_stick_binding (
-        Controller controller,
         LayerData layer,
         Gamepad.Stick stick,
         InputDirection? dir,
@@ -435,10 +423,7 @@ public class Highscore.PlayerInputHandler {
             data.handler = handler;
     }
 
-    private void load_touch_controls (
-        Controller controller,
-        string touch_overlay_name
-    ) throws BindingError {
+    private void load_touch_controls (string touch_overlay_name) throws BindingError {
         if (!enable_touch)
             return;
 
