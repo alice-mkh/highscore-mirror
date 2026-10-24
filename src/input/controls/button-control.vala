@@ -51,6 +51,10 @@ public class Highscore.ButtonControl : Control {
         this.pressed = pressed;
 
         invalidate ();
+
+        if (section.global && section.controller.player != Controller.GLOBAL_PLAYER)
+            return;
+
         activate (pressed);
     }
 }
