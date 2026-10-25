@@ -680,7 +680,11 @@ public class Highscore.GameView : Adw.Bin {
         var info = runner.performance;
 
         fps_label.visible = true;
-        fps_label.label = "%02.02f / %02.02f".printf (info.fps, info.target_fps);
+
+        if (info.target_fps < 0)
+            fps_label.label = "%02.02f / ∞".printf (info.fps);
+        else
+            fps_label.label = "%02.02f / %02.02f".printf (info.fps, info.target_fps);
     }
 
     [GtkCallback]

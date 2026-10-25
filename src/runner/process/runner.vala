@@ -195,7 +195,10 @@ public class Highscore.Runner : Object {
         if (unlikely (frame_time_index == 1)) {
             double actual_fps = 1000000.0 / average_frame_time;
 
-            performance_report (actual_fps, frame_rate * speed_factor);
+            if (speed_factor < 0)
+                performance_report (actual_fps, -1);
+            else
+                performance_report (actual_fps, frame_rate * speed_factor);
         }
 
         return true;

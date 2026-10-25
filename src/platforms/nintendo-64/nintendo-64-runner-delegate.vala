@@ -150,6 +150,9 @@ public class Highscore.Nintendo64.RunnerDelegate : Highscore.RunnerDelegate {
 
         var info = runner.performance;
 
+        if (info.target_fps < 0)
+            return;
+
         double percentage = info.fps / info.target_fps;
 
         if (percentage < 0.95)
