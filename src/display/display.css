@@ -104,6 +104,12 @@ rumble-indicator {
   -gtk-icon-shadow: 0 0 3px black;
 }
 
+speed-indicator {
+  color: white;
+  margin: 12px 32px;
+  -gtk-icon-size: 64px;
+}
+
 notification-area {
   margin-top: 6px;
   margin-bottom: 6px;

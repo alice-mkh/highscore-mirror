@@ -10,6 +10,7 @@ highscore_sources += files([
   'rumble-indicator.vala',
   'screenshot.vala',
   'secondary-window.vala',
+  'speed-indicator.vala',
 ])
 
 highscore_blueprints += files([

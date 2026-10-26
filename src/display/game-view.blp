@@ -22,6 +22,14 @@ template $HighscoreGameView: Adw.Bin {
           };
 
           [overlay]
+          $HighscoreSpeedIndicator {
+            halign: end;
+            valign: start;
+            runner: bind template.runner;
+            margin-top: bind template.top-inset;
+          }
+
+          [overlay]
           $HighscoreRumbleIndicator {
             halign: end;
             valign: end;
