@@ -25,6 +25,7 @@ public class Highscore.Runner : Object {
     public signal void home_pressed ();
 
     public bool fast_forward { get; set; }
+    public bool slow_down { get; set; }
 
     private uint last_current_media;
     public uint current_media { get; set; }
@@ -62,6 +63,7 @@ public class Highscore.Runner : Object {
     public double audio_volume { get; set; }
     public bool audio_mute { get; set; }
     public double fast_forward_speed { get; set; }
+    public double slow_down_speed { get; set; }
 
     private SharedVideoBuffer[] video_buffers;
     private Dmabuf[]? dmabufs;
@@ -113,12 +115,16 @@ public class Highscore.Runner : Object {
         settings.bind_property ("audio-volume", this, "audio-volume", SYNC_CREATE);
         settings.bind_property ("audio-mute", this, "audio-mute", SYNC_CREATE);
         settings.bind_property ("fast-forward-speed", this, "fast-forward-speed", SYNC_CREATE);
+        settings.bind_property ("slow-down-speed", this, "slow-down-speed", SYNC_CREATE);
 
         notify["audio-volume"].connect (settings_changed_cb);
         notify["audio-mute"].connect (settings_changed_cb);
 
         notify["fast-forward-speed"].connect (update_speed);
         notify["fast-forward"].connect (update_speed);
+
+        notify["slow-down-speed"].connect (update_speed);
+        notify["slow-down"].connect (update_speed);
 
         process = new RunnerProcess (
             game.title, core.file.peek_path (), platform.platform
@@ -886,7 +892,15 @@ public class Highscore.Runner : Object {
     }
 
     private void update_speed () {
-        proxy.set_speed_factor.begin (fast_forward ? fast_forward_speed : 1);
+        double speed = 1;
+
+        if (fast_forward)
+            speed *= fast_forward_speed;
+
+        if (slow_down)
+            speed *= slow_down_speed;
+
+        proxy.set_speed_factor.begin (speed);
     }
 
     public Frame?[] get_frames () {

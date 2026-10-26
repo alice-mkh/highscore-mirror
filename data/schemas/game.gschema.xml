@@ -94,6 +94,9 @@
     <key name="fast-forward-speed" type="d">
       <default>2</default>
     </key>
+    <key name="slow-down-speed" type="d">
+      <default>0.5</default>
+    </key>
   </schema>
 
   <schema id="app.drey.Highscore.game.video-filter">
