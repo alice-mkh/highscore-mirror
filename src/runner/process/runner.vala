@@ -100,7 +100,7 @@ public class Highscore.Runner : Object {
         bind_property ("volume", player, "volume", SYNC_CREATE);
         bind_property ("mute",   player, "mute",   SYNC_CREATE);
 
-        player.setup (channels, sample_rate, frame_rate);
+        player.setup (channels, sample_rate, frame_rate, speed_factor);
 
         frame_source = new FrameSource (
             core.has_internal_frame_clock (), frame_rate, speed_factor
@@ -187,7 +187,7 @@ public class Highscore.Runner : Object {
         int sample_rate = (int) core.get_sample_rate ();
 
         frame_source.set_frame_rate (frame_rate);
-        player.setup (channels, sample_rate, frame_rate);
+        player.setup (channels, sample_rate, frame_rate, speed_factor);
 
         update_frame_time_history (frame_time);
         double average_frame_time = get_frame_time_average ();
@@ -323,6 +323,12 @@ public class Highscore.Runner : Object {
             frame_source.set_speed_factor (speed_factor);
 
         core.set_speed_factor (speed_factor);
+
+        double frame_rate = core.get_frame_rate ();
+        int channels = core.get_channels ();
+        int sample_rate = (int) core.get_sample_rate ();
+
+        player.setup (channels, sample_rate, frame_rate, speed_factor);
 
         clear_frame_time_history ();
     }

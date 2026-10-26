@@ -108,7 +108,13 @@ public class Highscore.AudioPlayer : Object {
         return Source.CONTINUE;
     }
 
-    public void setup (int channels, int sample_rate, double frame_rate) {
+    public void setup (int channels, int sample_rate, double frame_rate, double speed_factor) {
+        if (speed_factor < 0 || speed_factor >= 1)
+            speed_factor = 1;
+
+        sample_rate = (int) Math.round (sample_rate * speed_factor);
+        frame_rate *= speed_factor;
+
         int samples_per_frame = (int) Math.round (sample_rate / frame_rate);
 
         if (likely (channels == this.channels &&
