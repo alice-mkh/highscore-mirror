@@ -94,7 +94,7 @@
     <key name="fast-forward-speed" type="d">
       <default>2</default>
     </key>
-    <key name="slow-down-speed" type="d">
+    <key name="slow-motion-speed" type="d">
       <default>0.5</default>
     </key>
   </schema>

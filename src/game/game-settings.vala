@@ -115,8 +115,8 @@ public class Highscore.GameSettings : Object {
         get { return get_tv_double ("fast-forward-speed"); }
     }
 
-    public double slow_down_speed {
-        get { return get_tv_double ("slow-down-speed"); }
+    public double slow_motion_speed {
+        get { return get_tv_double ("slow-motion-speed"); }
     }
 
     public GameSettings (Game game) {
@@ -180,7 +180,7 @@ public class Highscore.GameSettings : Object {
         register_double_setting ("crt-blending");
 
         register_double_setting ("fast-forward-speed");
-        register_double_setting ("slow-down-speed");
+        register_double_setting ("slow-motion-speed");
 
         setup_tv ();
 

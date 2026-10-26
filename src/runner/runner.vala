@@ -25,7 +25,7 @@ public class Highscore.Runner : Object {
     public signal void home_pressed ();
 
     public bool fast_forward { get; set; }
-    public bool slow_down { get; set; }
+    public bool slow_motion { get; set; }
 
     private uint last_current_media;
     public uint current_media { get; set; }
@@ -63,7 +63,7 @@ public class Highscore.Runner : Object {
     public double audio_volume { get; set; }
     public bool audio_mute { get; set; }
     public double fast_forward_speed { get; set; }
-    public double slow_down_speed { get; set; }
+    public double slow_motion_speed { get; set; }
 
     private SharedVideoBuffer[] video_buffers;
     private Dmabuf[]? dmabufs;
@@ -115,7 +115,7 @@ public class Highscore.Runner : Object {
         settings.bind_property ("audio-volume", this, "audio-volume", SYNC_CREATE);
         settings.bind_property ("audio-mute", this, "audio-mute", SYNC_CREATE);
         settings.bind_property ("fast-forward-speed", this, "fast-forward-speed", SYNC_CREATE);
-        settings.bind_property ("slow-down-speed", this, "slow-down-speed", SYNC_CREATE);
+        settings.bind_property ("slow-motion-speed", this, "slow-motion-speed", SYNC_CREATE);
 
         notify["audio-volume"].connect (settings_changed_cb);
         notify["audio-mute"].connect (settings_changed_cb);
@@ -123,8 +123,8 @@ public class Highscore.Runner : Object {
         notify["fast-forward-speed"].connect (update_speed);
         notify["fast-forward"].connect (update_speed);
 
-        notify["slow-down-speed"].connect (update_speed);
-        notify["slow-down"].connect (update_speed);
+        notify["slow-motion-speed"].connect (update_speed);
+        notify["slow-motion"].connect (update_speed);
 
         process = new RunnerProcess (
             game.title, core.file.peek_path (), platform.platform
@@ -896,9 +896,8 @@ public class Highscore.Runner : Object {
 
         if (fast_forward)
             speed *= fast_forward_speed;
-
-        if (slow_down)
-            speed *= slow_down_speed;
+        else if (slow_motion)
+            speed *= slow_motion_speed;
 
         proxy.set_speed_factor.begin (speed);
     }

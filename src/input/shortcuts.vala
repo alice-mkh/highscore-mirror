@@ -22,8 +22,8 @@ namespace Highscore.Shortcuts {
         shortcut.activate.connect (fast_forward_cb);
         controller.add_control ("shortcuts", shortcut);
 
-        shortcut = new ButtonControl ("slow-down", _("Slow Down"));
-        shortcut.activate.connect (slow_down_cb);
+        shortcut = new ButtonControl ("slow-motion", _("Slow Motion"));
+        shortcut.activate.connect (slow_motion_cb);
         controller.add_control ("shortcuts", shortcut);
 
         shortcut = new ButtonControl ("screenshot", _("Screenshot"));
@@ -70,11 +70,11 @@ namespace Highscore.Shortcuts {
             runner.fast_forward = pressed;
     }
 
-    private void slow_down_cb (Control control, bool pressed) {
+    private void slow_motion_cb (Control control, bool pressed) {
         var runner = control.section.controller.runner;
 
         if (runner != null && runner.running && !runner.paused)
-            runner.slow_down = pressed;
+            runner.slow_motion = pressed;
     }
 
     private void screenshot_cb (Control control, bool pressed) {
