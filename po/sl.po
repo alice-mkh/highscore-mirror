@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-26 00:44+0000\n"
-"PO-Revision-Date: 2026-10-26 09:13+0100\n"
+"POT-Creation-Date: 2026-10-26 17:03+0000\n"
+"PO-Revision-Date: 2026-10-26 19:58+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -871,8 +871,8 @@ msgid "Fast Forward"
 msgstr "Hitro naprej"
 
 #: src/input/shortcuts.vala:25
-msgid "Slow Down"
-msgstr "Upočasni"
+msgid "Slow Motion"
+msgstr "Upočasnjeno"
 
 #: src/input/shortcuts.vala:29
 msgid "Screenshot"
