@@ -89,6 +89,11 @@
     <key name="crt-blending" type="d">
       <default>0.5</default>
     </key>
+
+    <!-- Input -->
+    <key name="fast-forward-speed" type="d">
+      <default>2</default>
+    </key>
   </schema>
 
   <schema id="app.drey.Highscore.game.video-filter">

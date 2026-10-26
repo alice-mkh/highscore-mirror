@@ -111,6 +111,10 @@ public class Highscore.GameSettings : Object {
         get { return get_tv_double ("crt-blending"); }
     }
 
+    public double fast_forward_speed {
+        get { return get_tv_double ("fast-forward-speed"); }
+    }
+
     public GameSettings (Game game) {
         Object (game: game);
     }
@@ -170,6 +174,8 @@ public class Highscore.GameSettings : Object {
         register_enum_setting ("crt-mask");
         register_double_setting ("crt-line-weight");
         register_double_setting ("crt-blending");
+
+        register_double_setting ("fast-forward-speed");
 
         setup_tv ();
 

@@ -6,8 +6,6 @@ public class Highscore.Runner : Object {
         CROSSHAIR,
     }
 
-    private const double FAST_FORWARD_SPEED = 4.0;
-
     public signal void stopped (string? error);
     public signal void redraw ();
     public signal void dmabuf_changed ();
@@ -63,6 +61,7 @@ public class Highscore.Runner : Object {
 
     public double audio_volume { get; set; }
     public bool audio_mute { get; set; }
+    public double fast_forward_speed { get; set; }
 
     private SharedVideoBuffer[] video_buffers;
     private Dmabuf[]? dmabufs;
@@ -113,11 +112,13 @@ public class Highscore.Runner : Object {
 
         settings.bind_property ("audio-volume", this, "audio-volume", SYNC_CREATE);
         settings.bind_property ("audio-mute", this, "audio-mute", SYNC_CREATE);
+        settings.bind_property ("fast-forward-speed", this, "fast-forward-speed", SYNC_CREATE);
 
         notify["audio-volume"].connect (settings_changed_cb);
         notify["audio-mute"].connect (settings_changed_cb);
 
-        notify["fast-forward"].connect (fast_forward_cb);
+        notify["fast-forward-speed"].connect (update_speed);
+        notify["fast-forward"].connect (update_speed);
 
         process = new RunnerProcess (
             game.title, core.file.peek_path (), platform.platform
@@ -884,8 +885,8 @@ public class Highscore.Runner : Object {
         return input_handler.get_max_players ();
     }
 
-    private void fast_forward_cb () {
-        proxy.set_speed_factor.begin (fast_forward ? FAST_FORWARD_SPEED : 1);
+    private void update_speed () {
+        proxy.set_speed_factor.begin (fast_forward ? fast_forward_speed : 1);
     }
 
     public Frame?[] get_frames () {
