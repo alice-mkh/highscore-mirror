@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-24 23:53+0000\n"
-"PO-Revision-Date: 2026-10-25 10:02+0100\n"
+"POT-Creation-Date: 2026-10-26 00:44+0000\n"
+"PO-Revision-Date: 2026-10-26 09:13+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -871,10 +871,14 @@ msgid "Fast Forward"
 msgstr "Hitro naprej"
 
 #: src/input/shortcuts.vala:25
+msgid "Slow Down"
+msgstr "Upočasni"
+
+#: src/input/shortcuts.vala:29
 msgid "Screenshot"
 msgstr "Posnetek zaslona"
 
-#: src/input/shortcuts.vala:31
+#: src/input/shortcuts.vala:35
 msgid "Shortcuts"
 msgstr "Tipkovne bližnjice"
 
@@ -1721,11 +1725,11 @@ msgstr "Nintendo 64"
 msgid "Accessories"
 msgstr "Pripomočki"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:162
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:165
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "Igra se upočasnjuje, razmislite o prehodu na način hitrega delovanja"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:167
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
