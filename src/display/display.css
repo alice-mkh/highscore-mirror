@@ -98,6 +98,7 @@ window.fullscreen fullscreen-view .top-bar {
 }
 
 rumble-indicator {
+  color: white;
   margin: 32px;
   -gtk-icon-size: 32px;
   -gtk-icon-shadow: 0 0 3px black;
