@@ -76,7 +76,7 @@ template $HighscoreGameView: Adw.Bin {
   }
 
   EventControllerMotion {
-    enter => $motion_cb();
+    enter => $motion_enter_cb();
     motion => $motion_cb();
     leave => $motion_leave_cb();
   }

@@ -125,6 +125,9 @@ public class Highscore.GameView : Adw.Bin {
 
     public bool blurred { get; set; }
 
+    private double last_pointer_x;
+    private double last_pointer_y;
+
     public GameView (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
     }
@@ -203,8 +206,7 @@ public class Highscore.GameView : Adw.Bin {
         runner.focus_leave ();
     }
 
-    [GtkCallback]
-    private void motion_cb (double x, double y) {
+    private void pointer_moved (double x, double y) {
         display.motion (x, y);
 
         if (uses_pointer && active_screen_id == null) {
@@ -217,6 +219,22 @@ public class Highscore.GameView : Adw.Bin {
 
         if (current_cursor == DEFAULT)
             cursor_moved ();
+    }
+
+    [GtkCallback]
+    private void motion_enter_cb (double x, double y) {
+        pointer_moved (x, y);
+    }
+
+    [GtkCallback]
+    private void motion_cb (double x, double y) {
+        if (x == last_pointer_x && y == last_pointer_y)
+            return;
+
+        last_pointer_x = x;
+        last_pointer_y = y;
+
+        pointer_moved (x, y);
     }
 
     [GtkCallback]
