@@ -24,7 +24,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
     public unowned DisplayPage page { get; construct; }
     public string view_title { get; set; default = ""; }
     public string subtitle { get; set; default = ""; }
-    public bool loading { get; private set; }
+    public bool initial_loading { get; private set; }
     public bool snapshots_open { get; set; }
     public int top_inset { get; set; }
     public int bottom_inset { get; set; }
@@ -75,9 +75,9 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view = new GameView (page.game, true);
         main_overlay.child = view;
 
-        bind_property ("top-inset",    view, "top-inset",    SYNC_CREATE);
-        bind_property ("bottom-inset", view, "bottom-inset", SYNC_CREATE);
-        bind_property ("loading",      view, "loading",    SYNC_CREATE);
+        bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
+        bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
+        bind_property ("initial-loading", view, "initial-loading", SYNC_CREATE);
 
         menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
 
@@ -89,7 +89,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
             bool load_state = page.game.get_settings ().load_state_on_startup;
             var snapshot = runner.initial_snapshot;
 
-            loading = true;
+            initial_loading = true;
             header_stack.visible_child_name = "loading";
 
             loading_revealer.visible = true;
@@ -104,12 +104,14 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
                 header_stack.visible_child_name = "game";
                 loading_revealer.reveal_child = false;
-                loading = false;
+                initial_loading = false;
             });
         } else {
             header_stack.visible_child_name = "game";
             loading_revealer.reveal_child = false;
         }
+
+        page.bind_property ("fully-shown", view, "fully-shown", SYNC_CREATE);
 
         if (runner != null)
             runner.stopped.connect (game_stopped);
