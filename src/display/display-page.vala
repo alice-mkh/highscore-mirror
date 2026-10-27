@@ -92,6 +92,8 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
         bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
         bind_property ("initial-loading", view, "initial-loading", SYNC_CREATE);
+        bind_property ("snapshots-open",  view, "snapshots-open",  SYNC_CREATE);
+        bind_property ("fully-shown",     view, "fully-shown",     SYNC_CREATE);
 
         menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
 
@@ -333,9 +335,11 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
         }
 
+        fully_shown = false;
+
+        update_active ();
+
         try {
-            stop_autosave ();
-            yield runner.pause ();
             if (!snapshot_manager.scanned)
                 yield snapshot_manager.scan ();
             var snapshot = yield snapshot_manager.save_snapshot (
@@ -1090,7 +1094,6 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         else
             inhibit (IDLE | SUSPEND);
 
-        update_subtitle ();
         update_autosave ();
     }
 
@@ -1098,20 +1101,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (runner == null)
             return;
 
-        string view_name = runner.view_name;
-        bool paused = runner.paused && !initial_loading && fully_shown;
-
-        if (paused && !snapshots_open && !menu_revealer.reveal_child) {
-            if (view_name != null && view_name != "") {
-                subtitle = _("%s – Paused").printf (view_name);
-                return;
-            }
-
-            subtitle = _("Paused");
-            return;
-        }
-
-        subtitle = view_name ?? "";
+        subtitle = runner.view_name ?? "";
     }
 
     private void update_title () {

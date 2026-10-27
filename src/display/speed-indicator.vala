@@ -10,8 +10,10 @@ public class Highscore.SpeedIndicator : Adw.Bin {
             if (runner != null) {
                 runner.weak_unref (runner_weak_notify_cb);
 
-                runner.notify["fast-forward"].disconnect (update_fast_forward);
-                runner.notify["slow-motion"].disconnect (update_fast_forward);
+                runner.notify["fast-forward"].disconnect (update);
+                runner.notify["slow-motion"].disconnect (update);
+                runner.notify["paused"].disconnect (update);
+                runner.notify["resuming"].disconnect (update);
             }
 
             _runner = value;
@@ -19,11 +21,15 @@ public class Highscore.SpeedIndicator : Adw.Bin {
             if (runner != null) {
                 runner.weak_ref (runner_weak_notify_cb);
 
-                runner.notify["fast-forward"].connect (update_fast_forward);
-                runner.notify["slow-motion"].connect (update_fast_forward);
+                runner.notify["fast-forward"].connect (update);
+                runner.notify["slow-motion"].connect (update);
+                runner.notify["paused"].connect (update);
+                runner.notify["resuming"].connect (update);
             }
         }
     }
+
+    public bool show_indicator { get; set; }
 
     private Gtk.Image image;
     private Adw.TimedAnimation animation;
@@ -43,6 +49,8 @@ public class Highscore.SpeedIndicator : Adw.Bin {
 
         animation.easing = LINEAR;
         animation.repeat_count = 0;
+
+        notify["show-indicator"].connect (update);
     }
 
     static construct {
@@ -54,22 +62,28 @@ public class Highscore.SpeedIndicator : Adw.Bin {
         notify_property ("runner");
     }
 
-    private void update_fast_forward () {
-        if (runner == null) {
+    private void update () {
+        if (runner == null || !show_indicator) {
             visible = false;
             return;
         }
 
+        bool paused = runner.paused && !runner.resuming;
+
+        if (paused)
+            image.icon_name = "osd-pause";
         if (runner.fast_forward)
             image.icon_name = "osd-fast-forward";
         else if (runner.slow_motion)
             image.icon_name = "osd-slow-motion";
 
-        visible = runner.fast_forward || runner.slow_motion;
+        visible = paused || runner.fast_forward || runner.slow_motion;
 
-        if (visible) {
+        if (visible && !runner.paused) {
             animation.reset ();
             animation.play ();
+        } else {
+            image.opacity = 1;
         }
     }
 

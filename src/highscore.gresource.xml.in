@@ -33,6 +33,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/video-filter-settings-symbolic.svg</file>
 
     <file preprocess="xml-stripblanks">icons/scalable/status/osd-fast-forward.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/status/osd-pause.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/status/osd-slow-motion.svg</file>
 
     <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-triangle.svg</file>

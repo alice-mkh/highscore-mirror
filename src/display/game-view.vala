@@ -15,6 +15,8 @@ public class Highscore.GameView : Adw.Bin {
     public int right_inset { get; set; }
 
     public bool initial_loading { get; set; }
+    public bool fully_shown { get; set; }
+    public bool snapshots_open { get; set; }
 
     private Runner _runner;
     public Runner runner {
@@ -98,6 +100,8 @@ public class Highscore.GameView : Adw.Bin {
     private unowned PlaceholderPage placeholder;
     [GtkChild]
     private unowned Gtk.Label fps_label;
+    [GtkChild]
+    private unowned SpeedIndicator speed_indicator;
 
     private GLDisplay display;
     private OverlayView? touch_overlay;
@@ -138,6 +142,11 @@ public class Highscore.GameView : Adw.Bin {
         notify["left-inset"].connect (update_insets);
         notify["right-inset"].connect (update_insets);
         notify["bottom-inset"].connect (update_insets);
+
+        notify["initial-loading"].connect (update_speed_indicator);
+        notify["fully-shown"].connect (update_speed_indicator);
+        notify["blurred"].connect (update_speed_indicator);
+        notify["snapshots-open"].connect (update_speed_indicator);
 
         update_insets ();
 
@@ -692,5 +701,15 @@ public class Highscore.GameView : Adw.Bin {
         display.set_blurred (true);
         blur_bin.child.snapshot (snapshot);
         display.set_blurred (false);
+    }
+
+    private void update_speed_indicator () {
+        if (speed_indicator == null)
+            return;
+
+        speed_indicator.show_indicator = !initial_loading &&
+                                         fully_shown &&
+                                         !blurred &&
+                                         !snapshots_open;
     }
 }

@@ -149,22 +149,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         typeof (FadeInSpinner).ensure ();
     }
 
-    private string make_subtitle () {
-        string view_name = runner.secondary_view_name;
-        bool paused = runner.paused && !page.initial_loading && page.fully_shown;
-
-        if (paused && !snapshots_open && !menu_revealer.reveal_child) {
-            if (view_name != null && view_name != "")
-                return _("%s – Paused").printf (view_name);
-
-            return _("Paused");
-        }
-
-        return view_name ?? "";
-    }
-
     private void update_title () {
-        subtitle = make_subtitle ();
+        subtitle = runner.secondary_view_name ?? "";
 
         if (subtitle == null || subtitle == "")
             title = view_title;
