@@ -40,6 +40,8 @@ public class Highscore.Runner : Object {
     public bool uses_pointer { get; private set; }
     public bool running { get; private set; }
     public bool paused { get; private set; }
+    public bool pausing { get; private set; }
+    public bool resuming { get; private set; }
     public bool loading { get; private set; default = true; }
     public ScreenSet screen_set { get; private set; }
 
@@ -79,9 +81,6 @@ public class Highscore.Runner : Object {
     private uint[] redraw_idle_ids;
 
     private int frame_number;
-
-    private bool pausing;
-    private bool resuming;
 
     private bool wants_to_pause;
     private bool wants_to_resume;
