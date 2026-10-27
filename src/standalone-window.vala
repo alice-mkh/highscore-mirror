@@ -76,8 +76,8 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
-        display_page.notify["loading"].connect (() => {
-            if (!display_page.loading)
+        display_page.notify["initial-loading"].connect (() => {
+            if (!display_page.initial_loading)
                 loading_revealer.reveal_child = false;
         });
 

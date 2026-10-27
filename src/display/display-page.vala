@@ -45,7 +45,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     public bool compact { get; set; }
     public bool snapshots_open { get; set; }
 
-    public bool loading { get; private set; }
+    public bool initial_loading { get; private set; }
     public bool fully_shown { get; private set; }
 
     public int top_inset { get; set; }
@@ -89,9 +89,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view = new GameView (game, false);
         main_overlay.child = view;
 
-        bind_property ("top-inset",    view, "top-inset",    SYNC_CREATE);
-        bind_property ("bottom-inset", view, "bottom-inset", SYNC_CREATE);
-        bind_property ("loading",      view, "loading",    SYNC_CREATE);
+        bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
+        bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
+        bind_property ("initial-loading", view, "initial-loading", SYNC_CREATE);
 
         menu_revealer.bind_property ("reveal-child", view, "blurred", SYNC_CREATE);
 
@@ -115,12 +115,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         notify["title"].connect (update_title);
         notify["subtitle"].connect (update_title);
-        notify["loading"].connect (() => {
-            if (loading)
+        notify["initial-loading"].connect (() => {
+            if (initial_loading)
                 loading_revealer.visible = true;
 
-            header_stack.visible_child_name = loading ? "loading" : "game";
-            loading_revealer.reveal_child = loading;
+            header_stack.visible_child_name = initial_loading ? "loading" : "game";
+            loading_revealer.reveal_child = initial_loading;
             update_actions ();
         });
 
@@ -134,7 +134,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         update_fullscreen ();
 
-        loading = true;
+        initial_loading = true;
 
         game.bind_property ("title", this, "title", SYNC_CREATE);
 
@@ -216,7 +216,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     public override void shown () {
         fully_shown = true;
 
-        if (!loading) {
+        if (!initial_loading) {
             show_controller_notification ();
             update_active ();
             view.grab_focus ();
@@ -251,15 +251,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         if (has_undo)
             undo_is_restart = (snapshot_manager.undo_snapshot.reason == RESTART);
 
-        action_set_enabled ("game.restart",           !loading && !error);
-        action_set_enabled ("game.quick-save",        !loading && !error);
-        action_set_enabled ("game.quick-load",        !loading && !error && has_quick_load);
-        action_set_enabled ("game.undo-load",         !loading && !error && has_undo && !undo_is_restart);
-        action_set_enabled ("game.undo-restart",      !loading && !error && has_undo && undo_is_restart);
-        action_set_enabled ("game.snapshots",         !loading && !error);
-        action_set_enabled ("game.screenshot",        !loading && !error);
-        action_set_enabled ("game.properties",        !loading && !error);
-        action_set_enabled ("game.toggle-fullscreen", !loading && !error);
+        action_set_enabled ("game.restart",           !initial_loading && !error);
+        action_set_enabled ("game.quick-save",        !initial_loading && !error);
+        action_set_enabled ("game.quick-load",        !initial_loading && !error && has_quick_load);
+        action_set_enabled ("game.undo-load",         !initial_loading && !error && has_undo && !undo_is_restart);
+        action_set_enabled ("game.undo-restart",      !initial_loading && !error && has_undo && undo_is_restart);
+        action_set_enabled ("game.snapshots",         !initial_loading && !error);
+        action_set_enabled ("game.screenshot",        !initial_loading && !error);
+        action_set_enabled ("game.properties",        !initial_loading && !error);
+        action_set_enabled ("game.toggle-fullscreen", !initial_loading && !error);
     }
 
     private void update_fullscreen () {
@@ -303,7 +303,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private async void save_and_pop () {
-        if (loading && stack.visible_child_name == "game")
+        if (initial_loading && stack.visible_child_name == "game")
             return;
 
         yield save_and_close ();
@@ -1005,7 +1005,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         update_paused ();
 
-        loading = false;
+        initial_loading = false;
 
         show_controller_notification ();
 
@@ -1099,7 +1099,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
 
         string view_name = runner.view_name;
-        bool paused = runner.paused && !loading && fully_shown;
+        bool paused = runner.paused && !initial_loading && fully_shown;
 
         if (paused && !snapshots_open && !menu_revealer.reveal_child) {
             if (view_name != null && view_name != "") {

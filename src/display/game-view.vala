@@ -14,7 +14,7 @@ public class Highscore.GameView : Adw.Bin {
     public int left_inset { get; set; }
     public int right_inset { get; set; }
 
-    public bool loading { get; set; }
+    public bool initial_loading { get; set; }
 
     private Runner _runner;
     public Runner runner {
@@ -128,7 +128,7 @@ public class Highscore.GameView : Adw.Bin {
     construct {
         display = new GLDisplay (game, secondary);
 
-        bind_property ("loading", display, "loading", SYNC_CREATE);
+        bind_property ("initial-loading", display, "initial-loading", SYNC_CREATE);
 
         offload.child = display;
 

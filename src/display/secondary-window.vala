@@ -85,7 +85,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view.runner = runner;
         view.clear_snapshot (false);
 
-        if (page.loading) {
+        if (page.initial_loading) {
             bool load_state = page.game.get_settings ().load_state_on_startup;
             var snapshot = runner.initial_snapshot;
 
@@ -98,8 +98,8 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
             if (snapshot.has_state () && snapshot.is_compatible () && load_state)
                 view.show_snapshot (snapshot);
 
-            page.notify["loading"].connect (() => {
-                if (page.loading)
+            page.notify["initial-loading"].connect (() => {
+                if (page.initial_loading)
                     return;
 
                 header_stack.visible_child_name = "game";
@@ -151,7 +151,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
 
     private string make_subtitle () {
         string view_name = runner.secondary_view_name;
-        bool paused = runner.paused && !page.loading && page.fully_shown;
+        bool paused = runner.paused && !page.initial_loading && page.fully_shown;
 
         if (paused && !snapshots_open && !menu_revealer.reveal_child) {
             if (view_name != null && view_name != "")

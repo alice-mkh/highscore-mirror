@@ -13,7 +13,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public int left_inset { get; set; }
     public int right_inset { get; set; }
 
-    public bool loading { get; set; }
+    public bool initial_loading { get; set; }
 
     private unowned Runner _runner;
     public unowned Runner runner {
@@ -1743,7 +1743,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private inline void invalidate_and_queue_render () {
-        if (loading)
+        if (initial_loading)
             return;
 
         queue_render ();
