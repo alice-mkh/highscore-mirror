@@ -842,17 +842,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
             bool last_frame_copied = false;
 
-            if (current_frame != null && !current_frame.texture.is_dmabuf) {
-                if (needs_copy) {
-                    copy_frame (current_frame, ref next_history_frames[frame.dmabuf]);
-                    last_frame_copied = true;
-                } else {
-                    current_frame.texture = dmabuf_textures[frame.dmabuf];
-                }
+            if (current_frame != null && !current_frame.texture.is_dmabuf && needs_copy) {
+                copy_frame (current_frame, ref next_history_frames[frame.dmabuf]);
+                last_frame_copied = true;
             }
 
             if (current_frame == null)
                 current_frame = create_frame (dmabuf_textures[frame.dmabuf]);
+            else
+                current_frame.texture = dmabuf_textures[frame.dmabuf];
 
             current_frame.frame = frame;
             current_frame.is_snapshot = is_snapshot;
