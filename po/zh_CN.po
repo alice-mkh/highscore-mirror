@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-19 23:07+0000\n"
-"PO-Revision-Date: 2026-10-23 09:26+0800\n"
+"POT-Creation-Date: 2026-10-27 20:32+0000\n"
+"PO-Revision-Date: 2026-10-28 08:13+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -118,7 +118,7 @@ msgid "_Snapshots"
 msgstr "快照(_S)"
 
 #: src/display/display-page.blp:327 src/display/display-page.blp:374
-#: src/display/overlay-menu/overlay-menu.blp:82
+#: src/display/overlay-menu/overlay-menu.blp:94
 msgid "Show Con_trols"
 msgstr "显示控制(_T)"
 
@@ -156,111 +156,102 @@ msgstr "帮助(_H)"
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:399
+#: src/display/display-page.vala:410
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:416
+#: src/display/display-page.vala:437
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:574
+#: src/display/display-page.vala:607
 #: src/preferences/cores/preferences-cores-page.vala:159
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:624
+#: src/display/display-page.vala:657
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:626
+#: src/display/display-page.vala:659
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
 
-#: src/display/display-page.vala:636
+#: src/display/display-page.vala:669
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "安装下列固件以运行游戏：%s"
 
-#: src/display/display-page.vala:643
+#: src/display/display-page.vala:676
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:646
+#: src/display/display-page.vala:679
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:653 src/application.vala:376
+#: src/display/display-page.vala:686 src/application.vala:376
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:654
+#: src/display/display-page.vala:687
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:789
+#: src/display/display-page.vala:823
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:823 src/display/display-page.vala:838
+#: src/display/display-page.vala:857 src/display/display-page.vala:872
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:824
+#: src/display/display-page.vala:858
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:826
+#: src/display/display-page.vala:860
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:839
+#: src/display/display-page.vala:873
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:861 src/display/secondary-window.vala:193
+#: src/display/display-page.vala:895 src/display/secondary-window.vala:181
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:930
+#: src/display/display-page.vala:984
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:981
+#: src/display/display-page.vala:1035
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:987
+#: src/display/display-page.vala:1041
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:988
+#: src/display/display-page.vala:1042
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:990
+#: src/display/display-page.vala:1044 src/input/shortcuts.vala:5
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:1056 src/display/secondary-window.vala:158
-#, c-format
-msgid "%s – Paused"
-msgstr "%s – 已暂停"
-
-#: src/display/display-page.vala:1060 src/display/secondary-window.vala:160
-msgid "Paused"
-msgstr "已暂停"
-
-#: src/display/display-page.vala:1071 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:1111 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -268,34 +259,34 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1106
+#: src/display/display-page.vala:1146
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1273
+#: src/display/display-page.vala:1313
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1299
+#: src/display/display-page.vala:1339
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1331
+#: src/display/display-page.vala:1371
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1345
+#: src/display/display-page.vala:1385
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1346
+#: src/display/display-page.vala:1386
 #: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1349
+#: src/display/display-page.vala:1389
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -360,15 +351,23 @@ msgstr "恢复(_R)"
 msgid "R_estart"
 msgstr "重启(_E)"
 
-#: src/display/overlay-menu/overlay-menu.blp:66
+#: src/display/overlay-menu/overlay-menu.blp:64
+msgid "_Undo Restart"
+msgstr "撤消重启(_U)"
+
+#: src/display/overlay-menu/overlay-menu.blp:72
 msgid "Quick _Save"
 msgstr "快速保存(_S)"
 
-#: src/display/overlay-menu/overlay-menu.blp:71
+#: src/display/overlay-menu/overlay-menu.blp:77
 msgid "Quick _Load"
 msgstr "快速载入(_L)"
 
-#: src/display/overlay-menu/overlay-menu.blp:89
+#: src/display/overlay-menu/overlay-menu.blp:82
+msgid "_Undo Load"
+msgstr "撤消载入(_U)"
+
+#: src/display/overlay-menu/overlay-menu.blp:101
 #: src/welcome/welcome-finish-page.blp:11
 msgid "_Close"
 msgstr "关闭(_C)"
@@ -464,10 +463,10 @@ msgstr "八位堂 NEOGEO"
 
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:60
 #: src/input/gamepad/types/gamepad-type-8bitdo.vala:162
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:96
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:85
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:91
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:80
 #: src/platforms/neo-geo-pocket/neo-geo-pocket-controller-factory.vala:16
-#: src/platforms/sg-1000/sg-1000-controller-factory.vala:31
+#: src/platforms/sg-1000/sg-1000-controller-factory.vala:35
 msgid "Joystick"
 msgstr "摇杆"
 
@@ -627,7 +626,7 @@ msgstr "Switch Pro 控制器"
 #: src/input/gamepad/types/gamepad-type-switch-pro.vala:11
 #: src/platforms/game-boy/game-boy-controller-factory.vala:17
 #: src/platforms/game-boy-advance/game-boy-advance-controller-factory.vala:19
-#: src/platforms/master-system/master-system-controller-factory.vala:31
+#: src/platforms/master-system/master-system-controller-factory.vala:35
 #: src/platforms/mega-drive/mega-drive-controller-factory.vala:15
 #: src/platforms/nes/nes-controller-factory.vala:20
 #: src/platforms/nintendo-64/nintendo-64-controller-factory.vala:27
@@ -845,6 +844,34 @@ msgctxt "keyboard label"
 msgid "Page Down"
 msgstr "Page Down"
 
+#: src/input/shortcuts.vala:9 src/snapshot/snapshot-row.vala:110
+msgid "Quick Save"
+msgstr "快速保存"
+
+#: src/input/shortcuts.vala:13
+msgid "Quick Load"
+msgstr "快速载入"
+
+#: src/input/shortcuts.vala:17
+msgid "Undo Load / Restart"
+msgstr "撤消载入/重启"
+
+#: src/input/shortcuts.vala:21
+msgid "Fast Forward"
+msgstr "快进"
+
+#: src/input/shortcuts.vala:25
+msgid "Slow Motion"
+msgstr "慢动作"
+
+#: src/input/shortcuts.vala:29
+msgid "Screenshot"
+msgstr "截图"
+
+#: src/input/shortcuts.vala:35
+msgid "Shortcuts"
+msgstr "快捷键"
+
 #: src/library/game-loader.vala:187
 #, c-format
 msgid "disc %d"
@@ -1048,74 +1075,74 @@ msgstr "此游戏无法移至回收站。是否将其永久删除？"
 msgid "_Delete"
 msgstr "删除(_D)"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:11
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:15
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:23
 msgid "TV Type"
 msgstr "TV 类型"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:14
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:18
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:39
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:11
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:15
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:23
 msgid "Left Difficulty"
 msgstr "左侧难度"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:17
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:21
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:55
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:14
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:18
 #: src/platforms/atari-7800/atari-7800-switch-menu.blp:39
 msgid "Right Difficulty"
 msgstr "右侧难度"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:20
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:24
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:72
 msgid "Game Select"
 msgstr "游戏选择"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:22
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:26
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:77
 msgid "Game Reset"
 msgstr "游戏重置"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:94
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:89
 msgid "Joystick Controller"
 msgstr "摇杆控制器"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:100
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:200
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:230
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:95
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:191
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:217
 #: src/platforms/nes/nes-controller-factory.vala:121
 msgid "Button"
 msgstr "按钮"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:133
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:124
 msgid "Sega Genesis Controller"
 msgstr "世嘉 Genesis 控制器"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:136
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:127
 #: src/platforms/game-gear/game-gear-controller-factory.vala:20
-#: src/platforms/master-system/master-system-controller-factory.vala:38
+#: src/platforms/master-system/master-system-controller-factory.vala:42
 msgid "Button 2"
 msgstr "按钮 2"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:162
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:153
 msgid "Three-Button Joystick"
 msgstr "3 按钮摇杆"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:165
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:156
 msgid "Button 3"
 msgstr "按钮 3"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:194
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:185
 msgid "Paddle Controller"
 msgstr "拨杆控制器"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:197
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:227
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:188
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:214
 msgid "Knob"
 msgstr "旋钮"
 
-#: src/platforms/atari-2600/atari-2600-controller-factory.vala:224
+#: src/platforms/atari-2600/atari-2600-controller-factory.vala:211
 msgid "Driving Controller"
 msgstr "驾驶控制器"
 
@@ -1151,13 +1178,13 @@ msgstr "高手"
 msgid "Beginner"
 msgstr "新手"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:17
-#: src/platforms/master-system/master-system-controller-factory.vala:7
-#: src/platforms/sg-1000/sg-1000-controller-factory.vala:7
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:21
+#: src/platforms/master-system/master-system-controller-factory.vala:11
+#: src/platforms/sg-1000/sg-1000-controller-factory.vala:11
 msgid "Pause Button"
 msgstr "暂停按钮"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:18
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:22
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:27
 #: src/platforms/pc-engine/pc-engine-controller-factory.vala:84
 #: src/platforms/playstation/playstation-controller-factory.vala:45
@@ -1165,26 +1192,26 @@ msgstr "暂停按钮"
 msgid "Select Button"
 msgstr "选择按钮"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:19
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:23
 msgid "Reset Button"
 msgstr "重置按钮"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:83
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:78
 msgid "Pro-Line Joystick"
 msgstr "Pro-Line 摇杆"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:88
-#: src/platforms/sg-1000/sg-1000-controller-factory.vala:35
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:83
+#: src/platforms/sg-1000/sg-1000-controller-factory.vala:39
 msgid "Left Button"
 msgstr "左按钮"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:89
-#: src/platforms/sg-1000/sg-1000-controller-factory.vala:36
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:84
+#: src/platforms/sg-1000/sg-1000-controller-factory.vala:40
 msgid "Right Button"
 msgstr "右按钮"
 
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:119
-#: src/platforms/atari-7800/atari-7800-controller-factory.vala:122
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:110
+#: src/platforms/atari-7800/atari-7800-controller-factory.vala:113
 msgid "Light Gun"
 msgstr "光线枪"
 
@@ -1400,7 +1427,7 @@ msgid "Game Gear"
 msgstr "Game Gear"
 
 #: src/platforms/game-gear/game-gear-controller-factory.vala:16
-#: src/platforms/master-system/master-system-controller-factory.vala:33
+#: src/platforms/master-system/master-system-controller-factory.vala:37
 #: src/platforms/mega-drive/mega-drive-controller-factory.vala:17
 #: src/platforms/mega-drive/mega-drive-controller-factory.vala:72
 #: src/platforms/sega-saturn/sega-saturn-controller-factory.vala:22
@@ -1408,7 +1435,7 @@ msgid "Directional Button"
 msgstr "十字键"
 
 #: src/platforms/game-gear/game-gear-controller-factory.vala:19
-#: src/platforms/master-system/master-system-controller-factory.vala:37
+#: src/platforms/master-system/master-system-controller-factory.vala:41
 msgid "Button 1"
 msgstr "按钮 1"
 
@@ -1428,16 +1455,16 @@ msgstr "启动按钮"
 msgid "Light Phaser"
 msgstr "光线枪"
 
-#: src/platforms/master-system/master-system-controller-factory.vala:104
+#: src/platforms/master-system/master-system-controller-factory.vala:100
 msgid "Paddle Control"
 msgstr "拨杆控制"
 
-#: src/platforms/master-system/master-system-controller-factory.vala:107
+#: src/platforms/master-system/master-system-controller-factory.vala:103
 #: src/platforms/nes/nes-controller-factory.vala:118
 msgid "Paddle"
 msgstr "拨杆"
 
-#: src/platforms/master-system/master-system-controller-factory.vala:110
+#: src/platforms/master-system/master-system-controller-factory.vala:106
 msgid "Fire Button"
 msgstr "开火按钮"
 
@@ -1674,11 +1701,11 @@ msgstr "任天堂 64"
 msgid "Accessories"
 msgstr "附件"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:162
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:165
 msgid "The game is slowing down, consider switching to performance mode"
 msgstr "该游戏性能低下，请考虑切换至性能模式"
 
-#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:164
+#: src/platforms/nintendo-64/nintendo-64-runner-delegate.vala:167
 #: src/preferences/preferences-dialog.blp:5
 #: src/preferences/preferences-dialog.blp:24
 #: src/properties/properties-preferences-page.blp:5
@@ -2009,7 +2036,7 @@ msgstr "世嘉土星 BIOS（欧美）"
 msgid "Sega Saturn"
 msgstr "世嘉土星"
 
-#: src/platforms/sg-1000/sg-1000-controller-factory.vala:29
+#: src/platforms/sg-1000/sg-1000-controller-factory.vala:33
 msgid "SG-1000 Joystick"
 msgstr "SG-1000 摇杆"
 
@@ -2871,12 +2898,12 @@ msgstr "新建快照(_N)"
 msgid "_Load"
 msgstr "载入(_L)"
 
-#: src/snapshot/snapshot-manager.vala:354 src/snapshot/snapshot-row.vala:113
+#: src/snapshot/snapshot-manager.vala:360 src/snapshot/snapshot-row.vala:113
 msgid "Autosave"
 msgstr "自动保存"
 
-#: src/snapshot/snapshot-manager.vala:372
-#: src/snapshot/snapshot-manager.vala:404
+#: src/snapshot/snapshot-manager.vala:378
+#: src/snapshot/snapshot-manager.vala:410
 #, c-format
 msgid "New Snapshot %s"
 msgstr "新建快照 %s"
@@ -2888,10 +2915,6 @@ msgstr "更多"
 #: src/snapshot/snapshot-row.vala:48
 msgid "Enter a name for this snapshot"
 msgstr "为该快照输入名称"
-
-#: src/snapshot/snapshot-row.vala:110
-msgid "Quick Save"
-msgstr "快速保存"
 
 #: src/snapshot/snapshot-row.vala:115
 msgid "Undo Load"
@@ -3435,6 +3458,13 @@ msgstr "添加游戏失败：%s"
 msgid "Game Added"
 msgstr "游戏已添加"
 
+#, c-format
+#~ msgid "%s – Paused"
+#~ msgstr "%s – 已暂停"
+
+#~ msgid "Paused"
+#~ msgstr "已暂停"
+
 #~ msgid "Mask Type"
 #~ msgstr "荫罩类型"
 
@@ -3588,9 +3618,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Built-in"
 #~ msgstr "内置"
-
-#~ msgid "Shortcuts"
-#~ msgstr "快捷键"
 
 #~ msgid "Rotate Screen"
 #~ msgstr "旋转屏幕"
@@ -4178,9 +4205,6 @@ msgstr "游戏已添加"
 
 #~ msgid "Failed to load save state"
 #~ msgstr "加载保存状态失败"
-
-#~ msgid "Allow Rotation"
-#~ msgstr "允许旋转"
 
 #~ msgid "Rotate the screens when using vertical screens mode."
 #~ msgstr "使用竖向屏幕模式时旋转屏幕。"
