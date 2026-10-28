@@ -38,7 +38,7 @@ public class Highscore.Frame : Object {
         );
     }
 
-    public Frame replace_texture (Gdk.Texture texture) {
+    public Frame replace_texture (Gdk.Texture? texture) {
         return new Frame (
             texture,
             -1,
