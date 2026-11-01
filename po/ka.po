@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-26 00:44+0000\n"
-"PO-Revision-Date: 2026-10-26 05:53+0100\n"
+"POT-Creation-Date: 2026-10-27 20:32+0000\n"
+"PO-Revision-Date: 2026-11-01 05:30+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -153,111 +153,102 @@ msgstr "_დახმარება"
 msgid "_About Highscore"
 msgstr "Highscore-ის შეს_ახებ"
 
-#: src/display/display-page.vala:406
+#: src/display/display-page.vala:410
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:433
+#: src/display/display-page.vala:437
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr ""
 
-#: src/display/display-page.vala:603
+#: src/display/display-page.vala:607
 #: src/preferences/cores/preferences-cores-page.vala:159
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr ""
 
-#: src/display/display-page.vala:653
+#: src/display/display-page.vala:657
 msgid "Install firmware to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:655
+#: src/display/display-page.vala:659
 #, c-format
 msgid "Install %s to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:665
+#: src/display/display-page.vala:669
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:672
+#: src/display/display-page.vala:676
 msgid "Missing Firmware"
 msgstr ""
 
-#: src/display/display-page.vala:675
+#: src/display/display-page.vala:679
 msgid "Install _Firmware"
 msgstr "მიკროკოდის და_ყენება"
 
-#: src/display/display-page.vala:682 src/application.vala:376
+#: src/display/display-page.vala:686 src/application.vala:376
 msgid "Unable to run the game"
 msgstr "თამაშის გაშვება შეუძლებელია"
 
-#: src/display/display-page.vala:683
+#: src/display/display-page.vala:687
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr ""
 
-#: src/display/display-page.vala:819
+#: src/display/display-page.vala:823
 msgid "Unable to stop core"
 msgstr ""
 
-#: src/display/display-page.vala:853 src/display/display-page.vala:868
+#: src/display/display-page.vala:857 src/display/display-page.vala:872
 msgid "Missing Core"
 msgstr ""
 
-#: src/display/display-page.vala:854
+#: src/display/display-page.vala:858
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr ""
 
-#: src/display/display-page.vala:856
+#: src/display/display-page.vala:860
 msgid "Install _Extension"
 msgstr "გაფართოებ_ის დაყენება"
 
-#: src/display/display-page.vala:869
+#: src/display/display-page.vala:873
 #, c-format
 msgid "No %s core found"
 msgstr ""
 
-#: src/display/display-page.vala:891 src/display/secondary-window.vala:193
+#: src/display/display-page.vala:895 src/display/secondary-window.vala:181
 msgid "Game Crashed"
 msgstr "თამაში ავარიულად დასრულდა"
 
-#: src/display/display-page.vala:980
+#: src/display/display-page.vala:984
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:1031
+#: src/display/display-page.vala:1035
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "მონაცემების შენახვა და გაჩერება ჩავარდა: %s"
 
-#: src/display/display-page.vala:1037
+#: src/display/display-page.vala:1041
 msgid "Game Powered Off"
 msgstr "თამაში გამორთულია"
 
-#: src/display/display-page.vala:1038
+#: src/display/display-page.vala:1042
 msgid "Press Restart to continue"
 msgstr ""
 
-#: src/display/display-page.vala:1040 src/input/shortcuts.vala:5
+#: src/display/display-page.vala:1044 src/input/shortcuts.vala:5
 msgid "Restart"
 msgstr "გადატვირთვა"
 
-#: src/display/display-page.vala:1106 src/display/secondary-window.vala:158
-#, c-format
-msgid "%s – Paused"
-msgstr "%s – შეჩერებულია"
-
-#: src/display/display-page.vala:1110 src/display/secondary-window.vala:160
-msgid "Paused"
-msgstr "შეჩერება"
-
-#: src/display/display-page.vala:1121 src/display/secondary-window.vala:172
+#: src/display/display-page.vala:1111 src/display/secondary-window.vala:160
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -265,34 +256,34 @@ msgstr "%s (%s)"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1156
+#: src/display/display-page.vala:1146
 #, c-format
 msgid "Playing %s"
 msgstr "%s-ის დაკვრა"
 
-#: src/display/display-page.vala:1323
+#: src/display/display-page.vala:1313
 msgid "Click to view controls"
 msgstr "დააწკაპუნეთ კონტროლის ელემენტების სანახავად"
 
-#: src/display/display-page.vala:1349
+#: src/display/display-page.vala:1339
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr ""
 
-#: src/display/display-page.vala:1381
+#: src/display/display-page.vala:1371
 msgid "Saving Screenshot"
 msgstr "ეკრანის ანაბეჭდის შენახვა"
 
-#: src/display/display-page.vala:1395
+#: src/display/display-page.vala:1385
 msgid "Screenshot Saved"
 msgstr "ეკრანის ანაბეჭდი შენახულია"
 
-#: src/display/display-page.vala:1396
+#: src/display/display-page.vala:1386
 #: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "დააწკაპუნეთ გასახსნელად"
 
-#: src/display/display-page.vala:1399
+#: src/display/display-page.vala:1389
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr ""
@@ -867,8 +858,8 @@ msgid "Fast Forward"
 msgstr "წინ გადახვევა"
 
 #: src/input/shortcuts.vala:25
-msgid "Slow Down"
-msgstr "შენელება"
+msgid "Slow Motion"
+msgstr "ნელი მოძრაობა"
 
 #: src/input/shortcuts.vala:29
 msgid "Screenshot"
@@ -3463,6 +3454,13 @@ msgstr "თამაშის ჩამატება ჩავარდა: %s
 #: src/standalone-window.vala:133
 msgid "Game Added"
 msgstr "თამაში დაემატა"
+
+#, c-format
+#~ msgid "%s – Paused"
+#~ msgstr "%s – შეჩერებულია"
+
+#~ msgid "Paused"
+#~ msgstr "შეჩერება"
 
 #~ msgid "Button I"
 #~ msgstr "ღილაკი I"
