@@ -64,7 +64,7 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_SVIDEO) {
     vec2 signal = texture(u_source, v_texCoord).xy;
 
-    return vec4(signal.x, signal.y * colorburst * (u_region == REGION_PAL ? 4.5 : 3.0), 0.0);
+    return vec4(signal.x, signal.y * colorburst * (u_region == REGION_PAL ? 3.5 : 2.5), 0.0);
   }
 
   if (u_colorburst.x <= 0.0)

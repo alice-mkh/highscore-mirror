@@ -12,10 +12,8 @@ void hs_main() {
   float chroma_bandwidth = (u_region == REGION_PAL) ? (5.0 / 0.9) : (4.2 / 1.25);
   vec2 bandwidth;
 
-  if (SignalType == SIGNAL_RGB)
+  if (SignalType >= SIGNAL_SVIDEO)
     bandwidth = vec2(8.0);
-  else if (SignalType == SIGNAL_SVIDEO)
-    bandwidth = vec2(8.0, 5.0);
   else if (SignalType == SIGNAL_COMPOSITE)
     bandwidth = vec2(8.0, -1.0);
   else
