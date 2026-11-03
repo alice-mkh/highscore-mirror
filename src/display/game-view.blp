@@ -84,4 +84,9 @@ template $HighscoreGameView: Adw.Bin {
   EventControllerLegacy {
     event => $event_cb();
   }
+
+  GestureClick {
+    pressed => $click_pressed_cb();
+    released => $click_released_cb();
+  }
 }

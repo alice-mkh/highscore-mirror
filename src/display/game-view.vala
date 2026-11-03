@@ -2,6 +2,8 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/display/game-view.ui")]
 public class Highscore.GameView : Adw.Bin {
+    public signal void toggle_fullscreen ();
+
     private const int CURSOR_HIDE_TIMEOUT = 1000;
 
     public Game game { get; construct; }
@@ -246,6 +248,22 @@ public class Highscore.GameView : Adw.Bin {
 
         if (current_cursor == DEFAULT)
             display.cursor = null;
+    }
+
+    [GtkCallback]
+    private void click_pressed_cb (Gtk.GestureClick gesture, int n_press, double x, double y) {
+        // Don't even try to handle double clicks if it will interfere with game input
+        if (current_cursor != DEFAULT || touch_overlay != null)
+            gesture.set_state (DENIED);
+    }
+
+    [GtkCallback]
+    private void click_released_cb (Gtk.GestureClick gesture, int n_press, double x, double y) {
+        if (n_press == 2) {
+            toggle_fullscreen ();
+            gesture.set_state (CLAIMED);
+            gesture.reset ();
+        }
     }
 
     [GtkCallback]

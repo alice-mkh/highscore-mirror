@@ -89,6 +89,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view = new GameView (game, false);
         main_overlay.child = view;
 
+        view.toggle_fullscreen.connect (() => {
+            fullscreen = !fullscreen;
+        });
+
         bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
         bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
         bind_property ("initial-loading", view, "initial-loading", SYNC_CREATE);

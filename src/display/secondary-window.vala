@@ -75,6 +75,10 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view = new GameView (page.game, true);
         main_overlay.child = view;
 
+        view.toggle_fullscreen.connect (() => {
+            fullscreened = !fullscreened;
+        });
+
         bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
         bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
         bind_property ("initial-loading", view, "initial-loading", SYNC_CREATE);
