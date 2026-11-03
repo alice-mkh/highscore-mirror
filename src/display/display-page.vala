@@ -314,6 +314,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     public async void quick_save () {
+        var popup = new NotificationPopup (
+            "info-outline-symbolic",
+            _("Saving Snapshot"),
+            null
+        ) {
+            loading = true,
+            activatable = false,
+            timeout = SHORT,
+        };
+        notification_area.add (popup);
+
         try {
             if (!snapshot_manager.scanned)
                 yield snapshot_manager.scan ();
@@ -327,6 +338,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             runner = null;
             snapshot_manager = null;
         }
+
+        popup.title = _("Snapshot Saved");
+        popup.loading = false;
+        popup.activatable = true;
     }
 
     public async void save_and_close () {
@@ -362,6 +377,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private async void save_and_restart () {
+        var popup = new NotificationPopup (
+            "info-outline-symbolic",
+            _("Restarting"),
+            null
+        ) {
+            loading = true,
+            activatable = false,
+            timeout = SHORT,
+        };
+        notification_area.add (popup);
+
         try {
             stop_autosave ();
             if (!snapshot_manager.scanned)
@@ -394,6 +420,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         update_autosave ();
 
         view.grab_focus ();
+
+        popup.title = _("Restarted");
+        popup.loading = false;
+        popup.activatable = true;
     }
 
     private async void auto_save () {
@@ -424,6 +454,17 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
     private async void load (Snapshot snapshot, SnapshotList? snapshot_list, bool save_first) {
         bool saved_undo = false;
+
+        var popup = new NotificationPopup (
+            "info-outline-symbolic",
+            _("Loading Snapshot"),
+            null
+        ) {
+            loading = true,
+            activatable = false,
+            timeout = SHORT,
+        };
+        notification_area.add (popup);
 
         if (save_first && (snapshot_list == null || !snapshot_list.has_just_saved ())) {
             try {
@@ -461,6 +502,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 critical ("Trying to load invalid snapshot");
         } catch (Error e) {
             yield show_error_page (e);
+            popup.dismissed ();
             return;
         }
 
@@ -480,6 +522,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view.grab_focus ();
 
         loading_snapshot = false;
+
+        popup.title = _("Snapshot Loaded");
+        popup.loading = false;
+        popup.activatable = true;
     }
 
     static construct {

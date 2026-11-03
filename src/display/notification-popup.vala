@@ -3,6 +3,23 @@
 [GtkTemplate (ui = "/app/drey/Highscore/display/notification-popup.ui")]
 public class Highscore.NotificationPopup : Adw.Bin {
     private const int TIMEOUT_MS = 3000;
+    private const int TIMEOUT_SHORT_MS = 1000;
+
+    public enum Duration {
+        DEFAULT,
+        SHORT;
+
+        public int get_timeout () {
+            switch (this) {
+                case DEFAULT:
+                    return TIMEOUT_MS;
+                case SHORT:
+                    return TIMEOUT_SHORT_MS;
+                default:
+                    assert_not_reached ();
+            }
+        }
+    }
 
     public signal void clicked ();
     public signal void dismissed ();
@@ -13,6 +30,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
     public bool loading { get; set; }
     public bool auto_dismiss { get; set; default = true; }
     public bool activatable { get; set; default = true; }
+    public Duration timeout { get; set; default = DEFAULT; }
 
     [GtkChild]
     private unowned Gtk.Image icon;
@@ -76,7 +94,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
     private void start_timer () {
         clear_timer ();
 
-        timeout_id = Timeout.add (TIMEOUT_MS, () => {
+        timeout_id = Timeout.add (timeout.get_timeout (), () => {
             timeout_id = 0;
             hiding = true;
 

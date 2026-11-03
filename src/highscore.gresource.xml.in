@@ -36,6 +36,8 @@
     <file preprocess="xml-stripblanks">icons/scalable/status/osd-pause.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/status/osd-slow-motion.svg</file>
 
+    <file preprocess="xml-stripblanks">icons/scalable/status/info-outline.svg</file>
+
     <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-triangle.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-square.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/status/ps-button-circle.svg</file>
