@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-10-27 20:32+0000\n"
-"PO-Revision-Date: 2026-10-28 08:13+0800\n"
+"POT-Creation-Date: 2026-11-03 19:00+0000\n"
+"PO-Revision-Date: 2026-11-06 07:56+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -156,102 +156,126 @@ msgstr "帮助(_H)"
 msgid "_About Highscore"
 msgstr "关于高分榜(_A)"
 
-#: src/display/display-page.vala:410
+#: src/display/display-page.vala:323
+msgid "Saving Snapshot"
+msgstr "正在保存快照"
+
+#: src/display/display-page.vala:346
+msgid "Snapshot Saved"
+msgstr "快照已保存"
+
+#: src/display/display-page.vala:386
+msgid "Restarting"
+msgstr "正在重启"
+
+#: src/display/display-page.vala:428
+msgid "Restarted"
+msgstr "已重启"
+
+#: src/display/display-page.vala:444
 #, c-format
 msgid "Failed to save the game: %s"
 msgstr "保存游戏失败：%s"
 
-#: src/display/display-page.vala:437
+#: src/display/display-page.vala:464
+msgid "Loading Snapshot"
+msgstr "正在加载快照"
+
+#: src/display/display-page.vala:482
 #, c-format
 msgid "Failed to save before loading: %s"
 msgstr "加载前保存失败：%s"
 
-#: src/display/display-page.vala:607
+#: src/display/display-page.vala:530
+msgid "Snapshot Loaded"
+msgstr "快照已加载"
+
+#: src/display/display-page.vala:657
 #: src/preferences/cores/preferences-cores-page.vala:159
 #, c-format
 msgid "Failed to launch URI: %s"
 msgstr "启动 URI 失败：%s"
 
-#: src/display/display-page.vala:657
+#: src/display/display-page.vala:707
 msgid "Install firmware to run the game"
 msgstr "安装固件以运行游戏"
 
-#: src/display/display-page.vala:659
+#: src/display/display-page.vala:709
 #, c-format
 msgid "Install %s to run the game"
 msgstr "安装 %s 以运行游戏"
 
-#: src/display/display-page.vala:669
+#: src/display/display-page.vala:719
 #, c-format
 msgid "Install the following firmware to run the game: %s"
 msgstr "安装下列固件以运行游戏：%s"
 
-#: src/display/display-page.vala:676
+#: src/display/display-page.vala:726
 msgid "Missing Firmware"
 msgstr "缺少固件"
 
-#: src/display/display-page.vala:679
+#: src/display/display-page.vala:729
 msgid "Install _Firmware"
 msgstr "安装固件(_F)"
 
-#: src/display/display-page.vala:686 src/application.vala:376
+#: src/display/display-page.vala:736 src/application.vala:376
 msgid "Unable to run the game"
 msgstr "无法运行游戏"
 
-#: src/display/display-page.vala:687
+#: src/display/display-page.vala:737
 #, c-format
 msgid "Failed to start the game: %s"
 msgstr "启动游戏失败：%s"
 
-#: src/display/display-page.vala:823
+#: src/display/display-page.vala:873
 msgid "Unable to stop core"
 msgstr "无法停止核心"
 
-#: src/display/display-page.vala:857 src/display/display-page.vala:872
+#: src/display/display-page.vala:907 src/display/display-page.vala:922
 msgid "Missing Core"
 msgstr "缺失核心"
 
-#: src/display/display-page.vala:858
+#: src/display/display-page.vala:908
 #, c-format
 msgid "Install %s extension to run the game"
 msgstr "安装 %s 扩展以运行游戏"
 
-#: src/display/display-page.vala:860
+#: src/display/display-page.vala:910
 msgid "Install _Extension"
 msgstr "安装扩展(_E)"
 
-#: src/display/display-page.vala:873
+#: src/display/display-page.vala:923
 #, c-format
 msgid "No %s core found"
 msgstr "未找到 %s 核心"
 
-#: src/display/display-page.vala:895 src/display/secondary-window.vala:181
+#: src/display/display-page.vala:945 src/display/secondary-window.vala:185
 msgid "Game Crashed"
 msgstr "游戏已崩溃"
 
-#: src/display/display-page.vala:984
+#: src/display/display-page.vala:1034
 #, c-format
 msgid "Failed to load snapshot: %s"
 msgstr "加载快照失败：%s"
 
-#: src/display/display-page.vala:1035
+#: src/display/display-page.vala:1085
 #, c-format
 msgid "Failed to save data and stop: %s"
 msgstr "保存数据失败并停止：%s"
 
-#: src/display/display-page.vala:1041
+#: src/display/display-page.vala:1091
 msgid "Game Powered Off"
 msgstr "游戏已关机"
 
-#: src/display/display-page.vala:1042
+#: src/display/display-page.vala:1092
 msgid "Press Restart to continue"
 msgstr "按重启键以继续"
 
-#: src/display/display-page.vala:1044 src/input/shortcuts.vala:5
+#: src/display/display-page.vala:1094 src/input/shortcuts.vala:5
 msgid "Restart"
 msgstr "重启"
 
-#: src/display/display-page.vala:1111 src/display/secondary-window.vala:160
+#: src/display/display-page.vala:1161 src/display/secondary-window.vala:164
 #, c-format
 msgid "%s (%s)"
 msgstr "%s（%s）"
@@ -259,34 +283,34 @@ msgstr "%s（%s）"
 #. Translators: This is displayed if the user tries to log out,
 #. * shutdown, or reboot while a game is running, %s is the game's
 #. * title
-#: src/display/display-page.vala:1146
+#: src/display/display-page.vala:1196
 #, c-format
 msgid "Playing %s"
 msgstr "正在玩 %s"
 
-#: src/display/display-page.vala:1313
+#: src/display/display-page.vala:1363
 msgid "Click to view controls"
 msgstr "点击以查看控制"
 
-#: src/display/display-page.vala:1339
+#: src/display/display-page.vala:1389
 #, c-format
 msgid "Failed to open screenshot: %s"
 msgstr "打开截图失败：%s"
 
-#: src/display/display-page.vala:1371
+#: src/display/display-page.vala:1421
 msgid "Saving Screenshot"
 msgstr "正在保存截图"
 
-#: src/display/display-page.vala:1385
+#: src/display/display-page.vala:1435
 msgid "Screenshot Saved"
 msgstr "截图已保存"
 
-#: src/display/display-page.vala:1386
+#: src/display/display-page.vala:1436
 #: src/platforms/game-boy/game-boy-printer-popup.vala:67
 msgid "Click to open"
 msgstr "点击以打开"
 
-#: src/display/display-page.vala:1389
+#: src/display/display-page.vala:1439
 #, c-format
 msgid "Failed to save screenshot: %s"
 msgstr "保存截图失败：%s"
@@ -3622,17 +3646,11 @@ msgstr "游戏已添加"
 #~ msgid "Rotate Screen"
 #~ msgstr "旋转屏幕"
 
-#~ msgid "Snapshot Saved"
-#~ msgstr "快照已保存"
-
 #~ msgid "Game Restarted"
 #~ msgstr "游戏已重启"
 
 #~ msgid "Click to undo"
 #~ msgstr "点击以撤消"
-
-#~ msgid "Snapshot Loaded"
-#~ msgstr "快照已加载"
 
 #~ msgid "Controllers"
 #~ msgstr "控制器"
