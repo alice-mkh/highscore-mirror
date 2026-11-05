@@ -10,7 +10,7 @@ DeinterlacePass=Phosphor
 DeinterlaceFrames=1
 HandleBlur=true
 HandleColorburst=true
-Passes=12
+Passes=11
 
 [Setting SignalType]
 Name=Signal Type
@@ -146,23 +146,16 @@ Fragment=ntsc/separate.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=ntsc/lowpass.vs
-Fragment=ntsc/lowpass.fs
+Fragment=ntsc/filter.fs
 
 [Pass 7]
 Width=100%
 Height=100%
 Format=rgba16f
-Fragment=ntsc/filter.fs
+Vertex=ntsc/lowpass.vs
+Fragment=ntsc/lowpass.fs
 
 [Pass 8]
-Width=100%
-Height=100%
-Format=rgba16f
-Vertex=ntsc/sharpen.vs
-Fragment=ntsc/sharpen.fs
-
-[Pass 9]
 Name=Ref
 Height=100%
 Format=rgba16f
@@ -171,7 +164,7 @@ Fragment=ntsc/finalize.fs
 # Allow it to go slightly out of range for CRT
 Define CLAMP=0
 
-[Pass 10]
+[Pass 9]
 Name=Mask
 Width=6px
 Height=4px
@@ -179,12 +172,12 @@ Format=rgba16f
 Vertex=crt/mask.vs
 Fragment=crt/mask.fs
 
-[Pass 11]
+[Pass 10]
 Format=rgba16f
 Vertex=crt/field.vs
 Fragment=crt/field.fs
 Wrap=repeat
 
-[Pass 12]
+[Pass 11]
 Name=Phosphor
 Fragment=crt/finalize.fs
