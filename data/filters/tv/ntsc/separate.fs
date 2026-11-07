@@ -30,31 +30,6 @@ vec4 separateNotch(vec2 colorburst) {
   return vec4(yc.x, -yc.y * colorburst * multiplier, 0.0);
 }
 
-#ifdef YC_COMB
-vec4 comb(float signal1, float signal2, vec2 colorburst) {
-  float luma = (signal1 + signal2) / 2.0;
-  float chroma = (signal1 - signal2);
-
-  return vec4(luma, chroma * colorburst * 2.0, 0.0);
-}
-
-vec4 separateComb(vec2 colorburst) {
-  float cycleLength = u_colorburst.x;
-  float lineOffset = u_colorburst.y;
-
-  // Depending on how colorbursts are lined up, we may need to sample above or with an offset
-  // Normally this has to do with the line lengths, but we don't have that information
-  // TODO figure out the right value for PAL
-  vec2 dx = vec2(u_sourceSize.z * cycleLength * getScale() * 0.5, 0.0);
-  vec2 dy = vec2(u_sourceSize.z * cycleLength * getScale() * (0.5 - lineOffset), u_sourceSize.w);
-
-  float signal_u = texture(u_source, v_texCoord - dy).x;
-  float signal = texture(u_source, v_texCoord).x;
-
-  return comb(signal, signal_u, colorburst);
-}
-#endif
-
 vec4 hs_main() {
   if (SignalType == SIGNAL_RGB)
     return texture(u_source, v_texCoord);
@@ -70,9 +45,5 @@ vec4 hs_main() {
   if (u_colorburst.x <= 0.0)
     return vec4(texture(u_source, v_texCoord).x, 0.0, 0.0, 0.0);
 
-#ifdef YC_COMB
-  return separateComb(colorburst);
-#else
   return separateNotch(colorburst);
-#endif
 }

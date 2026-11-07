@@ -8,7 +8,7 @@ LicensePath=tv.license
 Overscan=keep
 DeinterlaceAfter=Finalize
 HandleColorburst=true
-Passes=9
+Passes=10
 
 [Setting SignalType]
 Name=Signal Type
@@ -26,6 +26,12 @@ Default=1.0
 Minimum=0.0
 Maximum=2.0
 Step=0.1
+
+[Setting CombFilter]
+Name=Comb Filter
+Description=Only applies to composite and RF
+Type=bool
+Default=true
 
 [Setting Brightness]
 Name=Brightness
@@ -99,6 +105,7 @@ Vertex=ntsc/encode.vs
 Fragment=ntsc/encode.fs
 
 [Pass 4]
+Name=Signal
 Width=100%
 Height=100%
 Format=rgba16f
@@ -117,23 +124,30 @@ Fragment=ntsc/separate.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Fragment=ntsc/filter.fs
+Vertex=ntsc/lowpass-comb.vs
+Fragment=ntsc/lowpass-comb.fs
 
 [Pass 7]
+Width=100%
+Height=100%
+Format=rgba16f
+Fragment=ntsc/filter.fs
+
+[Pass 8]
 Width=100%
 Height=100%
 Format=rgba16f
 Vertex=ntsc/lowpass.vs
 Fragment=ntsc/lowpass.fs
 
-[Pass 8]
+[Pass 9]
 Name=Finalize
 Height=100%
 Vertex=ntsc/finalize.vs
 Fragment=ntsc/finalize.fs
 Define CLAMP=1
 
-[Pass 9]
+[Pass 10]
 Filter=nearest
 Wrap=edge
 Fragment=../aann/aann.fs

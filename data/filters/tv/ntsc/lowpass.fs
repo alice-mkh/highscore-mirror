@@ -2,8 +2,6 @@
 
 #define TAPS 8
 
-uniform float Sharpness;
-
 in vec2 taps[TAPS + 1];
 
 vec4 hs_main() {

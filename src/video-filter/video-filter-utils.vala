@@ -44,6 +44,7 @@ namespace Highscore.VideoFilterUtils {
     public Variant create_tv_settings (
         bool is_crt,
         TVSignal signal_type,
+        bool comb_filter,
         double brightness,
         double contrast,
         double saturation,
@@ -57,6 +58,7 @@ namespace Highscore.VideoFilterUtils {
         var builder = new VariantBuilder (new VariantType ("a{sv}"));
 
         builder.add ("{sv}", "SignalType", new Variant.string (signal_type.to_string ()));
+        builder.add ("{sv}", "CombFilter", new Variant.boolean (comb_filter));
         builder.add ("{sv}", "Brightness", new Variant.double (brightness));
         builder.add ("{sv}", "Contrast",   new Variant.double (contrast));
         builder.add ("{sv}", "Saturation", new Variant.double (saturation));

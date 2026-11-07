@@ -7,8 +7,6 @@ uniform int SignalType;
 
 #define PI 3.141592654
 
-// #define YC_COMB
-
 #define MD_MODEL_1_BAD 1
 #define MD_MODEL_1 2
 #define MD_MODEL_2 3

@@ -62,6 +62,9 @@
     <key name="tv-signal" enum="app.drey.Highscore.game.tv-signal">
       <default>'composite'</default>
     </key>
+    <key name="tv-comb-filter" type="b">
+      <default>false</default>
+    </key>
     <key name="tv-brightness" type="d">
       <default>1.0</default>
     </key>

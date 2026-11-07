@@ -49,6 +49,13 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
           };
         }
 
+        Adw.SwitchRow {
+          visible: bind template.is-composite;
+          title: _("Comb Filter");
+          subtitle: _("Significantly increases sharpness, but adds dot crawl artifacts");
+          active: bind template.comb-filter bidirectional;
+        }
+
         $HighscoreSliderRow {
           visible: bind template.is-rf;
           title: _("Noise");

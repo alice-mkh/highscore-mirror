@@ -75,6 +75,10 @@ public class Highscore.GameSettings : Object {
         get { return (TVSignal) get_tv_enum ("tv-signal"); }
     }
 
+    public bool tv_comb_filter {
+        get { return get_tv_boolean ("tv-comb-filter"); }
+    }
+
     public double tv_brightness {
         get { return get_tv_double ("tv-brightness"); }
     }
@@ -168,6 +172,7 @@ public class Highscore.GameSettings : Object {
         register_boolean_setting ("interframe-blending");
 
         register_enum_setting ("tv-signal");
+        register_boolean_setting ("tv-comb-filter");
         register_double_setting ("tv-brightness");
         register_double_setting ("tv-contrast");
         register_double_setting ("tv-sharpness");
@@ -276,6 +281,7 @@ public class Highscore.GameSettings : Object {
 
     private void update_tv () {
         update_setting ("tv-signal");
+        update_setting ("tv-comb-filter");
         update_setting ("tv-brightness");
         update_setting ("tv-contrast");
         update_setting ("tv-sharpness");
@@ -405,6 +411,13 @@ public class Highscore.GameSettings : Object {
             return game_settings.get_enum (key);
 
         return settings.get_enum (key);
+    }
+
+    private bool get_tv_boolean (string key) {
+        if (!tv_defaults)
+            return game_settings.get_boolean (key);
+
+        return settings.get_boolean (key);
     }
 
     private double get_tv_double (string key) {

@@ -160,6 +160,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public bool color_correction { get; set; }
     public bool interframe_blending { get; set; }
     public TVSignal tv_signal { get; set; }
+    public bool tv_comb_filter { get; set; }
     public double tv_brightness { get; set; }
     public double tv_contrast { get; set; }
     public double tv_sharpness { get; set; }
@@ -191,6 +192,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
         settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
         settings.bind_property ("tv-signal", this, "tv-signal", SYNC_CREATE);
+        settings.bind_property ("tv-comb-filter", this, "tv-comb-filter", SYNC_CREATE);
         settings.bind_property ("tv-brightness", this, "tv-brightness", SYNC_CREATE);
         settings.bind_property ("tv-contrast", this, "tv-contrast", SYNC_CREATE);
         settings.bind_property ("tv-sharpness", this, "tv-sharpness", SYNC_CREATE);
@@ -208,6 +210,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["color-correction"].connect (invalidate_prepare_filter);
         notify["crop-overscan"].connect (invalidate_prepare_filter);
         notify["tv-signal"].connect (update_tv_filter);
+        notify["tv-comb-filter"].connect (update_tv_filter);
         notify["tv-brightness"].connect (update_tv_filter);
         notify["tv-contrast"].connect (update_tv_filter);
         notify["tv-saturation"].connect (update_tv_filter);
@@ -325,7 +328,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             bool is_crt = VideoFilterUtils.is_crt_filter (filter_name);
 
             values = VideoFilterUtils.create_tv_settings (
-                is_crt, tv_signal, tv_brightness, tv_contrast, tv_saturation,
+                is_crt, tv_signal, tv_comb_filter,
+                tv_brightness, tv_contrast, tv_saturation,
                 tv_sharpness, tv_tint, tv_noise,
                 crt_mask, crt_line_weight, crt_blending
             );

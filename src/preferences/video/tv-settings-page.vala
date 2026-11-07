@@ -7,6 +7,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public bool show_use_default { get; construct; }
 
     public TVSignal signal_type { get; set; }
+    public bool comb_filter { get; set; }
     public double brightness { get; set; }
     public double contrast { get; set; }
     public double sharpness { get; set; }
@@ -18,6 +19,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     public double crt_blending { get; set; }
 
     public bool is_rf { get; private set; }
+    public bool is_composite { get; private set; }
     public bool is_rgb { get; private set; }
     public bool use_defaults { get; set; }
 
@@ -27,6 +29,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
 
     construct {
         settings.bind ("tv-signal",       this, "signal-type",     DEFAULT);
+        settings.bind ("tv-comb-filter",  this, "comb-filter",     DEFAULT);
         settings.bind ("tv-brightness",   this, "brightness",      DEFAULT);
         settings.bind ("tv-contrast",     this, "contrast",        DEFAULT);
         settings.bind ("tv-sharpness",    this, "sharpness",       DEFAULT);
@@ -59,6 +62,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             var self = widget as TVSettingsPage;
 
             self.settings.reset ("tv-signal");
+            self.settings.reset ("tv-comb-filter");
             self.settings.reset ("tv-brightness");
             self.settings.reset ("tv-contrast");
             self.settings.reset ("tv-sharpness");
@@ -72,12 +76,14 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
     }
 
     private void update () {
-        is_rf = signal_type == TVSignal.RF;
-        is_rgb = signal_type == TVSignal.RGB;
+        is_rf = signal_type == RF;
+        is_composite = signal_type == RF || signal_type == COMPOSITE;
+        is_rgb = signal_type == RGB;
 
         action_set_enabled (
             "filter.reset",
             settings.get_user_value ("tv-signal") != null ||
+            settings.get_user_value ("tv-comb-filter") != null ||
             settings.get_user_value ("tv-brightness") != null ||
             settings.get_user_value ("tv-contrast") != null ||
             settings.get_user_value ("tv-sharpness") != null ||

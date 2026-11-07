@@ -3,7 +3,7 @@
 
 #define TAPS 8
 #define SIGMA 1.75
-#define SHARPNESS_RANGE 0.7
+#define SHARPNESS_RANGE 0.5
 
 out vec2 taps[TAPS + 1];
 
@@ -23,7 +23,7 @@ void hs_main() {
     gauss[i] /= sum;
 
   for (int i = 0; i <= TAPS; i++) {
-    float luma = 2.0 * identity(i) - gauss[i] * sqrt(Sharpness) * 0.7;
+    float luma = 2.0 * identity(i) - gauss[i] * sqrt(Sharpness) * SHARPNESS_RANGE;
     float chroma;
 
     if (SignalType == SIGNAL_RGB)
