@@ -90,7 +90,7 @@ vec4 hs_main() {
     yuv.yz *= colorburst * multiplier;
   }
 
-  if (u_region == REGION_PAL && SignalType <= SIGNAL_COMPOSITE && u_colorburst.x > 0.0) {
+  if (u_region == REGION_PAL && SignalType <= SIGNAL_SVIDEO && u_colorburst.x > 0.0) {
     vec2 dy = vec2(0.0, u_originalSize.w);
     // Delay-line technique - remove Hanover bars by averaging chroma from
     // the current line and the one above, at the cost of reduced vertical
