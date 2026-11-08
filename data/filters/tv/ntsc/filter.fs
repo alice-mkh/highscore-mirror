@@ -65,8 +65,13 @@ vec4 hs_main() {
     float chromaErrorB = abs(chromaMag - chromaMagB);
     float chromaErrorTB = abs(chromaMagT - chromaMagB);
 
-    if (lumaErrorT < LUMA_THRESHOLD && lumaErrorB < LUMA_THRESHOLD && lumaErrorTB < LUMA_THRESHOLD * 0.25) {
-      yuv.x = mix(signal, mix(signalT, signalB, 0.5), 0.5);
+    if (lumaErrorT < LUMA_THRESHOLD && lumaErrorB < LUMA_THRESHOLD) {
+      if (lumaErrorTB < LUMA_THRESHOLD * 0.25)
+        yuv.x = mix(signal, mix(signalT, signalB, 0.5), 0.5);
+      else if (lumaErrorT < lumaErrorB)
+        yuv.x = mix(signal, signalT, 0.5);
+      else
+        yuv.x = mix(signal, signalB, 0.5);
     } else if (lumaErrorT < LUMA_THRESHOLD) {
       yuv.x = mix(signal, signalT, 0.5);
     } else if (lumaErrorB < LUMA_THRESHOLD) {
@@ -78,14 +83,20 @@ vec4 hs_main() {
       yuv.x = signal - (chroma.x + chroma.y) / 2.0;
     }
 
-    if (chromaErrorT < CHROMA_THRESHOLD && chromaErrorB < CHROMA_THRESHOLD && chromaErrorTB < CHROMA_THRESHOLD * 0.25)
-      yuv.yz = vec2(signal - mix(signalT, signalB, 0.5));
-    else if (chromaErrorT < CHROMA_THRESHOLD)
+    if (chromaErrorT < CHROMA_THRESHOLD && chromaErrorB < CHROMA_THRESHOLD) {
+      if (chromaErrorTB < CHROMA_THRESHOLD * 0.25)
+        yuv.yz = vec2(signal - mix(signalT, signalB, 0.5));
+      else if (chromaErrorT < chromaErrorB)
+        yuv.yz = vec2(signal - signalT);
+      else
+        yuv.yz = vec2(signal - signalB);
+    } else if (chromaErrorT < CHROMA_THRESHOLD) {
       yuv.yz = vec2(signal - signalT);
-    else if (chromaErrorB < CHROMA_THRESHOLD)
+    } else if (chromaErrorB < CHROMA_THRESHOLD) {
       yuv.yz = vec2(signal - signalB);
-    else
+    } else {
       yuv.yz = vec2(signal) * 2.0;
+    }
 
     float multiplier = (SignalType == SIGNAL_RF) ? 2.0 : 1.25;
 
