@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
 "POT-Creation-Date: 2026-11-07 23:54+0000\n"
-"PO-Revision-Date: 2026-11-08 21:51+0200\n"
+"PO-Revision-Date: 2026-11-08 22:14+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -2789,10 +2789,9 @@ msgid "Signal"
 msgstr "Сигнал"
 
 #: src/preferences/video/tv-settings-page.blp:54
-#, fuzzy
 #| msgid "Filter"
 msgid "Comb Filter"
-msgstr "Фільтр"
+msgstr "Комірковий фільтр"
 
 #: src/preferences/video/tv-settings-page.blp:55
 msgid "Significantly increases sharpness, but adds dot crawl artifacts"
