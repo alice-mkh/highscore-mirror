@@ -55,6 +55,7 @@ vec4 hs_main() {
 
     float lumaErrorT = abs(yuv.x - yuvT.x);
     float lumaErrorB = abs(yuv.x - yuvB.x);
+    float lumaErrorTB = abs(yuvT.x - yuvB.x);
 
     float chromaMag  = length(yuv.yz);
     float chromaMagT = length(yuvT.yz);
@@ -62,8 +63,9 @@ vec4 hs_main() {
 
     float chromaErrorT = abs(chromaMag - chromaMagT);
     float chromaErrorB = abs(chromaMag - chromaMagB);
+    float chromaErrorTB = abs(chromaMagT - chromaMagB);
 
-    if (lumaErrorT < LUMA_THRESHOLD && lumaErrorB < LUMA_THRESHOLD) {
+    if (lumaErrorT < LUMA_THRESHOLD && lumaErrorB < LUMA_THRESHOLD && lumaErrorTB < LUMA_THRESHOLD * 0.25) {
       yuv.x = mix(signal, mix(signalT, signalB, 0.5), 0.5);
     } else if (lumaErrorT < LUMA_THRESHOLD) {
       yuv.x = mix(signal, signalT, 0.5);
@@ -76,7 +78,7 @@ vec4 hs_main() {
       yuv.x = signal - (chroma.x + chroma.y) / 2.0;
     }
 
-    if (chromaErrorT < CHROMA_THRESHOLD && chromaErrorB < CHROMA_THRESHOLD)
+    if (chromaErrorT < CHROMA_THRESHOLD && chromaErrorB < CHROMA_THRESHOLD && chromaErrorTB < CHROMA_THRESHOLD * 0.25)
       yuv.yz = vec2(signal - mix(signalT, signalB, 0.5));
     else if (chromaErrorT < CHROMA_THRESHOLD)
       yuv.yz = vec2(signal - signalT);
