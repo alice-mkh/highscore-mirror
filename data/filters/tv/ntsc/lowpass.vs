@@ -3,7 +3,7 @@
 
 #define TAPS 8
 #define SIGMA 1.75
-#define SHARPNESS_RANGE 0.5
+#define SHARPNESS_RANGE 0.6
 
 out vec2 taps[TAPS + 1];
 
