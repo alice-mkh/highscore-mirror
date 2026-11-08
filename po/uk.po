@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-games master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-11-03 19:00+0000\n"
-"PO-Revision-Date: 2026-11-04 22:06+0200\n"
+"POT-Creation-Date: 2026-11-07 23:54+0000\n"
+"PO-Revision-Date: 2026-11-08 21:51+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -157,22 +157,18 @@ msgid "_About Highscore"
 msgstr "_Про «Highscore»"
 
 #: src/display/display-page.vala:323
-#| msgid "Saving Screenshot"
 msgid "Saving Snapshot"
 msgstr "Збереження знімка"
 
 #: src/display/display-page.vala:346
-#| msgid "Screenshot Saved"
 msgid "Snapshot Saved"
 msgstr "Знімок збережено"
 
 #: src/display/display-page.vala:386
-#| msgid "Restart"
 msgid "Restarting"
 msgstr "Перезапуск"
 
 #: src/display/display-page.vala:428
-#| msgid "Restart"
 msgid "Restarted"
 msgstr "Перезапущено"
 
@@ -182,7 +178,6 @@ msgid "Failed to save the game: %s"
 msgstr "Не вдалося зберегти гру: %s"
 
 #: src/display/display-page.vala:464
-#| msgid "No Snapshots"
 msgid "Loading Snapshot"
 msgstr "Завантаження знімка"
 
@@ -192,7 +187,6 @@ msgid "Failed to save before loading: %s"
 msgstr "Не вдалося зберегти до завантаження: %s"
 
 #: src/display/display-page.vala:530
-#| msgid "Snapshots"
 msgid "Snapshot Loaded"
 msgstr "Знімок завантажено"
 
@@ -1205,7 +1199,7 @@ msgid "Switches"
 msgstr "Перемикачі"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:111
+#: src/preferences/video/tv-settings-page.blp:118
 msgid "Color"
 msgstr "Кольоровий"
 
@@ -2795,50 +2789,61 @@ msgid "Signal"
 msgstr "Сигнал"
 
 #: src/preferences/video/tv-settings-page.blp:54
+#, fuzzy
+#| msgid "Filter"
+msgid "Comb Filter"
+msgstr "Фільтр"
+
+#: src/preferences/video/tv-settings-page.blp:55
+msgid "Significantly increases sharpness, but adds dot crawl artifacts"
+msgstr ""
+"Значно підвищує різкість, але додає артефакти у вигляді «рухомих крапок»"
+
+#: src/preferences/video/tv-settings-page.blp:61
 msgid "Noise"
 msgstr "Шум"
 
-#: src/preferences/video/tv-settings-page.blp:69
+#: src/preferences/video/tv-settings-page.blp:76
 msgid "Picture"
 msgstr "Зображення"
 
-#: src/preferences/video/tv-settings-page.blp:72
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Brightness"
 msgstr "Яскравість"
 
-#: src/preferences/video/tv-settings-page.blp:85
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Contrast"
 msgstr "Контрастність"
 
-#: src/preferences/video/tv-settings-page.blp:98
+#: src/preferences/video/tv-settings-page.blp:105
 msgid "Sharpness"
 msgstr "Різкість"
 
-#: src/preferences/video/tv-settings-page.blp:125
+#: src/preferences/video/tv-settings-page.blp:132
 msgid "Tint"
 msgstr "Зміна відтінку"
 
-#: src/preferences/video/tv-settings-page.blp:126
+#: src/preferences/video/tv-settings-page.blp:133
 msgid "Only applies to NTSC games"
 msgstr "Стосується лише ігор NTSC"
 
-#: src/preferences/video/tv-settings-page.blp:142
+#: src/preferences/video/tv-settings-page.blp:149
 msgid "CRT"
 msgstr "ЕПТ"
 
-#: src/preferences/video/tv-settings-page.blp:145
+#: src/preferences/video/tv-settings-page.blp:152
 msgid "Mask"
 msgstr "Маска"
 
-#: src/preferences/video/tv-settings-page.blp:155
+#: src/preferences/video/tv-settings-page.blp:162
 msgid "Line Thickness"
 msgstr "Товщина ліній"
 
-#: src/preferences/video/tv-settings-page.blp:171
+#: src/preferences/video/tv-settings-page.blp:178
 msgid "Interlacing"
 msgstr "Черезрядковість"
 
-#: src/preferences/video/tv-settings-page.blp:174
+#: src/preferences/video/tv-settings-page.blp:181
 msgid "Blend Fields"
 msgstr "Змішати поля"
 
