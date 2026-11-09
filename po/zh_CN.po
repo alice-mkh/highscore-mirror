@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: highscore-main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/highscore/issues\n"
-"POT-Creation-Date: 2026-11-03 19:00+0000\n"
-"PO-Revision-Date: 2026-11-06 07:56+0800\n"
+"POT-Creation-Date: 2026-11-07 23:54+0000\n"
+"PO-Revision-Date: 2026-11-09 09:01+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
@@ -1180,7 +1180,7 @@ msgid "Switches"
 msgstr "开关"
 
 #: src/platforms/atari-2600/atari-2600-switch-menu.blp:26
-#: src/preferences/video/tv-settings-page.blp:111
+#: src/preferences/video/tv-settings-page.blp:118
 msgid "Color"
 msgstr "彩色"
 
@@ -2764,50 +2764,58 @@ msgid "Signal"
 msgstr "信号"
 
 #: src/preferences/video/tv-settings-page.blp:54
+msgid "Comb Filter"
+msgstr "梳状滤波器"
+
+#: src/preferences/video/tv-settings-page.blp:55
+msgid "Significantly increases sharpness, but adds dot crawl artifacts"
+msgstr "显著增强画面锐度，但会添加点爬纹效应"
+
+#: src/preferences/video/tv-settings-page.blp:61
 msgid "Noise"
 msgstr "噪点"
 
-#: src/preferences/video/tv-settings-page.blp:69
+#: src/preferences/video/tv-settings-page.blp:76
 msgid "Picture"
 msgstr "画面"
 
-#: src/preferences/video/tv-settings-page.blp:72
+#: src/preferences/video/tv-settings-page.blp:79
 msgid "Brightness"
 msgstr "亮度"
 
-#: src/preferences/video/tv-settings-page.blp:85
+#: src/preferences/video/tv-settings-page.blp:92
 msgid "Contrast"
 msgstr "对比度"
 
-#: src/preferences/video/tv-settings-page.blp:98
+#: src/preferences/video/tv-settings-page.blp:105
 msgid "Sharpness"
 msgstr "锐度"
 
-#: src/preferences/video/tv-settings-page.blp:125
+#: src/preferences/video/tv-settings-page.blp:132
 msgid "Tint"
 msgstr "色调"
 
-#: src/preferences/video/tv-settings-page.blp:126
+#: src/preferences/video/tv-settings-page.blp:133
 msgid "Only applies to NTSC games"
 msgstr "仅应用于 NTSC 游戏"
 
-#: src/preferences/video/tv-settings-page.blp:142
+#: src/preferences/video/tv-settings-page.blp:149
 msgid "CRT"
 msgstr "CRT"
 
-#: src/preferences/video/tv-settings-page.blp:145
+#: src/preferences/video/tv-settings-page.blp:152
 msgid "Mask"
 msgstr "荫罩"
 
-#: src/preferences/video/tv-settings-page.blp:155
+#: src/preferences/video/tv-settings-page.blp:162
 msgid "Line Thickness"
 msgstr "线宽"
 
-#: src/preferences/video/tv-settings-page.blp:171
+#: src/preferences/video/tv-settings-page.blp:178
 msgid "Interlacing"
 msgstr "交错"
 
-#: src/preferences/video/tv-settings-page.blp:174
+#: src/preferences/video/tv-settings-page.blp:181
 msgid "Blend Fields"
 msgstr "混合域"
 
