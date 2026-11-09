@@ -133,9 +133,9 @@ vec4 hs_main() {
       yuv.yz = vec2(signal - signalT);
     } else if (chromaErrorB < CHROMA_THRESHOLD) {
       yuv.yz = vec2(signal - signalB);
-    } else if (chromaErrorL < CHROMA_THRESHOLD && v_texCoord.x > u_pointerPosition.x) {
+    } else if (chromaErrorL < CHROMA_THRESHOLD) {
       yuv.yz = vec2(signal - signalL);
-    } else if (chromaErrorR < CHROMA_THRESHOLD && v_texCoord.x > u_pointerPosition.x) {
+    } else if (chromaErrorR < CHROMA_THRESHOLD) {
       yuv.yz = vec2(signal - signalR);
     } else {
       yuv.yz = vec2(signal) * 2.0;
