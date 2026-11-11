@@ -146,8 +146,8 @@ Fragment=ntsc/bandwidth.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=ntsc/separate.vs
-Fragment=ntsc/separate.fs
+Vertex=ntsc/bandsplit.vs
+Fragment=ntsc/bandsplit.fs
 
 [Pass 6]
 Width=100%
@@ -160,8 +160,8 @@ Fragment=ntsc/lowpass-comb.fs
 Width=100%
 Height=100%
 Format=rgba16f
-Vertex=ntsc/filter.vs
-Fragment=ntsc/filter.fs
+Vertex=ntsc/comb.vs
+Fragment=ntsc/comb.fs
 
 [Pass 8]
 Width=100%
