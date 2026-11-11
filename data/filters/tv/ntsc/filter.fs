@@ -4,26 +4,10 @@
 uniform bool CombFilter;
 
 in float chromaGain;
+in float offset;
 
 #define LUMA_THRESHOLD 0.1
 #define CHROMA_THRESHOLD 0.5
-
-float getOffset() {
-  float lineOffset = u_colorburst.y;
-
-  float offsetBase = abs(lineOffset);
-
-  if (offsetBase < 0.01)
-    return -2.0; // or 2.0, either works
-
-  if (offsetBase < 0.11)
-    return -2.0 * sign(lineOffset);
-
-  if (offsetBase < 0.41)
-    return -1.0 * sign(lineOffset);
-
-  return 0.0;
-}
 
 float safeAtan(vec2 xy) {
   if (xy.x == 0.0)
@@ -44,7 +28,7 @@ vec4 hs_main() {
 
   if (u_region != REGION_PAL && CombFilter && SignalType <= SIGNAL_COMPOSITE && u_colorburst.x > 0.0) {
     vec2 dx = u_sourceSize.zw * vec2(2.0, 0.0);
-    vec2 dy = u_sourceSize.zw * vec2(getOffset(), 1.0);
+    vec2 dy = u_sourceSize.zw * vec2(offset, 1.0);
 
     vec3 yuvT = texture(u_source, v_texCoord + dy).xyz;
     vec3 yuvB = texture(u_source, v_texCoord - dy).xyz;
