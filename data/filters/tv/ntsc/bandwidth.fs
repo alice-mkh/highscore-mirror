@@ -6,6 +6,9 @@
 in float taps[TAPS + 1];
 
 vec4 hs_main() {
+  if (SignalType == SIGNAL_RGB)
+    return texture(u_source, v_texCoord);
+
   vec3 ret = vec3(0.0);
   float sum = 0.0;
 
