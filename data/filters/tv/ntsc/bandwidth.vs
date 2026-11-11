@@ -12,7 +12,7 @@ void hs_main() {
   if (SignalType == SIGNAL_RGB)
     cutoff = 1.5;
   else if (SignalType == SIGNAL_RF)
-    cutoff = (u_region == REGION_PAL) ? 0.7 : 0.5;
+    cutoff = 0.7;
   else
     cutoff = 1.0;
 
