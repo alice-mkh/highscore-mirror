@@ -27,7 +27,7 @@ float getChromaGain() {
   if (SignalType == SIGNAL_RF) {
     // Since RF bandwidth is so low, we can't use a uniform gain for everything
     // like we can for composite/s-video, and instead have to scale it
-    // For NTSC we want 7 on N64 and 3 on NES, for PAL 7 and 4
+    // For NTSC we want 4 on N64 and 3 on NES, for PAL 7 and 4
     // N64 has scale 1, chroma cycle 3.4 on NTSC, 2.8 on PAL
     // NES has scale 3, chroma cycle 1.5 on NTSC, 1.2 on PAL
     // we multiply them together, so:
