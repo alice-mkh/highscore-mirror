@@ -101,17 +101,15 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_RGB)
     return getQuilezRGB(u_passOutputYUV, u_passOutputYUVSize, v_texCoord);
 
+  vec3 yuv = getYUV(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
   vec2 colorburst = texture(u_passOutputColorburst, originalTexCoord).xy;
 
   if (SignalType == SIGNAL_SVIDEO) {
-    vec3 yuv = getQuilez(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
-
     float luma = yuv.x;
     float chroma = dot(yuv.yz, colorburst);
 
     return vec4(luma, chroma, 0.0, 0.0);
   } else {
-    vec3 yuv = getYUV(u_passOutputYUV, u_passOutputYUVSize, v_texCoord).xyz;
     float signal = dot(yuv, vec3(1.0, colorburst));
 
     return vec4(signal, 0.0, 0.0, 0.0);
