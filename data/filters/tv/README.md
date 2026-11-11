@@ -211,7 +211,7 @@ Here are typical colorburst sequences for currently supported platforms:
     <td rowspan="2">Sega Saturn</td>
     <td>NTSC</td>
     <td>(w*3/512, 1/2, 0/2)<br/>(w*3/512, 1/2, 1/2)</td>
-    <td rowspan="2">Cycle length is calculated from the current width (w). Possible values: 320px, 341px, 640px, 704px. When interlaced, phase only rotates after odd fields. Unverified.</td>
+    <td rowspan="2">Cycle length is calculated from the current width (w). Possible values: 320px, 350px/341px (treat it as 341⅓), 640px, 704px/682px (treat it as 682⅔). When interlaced, phase only rotates after odd fields. Has stable within a field artifact colors in 341px and 682px modes.</td>
   </tr>
   <tr>
     <td>PAL</td>
@@ -319,3 +319,4 @@ output, such as in Bombers' Notebook in Majora's Mask.
 
 - https://www.youtube.com/watch?v=f_OchOV_WDg&t=1150
 - https://www.youtube.com/watch?v=5SqoPKwTdXI
+- https://www.youtube.com/watch?v=xTSSjpP-cGg&t=50s
