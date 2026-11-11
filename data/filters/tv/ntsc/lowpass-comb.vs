@@ -3,6 +3,8 @@
 
 #define TAPS 8
 
+#define SIGMA 3.0
+
 out float taps[TAPS + 1];
 
 uniform bool CombFilter;
@@ -12,5 +14,5 @@ void hs_main() {
     return;
 
   for (int i = 0; i <= TAPS; i++)
-    taps[i] = lowpassBlackman(i, TAPS, 0.0);
+    taps[i] = gaussian(float(i), SIGMA);
 }

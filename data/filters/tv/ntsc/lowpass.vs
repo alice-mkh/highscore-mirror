@@ -2,7 +2,8 @@
 #include "funcs.inc"
 
 #define TAPS 8
-#define SIGMA 1.75
+#define LUMA_SIGMA 1.75
+#define CHROMA_SIGMA 3.0
 #define SHARPNESS_RANGE 0.6
 
 out vec2 taps[TAPS + 1];
@@ -15,7 +16,7 @@ void hs_main() {
   float gauss[TAPS + 1];
 
   for (int i = 0; i <= TAPS; i++) {
-    gauss[i] = gaussian(float(i), SIGMA);
+    gauss[i] = gaussian(float(i), LUMA_SIGMA);
     sum += gauss[i];
   }
 
@@ -29,7 +30,7 @@ void hs_main() {
     if (SignalType == SIGNAL_RGB)
       chroma = identity(i);
     else
-      chroma = lowpassBlackman(i, TAPS, 0.0);
+      chroma = gaussian(float(i), CHROMA_SIGMA);
 
     taps[i] = vec2(luma, chroma);
   }

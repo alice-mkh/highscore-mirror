@@ -1,8 +1,9 @@
 #include "defs.inc"
 #include "yuv.inc"
-#include "scale.inc"
 
 uniform bool CombFilter;
+
+in float chromaGain;
 
 #define LUMA_THRESHOLD 0.1
 #define CHROMA_THRESHOLD 0.5
@@ -141,9 +142,7 @@ vec4 hs_main() {
       yuv.yz = vec2(signal) * 2.0;
     }
 
-    float multiplier = (SignalType == SIGNAL_RF) ? 2.0 : 1.25;
-
-    yuv.yz *= colorburst * multiplier;
+    yuv.yz *= colorburst * chromaGain;
   }
 
   if (u_region == REGION_PAL && SignalType <= SIGNAL_SVIDEO && u_colorburst.x > 0.0) {

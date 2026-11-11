@@ -1,6 +1,7 @@
-out vec2 originalTexCoord;
-
+#include "defs.inc"
 #include "scale.inc"
+
+out vec2 originalTexCoord;
 
 void hs_main() {
   float scale = getScale();

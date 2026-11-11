@@ -3,31 +3,32 @@
 
 #define TAPS 8
 
-in vec2 filters[TAPS + 1];
+in float taps[TAPS + 1];
+in float chromaGain;
 
 vec4 separateNotch(vec2 colorburst) {
   vec2 dx = vec2(u_sourceSize.z, 0.0);
-  vec2 yc = vec2(0.0);
-  vec2 sum = vec2(0.0);
+  float luma = 0.0;
+  float sum = 0.0;
 
   for (int i = 1; i <= TAPS; i++) {
-    vec2 signal1 = texture(u_source, v_texCoord - dx * float(i)).xx;
-    vec2 signal2 = texture(u_source, v_texCoord + dx * float(i)).xx;
+    float signal1 = texture(u_source, v_texCoord - dx * float(i)).x;
+    float signal2 = texture(u_source, v_texCoord + dx * float(i)).x;
 
-    yc += (signal1 + signal2) * filters[i];
-    sum += filters[i] * 2.0;
+    luma += (signal1 + signal2) * taps[i];
+    sum += taps[i] * 2.0;
   }
 
-  vec2 signal = texture(u_source, v_texCoord).xx;
+  float signal = texture(u_source, v_texCoord).x;
 
-  yc += signal * filters[0];
-  sum += filters[0];
+  luma += signal * taps[0];
+  sum += taps[0];
 
-  yc /= sum;
+  luma /= sum;
 
-  float multiplier = (SignalType == SIGNAL_RF) ? 1.25 : 1.0;
+  float chroma = signal - luma;
 
-  return vec4(yc.x, -yc.y * colorburst * multiplier, 0.0);
+  return vec4(luma, chroma * colorburst * 2.0 * chromaGain, 0.0);
 }
 
 vec4 hs_main() {
@@ -39,7 +40,7 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_SVIDEO) {
     vec2 signal = texture(u_source, v_texCoord).xy;
 
-    return vec4(signal.x, signal.y * colorburst * (u_region == REGION_PAL ? 3.5 : 2.5), 0.0);
+    return vec4(signal.x, signal.y * colorburst * 2.0 * chromaGain, 0.0);
   }
 
   if (u_colorburst.x <= 0.0)

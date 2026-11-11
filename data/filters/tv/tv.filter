@@ -131,6 +131,7 @@ Fragment=ntsc/lowpass-comb.fs
 Width=100%
 Height=100%
 Format=rgba16f
+Vertex=ntsc/filter.vs
 Fragment=ntsc/filter.fs
 
 [Pass 8]

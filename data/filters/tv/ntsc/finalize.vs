@@ -1,6 +1,7 @@
-#define PADDING 1.0
-
+#include "defs.inc"
 #include "scale.inc"
+
+#define PADDING 1.0
 
 void hs_main() {
   float scale = getScale();

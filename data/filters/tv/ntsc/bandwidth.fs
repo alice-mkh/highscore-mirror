@@ -4,29 +4,24 @@
 #define TAPS 4
 
 in float taps[TAPS + 1];
-in vec2 tapDistance;
 
 vec4 hs_main() {
-  vec4 ret = vec4(0.0);
-  vec4 sum = vec4(0.0);
+  vec3 ret = vec3(0.0);
+  float sum = 0.0;
 
-  vec2 dx = vec2(tapDistance.x, 0.0);
-  vec2 dx2 = vec2(tapDistance.y, 0.0);
+  vec2 dx = vec2(u_sourceSize.z, 0.0);
 
   for (int i = 1; i <= TAPS; i++) {
-    vec4 tex1 = texture(u_source, v_texCoord - dx * float(i));
-    vec4 tex2 = texture(u_source, v_texCoord + dx * float(i));
-
-    if (SignalType == SIGNAL_SVIDEO) {
-      tex1.y = texture(u_source, v_texCoord - dx2 * float(i)).y;
-      tex2.y = texture(u_source, v_texCoord + dx2 * float(i)).y;
-    }
+    vec3 tex1 = texture(u_source, v_texCoord - dx * float(i)).xyz;
+    vec3 tex2 = texture(u_source, v_texCoord + dx * float(i)).xyz;
 
     ret += (tex1 + tex2) * taps[i];
     sum += taps[i] * 2.0;
   }
 
-  ret += texture(u_source, v_texCoord) * taps[0];
+  vec4 tex = texture(u_source, v_texCoord);
+
+  ret += tex.xyz * taps[0];
   sum += taps[0];
 
   ret /= sum;
@@ -34,5 +29,5 @@ vec4 hs_main() {
   if (SignalType == SIGNAL_RF)
     ret += getRFNoise(v_texCoord);
 
-  return ret;
+  return vec4(ret, tex.w);
 }
