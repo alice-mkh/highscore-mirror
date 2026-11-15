@@ -99,6 +99,8 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
 
           setters {
             split_view.collapsed: true;
+            split_view.enable-show-gesture: true;
+            split_view.enable-hide-gesture: true;
             sidebar_button.visible: true;
             sidebar_menu_button.visible: false;
             content_menu_button.visible: true;
@@ -107,6 +109,9 @@ template $HighscoreLibraryPage: Adw.NavigationPage {
         }
 
         child: Adw.OverlaySplitView split_view {
+          enable-show-gesture: false;
+          enable-hide-gesture: false;
+
           sidebar: Adw.ToolbarView {
             [top]
             Adw.HeaderBar {
