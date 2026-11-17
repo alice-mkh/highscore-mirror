@@ -16,4 +16,10 @@ public class Highscore.MegaCd32X.Platform : MegaCd.Platform {
 
         icon_name = "platform-mega-cd-32x-symbolic";
     }
+
+#if APP
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
+    }
+#endif
 }

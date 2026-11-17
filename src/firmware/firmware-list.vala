@@ -24,6 +24,10 @@ public abstract class Highscore.FirmwareList : Object {
     }
 
     protected void add_firmware (Firmware firmware) {
+        add_firmware_for_platform (firmware, platform);
+    }
+
+    protected void add_firmware_for_platform (Firmware firmware, Hs.Platform platform) {
         this.firmware += firmware;
 
         firmware.platform = platform;

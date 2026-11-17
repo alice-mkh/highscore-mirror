@@ -21,4 +21,10 @@ public class Highscore.MegaDrive32X.Platform : MegaDrive.Platform {
         extensions = { "32x", "mdx" };
         filter_platform = VideoFilterPlatform.MEGA_DRIVE_32X;
     }
+
+#if APP
+    public override Highscore.FirmwareList? create_firmware_list () {
+        return new FirmwareList ();
+    }
+#endif
 }
