@@ -8,12 +8,15 @@ out float chromaGain;
 float getLineLength() {
   float lineOffset = abs(u_colorburst.y);
 
+  // MD, SMS, Atari etc
   if (lineOffset < 0.01)
     return 228.0;
 
+  // NES, SNES
   if (lineOffset < 0.41)
     return 227.0 + 1.0 / 3.0;
 
+  // Broadcast
   return 227.5;
 }
 
