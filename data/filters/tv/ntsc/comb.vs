@@ -1,27 +1,30 @@
 #include "defs.inc"
 #include "scale.inc"
 
+out vec2 dx;
+out vec2 dy;
 out float chromaGain;
-out float offset;
 
-float getOffset() {
-  float lineOffset = u_colorburst.y;
+float getLineLength() {
+  float lineOffset = abs(u_colorburst.y);
 
-  float offsetBase = abs(lineOffset);
+  if (lineOffset < 0.01)
+    return 228.0;
 
-  if (offsetBase < 0.01)
-    return -2.0; // or 2.0, either works
+  if (lineOffset < 0.41)
+    return 227.0 + 1.0 / 3.0;
 
-  if (offsetBase < 0.11)
-    return -2.0 * sign(lineOffset);
-
-  if (offsetBase < 0.41)
-    return -1.0 * sign(lineOffset);
-
-  return 0.0;
+  return 227.5;
 }
 
 void hs_main() {
+  float lineDifference = (227.5 - getLineLength());
+  float cycleLength = u_colorburst.x * getScale();
+
+  dx = u_sourceSize.zw * vec2(cycleLength * 0.5, 0.0);
+  dy = u_sourceSize.zw * vec2(cycleLength * lineDifference, 1.0);
+
   chromaGain = getChromaGain();
-  offset = getOffset();
+
+  v_texCoord.x *= 1.0001;
 }

@@ -3,8 +3,9 @@
 
 uniform bool CombFilter;
 
+in vec2 dx;
+in vec2 dy;
 in float chromaGain;
-in float offset;
 
 #define LUMA_THRESHOLD 0.1
 #define CHROMA_THRESHOLD 0.5
@@ -27,9 +28,6 @@ vec4 hs_main() {
   vec3 yuv = texture(u_source, v_texCoord).xyz;
 
   if (u_region != REGION_PAL && CombFilter && SignalType <= SIGNAL_COMPOSITE && u_colorburst.x > 0.0) {
-    vec2 dx = u_sourceSize.zw * vec2(2.0, 0.0);
-    vec2 dy = u_sourceSize.zw * vec2(offset, 1.0);
-
     vec3 yuvT = texture(u_source, v_texCoord + dy).xyz;
     vec3 yuvB = texture(u_source, v_texCoord - dy).xyz;
     vec3 yuvL = texture(u_source, v_texCoord - dx).xyz;
