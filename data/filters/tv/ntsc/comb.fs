@@ -124,7 +124,7 @@ vec4 hs_main() {
       yuv.yz = vec2(signal) * 2.0;
     }
 
-    yuv.yz *= colorburst * chromaGain;
+    yuv.yz *= colorburst * chromaGain * 1.25;
   }
 
   if (u_region == REGION_PAL && SignalType <= SIGNAL_SVIDEO && u_colorburst.x > 0.0) {
