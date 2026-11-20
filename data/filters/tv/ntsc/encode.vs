@@ -16,17 +16,18 @@
 
 #define TAPS 4
 #if PLATFORM == PLATFORM_MEGA_DRIVE_32X || (PLATFORM == PLATFORM_MEGA_DRIVE && defined(MEGA_DRIVE_32X))
-#define CUTOFF_NTSC vec2(0.35, 0.3)
-#define CUTOFF_PAL vec2(0.35, 0.3)
+#define CUTOFF_NTSC vec2(1.3, 1.15)
+#define CUTOFF_PAL vec2(1.3, 1.15)
 #elif PLATFORM == PLATFORM_MEGA_DRIVE
-#define CUTOFF_NTSC vec2(0.5, 0.3)
-#define CUTOFF_PAL vec2(0.35, 0.3)
+#define CUTOFF_NTSC vec2(1.85, 1.15)
+#define CUTOFF_PAL vec2(1.3, 1.15)
+
 #elif PLATFORM == PLATFORM_SUPER_NES
-#define CUTOFF_NTSC vec2(-1.0, 0.4)
-#define CUTOFF_PAL vec2(-1.0, 0.4)
+#define CUTOFF_NTSC vec2(-1.0, 1.75)
+#define CUTOFF_PAL vec2(-1.0, 1.75)
 #else
-#define CUTOFF_NTSC vec2(-1.0, 0.3)
-#define CUTOFF_PAL vec2(-1.0, 0.3)
+#define CUTOFF_NTSC vec2(-1.0, 1.2)
+#define CUTOFF_PAL vec2(-1.0, 1.2)
 #endif
 
 out vec2 taps[TAPS + 1];
@@ -49,6 +50,9 @@ void hs_main() {
 
   if (SignalType <= SIGNAL_COMPOSITE) {
     vec2 cutoff = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
+
+    cutoff /= u_colorburst.x * getScale();
+
     for (int i = 0; i <= TAPS; i++) {
       taps[i] = vec2(
         cutoff.x < 0.0 ? identity(i) : lowpassHamming(i, TAPS, cutoff.x),
