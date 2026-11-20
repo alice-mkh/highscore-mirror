@@ -13,7 +13,7 @@ out float chromaGain;
 void hs_main() {
   chromaGain = getChromaGain();
 
-  if (SignalType > SIGNAL_SVIDEO || u_colorburst.x <= 0.0)
+  if (SignalType >= SIGNAL_SVIDEO || u_colorburst.x <= 0.0)
     return;
 
   float cutoff = (u_region == REGION_PAL) ? PAL_CUTOFF : NTSC_CUTOFF;
