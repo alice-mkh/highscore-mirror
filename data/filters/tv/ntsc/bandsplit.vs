@@ -7,7 +7,7 @@
 out float taps[TAPS + 1];
 out float chromaGain;
 
-#define NTSC_CUTOFF 0.5
+#define NTSC_CUTOFF 0.6
 #define PAL_CUTOFF 0.7
 
 void hs_main() {
