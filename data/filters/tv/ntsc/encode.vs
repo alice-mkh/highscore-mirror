@@ -15,15 +15,12 @@
 // Ideally also needs a comb filter
 
 #define TAPS 4
-#if PLATFORM == PLATFORM_MEGA_DRIVE_32X || (PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_32X)
+#if PLATFORM == PLATFORM_MEGA_DRIVE_32X || (PLATFORM == PLATFORM_MEGA_DRIVE && defined(MEGA_DRIVE_32X))
 #define CUTOFF_NTSC vec2(0.35, 0.3)
 #define CUTOFF_PAL vec2(0.35, 0.3)
-#elif PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_MODEL_2
-#define CUTOFF_NTSC vec2(0.45, 0.3)
-#define CUTOFF_PAL vec2(0.35, 0.3)
 #elif PLATFORM == PLATFORM_MEGA_DRIVE
-#define CUTOFF_NTSC vec2(-1.0, 0.4)
-#define CUTOFF_PAL vec2(0.35, 0.4)
+#define CUTOFF_NTSC vec2(0.5, 0.3)
+#define CUTOFF_PAL vec2(0.35, 0.3)
 #elif PLATFORM == PLATFORM_SUPER_NES
 #define CUTOFF_NTSC vec2(-1.0, 0.4)
 #define CUTOFF_PAL vec2(-1.0, 0.4)

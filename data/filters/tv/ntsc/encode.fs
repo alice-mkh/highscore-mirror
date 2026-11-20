@@ -63,8 +63,7 @@ vec4 getLowpass(sampler2D tex, vec4 size, vec2 uv) {
                      PLATFORM == PLATFORM_MASTER_SYSTEM || \
                      PLATFORM == PLATFORM_NES || \
                      PLATFORM == PLATFORM_PC_ENGINE || \
-                     PLATFORM == PLATFORM_SG1000 || \
-                    (PLATFORM == PLATFORM_MEGA_DRIVE && MEGA_DRIVE_MODEL == MD_MODEL_1_BAD)
+                     PLATFORM == PLATFORM_SG1000
 
 vec4 getYUV(sampler2D tex, vec4 size, vec2 uv) {
   // Emulate a luma trap for platforms that have one, or use quilez filtering

@@ -7,8 +7,4 @@ uniform int SignalType;
 
 #define PI 3.141592654
 
-#define MD_MODEL_1_BAD 1
-#define MD_MODEL_1 2
-#define MD_MODEL_2 3
-#define MD_32X 4
-#define MEGA_DRIVE_MODEL MD_MODEL_1
+// #define MEGA_DRIVE_32X
