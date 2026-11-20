@@ -48,10 +48,13 @@ void hs_main() {
 
   v_texCoord.x *= 1.0001;
 
-  if (SignalType <= SIGNAL_COMPOSITE) {
+  if (SignalType <= SIGNAL_SVIDEO) {
     vec2 cutoff = (u_region == REGION_PAL) ? CUTOFF_PAL : CUTOFF_NTSC;
 
-    cutoff /= u_colorburst.x * getScale();
+    if (u_colorburst.x == 0.0)
+      cutoff = vec2(-1.0);
+    else
+      cutoff /= u_colorburst.x * getScale();
 
     for (int i = 0; i <= TAPS; i++) {
       taps[i] = vec2(
