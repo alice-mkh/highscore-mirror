@@ -7,12 +7,11 @@
 out float taps[TAPS + 1];
 
 void hs_main() {
-  if (SignalType == SIGNAL_RGB)
-    return;
-
   float cutoff;
 
-  if (SignalType == SIGNAL_RF)
+  if (SignalType == SIGNAL_RGB)
+    cutoff = 2.0;
+  else if (SignalType == SIGNAL_RF)
     cutoff = 0.7;
   else
     cutoff = 1.0;

@@ -7,11 +7,17 @@ uniform float Saturation;
 #include "yuv.inc"
 
 vec4 hs_main() {
-  vec3 yuv = texture(u_source, v_texCoord).xyz;
+  vec3 rgb;
 
-  yuv.yz *= Saturation;
+  if (SignalType == SIGNAL_RGB) {
+    rgb = texture(u_source, v_texCoord).xyz;
+  } else {
+    vec3 yuv = texture(u_source, v_texCoord).xyz;
 
-  vec3 rgb = yuv2rgb(yuv);
+    yuv.yz *= Saturation;
+
+    rgb = yuv2rgb(yuv);
+  }
 
   float brightness = (Brightness - 1.0) * 0.25;
   float contrast = 1.0 + (Contrast - 1.0) * 0.25;

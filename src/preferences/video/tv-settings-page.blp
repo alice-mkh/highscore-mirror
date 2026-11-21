@@ -115,6 +115,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
+          visible: bind template.is-rgb inverted;
           title: _("Color");
           show-mark: true;
           mark: 1;
@@ -128,7 +129,7 @@ template $HighscoreTVSettingsPage: Adw.NavigationPage {
         }
 
         $HighscoreSliderRow {
-          sensitive: bind template.is-rgb inverted;
+          visible: bind template.is-rgb inverted;
           title: _("Tint");
           subtitle: _("Only applies to NTSC games");
           show-mark: true;

@@ -25,13 +25,13 @@ void hs_main() {
 
   for (int i = 0; i <= TAPS; i++) {
     float luma = 2.0 * identity(i) - gauss[i] * sqrt(Sharpness) * SHARPNESS_RANGE;
-    float chroma;
 
     if (SignalType == SIGNAL_RGB)
-      chroma = identity(i);
-    else
-      chroma = gaussian(float(i), CHROMA_SIGMA);
+      taps[i] = vec2(luma);
+    else {
+      float chroma = gaussian(float(i), CHROMA_SIGMA);
 
-    taps[i] = vec2(luma, chroma);
+      taps[i] = vec2(luma, chroma);
+    }
   }
 }

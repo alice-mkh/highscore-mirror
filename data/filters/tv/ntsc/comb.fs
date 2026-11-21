@@ -39,13 +39,6 @@ vec3 getError(vec3 yuv1, vec3 yuv2) {
 }
 
 vec4 hs_main() {
-  if (SignalType == SIGNAL_RGB) {
-    // Next passes will do postprocessing in YUV
-    vec3 rgb = texture(u_source, v_texCoord).rgb;
-
-    return vec4(rgb2yuv(rgb), 0.0);
-  }
-
   vec3 yuv = texture(u_source, v_texCoord).xyz;
 
   if (u_region != REGION_PAL && CombFilter && SignalType <= SIGNAL_COMPOSITE && u_colorburst.x > 0.0) {
