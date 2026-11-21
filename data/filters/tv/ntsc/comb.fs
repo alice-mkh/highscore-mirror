@@ -69,7 +69,7 @@ vec4 hs_main() {
     vec3 errorR  = getError(yuv,  yuvR);
     vec3 errorLR = getError(yuvL, yuvR);
 
-    if (errorT.x < LUMA_THRESHOLD && errorB.x < LUMA_THRESHOLD) {
+    if (errorT.x < LUMA_THRESHOLD || errorB.x < LUMA_THRESHOLD) {
       float mixAmount;
 
       if (errorTB.x < 0.01)
@@ -78,7 +78,7 @@ vec4 hs_main() {
         mixAmount = errorT.x / (errorT.x + errorB.x);
 
       yuv.x = mix(signal, mix(signalT, signalB, mixAmount), 0.5);
-    } else if (errorL.x < LUMA_THRESHOLD && errorR.x < LUMA_THRESHOLD) {
+    } else if (errorL.x < LUMA_THRESHOLD || errorR.x < LUMA_THRESHOLD) {
       float mixAmount;
 
       if (errorLR.x < 0.01)
@@ -87,14 +87,6 @@ vec4 hs_main() {
         mixAmount = errorL.x / (errorL.x + errorR.x);
 
       yuv.x = mix(signal, mix(signalL, signalR, mixAmount), 0.5);
-    } else if (errorT.x < LUMA_THRESHOLD) {
-      yuv.x = mix(signal, signalT, 0.5);
-    } else if (errorB.x < LUMA_THRESHOLD) {
-      yuv.x = mix(signal, signalB, 0.5);
-    } else if (errorL.x < LUMA_THRESHOLD) {
-      yuv.x = mix(signal, signalL, 0.5);
-    } else if (errorR.x < LUMA_THRESHOLD) {
-      yuv.x = mix(signal, signalR, 0.5);
     } else {
       // Re-modulate chroma and subtract it from luma to cancel out crosstalk
       // See https://forums.nesdev.org/viewtopic.php?p=79812#p79812
@@ -102,7 +94,7 @@ vec4 hs_main() {
       yuv.x = signal - (chroma.x + chroma.y) / 2.0;
     }
 
-    if (errorT.y < CHROMA_THRESHOLD && errorB.y < CHROMA_THRESHOLD) {
+    if (errorT.y < CHROMA_THRESHOLD || errorB.y < CHROMA_THRESHOLD) {
       float mixAmount;
 
       if (errorTB.y < 0.01)
@@ -111,7 +103,7 @@ vec4 hs_main() {
         mixAmount = errorT.y / (errorT.y + errorB.y);
 
       yuv.yz = vec2(signal - mix(signalT, signalB, mixAmount));
-    } else if (errorL.y < CHROMA_THRESHOLD && errorR.y < CHROMA_THRESHOLD) {
+    } else if (errorL.y < CHROMA_THRESHOLD || errorR.y < CHROMA_THRESHOLD) {
       float mixAmount;
 
       if (errorLR.y < 0.01)
@@ -120,14 +112,6 @@ vec4 hs_main() {
         mixAmount = errorL.y / (errorL.y + errorR.y);
 
       yuv.yz = vec2(signal - mix(signalL, signalR, mixAmount));
-    } else if (errorT.y < CHROMA_THRESHOLD) {
-      yuv.yz = vec2(signal - signalT);
-    } else if (errorB.y < CHROMA_THRESHOLD) {
-      yuv.yz = vec2(signal - signalB);
-    } else if (errorL.y < CHROMA_THRESHOLD) {
-      yuv.yz = vec2(signal - signalL);
-    } else if (errorR.y < CHROMA_THRESHOLD) {
-      yuv.yz = vec2(signal - signalR);
     } else {
       yuv.yz = vec2(signal) * 2.0;
     }
