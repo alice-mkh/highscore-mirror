@@ -49,16 +49,16 @@ vec4 hs_main() {
   vec3 yuv = texture(u_source, v_texCoord).xyz;
 
   if (u_region != REGION_PAL && CombFilter && SignalType <= SIGNAL_COMPOSITE && u_colorburst.x > 0.0) {
-    vec3 yuvT = texture(u_source, v_texCoord + dy).xyz;
-    vec3 yuvB = texture(u_source, v_texCoord - dy).xyz;
+    vec3 yuvT = texture(u_source, v_texCoord - dy).xyz;
+    vec3 yuvB = texture(u_source, v_texCoord + dy).xyz;
     vec3 yuvL = texture(u_source, v_texCoord - dx).xyz;
     vec3 yuvR = texture(u_source, v_texCoord + dx).xyz;
 
     vec2 colorburst = texture(u_passOutputColorburst, v_texCoord).zw;
 
     float signal  = texture(u_passOutputSignal, v_texCoord).x;
-    float signalT = texture(u_passOutputSignal, v_texCoord + dy).x;
-    float signalB = texture(u_passOutputSignal, v_texCoord - dy).x;
+    float signalT = texture(u_passOutputSignal, v_texCoord - dy).x;
+    float signalB = texture(u_passOutputSignal, v_texCoord + dy).x;
     float signalL = texture(u_passOutputSignal, v_texCoord - dx).x;
     float signalR = texture(u_passOutputSignal, v_texCoord + dx).x;
 
