@@ -178,12 +178,12 @@ Here are typical colorburst sequences for currently supported platforms:
   <tr>
     <td rowspan="2">PlayStation</td>
     <td>NTSC</td>
-    <td>(w*3/512, 1/2, 0/2)<br/>(w*3/512, 1/2, 1/2)</td>
-    <td rowspan="2">Cycle length is calculated from the current width (w). Possible values: 256px, 320px, 384px, 512px, 640px. When interlaced, phase only rotates after odd fields. Unverified.</td>
+    <td>(15/c, 1/2, 0/2)<br/>(15/c, 1/2, 1/2)</td>
+    <td rowspan="2">Cycle length is calculated from the current width. The widths 256px, 320px, 368px, 512px, 640px match c values 10, 8, 7, 5, 4 respectively. When interlaced, phase only rotates after odd fields. PAL V phase doesn't alternate between progressive frames.</td>
   </tr>
   <tr>
     <td>PAL</td>
-    <td>(w*3/640, 1/4, 0/4)<br/>(w*3/640, 1/4, 1/4)<br/>(w*3/640, 1/4, 2/4)<br/>(w*3/640, 1/4, 3/4)</td>
+    <td>(12/c, 1/4, 0/4)<br/>(12/c, 1/4, 1/4)<br/>(12/c, 1/4, 2/4)<br/>(12/c, 1/4, 3/4)</td>
   </tr>
   <tr>
     <td rowspan="2">Sega Master System</td>
@@ -259,12 +259,16 @@ output, such as in Bombers' Notebook in Majora's Mask.
 
 - https://www.youtube.com/watch?v=qHfC0gwkW4k
 - https://www.youtube.com/watch?v=VhROjEIFWd0
+- https://www.youtube.com/watch?v=YAVsl4RmoB0
+- https://www.youtube.com/watch?v=_vh1GE7WFb8 (???)
 - https://www.atari7800.org/screenshots/Tower_Topplerscreen.htm
 
 ### Mega Drive
 
 - https://www.youtube.com/watch?v=j-G02cjXpZ0
 - https://www.youtube.com/watch?v=RaE9Lc5x7-4
+- https://www.youtube.com/watch?v=N31iheopSjw
+- https://www.youtube.com/watch?v=n4QuZesctxw
 - https://nerdlypleasures.blogspot.com/2015/03/the-case-for-composite.html
 - https://www.chrismcovell.com/gotRGB/rgb_compare2.html
 - https://www.youtube.com/watch?v=creDKP43oCI (Shinobi SMS on MD)
@@ -302,6 +306,9 @@ output, such as in Bombers' Notebook in Majora's Mask.
 ### PlayStation
 
 - https://www.youtube.com/watch?v=-4CnjzQ3GiQ
+- https://www.youtube.com/watch?v=9YWT2HZpTF0?t=557s
+- https://www.youtube.com/watch?v=RyH_YN3YKNc (PAL)
+- https://www.youtube.com/watch?v=644iPUTeNzY (PAL, V-Rally section is in 25 fps instead of 50)
 
 ### Sega Master System
 
