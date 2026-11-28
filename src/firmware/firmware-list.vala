@@ -31,11 +31,18 @@ public abstract class Highscore.FirmwareList : Object {
         firmware.changed.connect (() => changed (firmware));
     }
 
-    public bool matches (string? md5, string? sha512) {
-        assert (md5 != null || sha512 != null);
-
+    public bool matches (string md5, string sha512) {
         foreach (var f in firmware) {
             if (f.matches (md5, sha512))
+                return true;
+        }
+
+        return false;
+    }
+
+    public bool matches_md5 (string md5) {
+        foreach (var f in firmware) {
+            if (f.matches_md5 (md5))
                 return true;
         }
 

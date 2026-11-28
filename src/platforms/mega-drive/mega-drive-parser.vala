@@ -117,9 +117,13 @@ public class Highscore.MegaDrive.Parser : GameParser {
         var mcd_platform = PlatformRegistry.get_instance ().get_platform (MEGA_CD);
         var list = FirmwareManager.get_instance ().list_firmware_for_platform (mcd_platform);
 
+        print ("WTF %s\n", checksum);
+
         // Mega-CD firmware ROMs are valid MD ROMs, but we should skip them
-        if (unlikely (list.matches (checksum, null)))
+        if (unlikely (list.matches_md5 (checksum))) {
+            parser_debug ("Mega CD BIOS, skipping");
             return false;
+        }
 
         parser_debug ("Found metadata: serial '%s', devices '%s'", serial, devices);
 
