@@ -203,4 +203,3 @@ public class Highscore.Firmware : Object {
         return UNUSED;
     }
 }
-
