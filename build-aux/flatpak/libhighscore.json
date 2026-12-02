@@ -4,7 +4,7 @@
     "sources" : [
         {
             "type" : "git",
-            "url" : "https://gitlab.gnome.org/alicem/libhighscore.git",
+            "url" : "https://codeberg.org/alice-m/libhighscore.git",
             "branch" : "main"
         }
     ]
