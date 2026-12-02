@@ -690,7 +690,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private async void show_error_page (Error e) {
         var remote = DBusError.get_remote_error (e);
 
-        if (remote == "org.gnome.gitlab.alicem.libhighscore.Error.MissingFirmware") {
+        if (remote == "app.drey.Highscore.Error.MissingFirmware") {
             Runner.UsedFirmware[] firmware = {};
 
             try {
