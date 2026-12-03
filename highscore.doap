@@ -10,15 +10,31 @@
   <description xml:lang="en">
     Highscore is a retro gaming application for the GNOME desktop.
   </description>
-  <homepage rdf:resource="https://gitlab.gnome.org/World/highscore" />
-  <bug-database rdf:resource="https://gitlab.gnome.org/World/highscore/issues" />
+  <homepage rdf:resource="https://codeberg.org/alice-m/highscore" />
+  <bug-database rdf:resource="https://codeberg.org/alice-m/highscore/issues" />
+
   <programming-language>Vala</programming-language>
+  <platform>GTK 4</platform>
+  <platform>Libadwaita</platform>
 
   <maintainer>
     <foaf:Person>
       <foaf:name>Alice Mikhaylenko</foaf:name>
       <foaf:mbox rdf:resource="mailto:alicem@gnome.org" />
       <gnome:userid>alicem</gnome:userid>
+      <foaf:account>
+        <foaf:OnlineAccount>
+          <foaf:accountServiceHomepage rdf:resource="https://github.com/" />
+          <foaf:accountName>alice-mkh</foaf:accountName>
+        </foaf:OnlineAccount>
+      </foaf:account>
+      <foaf:account>
+        <foaf:OnlineAccount>
+          <foaf:accountServiceHomepage rdf:resource="https://gitlab.gnome.org"/>
+          <foaf:accountName>alicem</foaf:accountName>
+        </foaf:OnlineAccount>
+      </foaf:account>
     </foaf:Person>
   </maintainer>
 </Project>
+
