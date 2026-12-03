@@ -1,0 +1,117 @@
+on:
+  push:
+  #   branches: [main]
+  pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+name: CI
+jobs:
+  vala-lint:
+    name: "Vala Lint"
+    runs-on: ubuntu-latest
+    steps:
+    - uses: anttikivi/forgejo-status@0286cc7958761d53e461479243d2c3c03ffbd26e
+      if: github.repository_owner == 'alice-mkh'
+      continue-on-error: true
+      with:
+        token: ${{ secrets.CODEBERG_TOKEN }}
+        host: codeberg.org
+        repository: alice-m/highscore
+    - uses: actions/checkout@v6
+    - uses: elementary/actions/vala-lint@master
+      with:
+        conf: build-aux/vala-lint.conf
+  blueprint-format:
+    name: "Blueprint Format"
+    runs-on: ubuntu-latest
+    steps:
+    - uses: anttikivi/forgejo-status@0286cc7958761d53e461479243d2c3c03ffbd26e
+      if: github.repository_owner == 'alice-mkh'
+      continue-on-error: true
+      with:
+        token: ${{ secrets.CODEBERG_TOKEN }}
+        host: codeberg.org
+        repository: alice-m/highscore
+    - uses: actions/checkout@v6
+    - uses: gerlero/apt-install@v1
+      with:
+        packages: blueprint-compiler
+    - run: shopt -s globstar
+    - run: blueprint-compiler format **/*.blp
+  potfiles:
+    name: "Potfiles"
+    runs-on: ubuntu-latest
+    steps:
+    - uses: anttikivi/forgejo-status@0286cc7958761d53e461479243d2c3c03ffbd26e
+      if: github.repository_owner == 'alice-mkh'
+      continue-on-error: true
+      with:
+        token: ${{ secrets.CODEBERG_TOKEN }}
+        host: codeberg.org
+        repository: alice-m/highscore
+    - uses: actions/checkout@v6
+    - run: build-aux/check-potfiles.sh
+  flatpak-builder:
+    name: "Flatpak Builder"
+    needs: [ vala-lint, blueprint-format, potfiles ]
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    strategy:
+      matrix:
+        variant:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+      # Don't fail the whole workflow if one architecture fails
+      fail-fast: false
+    runs-on: ${{ matrix.variant.runner }}
+    steps:
+    - uses: anttikivi/forgejo-status@0286cc7958761d53e461479243d2c3c03ffbd26e
+      if: github.repository_owner == 'alice-mkh'
+      continue-on-error: true
+      with:
+        token: ${{ secrets.CODEBERG_TOKEN }}
+        context: ${{ github.workflow }} / ${{ github.job }} / ${{ matrix.variant.arch }}
+        host: codeberg.org
+        repository: alice-m/highscore
+    - name: "Check out the repository"
+      uses: actions/checkout@v6
+    - name: "Build flatpak"
+      uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      with:
+        bundle: "app.drey.Highscore.Devel.flatpak"
+        run-tests: true
+        manifest-path: "build-aux/flatpak/app.drey.Highscore.Devel.json"
+        cache-key: flatpak-builder-${{ github.sha }}
+        arch: ${{ matrix.variant.arch }}
+        repository-name: flathub
+        repository-url: https://dl.flathub.org/repo/flathub.flatpakrepo
+    - name: "Building Genesis Plus GX bundle"
+      run: flatpak build-bundle $REPO_DIR $APP_ID-${{ matrix.variant.arch }}.flatpak --runtime --runtime-repo=$REPO_URL --arch=${{ matrix.variant.arch }} $APP_ID $BRANCH
+      env:
+        APP_ID: 'app.drey.Highscore.Devel.Core.GenesisPlusGX'
+        REPO_URL: https://dl.flathub.org/repo/flathub.flatpakrepo
+        REPO_DIR: repo
+        BRANCH: master
+    - name: "Uploading Genesis Plus GX bundle"
+      uses: actions/upload-artifact@v7
+      with:
+        name: 'app.drey.Highscore.Devel.Core.GenesisPlusGX-${{ matrix.variant.arch }}.flatpak'
+        if-no-files-found: error
+        path: 'app.drey.Highscore.Devel.Core.GenesisPlusGX-${{ matrix.variant.arch }}.flatpak'
+    - name: "Building PicoDrive bundle"
+      run: flatpak build-bundle $REPO_DIR ${APP_ID}-${{ matrix.variant.arch }}.flatpak --runtime --runtime-repo=$REPO_URL --arch=${{ matrix.variant.arch }} $APP_ID $BRANCH
+      env:
+        APP_ID: 'app.drey.Highscore.Devel.Core.PicoDrive'
+        REPO_URL: https://dl.flathub.org/repo/flathub.flatpakrepo
+        REPO_DIR: repo
+        BRANCH: master
+    - name: "Uploading PicoDrive bundle"
+      uses: actions/upload-artifact@v7
+      with:
+        name: 'app.drey.Highscore.Devel.Core.PicoDrive-${{ matrix.variant.arch }}.flatpak'
+        if-no-files-found: error
+        path: 'app.drey.Highscore.Devel.Core.PicoDrive-${{ matrix.variant.arch }}.flatpak'
