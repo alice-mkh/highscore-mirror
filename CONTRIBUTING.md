@@ -14,7 +14,7 @@ flatpak install org.gnome.Platform//50 org.gnome.Sdk//50 org.freedesktop.Sdk.Ext
 Clone the project:
 
 ```
-git clone https://gitlab.gnome.org/World/highscore.git
+git clone https://codeberg.org/alice-m/highscore.git
 ```
 
 Build and run the app:
@@ -114,7 +114,7 @@ sudo meson install -C build
 ### libhighscore
 
 ```sh
-git clone https://gitlab.gnome.org/alicem/libhighscore.git
+git clone https://codeberg.org/alice-m/libhighscore.git
 cd libhighscore
 meson setup build --prefix=/usr
 meson compile -C build
@@ -168,7 +168,7 @@ For example, for `libhighscore, change the following:
 ```json
 {
     "type" : "git",
-    "url" : "https://gitlab.gnome.org/alicem/libhighscore.git",
+    "url" : "https://codeberg.org/alice-m/libhighscore.git",
     "branch" : "main"
 }
 ```
@@ -405,8 +405,8 @@ merge it into the highscore branch. To finish syncing:
 Each port needs a `HsCore` implementation and a core descriptor file.
 Libhighscore provides detailed documentation for both:
 
-- [Core descriptors](https://alicem.pages.gitlab.gnome.org/libhighscore/core-descriptors.html)
-- [`HsCore`](https://alicem.pages.gitlab.gnome.org/libhighscore/class.Core.html)
+- [Core descriptors](https://alice-m.codeberg.page/libhighscore/core-descriptors.html)
+- [`HsCore`](https://alice-m.codeberg.page/libhighscore/class.Core.html)
 
 Porting guidelines:
 

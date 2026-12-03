@@ -33,7 +33,7 @@ parameters and pass them to `flatpak`.
 For example, to install the app as system, run:
 
 ```bash
-git clone https://gitlab.gnome.org/World/highscore.git
+git clone https://codeberg.org/alice-m/highscore.git
 cd highscore/tools
 ./install-nightly.sh --system
 ```
@@ -50,7 +50,7 @@ to be installed.
 
 ## Cores
 
-Highscore is using a custom API ([libhighscore](https://gitlab.gnome.org/alicem/libhighscore))
+Highscore is using a custom API ([libhighscore](https://codeberg.org/alice-m/libhighscore))
 and includes ports ("cores") of the following emulators:
 
 - [bsnes](https://github.com/highscore-emu/bsnes)
