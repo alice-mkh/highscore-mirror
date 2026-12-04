@@ -22,17 +22,21 @@ public class Highscore.MasterSystem.Metadata : Object, GameMetadata {
     }
 
     public Hs.MasterSystemAccessory get_accessory () {
-        var accessories = get_accessories (id);
+        var accessories = Databases.get_accessories (id);
 
-        if (SupportedAccessories.NONE in accessories)
+        if (Databases.SupportedAccessories.NONE in accessories)
             return NONE;
 
-        if (SupportedAccessories.LIGHT_PHASER in accessories)
+        if (Databases.SupportedAccessories.LIGHT_PHASER in accessories)
             return LIGHT_PHASER;
 
-        if (SupportedAccessories.PADDLE in accessories)
+        if (Databases.SupportedAccessories.PADDLE in accessories)
             return PADDLE;
 
         return NONE;
+    }
+
+    public Databases.FMAudioSupport get_fm_audio_support () {
+        return Databases.get_fm_audio_support (id);
     }
 }

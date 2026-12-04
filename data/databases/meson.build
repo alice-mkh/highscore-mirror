@@ -3,6 +3,7 @@ highscore_databases = [
   'atari-lynx-rotation',
   'game-boy-gba-games',
   'master-system-accessories',
+  'master-system-fm-audio',
   'nes-game-data',
   'nintendo-64-game-data-crc',
   'nintendo-64-game-data-md5',

@@ -14,6 +14,9 @@ public class Highscore.MasterSystem.Properties : PlatformProperties {
     }
 
     construct {
+        var metadata = game.metadata as Metadata;
+        var fm_audio_support = metadata.get_fm_audio_support ();
+
         settings = game.get_settings ().get_platform (MASTER_SYSTEM);
 
         settings.bind ("fm-audio", this, "fm-audio", DEFAULT);
@@ -21,5 +24,10 @@ public class Highscore.MasterSystem.Properties : PlatformProperties {
         var registry = PlatformRegistry.get_instance ();
 
         group.title = registry.get_platform (MASTER_SYSTEM).name;
+
+        if (fm_audio_support == REQUIRED || fm_audio_support == UNSUPPORTED) {
+            fm_audio = (fm_audio_support == REQUIRED);
+            visible = false;
+        }
     }
 }

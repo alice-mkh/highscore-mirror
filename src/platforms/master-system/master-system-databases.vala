@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-namespace Highscore.MasterSystem {
+namespace Highscore.MasterSystem.Databases {
     [Flags]
     public enum SupportedAccessories {
         NONE,
@@ -52,7 +52,15 @@ namespace Highscore.MasterSystem {
         }
     }
 
+    public enum FMAudioSupport {
+        REQUIRED,
+        OPTIONAL,
+        UNSUPPORTED,
+        UNKNOWN,
+    }
+
     private static GameDatabase? accessories_db;
+    private static GameDatabase? fm_audio_db;
 
     public SupportedAccessories get_accessories (uint64 id) {
         if (unlikely (accessories_db == null))
@@ -68,5 +76,27 @@ namespace Highscore.MasterSystem {
         assert (accessories != null);
 
         return accessories;
+    }
+
+    public FMAudioSupport get_fm_audio_support (uint64 id) {
+        if (unlikely (fm_audio_db == null))
+            fm_audio_db = new GameDatabase ("master-system-fm-audio");
+
+        var id_str = "%016llX".printf (id);
+        if (!fm_audio_db.has_record (id_str))
+            return UNKNOWN;
+
+        var support = fm_audio_db.get_string (id_str);
+
+        if (support == "required")
+            return REQUIRED;
+
+        if (support == "optional")
+            return OPTIONAL;
+
+        if (support == "unsupported")
+            return UNSUPPORTED;
+
+        return UNKNOWN;
     }
 }

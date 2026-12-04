@@ -1,0 +1,5 @@
+{
+    /* id -> "required"/"optional"/"unsupported"/"unknown" */
+    "2020A39120700140": "unsupported", /* American Pro Football (Europe) */
+    "FFFF1C3C70200040": "unsupported"  /* Walter Payton Football (USA) */
+}
