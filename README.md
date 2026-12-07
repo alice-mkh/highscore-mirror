@@ -56,12 +56,12 @@ and includes ports ("cores") of the following emulators:
 - [bsnes](https://github.com/highscore-emu/bsnes)
 - [Mednafen](https://github.com/highscore-emu/mednafen-highscore)
 - [melonDS](https://github.com/highscore-emu/melonDS)
-- [Mupen64Plus](https://github.com/highscore-emu/mupen64plus-highscore)
 - [mGBA](https://github.com/highscore-emu/mgba)
+- [Mupen64Plus](https://github.com/highscore-emu/mupen64plus-highscore)
 - [Nestopia JG](https://gitlab.com/highscore-emu/nestopia)
 - [ProSystem JG](https://gitlab.com/highscore-emu/prosystem)
 - [SameBoy](https://github.com/highscore-emu/SameBoy)
-- [Stella (7.0)](https://github.com/highscore-emu/stella/tree/highscore-stable)
+- [Stella (7.0 and not latest due to upstream's extensive LLM use)](https://github.com/highscore-emu/stella/tree/highscore-stable)
 
 The following cores are shipped separately as Flatpak extensions due to their
 license:
