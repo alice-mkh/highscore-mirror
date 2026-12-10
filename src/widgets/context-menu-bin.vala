@@ -54,6 +54,7 @@ public class Highscore.ContextMenuBin : Adw.Bin {
                 Idle.add_once (() => {
                     popover.unparent ();
                     popover = null;
+                    remove_css_class ("has-popup");
                 });
             });
 
@@ -65,6 +66,7 @@ public class Highscore.ContextMenuBin : Adw.Bin {
         setup_menu ();
 
         popover.popup ();
+        add_css_class ("has-popup");
     }
 
     private void right_click_pressed_cb (Gtk.GestureClick gesture, int n_click, double x, double y) {
