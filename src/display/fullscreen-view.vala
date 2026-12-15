@@ -95,12 +95,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
             content = overlay,
         };
 
-        toolbar_view.notify["reveal-top-bars"].connect (() => {
-            notify_property ("revealed");
-        });
-        toolbar_view.notify["top-bar-height"].connect (() => {
-            notify_property ("top-bar-height");
-        });
+        toolbar_view.notify["reveal-top-bars"].connect (notify_reveal_top_bars_cb);
+        toolbar_view.notify["top-bar-height"].connect (notify_top_bar_height_cb);
 
         toolbar_view.bind_property (
             "reveal-top-bars", revealer, "reveal-child", SYNC_CREATE
@@ -111,18 +107,8 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         var controller = new Gtk.EventControllerMotion () {
             propagation_phase = CAPTURE,
         };
-        controller.enter.connect ((x, y) => {
-            is_touch = false;
-            last_y = y;
-
-            update (true);
-        });
-        controller.motion.connect ((x, y) => {
-            is_touch = false;
-            last_y = y;
-
-            update (true);
-        });
+        controller.enter.connect (motion_cb);
+        controller.motion.connect (motion_cb);
 
         add_controller (controller);
 
@@ -130,14 +116,7 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
             propagation_phase = CAPTURE,
             touch_only = true,
         };
-        gesture.pressed.connect ((gesture, n_press, x, y) => {
-            gesture.set_state (DENIED);
-
-            is_touch = true;
-
-            if (y > get_titlebar_area_height ())
-                update (true);
-        });
+        gesture.pressed.connect (click_pressed_cb);
 
         add_controller (gesture);
 
@@ -148,6 +127,30 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
 
         autohide = true;
         update_style ();
+    }
+
+    private void notify_reveal_top_bars_cb () {
+        notify_property ("revealed");
+    }
+
+    private void notify_top_bar_height_cb () {
+        notify_property ("top-bar-height");
+    }
+
+    private void motion_cb (double x, double y) {
+        is_touch = false;
+        last_y = y;
+
+        update_and_hide ();
+    }
+
+    private void click_pressed_cb (Gtk.Gesture gesture, int n_press, double x, double y) {
+        gesture.set_state (DENIED);
+
+        is_touch = true;
+
+        if (y > get_titlebar_area_height ())
+            update_and_hide ();
     }
 
     static construct {
@@ -224,11 +227,12 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
         if (timeout_id > 0)
             return;
 
-        timeout_id = Timeout.add (FULLSCREEN_HIDE_DELAY, () => {
-            timeout_id = 0;
-            hide_ui ();
-            return Source.REMOVE;
-        });
+        timeout_id = Timeout.add_once (FULLSCREEN_HIDE_DELAY, hide_timeout_cb);
+    }
+
+    private void hide_timeout_cb () {
+        timeout_id = 0;
+        hide_ui ();
     }
 
     private bool is_descendant_of (Gtk.Widget? widget, Gtk.Widget target) {
@@ -283,10 +287,14 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
             start_hide_timeout ();
     }
 
+    private void update_and_hide () {
+        update (true);
+    }
+
     private void set_last_focus (Gtk.Widget? widget) {
         last_focus = widget;
 
-        update (true);
+        update_and_hide ();
     }
 
     private void update_style () {
@@ -302,6 +310,6 @@ public class Highscore.FullscreenView : Adw.Bin, Gtk.Buildable {
     public void track_menu_button (Gtk.MenuButton button) {
         tracked_menu_buttons += button;
 
-        button.notify["active"].connect (() => update (true));
+        button.notify["active"].connect (update_and_hide);
     }
 }
