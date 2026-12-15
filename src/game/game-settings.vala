@@ -18,6 +18,9 @@ public class Highscore.GameSettings : Object {
     private HashTable<string, Settings> filter_settings;
     private HashTable<string, Settings> filter_game_settings;
 
+    private HashTable<Settings, Hs.Platform> settings_to_platform;
+    private HashTable<Settings, string> settings_to_filter;
+
     private enum SettingType {
         BOOLEAN,
         ENUM,
@@ -136,6 +139,9 @@ public class Highscore.GameSettings : Object {
         filter_settings = new HashTable<string, Settings> (str_hash, str_equal);
         filter_game_settings = new HashTable<string, Settings> (str_hash, str_equal);
 
+        settings_to_platform = new HashTable<Settings, Hs.Platform> (direct_hash, direct_equal);
+        settings_to_filter = new HashTable<Settings, string> (direct_hash, direct_equal);
+
         try {
             if (!settings_dir.query_exists ())
                 settings_dir.make_directory_with_parents ();
@@ -197,8 +203,14 @@ public class Highscore.GameSettings : Object {
             var platform = registry.get_platform (pref.platform);
 
             if (!(pref.platform in platform_settings)) {
-                platform_settings[pref.platform] = platform.get_settings ();
-                platform_game_settings[pref.platform] = get_platform (pref.platform);
+                var settings = platform.get_settings ();
+                var game_settings = get_platform (pref.platform);
+
+                platform_settings[pref.platform] = settings;
+                platform_game_settings[pref.platform] = game_settings;
+
+                settings_to_platform[settings] = pref.platform;
+                settings_to_platform[game_settings] = pref.platform;
             }
 
             register_platform_enum_setting (pref.platform, pref.key);
@@ -263,14 +275,15 @@ public class Highscore.GameSettings : Object {
 
         settings_data[prefixed_key] = { ENUM };
 
-        platform_settings[platform].changed[key].connect (() => {
-            update_platform_setting (platform, key);
-        });
-        platform_game_settings[platform].changed[key].connect (() => {
-            update_platform_setting (platform, key);
-        });
+        platform_settings[platform].changed[key].connect (
+            platform_settings_changed_cb
+        );
 
-        update_platform_setting (platform, key);
+        platform_game_settings[platform].changed[key].connect (
+            platform_settings_changed_cb
+        );
+
+        platform_settings_changed_cb (platform_settings[platform], key);
     }
 
     private void setup_tv () {
@@ -299,7 +312,11 @@ public class Highscore.GameSettings : Object {
         notify_property (key);
     }
 
-    private void update_platform_setting (Hs.Platform platform, string key) {
+    private void platform_settings_changed_cb (Settings settings, string key) {
+        var platform = settings_to_platform[settings];
+
+        assert (platform != UNKNOWN);
+
         var prefixed_key = get_prefixed_key (key, platform);
 
         changed[prefixed_key] (prefixed_key);
@@ -447,13 +464,12 @@ public class Highscore.GameSettings : Object {
                 @"/app/drey/Highscore/video-filter/$filter/"
             );
 
-            settings.changed["settings"].connect (() => {
-                notify_filter_changed (filter);
-            });
+            settings.changed.connect (filter_settings_changed_cb);
 
             filter_settings[filter] = settings;
+            settings_to_filter[settings] = filter;
 
-            notify_filter_changed (filter);
+            filter_settings_changed_cb (settings, "");
         }
 
         if (!(filter in filter_game_settings)) {
@@ -463,21 +479,20 @@ public class Highscore.GameSettings : Object {
                 @"/app/drey/Highscore/game/video-filter/$filter/"
             );
 
-            settings.changed["settings"].connect (() => {
-                notify_filter_changed (filter);
-            });
-
-            settings.changed["defaults"].connect (() => {
-                notify_filter_changed (filter);
-            });
+            settings.changed.connect (filter_settings_changed_cb);
 
             filter_game_settings[filter] = settings;
+            settings_to_filter[settings] = filter;
 
-            notify_filter_changed (filter);
+            filter_settings_changed_cb (settings, "");
         }
     }
 
-    private void notify_filter_changed (string filter) {
+    private void filter_settings_changed_cb (Settings settings, string key) {
+        var filter = settings_to_filter[settings];
+
+        assert (filter != null);
+
         filter_changed[filter] (filter);
     }
 

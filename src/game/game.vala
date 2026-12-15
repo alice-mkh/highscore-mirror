@@ -48,7 +48,10 @@ public class Highscore.Game : Object {
         );
 
         this.media = media;
+    }
 
+    construct {
+        notify["cover"].connect (cover_changed_cb);
         notify["title"].connect (reset_search_key_cb);
     }
 
@@ -62,10 +65,6 @@ public class Highscore.Game : Object {
         played_time = game.played_time;
         cover = game.cover;
         started_playing_at = game.started_playing_at;
-    }
-
-    construct {
-        notify["cover"].connect (() => cover_changed ());
     }
 
     public Media[] get_media () {
@@ -147,6 +146,10 @@ public class Highscore.Game : Object {
         search_key = null;
     }
 
+    private void cover_changed_cb () {
+        cover_changed ();
+    }
+
     private void ensure_search_key () {
         if (search_key == null)
             search_key = TitleUtils.make_search_key (title);
@@ -209,3 +212,4 @@ public class Highscore.Game : Object {
         return 0;
     }
 }
+
