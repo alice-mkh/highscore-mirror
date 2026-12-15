@@ -21,34 +21,18 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         set {
             if (runner != null) {
                 runner.dmabuf_changed.disconnect (update_dmabuf);
+                runner.redraw.disconnect (redraw_cb);
                 runner.loading_snapshot.disconnect (show_snapshot);
                 runner.notify["fast-forward"].disconnect (update_history);
-
-                runner.disconnect (redraw_id);
-                redraw_id = 0;
             }
 
             _runner = value;
 
             if (runner != null) {
                 runner.dmabuf_changed.connect (update_dmabuf);
+                runner.redraw.connect (redraw_cb);
                 runner.loading_snapshot.connect (show_snapshot);
                 runner.notify["fast-forward"].connect (update_history);
-
-                redraw_id = runner.redraw.connect (() => {
-                    if (will_clear_snapshot)
-                        set_screen_set (runner.screen_set);
-
-                    process_frames ();
-
-                    if (will_clear_snapshot) {
-                        enable_frame_history = true;
-                        will_clear_snapshot = false;
-                        snapshot_frame = null;
-                    }
-
-                    invalidate_and_queue_render ();
-                });
 
                 process_frames ();
 
@@ -140,7 +124,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private ScreenLayout? prev_screen_layout;
     private Adw.SpringAnimation screen_layout_animation;
 
-    private ulong redraw_id;
     private ulong screen_layout_id;
 
     private GameSettings settings;
@@ -228,14 +211,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
             new Adw.SpringParams (1, 1, 800),
-            new Adw.CallbackAnimationTarget (value => {
-                invalidate_and_queue_render ();
-
-                // FIXME: If the drag gesture is active, runner needs a notify
-            })
+            new Adw.CallbackAnimationTarget (screen_layout_animation_cb)
         );
         screen_layout_animation.epsilon /= 10;
-        screen_layout_animation.done.connect (() => prev_screen_layout = null);
+        screen_layout_animation.done.connect (screen_layout_animation_done_cb);
 
         enable_frame_history = true;
 
@@ -255,6 +234,30 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     ~GLDisplay () {
         if (filter_settings_changed_cb_id > 0)
             settings.disconnect (filter_settings_changed_cb_id);
+    }
+
+    private void screen_layout_animation_cb (double value) {
+        // FIXME: If the drag gesture is active, runner needs a notify
+        invalidate_and_queue_render ();
+    }
+
+    private void screen_layout_animation_done_cb () {
+        prev_screen_layout = null;
+    }
+
+    private void redraw_cb () {
+        if (will_clear_snapshot)
+            set_screen_set (runner.screen_set);
+
+        process_frames ();
+
+        if (will_clear_snapshot) {
+            enable_frame_history = true;
+            will_clear_snapshot = false;
+            snapshot_frame = null;
+        }
+
+        invalidate_and_queue_render ();
     }
 
     private void update_dmabuf () {
@@ -1426,15 +1429,15 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (secondary) {
                 set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), false);
 
-                screen_layout_id = screen_set.secondary_layout_changed.connect (animate => {
-                    set_screen_layout (screen_set.secondary_layout ?? new SingleLayout (0), animate);
-                });
+                screen_layout_id = screen_set.secondary_layout_changed.connect (
+                    screen_layout_changed_cb
+                );
             } else {
                 set_screen_layout (screen_set.layout, false);
 
-                screen_layout_id = screen_set.layout_changed.connect (animate => {
-                    set_screen_layout (screen_set.layout, animate);
-                });
+                screen_layout_id = screen_set.layout_changed.connect (
+                    screen_layout_changed_cb
+                );
             }
 
             screen_set.filter_changed.connect (invalidate_prepare_filter);
@@ -1448,6 +1451,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         invalidate_all_frames ();
         update_filter_platform ();
+    }
+
+    private void screen_layout_changed_cb (bool animate) {
+        ScreenLayout layout;
+
+        if (secondary)
+            layout = screen_set.secondary_layout ?? new SingleLayout (0);
+        else
+            layout = screen_set.layout;
+
+        set_screen_layout (layout, animate);
     }
 
     private void create_prepare_shader () {
