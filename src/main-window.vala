@@ -47,14 +47,17 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
     protected override bool close_request () {
         if (display_page != null) {
-            display_page.save_and_close.begin (() => {
-                display_page = null;
-                close ();
-            });
+            display_page.save_and_close.begin (save_and_close_cb);
+
             return Gdk.EVENT_STOP;
         }
 
         return Gdk.EVENT_PROPAGATE;
+    }
+
+    private void save_and_close_cb () {
+        display_page = null;
+        close ();
     }
 
     [GtkCallback]
@@ -68,20 +71,9 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page = new DisplayPage (game, false);
 
-        display_page.shown.connect (() => {
-            add_css_class ("display-window");
-        });
-
-        display_page.hiding.connect (() => {
-            remove_css_class ("display-window");
-        });
-
-        display_page.hidden.connect (() => {
-            display_page = null;
-            nav_view.subpage = null;
-            nav_view.thumbnail = null;
-            title = _("Highscore");
-        });
+        display_page.shown.connect (display_page_shown_cb);
+        display_page.hiding.connect (display_page_hiding_cb);
+        display_page.hidden.connect (display_page_hidden_cb);
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
@@ -95,6 +87,21 @@ public class Highscore.MainWindow : Adw.ApplicationWindow, RunnerWindow {
         yield display_page.start_game ();
 
         toast_overlay.dismiss_all ();
+    }
+
+    private void display_page_shown_cb () {
+        add_css_class ("display-window");
+    }
+
+    private void display_page_hiding_cb () {
+        remove_css_class ("display-window");
+    }
+
+    private void display_page_hidden_cb () {
+        display_page = null;
+        nav_view.subpage = null;
+        nav_view.thumbnail = null;
+        title = _("Highscore");
     }
 
     [GtkCallback]
