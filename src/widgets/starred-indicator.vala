@@ -1,29 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.StarredIndicator : Gtk.Widget {
-    public bool revealed { get; set; }
+    private bool _revealed;
+    public bool revealed {
+        get { return _revealed; }
+        set {
+            if (revealed == value)
+                return;
 
-    private Gtk.Image icon;
+            _revealed = value;
 
-    private Adw.TimedAnimation animation;
-    private bool hiding;
-
-    construct {
-        icon = new Gtk.Image.from_icon_name ("starred-symbolic");
-        icon.update_property (Gtk.AccessibleProperty.LABEL, _("Starred"), -1);
-        icon.set_child_visible (false);
-
-        icon.set_parent (this);
-
-        var target = new Adw.CallbackAnimationTarget (animate_cb);
-        animation = new Adw.TimedAnimation (this, 0, 1, 150, target);
-
-        animation.done.connect (() => {
-            if (animation.value < 0.5)
-                icon.set_child_visible (false);
-        });
-
-        notify["revealed"].connect (() => {
             if (revealed)
                 icon.set_child_visible (true);
 
@@ -39,7 +25,24 @@ public class Highscore.StarredIndicator : Gtk.Widget {
                 animation.easing = EASE_OUT;
 
             animation.play ();
-        });
+        }
+    }
+
+    private Gtk.Image icon;
+
+    private Adw.TimedAnimation animation;
+    private bool hiding;
+
+    construct {
+        icon = new Gtk.Image.from_icon_name ("starred-symbolic");
+        icon.update_property (Gtk.AccessibleProperty.LABEL, _("Starred"), -1);
+        icon.set_child_visible (false);
+
+        icon.set_parent (this);
+
+        var target = new Adw.CallbackAnimationTarget (animate_cb);
+        animation = new Adw.TimedAnimation (this, 0, 1, 150, target);
+        animation.done.connect (animate_done_cb);
     }
 
     static construct {
@@ -99,5 +102,10 @@ public class Highscore.StarredIndicator : Gtk.Widget {
             icon.opacity = value;
 
         queue_allocate ();
+    }
+
+    private void animate_done_cb () {
+        if (animation.value < 0.5)
+            icon.set_child_visible (false);
     }
 }

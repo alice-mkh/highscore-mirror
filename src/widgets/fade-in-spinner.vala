@@ -26,13 +26,15 @@ public class Highscore.FadeInSpinner : Adw.Bin {
             this, 0, 1, DELAY_MS, new Adw.NoneAnimationTarget ()
         );
         timeout_animation.follow_enable_animations_setting = false;
-        timeout_animation.done.connect (() => {
-            revealer.reveal_child = true;
-        });
+        timeout_animation.done.connect (timeout_done_cb);
 
         Adw.bind_property_to_css_class (
             this, "dim-background", spinner, "dim-background", SYNC_CREATE
         );
+    }
+
+    private void timeout_done_cb () {
+        revealer.reveal_child = true;
     }
 
     protected override void map () {

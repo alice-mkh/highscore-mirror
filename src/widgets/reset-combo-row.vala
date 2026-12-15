@@ -16,7 +16,7 @@ public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
 
         reset_btn.add_css_class ("flat");
         reset_btn.add_css_class ("circular");
-        reset_btn.clicked.connect (() => reset ());
+        reset_btn.clicked.connect (reset_cb);
 
         bind_property ("modified", reset_btn, "sensitive", SYNC_CREATE);
 
@@ -35,5 +35,9 @@ public class Highscore.ResetComboRow : Adw.ComboRow, ResetRow, Gtk.Buildable {
         }
 
         base.add_child (builder, child, type);
+    }
+
+    private void reset_cb () {
+        reset ();
     }
 }

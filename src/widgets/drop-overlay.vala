@@ -16,18 +16,24 @@ public class Highscore.DropOverlay : Gtk.Widget {
         set { overlay.child = value; }
     }
 
-    public bool enabled { get; set; default = true; }
-    public string title { get; set; default = ""; }
-    public string icon_name { get; set; default = ""; }
+    private bool _enabled = true;
+    public bool enabled {
+        get { return _enabled; }
+        set {
+            if (enabled == value)
+                return;
 
-    construct {
-        notify["enabled"].connect (() => {
+            _enabled = value;
+
             if (enabled)
                 target.propagation_phase = BUBBLE;
             else
                 target.propagation_phase = NONE;
-        });
+        }
     }
+
+    public string title { get; set; default = ""; }
+    public string icon_name { get; set; default = ""; }
 
     static construct {
         set_layout_manager_type (typeof (Gtk.BinLayout));

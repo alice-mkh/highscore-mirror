@@ -21,7 +21,20 @@ public class Highscore.MediaSwitcher : Adw.Bin {
     public MediaType media_type { get; construct; }
     public string tooltip { get; construct; }
     public string[] media { get; construct; }
-    public uint selected_media { get; set; }
+
+    private uint _selected_media;
+    public uint selected_media {
+        get { return _selected_media; }
+        set {
+            if (selected_media == value)
+                return;
+
+            _selected_media = value;
+
+            for (uint i = 0; i < media.length; i++)
+                checks[i].opacity = (i == selected_media) ? 1 : 0;
+        }
+    }
 
     [GtkChild]
     private unowned Gtk.MenuButton button;
@@ -66,11 +79,6 @@ public class Highscore.MediaSwitcher : Adw.Bin {
             rows += row;
             checks += check;
         }
-
-        notify["selected-media"].connect (() => {
-            for (uint i = 0; i < media.length; i++)
-                checks[i].opacity = (i == selected_media) ? 1 : 0;
-        });
     }
 
     [GtkCallback]

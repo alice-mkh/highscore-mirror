@@ -111,17 +111,21 @@ public class Highscore.ScalingNavView : Gtk.Widget {
     }
 
     static construct {
-        install_action ("navigation.pop", null, widget => {
-            var self = widget as ScalingNavView;
-
-            self.show_subpage = false;
-        });
+        install_action (
+            "navigation.pop", null, (Gtk.WidgetActionActivateFunc) pop_cb
+        );
     }
 
     ~ScalingNavView () {
         var settings = get_settings ();
 
-        settings.notify["gtk-interface-reduced-motion"].disconnect (update_reduced_motion_cb);
+        settings.notify["gtk-interface-reduced-motion"].disconnect (
+            update_reduced_motion_cb
+        );
+    }
+
+    private void pop_cb () {
+        show_subpage = false;
     }
 
     private void update_reduced_motion_cb () {

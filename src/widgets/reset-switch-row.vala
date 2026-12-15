@@ -24,12 +24,16 @@ public class Highscore.ResetSwitchRow : Adw.ActionRow, ResetRow {
 
         reset_btn.add_css_class ("flat");
         reset_btn.add_css_class ("circular");
-        reset_btn.clicked.connect (() => reset ());
+        reset_btn.clicked.connect (reset_cb);
 
         bind_property ("modified", reset_btn, "sensitive", SYNC_CREATE);
 
         add_suffix (reset_btn);
 
         activatable_widget = the_switch;
+    }
+
+    private void reset_cb () {
+        reset ();
     }
 }

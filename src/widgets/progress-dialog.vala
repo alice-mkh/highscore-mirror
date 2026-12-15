@@ -17,30 +17,32 @@ public class Highscore.ProgressDialog : Adw.AlertDialog {
     construct {
         notify["progress"].connect (update_progress);
 
-        cancellable.cancelled.connect (() => {
-            if (closing)
-                return;
-
-            close ();
-            closing = true;
-        });
-
         update_progress ();
 
-        can_close = true;
-        closed.connect (() => {
-            if (closing)
-                return;
-
-            cancellable.cancel ();
-            closing = true;
-        });
+        cancellable.cancelled.connect (cancelled_cb);
     }
 
     private void update_progress () {
         double p = progress.clamp (0, 1);
 
         status_label.label = _("%.01lf%% complete").printf (p * 100);
+    }
+
+    [GtkCallback]
+    private void closed_cb () {
+        if (closing)
+            return;
+
+        cancellable.cancel ();
+        closing = true;
+    }
+
+    private void cancelled_cb () {
+        if (closing)
+            return;
+
+        close ();
+        closing = true;
     }
 
     public void finish () {

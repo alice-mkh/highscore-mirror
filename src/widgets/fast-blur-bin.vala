@@ -14,34 +14,44 @@ public class Highscore.FastBlurBin : Adw.Bin {
     private Gdk.Texture noise_texture;
     private Adw.TimedAnimation blur_animation;
 
-    public bool blurred { get; set; }
+    private bool _blurred;
+    public bool blurred {
+        get { return _blurred; }
+        set {
+            if (blurred == value)
+                return;
 
-    public signal void snapshot_blurred (Gtk.Snapshot snapshot);
+            _blurred = value;
 
-    construct {
-        var target = new Adw.CallbackAnimationTarget (queue_draw);
-        blur_animation = new Adw.TimedAnimation (this, 0, 1, BLUR_TRANSITION_MS, target) {
-            easing = EASE_OUT_CUBIC,
-        };
-
-        blur_animation.done.connect (() => {
-            if (!blurred) {
-                blurred_texture = null;
-                cached_texture = null;
-                queue_draw ();
-            }
-        });
-
-        notify["blurred"].connect (() => {
             blur_animation.pause ();
             blur_animation.value_from = blur_animation.value;
             blur_animation.value_to = (blurred ? 1 : 0);
             blur_animation.play ();
 
             queue_draw ();
-        });
+        }
+    }
+
+    public signal void snapshot_blurred (Gtk.Snapshot snapshot);
+
+    construct {
+        var target = new Adw.CallbackAnimationTarget (queue_draw);
+        blur_animation = new Adw.TimedAnimation (
+            this, 0, 1, BLUR_TRANSITION_MS, target
+        );
+
+        blur_animation.easing = EASE_OUT_CUBIC;
+        blur_animation.done.connect (animation_done_cb);
 
         noise_texture = create_noise_texture (NOISE_WIDTH, NOISE_HEIGHT);
+    }
+
+    private void animation_done_cb () {
+        if (!blurred) {
+            blurred_texture = null;
+            cached_texture = null;
+            queue_draw ();
+        }
     }
 
     public override void realize () {

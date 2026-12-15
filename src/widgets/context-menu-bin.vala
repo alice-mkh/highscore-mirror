@@ -25,15 +25,20 @@ public class Highscore.ContextMenuBin : Adw.Bin {
     }
 
     static construct {
-        install_action ("menu.popup", null, widget => {
-            var self = widget as ContextMenuBin;
-            self.open_context_menu (-1, -1);
-        });
+        install_action (
+            "menu.popup", null, (Gtk.WidgetActionActivateFunc) menu_popup_cb
+        );
 
-        add_binding_action (Gdk.Key.F10, Gdk.ModifierType.SHIFT_MASK, "menu.popup", null);
+        add_binding_action (
+            Gdk.Key.F10, Gdk.ModifierType.SHIFT_MASK, "menu.popup", null
+        );
         add_binding_action (Gdk.Key.Menu, 0, "menu.popup", null);
 
         set_css_name ("context-menu-bin");
+    }
+
+    private void menu_popup_cb () {
+        open_context_menu (-1, -1);
     }
 
     private void open_context_menu (double x, double y) {
@@ -50,13 +55,7 @@ public class Highscore.ContextMenuBin : Adw.Bin {
 
             popover.bind_property ("menu-model", this, "menu-model", DEFAULT);
 
-            popover.closed.connect (() => {
-                Idle.add_once (() => {
-                    popover.unparent ();
-                    popover = null;
-                    remove_css_class ("has-popup");
-                });
-            });
+            popover.closed.connect (popover_closed_cb);
 
             popover.set_parent (this);
         }
@@ -67,6 +66,16 @@ public class Highscore.ContextMenuBin : Adw.Bin {
 
         popover.popup ();
         add_css_class ("has-popup");
+    }
+
+    private void popover_closed_cb () {
+        Idle.add_once (popover_closed_idle_cb);
+    }
+
+    private void popover_closed_idle_cb () {
+        popover.unparent ();
+        popover = null;
+        remove_css_class ("has-popup");
     }
 
     private void right_click_pressed_cb (Gtk.GestureClick gesture, int n_click, double x, double y) {
