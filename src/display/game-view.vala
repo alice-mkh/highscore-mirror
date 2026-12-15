@@ -20,6 +20,22 @@ public class Highscore.GameView : Adw.Bin {
     public bool fully_shown { get; set; }
     public bool snapshots_open { get; set; }
 
+    private bool _blurred;
+    public bool blurred {
+        get { return _blurred; }
+        set {
+            if (blurred == value)
+                return;
+
+            _blurred = value;
+
+            if (blurred)
+                offload.enabled = DISABLED;
+            else
+                offload.enabled = ENABLED;
+        }
+    }
+
     private Runner _runner;
     public Runner runner {
         get { return _runner; }
@@ -32,16 +48,12 @@ public class Highscore.GameView : Adw.Bin {
                     uses_pointer = false;
                 }
 
-                runner.disconnect (uses_pointer_id);
-                uses_pointer_id = 0;
-
-                runner.disconnect (redraw_id);
-                redraw_id = 0;
-
+                runner.notify["uses-pointer"].disconnect (notify_uses_pointer_cb);
                 runner.notify["touch-overlay-name"].disconnect (recreate_touch_overlay);
                 runner.notify["touch-player"].disconnect (recreate_touch_overlay);
                 runner.notify["loading"].disconnect (recreate_touch_overlay);
                 runner.controls_enabled_changed.disconnect (controls_enabled_changed_cb);
+                runner.redraw.disconnect (redraw_cb);
 
                 if (SHOW_FPS in Debug.get_flags ())
                     runner.notify["performance"].disconnect (fps_cb);
@@ -57,26 +69,12 @@ public class Highscore.GameView : Adw.Bin {
                     uses_pointer = true;
                 }
 
-                uses_pointer_id = runner.notify["uses-pointer"].connect (() => {
-                    if (runner.uses_pointer)
-                        connect_pointer ();
-                    else
-                        disconnect_pointer ();
-
-                    uses_pointer = runner.uses_pointer;
-                });
-
+                runner.notify["uses-pointer"].connect (notify_uses_pointer_cb);
                 runner.notify["touch-overlay-name"].connect (recreate_touch_overlay);
                 runner.notify["touch-player"].connect (recreate_touch_overlay);
                 runner.notify["loading"].connect (recreate_touch_overlay);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
-
-                redraw_id = runner.redraw.connect (() => {
-                    if (will_clear_snapshot) {
-                        set_screen_set (runner.screen_set);
-                        will_clear_snapshot = false;
-                    }
-                });
+                runner.redraw.connect (redraw_cb);
 
                 set_screen_set (runner.screen_set);
 
@@ -87,6 +85,22 @@ public class Highscore.GameView : Adw.Bin {
             }
 
             display.runner = runner;
+        }
+    }
+
+    private void notify_uses_pointer_cb () {
+        if (runner.uses_pointer)
+            connect_pointer ();
+        else
+            disconnect_pointer ();
+
+        uses_pointer = runner.uses_pointer;
+    }
+
+    private void redraw_cb () {
+        if (will_clear_snapshot) {
+            set_screen_set (runner.screen_set);
+            will_clear_snapshot = false;
         }
     }
 
@@ -108,9 +122,6 @@ public class Highscore.GameView : Adw.Bin {
     private GLDisplay display;
     private OverlayView? touch_overlay;
 
-    private ulong uses_pointer_id;
-    private ulong redraw_id;
-
     private int? active_screen_id;
     private Runner.CursorType current_cursor;
 
@@ -124,8 +135,6 @@ public class Highscore.GameView : Adw.Bin {
 
     private ScreenSet? screen_set;
     private bool will_clear_snapshot;
-
-    public bool blurred { get; set; }
 
     private double last_pointer_x;
     private double last_pointer_y;
@@ -154,13 +163,6 @@ public class Highscore.GameView : Adw.Bin {
         notify["snapshots-open"].connect (update_speed_indicator);
 
         update_insets ();
-
-        notify["blurred"].connect (() => {
-            if (blurred)
-                offload.enabled = DISABLED;
-            else
-                offload.enabled = ENABLED;
-        });
     }
 
     ~GameView () {
@@ -524,44 +526,50 @@ public class Highscore.GameView : Adw.Bin {
         touch_overlay.notify["left-inset"].connect (update_insets);
         touch_overlay.notify["right-inset"].connect (update_insets);
 
-        touch_overlay.button_pressed.connect (element => {
-            if (likely (runner != null))
-                runner.touch_button_pressed (element);
-        });
-
-        touch_overlay.button_released.connect (element => {
-            if (likely (runner != null))
-                runner.touch_button_released (element);
-        });
-
-        touch_overlay.stick_moved.connect ((element, x, y) => {
-            if (likely (runner != null))
-                runner.touch_stick_moved (element, x, y);
-        });
-
-        touch_overlay.get_control_enabled.connect (control => {
-            if (unlikely (runner == null))
-                return false;
-
-            int player = get_touch_player ();
-            if (player < 0)
-                return false;
-
-            var parts = control.split (":", 2);
-
-            return runner.get_control_enabled (player, parts[0]);
-        });
-
-        touch_overlay.clear_touch_controls.connect (() => {
-            if (likely (runner != null))
-                runner.clear_touch_controls ();
-        });
+        touch_overlay.button_pressed.connect (touch_button_pressed_cb);
+        touch_overlay.button_released.connect (touch_button_released_cb);
+        touch_overlay.stick_moved.connect (touch_stick_moved_cb);
+        touch_overlay.get_control_enabled.connect (touch_get_control_enabled_cb);
+        touch_overlay.clear_touch_controls.connect (clear_touch_controls_cb);
 
         touch_overlay.rebuild ();
 
         overlay.add_overlay (touch_overlay);
 
         update_insets ();
+    }
+
+    private void touch_button_pressed_cb (string element) {
+        if (likely (runner != null))
+            runner.touch_button_pressed (element);
+    }
+
+    private void touch_button_released_cb (string element) {
+        if (likely (runner != null))
+            runner.touch_button_released (element);
+    }
+
+    private void touch_stick_moved_cb (string element, double x, double y) {
+        if (likely (runner != null))
+            runner.touch_stick_moved (element, x, y);
+    }
+
+    private bool touch_get_control_enabled_cb (string control) {
+        if (unlikely (runner == null))
+            return false;
+
+        int player = get_touch_player ();
+        if (player < 0)
+            return false;
+
+        var parts = control.split (":", 2);
+
+        return runner.get_control_enabled (player, parts[0]);
+    }
+
+    private void clear_touch_controls_cb () {
+        if (likely (runner != null))
+            runner.clear_touch_controls ();
     }
 
     private void recreate_placeholder () {
@@ -645,11 +653,14 @@ public class Highscore.GameView : Adw.Bin {
         if (cursor_timeout_id > 0)
             Source.remove (cursor_timeout_id);
 
-        cursor_timeout_id = Timeout.add (CURSOR_HIDE_TIMEOUT, () => {
-            display.cursor = new Gdk.Cursor.from_name ("none", null);
-            cursor_timeout_id = 0;
-            return Source.REMOVE;
-        });
+        cursor_timeout_id = Timeout.add_once (
+            CURSOR_HIDE_TIMEOUT, cursor_timeout_cb
+        );
+    }
+
+    private void cursor_timeout_cb () {
+        display.cursor = new Gdk.Cursor.from_name ("none", null);
+        cursor_timeout_id = 0;
     }
 
     private void connect_pointer () {
