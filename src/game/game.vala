@@ -212,4 +212,3 @@ public class Highscore.Game : Object {
         return 0;
     }
 }
-
