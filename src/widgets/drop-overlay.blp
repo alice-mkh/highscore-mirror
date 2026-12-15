@@ -1,0 +1,34 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreDropOverlay: Widget {
+  Overlay overlay {
+    [overlay]
+    Revealer revealer {
+      transition-type: crossfade;
+      can-target: false;
+
+      child: Adw.Bin {
+        styles [
+          "background",
+        ]
+
+        child: Adw.StatusPage {
+          title: bind template.title;
+          icon-name: bind template.icon-name;
+
+          styles [
+            "overlay-status",
+          ]
+        };
+      };
+    }
+  }
+
+  DropTarget target {
+    formats: "GdkFileList";
+    actions: copy;
+    drop => $drop_cb();
+    notify::current-drop => $notify_current_drop_cb();
+  }
+}

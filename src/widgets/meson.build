@@ -21,6 +21,7 @@ highscore_sources += files([
 ])
 
 highscore_blueprints += files([
+  'drop-overlay.blp',
   'media-switcher.blp',
   'progress-dialog.blp',
   'slider-row.blp',

@@ -1,10 +1,15 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
+[GtkTemplate (ui = "/app/drey/Highscore/widgets/drop-overlay.ui")]
 public class Highscore.DropOverlay : Gtk.Widget {
     public signal bool drop (Gdk.FileList list);
 
-    private Gtk.Overlay overlay;
-    private Revealer revealer;
+    [GtkChild]
+    private unowned Gtk.Overlay overlay;
+    [GtkChild]
+    private unowned Gtk.Revealer revealer;
+    [GtkChild]
+    private unowned Gtk.DropTarget target;
 
     public Gtk.Widget? child {
         get { return overlay.child; }
@@ -16,38 +21,6 @@ public class Highscore.DropOverlay : Gtk.Widget {
     public string icon_name { get; set; default = ""; }
 
     construct {
-        var page = new Adw.StatusPage ();
-        bind_property ("title", page, "title", SYNC_CREATE);
-        bind_property ("icon-name", page, "icon-name", SYNC_CREATE);
-        page.add_css_class ("overlay-status");
-
-        var scrim = new Adw.Bin () {
-            child = page,
-        };
-        scrim.add_css_class ("background");
-
-        revealer = new Revealer () {
-            transition_type = CROSSFADE,
-            can_target = false,
-            child = scrim,
-        };
-
-        overlay = new Gtk.Overlay ();
-        overlay.add_overlay (revealer);
-        overlay.set_parent (this);
-
-        var target = new Gtk.DropTarget (typeof (Gdk.FileList), COPY);
-        target.notify["current-drop"].connect (() => {
-            revealer.reveal_child = target.current_drop != null;
-        });
-        target.drop.connect ((value, x, y) => {
-            var list = (Gdk.FileList) value.get_boxed ();
-
-            return drop (list);
-        });
-
-        add_controller (target);
-
         notify["enabled"].connect (() => {
             if (enabled)
                 target.propagation_phase = BUBBLE;
@@ -62,11 +35,21 @@ public class Highscore.DropOverlay : Gtk.Widget {
     }
 
     protected override void dispose () {
-        if (overlay != null) {
+        if (overlay != null)
             overlay.dispose ();
-            overlay = null;
-        }
 
         base.dispose ();
+    }
+
+    [GtkCallback]
+    private bool drop_cb (Value value, double x, double y) {
+        var list = (Gdk.FileList) value.get_boxed ();
+
+        return drop (list);
+    }
+
+    [GtkCallback]
+    private void notify_current_drop_cb () {
+        revealer.reveal_child = target.current_drop != null;
     }
 }
