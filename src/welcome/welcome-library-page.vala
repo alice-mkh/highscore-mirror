@@ -17,26 +17,33 @@ public class Highscore.WelcomeLibraryPage : WelcomePage {
     private bool dir_selected;
 
     static construct {
-        install_action ("welcome.select-library-dir", null, widget => {
-            var page = widget as WelcomeLibraryPage;
+        install_action (
+            "welcome.select-library-dir", null,
+            (Gtk.WidgetActionActivateFunc) select_library_folder
+        );
 
-            page.select_library_folder.begin ();
-        });
+        install_action (
+            "welcome.show-platforms", null,
+            (Gtk.WidgetActionActivateFunc) show_platforms
+        );
 
-        install_action ("welcome.show-platforms", null, widget => {
-            var app = GLib.Application.get_default () as Application;
-
-            app.show_help.begin ("platforms");
-        });
-
-        install_action ("welcome.cancel-scan", null, widget => {
-            var page = widget as WelcomeLibraryPage;
-
-            page.cancel_scan ();
-        });
+        install_action (
+            "welcome.cancel-scan", null,
+            (Gtk.WidgetActionActivateFunc) cancel_scan
+        );
     }
 
-    private async void select_library_folder () {
+    private void show_platforms () {
+        var app = GLib.Application.get_default () as Application;
+
+        app.show_help.begin ("platforms");
+    }
+
+    private void select_library_folder () {
+        select_library_folder_do.begin ();
+    }
+
+    private async void select_library_folder_do () {
         var dialog = new Gtk.FileDialog () {
             title = _("Select Library Folder"),
             modal = true,

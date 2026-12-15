@@ -6,10 +6,13 @@ public class Highscore.WelcomePage : Adw.Bin {
     public bool block_prev { get; set; }
 
     static construct {
-        install_action ("welcome.continue", null, widget => {
-            var self = widget as WelcomePage;
+        install_action (
+            "welcome.continue", null,
+            (Gtk.WidgetActionActivateFunc) next_page_cb
+        );
+    }
 
-            self.next_page ();
-        });
+    private void next_page_cb () {
+        next_page ();
     }
 }

@@ -29,37 +29,48 @@ public class Highscore.WelcomeGamepadsPage : WelcomePage {
     [GtkChild]
     private unowned Gtk.ListBox gamepads_list;
 
+    private ListModel gamepads;
+
     construct {
         // FIXME: Stop using status page here
         var swindow = status_page.get_first_child () as Gtk.ScrolledWindow;
-        swindow.vadjustment.value_changed.connect (() => {
-            var value = swindow.vadjustment.value;
+        swindow.vadjustment.value_changed.connect (adjustment_changed_cb);
 
-            block_prev = (value > 0);
-        });
+        gamepads = GamepadManager.get_instance ().gamepads;
 
-        var gamepads = GamepadManager.get_instance ().gamepads;
+        gamepads_list.bind_model (gamepads, gamepads_bind_cb);
 
-        gamepads_list.bind_model (gamepads, item => {
-            var gamepad = item as Gamepad;
+        gamepads.items_changed.connect (items_changed_cb);
 
-            var row = new GamepadRow (gamepad);
+        items_changed_cb ();
+    }
 
-            row.activated.connect (() => {
-                var dialog = new WelcomeGamepadDialog (gamepad);
+    private void adjustment_changed_cb () {
+        var swindow = status_page.get_first_child () as Gtk.ScrolledWindow;
+        var value = swindow.vadjustment.value;
 
-                dialog.present (this);
-            });
+        block_prev = (value > 0);
+    }
 
-            return row;
-        });
+    private Gtk.Widget gamepads_bind_cb (Object item) {
+        var gamepad = item as Gamepad;
 
-        gamepads.items_changed.connect (() => {
-            if (gamepads.n_items > 0)
-                has_gamepads = true;
-        });
+        var row = new GamepadRow (gamepad);
 
-        if (gamepads.n_items > 0)
+        row.activated.connect (row_activated_cb);
+
+        return row;
+    }
+
+    private void row_activated_cb (Adw.ActionRow row) {
+        var gamepad_row = row as GamepadRow;
+        var dialog = new WelcomeGamepadDialog (gamepad_row.gamepad);
+
+        dialog.present (this);
+    }
+
+    private void items_changed_cb () {
+        if (gamepads.get_n_items () > 0)
             has_gamepads = true;
     }
 }

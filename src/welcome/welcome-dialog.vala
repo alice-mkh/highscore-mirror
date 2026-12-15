@@ -25,17 +25,15 @@ public class Highscore.WelcomeDialog : Adw.Dialog {
     }
 
     static construct {
-        install_action ("welcome.prev-page", null, widget => {
-            var self = widget as WelcomeDialog;
+        install_action (
+            "welcome.prev-page", null,
+            (Gtk.WidgetActionActivateFunc) previous_page
+        );
 
-            self.previous_page ();
-        });
-
-        install_action ("welcome.close", null, widget => {
-            var self = widget as WelcomeDialog;
-
-            self.close ();
-        });
+        install_action (
+            "welcome.close", null,
+            (Gtk.WidgetActionActivateFunc) close
+        );
 
         typeof (WelcomeStartPage).ensure ();
         typeof (WelcomeLibraryPage).ensure ();
