@@ -15,6 +15,7 @@ highscore_sources += files([
 
 highscore_blueprints += files([
   'display-page.blp',
+  'error-page.blp',
   'game-view.blp',
   'notification-popup.blp',
   'placeholder-page.blp',

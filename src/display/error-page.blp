@@ -1,0 +1,33 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $HighscoreErrorPage: Adw.Bin {
+  child: $HighscoreDropOverlay {
+    enabled: bind template.drop-enabled;
+    title: bind template.drop-title;
+    icon-name: bind template.drop-icon-name;
+    drop => $drop_cb();
+
+    child: Adw.StatusPage {
+      title: bind template.title;
+      description: bind template.description;
+      icon-name: bind template.icon-name;
+
+      child: Button {
+        halign: center;
+        can-shrink: true;
+        use-underline: true;
+        visible: bind template.has-button;
+        label: bind template.button-label;
+        action-name: bind template.button-action;
+        action-target: bind template.action-target;
+        clicked => $button_clicked_cb();
+
+        styles [
+          "pill",
+          "suggested-action"
+        ]
+      };
+    };
+  };
+}
