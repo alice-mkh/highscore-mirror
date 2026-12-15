@@ -80,6 +80,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     private bool startup_load_state;
 
     private MobileScreenDetector? detector;
+    private SnapshotList? snapshot_list;
 
     public DisplayPage (Game game, bool standalone) {
         Object (game: game, standalone: standalone);
@@ -89,9 +90,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         view = new GameView (game, false);
         main_overlay.child = view;
 
-        view.toggle_fullscreen.connect (() => {
-            fullscreen = !fullscreen;
-        });
+        view.toggle_fullscreen.connect (toggle_fullscreen_cb);
 
         bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
         bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
@@ -103,32 +102,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
         settings = new Settings ("app.drey.Highscore");
 
-        settings.changed["pause-when-inactive"].connect (() => {
-            if (runner == null || !runner.running)
-                return;
-
-            if (get_is_active ())
-                runner.resume.begin ();
-            else
-                runner.pause.begin ();
-        });
-        settings.changed["autosave"].connect (() => {
-            if (runner == null || !runner.running)
-                return;
-
-            update_autosave ();
-        });
+        settings.changed["pause-when-inactive"].connect (pause_when_inactive_changed_cb);
+        settings.changed["autosave"].connect (autosave_changed_cb);
 
         notify["title"].connect (update_title);
         notify["subtitle"].connect (update_title);
-        notify["initial-loading"].connect (() => {
-            if (initial_loading)
-                loading_revealer.visible = true;
-
-            header_stack.visible_child_name = initial_loading ? "loading" : "game";
-            loading_revealer.reveal_child = initial_loading;
-            update_actions ();
-        });
+        notify["initial-loading"].connect (notify_initial_loading_cb);
 
         var settings = new Settings ("app.drey.Highscore.state");
 
@@ -147,32 +126,63 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         fullscreen_view.track_menu_button (primary_menu_button);
         fullscreen_view.track_menu_button (secondary_menu_button);
 
-        notify["snapshots-open"].connect (() => {
-            if (snapshots_open) {
-                if (secondary_window != null)
-                    secondary_window.snapshots_open = true;
-
-                update_active ();
-                return;
-            }
-
-            if (!loading_snapshot) {
-                view.clear_snapshot (false);
-
-                if (secondary_window != null) {
-                    secondary_window.snapshots_open = false;
-                    secondary_window.clear_snapshot (false);
-                }
-            }
-
-            Idle.add_once (() => view.grab_focus ());
-
-            update_active ();
-        });
-
+        notify["snapshots-open"].connect (notify_snapshots_open_cb);
         notify["compact"].connect (update_compact);
 
         update_compact ();
+    }
+
+    private void pause_when_inactive_changed_cb () {
+        if (runner == null || !runner.running)
+            return;
+
+        if (get_is_active ())
+            runner.resume.begin ();
+        else
+            runner.pause.begin ();
+    }
+
+    private void autosave_changed_cb () {
+        if (runner == null || !runner.running)
+            return;
+
+        update_autosave ();
+    }
+
+    private void notify_initial_loading_cb () {
+        if (initial_loading)
+            loading_revealer.visible = true;
+
+        header_stack.visible_child_name = initial_loading ? "loading" : "game";
+        loading_revealer.reveal_child = initial_loading;
+        update_actions ();
+    }
+
+    private void notify_snapshots_open_cb () {
+        if (snapshots_open) {
+            if (secondary_window != null)
+                secondary_window.snapshots_open = true;
+
+            update_active ();
+            return;
+        }
+
+        if (!loading_snapshot) {
+            view.clear_snapshot (false);
+
+            if (secondary_window != null) {
+                secondary_window.snapshots_open = false;
+                secondary_window.clear_snapshot (false);
+            }
+        }
+
+        Idle.add_once (grab_focus_idle_cb);
+
+        update_active ();
+    }
+
+    private void grab_focus_idle_cb () {
+        view.grab_focus ();
     }
 
     protected override void map () {
@@ -206,13 +216,12 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         );
 
         detector = new MobileScreenDetector (window);
-        detector.notify["state"].connect (() => {
-            if (detector.state == PORTRAIT)
-                fullscreen = false;
-            else if (detector.state == LANDSCAPE)
-                fullscreen = true;
-        });
+        detector.notify["state"].connect (detector_state_changed);
 
+        detector_state_changed ();
+    }
+
+    private void detector_state_changed () {
         if (detector.state == PORTRAIT)
             fullscreen = false;
         else if (detector.state == LANDSCAPE)
@@ -533,114 +542,148 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     static construct {
-        install_action ("game.back", null, widget => {
-            var self = widget as DisplayPage;
+        install_action (
+            "game.back", null,
+            (Gtk.WidgetActionActivateFunc) back_cb
+        );
 
-            self.save_and_pop.begin ();
-        });
+        install_action (
+            "game.exit", null,
+            (Gtk.WidgetActionActivateFunc) exit_cb
+        );
 
-        install_action ("game.exit", null, widget => {
-            var self = widget as DisplayPage;
+        install_action (
+            "game.restart", null,
+            (Gtk.WidgetActionActivateFunc) restart_cb
+        );
 
-            if (self.standalone) {
-                var root = self.get_root ();
-                if (unlikely (root == null))
-                    return;
+        install_action (
+            "game.quick-save", null,
+            (Gtk.WidgetActionActivateFunc) quick_save_cb
+        );
 
-                assert (root is Gtk.Window);
+        install_action (
+            "game.quick-load", null,
+            (Gtk.WidgetActionActivateFunc) quick_load_cb
+        );
 
-                var window = root as Gtk.Window;
-                window.close ();
-                return;
-            }
+        install_action (
+            "game.undo-load", null,
+            (Gtk.WidgetActionActivateFunc) undo_cb
+        );
 
-            self.save_and_pop.begin ();
-        });
+        install_action (
+            "game.undo-restart", null,
+            (Gtk.WidgetActionActivateFunc) undo_cb
+        );
 
-        install_action ("game.restart", null, widget => {
-            var self = widget as DisplayPage;
+        install_action (
+            "game.snapshots", null,
+            (Gtk.WidgetActionActivateFunc) show_snapshots
+        );
 
-            self.close_menu ();
-            self.save_and_restart.begin ();
-        });
+        install_action (
+            "game.show-controls", null,
+            (Gtk.WidgetActionActivateFunc) show_controls_cb
+        );
 
-        install_action ("game.quick-save", null, widget => {
-            var self = widget as DisplayPage;
+        install_action (
+            "game.screenshot", null,
+            (Gtk.WidgetActionActivateFunc) screenshot_cb
+        );
 
-            self.close_menu ();
-            self.quick_save.begin ();
-        });
+        install_action (
+            "game.properties", null,
+            (Gtk.WidgetActionActivateFunc) properties_cb
+        );
 
-        install_action ("game.quick-load", null, widget => {
-            var self = widget as DisplayPage;
+        install_action (
+            "game.toggle-fullscreen", null,
+            (Gtk.WidgetActionActivateFunc) toggle_fullscreen_cb
+        );
 
-            var snapshot = self.snapshot_manager.quick_load_snapshot;
-            if (snapshot != null)
-                self.load.begin (snapshot, null, true, self.close_menu);
-        });
+        install_action (
+            "game.install-firmware", null,
+            (Gtk.WidgetActionActivateFunc) install_firmware_and_start
+        );
 
-        install_action ("game.undo-load", null, widget => {
-            var self = widget as DisplayPage;
+        install_action (
+            "game.start-after-poweroff", null,
+            (Gtk.WidgetActionActivateFunc) start_after_poweroff_cb
+        );
 
-            self.undo.begin (self.close_menu);
-        });
-
-        install_action ("game.undo-restart", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.undo.begin (self.close_menu);
-        });
-
-        install_action ("game.snapshots", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.show_snapshots ();
-        });
-
-        install_action ("game.show-controls", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.show_controls (false);
-        });
-
-        install_action ("game.screenshot", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.do_take_screenshot.begin ();
-        });
-
-        install_action ("game.properties", null, widget => {
-            var self = widget as DisplayPage;
-
-            new PropertiesDialog (self.game).present (self);
-        });
-
-        install_action ("game.toggle-fullscreen", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.fullscreen = !self.fullscreen;
-        });
-
-        install_action ("game.install-firmware", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.install_firmware_and_start ();
-        });
-
-        install_action ("game.start-after-poweroff", null, widget => {
-            var self = widget as DisplayPage;
-
-            self.set_page ("game");
-            self.prepare_and_start.begin ();
-        });
-
-        install_action ("game.install-extension", "s", (widget, action_name, param) => {
-            var self = widget as DisplayPage;
-
-            self.show_extension.begin (param.get_string ());
-        });
+        install_action (
+            "game.install-extension", "s",
+            (Gtk.WidgetActionActivateFunc) install_extension_cb
+        );
 
         typeof (FadeInSpinner).ensure ();
+    }
+
+    private void back_cb () {
+        save_and_pop.begin ();
+    }
+
+    private void exit_cb () {
+        if (standalone) {
+            var root = get_root ();
+            if (unlikely (root == null))
+                return;
+
+            assert (root is Gtk.Window);
+
+            var window = root as Gtk.Window;
+            window.close ();
+            return;
+        }
+
+        save_and_pop.begin ();
+    }
+
+    private void restart_cb () {
+        close_menu ();
+        save_and_restart.begin ();
+    }
+
+    private void quick_save_cb () {
+        close_menu ();
+        quick_save.begin ();
+    }
+
+    private void quick_load_cb () {
+        var snapshot = snapshot_manager.quick_load_snapshot;
+
+        if (snapshot != null)
+            load.begin (snapshot, null, true, close_menu);
+    }
+
+    private void undo_cb () {
+        undo.begin (close_menu);
+    }
+
+    private void show_controls_cb () {
+        show_controls (false);
+    }
+
+    private void screenshot_cb () {
+        do_take_screenshot.begin ();
+    }
+
+    private void properties_cb () {
+        new PropertiesDialog (game).present (this);
+    }
+
+    private void toggle_fullscreen_cb () {
+        fullscreen = !fullscreen;
+    }
+
+    private void start_after_poweroff_cb () {
+        set_page ("game");
+        prepare_and_start.begin ();
+    }
+
+    private void install_extension_cb (string action_name, Variant? params) {
+        show_extension.begin (params.get_string ());
     }
 
     private async void show_extension (string extension) {
@@ -665,16 +708,10 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
                 return;
 
             secondary_window = new SecondaryWindow (this);
+
             secondary_window.notify["is-active"].connect (update_active);
             secondary_window.notify["visible-dialog"].connect (update_active);
-
-            secondary_window.close_request.connect (() => {
-                if (runner != null)
-                    runner.secondary_view_closed ();
-                secondary_window = null;
-
-                return Gdk.EVENT_PROPAGATE;
-            });
+            secondary_window.close_request.connect (secondary_window_close_request_cb);
 
             if (menu_revealer.reveal_child)
                 secondary_window.open_menu ();
@@ -685,6 +722,15 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             secondary_window.close ();
             secondary_window = null;
         }
+    }
+
+    private bool secondary_window_close_request_cb () {
+        if (runner != null)
+            runner.secondary_view_closed ();
+
+        secondary_window = null;
+
+        return Gdk.EVENT_PROPAGATE;
     }
 
     private async void show_error_page (Error e) {
@@ -928,76 +974,24 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
 
         var runner = new Runner (core, platform, game, snapshot, load_state);
-        runner.stopped.connect (error => {
-            uninhibit (LOGOUT);
 
-            stop_autosave ();
-
-            view.runner = null;
-            this.runner = null;
-
-            last_controller_id = null;
-
-            if (likely (error == null))
-                return;
-
-            error_view.content = new ErrorPage () {
-                title = _("Game Crashed"),
-                description = error,
-            };
-
-            set_page ("error");
-        });
-
-        runner.power_off.connect (() => {
-            power_off.begin ();
-        });
-
-        runner.home_pressed.connect (() => {
-            overlay_menu.setup_menu ();
-            show_overlay_menu ();
-        });
-
-        runner.restart.connect (() => {
-            activate_action ("game.restart", null);
-        });
-
-        runner.quick_save.connect (() => {
-            activate_action ("game.quick-save", null);
-        });
-
-        runner.quick_load.connect (() => {
-            activate_action ("game.quick-load", null);
-        });
-
-        runner.undo.connect (() => {
-            undo.begin (close_menu);
-        });
-
-        runner.screenshot.connect (() => {
-            activate_action ("game.screenshot", null);
-        });
-
-        runner.show_toast.connect (toast => {
-            WidgetUtils.show_toast (this, toast);
-        });
-
-        runner.show_notification.connect (popup => {
-            notification_area.add (popup);
-        });
+        runner.stopped.connect (stopped_cb);
+        runner.power_off.connect (power_off_cb);
+        runner.home_pressed.connect (home_pressed_cb);
+        runner.restart.connect (restart_cb);
+        runner.quick_save.connect (quick_save_cb);
+        runner.quick_load.connect (quick_load_cb);
+        runner.undo.connect (undo_cb);
+        runner.screenshot.connect (screenshot_cb);
+        runner.show_toast.connect (show_toast_cb);
+        runner.show_notification.connect (show_notification_cb);
+        runner.screen_set.secondary_layout_changed.connect (secondary_layout_changed_cb);
 
         this.runner = runner;
         view.runner = runner;
 
         if (first_time)
             view.clear_snapshot (false);
-
-        runner.screen_set.secondary_layout_changed.connect (() => {
-            update_secondary_window ();
-
-            if (secondary_window != null)
-                secondary_window.present ();
-        });
 
         update_secondary_window ();
 
@@ -1011,16 +1005,7 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
         }
 
-        runner.controller_changed.connect (() => {
-            if (show_controller_notification_id > 0)
-                Source.remove (show_controller_notification_id);
-
-            show_controller_notification_id = Idle.add (() => {
-                show_controller_notification ();
-                show_controller_notification_id = 0;
-                return Source.REMOVE;
-            });
-        });
+        runner.controller_changed.connect (controller_changed_cb);
 
         if (first_time && load_state) {
             try {
@@ -1069,6 +1054,63 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         update_actions ();
 
         view.grab_focus ();
+    }
+
+    private void stopped_cb (string? error) {
+        uninhibit (LOGOUT);
+
+        stop_autosave ();
+
+        view.runner = null;
+        this.runner = null;
+
+        last_controller_id = null;
+
+        if (likely (error == null))
+            return;
+
+        error_view.content = new ErrorPage () {
+            title = _("Game Crashed"),
+            description = error,
+        };
+
+        set_page ("error");
+    }
+
+    private void power_off_cb () {
+        power_off.begin ();
+    }
+
+    private void home_pressed_cb () {
+        overlay_menu.setup_menu ();
+        show_overlay_menu ();
+    }
+
+    private void show_toast_cb (Adw.Toast toast) {
+        WidgetUtils.show_toast (this, toast);
+    }
+
+    private void show_notification_cb (NotificationPopup popup) {
+        notification_area.add (popup);
+    }
+
+    private void secondary_layout_changed_cb () {
+        update_secondary_window ();
+
+        if (secondary_window != null)
+            secondary_window.present ();
+    }
+
+    private void controller_changed_cb () {
+        if (show_controller_notification_id > 0)
+            Source.remove (show_controller_notification_id);
+
+        show_controller_notification_id = Idle.add_once (controller_changed_idle_cb);
+    }
+
+    private void controller_changed_idle_cb () {
+        show_controller_notification ();
+        show_controller_notification_id = 0;
     }
 
     private async void power_off () {
@@ -1204,45 +1246,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
     }
 
     private void show_snapshots () {
-        var snapshot_list = new SnapshotList (snapshot_manager, this, runner);
+        snapshot_list = new SnapshotList (snapshot_manager, this, runner);
 
         bind_property ("compact", snapshot_list, "compact", SYNC_CREATE);
 
-        snapshot_list.preview.connect (snapshot => {
-            if (loading_snapshot)
-                return;
-
-            if (snapshot != null) {
-                view.show_snapshot (snapshot);
-
-                if (secondary_window != null)
-                    secondary_window.show_snapshot (snapshot);
-            } else {
-                view.clear_snapshot (true);
-
-                if (secondary_window != null)
-                    secondary_window.clear_snapshot (true);
-            }
-        });
-        snapshot_list.load.connect (snapshot => {
-            load.begin (snapshot, snapshot_list, true);
-            snapshot_manager.quick_load_snapshot = snapshot;
-        });
-
-        snapshot_list.close.connect (() => snapshots_open = false);
-
-        snapshot_list.unmap.connect (() => {
-            if (unload_snapshots_idle_id > 0)
-                Source.remove (unload_snapshots_idle_id);
-
-            unload_snapshots_idle_id = Idle.add (() => {
-                unload_snapshots_idle_id = 0;
-
-                snapshot_list.deinit ();
-                snapshots_bin.child = null;
-                return Source.REMOVE;
-            });
-        });
+        snapshot_list.preview.connect (snapshot_list_preview_cb);
+        snapshot_list.load.connect (snapshot_list_load_cb);
+        snapshot_list.close.connect (snapshot_list_close_cb);
+        snapshot_list.unmap.connect (snapshot_list_unmap_cb);
 
         snapshots_bin.child = snapshot_list;
         snapshots_open = true;
@@ -1250,6 +1261,46 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         snapshot_list.load_snapshots.begin ();
 
         snapshot_list.grab_focus ();
+    }
+
+    private void snapshot_list_preview_cb (Snapshot? snapshot) {
+        if (loading_snapshot)
+            return;
+
+        if (snapshot != null) {
+            view.show_snapshot (snapshot);
+
+            if (secondary_window != null)
+                secondary_window.show_snapshot (snapshot);
+        } else {
+            view.clear_snapshot (true);
+
+            if (secondary_window != null)
+                secondary_window.clear_snapshot (true);
+        }
+    }
+
+    private void snapshot_list_load_cb (Snapshot snapshot) {
+        load.begin (snapshot, snapshot_list, true);
+        snapshot_manager.quick_load_snapshot = snapshot;
+    }
+
+    private void snapshot_list_close_cb () {
+        snapshots_open = false;
+    }
+
+    private void snapshot_list_unmap_cb () {
+        if (unload_snapshots_idle_id > 0)
+            Source.remove (unload_snapshots_idle_id);
+
+        unload_snapshots_idle_id = Idle.add_once (snapshot_list_unmap_idle_cb);
+    }
+
+    private void snapshot_list_unmap_idle_cb () {
+        unload_snapshots_idle_id = 0;
+
+        snapshots_bin.child = null;
+        snapshot_list = null;
     }
 
     private void show_controls (bool startup) {
@@ -1285,24 +1336,28 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             return;
 
         if (enable_autosave) {
-            save_timeout_cb_id = Timeout.add (AUTOSAVE_DELAY_MS, () => {
-                if (runner == null || !runner.running) {
-                    save_timeout_cb_id = 0;
-                    return Source.REMOVE;
-                }
-
-                auto_save.begin ();
-
-                if (runner.paused) {
-                    save_timeout_cb_id = 0;
-                    return Source.REMOVE;
-                }
-
-                return Source.CONTINUE;
-            });
+            save_timeout_cb_id = Timeout.add (
+                AUTOSAVE_DELAY_MS, save_timeout_cb
+            );
         } else {
             stop_autosave ();
         }
+    }
+
+    private bool save_timeout_cb () {
+        if (runner == null || !runner.running) {
+            save_timeout_cb_id = 0;
+            return Source.REMOVE;
+        }
+
+        auto_save.begin ();
+
+        if (runner.paused) {
+            save_timeout_cb_id = 0;
+            return Source.REMOVE;
+        }
+
+        return Source.CONTINUE;
     }
 
     private void stop_autosave () {
@@ -1362,12 +1417,14 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
             controller.name,
             _("Click to view controls")
         );
-        popup.clicked.connect (() => {
-            show_controls (true);
-        });
+        popup.clicked.connect (controls_popup_clicked_cb);
         notification_area.add (popup);
 
         last_controller_id = controller?.id;
+    }
+
+    private void controls_popup_clicked_cb () {
+        show_controls (true);
     }
 
     private async void open_screenshot (File screenshot) {
@@ -1427,9 +1484,9 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
 
             var file = yield screenshot.save ();
 
-            popup.clicked.connect (() => {
-                open_screenshot.begin (file);
-            });
+            popup.set_data<File> ("screenshot-file", file);
+
+            popup.clicked.connect (screenshot_popup_clicked_cb);
             popup.loading = false;
             popup.activatable = true;
             popup.title = _("Screenshot Saved");
@@ -1442,29 +1499,37 @@ public class Highscore.DisplayPage : Adw.NavigationPage, ScreenshotProvider {
         }
     }
 
+    private void screenshot_popup_clicked_cb (NotificationPopup popup) {
+        var file = popup.steal_data<File> ("screenshot-file");
+
+        open_screenshot.begin (file);
+    }
+
     private void install_firmware_and_start () {
         var dialog = new PreferencesDialog ();
         dialog.show_page ("firmware");
         dialog.present (this);
-        dialog.closed.connect (() => {
-            try {
-                foreach (var f in missing_firmware)
-                    f.firmware.check ();
-            } catch (Error e) {
-                // Firmware is still missing
-                return;
-            }
+        dialog.closed.connect (install_firmware_dialog_closed_cb);
+    }
 
-            set_page ("game");
+    private void install_firmware_dialog_closed_cb () {
+        try {
+            foreach (var f in missing_firmware)
+                f.firmware.check ();
+        } catch (Error e) {
+            // Firmware is still missing
+            return;
+        }
 
-            if (was_restarting)
-                prepare_full_and_start.begin (true);
-            else
-                prepare_and_start.begin ();
+        set_page ("game");
 
-            was_restarting = false;
-            missing_firmware = null;
-        });
+        if (was_restarting)
+            prepare_full_and_start.begin (true);
+        else
+            prepare_and_start.begin ();
+
+        was_restarting = false;
+        missing_firmware = null;
     }
 
     public Graphene.Rect? get_display_bounds () {

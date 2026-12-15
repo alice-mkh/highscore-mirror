@@ -40,10 +40,6 @@ public class Highscore.SnapshotList : Adw.Bin {
         selection.model = new PlaceholderModel (manager.get_snapshots ());
     }
 
-    public void deinit () {
-        selection.model = null;
-    }
-
     static construct {
         install_action ("snapshot.load", null, widget => {
             var self = widget as SnapshotList;
