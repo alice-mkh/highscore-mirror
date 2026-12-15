@@ -42,7 +42,7 @@ public class Highscore.DropOverlay : Gtk.Widget {
 
     protected override void dispose () {
         if (overlay != null)
-            overlay.dispose ();
+            overlay.unparent ();
 
         base.dispose ();
     }
