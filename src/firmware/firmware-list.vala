@@ -28,7 +28,11 @@ public abstract class Highscore.FirmwareList : Object {
 
         firmware.platform = platform;
 
-        firmware.changed.connect (() => changed (firmware));
+        firmware.changed.connect (firmware_changed_cb);
+    }
+
+    private void firmware_changed_cb (Firmware f) {
+        changed (f);
     }
 
     public bool matches (string md5, string sha512) {

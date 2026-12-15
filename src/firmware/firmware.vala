@@ -57,10 +57,12 @@ public class Highscore.Firmware : Object {
         versions = {};
         current_version = -1;
 
-        changed.connect (() => {
-            current_md5 = current_sha512 = null;
-            current_version = -1;
-        });
+        changed.connect (changed_cb);
+    }
+
+    private void changed_cb () {
+        current_md5 = current_sha512 = null;
+        current_version = -1;
     }
 
     public File get_file () {
