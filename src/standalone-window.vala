@@ -45,15 +45,18 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
     }
 
     static construct {
-        install_action ("game.add-to-library", null, widget => {
-            var self = widget as StandaloneWindow;
-
-            self.add_to_library.begin ();
-        });
+        install_action (
+            "game.add-to-library", null,
+            (Gtk.WidgetActionActivateFunc) add_to_library_cb
+        );
 
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
 
         typeof (FadeInSpinner).ensure ();
+    }
+
+    private void add_to_library_cb () {
+        add_to_library.begin ();
     }
 
     public void show_error (ErrorPage page) {
@@ -76,14 +79,8 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
         display_page.bind_property ("window-title", this, "title", SYNC_CREATE);
 
-        display_page.notify["initial-loading"].connect (() => {
-            if (!display_page.initial_loading)
-                loading_revealer.reveal_child = false;
-        });
-
-        display_page.error.connect (() => {
-            loading_revealer.reveal_child = false;
-        });
+        display_page.notify["initial-loading"].connect (notify_initial_loading_cb);
+        display_page.error.connect (error_cb);
 
         yield display_page.prepare_game ();
         display_page.start_game.begin ();
@@ -96,6 +93,15 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
             present_display_page ();
     }
 
+    private void notify_initial_loading_cb () {
+        if (!display_page.initial_loading)
+            loading_revealer.reveal_child = false;
+    }
+
+    private void error_cb () {
+        loading_revealer.reveal_child = false;
+    }
+
     private void present_display_page () {
         loading_stack.visible_child = display_page;
         display_page.showing ();
@@ -104,16 +110,19 @@ public class Highscore.StandaloneWindow : Adw.ApplicationWindow, RunnerWindow {
 
     protected override bool close_request () {
         if (display_page != null) {
-            display_page.save_and_close.begin (() => {
-                display_page.hiding ();
-                display_page.hidden ();
-                display_page = null;
-                close ();
-            });
+            display_page.save_and_close.begin (save_and_close_cb);
+
             return Gdk.EVENT_STOP;
         }
 
         return Gdk.EVENT_PROPAGATE;
+    }
+
+    private void save_and_close_cb () {
+        display_page.hiding ();
+        display_page.hidden ();
+        display_page = null;
+        close ();
     }
 
     private async void add_to_library () {
