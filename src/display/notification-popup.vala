@@ -27,15 +27,27 @@ public class Highscore.NotificationPopup : Adw.Bin {
     public string icon_name { get; set; }
     public string title { get; set; }
     public string? description { get; set; }
-    public bool loading { get; set; }
+
+    private bool _loading;
+    public bool loading {
+        get { return _loading; }
+        set {
+            if (loading == value)
+                return;
+
+            _loading = value;
+
+            update_icon ();
+            update_timer ();
+        }
+    }
+
     public bool auto_dismiss { get; set; default = true; }
     public bool activatable { get; set; default = true; }
     public Duration timeout { get; set; default = DEFAULT; }
 
     [GtkChild]
     private unowned Gtk.Image icon;
-    [GtkChild]
-    private unowned Gtk.Button button;
 
     private uint timeout_id;
     private bool hiding;
@@ -46,19 +58,7 @@ public class Highscore.NotificationPopup : Adw.Bin {
 
     construct {
         notify["icon-name"].connect (update_icon);
-
-        notify["loading"].connect (() => {
-            update_icon ();
-            update_timer ();
-        });
-
-        notify["auto-dismiss"].connect (() => {
-            update_timer ();
-        });
-
-        notify["activatable"].connect (() => {
-            button.sensitive = activatable;
-        });
+        notify["auto-dismiss"].connect (update_timer);
 
         update_icon ();
     }
@@ -94,14 +94,14 @@ public class Highscore.NotificationPopup : Adw.Bin {
     private void start_timer () {
         clear_timer ();
 
-        timeout_id = Timeout.add (timeout.get_timeout (), () => {
-            timeout_id = 0;
-            hiding = true;
+        timeout_id = Timeout.add_once (timeout.get_timeout (), timeout_cb);
+    }
 
-            dismissed ();
+    private void timeout_cb () {
+        timeout_id = 0;
+        hiding = true;
 
-            return Source.REMOVE;
-        });
+        dismissed ();
     }
 
     private void clear_timer () {
