@@ -36,12 +36,14 @@ public class Highscore.FrontendImpl : Object, Hs.Frontend {
             runner.get_video_buffers (), api, major_version, minor_version, flags
         );
 
-        renderer.set_dmabuf.connect (dmabuf => {
-            runner.set_dmabuf (dmabuf);
-        });
+        renderer.set_dmabuf.connect (set_dmabuf_cb);
 
         runner.set_renderer (renderer);
         return renderer;
+    }
+
+    private void set_dmabuf_cb (Dmabuf[]? dmabufs) {
+        runner.set_dmabuf (dmabufs);
     }
 
     public float get_colorburst_offset () {

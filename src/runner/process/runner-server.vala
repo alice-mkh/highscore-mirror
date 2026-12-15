@@ -40,30 +40,39 @@ public class Highscore.RunnerServer : Object {
 
         runner = new Runner (core, video_buffers, input_buffer, game_title);
 
-        runner.redraw.connect (which => redraw (which));
-
-        runner.set_dmabuf.connect (dmabufs => {
-            this.dmabufs = dmabufs;
-            render_mode_changed (dmabufs != null);
-        });
-
-        runner.rumble.connect ((player, strong_magnitude, weak_magnitude, milliseconds) => {
-            rumble (player, strong_magnitude, weak_magnitude, milliseconds);
-        });
-
-        runner.power_off.connect (() => {
-            power_off ();
-        });
-
-        runner.performance_report.connect ((actual_fps, target_fps) => {
-            performance_report (actual_fps, target_fps);
-        });
-
-        runner.notify["current-media"].connect (() => {
-            current_media_changed (runner.current_media);
-        });
+        runner.redraw.connect (redraw_cb);
+        runner.set_dmabuf.connect (set_dmabuf_cb);
+        runner.rumble.connect (rumble_cb);
+        runner.power_off.connect (power_off_cb);
+        runner.performance_report.connect (performance_report_cb);
+        runner.notify["current-media"].connect (notify_current_media_cb);
 
         registered_platforms = new GenericSet<Hs.Platform> (direct_hash, direct_equal);
+    }
+
+    private void redraw_cb (int which) {
+        redraw (which);
+    }
+
+    private void set_dmabuf_cb (Dmabuf[]? dmabufs) {
+        this.dmabufs = dmabufs;
+        render_mode_changed (dmabufs != null);
+    }
+
+    private void rumble_cb (uint player, double strong_magnitude, double weak_magnitude, uint16 milliseconds) {
+        rumble (player, strong_magnitude, weak_magnitude, milliseconds);
+    }
+
+    private void power_off_cb () {
+        power_off ();
+    }
+
+    private void performance_report_cb (double fps, double target_fps) {
+        performance_report (fps, target_fps);
+    }
+
+    private void notify_current_media_cb () {
+        current_media_changed (runner.current_media);
     }
 
     private void register_recursive (Hs.Platform platform, DBusConnection connection) throws Error {
@@ -125,9 +134,11 @@ public class Highscore.RunnerServer : Object {
     public async void stop () throws Error {
         runner.stop ();
 
-        Idle.add_once (() => {
-            stopped ();
-        });
+        Idle.add_once (stop_idle_cb);
+    }
+
+    private void stop_idle_cb () {
+        stopped ();
     }
 
     public async void reset (bool hard) throws Error {
