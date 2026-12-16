@@ -75,9 +75,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         view = new GameView (page.game, true);
         main_overlay.child = view;
 
-        view.toggle_fullscreen.connect (() => {
-            fullscreened = !fullscreened;
-        });
+        view.toggle_fullscreen.connect (toggle_fullscreen_cb);
 
         bind_property ("top-inset",       view, "top-inset",       SYNC_CREATE);
         bind_property ("bottom-inset",    view, "bottom-inset",    SYNC_CREATE);
@@ -102,14 +100,7 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
             if (snapshot.has_state () && snapshot.is_compatible () && load_state)
                 view.show_snapshot (snapshot);
 
-            page.notify["initial-loading"].connect (() => {
-                if (page.initial_loading)
-                    return;
-
-                header_stack.visible_child_name = "game";
-                loading_revealer.reveal_child = false;
-                initial_loading = false;
-            });
+            page.notify["initial-loading"].connect (notify_initial_loading_cb);
         } else {
             header_stack.visible_child_name = "game";
             loading_revealer.reveal_child = false;
@@ -135,24 +126,40 @@ public class Highscore.SecondaryWindow : Adw.ApplicationWindow, ScreenshotProvid
         menu_proxy.menu = page.get_overlay_menu ();
 
         mobile_detector = new MobileScreenDetector (this);
-        mobile_detector.notify["state"].connect (() => {
-            if (mobile_detector.state == PORTRAIT)
-                fullscreened = false;
-            else if (mobile_detector.state == LANDSCAPE)
-                fullscreened = true;
-        });
+        mobile_detector.notify["state"].connect (mobile_detector_state_changed);
+
+        mobile_detector_state_changed ();
+    }
+
+    private void notify_initial_loading_cb () {
+        if (page.initial_loading)
+            return;
+
+        header_stack.visible_child_name = "game";
+        loading_revealer.reveal_child = false;
+        initial_loading = false;
+    }
+
+    private void mobile_detector_state_changed () {
+        if (mobile_detector.state == PORTRAIT)
+            fullscreened = false;
+        else if (mobile_detector.state == LANDSCAPE)
+            fullscreened = true;
     }
 
     static construct {
-        install_action ("game.toggle-fullscreen", null, widget => {
-            var self = widget as SecondaryWindow;
-
-            self.fullscreened = !self.fullscreened;
-        });
+        install_action (
+            "game.toggle-fullscreen", null,
+            (Gtk.WidgetActionActivateFunc) toggle_fullscreen_cb
+        );
 
         add_binding_action (Gdk.Key.W, CONTROL_MASK, "window.close", null);
 
         typeof (FadeInSpinner).ensure ();
+    }
+
+    private void toggle_fullscreen_cb () {
+        fullscreened = !fullscreened;
     }
 
     private void update_title () {
