@@ -48,7 +48,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
             "pause-when-inactive", controller, "disable-when-unfocused", GET
         );
 
-        controller.home.connect (() => resume ());
+        controller.home.connect (resume_cb);
         controller.navigate.connect (navigate);
         controller.select.connect (select);
         controller.cancel.connect (cancel);
@@ -63,36 +63,49 @@ public class Highscore.OverlayMenu : Adw.Bin {
     static construct {
         set_css_name ("overlay-menu");
 
-        install_action ("menu.up", null, self => {
-            var menu = self as OverlayMenu;
+        install_action (
+            "menu.up", null, (Gtk.WidgetActionActivateFunc) navigate_up_cb
+        );
 
-            menu.navigate (UP);
-        });
-        install_action ("menu.down", null, self => {
-            var menu = self as OverlayMenu;
+        install_action (
+            "menu.down", null, (Gtk.WidgetActionActivateFunc) navigate_down_cb
+        );
 
-            menu.navigate (DOWN);
-        });
-        install_action ("menu.left", null, self => {
-            var menu = self as OverlayMenu;
+        install_action (
+            "menu.left", null, (Gtk.WidgetActionActivateFunc) navigate_left_cb
+        );
 
-            menu.navigate (LEFT);
-        });
-        install_action ("menu.right", null, self => {
-            var menu = self as OverlayMenu;
+        install_action (
+            "menu.right", null, (Gtk.WidgetActionActivateFunc) navigate_right_cb
+        );
 
-            menu.navigate (RIGHT);
-        });
-        install_action ("menu.back", null, self => {
-            var menu = self as OverlayMenu;
+        install_action (
+            "menu.back", null, (Gtk.WidgetActionActivateFunc) cancel
+        );
 
-            menu.cancel ();
-        });
-        install_action ("menu.resume", null, self => {
-            var menu = self as OverlayMenu;
+        install_action (
+            "menu.resume", null, (Gtk.WidgetActionActivateFunc) resume_cb
+        );
+    }
 
-            menu.resume ();
-        });
+    private void navigate_up_cb () {
+        navigate (UP);
+    }
+
+    private void navigate_down_cb () {
+        navigate (DOWN);
+    }
+
+    private void navigate_left_cb () {
+        navigate (LEFT);
+    }
+
+    private void navigate_right_cb () {
+        navigate (RIGHT);
+    }
+
+    private void resume_cb () {
+        resume ();
     }
 
     public void navigate (InputDirection direction) {
@@ -149,10 +162,6 @@ public class Highscore.OverlayMenu : Adw.Bin {
         }
 
         base.unmap ();
-    }
-
-    private void resume_cb () {
-        resume ();
     }
 
     protected override bool grab_focus () {
@@ -242,7 +251,7 @@ public class Highscore.OverlayMenu : Adw.Bin {
 
         if (root_page != null) {
             root_page.open_submenu.connect (open_submenu);
-            root_page.close.connect (() => resume ());
+            root_page.close.connect (resume_cb);
 
             page_stack.add (root_page);
 

@@ -16,11 +16,23 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
 
     public Variant radio_target { get; set; }
 
+    public MenuModel? submenu { get; set; }
+    public string? submenu_special { get; set; }
+
     public Gtk.Image item_check;
     public Gtk.Switch item_switch;
 
     public OverlayMenuRow (Role role, string title) {
         Object (role: role, title: title);
+    }
+
+    public OverlayMenuRow.for_submenu (string title, MenuModel? submenu, string? special) {
+        Object (
+            role: Role.SUBMENU,
+            title: title,
+            submenu: submenu,
+            submenu_special: special
+        );
     }
 
     construct {
@@ -42,13 +54,7 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
 
         bind_property ("title", label, "label", SYNC_CREATE);
 
-        state_flags_changed.connect (previous_flags => {
-            var mask = get_state_flags () ^ previous_flags;
-            if ((mask & Gtk.StateFlags.SELECTED) == 0)
-                return;
-
-            queue_draw ();
-        });
+        state_flags_changed.connect (state_flags_changed_cb);
 
         switch (role) {
             case GENERIC:
@@ -72,7 +78,7 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
                 item_switch.bind_property ("sensitive", this, "sensitive", SYNC_CREATE);
                 box.append (item_switch);
                 add_css_class ("switch");
-                activated.connect (() => item_switch.activate ());
+                activated.connect (switch_activate_cb);
                 break;
             case RADIO:
                 item_check = new Gtk.Image.from_icon_name ("object-select-symbolic") {
@@ -84,6 +90,18 @@ public class Highscore.OverlayMenuRow : Gtk.ListBoxRow {
             default:
                 assert_not_reached ();
         }
+    }
+
+    private void state_flags_changed_cb (Gtk.StateFlags previous_flags) {
+        var mask = get_state_flags () ^ previous_flags;
+        if ((mask & Gtk.StateFlags.SELECTED) == 0)
+            return;
+
+        queue_draw ();
+    }
+
+    private void switch_activate_cb () {
+        item_switch.activate ();
     }
 
     public void set_action (string name, Variant? target) {

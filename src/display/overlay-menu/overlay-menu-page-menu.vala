@@ -21,14 +21,16 @@ public class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
     }
 
     construct {
-        listbox.set_header_func ((row, before) => {
-            if (row in real_section_starts && before != null)
-                row.set_header (new Gtk.Separator (HORIZONTAL));
-            else
-                row.set_header (null);
-        });
+        listbox.set_header_func (header_func_cb);
 
         select_label = _("Select");
+    }
+
+    private void header_func_cb (Gtk.ListBoxRow row, Gtk.ListBoxRow? before) {
+        if (row in real_section_starts && before != null)
+            row.set_header (new Gtk.Separator (HORIZONTAL));
+        else
+            row.set_header (null);
     }
 
     protected override bool grab_focus () {
@@ -154,12 +156,11 @@ public class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
 
             var submenu = section_model.get_item_link (i, "submenu");
             if (submenu != null) {
-                row = new OverlayMenuRow (SUBMENU, label);
-
                 string? special;
                 section_model.get_item_attribute (i, "special", "s", out special);
 
-                row.activated.connect (() => open_submenu (label, submenu, special));
+                row = new OverlayMenuRow.for_submenu (label, submenu, special);
+                row.activated.connect (open_submenu_cb);
                 listbox.append (row);
             } else {
                 string? action;
@@ -215,6 +216,10 @@ public class Highscore.OverlayMenuPageMenu : OverlayMenuPage {
         }
 
         return n_rows_added;
+    }
+
+    private void open_submenu_cb (OverlayMenuRow row) {
+        open_submenu (row.title, row.submenu, row.submenu_special);
     }
 
     [GtkCallback]
