@@ -41,16 +41,18 @@ public class Highscore.GamepadMapTriggerPopover : GamepadMapPopover {
         unset_btn.add_css_class ("destructive-action");
         box.append (unset_btn);
 
-        unset_btn.clicked.connect (() => {
-            editor.unmap (trigger.get_sdl_name ());
-            editor.save_mapping ();
-            unset_btn.visible = false;
-            popdown ();
-        });
+        unset_btn.clicked.connect (unset_clicked_cb);
 
         this.unset_btn = unset_btn;
 
         control_id = gamepad_type.get_trigger_id (trigger);
+    }
+
+    private void unset_clicked_cb () {
+        editor.unmap (trigger.get_sdl_name ());
+        editor.save_mapping ();
+        unset_btn.visible = false;
+        popdown ();
     }
 
     protected override void button_pressed_cb (uint index) {

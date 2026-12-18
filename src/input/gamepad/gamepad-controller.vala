@@ -28,9 +28,6 @@ public class Highscore.GamepadController : Object {
     public GamepadType? main_gamepad_type { get; private set; }
     public bool triggers_switch_pages { get; private set; }
 
-    private ulong gamepad_type_id;
-    private ulong swapped_id;
-
     private uint repeat_delay_cb_id;
     private uint repeat_cb_id;
 
@@ -89,12 +86,16 @@ public class Highscore.GamepadController : Object {
         widget.unrealize.connect (unrealize_cb);
 
         notify["enabled"].connect (check_input_enabled);
-        notify["main-gamepad-type"].connect (() => buttons_changed ());
+        notify["main-gamepad-type"].connect (buttons_changed_cb);
 
         if (widget.get_realized ())
             realize_cb ();
 
         check_input_enabled ();
+    }
+
+    private void buttons_changed_cb () {
+        buttons_changed ();
     }
 
     ~GamepadController () {
@@ -108,14 +109,9 @@ public class Highscore.GamepadController : Object {
     }
 
     protected override void dispose () {
-        if (gamepad_type_id > 0) {
-            main_gamepad.disconnect (gamepad_type_id);
-            gamepad_type_id = 0;
-        }
-
-        if (swapped_id > 0) {
-            main_gamepad.disconnect (swapped_id);
-            swapped_id = 0;
+        if (main_gamepad != null) {
+            main_gamepad.notify["gamepad-type"].disconnect (update_main_gamepad_type);
+            main_gamepad.notify["swap-select-cancel"].disconnect (buttons_changed_cb);
         }
 
         base.dispose ();
@@ -366,11 +362,12 @@ public class Highscore.GamepadController : Object {
         if (repeat_delay_cb_id > 0)
             Source.remove (repeat_delay_cb_id);
 
-        repeat_delay_cb_id = Timeout.add (REPEAT_DELAY, () => {
-            repeat_delay_cb_id = 0;
-            start_repeat ();
-            return Source.REMOVE;
-        });
+        repeat_delay_cb_id = Timeout.add_once (REPEAT_DELAY, repeat_delay_cb);
+    }
+
+    private void repeat_delay_cb () {
+        repeat_delay_cb_id = 0;
+        start_repeat ();
     }
 
     private void start_repeat () {
@@ -455,10 +452,7 @@ public class Highscore.GamepadController : Object {
             }
         }
 
-        repeat_cb_id = Timeout.add (duration, () => {
-            repeat_cb ();
-            return Source.REMOVE;
-        });
+        repeat_cb_id = Timeout.add_once (duration, repeat_cb);
     }
 
     private void realize_cb () {
@@ -560,25 +554,17 @@ public class Highscore.GamepadController : Object {
         }
 
         if (main_gamepad != null) {
-            main_gamepad.disconnect (gamepad_type_id);
-            gamepad_type_id = 0;
-
-            main_gamepad.disconnect (swapped_id);
-            swapped_id = 0;
+            main_gamepad.notify["gamepad-type"].disconnect (update_main_gamepad_type);
+            main_gamepad.notify["swap-select-cancel"].disconnect (buttons_changed_cb);
         }
 
         main_gamepad = new_main_gamepad;
 
         if (main_gamepad != null) {
-            gamepad_type_id = main_gamepad.notify["gamepad-type"].connect (() => {
-                main_gamepad_type = main_gamepad.gamepad_type;
-            });
+            main_gamepad.notify["gamepad-type"].connect (update_main_gamepad_type);
+            main_gamepad.notify["swap-select-cancel"].connect (buttons_changed_cb);
 
-            swapped_id = main_gamepad.notify["swap-select-cancel"].connect (() => {
-                buttons_changed ();
-            });
-
-            main_gamepad_type = main_gamepad.gamepad_type;
+            update_main_gamepad_type ();
         } else {
             main_gamepad_type = null;
         }
@@ -586,6 +572,10 @@ public class Highscore.GamepadController : Object {
         WidgetUtils.toggle_css_class (
             widget, "gamepad-available", main_gamepad != null
         );
+    }
+
+    private void update_main_gamepad_type () {
+        main_gamepad_type = main_gamepad.gamepad_type;
     }
 
     public string[] get_select_icon_names () {

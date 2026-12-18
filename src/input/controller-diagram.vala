@@ -311,21 +311,25 @@ public class Highscore.ControllerDiagram : Adw.Bin {
             highlight_animation.repeat_count = 1;
 
             // Then once it finishes, start the actual animation in reverse
-            discrete_animation_done_id = highlight_animation.done.connect (() => {
-                highlight_animation.disconnect (discrete_animation_done_id);
-                discrete_animation_done_id = 0;
-
-                highlight_animation.pause ();
-
-                highlight_animation.value_from = 0;
-                highlight_animation.reverse = true;
-                highlight_animation.repeat_count = 0;
-                highlight_animation.duration = ANIMATION_DURATION_MS;
-
-                highlight_animation.play ();
-            });
+            discrete_animation_done_id = highlight_animation.done.connect (
+                discrete_animation_done_cb
+            );
 
             highlight_animation.play ();
         }
+    }
+
+    private void discrete_animation_done_cb () {
+        highlight_animation.disconnect (discrete_animation_done_id);
+        discrete_animation_done_id = 0;
+
+        highlight_animation.pause ();
+
+        highlight_animation.value_from = 0;
+        highlight_animation.reverse = true;
+        highlight_animation.repeat_count = 0;
+        highlight_animation.duration = ANIMATION_DURATION_MS;
+
+        highlight_animation.play ();
     }
 }

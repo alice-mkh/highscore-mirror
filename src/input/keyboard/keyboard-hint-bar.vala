@@ -10,17 +10,30 @@ public class Highscore.KeyboardHintBar : Adw.Bin {
     [GtkChild]
     private unowned Gtk.Button cancel_btn;
 
-    public string select_label { get; set; default = ""; }
-    public string cancel_label { get; set; default = ""; }
+    private string _select_label = "";
+    public string select_label {
+        get { return _select_label; }
+        set {
+            if (select_label == value)
+                return;
 
-    construct {
-        notify["select-label"].connect (() => {
+            _select_label = value;
+
             select_btn.visible = select_label != "";
-        });
+        }
+    }
 
-        notify["cancel-label"].connect (() => {
+    private string _cancel_label = "";
+    public string cancel_label {
+        get { return _cancel_label; }
+        set {
+            if (cancel_label == value)
+                return;
+
+            _cancel_label = value;
+
             cancel_btn.visible = cancel_label != "";
-        });
+        }
     }
 
     [GtkCallback]

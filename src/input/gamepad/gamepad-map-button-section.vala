@@ -44,13 +44,15 @@ public class Highscore.GamepadMapButtonSection : Adw.Bin {
         unset_btn.add_css_class ("destructive-action");
         box.append (unset_btn);
 
-        unset_btn.clicked.connect (() => {
-            editor.unmap (button.get_sdl_name ());
-            unset_btn.visible = false;
-            save_and_close ();
-        });
+        unset_btn.clicked.connect (unset_clicked_cb);
 
         this.unset_btn = unset_btn;
+    }
+
+    private void unset_clicked_cb () {
+        editor.unmap (button.get_sdl_name ());
+        unset_btn.visible = false;
+        save_and_close ();
     }
 
     public void button_pressed_cb (uint index) {

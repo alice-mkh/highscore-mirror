@@ -23,24 +23,28 @@ public class Highscore.TouchDetector : Object {
         var key_controller = new Gtk.EventControllerKey () {
             propagation_phase = CAPTURE,
         };
-        key_controller.key_pressed.connect ((keyval, keycode, state) => {
-            decide (false);
-            return Gdk.EVENT_PROPAGATE;
-        });
+        key_controller.key_pressed.connect (key_pressed_cb);
         widget.add_controller (key_controller);
 
         var click_gesture = new Gtk.GestureClick () {
             propagation_phase = CAPTURE,
             button = 0,
         };
-        click_gesture.pressed.connect ((gesture, n_presses, x, y) => {
-            decide (gesture.get_current_sequence () != null);
-            gesture.set_state (DENIED);
-        });
+        click_gesture.pressed.connect (click_pressed_cb);
         widget.add_controller (click_gesture);
 
         WidgetData data = { widget, key_controller, click_gesture };
         widget_data += data;
+    }
+
+    private bool key_pressed_cb () {
+        decide (false);
+        return Gdk.EVENT_PROPAGATE;
+    }
+
+    private void click_pressed_cb (Gtk.GestureClick gesture, int n_pressed, double x, double y) {
+        decide (gesture.get_current_sequence () != null);
+        gesture.set_state (DENIED);
     }
 
     private void decide (bool is_touch) {

@@ -498,13 +498,8 @@ public class Highscore.InputHandler : Object {
             id, runner, player
         );
 
-        controller.bindings_changed.connect (c => {
-            refresh_player (c.player, true);
-        });
-
-        controller.global_invalidated.connect (
-            global_invalidated_cb
-        );
+        controller.bindings_changed.connect (bindings_changed_cb);
+        controller.global_invalidated.connect (global_invalidated_cb);
 
         player_data[player].controller = controller;
 
@@ -562,6 +557,10 @@ public class Highscore.InputHandler : Object {
                 data.pending_controller_id = null;
             }
         }
+    }
+
+    private void bindings_changed_cb (Controller c) {
+        refresh_player (c.player, true);
     }
 
     private void global_invalidated_cb (string control_id) {

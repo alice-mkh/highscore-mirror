@@ -1,7 +1,19 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.KeycapDisplay : Adw.Bin {
-    public Keyboard.Key key { get; set; }
+    private Keyboard.Key _key;
+    public Keyboard.Key key {
+        get { return _key; }
+        set {
+            if (key == value)
+                return;
+
+            _key = value;
+
+            label.label = KeyboardUtils.get_key_label (key);
+        }
+    }
+
     public bool mask { get; set; }
 
     private Gtk.Label label;
@@ -14,10 +26,6 @@ public class Highscore.KeycapDisplay : Adw.Bin {
         label = new Gtk.Label (null) {
             use_markup = true
         };
-
-        notify["key"].connect (() => {
-            label.label = KeyboardUtils.get_key_label (key);
-        });
 
         notify["mask"].connect (rebuild);
 

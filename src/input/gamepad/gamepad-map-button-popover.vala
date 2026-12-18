@@ -14,16 +14,18 @@ public class Highscore.GamepadMapButtonPopover : GamepadMapPopover {
             editor, button, "gamepad-map-button",
             _("Press the %s button").printf (gamepad_type.get_button_name (button))
         );
-        section.save_and_close.connect (() => {
-            editor.save_mapping ();
-            popdown ();
-        });
+        section.save_and_close.connect (save_and_close_cb);
 
         this.section = section;
 
         child = section;
 
         control_id = gamepad_type.get_button_id (button);
+    }
+
+    private void save_and_close_cb () {
+        editor.save_mapping ();
+        popdown ();
     }
 
     protected override void button_pressed_cb (uint index) {

@@ -17,7 +17,24 @@ public class Highscore.GamepadHintBar : Adw.Bin {
     [GtkChild]
     private unowned Gtk.Label cancel_label;
 
-    public bool animate { get; set; default = true; }
+    private bool _animate = true;
+    public bool animate {
+        get { return _animate; }
+        set {
+            if (animate == value)
+                return;
+
+            _animate = value;
+
+            if (animate) {
+                action_bar.revealed = visible;
+                visible = true;
+            } else {
+                visible = action_bar.revealed;
+                action_bar.revealed = true;
+            }
+        }
+    }
 
     private BindingGroup controller_bindings;
 
@@ -64,16 +81,6 @@ public class Highscore.GamepadHintBar : Adw.Bin {
         );
 
         bind_property ("controller", controller_bindings, "source", DEFAULT);
-
-        notify["animate"].connect (() => {
-            if (animate) {
-                action_bar.revealed = visible;
-                visible = true;
-            } else {
-                visible = action_bar.revealed;
-                action_bar.revealed = true;
-            }
-        });
     }
 
     ~GamepadHintBar () {

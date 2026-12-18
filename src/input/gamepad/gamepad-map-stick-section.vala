@@ -49,13 +49,15 @@ public class Highscore.GamepadMapStickSection : Adw.Bin {
         unset_btn.add_css_class ("destructive-action");
         box.append (unset_btn);
 
-        unset_btn.clicked.connect (() => {
-            editor.unmap (sdl_name);
-            unset_btn.visible = false;
-            save_and_close ();
-        });
+        unset_btn.clicked.connect (unset_clicked_cb);
 
         this.unset_btn = unset_btn;
+    }
+
+    private void unset_clicked_cb () {
+        editor.unmap (sdl_name);
+        unset_btn.visible = false;
+        save_and_close ();
     }
 
     public void absolute_axis_changed_cb (uint index, double value) {
