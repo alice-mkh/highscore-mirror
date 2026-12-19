@@ -52,17 +52,7 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
         bindings = {};
 
         notify["gamepad"].connect (update_ui);
-
-        notify["editing"].connect (() => {
-            update_ui ();
-
-            if (gamepad != null) {
-                if (editing)
-                    connect_gamepad ();
-                else
-                    disconnect_gamepad ();
-            }
-        });
+        notify["editing"].connect (notify_editing_cb);
 
         Adw.bind_property_to_css_class (
             this, "editing", this, "editing", SYNC_CREATE
@@ -78,26 +68,37 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
         update_device ();
     }
 
+    private void notify_editing_cb () {
+        update_ui ();
+
+        if (gamepad != null) {
+            if (editing)
+                connect_gamepad ();
+            else
+                disconnect_gamepad ();
+        }
+    }
+
     static construct {
-        install_action ("binding.clear", null, widget => {
-            var self = widget as BindingRow;
+        install_action (
+            "binding.clear", null,
+            (Gtk.WidgetActionActivateFunc) clear
+        );
 
-            self.clear ();
-        });
+        install_action (
+            "binding.add-key", null,
+            (Gtk.WidgetActionActivateFunc) add_control_cb
+        );
 
-        install_action ("binding.add-key", null, widget => {
-            var self = widget as BindingRow;
+        install_action (
+            "binding.add-control", null,
+            (Gtk.WidgetActionActivateFunc) add_control_cb
+        );
+    }
 
-            self.adding = true;
-            self.editing = true;
-        });
-
-        install_action ("binding.add-control", null, widget => {
-            var self = widget as BindingRow;
-
-            self.adding = true;
-            self.editing = true;
-        });
+    private void add_control_cb () {
+        adding = true;
+        editing = true;
     }
 
     protected override void map () {
@@ -462,3 +463,4 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
         update_ui ();
     }
 }
+
