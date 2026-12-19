@@ -195,110 +195,9 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         var controller = new GamepadController (this);
         gamepad_hint_bar.controller = controller;
 
-        controller.navigate.connect (dir => {
-            bool is_rtl = get_direction () == RTL;
-
-            if (is_rtl && (dir == LEFT || dir == RIGHT))
-                dir = dir.opposite ();
-
-            if (focusing_sidebar) {
-                // We're in sidebar, handle that
-                var selected_item = sidebar.get_selected_item ();
-
-                if (selected_item == null)
-                    return;
-
-                int selected = (int) selected_item.get_index ();
-
-                switch (dir) {
-                    case UP:
-                        while (true) {
-                            selected--;
-
-                            var new_item = sidebar.get_item (selected);
-                            if (new_item == null || (new_item.visible && new_item.enabled))
-                                break;
-                        }
-                        break;
-                    case DOWN:
-                        while (true) {
-                            selected++;
-
-                            var new_item = sidebar.get_item (selected);
-                            if (new_item == null || (new_item.visible && new_item.enabled))
-                                break;
-                        }
-                        break;
-                    case LEFT:
-                        get_display ().beep ();
-                        break;
-                    case RIGHT:
-                        focus_grid ();
-                        break;
-                    default:
-                        assert_not_reached ();
-                }
-
-                var new_item = sidebar.get_item (selected);
-
-                if (new_item != null) {
-                    sidebar.selected = new_item.get_index ();
-                    sidebar.grab_focus ();
-                    show_platform (new_item as LibrarySidebarItem);
-                } else {
-                    get_display ().beep ();
-                }
-
-                return;
-            }
-
-            var focus_dir = dir.get_focus_direction ();
-
-            if (!grid_view.child_focus (focus_dir)) {
-                get_display ().beep ();
-                return;
-            }
-
-            var list_item = grid_view.get_focus_child ();
-            if (list_item == null)
-                return;
-
-            var child = list_item.get_first_child ();
-            assert (child != null);
-
-            // Let's keep this a bit generic in case we use a listview/gridview
-            // elsewhere, will just have to remember to have a :position property
-            // on all of them
-            uint position;
-            child.get ("position", out position, null);
-
-            grid_view.scroll_to (position, SELECT, null);
-        });
-
-        controller.select.connect (() => {
-            if (focusing_sidebar) {
-                focus_grid ();
-                return;
-            }
-
-            uint selected = selection.selected;
-            if (selected == Gtk.INVALID_LIST_POSITION)
-                return;
-
-            grid_view.activate (selected);
-        });
-
-        controller.cancel.connect (() => {
-            if (focusing_sidebar)
-                return;
-
-            set_focusing_sidebar (true);
-
-            sidebar.grab_focus ();
-
-            if (split_view.collapsed)
-                split_view.show_sidebar = true;
-        });
+        controller.navigate.connect (gamepad_navigate_cb);
+        controller.select.connect (gamepad_select_cb);
+        controller.cancel.connect (gamepad_cancel_cb);
 
         Adw.bind_property_to_css_class (
             this, "compact", grid_view, "compact", SYNC_CREATE
@@ -308,38 +207,8 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         var expr = new Gtk.PropertyExpression (typeof (Game), null, "title");
         search_filter = new Gtk.StringFilter (expr);
-        view_filter = new Gtk.CustomFilter (item => {
-            var game = item as Game;
-
-            bool trashing = game.deferred_action == MOVE_TO_TRASH;
-
-            switch (current_view_type) {
-                case ALL:
-                    return !trashing;
-                case RECENT:
-                    return !trashing && game.last_played != null &&
-                           game.deferred_action != REMOVE_FROM_RECENT;
-                case STARRED:
-                    return !trashing && game.starred;
-                case PLATFORM:
-                    return !trashing && game.platform == current_platform;
-                default:
-                    assert_not_reached ();
-            }
-        });
-
-        game_sorter = new Gtk.CustomSorter ((a, b) => {
-            var game_a = a as Game;
-            var game_b = b as Game;
-
-            if (current_view_type == RECENT) {
-                int ret = Game.compare_recent (game_a, game_b);
-                if (ret != 0)
-                    return ret;
-            }
-
-            return Game.compare (game_a, game_b);
-        });
+        view_filter = new Gtk.CustomFilter (filter_cb);
+        game_sorter = new Gtk.CustomSorter (sorter_cb);
 
         all_games_item = new LibrarySidebarItem (ALL, null);
         main_section.append (all_games_item);
@@ -359,39 +228,15 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         }
 
         var library = Library.get_instance ();
-        library.game_added.connect (() => {
-            view_filter.changed (LESS_STRICT);
-        });
-        library.game_renamed.connect (() => {
-            game_sorter.changed (DIFFERENT);
-        });
-        library.game_removed.connect (() => {
-            view_filter.changed (MORE_STRICT);
-        });
-        library.recent_added.connect (() => {
-            if (current_view_type == RECENT)
-                view_filter.changed (LESS_STRICT);
-        });
-        library.recent_changed.connect (() => {
-            if (current_view_type == RECENT)
-                game_sorter.changed (DIFFERENT);
-        });
-        library.recent_removed.connect (() => {
-            if (current_view_type == RECENT)
-                view_filter.changed (MORE_STRICT);
-        });
-        library.game_starred.connect (() => {
-            if (current_view_type == STARRED)
-                view_filter.changed (LESS_STRICT);
-        });
-        library.game_unstarred.connect (() => {
-            if (current_view_type == STARRED)
-                view_filter.changed (MORE_STRICT);
-        });
-        library.deferred_error.connect ((message, error) => {
-            critical (message);
-            WidgetUtils.show_toast (this, new Adw.Toast (message));
-        });
+        library.game_added.connect (game_added_cb);
+        library.game_renamed.connect (game_renamed_cb);
+        library.game_removed.connect (game_removed_cb);
+        library.recent_added.connect (recent_added_cb);
+        library.recent_changed.connect (recent_changed_cb);
+        library.recent_removed.connect (recent_removed_cb);
+        library.game_starred.connect (game_starred_cb);
+        library.game_unstarred.connect (game_unstarred_cb);
+        library.deferred_error.connect (deferred_error_cb);
 
         set_focusing_sidebar (false);
 
@@ -403,29 +248,206 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         show_platform (all_games_item);
     }
 
+    private void gamepad_navigate_cb (InputDirection dir) {
+        bool is_rtl = get_direction () == RTL;
+
+        if (is_rtl && (dir == LEFT || dir == RIGHT))
+            dir = dir.opposite ();
+
+        if (focusing_sidebar) {
+            // We're in sidebar, handle that
+            var selected_item = sidebar.get_selected_item ();
+
+            if (selected_item == null)
+                return;
+
+            int selected = (int) selected_item.get_index ();
+
+            switch (dir) {
+                case UP:
+                    while (true) {
+                        selected--;
+
+                        var new_item = sidebar.get_item (selected);
+                        if (new_item == null || (new_item.visible && new_item.enabled))
+                            break;
+                    }
+                    break;
+                case DOWN:
+                    while (true) {
+                        selected++;
+
+                        var new_item = sidebar.get_item (selected);
+                        if (new_item == null || (new_item.visible && new_item.enabled))
+                            break;
+                    }
+                    break;
+                case LEFT:
+                    get_display ().beep ();
+                    break;
+                case RIGHT:
+                    focus_grid ();
+                    break;
+                default:
+                    assert_not_reached ();
+            }
+
+            var new_item = sidebar.get_item (selected);
+
+            if (new_item != null) {
+                sidebar.selected = new_item.get_index ();
+                sidebar.grab_focus ();
+                show_platform (new_item as LibrarySidebarItem);
+            } else {
+                get_display ().beep ();
+            }
+
+            return;
+        }
+
+        var focus_dir = dir.get_focus_direction ();
+
+        if (!grid_view.child_focus (focus_dir)) {
+            get_display ().beep ();
+            return;
+        }
+
+        var list_item = grid_view.get_focus_child ();
+        if (list_item == null)
+            return;
+
+        var child = list_item.get_first_child ();
+        assert (child != null);
+
+        // Let's keep this a bit generic in case we use a listview/gridview
+        // elsewhere, will just have to remember to have a :position property
+        // on all of them
+        uint position;
+        child.get ("position", out position, null);
+
+        grid_view.scroll_to (position, SELECT, null);
+    }
+
+    private void gamepad_select_cb () {
+        if (focusing_sidebar) {
+            focus_grid ();
+            return;
+        }
+
+        uint selected = selection.selected;
+        if (selected == Gtk.INVALID_LIST_POSITION)
+            return;
+
+        grid_view.activate (selected);
+    }
+
+    private void gamepad_cancel_cb () {
+        if (focusing_sidebar)
+            return;
+
+        set_focusing_sidebar (true);
+
+        sidebar.grab_focus ();
+
+        if (split_view.collapsed)
+            split_view.show_sidebar = true;
+    }
+
+    private bool filter_cb (Object item) {
+        var game = item as Game;
+
+        bool trashing = game.deferred_action == MOVE_TO_TRASH;
+
+        switch (current_view_type) {
+            case ALL:
+                return !trashing;
+            case RECENT:
+                return !trashing && game.last_played != null &&
+                       game.deferred_action != REMOVE_FROM_RECENT;
+            case STARRED:
+                return !trashing && game.starred;
+            case PLATFORM:
+                return !trashing && game.platform == current_platform;
+            default:
+                assert_not_reached ();
+        }
+    }
+
+    private int sorter_cb (void* a, void* b) {
+        var game_a = a as Game;
+        var game_b = b as Game;
+
+        if (current_view_type == RECENT) {
+            int ret = Game.compare_recent (game_a, game_b);
+            if (ret != 0)
+                return ret;
+        }
+
+        return Game.compare (game_a, game_b);
+    }
+
+    private void game_added_cb () {
+        view_filter.changed (LESS_STRICT);
+    }
+
+    private void game_renamed_cb () {
+        view_filter.changed (DIFFERENT);
+    }
+
+    private void game_removed_cb () {
+        view_filter.changed (MORE_STRICT);
+    }
+
+    private void recent_added_cb () {
+        if (current_view_type == RECENT)
+            game_sorter.changed (LESS_STRICT);
+    }
+
+    private void recent_changed_cb () {
+        if (current_view_type == RECENT)
+            game_sorter.changed (DIFFERENT);
+    }
+
+    private void recent_removed_cb () {
+        if (current_view_type == RECENT)
+            view_filter.changed (MORE_STRICT);
+    }
+
+    private void game_starred_cb () {
+        if (current_view_type == STARRED)
+            view_filter.changed (LESS_STRICT);
+    }
+
+    private void game_unstarred_cb () {
+        if (current_view_type == STARRED)
+            view_filter.changed (MORE_STRICT);
+    }
+
+    private void deferred_error_cb (string message, Error error) {
+        critical (message);
+        WidgetUtils.show_toast (this, new Adw.Toast (message));
+    }
+
     static construct {
-        install_action ("library.open-folder", null, widget => {
-            var self = widget as LibraryPage;
-            self.open_library_folder.begin ();
-        });
+        install_action (
+            "library.open-folder", null,
+            (Gtk.WidgetActionActivateFunc) open_library_folder_cb
+        );
 
-        install_action ("library.rescan", null, widget => {
-            var self = widget as LibraryPage;
-            self.rescan.begin ();
-        });
+        install_action (
+            "library.rescan", null,
+            (Gtk.WidgetActionActivateFunc) rescan_cb
+        );
 
-        install_action ("library.cancel-rescan", null, widget => {
-            var self = widget as LibraryPage;
-            self.cancel_rescan ();
-        });
+        install_action (
+            "library.cancel-rescan", null,
+            (Gtk.WidgetActionActivateFunc) cancel_rescan
+        );
 
-        install_action ("library.open-firmware-preferences", null, widget => {
-            var self = widget as LibraryPage;
-
-            var dialog = new PreferencesDialog ();
-            dialog.show_page ("firmware");
-            dialog.present (self);
-        });
+        install_action (
+            "library.open-firmware-preferences", null,
+            (Gtk.WidgetActionActivateFunc) firmware_preferences_cb
+        );
 
         install_property_action ("library.search", "search-mode");
 
@@ -435,6 +457,20 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         typeof (FadeInSpinner).ensure ();
         typeof (LibraryGridItem).ensure ();
+    }
+
+    private void open_library_folder_cb () {
+        open_library_folder.begin ();
+    }
+
+    private void rescan_cb () {
+        rescan.begin ();
+    }
+
+    private void firmware_preferences_cb () {
+        var dialog = new PreferencesDialog ();
+        dialog.show_page ("firmware");
+        dialog.present (this);
     }
 
     protected override void map () {
@@ -605,28 +641,25 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
 
         update_visibility ();
 
-        model_items_changed_id = model.items_changed.connect (() => {
-            update_visibility ();
-            update_empty_stack (filter_model);
-        });
+        model_items_changed_id = model.items_changed.connect (items_changed_cb);
 
-        search_filter.changed.connect (() => {
-            update_visibility ();
-            update_empty_stack (filter_model);
-        });
+        search_filter.changed.connect (items_changed_cb);
 
         grid_view.model = selection;
 
         loading_stack.visible_child_name = "content";
 
-        filter_model.notify["n-items"].connect (() => {
-            update_empty_stack (filter_model);
-        });
+        filter_model.notify["n-items"].connect (update_empty_stack);
 
-        update_empty_stack (filter_model);
+        update_empty_stack ();
 
         if (gamepad_hint_bar.controller.main_gamepad != null)
             focus_grid ();
+    }
+
+    private void items_changed_cb () {
+        update_visibility ();
+        update_empty_stack ();
     }
 
     private string get_platform_hint (Platform platform) {
@@ -797,7 +830,10 @@ public class Highscore.LibraryPage : Adw.NavigationPage {
         }
     }
 
-    private void update_empty_stack (ListModel model) {
+    private void update_empty_stack () {
+        var selection = grid_view.model as Gtk.SingleSelection;
+        var model = selection.model;
+
         bool search_enabled = search_filter.search != null && search_filter.search != "";
 
         if (model.get_n_items () > 0)
