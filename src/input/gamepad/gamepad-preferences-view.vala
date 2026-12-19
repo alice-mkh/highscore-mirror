@@ -2,7 +2,33 @@
 
 [GtkTemplate (ui = "/app/drey/Highscore/input/gamepad/gamepad-preferences-view.ui")]
 public class Highscore.GamepadPreferencesView : Adw.Bin {
-    public Gamepad? gamepad { get; set; }
+    private Gamepad? _gamepad;
+    public Gamepad? gamepad {
+        get { return _gamepad; }
+        set {
+            if (gamepad == value)
+                return;
+
+            _gamepad = value;
+
+            if (gamepad != null) {
+                gamepad.notify["device"].disconnect (update_editor);
+                gamepad.notify["modified"].disconnect (notify_modified_cb);
+            }
+
+            gamepad_bindings.source = gamepad;
+
+            if (gamepad != null) {
+                gamepad.notify["device"].connect (update_editor);
+                gamepad.notify["modified"].connect (notify_modified_cb);
+
+                notify_property ("supports-mapping");
+            }
+
+            update_editor ();
+        }
+    }
+
     public GamepadType gamepad_type { get; set; }
 
     [GtkChild]
@@ -21,10 +47,6 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
     private GamepadMappingEditor? editor;
 
     private BindingGroup gamepad_bindings;
-
-    private ulong device_cb_id;
-    private ulong modified_cb_id;
-    private ulong editor_modified_cb_id;
 
     public bool modified {
         get { return (editor != null && editor.modified) || gamepad.modified; }
@@ -61,91 +83,68 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
 
         bind_property ("gamepad",      diagram, "gamepad",      DEFAULT);
         bind_property ("gamepad-type", diagram, "gamepad-type", SYNC_CREATE);
-
-        notify["gamepad"].connect (() => {
-            if (device_cb_id > 0) {
-                gamepad.disconnect (device_cb_id);
-                device_cb_id = 0;
-            }
-
-            if (modified_cb_id > 0) {
-                gamepad.disconnect (modified_cb_id);
-                modified_cb_id = 0;
-            }
-
-            gamepad_bindings.source = gamepad;
-
-            if (gamepad != null) {
-                device_cb_id = gamepad.notify["device"].connect (update_editor);
-
-                modified_cb_id = gamepad.notify["modified"].connect (() => {
-                    notify_property ("modified");
-                });
-
-                notify_property ("supports-mapping");
-            }
-
-            update_editor ();
-        });
-
-        diagram.button_clicked.connect ((button, bounds) => {
-            if (editor == null)
-                return;
-
-            show_popover (new GamepadMapButtonPopover (editor, gamepad_type, button), bounds);
-        });
-
-        diagram.dpad_clicked.connect (bounds => {
-            if (editor == null)
-                return;
-
-            show_popover (new GamepadMapDpadPopover (editor, gamepad_type), bounds);
-        });
-
-        diagram.trigger_clicked.connect ((trigger, bounds) => {
-            if (editor == null)
-                return;
-
-            show_popover (new GamepadMapTriggerPopover (editor, gamepad_type, trigger), bounds);
-        });
-
-        diagram.stick_clicked.connect ((stick, bounds) => {
-            if (editor == null)
-                return;
-
-            show_popover (new GamepadMapStickPopover (editor, gamepad_type, stick), bounds);
-        });
     }
 
     static construct {
-        install_action ("gamepad.select-type", null, widget => {
-            var self = widget as GamepadPreferencesView;
-            var page = new GamepadTypePage (self.gamepad);
+        install_action (
+            "gamepad.select-type", null,
+            (Gtk.WidgetActionActivateFunc) select_type_cb
+        );
+    }
 
-            self.bind_property (
-                "gamepad-type", page, "gamepad-type", SYNC_CREATE | BIDIRECTIONAL
-            );
+    private void select_type_cb () {
+        var page = new GamepadTypePage (gamepad);
 
-            WidgetUtils.push_page (self, page);
-        });
+        bind_property (
+            "gamepad-type", page, "gamepad-type", SYNC_CREATE | BIDIRECTIONAL
+        );
+
+        WidgetUtils.push_page (this, page);
+    }
+
+    [GtkCallback]
+    private void button_clicked_cb (Gamepad.Button button, Graphene.Rect bounds) {
+        if (editor == null)
+            return;
+
+        show_popover (new GamepadMapButtonPopover (editor, gamepad_type, button), bounds);
+    }
+
+    [GtkCallback]
+    private void dpad_clicked_cb (Graphene.Rect bounds) {
+        if (editor == null)
+            return;
+
+        show_popover (new GamepadMapDpadPopover (editor, gamepad_type), bounds);
+    }
+
+    [GtkCallback]
+    private void trigger_clicked_cb (Gamepad.Trigger trigger, Graphene.Rect bounds) {
+        if (editor == null)
+            return;
+
+        show_popover (new GamepadMapTriggerPopover (editor, gamepad_type, trigger), bounds);
+    }
+
+    [GtkCallback]
+    private void stick_clicked_cb (Gamepad.Stick stick, Graphene.Rect bounds) {
+        if (editor == null)
+            return;
+
+        show_popover (new GamepadMapStickPopover (editor, gamepad_type, stick), bounds);
     }
 
     private void update_editor () {
-        if (editor_modified_cb_id > 0) {
-            editor.disconnect (editor_modified_cb_id);
-            editor_modified_cb_id = 0;
-        }
+        if (editor != null)
+            editor.notify["modified"].disconnect (notify_modified_cb);
 
         if (gamepad != null && gamepad.device != null && supports_mapping)
             editor = new GamepadMappingEditor (gamepad);
         else
             editor = null;
 
-        if (editor != null) {
-            editor_modified_cb_id = editor.notify["modified"].connect (() => {
-                notify_property ("modified");
-            });
-        }
+        if (editor != null)
+            editor.notify["modified"].connect (notify_modified_cb);
 
         notify_property ("modified");
 
@@ -156,11 +155,7 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
     }
 
     private void show_popover (GamepadMapPopover popover, Graphene.Rect bounds) {
-        popover.closed.connect (() => {
-            popover.disconnect_gamepad ();
-            popover.unparent ();
-            diagram.active_control = null;
-        });
+        popover.closed.connect (popover_closed_cb);
 
         Graphene.Point start = bounds.get_top_left ();
         Graphene.Point end = bounds.get_bottom_right ();
@@ -178,6 +173,18 @@ public class Highscore.GamepadPreferencesView : Adw.Bin {
         popover.popup ();
 
         diagram.active_control = popover.control_id;
+    }
+
+    private void notify_modified_cb () {
+        notify_property ("modified");
+    }
+
+    private void popover_closed_cb (Gtk.Popover popover) {
+        var gamepad_popover = popover as GamepadMapPopover;
+
+        gamepad_popover.disconnect_gamepad ();
+        popover.unparent ();
+        diagram.active_control = null;
     }
 
     public void reset () {

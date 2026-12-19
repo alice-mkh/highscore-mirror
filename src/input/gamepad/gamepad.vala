@@ -307,13 +307,17 @@ public class Highscore.Gamepad : Object {
 
         supports_mapping = settings.get_boolean ("supports-mapping");
 
-        notify["gamepad-type"].connect (() => notify_property ("modified"));
-        notify["swap-select-cancel"].connect (() => notify_property ("modified"));
-        notify["name"].connect (() => notify_property ("modified"));
-        notify["enabled"].connect (() => notify_property ("modified"));
-        notify["connected"].connect (() => notify_property ("modified"));
+        notify["gamepad-type"].connect (notify_modified_cb);
+        notify["swap-select-cancel"].connect (notify_modified_cb);
+        notify["name"].connect (notify_modified_cb);
+        notify["enabled"].connect (notify_modified_cb);
+        notify["connected"].connect (notify_modified_cb);
 
         update_missing ();
+    }
+
+    private void notify_modified_cb () {
+        notify_property ("modified");
     }
 
     private void update_missing () {

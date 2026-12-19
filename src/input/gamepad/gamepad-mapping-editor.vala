@@ -36,10 +36,7 @@ public class Highscore.GamepadMappingEditor : Object {
             ids += stick.get_y_sdl_name ();
         }
 
-        GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
-            id_to_binding[id] = value;
-            binding_to_id[value] = id;
-        });
+        GamepadMappingUtils.parse_mapping (gamepad, parse_mapping_cb);
     }
 
     public void save_mapping () {
@@ -77,12 +74,14 @@ public class Highscore.GamepadMappingEditor : Object {
         id_to_binding.remove_all ();
         binding_to_id.remove_all ();
 
-        GamepadMappingUtils.parse_mapping (gamepad, (id, value) => {
-            id_to_binding[id] = value;
-            binding_to_id[value] = id;
-        });
+        GamepadMappingUtils.parse_mapping (gamepad, parse_mapping_cb);
 
         notify_property ("modified");
+    }
+
+    private void parse_mapping_cb (string id, string value) {
+        id_to_binding[id] = value;
+        binding_to_id[value] = id;
     }
 
     public bool has_binding (string id) {

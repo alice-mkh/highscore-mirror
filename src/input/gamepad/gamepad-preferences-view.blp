@@ -44,6 +44,11 @@ template $HighscoreGamepadPreferencesView: Adw.Bin {
         height-for-width: true;
         height-request: 240;
         natural-scale: 3;
+
+        button-clicked => $button_clicked_cb();
+        dpad-clicked => $dpad_clicked_cb();
+        trigger-clicked => $trigger_clicked_cb();
+        stick-clicked => $stick_clicked_cb();
       }
     }
 
