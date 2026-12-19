@@ -62,22 +62,7 @@ public class Highscore.LayerRow : Gtk.ListBoxRow {
         if (!is_default) {
             notify["gamepad"].connect (update_ui);
             notify["binding"].connect (update_ui);
-
-            notify["editing"].connect (() => {
-                update_ui ();
-
-                if (editing)
-                    add_css_class ("editing");
-                else
-                    remove_css_class ("editing");
-
-                if (gamepad != null) {
-                    if (editing)
-                        connect_gamepad ();
-                    else
-                        disconnect_gamepad ();
-                }
-            });
+            notify["editing"].connect (notify_editing_cb);
 
             bind_property (
                 "editing", menu_button, "visible", SYNC_CREATE | INVERT_BOOLEAN
@@ -87,28 +72,46 @@ public class Highscore.LayerRow : Gtk.ListBoxRow {
             menu_button.visible = false;
         }
 
-        notify["active"].connect (() => {
-            if (active)
-                add_css_class ("active");
-            else
-                remove_css_class ("active");
-        });
+        Adw.bind_property_to_css_class (
+            this, "editing", this, "editing", SYNC_CREATE
+        );
+        Adw.bind_property_to_css_class (
+            this, "active", this, "active", SYNC_CREATE
+        );
 
         WidgetUtils.setup_row_activate_signal (this, "activated");
     }
 
+    private void notify_editing_cb () {
+        update_ui ();
+
+        if (editing)
+            add_css_class ("editing");
+        else
+            remove_css_class ("editing");
+
+        if (gamepad != null) {
+            if (editing)
+                connect_gamepad ();
+            else
+                disconnect_gamepad ();
+        }
+    }
+
     static construct {
-        install_action ("layer.rename", null, widget => {
-            var self = widget as LayerRow;
+        install_action (
+            "layer.rename", null,
+            (Gtk.WidgetActionActivateFunc) rename_cb
+        );
 
-            self.rename.begin ();
-        });
+        install_action (
+            "layer.remove", null,
+            (Gtk.WidgetActionActivateFunc) remove
+        );
+    }
 
-        install_action ("layer.remove", null, widget => {
-            var self = widget as LayerRow;
-
-            self.remove ();
-        });
+    private void rename_cb () {
+        rename.begin ();
     }
 
     protected override void map () {
@@ -166,16 +169,7 @@ public class Highscore.LayerRow : Gtk.ListBoxRow {
 
         dialog.set_response_enabled ("rename", false);
 
-        entry.notify["text"].connect (() => {
-            bool valid = entry.text.strip () != "";
-
-            dialog.set_response_enabled ("rename", valid);
-
-            if (valid)
-                entry.remove_css_class ("error");
-            else
-                entry.add_css_class ("error");
-        });
+        entry.notify["text"].connect (rename_notify_text_cb);
 
         dialog.extra_child = group;
 
@@ -185,6 +179,20 @@ public class Highscore.LayerRow : Gtk.ListBoxRow {
             layer_name = entry.text.strip ();
             renamed ();
         }
+    }
+
+    private void rename_notify_text_cb (Object object, ParamSpec pspec) {
+        var entry = object as Gtk.Editable;
+        var dialog = entry.get_ancestor (typeof (Adw.AlertDialog)) as Adw.AlertDialog;
+
+        bool valid = entry.text.strip () != "";
+
+        dialog.set_response_enabled ("rename", valid);
+
+        if (valid)
+            entry.remove_css_class ("error");
+        else
+            entry.add_css_class ("error");
     }
 
     private void remove_idle_cb () {
