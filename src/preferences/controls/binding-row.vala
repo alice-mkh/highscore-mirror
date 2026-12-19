@@ -463,4 +463,3 @@ public class Highscore.BindingRow : Gtk.ListBoxRow {
         update_ui ();
     }
 }
-
