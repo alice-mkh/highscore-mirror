@@ -87,37 +87,47 @@ public class Highscore.OverlayPlane : Gtk.Widget {
     private OverlayControl create_button (OverlayDescription.ControlData data) {
         var button = new OverlayButton (handle, data, suffix);
 
-        button.button_pressed.connect (() => {
-            button_pressed (data.element);
-        });
-        button.button_released.connect (() => {
-            button_released (data.element);
-        });
+        button.button_pressed.connect (button_pressed_cb);
+        button.button_released.connect (button_released_cb);
 
         return button;
+    }
+
+    private void button_pressed_cb (OverlayButton btn) {
+        button_pressed (btn.desc.element);
+    }
+
+    private void button_released_cb (OverlayButton btn) {
+        button_released (btn.desc.element);
     }
 
     private OverlayControl create_dpad (OverlayDescription.ControlData data) {
         var dpad = new OverlayDpad (handle, data, suffix);
 
-        dpad.direction_pressed.connect (dir => {
-            button_pressed (@"$(data.element):$dir");
-        });
-        dpad.direction_released.connect (dir => {
-            button_released (@"$(data.element):$dir");
-        });
+        dpad.direction_pressed.connect (dpad_pressed_cb);
+        dpad.direction_released.connect (dpad_released_cb);
 
         return dpad;
+    }
+
+    private void dpad_pressed_cb (OverlayDpad dpad, InputDirection dir) {
+        button_pressed (@"$(dpad.desc.element):$dir");
+    }
+
+    private void dpad_released_cb (OverlayDpad dpad, InputDirection dir) {
+        button_released (@"$(dpad.desc.element):$dir");
     }
 
     private OverlayControl create_stick (OverlayDescription.ControlData data) {
         var stick = new OverlayStick (handle, data, suffix);
 
-        stick.stick_moved.connect ((x, y) => {
-            stick_moved (data.element, x, y);
-        });
+        stick.stick_moved.connect (stick_moved_cb);
 
         return stick;
+    }
+
+    private void stick_moved_cb (OverlayStick stick, double x, double y) {
+        stick_moved (stick.desc.element, x, y);
     }
 
     static construct {

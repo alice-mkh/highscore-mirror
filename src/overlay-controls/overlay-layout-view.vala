@@ -47,16 +47,32 @@ public class Highscore.OverlayLayoutView : Gtk.Widget {
 
             var plane_widget = new OverlayPlane (handle, plane, desc.suffix);
 
-            plane_widget.get_control_enabled.connect (control => get_control_enabled (control));
-            plane_widget.button_pressed.connect (element => button_pressed (element));
-            plane_widget.button_released.connect (element => button_released (element));
-            plane_widget.stick_moved.connect ((element, x, y) => stick_moved (element, x, y));
+            plane_widget.get_control_enabled.connect (get_control_enabled_cb);
+            plane_widget.button_pressed.connect (button_pressed_cb);
+            plane_widget.button_released.connect (button_released_cb);
+            plane_widget.stick_moved.connect (stick_moved_cb);
 
             plane_widget.build ();
             plane_widget.set_parent (this);
 
             planes += plane_widget;
         }
+    }
+
+    private bool get_control_enabled_cb (string control) {
+        return get_control_enabled (control);
+    }
+
+    private void button_pressed_cb (string element) {
+        button_pressed (element);
+    }
+
+    private void button_released_cb (string element) {
+        button_released (element);
+    }
+
+    private void stick_moved_cb (string element, double x, double y) {
+        stick_moved (element, x, y);
     }
 
     protected override void dispose () {

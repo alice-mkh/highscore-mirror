@@ -75,23 +75,15 @@ public class Highscore.OverlayView : Adw.Bin {
         }
 
         if (current_view != null) {
-            current_view.get_control_enabled.connect (control => get_control_enabled (control));
-            current_view.button_pressed.connect (element => button_pressed (element));
-            current_view.button_released.connect (element => button_released (element));
-            current_view.stick_moved.connect ((element, x, y) => stick_moved (element, x, y));
+            current_view.get_control_enabled.connect (get_control_enabled_cb);
+            current_view.button_pressed.connect (button_pressed_cb);
+            current_view.button_released.connect (button_released_cb);
+            current_view.stick_moved.connect (stick_moved_cb);
 
-            current_view.notify["top-inset"].connect (() => {
-                top_inset = current_view.top_inset;
-            });
-            current_view.notify["bottom-inset"].connect (() => {
-                bottom_inset = current_view.bottom_inset;
-            });
-            current_view.notify["left-inset"].connect (() => {
-                left_inset = current_view.left_inset;
-            });
-            current_view.notify["right-inset"].connect (() => {
-                right_inset = current_view.right_inset;
-            });
+            current_view.notify["top-inset"].connect (notify_top_inset_cb);
+            current_view.notify["bottom-inset"].connect (notify_bottom_inset_cb);
+            current_view.notify["left-inset"].connect (notify_left_inset_cb);
+            current_view.notify["right-inset"].connect (notify_right_inset_cb);
 
             current_view.build ();
         } else {
@@ -99,6 +91,38 @@ public class Highscore.OverlayView : Adw.Bin {
         }
 
         refresh_enabled ();
+    }
+
+    private bool get_control_enabled_cb (string control) {
+        return get_control_enabled (control);
+    }
+
+    private void button_pressed_cb (string element) {
+        button_pressed (element);
+    }
+
+    private void button_released_cb (string element) {
+        button_released (element);
+    }
+
+    private void stick_moved_cb (string element, double x, double y) {
+        stick_moved (element, x, y);
+    }
+
+    private void notify_top_inset_cb () {
+        top_inset = current_view.top_inset;
+    }
+
+    private void notify_bottom_inset_cb () {
+        bottom_inset = current_view.bottom_inset;
+    }
+
+    private void notify_left_inset_cb () {
+        left_inset = current_view.left_inset;
+    }
+
+    private void notify_right_inset_cb () {
+        right_inset = current_view.right_inset;
     }
 
     public void drag_begin (Gdk.EventSequence? sequence, double x, double y) {
