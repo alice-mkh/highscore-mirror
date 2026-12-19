@@ -78,6 +78,9 @@ public class Highscore.LayerRow : Gtk.ListBoxRow {
         Adw.bind_property_to_css_class (
             this, "active", this, "active", SYNC_CREATE
         );
+        Adw.bind_property_to_css_class (
+            menu_button, "active", this, "has-open-popup", DEFAULT
+        );
 
         WidgetUtils.setup_row_activate_signal (this, "activated");
     }
