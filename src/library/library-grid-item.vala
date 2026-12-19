@@ -9,35 +9,35 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
     public uint position { get; set; }
 
     static construct {
-        install_action ("game.open-in-new-window", null, widget => {
-            var self = widget as LibraryGridItem;
-            self.open_in_new_window ();
-        });
+        install_action (
+            "game.open-in-new-window", null,
+            (Gtk.WidgetActionActivateFunc) open_in_new_window
+        );
 
-        install_action ("game.remove-from-recent", null, widget => {
-            var self = widget as LibraryGridItem;
-            self.remove_from_recent ();
-        });
+        install_action (
+            "game.remove-from-recent", null,
+            (Gtk.WidgetActionActivateFunc) remove_from_recent
+        );
 
-        install_action ("game.star", null, widget => {
-            var self = widget as LibraryGridItem;
-            self.star ();
-        });
+        install_action (
+            "game.star", null,
+            (Gtk.WidgetActionActivateFunc) star
+        );
 
-        install_action ("game.unstar", null, widget => {
-            var self = widget as LibraryGridItem;
-            self.unstar ();
-        });
+        install_action (
+            "game.unstar", null,
+            (Gtk.WidgetActionActivateFunc) unstar
+        );
 
-        install_action ("game.move-to-trash", null, widget => {
-            var self = widget as LibraryGridItem;
-            self.move_to_trash ();
-        });
+        install_action (
+            "game.move-to-trash", null,
+            (Gtk.WidgetActionActivateFunc) move_to_trash
+        );
 
-        install_action ("game.properties", null, widget => {
-            var self = widget as LibraryGridItem;
-            self.open_properties ();
-        });
+        install_action (
+            "game.properties", null,
+            (Gtk.WidgetActionActivateFunc) open_properties
+        );
 
         set_css_name ("library-grid-item");
 
@@ -51,31 +51,39 @@ public class Highscore.LibraryGridItem : ContextMenuBin {
     }
 
     private void remove_from_recent () {
-        Idle.add_once (() => {
-            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-            library_page.remove_from_recent.begin (game, position);
-        });
+        Idle.add_once (remove_from_recent_idle_cb);
     }
 
     private void move_to_trash () {
-        Idle.add_once (() => {
-            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-            library_page.move_to_trash.begin (game, position);
-        });
+        Idle.add_once (move_to_trash_idle_cb);
     }
 
     private void star () {
-        Idle.add_once (() => {
-            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-            library_page.star_game.begin (game, position);
-        });
+        Idle.add_once (star_idle_cb);
     }
 
     private void unstar () {
-        Idle.add_once (() => {
-            var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
-            library_page.unstar_game.begin (game, position);
-        });
+        Idle.add_once (unstar_idle_cb);
+    }
+
+    private void remove_from_recent_idle_cb () {
+        var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+        library_page.remove_from_recent.begin (game, position);
+    }
+
+    private void move_to_trash_idle_cb () {
+        var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+        library_page.move_to_trash.begin (game, position);
+    }
+
+    private void star_idle_cb () {
+        var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+        library_page.star_game.begin (game, position);
+    }
+
+    private void unstar_idle_cb () {
+        var library_page = get_ancestor (typeof (LibraryPage)) as LibraryPage;
+        library_page.unstar_game.begin (game, position);
     }
 
     private void open_properties () {
