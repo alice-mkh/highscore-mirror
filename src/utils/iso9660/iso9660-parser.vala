@@ -189,6 +189,48 @@ public class Highscore.ISO9660.Parser : Object {
         );
     }
 
+    private void print_filenames_recursive (DirectoryRecord dir, int indent) throws Error {
+        uint32 extent_location = dir.location_of_extent;
+        uint32 length = dir.data_length;
+
+        uint blocks = (uint) Math.ceil ((float) length / block_size);
+
+        for (int i = 0; i < blocks; i++) {
+            var extent = read_blocks (extent_location + i, 1);
+            uint32 offset = 0;
+
+            while (offset < block_size && (offset + i * block_size) < length) {
+                unowned var child = (DirectoryRecord?) &extent[offset];
+
+                if (child.length == 0)
+                    break;
+
+                if (child.file_id.length < 2) {
+                    offset += child.length;
+                    continue;
+                }
+
+                var file_id = child.file_id;
+
+                for (int j = 0; j < indent; j++)
+                    print ("    ");
+
+                if (DIRECTORY in child.flags) {
+                    print ("%s/\n", file_id);
+                    print_filenames_recursive (child, indent + 1);
+                } else {
+                    print ("%s\n", file_id);
+                }
+
+                offset += child.length;
+            }
+        }
+    }
+
+    public void print_filenames () throws Error {
+        print_filenames_recursive (root_dir, 0);
+    }
+
     public bool file_exists (string path) throws Error {
         try {
             find_file (path);
