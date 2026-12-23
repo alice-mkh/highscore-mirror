@@ -4,7 +4,6 @@ public class Highscore.ScreenSet : Object {
     public enum Mode {
         DISPLAY,
         THUMBNAIL,
-        SCREENSHOT,
     }
 
     public const int DEFAULT_SCREEN = 0;

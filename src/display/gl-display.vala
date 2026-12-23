@@ -1560,18 +1560,17 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     }
 
     private Gsk.RenderNode? take_unscaled_screenshot () {
-        if (unlikely (current_frame == null))
+        if (unlikely (current_frame == null || screen_set == null))
             return null;
 
-        var screenshot_screen_set = ScreenSet.create (SCREENSHOT, screen_set.runner, screen_set.snapshot);
-        var screens = screenshot_screen_set.get_screens ();
+        var screens = screen_set.get_screens ();
 
         ScreenLayout screen_layout;
 
         if (secondary)
-            screen_layout = screenshot_screen_set.secondary_layout ?? new SingleLayout (0);
+            screen_layout = screen_set.secondary_layout ?? new SingleLayout (0);
         else
-            screen_layout = screenshot_screen_set.layout;
+            screen_layout = screen_set.layout;
 
         var overscan = get_effective_overscan (current_frame);
 
@@ -1611,7 +1610,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         maybe_recreate_frame_framebuffers (frame_data, screens);
 
-        draw_first_pass (frame_data, screenshot_screen_set, screens, layout_result);
+        draw_first_pass (frame_data, screen_set, screens, layout_result);
 
         var snapshot = new Gtk.Snapshot ();
 
