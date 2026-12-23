@@ -52,7 +52,9 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["touch-overlay-name"].disconnect (recreate_touch_overlay);
                 runner.notify["touch-player"].disconnect (recreate_touch_overlay);
                 runner.notify["loading"].disconnect (recreate_touch_overlay);
+                runner.notify["fast-forward"].disconnect (notify_fast_forward_cb);
                 runner.controls_enabled_changed.disconnect (controls_enabled_changed_cb);
+                runner.loading_snapshot.disconnect (show_snapshot);
                 runner.redraw.disconnect (redraw_cb);
 
                 if (SHOW_FPS in Debug.get_flags ())
@@ -73,7 +75,9 @@ public class Highscore.GameView : Adw.Bin {
                 runner.notify["touch-overlay-name"].connect (recreate_touch_overlay);
                 runner.notify["touch-player"].connect (recreate_touch_overlay);
                 runner.notify["loading"].connect (recreate_touch_overlay);
+                runner.notify["fast-forward"].connect (notify_fast_forward_cb);
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
+                runner.loading_snapshot.connect (show_snapshot);
                 runner.redraw.connect (redraw_cb);
 
                 set_screen_set (runner.screen_set);
@@ -95,6 +99,10 @@ public class Highscore.GameView : Adw.Bin {
             disconnect_pointer ();
 
         uses_pointer = runner.uses_pointer;
+    }
+
+    private void notify_fast_forward_cb () {
+        display.fast_forward = runner.fast_forward;
     }
 
     private void redraw_cb () {

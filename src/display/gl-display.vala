@@ -15,6 +15,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     public bool initial_loading { get; set; }
 
+    public bool fast_forward { get; set; }
+
     private unowned Runner _runner;
     public unowned Runner runner {
         get { return _runner; }
@@ -22,8 +24,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.dmabuf_changed.disconnect (update_dmabuf);
                 runner.redraw.disconnect (redraw_cb);
-                runner.loading_snapshot.disconnect (show_snapshot);
-                runner.notify["fast-forward"].disconnect (update_history);
             }
 
             _runner = value;
@@ -31,8 +31,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             if (runner != null) {
                 runner.dmabuf_changed.connect (update_dmabuf);
                 runner.redraw.connect (redraw_cb);
-                runner.loading_snapshot.connect (show_snapshot);
-                runner.notify["fast-forward"].connect (update_history);
 
                 process_frames ();
 
@@ -207,6 +205,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["bottom-inset"].connect (invalidate_and_queue_render);
         notify["left-inset"].connect (invalidate_and_queue_render);
         notify["right-inset"].connect (invalidate_and_queue_render);
+        notify["fast-forward"].connect (update_history);
 
         screen_layout_animation = new Adw.SpringAnimation (
             this, 0, 1,
@@ -441,7 +440,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             length = video_filter.get_history_length ();
 
         // These frames we get for free, so keep them around
-        if (likely (runner != null) && !runner.fast_forward)
+        if (likely (runner != null) && !fast_forward)
             length = int.max (length, runner.get_frames ().length - 1);
 
         set_history_length (length);
