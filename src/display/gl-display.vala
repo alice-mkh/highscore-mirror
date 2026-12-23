@@ -1614,6 +1614,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var snapshot = new Gtk.Snapshot ();
 
+        snapshot.push_clip ({{ 0, 0 }, { screenshot_width, screenshot_height }});
+
         for (int i = 0; i < screens.length; i++) {
             var result = layout_result[i];
 
@@ -1653,6 +1655,8 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             snapshot.pop ();
             snapshot.restore ();
         }
+
+        snapshot.pop ();
 
         return snapshot.free_to_node ();
     }
