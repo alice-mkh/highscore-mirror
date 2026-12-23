@@ -1496,12 +1496,22 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         var builder = new Gdk.GLTextureBuilder ();
         builder.context = context;
-        builder.format = R8G8B8X8;
+        builder.format = R8G8B8;
         builder.width = (int) Math.ceil (fb.width);
         builder.height = (int) Math.ceil (fb.height);
         builder.id = fb.get_texture_id ();
 
-        return builder.build (null, null);
+        var texture = builder.build (null, null);
+
+        uint8[] pixels = new uint8[texture.width * texture.height * 4];
+        texture.download (pixels, texture.width * 4);
+        var bytes = new Bytes.take (pixels);
+
+        return new Gdk.MemoryTexture (
+            texture.width, texture.height,
+            B8G8R8A8_PREMULTIPLIED,
+            bytes, texture.width * 4
+        );
     }
 
     public Gdk.Texture? get_raw_texture (int which) {
@@ -1595,6 +1605,10 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         make_current ();
 
         var frame_data = new FrameData (current_frame.texture, screens.length);
+
+        frame_data.frame = current_frame.frame;
+        frame_data.invalidated = true;
+
         maybe_recreate_frame_framebuffers (frame_data, screens);
 
         draw_first_pass (frame_data, screenshot_screen_set, screens, layout_result);
