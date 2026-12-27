@@ -58,23 +58,4 @@ public class Highscore.ScreenSet : Object {
     public virtual string? get_effective_touch_overlay_name (string? name) {
         return name;
     }
-
-    public static ScreenSet? create (
-        Mode mode,
-        Runner? runner,
-        Snapshot? snapshot
-    ) requires (runner != null || snapshot != null) {
-        Platform platform;
-        Game game;
-
-        if (runner != null) {
-            game = runner.game;
-            platform = runner.platform;
-        } else {
-            game = snapshot.manager.game;
-            platform = snapshot.platform;
-        }
-
-        return platform.create_screen_set (mode, game, runner, snapshot);
-    }
 }

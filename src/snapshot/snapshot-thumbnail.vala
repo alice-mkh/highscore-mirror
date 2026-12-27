@@ -12,7 +12,11 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
             _snapshot = value;
 
             if (snapshot != null && snapshot.has_state ()) {
-                screen_set = ScreenSet.create (THUMBNAIL, null, snapshot);
+                var game = snapshot.manager.game;
+
+                screen_set = snapshot.platform.create_screen_set (
+                    THUMBNAIL, game, null, snapshot
+                );
 
                 screen_set.notify["has-placeholder"].connect (update_placeholder);
                 screen_set.notify["placeholder-icon-name"].connect (update_placeholder);
@@ -47,7 +51,7 @@ public class Highscore.SnapshotThumbnail : Gtk.GLArea {
                     queue_render ();
                 });
 
-                settings = snapshot.manager.game.get_settings ();
+                settings = game.get_settings ();
                 settings.bind_property ("console-video-filter", this, "console-video-filter", SYNC_CREATE);
                 settings.bind_property ("handheld-video-filter", this, "handheld-video-filter", SYNC_CREATE);
                 settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);

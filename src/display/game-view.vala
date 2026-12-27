@@ -726,7 +726,9 @@ public class Highscore.GameView : Adw.Bin {
             critical ("Failed to show snapshot: %s", e.message);
         }
 
-        set_screen_set (ScreenSet.create (DISPLAY, null, snapshot));
+        set_screen_set (snapshot.platform.create_screen_set (
+            DISPLAY, snapshot.manager.game, null, snapshot
+        ));
 
         if (touch_overlay != null)
             touch_overlay.refresh_enabled ();
