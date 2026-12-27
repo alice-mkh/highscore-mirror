@@ -10,6 +10,7 @@ highscore_sources += files([
   'video-filter-platform.vala',
   'video-filter-registry.vala',
   'video-filter-setting.vala',
+  'video-filter-settings-provider.vala',
   'video-filter-uniform.vala',
   'video-filter-utils.vala',
 ])

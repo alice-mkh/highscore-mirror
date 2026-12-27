@@ -1,11 +1,8 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.GameSettings : Object {
+public class Highscore.GameSettings : Object, VideoFilterSettingsProvider {
     [Signal (detailed=true)]
     public signal void changed (string key);
-
-    [Signal (detailed=true)]
-    public signal void filter_changed (string filter);
 
     public Game game { get; construct; }
 

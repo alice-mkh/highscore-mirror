@@ -5,8 +5,8 @@ using GL;
 public class Highscore.GLDisplay : Gtk.GLArea {
     public signal void invalidated ();
 
-    public Game game { get; construct; }
     public bool secondary { get; construct; }
+    public VideoFilterSettingsProvider filter_settings { get; construct; }
 
     public int top_inset { get; set; }
     public int bottom_inset { get; set; }
@@ -96,8 +96,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     private ulong screen_layout_id;
 
-    private GameSettings settings;
-
     private ulong filter_settings_changed_cb_id;
 
     private bool filter_changed;
@@ -131,31 +129,11 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     private double pointer_x;
     private double pointer_y;
 
-    public GLDisplay (Game game, bool secondary) {
-        Object (game: game, secondary: secondary);
+    public GLDisplay (bool secondary, VideoFilterSettingsProvider filter_settings) {
+        Object (secondary: secondary, filter_settings: filter_settings);
     }
 
     construct {
-        settings = game.get_settings ();
-
-        settings.bind_property ("console-video-filter", this, "console-video-filter-name", SYNC_CREATE);
-        settings.bind_property ("handheld-video-filter", this, "handheld-video-filter-name", SYNC_CREATE);
-        settings.bind_property ("crop-overscan", this, "crop-overscan", SYNC_CREATE);
-        settings.bind_property ("deinterlacing", this, "deinterlacing", SYNC_CREATE);
-        settings.bind_property ("color-correction", this, "color-correction", SYNC_CREATE);
-        settings.bind_property ("interframe-blending", this, "interframe-blending", SYNC_CREATE);
-        settings.bind_property ("tv-signal", this, "tv-signal", SYNC_CREATE);
-        settings.bind_property ("tv-comb-filter", this, "tv-comb-filter", SYNC_CREATE);
-        settings.bind_property ("tv-brightness", this, "tv-brightness", SYNC_CREATE);
-        settings.bind_property ("tv-contrast", this, "tv-contrast", SYNC_CREATE);
-        settings.bind_property ("tv-sharpness", this, "tv-sharpness", SYNC_CREATE);
-        settings.bind_property ("tv-saturation", this, "tv-saturation", SYNC_CREATE);
-        settings.bind_property ("tv-tint", this, "tv-tint", SYNC_CREATE);
-        settings.bind_property ("tv-noise", this, "tv-noise", SYNC_CREATE);
-        settings.bind_property ("crt-mask", this, "crt-mask", SYNC_CREATE);
-        settings.bind_property ("crt-line-weight", this, "crt-line-weight", SYNC_CREATE);
-        settings.bind_property ("crt-blending", this, "crt-blending", SYNC_CREATE);
-
         notify["console-video-filter-name"].connect (update_filter_name);
         notify["handheld-video-filter-name"].connect (update_filter_name);
         notify["deinterlacing"].connect (update_filter);
@@ -192,7 +170,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var effective = get_effective_filter ();
         if (unlikely (effective != null)) {
             filter_settings_changed_cb_id =
-                settings.filter_changed[effective].connect (filter_settings_changed_cb);
+                filter_settings.filter_changed[effective].connect (filter_settings_changed_cb);
         }
 
         auto_render = false;
@@ -202,7 +180,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
     ~GLDisplay () {
         if (filter_settings_changed_cb_id > 0)
-            settings.disconnect (filter_settings_changed_cb_id);
+            filter_settings.disconnect (filter_settings_changed_cb_id);
     }
 
     private void screen_layout_animation_cb (double value) {
@@ -287,7 +265,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
                 crt_mask, crt_line_weight, crt_blending
             );
         } else {
-            values = settings.get_filter_settings_values (filter_name);
+            values = filter_settings.get_filter_settings_values (filter_name);
         }
 
         video_filter.apply_settings (values);
@@ -302,12 +280,12 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         var effective = get_effective_filter () ?? "nearest";
 
         if (filter_settings_changed_cb_id > 0) {
-            settings.disconnect (filter_settings_changed_cb_id);
+            filter_settings.disconnect (filter_settings_changed_cb_id);
             filter_settings_changed_cb_id = 0;
         }
 
         filter_settings_changed_cb_id =
-            settings.filter_changed[effective].connect (filter_settings_changed_cb);
+            filter_settings.filter_changed[effective].connect (filter_settings_changed_cb);
 
         update_filter ();
     }

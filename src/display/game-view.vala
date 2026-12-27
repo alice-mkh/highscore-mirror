@@ -157,12 +157,34 @@ public class Highscore.GameView : Adw.Bin {
     private double last_pointer_x;
     private double last_pointer_y;
 
+    private GameSettings settings;
+
     public GameView (Game game, bool secondary) {
         Object (game: game, secondary: secondary);
     }
 
     construct {
-        display = new GLDisplay (game, secondary);
+        settings = game.get_settings ();
+
+        display = new GLDisplay (secondary, settings);
+
+        settings.bind_property ("console-video-filter", display, "console-video-filter-name", SYNC_CREATE);
+        settings.bind_property ("handheld-video-filter", display, "handheld-video-filter-name", SYNC_CREATE);
+        settings.bind_property ("crop-overscan", display, "crop-overscan", SYNC_CREATE);
+        settings.bind_property ("deinterlacing", display, "deinterlacing", SYNC_CREATE);
+        settings.bind_property ("color-correction", display, "color-correction", SYNC_CREATE);
+        settings.bind_property ("interframe-blending", display, "interframe-blending", SYNC_CREATE);
+        settings.bind_property ("tv-signal", display, "tv-signal", SYNC_CREATE);
+        settings.bind_property ("tv-comb-filter", display, "tv-comb-filter", SYNC_CREATE);
+        settings.bind_property ("tv-brightness", display, "tv-brightness", SYNC_CREATE);
+        settings.bind_property ("tv-contrast", display, "tv-contrast", SYNC_CREATE);
+        settings.bind_property ("tv-sharpness", display, "tv-sharpness", SYNC_CREATE);
+        settings.bind_property ("tv-saturation", display, "tv-saturation", SYNC_CREATE);
+        settings.bind_property ("tv-tint", display, "tv-tint", SYNC_CREATE);
+        settings.bind_property ("tv-noise", display, "tv-noise", SYNC_CREATE);
+        settings.bind_property ("crt-mask", display, "crt-mask", SYNC_CREATE);
+        settings.bind_property ("crt-line-weight", display, "crt-line-weight", SYNC_CREATE);
+        settings.bind_property ("crt-blending", display, "crt-blending", SYNC_CREATE);
 
         bind_property ("initial-loading", display, "initial-loading", SYNC_CREATE);
 
