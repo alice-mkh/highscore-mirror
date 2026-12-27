@@ -502,7 +502,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         attach_buffers ();
 
-        dest.frame = src.frame.replace_texture (null);
+        dest.frame = src.frame.replace_texture (null, false);
         dest.invalidated = true;
     }
 

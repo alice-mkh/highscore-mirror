@@ -38,11 +38,11 @@ public class Highscore.Frame : Object {
         );
     }
 
-    public Frame replace_texture (Gdk.Texture? texture) {
+    public Frame replace_texture (Gdk.Texture? texture, bool reset_number) {
         return new Frame (
             texture,
             -1,
-            this.frame_number,
+            reset_number ? -1 : this.frame_number,
             this.region,
             this.aspect_ratio,
             this.flipped,

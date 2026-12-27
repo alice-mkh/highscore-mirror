@@ -444,6 +444,7 @@ public class Highscore.Snapshot : Object {
         if (likely (frame != null)) {
             assert (frame.texture != null);
             yield save_screenshot (frame);
+            this.frame = frame.replace_texture (screenshot, true);
         }
 
         write_metadata ();
@@ -595,7 +596,7 @@ public class Highscore.Snapshot : Object {
             return null;
 
         if (unlikely (frame.texture == null))
-            frame = frame.replace_texture (get_screenshot ());
+            frame = frame.replace_texture (get_screenshot (), true);
 
         return frame;
     }

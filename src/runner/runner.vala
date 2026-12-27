@@ -697,7 +697,7 @@ public class Highscore.Runner : Object {
         if (unlikely (texture == null))
             return null;
 
-        return source.replace_texture (texture);
+        return source.replace_texture (texture, true);
     }
 
     public async void save_into_snapshot (
