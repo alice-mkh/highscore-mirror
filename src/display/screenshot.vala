@@ -4,11 +4,6 @@ public errordomain Highscore.ScreenshotError {
     NOT_A_DIRECTORY,
 }
 
-public enum Highscore.ScreenshotType {
-    UNSCALED,
-    FILTERED,
-}
-
 public class Highscore.Screenshot : Object {
     public Game game { get; construct; }
     public ScreenshotType screenshot_type { get; construct; }
