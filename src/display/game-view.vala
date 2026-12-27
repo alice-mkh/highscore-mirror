@@ -56,6 +56,7 @@ public class Highscore.GameView : Adw.Bin {
                 runner.controls_enabled_changed.disconnect (controls_enabled_changed_cb);
                 runner.loading_snapshot.disconnect (show_snapshot);
                 runner.redraw.disconnect (redraw_cb);
+                runner.dmabuf_changed.disconnect (dmabuf_changed_cb);
 
                 if (SHOW_FPS in Debug.get_flags ())
                     runner.notify["performance"].disconnect (fps_cb);
@@ -79,17 +80,23 @@ public class Highscore.GameView : Adw.Bin {
                 runner.controls_enabled_changed.connect (controls_enabled_changed_cb);
                 runner.loading_snapshot.connect (show_snapshot);
                 runner.redraw.connect (redraw_cb);
+                runner.dmabuf_changed.connect (dmabuf_changed_cb);
 
                 set_screen_set (runner.screen_set);
+
+                display.set_dmabufs (runner.get_dmabufs ());
+                display.feed_frames (runner.get_frames ());
 
                 if (SHOW_FPS in Debug.get_flags ()) {
                     runner.notify["performance"].connect (fps_cb);
                     fps_cb ();
                 }
             }
-
-            display.runner = runner;
         }
+    }
+
+    private void dmabuf_changed_cb () {
+        display.set_dmabufs (runner.get_dmabufs ());
     }
 
     private void notify_uses_pointer_cb () {
@@ -106,7 +113,10 @@ public class Highscore.GameView : Adw.Bin {
     }
 
     private void redraw_cb () {
+        display.feed_frames (runner.get_frames ());
+
         if (will_clear_snapshot) {
+            display.resume_frame_history ();
             set_screen_set (runner.screen_set);
             will_clear_snapshot = false;
         }
@@ -479,6 +489,8 @@ public class Highscore.GameView : Adw.Bin {
             screen_set.notify["has-placeholder"].connect (recreate_placeholder);
         }
 
+        display.set_screen_set (new_screen_set);
+
         recreate_touch_overlay ();
         recreate_placeholder ();
     }
@@ -624,7 +636,6 @@ public class Highscore.GameView : Adw.Bin {
 
     private void runner_weak_notify_cb () {
         _runner = null;
-        display.runner = null;
         notify_property ("runner");
     }
 
@@ -685,7 +696,13 @@ public class Highscore.GameView : Adw.Bin {
     public void show_snapshot (Snapshot snapshot) {
         previewed_snapshot = snapshot;
 
-        display.show_snapshot (snapshot);
+        display.pause_frame_history ();
+
+        try {
+            display.feed_frames ({ snapshot.get_frame () });
+        } catch (Error e) {
+            critical ("Failed to show snapshot: %s", e.message);
+        }
 
         set_screen_set (ScreenSet.create (DISPLAY, null, snapshot));
 
@@ -696,12 +713,15 @@ public class Highscore.GameView : Adw.Bin {
     public void clear_snapshot (bool now) {
         previewed_snapshot = null;
 
-        display.clear_snapshot (now);
+        if (now) {
+            display.resume_frame_history ();
 
-        if (now)
             set_screen_set (runner.screen_set);
-        else
+
+            display.feed_frames (runner.get_frames ());
+        } else {
             will_clear_snapshot = true;
+        }
 
         if (touch_overlay != null)
             touch_overlay.refresh_enabled ();
