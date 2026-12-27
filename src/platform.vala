@@ -59,7 +59,7 @@ public abstract class Highscore.Platform : Object {
         Runner? runner,
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
-        return new ScreenSet (mode, game, runner, snapshot);
+        return new SimpleScreenSet (mode, filter_platform);
     }
 
     public virtual SnapshotPlatformMetadata? create_snapshot_metadata () {

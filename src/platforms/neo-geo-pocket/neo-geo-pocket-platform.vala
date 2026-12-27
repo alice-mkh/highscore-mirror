@@ -33,7 +33,7 @@ public class Highscore.NeoGeoPocket.Platform : Highscore.Platform {
         Runner? runner,
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
-        return new ScreenSet (mode, game, runner, snapshot);
+        return new ScreenSet (mode);
     }
 #endif
 }

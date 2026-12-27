@@ -86,11 +86,13 @@ public enum Highscore.GameBoy.ColorCorrectionMode {
 }
 
 public class Highscore.GameBoy.ScreenSet : Highscore.ScreenSet {
+    public Game game { get; construct; }
+
     private GameSettings game_settings;
     private ColorCorrectionMode color_correction_mode;
 
-    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
-        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    public ScreenSet (Mode mode, Game game) {
+        Object (mode: mode, game: game);
     }
 
     construct {

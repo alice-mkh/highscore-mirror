@@ -64,6 +64,8 @@ public class Highscore.GameView : Adw.Bin {
 
             _runner = value;
 
+            placeholder.runner = runner;
+
             if (runner != null) {
                 runner.weak_ref (runner_weak_notify_cb);
 

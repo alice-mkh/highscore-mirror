@@ -1,6 +1,6 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
-public class Highscore.ScreenSet : Object {
+public abstract class Highscore.ScreenSet : Object {
     public enum Mode {
         DISPLAY,
         THUMBNAIL,
@@ -15,9 +15,6 @@ public class Highscore.ScreenSet : Object {
     public signal void touch_overlay_changed ();
 
     public Mode mode { get; construct; }
-    public Game game { get; construct; }
-    public unowned Runner? runner { get; construct; }
-    public Snapshot? snapshot { get; construct; }
 
     public ScreenLayout layout { get; set; }
     public ScreenLayout? secondary_layout { get; set; }
@@ -27,10 +24,6 @@ public class Highscore.ScreenSet : Object {
     public string placeholder_title { get; set; default = ""; }
     public string placeholder_description { get; set; default = ""; }
     public string? placeholder_button_label { get; set; }
-
-    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
-        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
-    }
 
     construct {
         layout = new SingleLayout (DEFAULT_SCREEN);
@@ -49,11 +42,7 @@ public class Highscore.ScreenSet : Object {
     public virtual void setup_filter (GLShader shader, int screen_id) {
     }
 
-    public virtual VideoFilterPlatform get_filter_platform () {
-        var platform = (runner != null) ? runner.platform : snapshot.platform;
-
-        return platform.filter_platform;
-    }
+    public abstract VideoFilterPlatform get_filter_platform ();
 
     public virtual string? get_effective_touch_overlay_name (string? name) {
         return name;

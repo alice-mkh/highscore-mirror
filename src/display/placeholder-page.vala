@@ -3,6 +3,7 @@
 [GtkTemplate (ui = "/app/drey/Highscore/display/placeholder-page.ui")]
 public class Highscore.PlaceholderPage : Adw.Bin {
     public ScreenSet? screen_set { get; set; }
+    public unowned Runner? runner { get; set; }
     public bool compact { get; set; }
 
     public int top_inset { get; set; }
@@ -64,11 +65,6 @@ public class Highscore.PlaceholderPage : Adw.Bin {
 
     [GtkCallback]
     private void activated () {
-        if (screen_set == null)
-            return;
-
-        var runner = screen_set.runner;
-
         if (runner == null)
             return;
 

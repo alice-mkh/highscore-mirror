@@ -1,10 +1,12 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
+    public Game game { get; construct; }
+
     private Rotation rotation;
 
-    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
-        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    public ScreenSet (Mode mode, Game game) {
+        Object (mode: mode, game: game);
     }
 
     construct {
@@ -29,6 +31,10 @@ public class Highscore.AtariLynx.ScreenSet : Highscore.ScreenSet {
 
     public override string get_filter_path () {
         return "/app/drey/Highscore/platforms/atari-lynx/atari-lynx.glsl";
+    }
+
+    public override VideoFilterPlatform get_filter_platform () {
+        return ATARI_LYNX;
     }
 
     public override string? get_effective_touch_overlay_name (string? name) {

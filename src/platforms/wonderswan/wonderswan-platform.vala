@@ -35,7 +35,7 @@ public class Highscore.WonderSwan.Platform : Highscore.Platform {
         Runner? runner,
         Snapshot? snapshot
     ) requires (runner != null || snapshot != null) {
-        return new ScreenSet (mode, game, runner, snapshot);
+        return new ScreenSet (mode, game);
     }
 
     public override string? get_effective_controller (Game game) {

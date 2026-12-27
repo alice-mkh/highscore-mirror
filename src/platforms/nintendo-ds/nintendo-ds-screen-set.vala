@@ -80,6 +80,10 @@ public class Highscore.NintendoDs.ScreenSet : Highscore.ScreenSet {
     public const int MAIN_ID = 0;
     public const int TOUCH_ID = 1;
 
+    public Game game { get; construct; }
+    public unowned Runner? runner { get; construct; }
+    public Snapshot? snapshot { get; construct; }
+
     public LayoutMode layout_mode { get; set; }
     public bool screen_gap { get; set; }
     public bool bottom_screen_left { get; set; }

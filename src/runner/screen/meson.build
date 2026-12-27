@@ -4,4 +4,5 @@ highscore_sources += files([
   'screen.vala',
   'screen-layout.vala',
   'screen-set.vala',
+  'simple-screen-set.vala',
 ])

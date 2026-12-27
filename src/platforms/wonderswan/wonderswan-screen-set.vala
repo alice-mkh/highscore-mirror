@@ -1,12 +1,13 @@
 // This file is part of Highscore. License: GPL-3.0-or-later
 
 public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
+    public Game game { get; construct; }
     public bool rotated { get; set; }
 
     private Settings platform_settings;
 
-    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
-        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    public ScreenSet (Mode mode, Game game) {
+        Object (mode: mode, game: game);
     }
 
     construct {
@@ -25,5 +26,9 @@ public class Highscore.WonderSwan.ScreenSet : Highscore.ScreenSet {
 
     public override string get_filter_path () {
         return "/app/drey/Highscore/platforms/wonderswan/wonderswan.glsl";
+    }
+
+    public override VideoFilterPlatform get_filter_platform () {
+        return WONDERSWAN;
     }
 }

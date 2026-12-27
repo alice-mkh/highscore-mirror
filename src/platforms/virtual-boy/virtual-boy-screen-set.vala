@@ -9,8 +9,8 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
     private Settings settings;
 
-    public ScreenSet (Mode mode, Game game, Runner? runner, Snapshot? snapshot) {
-        Object (mode: mode, game: game, runner: runner, snapshot: snapshot);
+    public ScreenSet (Mode mode) {
+        Object (mode: mode);
     }
 
     construct {
@@ -79,5 +79,9 @@ public class Highscore.VirtualBoy.ScreenSet : Highscore.ScreenSet {
 
         shader.set_uniform_vec3 ("u_leftColor", left);
         shader.set_uniform_vec3 ("u_rightColor", right);
+    }
+
+    public override VideoFilterPlatform get_filter_platform () {
+        return VIRTUAL_BOY;
     }
 }
