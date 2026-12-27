@@ -606,14 +606,14 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         if (unlikely (context_recreated))
             process_frames ();
 
-        uint frames_elapsed;
+        int frames_elapsed;
         int frame_number = 0;
 
         if (current_frame != null)
             frame_number = current_frame.frame.frame_number;
 
         if (frame_number < 0 || last_frame_number < 0)
-            frames_elapsed = 0;
+            frames_elapsed = -1;
         else if (frame_number >= last_frame_number)
             frames_elapsed = frame_number - last_frame_number;
         else

@@ -893,7 +893,7 @@ public class Highscore.VideoFilter : Object {
         bound_textures = 0;
     }
 
-    public void start_frame (uint frames_elapsed, bool blurred) requires (realized) {
+    public void start_frame (int frames_elapsed, bool blurred) requires (realized) {
         blurred &= description.handle_blur;
 
         if (frames_elapsed == 0 && blurred == this.blurred)
@@ -914,7 +914,7 @@ public class Highscore.VideoFilter : Object {
                 }
 
                 // Too many frames elapsed, just invalidate them all
-                if (unlikely (frames_elapsed > screen.history.length)) {
+                if (frames_elapsed < 0 || frames_elapsed > screen.history.length) {
                     screen.framebuffer.set_data<bool> ("invalidated", true);
 
                     foreach (unowned var fb in screen.history)
@@ -940,8 +940,8 @@ public class Highscore.VideoFilter : Object {
         }
     }
 
-    public void end_frame (uint frames_elapsed) requires (realized) {
-        if (frames_elapsed == 0)
+    public void end_frame (int frames_elapsed) requires (realized) {
+        if (frames_elapsed <= 0)
             return;
 
         for (int i = 0; i < passes.length; i++) {
