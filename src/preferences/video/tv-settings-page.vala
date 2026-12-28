@@ -44,6 +44,7 @@ public class Highscore.TVSettingsPage : Adw.NavigationPage {
             settings.bind ("tv-defaults", this, "use-defaults", DEFAULT);
 
         notify["signal-type"].connect (update);
+        notify["comb-filter"].connect (update);
         notify["brightness"].connect (update);
         notify["contrast"].connect (update);
         notify["sharpness"].connect (update);
