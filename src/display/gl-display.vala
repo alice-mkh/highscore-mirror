@@ -110,17 +110,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
     public DeinterlacingMode deinterlacing { get; set; }
     public bool color_correction { get; set; }
     public bool interframe_blending { get; set; }
-    public TVSignal tv_signal { get; set; }
-    public bool tv_comb_filter { get; set; }
-    public double tv_brightness { get; set; }
-    public double tv_contrast { get; set; }
-    public double tv_sharpness { get; set; }
-    public double tv_saturation { get; set; }
-    public double tv_tint { get; set; }
-    public double tv_noise { get; set; }
-    public CRTMask crt_mask { get; set; }
-    public double crt_line_weight { get; set; }
-    public double crt_blending { get; set; }
 
     private GLTexture[]? dmabuf_textures;
 
@@ -140,17 +129,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
         notify["interframe-blending"].connect (update_filter);
         notify["color-correction"].connect (invalidate_prepare_filter);
         notify["crop-overscan"].connect (invalidate_prepare_filter);
-        notify["tv-signal"].connect (update_tv_filter);
-        notify["tv-comb-filter"].connect (update_tv_filter);
-        notify["tv-brightness"].connect (update_tv_filter);
-        notify["tv-contrast"].connect (update_tv_filter);
-        notify["tv-saturation"].connect (update_tv_filter);
-        notify["tv-sharpness"].connect (update_tv_filter);
-        notify["tv-tint"].connect (update_tv_filter);
-        notify["tv-noise"].connect (update_tv_filter);
-        notify["crt-mask"].connect (update_tv_filter);
-        notify["crt-line-weight"].connect (update_tv_filter);
-        notify["crt-blending"].connect (update_tv_filter);
         notify["top-inset"].connect (invalidate_and_queue_render);
         notify["bottom-inset"].connect (invalidate_and_queue_render);
         notify["left-inset"].connect (invalidate_and_queue_render);
@@ -252,21 +230,7 @@ public class Highscore.GLDisplay : Gtk.GLArea {
             return;
 
         var filter_name = video_filter.description.name;
-
-        Variant values;
-
-        if (VideoFilterUtils.is_tv_filter (filter_name)) {
-            bool is_crt = VideoFilterUtils.is_crt_filter (filter_name);
-
-            values = VideoFilterUtils.create_tv_settings (
-                is_crt, tv_signal, tv_comb_filter,
-                tv_brightness, tv_contrast, tv_saturation,
-                tv_sharpness, tv_tint, tv_noise,
-                crt_mask, crt_line_weight, crt_blending
-            );
-        } else {
-            values = filter_settings.get_filter_settings_values (filter_name);
-        }
+        var values = filter_settings.get_filter_settings_values (filter_name);
 
         video_filter.apply_settings (values);
     }
@@ -321,16 +285,6 @@ public class Highscore.GLDisplay : Gtk.GLArea {
 
         invalidate_all_frames ();
         invalidate_and_queue_render ();
-    }
-
-    private void update_tv_filter () {
-        var effective = get_effective_filter ();
-
-        if (effective == null || !VideoFilterUtils.is_tv_filter (effective))
-            return;
-
-        filter_settings_changed = true;
-        update_filter ();
     }
 
     private void update_filter_platform () {

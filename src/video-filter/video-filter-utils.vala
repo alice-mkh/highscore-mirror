@@ -36,6 +36,10 @@ namespace Highscore.VideoFilterUtils {
         return name == "tv" || name == "tv-crt";
     }
 
+    public string[] get_tv_filter_names () {
+        return { "tv", "tv-crt" };
+    }
+
     public bool is_crt_filter (string name) {
         // TODO make this more generic
         return name == "tv-crt" || name == "crt-cyclon";

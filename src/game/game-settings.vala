@@ -71,56 +71,12 @@ public class Highscore.GameSettings : Object, VideoFilterSettingsProvider {
         get { return game_settings.get_boolean ("tv-defaults"); }
     }
 
-    public TVSignal tv_signal {
-        get { return (TVSignal) get_tv_enum ("tv-signal"); }
-    }
-
-    public bool tv_comb_filter {
-        get { return get_tv_boolean ("tv-comb-filter"); }
-    }
-
-    public double tv_brightness {
-        get { return get_tv_double ("tv-brightness"); }
-    }
-
-    public double tv_contrast {
-        get { return get_tv_double ("tv-contrast"); }
-    }
-
-    public double tv_sharpness {
-        get { return get_tv_double ("tv-sharpness"); }
-    }
-
-    public double tv_saturation {
-        get { return get_tv_double ("tv-saturation"); }
-    }
-
-    public double tv_tint {
-        get { return get_tv_double ("tv-tint"); }
-    }
-
-    public double tv_noise {
-        get { return get_tv_double ("tv-noise"); }
-    }
-
-    public CRTMask crt_mask {
-        get { return (CRTMask) get_tv_enum ("crt-mask"); }
-    }
-
-    public double crt_line_weight {
-        get { return get_tv_double ("crt-line-weight"); }
-    }
-
-    public double crt_blending {
-        get { return get_tv_double ("crt-blending"); }
-    }
-
     public double fast_forward_speed {
-        get { return get_tv_double ("fast-forward-speed"); }
+        get { return get_double ("fast-forward-speed"); }
     }
 
     public double slow_motion_speed {
-        get { return get_tv_double ("slow-motion-speed"); }
+        get { return get_double ("slow-motion-speed"); }
     }
 
     public GameSettings (Game game) {
@@ -174,23 +130,24 @@ public class Highscore.GameSettings : Object, VideoFilterSettingsProvider {
         register_boolean_setting ("color-correction");
         register_boolean_setting ("interframe-blending");
 
-        register_enum_setting ("tv-signal");
-        register_boolean_setting ("tv-comb-filter");
-        register_double_setting ("tv-brightness");
-        register_double_setting ("tv-contrast");
-        register_double_setting ("tv-sharpness");
-        register_double_setting ("tv-saturation");
-        register_double_setting ("tv-tint");
-        register_double_setting ("tv-noise");
-
-        register_enum_setting ("crt-mask");
-        register_double_setting ("crt-line-weight");
-        register_double_setting ("crt-blending");
-
         register_double_setting ("fast-forward-speed");
         register_double_setting ("slow-motion-speed");
 
-        setup_tv ();
+        register_tv_enum_setting ("tv-signal");
+        register_tv_boolean_setting ("tv-comb-filter");
+        register_tv_double_setting ("tv-brightness");
+        register_tv_double_setting ("tv-contrast");
+        register_tv_double_setting ("tv-sharpness");
+        register_tv_double_setting ("tv-saturation");
+        register_tv_double_setting ("tv-tint");
+        register_tv_double_setting ("tv-noise");
+
+        register_tv_enum_setting ("crt-mask");
+        register_tv_double_setting ("crt-line-weight");
+        register_tv_double_setting ("crt-blending");
+
+        game_settings.changed["tv-defaults"].connect (update_tv);
+        update_tv ();
 
         var color_correction_prefs = game.platform.get_all_color_correction_preferences ();
 
@@ -266,6 +223,33 @@ public class Highscore.GameSettings : Object, VideoFilterSettingsProvider {
         update_setting (key);
     }
 
+    private void register_tv_boolean_setting (string key) {
+        assert (!(key in settings_data));
+
+        settings_data[key] = { BOOLEAN };
+
+        settings.changed[key].connect (update_tv);
+        game_settings.changed[key].connect (update_tv);
+    }
+
+    private void register_tv_enum_setting (string key) {
+        assert (!(key in settings_data));
+
+        settings_data[key] = { ENUM };
+
+        settings.changed[key].connect (update_tv);
+        game_settings.changed[key].connect (update_tv);
+    }
+
+    private void register_tv_double_setting (string key) {
+        assert (!(key in settings_data));
+
+        settings_data[key] = { DOUBLE };
+
+        settings.changed[key].connect (update_tv);
+        game_settings.changed[key].connect (update_tv);
+    }
+
     private void register_platform_enum_setting (Hs.Platform platform, string key) {
         var prefixed_key = get_prefixed_key (key, platform);
         assert (!(prefixed_key in settings_data));
@@ -283,25 +267,9 @@ public class Highscore.GameSettings : Object, VideoFilterSettingsProvider {
         platform_settings_changed_cb (platform_settings[platform], key);
     }
 
-    private void setup_tv () {
-        game_settings.changed["tv-defaults"].connect (update_tv);
-
-        update_tv ();
-    }
-
     private void update_tv () {
-        update_setting ("tv-signal");
-        update_setting ("tv-comb-filter");
-        update_setting ("tv-brightness");
-        update_setting ("tv-contrast");
-        update_setting ("tv-sharpness");
-        update_setting ("tv-saturation");
-        update_setting ("tv-tint");
-        update_setting ("tv-noise");
-
-        update_setting ("crt-mask");
-        update_setting ("crt-line-weight");
-        update_setting ("crt-blending");
+        foreach (var name in VideoFilterUtils.get_tv_filter_names ())
+            filter_changed[name] (name);
     }
 
     private void update_setting (string key) {
@@ -420,33 +388,33 @@ public class Highscore.GameSettings : Object, VideoFilterSettingsProvider {
         return get_game_settings_for_key (key, platform).get_user_value (key) != null;
     }
 
-    private int get_tv_enum (string key) {
-        if (!tv_defaults)
-            return game_settings.get_enum (key);
-
-        return settings.get_enum (key);
-    }
-
-    private bool get_tv_boolean (string key) {
-        if (!tv_defaults)
-            return game_settings.get_boolean (key);
-
-        return settings.get_boolean (key);
-    }
-
-    private double get_tv_double (string key) {
-        if (!tv_defaults)
-            return game_settings.get_double (key);
-
-        return settings.get_double (key);
-    }
-
     public void reset (string key, Hs.Platform? platform = null) {
         get_game_settings_for_key (key, platform).reset (key);
     }
 
     public Variant get_filter_settings_values (string filter) {
         ensure_filter (filter);
+
+        if (VideoFilterUtils.is_tv_filter (filter)) {
+            bool is_crt = VideoFilterUtils.is_crt_filter (filter);
+
+            var s = tv_defaults ? settings : game_settings;
+
+            return VideoFilterUtils.create_tv_settings (
+                is_crt,
+                s.get_enum    ("tv-signal"),
+                s.get_boolean ("tv-comb-filter"),
+                s.get_double  ("tv-brightness"),
+                s.get_double  ("tv-contrast"),
+                s.get_double  ("tv-saturation"),
+                s.get_double  ("tv-sharpness"),
+                s.get_double  ("tv-tint"),
+                s.get_double  ("tv-noise"),
+                s.get_enum    ("crt-mask"),
+                s.get_double  ("crt-line-weight"),
+                s.get_double  ("crt-blending")
+            );
+        }
 
         if (!filter_game_settings[filter].get_boolean ("defaults"))
             return filter_game_settings[filter].get_value ("settings");
